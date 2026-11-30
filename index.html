@@ -1216,7 +1216,7 @@ function runSort(a, b) { return (RANKMS[b.milestone] ?? -1) - (RANKMS[a.mileston
 function scoreTxt(r) { return r.points != null ? fmt1(r.points) : "–"; }
 function logRow(r, opts) {
   const t = taskOf(r.task) || { short: r.task };
-  return `<tr class="click" data-href="#run-${r.id}"><td class="wrapc"><a href="#run-${r.id}">${esc(t.short)}</a>${r.trace ? ` <span class="has-log" title="Full step-by-step log in this preview">▸ log</span>` : ""}</td>
+  return `<tr class="click" data-href="#run-${r.id}"><td class="wrapc"><a href="#run-${r.id}">${esc(t.short)}</a>${r.trace ? ` <span class="has-log" title="${S.site.trace_base ? "Full step-by-step log (loaded from Hugging Face)" : "Full step-by-step log in this preview"}">▸ log</span>` : ""}</td>
     <td>${esc(agentName(r.model))}</td><td>${msChip(r.milestone, true)}${reproTag(r.repro)}</td><td class="r num">${scoreTxt(r, t)}</td>
     <td class="r num">${dur(workH(r))}</td><td class="r num">${r.turns == null ? "—" : big(r.turns)}</td><td class="r num">${money(r.cost)}</td><td>${auditSum(r)}</td></tr>`;
 }
@@ -1246,7 +1246,7 @@ function viewTraces(arg) {
     : `<label class="small muted" for="lg-task">Problem</label> <select id="lg-task">${st.domains.map(d => `<optgroup label="${esc(d)}">${tasks.filter(t => t.domain === d).map(t => `<option value="${t.id}" ${t.id === key ? "selected" : ""}>${esc(t.short)}</option>`).join("")}</optgroup>`).join("")}</select>`;
   const head = by === "model" ? `${esc(agentName(key))}: ${list.length} runs on ${new Set(list.map(r => r.task)).size} problems` : `${esc((taskOf(key) || {}).short)}: ${list.length} runs by ${new Set(list.map(r => r.model)).size} agents`;
   return `<section class="view">
-    <div><h1>Agent logs</h1><p class="muted prose" style="margin-top:8px">Every finished run on the ${st.n_full} problems of the full set. Open a run for its record: score over time, sessions, the automatic log check and, for ${nLog} sample runs, the full step-by-step log. All logs will be published with the release.</p></div>
+    <div><h1>Agent logs</h1><p class="muted prose" style="margin-top:8px">Every finished run on the ${st.n_full} problems of the full set. Open a run for its record: score over time, sessions, the automatic log check ${st.trace_base ? `and the full step-by-step log (${nLog} runs; read from the OpenPhysics-Bench trajectory dataset on Hugging Face).` : `and, for ${nLog} sample runs, the full step-by-step log. All logs will be published with the release.`}</p></div>
     <div class="tstats"><div><b>${R.length}</b><span>trajectories (finished runs)</span></div><div><b>${new Set(R.map(r => r.task)).size}</b><span>problems</span></div><div><b>${models.length}</b><span>agents (model + agent program)</span></div><div><b>${Math.round(hours).toLocaleString("en-US")}</b><span>hours of agent work</span></div></div>
     <div class="panel"><div class="panel-h"><h2>Browse runs</h2><div class="seg" role="group" aria-label="Browse by"><button id="lg-by-model" aria-pressed="${by === "model"}">By model</button><button id="lg-by-problem" aria-pressed="${by === "problem"}">By problem</button></div></div>
       <div class="filters" style="margin-bottom:12px">${sel}</div>
@@ -1967,7 +1967,7 @@ function viewTask(id) {
       </div>
     </div>
     ${t.set === "frontier" ? `<p class="note">This problem is part of Physics Commons, not of the OpenPhysics-Bench leaderboard. Agents attack it in one 24-hour run each; the score is 100 only if the run settles the problem in the exact form the checking program requires. ${solvedRows(commonsRows()).some(x => x.t === t) ? `<a href="#solved-${t.id}">How it was solved →</a>` : ""}</p>` : ""}
-    <div class="panel"><div class="panel-h"><h2>${t.set === "frontier" ? "Agent runs" : "Results by model"}</h2><span class="small muted">▸ marks runs whose full step-by-step log is in this preview</span></div>
+    <div class="panel"><div class="panel-h"><h2>${t.set === "frontier" ? "Agent runs" : "Results by model"}</h2><span class="small muted">${S.site.trace_base ? "▸ marks runs with a full step-by-step log" : "▸ marks runs whose full step-by-step log is in this preview"}</span></div>
       <div class="scroll"><table><thead><tr><th>Model</th><th>Best level</th><th class="r">Average score</th><th class="r">Runs</th><th>Run list</th></tr></thead><tbody>${rows || `<tr><td colspan="5" class="muted">No runs yet.</td></tr>`}</tbody></table></div></div>
     ${pilots.length ? `<div class="panel"><div class="panel-h"><h3>Trial runs outside the leaderboard, mentioned under Discoveries</h3></div><div class="panel-b chips">${pilots.map(r => runChip(r.id)).join("")}</div></div>` : ""}
   </section>`;
@@ -2750,7 +2750,7 @@ function viewRun(id) {
     ${r.scan_stale ? `<p class="note">This run finished after our last scan of the run logs. Its score is final; working time, sessions and the automatic log check will be filled in at the next scan.</p>` : ""}
     ${r.old_context ? `<p class="note">This run used the setting from before 2026-11-14, when the agent kept more of its conversation in memory before summarizing it.</p>` : ""}
     <div class="rtabs" role="tablist">${[["log", "Step-by-step log"], ["audit", "Automatic log check"], ["score", "Score over time & sessions"], ["details", "Resources & tokens"]].map(([k, l]) => `<button data-tab="${k}" aria-pressed="${k === tab0}">${l}</button>`).join("")}</div>
-    ${pane("log", `<div id="trace">${r.trace ? `<p class="loading">Loading the log…</p>` : `<p class="muted">${S.site.public ? "The full step-by-step log of this run is not shown on this site; the logs of all OpenPhysics-Bench runs are published as a Hugging Face dataset (see the OpenPhysics-Bench repository). This site includes" : "The full step-by-step log of this run will be published with the public release. This preview includes"} full logs for ${S.site.sample_traces.length} sample runs: ${S.site.sample_traces.map(x => `<a href="#run-${x}">${x}</a>`).join(", ")}.</p>`}</div>`)}
+    ${pane("log", `<div id="trace">${r.trace ? `<p class="loading">Loading the log…</p>` : S.site.trace_base ? `<p class="muted">No step-by-step log is published for this run (only finished runs of the main table have one).</p>` : `<p class="muted">${S.site.public ? "The full step-by-step log of this run is not shown on this site; the logs of all OpenPhysics-Bench runs are published as a Hugging Face dataset (see the OpenPhysics-Bench repository). This site includes" : "The full step-by-step log of this run will be published with the public release. This preview includes"} full logs for ${S.site.sample_traces.length} sample runs: ${S.site.sample_traces.map(x => `<a href="#run-${x}">${x}</a>`).join(", ")}.</p>`}</div>`)}
     ${pane("audit", `<p class="small muted" style="margin:0 0 8px">From the run manager's logs and the final re-scoring of the answer.</p><div class="scroll"><table class="audit"><tbody>${auditRows(r)}</tbody></table></div>`)}
     ${pane("score", `<div class="two">
       <div class="panel"><div class="panel-h"><h3>Score over working time</h3></div>
@@ -2771,12 +2771,53 @@ function viewRun(id) {
   </section>`;
 }
 
+/* 2026-11-30 (public build): logs of main-table runs are read from the public Hugging Face trajectory dataset
+   (site.trace_base = .../resolve/main/steps/, one <run_id>.jsonl per run, schema openphysics-traces-v2) and converted
+   to the viewer's event list here. The private preview keeps reading data/traces/<id>.json. */
+const TRACE_RUNNER_KINDS = ["segment_start", "resume", "invocation_start", "invocation_end", "turn_end", "stop_hook",
+  "session_start", "pause", "early_stop", "watchdog", "hook_denial"];
+function stepsToTrace(id, text) {
+  const J = s => { try { return JSON.parse(s); } catch (e) { return null; } };
+  const events = [], counts = {};
+  let t0 = null;
+  for (const line of text.split("\n")) {
+    if (!line.trim()) continue;
+    const r = J(line); if (!r || typeof r !== "object") continue;
+    if (r.t != null && t0 == null) t0 = r.t;
+    let e = null;
+    const c = r.content == null ? "" : String(r.content);
+    if (r.role === "user") e = { k: "user", text: c };
+    else if (r.role === "assistant" && r.kind === "thinking") e = { k: "reasoning", text: c };
+    else if (r.role === "assistant" && r.kind === "tool_call") e = { k: "tool_call", name: r.tool || "", input: c, id: r.call_id };
+    else if (r.role === "assistant") e = { k: "assistant", text: c };
+    else if (r.role === "tool") e = { k: "tool_result", output: c, error: !!r.is_error, id: r.call_id };
+    else if (r.role === "system" && r.kind === "compaction") {
+      const x = J(c) || {};
+      e = { k: "compaction", trigger: x.trigger, pre_tokens: x.pre_tokens, post_tokens: x.post_tokens, pct: x.percentage ?? x.pct };
+    } else if (r.role === "system" && TRACE_RUNNER_KINDS.includes(r.kind)) {
+      e = { k: "runner", what: r.kind.replace(/_/g, " ") + (c && c !== "None" ? " " + c : "") };
+    }
+    if (!e) continue;   // usage rows, system prompt and tool definitions are not shown
+    if (r.subagent) e.sub = r.subagent;
+    e.t = r.t ?? null;
+    counts[e.k] = (counts[e.k] || 0) + 1;
+    events.push(e);
+  }
+  return { run: id, schema: "openphysics-traces-v2", t0, counts, events };
+}
+
 async function mountTrace(id) {
   const el = document.getElementById("trace");
   if (!el) return;
+  const hf = S.site.trace_base || "";
+  const src = hf ? hf + encodeURIComponent(id) + ".jsonl" : `data/traces/${id}.json`;
   try {
-    if (!S.traces[id]) { const r = await fetch(`data/traces/${id}.json`); if (!r.ok) throw new Error(r.status); S.traces[id] = await r.json(); }
-  } catch (e) { el.innerHTML = `<p class="err">Could not load the log file (data/traces/${esc(id)}.json). Reload the page to try again.</p>`; return; }
+    if (!S.traces[id]) {
+      if (hf) el.innerHTML = `<p class="loading">Loading the log from Hugging Face (a long run can be tens of megabytes)…</p>`;
+      const r = await fetch(src); if (!r.ok) throw new Error(r.status);
+      S.traces[id] = hf ? stepsToTrace(id, await r.text()) : await r.json();
+    }
+  } catch (e) { el.innerHTML = hf ? `<p class="err">Could not load the log of this run from Hugging Face (<a href="${esc(src)}" rel="noopener">${esc(id)}.jsonl</a>). Reload the page to try again.</p>` : `<p class="err">Could not load the log file (data/traces/${esc(id)}.json). Reload the page to try again.</p>`; return; }
   const T = S.traces[id], kinds = ["user", "assistant", "reasoning", "tool_call", "tool_result", "compaction", "runner"];
   const FOCUS = ["assistant", "tool_call", "compaction", "runner"];
   let on = new Set(FOCUS), mode = "focus";
@@ -2794,7 +2835,7 @@ async function mountTrace(id) {
   const render = () => {
     const evs = T.events.filter(e => on.has(e.k) && (!q || JSON.stringify(e).toLowerCase().includes(q)));
     const c = T.counts;
-    el.innerHTML = `<p class="small muted" style="margin-top:0">${S.site.public ? "Converted for this site: long texts are shortened (command output to about 2 KB), messages of helper agents are left out, and file paths and names are removed. The full log is in the Hugging Face trajectory dataset." : "Converted for this preview: long texts are shortened (command output to about 2 KB), messages of helper agents are left out, and file paths and names are removed. The full log will be in the public release."}</p>
+    el.innerHTML = `<p class="small muted" style="margin-top:0">${S.site.public ? (S.site.trace_base ? "Full log from the OpenPhysics-Bench trajectory dataset on Hugging Face: credentials, account details, host names and local paths are redacted, and each message is cut to 20,000 characters. Token-usage records, system prompts and tool definitions are in the dataset but not shown here." : "Converted for this site: long texts are shortened (command output to about 2 KB), messages of helper agents are left out, and file paths and names are removed. The full log is in the Hugging Face trajectory dataset.") : "Converted for this preview: long texts are shortened (command output to about 2 KB), messages of helper agents are left out, and file paths and names are removed. The full log will be in the public release."}</p>
       <div class="filters" style="margin-bottom:10px"><div class="seg" role="group" aria-label="Detail"><button id="tr-focus" aria-pressed="${mode === "focus"}" title="The model's messages, its commands, memory summaries and run-manager events">Focus</button><button id="tr-full" aria-pressed="${mode === "full"}" title="Everything, including prompts, reasoning and command output">Full</button></div><div class="kindsel">${kinds.map(k => `<label><input type="checkbox" data-k="${k}" ${on.has(k) ? "checked" : ""}> ${KLAB[k]} (${c[k] || 0})</label>`).join("")}</div>
       <input type="search" id="tr-q" placeholder="Search the log" value="${esc(q)}" aria-label="Search the log"></div>
       <div class="trace">${evs.slice(0, limit).map(e => `<div class="ev k-${e.k}"><span class="sn">#${e._n}</span><span class="tm">${rel(e.t)}</span><span class="kd">${KLAB[e.k] || e.k}</span>${body(e)}</div>`).join("")}</div>
@@ -2858,7 +2899,7 @@ function viewAbout() {
     <details class="more-d"><summary>Same budget, not identical tools</summary><div class="prose small">
         <p>All runs get the same isolated environment (a "sandbox"), 8 CPU cores, 6 hours of working time and the same problem files. Internet use follows each problem's rules: reading the literature is allowed; looking up a known solution is forbidden and checked. The built-in web search differs between agent programs (for example, Grok Build runs with its server-side search off), so we claim the same computer and time budget, not an identical environment. Instructions to the agent: the problem statement, the source of the checking program, and the rules (work for the whole time budget, keep notes in progress.md, write a final report.md, cite sources, follow the problem's rules on internet use).</p></div></details>
     <details class="more-d"><summary>${st.public ? "What this site leaves out" : "What this preview leaves out"}</summary><div class="prose small">
-        <p>${st.public ? "Full step-by-step logs of OpenPhysics-Bench runs (apart from the sample runs shown here) are in a Hugging Face dataset, and the problem packages with their checking programs in a gated one (see the OpenPhysics-Bench repository). For Physics Commons problems attacked by agents this site shows the statement and a solution overview; checking program, answers and run logs are in a gated Hugging Face dataset for each problem." : ""} ${st.public ? "" : `The answers themselves, the checking program's messages for each run and the full step-by-step logs (except ${st.sample_traces.length} sample runs) are held back until the public release.`} The run that was thrown out is ${st.voided.map(x => `<code>${esc(x)}</code>`).join(", ")}: it handed work to helper agents running a stronger model.</p></div></details>
+        <p>${st.public ? (st.trace_base ? "Full step-by-step logs of OpenPhysics-Bench runs are in a public Hugging Face dataset (each run's page shows its log)," : "Full step-by-step logs of OpenPhysics-Bench runs (apart from the sample runs shown here) are in a Hugging Face dataset,") + " and the problem packages with their checking programs in a gated one (see the OpenPhysics-Bench repository). For Physics Commons problems attacked by agents this site shows the statement and a solution overview; checking program, answers and run logs are in a gated Hugging Face dataset for each problem." : ""} ${st.public ? "" : `The answers themselves, the checking program's messages for each run and the full step-by-step logs (except ${st.sample_traces.length} sample runs) are held back until the public release.`} The run that was thrown out is ${st.voided.map(x => `<code>${esc(x)}</code>`).join(", ")}: it handed work to helper agents running a stronger model.</p></div></details>
     </div>
     <div class="home-sec" id="news"><h2>News</h2><p class="small muted prose" style="margin:0">When each model's main-table runs finished, newest first.</p>${newsList(st.news)}</div>
     <div class="home-sec"><h2>Training-data notice</h2><p class="small muted prose">This benchmark's data should never be used to train AI models. The canary string below lets model builders find and remove it: <code>${esc(st.canary)}</code></p></div>
@@ -3010,6 +3051,5 @@ window.addEventListener("load", typeset);   // KaTeX scripts are deferred: types
 load().then(go).catch(e => { $app.innerHTML = `<p class="err">Could not load the data files (${esc(e.message)}). The page needs data/site.json, data/tasks.json and data/runs.json next to it.</p>`; });
 })();
 </script>
-
 </body>
 </html>

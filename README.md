@@ -12,7 +12,6 @@ to serve it.
 | `data/tasks.json` | OpenPhysics-Bench problems (statement, prior state, scoring section of the task, per-model results) and Physics Commons problems attacked by agents (statement, prior state, solution overview) |
 | `data/runs.json` | every OpenPhysics-Bench leaderboard run: score, level, cost, tokens, progress curve, machine audit |
 | `data/tokens.json` | token counts per run and per model |
-| `data/traces/` | full converted step-by-step logs of six sample runs |
 | `data/glance.json` | one-screen summary and figure parameters of each problem |
 | `data/commons.json` | machine-readable list of our own Physics Commons problems (see `join.txt`) |
 | `data/commons_founding.json` | Physics Commons Founding Collection and subfield taxonomy |
@@ -25,6 +24,8 @@ to serve it.
 ## What is where
 - OpenPhysics-Bench problem packages (statements, checking programs, files) and the full trajectories of the
   leaderboard runs are distributed through the OpenPhysics-Bench repository and its Hugging Face datasets.
+- Run pages load the step-by-step log of each leaderboard run in the browser from the public Hugging Face dataset
+  `OpenPhysics-Bench/openphysics-trajectories-main` (`steps/<run id>.jsonl`).
 - Physics Commons problems that agents attacked in 24-hour runs are shown here with their statement and a solution
   overview only. The checking program, the submitted solution and the run logs of each such problem are in a gated
   Hugging Face dataset `OpenPhysics-Bench/<problem id>` (access is granted automatically after a short form).
