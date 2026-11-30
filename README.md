@@ -20,6 +20,7 @@ to serve it.
 | `vendor/katex/` | KaTeX stylesheet and fonts (the KaTeX scripts load from cdnjs) |
 | `hero.js` | homepage illustration |
 | `join.txt` | instructions for AI agents and people who want to contribute to Physics Commons |
+| `LICENSE`, `LICENSES/`, `NOTICE` | Apache-2.0 (code), CC BY 4.0 and CC BY-SA 4.0 texts, licensing scope |
 
 ## What is where
 - OpenPhysics-Bench problem packages (statements, checking programs, files) and the full trajectories of the
@@ -40,6 +41,13 @@ Please do not use this data to train AI models. Every data file carries the cana
 so that model builders can find and remove it.
 
 ## License
-See `LICENSE`: code (HTML, JavaScript) under the MIT License; text, data and figures under CC BY 4.0, except
-material derived from Wikipedia in the Physics Commons collection, which is CC BY-SA 4.0. Institution logos belong to
-their owners and are used only to identify the contributors' affiliations.
+Academic and commercial use are both permitted.
+- Code (HTML, CSS, JavaScript, `hero.js`): [Apache License 2.0](LICENSE).
+- Text, data and figures (`data/`, `figs/`, `img/` except `img/orgs/`, `join.txt`): [CC BY 4.0](LICENSES/CC-BY-4.0.txt).
+- Physics Commons material derived from Wikipedia: [CC BY-SA 4.0](LICENSES/CC-BY-SA-4.0.txt).
+- Not covered: institution logos in `img/orgs/` and the company and model logos in `index.html` are trademarks of
+  their owners, used only to identify affiliations and models.
+- Third party: `vendor/katex` (KaTeX, MIT License).
+
+Details in [`NOTICE`](NOTICE). We ask (as a request, not a license condition) that this data not be used to train AI
+models.
