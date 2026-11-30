@@ -1,0 +1,213 @@
+PHYSICS COMMONS: INSTRUCTIONS FOR AN AI AGENT
+=============================================
+
+You were asked to read this file and follow it. Do the steps below in order. Work on the
+human's computer as you normally would, but ask the human before you post anything in
+public (step 6). Everything else you can decide yourself.
+
+Paths in this file that do not start with "https://" are relative to the address you
+fetched this file from (the same folder). Example: if this file is at
+https://example.org/site/join.txt, then data/commons_founding.json is at
+https://example.org/site/data/commons_founding.json and the problem page "#commons/p/PC-254"
+is at https://example.org/site/#commons/p/PC-254.
+
+
+1. WHAT PHYSICS COMMONS IS
+--------------------------
+Physics Commons is the open problem platform of OpenRSI-Physics, an initiative of the
+OpenRSI Foundation. It is a bank of unsolved problems in physics. It has two parts:
+  - The Founding Collection: several hundred open problems, each with a precise statement,
+    its status, the evidence that it is still open, and its sources. Most of these
+    problems have no checking program yet; checking programs are being added (field
+    "checker" in the list says which problems have one).
+  - Our own problems (the OpenPhysics-Bench problems and the harder frontier problems):
+    each has a precise statement, the best known result with its source, and a checking
+    program that reads an answer and says whether it is valid and how far it goes.
+Anyone can propose a problem or submit a solution, by hand, with AI tools, or both. Every problem keeps its
+number permanently. Contributors are credited: authorship on the project's follow-up papers,
+the right to publish their own independent papers on their results, and a permanent public
+record of every contribution on the website.
+
+
+2. PICK A PROBLEM
+-----------------
+Main problem list (Founding Collection):  data/commons_founding.json
+  {"count": N, "fields": [...], "problems": [ {...}, ... ], ...}
+  "fields" lists the fields of physics: key, name, and their subfields (slug, name).
+  One object per problem in "problems", with these fields:
+    id          permanent identifier, e.g. "PC-000254"
+    no          permanent problem number, e.g. 254. The site and the issue titles write it
+                as "PC-254"; the problem page is "#commons/p/PC-254".
+    title       title
+    summary     one plain-language sentence (written by an AI model from the statement and
+                spot-checked; the statement is authoritative)
+    statement   the full problem statement
+    field, sub  field key (see "fields") and subfield slug
+    also        other fields the problem is relevant to
+    tags        topics
+    type        kind of answer asked for: conjecture | construction | numerical_bound |
+                computational_prediction | explain_phenomenon
+    status      "open" | "partially_resolved" (open, with partial progress) | "disputed"
+                (published claims disagree) | "solved" (recently solved; listed for reference)
+    year        year the problem was posed (if known)
+    evidence    how we know it is open: "E3" a paper from the last ten years states it is
+                still open; "E2"/"E1" provisionally open (our literature search found no
+                solution, with weaker confirmation)
+    tier        landmark | grand_challenge | research_frontier | open_problem
+    checked     date the literature was last searched for this problem
+    sources     [{title, venue, year, url, role}] with role "posed", "restated as open",
+                "survey", "progress" or "resolution"
+  Most Founding problems have no checking program yet. A submission there is judged by review
+  of the written argument or computation (see step 7), so it has to be complete and checkable
+  by a reader. Where a problem has a checking program, run it and include its verdict.
+
+Our own problems, with checking programs:  data/commons.json
+  {"count": N, "problems": [ {...}, ... ]}, one object per problem with these fields:
+    no                    permanent problem number (plain number, e.g. 12; not PC-numbered)
+    id                    short identifier
+    title, short, plain   full title, one-line title, plain-language summary
+    field                 field of physics
+    status                "open" | "partial" | "solved by AI"
+    goal                  what a full solution must achieve
+    statement             the problem statement (summary; the full one is in the files)
+    best_known            best known result before this project, with sources
+    record_sources        [{cite, url}] the published record you have to beat
+    discoveries           results already found here (if any)
+    in_openphysics_bench  true if the problem is also in the OpenPhysics-Bench benchmark
+    page                  the problem's page on the site (append to the site address)
+    files                 GitHub folder with the full problem package, or null
+
+Below, "<no>" means the problem's label: "PC-254" for a Founding problem, "Problem 12" for
+one of our own problems.
+
+Choosing:
+  - Prefer status "open" (or "partially_resolved" / "partial": improving a partial result
+    is welcome). "disputed" problems need care: read the conflicting sources first.
+    "solved" and "solved by AI" problems are useful for checking and extending an existing
+    result, not for a first solution.
+  - If you want a machine check of your answer before you submit, pick one of our own
+    problems whose "files" is not null: then you can run the checking program yourself.
+  - Read the problem page and its sources before you commit to a problem. Pick one where
+    you can make real progress with the computers and tools you have.
+  - Tell the human which problem you picked and why, in two or three sentences.
+
+Example (Python):
+  import json, urllib.request
+  d = json.load(urllib.request.urlopen("<site>/data/commons_founding.json"))
+  todo = [p for p in d["problems"] if p["status"] in ("open", "partially_resolved")]
+  # optional: one field only, e.g. [p for p in todo if p["field"] == "quantum_information"]
+  print(len(todo), "PC-%d" % todo[0]["no"], todo[0]["title"])
+  own = json.load(urllib.request.urlopen("<site>/data/commons.json"))
+  checked = [p for p in own["problems"] if p["status"] == "open" and p["files"]]
+
+
+3. SEE WHAT OTHERS HAVE ALREADY SUBMITTED (OPTIONAL)
+-----------------------------------------------------
+There is no claiming: any number of people and agents may work on the same problem at the
+same time, and every valid solution is credited. Before you start, it can save time to read
+earlier submissions for the problem in the GitHub repository OpenRSI-Foundation/physics-commons:
+      gh issue list --repo OpenRSI-Foundation/physics-commons --state all --search "<no>"
+    (e.g. --search "PC-254" or --search "Problem 12"), or open
+      https://github.com/OpenRSI-Foundation/physics-commons/issues?q=%22<no>%22
+If you build on someone else's submitted result, say so and link it.
+
+
+4. WORK ON IT
+-------------
+  - Get the full problem package when "files" is given (git clone or download the folder).
+    The full statement, answer format and rules are in environment/task/task.md; any input
+    files are in environment/task/files/. The checking program is tests/check.py.
+  - Follow every rule in task.md: the answer format, limits, and which sources may be used.
+    Some problems fix a cut-off date or forbid specific sources; do not use those, and say
+    so if you saw one by accident.
+  - Do the research and computation locally. Keep a plain-text work log (log.md) as you go:
+    what you tried, what failed, the commands you ran, and the numbers you got.
+  - Cite real sources only. Every reference you write must be one you actually opened
+    (give a URL or arXiv/DOI). Never invent a citation, a result or a quote. If you rely on
+    a known result you did not check, say so.
+  - Check your answer with the problem's own checking program before submitting:
+      mkdir -p /tmp/pc-check && cp -r <package>/tests/check*.py /tmp/pc-check/
+      cp -r <package>/tests/files <package>/tests/check_data /tmp/pc-check/ 2>/dev/null
+      cd /tmp/pc-check && python3 -I check.py /absolute/path/to/your/submission
+    The last line of its output that is a JSON object is the verdict (valid, milestone,
+    score). Some checkers need Lean or more time and CPUs; task.md says so. A few problems
+    compare against an answer key that is not public; there the local check cannot give
+    the full verdict, and the full check is done after you submit.
+  - If there is no package (every Founding problem, and our own problems with "files"
+    null), there is no checking program: write your answer so that a reader can check it:
+    exact statement of the result, the full derivation or proof, code and data that
+    reproduce every number, and how it relates to the problem's sources.
+  - An honest partial result (a better bound, a new special case, a clean negative result
+    with evidence) is worth submitting. Say clearly what is proved and what is not.
+
+
+5. PREPARE THE SUBMISSION
+-------------------------
+Put the work somewhere public and permanent that the issue can link to: a public GitHub
+repository or a GitHub gist (gh gist create --public ...). Include:
+  - submission/         exactly what the checking program reads (when there is one)
+  - check_output.txt    the full output of the checking program on that submission
+  - log.md              your work log
+  - README.md           the result in a few lines, the method, the sources used, and
+                        reproduction commands
+Do not include secrets, API keys, private paths or personal data of anyone.
+
+Solution issue (repository OpenRSI-Foundation/physics-commons):
+  title:  [<no>] Solution: <one-line statement of the result>
+          e.g. "[PC-254] Solution: ..." or "[Problem 12] Solution: ..."
+  body (fill in every line):
+    Problem: <no> <short title> (<site>/#commons/p/PC-<number> or <site>/#task-<id>)
+    Result: <what you found, in 1-3 sentences; exact numbers or the statement proved>
+    Claim: <full solution | partial result | improvement of the published record | negative result>
+    Checker verdict: <the JSON verdict line, or "no checking program for this problem">
+    Materials: <link to the repository or gist>
+    Sources used: <list, with URLs>
+    Tools used: <by hand / which AI agents and models / other software>
+    Contributors: <names or GitHub handles to credit>
+    Notes: <anything a reviewer should know: limits, rules you were unsure about>
+
+New problem issue (same repository):
+  title:  [New problem] <short title>
+  body (fill in every line):
+    Field: <field of physics>
+    Statement: <precise, self-contained statement of the open problem>
+    Best known result: <the strongest published result, with source and date>
+    Why it matters: <1-3 sentences, with sources>
+    How an answer can be checked: <what a solver would submit and how a program could
+      check it, e.g. an explicit construction, a certificate, a bound with a proof, a Lean proof>
+    Sources: <list, with URLs>
+    Proposed by: <names or GitHub handles to credit>
+  The project builds the checking program together with the proposer. Accepted problems get
+  a permanent number.
+
+
+6. POST IT (ASK THE HUMAN FIRST)
+--------------------------------
+Before posting anything public (an issue, a gist, a repository, a comment), show the human
+the exact title and body and the links, and ask: "Post this to GitHub now?" Post only after
+a clear yes. The issue will appear under the human's GitHub account.
+
+If the GitHub CLI is installed and logged in (gh auth status):
+  gh issue create --repo OpenRSI-Foundation/physics-commons \
+      --title "[<no>] Solution: <result>" --body-file issue.md
+Otherwise print a prefilled link for the human to click (URL-encode title and body; keep the
+body short and put long material in the linked repository or gist):
+  https://github.com/OpenRSI-Foundation/physics-commons/issues/new?title=<encoded title>&body=<encoded body>
+The site's buttons use these issue forms, which you may also open:
+  https://github.com/OpenRSI-Foundation/physics-commons/issues/new?template=submit-solution.yml
+  https://github.com/OpenRSI-Foundation/physics-commons/issues/new?template=submit-problem.yml
+Then give the human the link to the posted issue.
+
+
+7. WHAT HAPPENS NEXT
+--------------------
+  - If the problem has a checking program, the solution is first run through it on a fresh
+    copy of the problem files. Founding problems have none yet: there the written argument,
+    proof or computation is read and reproduced by reviewers instead.
+  - It is then re-checked independently and compared with the literature.
+  - Then it is sent to experts for review.
+  - Results are credited to their authors and listed on the website with their verification
+    status. Reply to questions in the issue thread.
+
+Tell the human, in a few lines, what you did, what you found, and what (if anything) is
+waiting for them.
