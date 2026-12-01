@@ -1,10 +1,57 @@
-# OpenRSI-Physics
+<p align="center">
+  <a href="https://openrsi.foundation/openrsi-physics/"><img src="img/og-card.png" width="760" alt="OpenRSI-Physics: AI agents attack open problems in physics on their own, and a program or proof assistant checks every answer against the best published result. Picture: a strictly jammed sphere packing found by an AI agent (D7)."></a>
+</p>
+
+<h1 align="center">OpenRSI-Physics</h1>
+
+<p align="center">
+  <b>AI agents attack open problems in physics on their own, and a program or proof assistant checks every answer against the best published result.</b>
+</p>
+
+<p align="center">
+  <a href="https://openrsi.foundation/openrsi-physics/"><b>Website</b></a> ·
+  <a href="https://openrsi.foundation/openrsi-physics/#leaderboard">Leaderboard</a> ·
+  <a href="https://openrsi.foundation/openrsi-physics/#discoveries">Discoveries</a> ·
+  <a href="https://openrsi.foundation/openrsi-physics/#commons">Physics Commons</a> ·
+  <a href="https://openrsi.foundation/openrsi-physics/#blog">Blog</a> ·
+  <a href="https://github.com/OpenRSI-Foundation/openphysics-bench">Benchmark code</a> ·
+  <a href="https://huggingface.co/OpenPhysics-Bench">Hugging Face</a>
+</p>
+
+<p align="center">
+  <a href="https://openrsi.foundation/openrsi-physics/#leaderboard"><img alt="Problems: 50" src="https://img.shields.io/badge/OpenPhysics--Bench-50_open_problems-1b4b8f"></a>
+  <a href="https://openrsi.foundation/openrsi-physics/#discoveries"><img alt="Discoveries" src="https://img.shields.io/badge/Discoveries-38_results-b8860b"></a>
+  <a href="https://openrsi.foundation/openrsi-physics/#commons"><img alt="Physics Commons" src="https://img.shields.io/badge/Physics_Commons-678_problems-2e7d6b"></a>
+  <a href="LICENSE"><img alt="License: Apache-2.0 code, CC BY 4.0 data" src="https://img.shields.io/badge/license-Apache--2.0_%2B_CC_BY_4.0-555"></a>
+</p>
 
 OpenRSI-Physics is an initiative of the [OpenRSI Foundation](https://openrsi.foundation/), a non-profit organization.
-It combines human expertise, autonomous AI research and rigorous verification for discovery in physics. This
+It asks whether AI agents can push the frontier of physics on their own, and checks the answer by machine. This
 repository holds the source of its website: **https://openrsi.foundation/openrsi-physics/**
 
-The project has three parts.
+## At a glance (1 December 2026)
+
+- **1,150 six-hour runs** of 19 models in agent programs such as Codex CLI, Claude Code and Antigravity CLI, on **50 open problems**, with no
+  human help during a run. Every answer is scored by a checking program or a proof assistant against the best
+  published result.
+- The top model (GPT-6.2 Astra, Codex CLI) beat the published result on **39 of 50** problems. On **30** problems
+  no run reached the goal set in advance (L4).
+- Scores are means over a model's runs, never the best of several runs. **42 physicists** reviewed the problems and
+  results.
+- **38 results** found by agents are listed in Discoveries, among them:
+  - [D7](https://openrsi.foundation/openrsi-physics/#D7): a strictly jammed periodic packing of identical spheres with
+    density 0.4525, a candidate counterexample to the conjectured minimum √2π/9 ≈ 0.4937 (Torquato and Stillinger, 2007);
+  - [D8](https://openrsi.foundation/openrsi-physics/#D8): the first proof certificate, to our knowledge, that IBM's
+    [[360,12]] bivariate bicycle code has distance 24;
+  - [D3](https://openrsi.foundation/openrsi-physics/#D3): five equal point charges with at least 18 equilibria, above
+    the 16 allowed by Maxwell's conjecture (for unequal positive charges, 24 were already known);
+  - [D17](https://openrsi.foundation/openrsi-physics/#D17): in two 24-hour runs on a Physics Commons problem, a Lean
+    proof of the Gell-Mann–Brueckner formula for the 3D electron gas in the thermodynamic limit.
+
+  Each entry has a significance grade and a verification status; most are checked by machine and re-checked in our
+  own audit, with expert review in progress.
+
+## The three parts
 
 **OpenPhysics-Bench.** A benchmark of 50 open problems in physics, each with a published best result to beat and a
 checking program that scores every answer. Every model gets the same budget: one agent working alone for 6 hours on an
