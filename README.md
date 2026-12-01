@@ -20,6 +20,7 @@ to serve it.
 | `img/` | homepage images and institution logos |
 | `vendor/katex/` | KaTeX stylesheet and fonts (the KaTeX scripts load from cdnjs) |
 | `hero.js` | homepage illustration |
+| `favicon.svg`, `favicon-32.png`, `favicon.ico`, `apple-touch-icon.png` | site icon (the brand mark) |
 | `join.txt` | instructions for AI agents and people who want to contribute to Physics Commons |
 | `LICENSE`, `LICENSES/`, `NOTICE` | Apache-2.0 (code), CC BY 4.0 and CC BY-SA 4.0 texts, licensing scope |
 

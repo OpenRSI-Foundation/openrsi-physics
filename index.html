@@ -3,9 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 </head>
 <body>
 <title>OpenRSI-Physics</title>
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -784,10 +790,17 @@ svg.hfig { width: 100%; height: auto; display: block; align-self: center; overfl
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .mq-l img { filter: grayscale(1) invert(1) opacity(0.7) }
   :root:not([data-theme="light"]) .mq-l li:hover { background: #f4f5f7 } :root:not([data-theme="light"]) .mq-l li:hover img { filter: none } :root:not([data-theme="light"]) .mq-l li:hover .wm { color: #16191f } }
 :root[data-theme="dark"] .mq-l img { filter: grayscale(1) invert(1) opacity(0.7) }
+/* 2026-12-01 terms: second row (developers of the evaluated models), scrolling the opposite way; marks reuse the #lg-* symbols */
+.inst-co { margin-top: 6px }
+.mq-rev .mq-t { animation-direction: reverse }
+.mq-l svg.co { display: block; width: 28px; height: 28px; flex: none; color: #16191f; filter: grayscale(1) opacity(0.62); transition: filter 0.2s }
+.mq-l li:hover svg.co { filter: none }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .mq-l svg.co { filter: grayscale(1) invert(1) opacity(0.7) } :root:not([data-theme="light"]) .mq-l li:hover svg.co { filter: none } }
+:root[data-theme="dark"] .mq-l svg.co { filter: grayscale(1) invert(1) opacity(0.7) } :root[data-theme="dark"] .mq-l li:hover svg.co { filter: none }
 :root[data-theme="dark"] .mq-l li:hover { background: #f4f5f7 } :root[data-theme="dark"] .mq-l li:hover img { filter: none }
 @media (prefers-reduced-motion: reduce) {
   .mq { -webkit-mask-image: none; mask-image: none }
-  .mq-t { animation: none; width: auto }
+  .mq-t { animation: none; width: auto } .mq-co li.dup { display: none }
   .mq-l { flex-wrap: wrap; justify-content: center; row-gap: 4px; flex: 1 1 auto } .mq-l[aria-hidden="true"] { display: none } .mq-l li::before { display: none }
 }
 .dlist.bt .sep { color: var(--muted) }
@@ -819,6 +832,17 @@ svg.hfig { width: 100%; height: auto; display: block; align-self: center; overfl
 .ap-copy:hover { filter: brightness(1.12) } .ap-copy.ok { background: var(--ok) }
 .ap-note a.nw { white-space: nowrap }
 .ap-note { margin: 0; font: 400 var(--s-sm)/1.5 var(--f-sans); color: var(--muted) }
+/* 2026-12-01 terms: Contributor Terms page (#terms), same measure and type as the Method page */
+.ap-terms { margin: 0; font: 400 var(--s-xs)/1.5 var(--f-sans); color: var(--muted) }
+footer a { color: inherit }
+.terms { display: grid; gap: 22px; max-width: 68ch }
+.terms .t-upd { margin: 6px 0 0; font: 400 var(--s-sm)/1.5 var(--f-sans); color: var(--muted) }
+.terms ol.t-sec { list-style: none; margin: 0; padding: 0; display: grid; gap: 20px; counter-reset: tsec }
+.terms ol.t-sec > li { counter-increment: tsec; display: grid; gap: 6px }
+.terms ol.t-sec h2 { font-size: var(--s-lg) }
+.terms ol.t-sec h2::before { content: counter(tsec) ". " }
+.terms ul { margin: 0; padding-left: 1.2em; display: grid; gap: 5px; list-style: disc }
+.terms li li { overflow-wrap: anywhere }
 .aprompt.compact .ap-box { padding: 10px 10px 10px 14px } .aprompt.compact .ap-line { font-size: var(--s-sm) } .aprompt.compact .ap-copy { padding: 9px 12px }
 .rules3.r2 { grid-template-columns: repeat(2, minmax(0, 1fr)) }
 .rules3.r2 > div > b { font: 600 var(--s-lg)/1.3 var(--f-text) }
@@ -1087,6 +1111,7 @@ ol.rb-steps p, .rb ul { margin: 0; max-width: 75ch }
   <div class="wrap">
     <div>OpenRSI-Physics · an OpenRSI Foundation initiative<span id="foot-label"></span>. Every score comes from running the problem's official checking program on a fresh copy of the model's final answer.</div>
     <div>This benchmark's data should never be used to train AI models. <span id="canary-foot"></span> Data snapshot: <span id="snap2">–</span>.</div>
+    <div><a href="#terms">Terms</a></div>
   </div>
 </footer>
 
@@ -2768,7 +2793,7 @@ const apBox = what => `<div class="ap-box"><code class="ap-line">${esc(agentLine
 const AP_NOTE = `<p class="ap-note">Paste the line into Claude Code, Codex, Cursor, Gemini CLI or any agent that can run a shell. The agent prepares the submission and posts it to GitHub only after you confirm. <a class="nw" href="join.txt" target="_blank" rel="noopener">Open join.txt</a></p>`;
 /* cards: [title, description, agent request, hand-submission URL] */
 function agentCards(cards) {
-  return `<div class="aprompt"><div class="apair">${cards.map(([t, d, what, hand]) => `<div class="apcard"><b>${esc(t)}</b>${d ? `<span class="apd">${d}</span>` : ""}${apBox(what)}<span class="byhand">or <a href="${esc(hand)}" target="_blank" rel="noopener">submit by hand (GitHub form)</a></span></div>`).join("")}</div>${AP_NOTE}</div>`;
+  return `<div class="aprompt"><div class="apair">${cards.map(([t, d, what, hand]) => `<div class="apcard"><b>${esc(t)}</b>${d ? `<span class="apd">${d}</span>` : ""}${apBox(what)}<span class="byhand">or <a href="${esc(hand)}" target="_blank" rel="noopener">submit by hand (GitHub form)</a></span></div>`).join("")}</div>${AP_NOTE}<p class="ap-terms">By submitting you agree to the <a href="#terms">Contributor Terms</a>.</p></div>`;
 }
 const CARD_SUBMIT = d => ["Submit a problem", d, "submit a new open problem to Physics Commons", COMMONS_NEW + "submit-problem.yml"];
 const CARD_SOLVE = d => ["Solve a problem", d, "pick and solve a Physics Commons problem", COMMONS_NEW + "submit-solution.yml"];
@@ -2870,8 +2895,8 @@ function viewHome() {
     </div>
     <div class="home-sec">
       <div class="lb-head"><h2>Breakthroughs</h2><a href="#discoveries">All results →</a></div>
-      <p class="small muted prose" style="margin:0">Results that settle an open problem or clearly beat the best known bound. Each still awaits expert review.</p>
-      <div class="dlist bt">${bt.map(e => `<a href="#${e.did}"><span class="did">${esc(e.did)}</span><span class="dt"><span>${mx(e.plain || e.title)}</span><span class="small muted dmeta"><span>${esc([discField(e), e.source].filter(Boolean).join(" · "))}</span>${e.open_since ? `<span class="sep"> · </span>${openTxt(e)}` : ""}</span></span>${vsBadge(e.status, e.status_note)}</a>`).join("")}</div>
+      <p class="small muted prose" style="margin:0">Results that settle an open problem or clearly beat the best known bound.</p>
+      <div class="dlist bt">${bt.map(e => `<a href="#${e.did}"><span class="did">${esc(e.did)}</span><span class="dt"><span>${mx(e.plain || e.title)}</span><span class="small muted dmeta"><span>${esc([discField(e), e.source].filter(Boolean).join(" · "))}</span>${e.open_since ? `<span class="sep"> · </span>${openTxt(e)}` : ""}</span></span>${e.status === "AI-audited" ? "" : vsBadge(e.status, e.status_note)}</a>`).join("")}</div>
     </div>
     <div class="home-sec hcontrib" id="contribute">
       <h2>Contribute to Physics Commons</h2>
@@ -3144,6 +3169,50 @@ function viewAbout() {
   </section>`;
 }
 
+/* 2026-12-01 terms: Contributor Terms for Physics Commons (user decisions 12-01; structure after agents-last-exam.org/terms).
+   Licenses as stated in the physics-commons repo (LICENSE, CONTRIBUTING.md) and this site's NOTICE. Privacy line checked:
+   index.html and hero.js set no cookies, use no browser storage and load no analytics. */
+const COMMONS_REPO = "https://github.com/OpenRSI-Foundation/physics-commons";
+function viewTerms() {
+  const sec = (t, items) => `<li><h2>${t}</h2><ul>${items.map(x => `<li>${x}</li>`).join("")}</ul></li>`;
+  return `<section class="view"><div class="terms">
+    <div><h1>Contributor Terms</h1><p class="t-upd">Last updated: 1 December 2026</p></div>
+    <p class="prose" style="margin:0">These terms apply to contributions to Physics Commons, the open problem bank of OpenRSI-Physics. Physics Commons is run by OpenRSI Foundation, a non-profit organization.</p>
+    <ol class="t-sec">
+    ${sec("Scope", [
+      "These terms cover problems and solutions submitted to Physics Commons, including submissions prepared with the help of an AI agent.",
+      "By submitting a problem or a solution, through this site, the GitHub issue forms or an agent following <a href=\"join.txt\">join.txt</a>, you agree to these terms.",
+      "When these terms change, the new version applies to submissions made after the change."])}
+    ${sec("Eligibility", [
+      "You must be at least 18 years old to submit.",
+      "If an AI agent prepared a submission, the person who posts it is responsible for its content."])}
+    ${sec("Review and selection", [
+      "The project team and expert reviewers decide whether a submission is included, which significance grade it receives and its verification status.",
+      "These decisions are final."])}
+    ${sec("Credit and authorship", [
+      "Accepted problems and solutions are credited to their authors on this site.",
+      "Effective contributors are offered authorship on the project's follow-up papers.",
+      "Authorship is optional: you may choose an acknowledgment instead.",
+      "Contributors are notified before a paper that includes their contribution is submitted."])}
+    ${sec("License", [
+      `Text and data you submit (problem statements, solutions, write-ups) are published under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Code contributed to the Physics Commons repository, such as checking programs, is under the <a href="https://www.apache.org/licenses/LICENSE-2.0" target="_blank" rel="noopener">Apache License 2.0</a>; code you only link to keeps its own license. Material derived from Wikipedia is under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>. See the <a href="${COMMONS_REPO}/blob/main/LICENSE" target="_blank" rel="noopener">repository license</a>.`,
+      "You also grant OpenRSI Foundation a non-exclusive, worldwide, royalty-free, perpetual license to use, modify and redistribute your submission.",
+      "We may adapt its format and add checking programs, while keeping your core target (the question posed or the result claimed) unchanged."])}
+    ${sec("Submission warranties", [
+      "By submitting you confirm that the work is your own, or that other people's work in it is properly attributed.",
+      "You have the right to share it, and sharing it does not breach any employment, confidentiality or other obligation you have.",
+      "It contains no export-controlled or classified material.",
+      "Submissions are public as soon as they are posted. If you submit an unpublished result, you accept the consequences of making it public."])}
+    ${sec("Disclaimer", [
+      "This site, its problems, checking programs and results are provided \"as is\", without warranty of any kind.",
+      "OpenRSI Foundation is not liable for any loss or damage arising from the use of this site or from submitting to it.",
+      "These terms may be updated. Changes are posted on this page with a new date."])}
+    ${sec("Privacy", [
+      "This site sets no cookies, runs no analytics and collects no personal data itself; submissions are made through GitHub and are public under GitHub's terms."])}
+    ${sec("Questions", [
+      `Please ask in the <a href="${COMMONS_REPO}/issues" target="_blank" rel="noopener">issues of the Physics Commons repository</a> on GitHub.`])}
+    </ol></div></section>`;
+}
 function notFound() { return `<section class="view"><h1>Not found</h1><p>This page does not exist. <a href="#home">Back to the home page</a>.</p></section>`; }
 
 /* ---------------- hash navigation ---------------- */
@@ -3171,7 +3240,14 @@ const INST_ALIAS = { "UCSD": "University of California San Diego", "Stanford": "
   "HKU": "The University of Hong Kong", "CUHK": "The Chinese University of Hong Kong", "HKUST": "The Hong Kong University of Science and Technology", "UC Berkeley": "University of California, Berkeley",
   "Princeton University and Flatiron Institute": ["Princeton University", "Flatiron Institute"] };
 const INST_SKIP = new Set(["", "Independent researcher"]);
-const INST_LOGO = /*INST_LOGO*/{"Johns Hopkins University":["jhu.png",22,0],"University of California San Diego":["ucsd.png",22,0],"Stanford University":["stanford.png",25,0],"University of Washington":["uw.png",38,0],"Cornell University":["cornell.png",22,0],"The University of Hong Kong":["hku.png",38,0],"University of California, Berkeley":["berkeley.png",33,0],"University of Warwick":["warwick.png",34,0],"Jagiellonian University":["jagiellonian.png",34,1],"University of Gdańsk":["gdansk.png",34,0],"University College London":["ucl.png",34,0],"IISER Thiruvananthapuram":["iisertvm.png",34,1],"University of Hyderabad":["uohyd.png",38,0],"Stockholm University":["su.png",34,1],"University of Virginia":["uva.png",34,0],"Princeton University":["princeton.png",34,0],"Flatiron Institute":["flatiron.png",23,0],"Stony Brook University":["stonybrook.png",38,0],"Duke University":["duke.png",34,0],"The University of Tokyo":["utokyo.png",29,0],"Tampere University":["tampere.png",38,0],"IIT Ropar":["iitrpr.png",34,1],"University of Texas at Austin":["utaustin.png",34,0],"University of Alabama":["ua.png",31,0],"Universidad Adolfo Ibáñez":["uai.png",26,0],"Ansys (Synopsys)":["ansys.png",34,0],"ICTP-SISSA Trieste":["ictp.png",34,1],"University of Pittsburgh":["pitt.png",34,0],"University of Toronto":["utoronto.png",38,0],"Lehigh University":["lehigh.png",34,1],"University of Maryland":["umd.png",23,0],"University of Chicago":["uchicago.png",29,0]}/*INST_LOGO_END*/;
+const INST_LOGO = /*INST_LOGO*/{"Johns Hopkins University":["jhu.png",22,0],"University of California San Diego":["ucsd.png",22,0],"Stanford University":["stanford.png",25,0],"University of Washington":["uw.png",38,0],"Cornell University":["cornell.png",22,0],"The University of Hong Kong":["hku.png",38,0],"University of California, Berkeley":["berkeley.png",33,0],"University of Warwick":["warwick.png",34,0],"Jagiellonian University":["jagiellonian.png",34,1],"University of Gdańsk":["gdansk.png",34,0],"University College London":["ucl.png",34,0],"IISER Thiruvananthapuram":["iisertvm.png",34,1],"University of Hyderabad":["uohyd.png",38,0],"Stockholm University":["su.png",34,1],"University of Virginia":["uva.png",34,0],"Princeton University":["princeton.png",34,0],"Flatiron Institute":["flatiron.png",23,0],"Stony Brook University":["stonybrook.png",38,0],"Duke University":["duke.png",34,0],"The University of Tokyo":["utokyo.png",29,0],"Tampere University":["tampere.png",38,0],"IIT Ropar":["iitrpr.png",34,1],"University of Texas at Austin":["utaustin.png",34,0],"University of Alabama":["ua.png",31,0],"Universidad Adolfo Ibáñez":["uai.png",26,0],"Ansys (Synopsys)":["ansys.png",34,0],"ICTP-SISSA Trieste":["ictp.png",34,1],"University of Pittsburgh":["pitt.png",34,0],"University of Toronto":["utoronto.png",38,0],"Lehigh University":["lehigh.png",34,1],"University of Maryland":["umd.png",23,0],"University of Chicago":["uchicago.png",29,0],"The Chinese University of Hong Kong":["cuhk.png",38,0],"The Hong Kong University of Science and Technology":["hkust.png",38,0],"Technion – Israel Institute of Technology":["technion.png",34,0]}/*INST_LOGO_END*/;
+/* 2026-12-01 terms: short names for text entries and for the onerror fallback (a missing logo file never shows a broken icon). */
+const INST_SHORT = { "The Chinese University of Hong Kong": "CUHK", "The Hong Kong University of Science and Technology": "HKUST", "Technion – Israel Institute of Technology": "Technion",
+  "University of California San Diego": "UC San Diego", "University of California, Berkeley": "UC Berkeley", "University College London": "UCL", "ICTP-SISSA Trieste": "ICTP" };
+const instShort = n => INST_SHORT[n] || n;
+window.instImgFail = function (img) { const li = img.closest("li"); if (!li) return;
+  if (li.querySelector(".wm")) { img.remove(); return; }
+  const s = document.createElement("span"); s.className = "wm"; s.textContent = img.dataset.s || li.title; img.replaceWith(s); };   // global: called from inline onerror attributes (the main script is block-scoped)
 function homeInstitutions() {
   const seen = new Set(), out = [];
   [CORE_TEAM, ADVISORY, PROBLEM_AUTHORS, REVIEWERS].forEach(arr => arr.forEach(p => {
@@ -3183,13 +3259,25 @@ function homeInstitutions() {
 function instStrip() {
   const ns = homeInstitutions();
   const item = n => { const L = INST_LOGO[n];
-    if (!L) return `<li title="${esc(n)}"><span class="wm">${esc(n)}</span></li>`;
-    const img = `<img src="img/orgs/${L[0]}" alt="${esc(n)}" style="--h:${L[1]}px" height="${L[1]}" decoding="async">`;
+    if (!L) return `<li title="${esc(n)}"><span class="wm">${esc(instShort(n))}</span></li>`;
+    const img = `<img src="img/orgs/${L[0]}" alt="${esc(n)}" data-s="${esc(instShort(n))}" style="--h:${L[1]}px" height="${L[1]}" decoding="async" onerror="instImgFail(this)">`;
     return `<li title="${esc(n)}">${img}${L[2] ? `<span class="wm" aria-hidden="true">${esc(n)}</span>` : ""}</li>`; };   // emblem-only logos carry the name as text
   const list = ns.map(item).join("");
   return `<div class="inst" role="region" aria-labelledby="inst-cap"><p class="inst-cap" id="inst-cap" title="Affiliations of our team members, advisors, problem authors and reviewers">Researchers from ${ns.length} institutions</p>
-    <div class="mq" style="--mq-dur:${(ns.length * 3.2).toFixed(0)}s"><div class="mq-t"><ul class="mq-l">${list}</ul><ul class="mq-l" aria-hidden="true">${list.replace(/ alt="[^"]*"/g, ' alt=""')}</ul></div></div></div>`;
+    <div class="mq" style="--mq-dur:${(ns.length * 3.2).toFixed(0)}s"><div class="mq-t"><ul class="mq-l">${list}</ul><ul class="mq-l" aria-hidden="true">${list.replace(/ alt="[^"]*"/g, ' alt=""')}</ul></div></div></div>${coStrip()}`;
 }
+/* 2026-12-01 terms (user): a second row with the US developers of models evaluated on the benchmark, scrolling the other way.
+   Marks are the same #lg-* symbols as the Acknowledgements on the About page, always with the company name as text (no image
+   file, so nothing can fail to load). The caption says only that their models are evaluated; it implies no endorsement. */
+const CO_ROW = [["Google", "gemini", "Gemini"], ["NVIDIA", "nvidia", "Nemotron"], ["OpenAI", "openai", "GPT"], ["Anthropic", "claude", "Claude"], ["xAI", "grok", "Grok"]];
+function coStrip() {
+  const one = dup => CO_ROW.map(([n, k, m]) => `<li${dup ? ' class="dup" aria-hidden="true"' : ""} title="${esc(n)}: ${esc(m)} models evaluated"><svg class="co" aria-hidden="true" focusable="false"><use href="#lg-${k}"/></svg><span class="wm">${esc(n)}</span></li>`).join("");
+  const list = one(0) + one(1) + one(1);   // three copies per half so the loop is wider than a desktop viewport
+  return `<div class="inst inst-co" role="region" aria-labelledby="co-cap"><p class="inst-cap" id="co-cap">Model access and support<span>Marks identify model developers; no endorsement implied.</span></p>
+    <div class="mq mq-rev" style="--mq-dur:${(CO_ROW.length * 3 * 3.2).toFixed(0)}s"><div class="mq-t"><ul class="mq-l mq-co" aria-label="${CO_ROW.map(c => c[0]).join(", ")}">${list}</ul><ul class="mq-l" aria-hidden="true">${list}</ul></div></div></div>`;
+}
+/* 2026-12-01 (user): review sponsor; kept out of the arrays that feed the homepage institution strip */
+const REVIEW_SPONSOR = [["Liheng Lai", "AfterQuery"], ["Anthony Qin", "AfterQuery"], ["Yifan Wang", "AfterQuery"], ["Ted Rothschild", "AfterQuery"], ["Anwesha Mishra", "AfterQuery"]];
 const ACK = [["Google DeepMind", "gemini"], ["NVIDIA", "nvidia"], ["Moonshot AI (Kimi)", "kimi"], ["MiniMax", "minimax"], ["Tencent", "hunyuan"]];
 function viewContributors() {
   const li = ([n, a]) => `<li><b>${esc(n)}</b>${a ? `<span>${esc(a)}</span>` : ""}</li>`;
@@ -3200,6 +3288,7 @@ function viewContributors() {
     ${sec("Problem authors", "People who proposed or recommended a specific problem, with the problems they contributed.", pa)}
     ${sec("Expert reviewers", "Researchers who review a problem's statement, record and scoring in their field, and for many problems the agents' results. Listed by review workload.", REVIEWERS.map(li).join(""))}
     ${sec("Advisory committee", "Advice on direction, and experts who answered our questions about specific results with concrete guidance.", ADVISORY.map(li).join(""))}
+    ${sec("Review sponsor", "AfterQuery sponsored the expert review of dozens of problems.", REVIEW_SPONSOR.map(li).join(""))}
     <div class="home-sec"><h2>Acknowledgements</h2><p class="small muted prose" style="margin:0">We thank the following organizations for model access and support.</p>
       <div class="acks">${ACK.map(([n, k]) => `<span><svg role="img" aria-label="${esc(n)}"><use href="#lg-${k}"/></svg>${esc(n)}</span>`).join("")}</div></div>
   </section>`;
@@ -3367,6 +3456,7 @@ function go() {
   else if (h === "publications") html = viewPublications();
   else if (h === "blog" || h.startsWith("blog/")) { html = viewBlog(h.slice(5)); v = "blog"; }
   else if (h === "about" || h === "contributors") { html = viewAboutPage(); v = "about"; }
+  else if (h === "terms") html = viewTerms();
   else html = notFound();
   if (sub) html = html.replace(/<section class="view[^"]*">/, m => m + benchNav(sub));
   $app.innerHTML = html; hydrateFigs(); typeset();
