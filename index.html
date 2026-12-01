@@ -6,9 +6,25 @@
 <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<!--OG 2026-12-01 rv: title and social cards; sync_public.sh moves this block into <head> of the public page-->
+<title>OpenRSI-Physics</title>
+<meta name="description" content="An open initiative that combines human expertise, autonomous AI research and rigorous verification for discovery in physics: OpenPhysics-Bench, Discoveries and Physics Commons.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OpenRSI-Physics">
+<meta property="og:title" content="OpenRSI-Physics">
+<meta property="og:description" content="An open initiative that combines human expertise, autonomous AI research and rigorous verification for discovery in physics.">
+<meta property="og:url" content="https://openrsi.foundation/openrsi-physics/">
+<meta property="og:image" content="https://openrsi.foundation/openrsi-physics/img/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="OpenRSI-Physics: open problems in physics, AI agents and verified results. Render of a strictly jammed sphere packing found by an AI agent.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="OpenRSI-Physics">
+<meta name="twitter:description" content="An open initiative that combines human expertise, autonomous AI research and rigorous verification for discovery in physics.">
+<meta name="twitter:image" content="https://openrsi.foundation/openrsi-physics/img/og-card.png">
+<!--/OG-->
 </head>
 <body>
-<title>OpenRSI-Physics</title>
 <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -792,6 +808,17 @@ svg.hfig { width: 100%; height: auto; display: block; align-self: center; overfl
 :root[data-theme="dark"] .mq-l img { filter: grayscale(1) invert(1) opacity(0.7) }
 /* 2026-12-01 terms: second row (developers of the evaluated models), scrolling the opposite way; marks reuse the #lg-* symbols */
 .inst-co { margin-top: 6px }
+/* 2026-12-01 rv: verification facts under the claim, evidence buttons */
+.dfacts { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin: 10px 0 0 }
+.dfacts-h { font: 600 var(--s-xs)/1.3 var(--f-sans); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin-right: 2px }
+.dfact { display: inline-block; padding: 1px 8px; border: 1px solid var(--hair); border-radius: 999px; font: 500 var(--s-xs)/1.5 var(--f-sans); color: var(--ink); background: var(--tint) }
+.dfact.pend { color: var(--muted); background: transparent; border-style: dashed }
+.dfact.neg { color: var(--bad); border-color: currentColor; background: transparent }
+.hflinks { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 4px }
+.hfbtn { display: inline-block; padding: 3px 10px; border: 1px solid var(--accent); border-radius: 4px; font: 600 var(--s-sm)/1.5 var(--f-sans); text-decoration: none }
+.hfbtn:hover { background: var(--accent-tint) }
+.lb-scoring { margin: 6px 0 10px; font-size: var(--s-sm); color: var(--muted); max-width: 70rem }
+.lb-scoring b { color: var(--ink); font-weight: 600 }
 .mq-rev .mq-t { animation-direction: reverse }
 .mq-l svg.co { display: block; width: 28px; height: 28px; flex: none; color: #16191f; filter: grayscale(1) opacity(0.62); transition: filter 0.2s }
 .mq-l li:hover svg.co { filter: none }
@@ -1099,7 +1126,7 @@ ol.rb-steps p, .rb ul { margin: 0; max-width: 75ch }
       <a href="#blog" data-v="blog">Blog</a>
       <a href="#about" data-v="about">About</a>
     </nav>
-    <span class="bar-ext"><a href="https://github.com/OpenRSI-Foundation" target="_blank" rel="noopener" aria-label="OpenRSI Foundation on GitHub" title="OpenRSI Foundation on GitHub"><svg aria-hidden="true" focusable="false"><use href="#ic-gh"/></svg><span class="bx-t">GitHub</span></a><a href="https://huggingface.co/OpenPhysics-Bench" target="_blank" rel="noopener" aria-label="OpenPhysics-Bench on Hugging Face" title="OpenPhysics-Bench on Hugging Face"><svg aria-hidden="true" focusable="false"><use href="#ic-hf"/></svg><span class="bx-t">Hugging Face</span></a></span>
+    <span class="bar-ext"><a href="https://github.com/OpenRSI-Foundation/openrsi-physics" target="_blank" rel="noopener" aria-label="OpenRSI-Physics on GitHub" title="OpenRSI-Physics on GitHub"><svg aria-hidden="true" focusable="false"><use href="#ic-gh"/></svg><span class="bx-t">GitHub</span></a><a href="https://huggingface.co/OpenPhysics-Bench" target="_blank" rel="noopener" aria-label="OpenPhysics-Bench on Hugging Face" title="OpenPhysics-Bench on Hugging Face"><svg aria-hidden="true" focusable="false"><use href="#ic-hf"/></svg><span class="bx-t">Hugging Face</span></a></span>
     <span class="snap-tag" id="snap"></span>
   </div>
 </header>
@@ -1120,6 +1147,7 @@ ol.rb-steps p, .rb ul { margin: 0; max-width: 75ch }
 "use strict";
 const S = { site: null, tasks: null, runs: null, traces: {}, lbSet: "full", lbDom: "", lbView: "table", logBy: "model", logKey: "", logReturn: "#traces", taskFilter: { dom: "", set: "", q: "" }, taskView: "gallery", glance: null };
 const $app = document.getElementById("app");
+const EARLY_ROUTE = () => { const h = (location.hash || "#home").slice(1); return h === "home" || h === "" ? "home" : h === "terms" ? "terms" : ""; };   // routes that render without runs.json
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const fmt1 = x => x == null ? "–" : Number(x).toFixed(1);
 const msCount = x => x == null ? "–" : (Number.isInteger(x) ? String(x) : x.toFixed(1));   // 2026-11-28: run-averaged counts
@@ -1163,9 +1191,16 @@ const paras = src => String(src || "").split(/\n\n+/).map(p => `<p>${md(p)}</p>`
 
 async function load() {
   const get = async f => { const r = await fetch(f); if (!r.ok) throw new Error(f + " " + r.status); return r.json(); };
-  [S.site, S.tasks, S.runs] = await Promise.all([get("data/site.json"), get("data/tasks.json"), get("data/runs.json")]);
-  try { S.glance = await get("data/glance.json"); } catch (e) { S.glance = {}; }
-  try { S.tokens = await get("data/tokens.json"); } catch (e) { S.tokens = null; }
+  /* 2026-12-01 rv (user): first paint. site/tasks/glance (about 1.1 MB) come first and the homepage renders from them;
+     runs.json (1.7 MB) and tokens.json load afterwards (in parallel from the start when the first page needs them).
+     go() shows "Loading" and waits for S.runsP on every route except the homepage and the Terms page. */
+  const opt = f => get(f).catch(() => null);
+  const early = EARLY_ROUTE(), later = () => Promise.all([get("data/runs.json"), opt("data/tokens.json")]);
+  const pLater = early ? null : later();
+  [S.site, S.tasks, S.glance] = await Promise.all([get("data/site.json"), get("data/tasks.json"), opt("data/glance.json")]);
+  S.glance = S.glance || {};
+  S.runsP = (pLater || new Promise(r => setTimeout(r, 0)).then(later)).then(([r, t]) => { S.runs = r; S.tokens = t; });
+  S.runsP.catch(e => { if (!S.runs && !EARLY_ROUTE()) $app.innerHTML = `<p class="err">Could not load the data files (${esc(e.message)}). The page needs data/runs.json next to it.</p>`; });
   setTimeout(() => FIG_IDS.forEach(id => loadFig(id)), 0);   // prefetch hand-drawn figures so later pages render them directly
   const lab = !S.site.public && S.site.label ? S.site.label : "";   // only the private build's data carries a label
   if (lab) document.getElementById("snap").textContent = lab + " · " + S.site.generated.slice(0, 10);   // public build: the snapshot date is in the footer
@@ -1279,6 +1314,7 @@ function viewLeaderboard() {
         <div class="seg" role="group" aria-label="View"><button id="lb-table" aria-pressed="${S.lbView !== "pareto"}">Table</button><button id="lb-pareto" aria-pressed="${S.lbView === "pareto"}" title="Score against cost per problem">Pareto</button></div>
         ${dom ? `<span class="small muted">${total} problems in this field</span>` : `<div class="seg" role="group" aria-label="Task set"><button id="lb-full" aria-pressed="${!lite}" title="All ${st.n_full} problems">All ${st.n_full}</button><button id="lb-lite" aria-pressed="${lite}" title="Lite: a ${st.n_lite}-problem quick version (easier on purpose)">Lite ${st.n_lite}</button></div>`}</div></div>
       <p class="lead-line">Average points per problem (0–100). <b>Matching the best published result gives 20</b>; beating it gives at most 50; only a strong result (L4) earns full credit.${lite ? ` Lite is a ${st.n_lite}-problem quick version, easier on purpose.` : ""}</p>
+      ${scoringNote()}
       ${domTabs}
       ${S.lbView === "pareto" ? pareto(rows, dom, lite, total) : `<div class="bars" style="--ref:${(100 * 20 / vmax).toFixed(2)}%"><div class="bars-head"><span></span><span class="reflab"><span class="hide-sm" title="The model, and the agent program it works in">Model · agent program</span><i>20&nbsp;=&nbsp;<span class="hide-sm">published&nbsp;</span>record</i></span><span class="r">Score</span><span class="r" title="What one 6-hour run costs at the vendor's public prices">$ / problem</span><span class="r" title="Amount of text the model read and wrote in one run; a token is about ¾ of a word">Tokens / problem</span></div>
       <ol class="barl">${bars}</ol></div>`}
@@ -1315,6 +1351,22 @@ function viewLeaderboard() {
     </div>
     <details class="cite-box" id="cite"><summary>Cite OpenRSI-Physics</summary><pre class="bib" id="bib">${esc(BIBTEX)}</pre><button class="copy" id="copy-bib">Copy BibTeX</button></details>
   </section>`;
+}
+/* 2026-12-01 rv (user): what a leaderboard row is and how its score is formed, next to the chart. Runs per problem come from
+   the data (full_runs / full_tasks_done); the run-to-run range from site.evidence.reps. */
+function scoringNote() {
+  const ms = S.site.models.filter(m => m.status === "complete" && m.full_tasks_done);
+  const rpp = m => Math.round(m.full_runs / m.full_tasks_done), grp = {};
+  ms.forEach(m => { (grp[rpp(m)] = grp[rpp(m)] || []).push(m); });
+  const ks = Object.keys(grp).map(Number).sort((a, b) => a - b);
+  const words = ["no", "one", "two", "three", "four", "five"], w = n => words[n] || String(n);
+  const times = k => k === 1 ? "once" : `${w(k)} times`;
+  const runsTxt = ks.map((k, i) => { const t = grp[k].length > 3 ? `${grp[k].length} configurations ran ${times(k)} per problem`
+    : `${grp[k].map(m => esc(m.name)).join(" and ")} ran ${times(k)} per problem`; return i ? t : t[0].toUpperCase() + t.slice(1); }).join("; ");
+  const reps = (S.site.evidence || {}).reps || [];
+  const lo = r => Math.min(...r.rep_means), hi = r => Math.max(...r.rep_means), maxSp = reps.length ? Math.max(...reps.map(r => hi(r) - lo(r))) : null;
+  const repTxt = reps.length ? ` Repeated runs of the same configuration gave averages of ${reps.map(r => `${fmt1(lo(r))} to ${fmt1(hi(r))} (${esc(r.name)})`).join(" and ")}, so scores less than about ${fmt1(Math.ceil(maxSp * 10) / 10)} points apart are within run-to-run variation.` : "";
+  return `<p class="lb-scoring">Each row is one model in one agent program (harness), as listed. <b>Score = points per problem, averaged over that configuration's runs</b>; it is neither a solve rate nor a best-of-n score. ${runsTxt}.${repTxt} <a href="#method">How scores are computed →</a></p>`;
 }
 /* Pareto view (2026-11-23): average score against list-price cost per problem, one point per finished model */
 function pareto(rows, dom, lite, total) {
@@ -2237,17 +2289,33 @@ function viewDiscDetail(did) {
   const E = discSorted(S.site.discovery.entries), i = E.findIndex(e => e.did === did), e = E[i];
   if (!e) return `<section class="view"><a class="small" href="#discoveries">← All discoveries</a><p class="muted">No entry ${esc(did)}.</p></section>`;
   const f = foundShort(e), prev = E[i - 1], next = E[i + 1], g = (S.glance || {})[e.tasks[0]] || {};
-  const kv = [["Importance", impBadge(e)], ["Difficulty", diffCell(e)], ["Age of question", openCell(e)], ["Field", esc(g.field || discField(e))], ["Source", esc(e.source || "")], ["Found by", esc(f.all)], ["Verification", vsBadge(e.status, e.status_note)]]
+  const kv = [["Importance", impBadge(e)], ["Difficulty", diffCell(e)], ["Age of question", openCell(e)], ["Field", esc(g.field || discField(e))], ["Source", esc(e.source || "")], ["Found by", esc(f.all)]]
     .filter(x => x[1]).map(([k, v]) => `<div><span>${k}</span>${v}</div>`).join("");
   return `<section class="view ddetail">
     <div><a class="small" href="#discoveries">← All discoveries</a>
       <h1 style="margin-top:8px"><span class="did">${esc(e.did)}</span> ${mx(e.title)}</h1>
-      ${e.plain ? `<p class="dlead">${mx(e.plain)}</p>` : ""}</div>
+      ${e.plain ? `<p class="dlead">${mx(e.plain)}</p>` : ""}
+      ${discFacts(e)}</div>
     <div class="dkv">${kv}</div>
     <div class="disc">${discCard(e)}</div>
     <details class="dgrade"><summary>How we grade</summary>${discGradingBody()}</details>
     <div class="dnav">${prev ? `<a href="#${prev.did}">← ${esc(prev.did)}</a>` : "<span></span>"}${next ? `<a href="#${next.did}">${esc(next.did)} →</a>` : ""}</div>
   </section>`;
+}
+/* 2026-12-01 rv (user): verification next to the claim: the status badge plus separate facts read from the evidence text
+   (site.json entries[].facts, build_site_data.py disc_facts), and evidence links: the public, gated Hugging Face repository
+   of each frontier problem (entries[].hf), or this site's run logs of the problem when the entry lists no runs. */
+function discFacts(e) {
+  const cls = f => /pending/.test(f) ? " pend" : /not new/.test(f) ? " neg" : "";
+  return `<div class="dfacts"><span class="dfacts-h">Verification</span>${vsBadge(e.status, e.status_note)}${(e.facts || []).map(f => `<span class="dfact${cls(f)}">${esc(f)}</span>`).join("")}</div>`;
+}
+function discEvidence(e) {
+  const hf = e.hf || [];
+  if (hf.length) return `<dt>Evidence files</dt><dd><div class="hflinks">${hf.map(x => { const t = taskOf(x.task);
+      return `<a class="hfbtn" href="${esc(x.url)}" target="_blank" rel="noopener">View evidence on Hugging Face${hf.length > 1 && t ? ` · Problem ${esc(t.no)}` : ""} ↗</a>`; }).join("")}</div>
+    <div class="small muted">The repository page is public. The submitted proof or certificate, the checking program and the run logs open after an access request on Hugging Face (approved automatically).</div></dd>`;
+  if (!e.runs.length && e.logs_page) return `<dt>Run logs</dt><dd><a href="${esc(e.logs_page)}">All run logs of this problem →</a></dd>`;
+  return "";
 }
 function discCard(e) {
   const probs = e.tasks.length ? e.tasks.map(pnoLink).join("; ") : md(e.task);
@@ -2255,7 +2323,7 @@ function discCard(e) {
     <h2 class="dh2">Result</h2>
     <div>${md(e.result)}</div>
     <dl class="meta"><dt>Problem</dt><dd>${probs}</dd>${e.open_since ? `<dt>Open since</dt><dd>${esc(e.open_since.year)}: ${esc(e.open_since.what)}</dd>` : ""}<dt>Found by</dt><dd>${md(e.found_by)}</dd><dt title="How the result was checked">Evidence</dt><dd>${md(e.evidence)}</dd><dt>Verification</dt><dd>${esc(e.status)}: ${esc(e.status_note || "")}</dd>${e.grade_note ? `<dt>Grade</dt><dd>${esc(e.grade_note)}</dd>` : ""}${e.date ? `<dt>Run finished</dt><dd>${esc(e.date)}</dd>` : ""}
-    ${e.runs.length ? `<dt>Run logs</dt><dd><div class="chips">${e.runs.map(runChip).join("")}</div>${e.runs_derived ? `<div class="small muted">runs by the models named that beat the record (L3 or above); the entry itself does not list runs</div>` : ""}</dd>` : ""}</dl></div></article>`;
+    ${discEvidence(e)}${e.runs.length ? `<dt>Run logs</dt><dd><div class="chips">${e.runs.map(runChip).join("")}</div>${e.runs_derived ? `<div class="small muted">runs of the models named that reached level L3 or above; the entry itself does not list runs</div>` : ""}</dd>` : ""}</dl></div></article>`;
 }
 
 /* ---------------- Physics Commons (2026-11-28 v35) ---------------- */
@@ -2856,6 +2924,30 @@ function mountHeroes() {   // 2026-11-29: live-drawn feature images from the loa
 // hero8 (2026-11-29): canvas positions (% of 720 x 900) of the model markers on img/hero-bench-landscape.webp, exported from the
 // renderer camera by figs_src/hero/markers_mtn.py (height on the slope = the model's mean score); [key, x %, y %]
 const HERO_BENCH_MK = /*HERO8_MK*/[["astra",66.11,34.73],["sol62",59.92,40.51],["fable",54.54,40.99],["opus",45.88,44.73],["sol",66.94,40.34],["neon",51.46,44.62],["terra",37.55,44.8],["sonnet",31.98,43.64],["carbon",46.85,49.28],["hydrogen",37.0,49.41],["kimi",29.95,49.43],["grok",37.94,55.06],["haiku",43.7,57.16],["hy4",48.98,58.57],["deepseek",60.24,56.49],["luna",54.11,57.21],["glm",65.46,57.75],["minimax",39.2,60.07],["nemotron",61.51,66.61]]/*HERO8_MK_END*/;
+/* 2026-12-01 rv (user): hero and the three feature cards, shared by the full homepage and the first-paint shell (st = null:
+   rendered before any data file has arrived; numbers are left blank and filled when site.json is in). Commons count = the
+   curated Founding Collection (site.commons.count, from data/commons_founding.json at build time); the sphere image is the
+   29 Nov 2026 snapshot of 832 candidate problems (figs_src/hero/commons_data.py), captioned as such. */
+function homeTop(st) {
+  const comp = st ? st.models.filter(m => m.status === "complete" && m.mean_full != null).sort((a, b) => b.mean_full - a.mean_full) : [];
+  const N = st ? discNew() : [], cc = st && st.commons ? st.commons.count : null;
+  const num = x => x == null || x === false ? `<span class="bignum" aria-hidden="true">&nbsp;</span>` : `<span class="bignum">${x}</span>`;
+  const LOGO = { "OpenAI": "openai", "Anthropic": "claude", "Google DeepMind": "gemini", "xAI": "grok", "DeepSeek": "deepseek", "Moonshot AI": "kimi", "Zhipu AI": "zai", "MiniMax": "minimax", "NVIDIA": "nvidia", "Tencent": "hunyuan" };
+  const mkM = st ? Object.fromEntries(st.models.map(m => [m.key, m])) : {};
+  const bmk = !st ? "" : HERO_BENCH_MK.map(([k, x, y], i) => { const m = mkM[k]; if (!m || !LOGO[m.provider]) return "";
+    return `<i class="${i === 0 ? "top" : ""}" style="left:${x}%;top:${y}%" title="${esc(m.name)}: ${fmt1(m.mean_full)}"><svg><use href="#lg-${LOGO[m.provider]}"/></svg></i>`; }).join("");
+  const benchAlt = comp.length ? `Path-traced ceramic mountain landscape on a round base, drawn as a picture of the leaderboard. Height stands for score: the base is 0 points and the summit 100, with faint contour lines every 10 points. A thin gold path climbs from the foothills. The ${comp.length} AI models are small vendor logos on the slope, each at the height of its mean score over the 50 problems, from ${esc(comp[comp.length - 1].name)} near the foot (${fmt1(comp[comp.length - 1].mean_full)} points) to ${esc(comp[0].name)}, highest at ${fmt1(comp[0].mean_full)} points, where the solid path ends; models with nearly equal scores sit side by side on the same contour. Above the top model the path continues as a dotted line to the pale, unreached summit.` : "Path-traced ceramic mountain landscape on a round base, drawn as a picture of the leaderboard. Height stands for score: the base is 0 points and the summit 100.";
+  return `<div class="hero">
+      <h1 class="htitle" aria-label="OpenRSI-Physics">OPENRSI-PHYSICS</h1>
+      <p class="hsub">An open initiative that combines human expertise, autonomous AI research and rigorous verification for discovery in physics.</p>
+    </div>
+    <div class="feat3">
+      <a href="#leaderboard" class="feat"><h2 class="feat-h">OpenPhysics-Bench</h2><div class="hart"><img src="img/hero-bench-landscape.webp" width="720" height="900" decoding="async" alt="${benchAlt}"><div class="hmk" aria-hidden="true">${bmk}</div><span class="hcap"><b>Leaderboard as an ascent</b> · logo height = mean score</span></div><p>${num(st && comp.length)} models evaluated</p></a>
+      <a href="#discoveries" class="feat"><h2 class="feat-h">Discoveries</h2><div class="hart"><img src="img/hero-d7-packing.webp" width="720" height="900" decoding="async" alt="Path-traced render of the D7 sphere packing found by an AI agent: a rounded piece of the crystal of equal glossy spheres in a strictly jammed periodic arrangement with many empty sites, on a white background. A cut-away shows the 22 spheres of one period in gold, surrounded by their periodic copies in blue."><span class="hcap"><b>D7</b> · Candidate strictly jammed packing · density 0.4525</span></div><p>${num(st && N.length)} results found by AI agents so far</p></a>
+      <a href="#commons" class="feat"><h2 class="feat-h">Physics Commons</h2><div class="hart"><img src="img/hero-commons-sphere.webp" width="720" height="900" decoding="async" alt="Path-traced render of the 832 candidate problems of the Physics Commons Founding Collection as of 29 November 2026 (independent review has since kept ${cc == null ? "a smaller set" : cc}), shown as small ceramic spheres on a globe. Problems are placed by the wording of their statements, so each of the 19 fields forms a region and similar problems sit close together; colour shows the five major groups of fields in shades of blue and teal. The 49 problems marked as landmark problems are larger gold spheres, and thin arcs join each problem to its parent problem, where it has one, and to the problem closest to it in wording within its field."><span class="hcap"><b>Snapshot, 29 Nov</b> · 832 candidates · <span class="sw g"></span>49 landmarks</span></div><p>${num(cc == null ? null : cc.toLocaleString("en-US"))} curated problems today · building toward 10,000</p></a>
+    </div>
+    ${instStrip()}`;
+}
 function viewHome() {
   const st = S.site, N = discNew(), A = N.filter(e => e.grade === "A");
   const comp = st.models.filter(m => m.status === "complete" && m.mean_full != null).sort((a, b) => b.mean_full - a.mean_full);
@@ -2867,27 +2959,15 @@ function viewHome() {
   const LV = [["valid submission", 15, "s up", "L1: 15 points"], ["match record", 20, "s", "L2: 20 points"],
     ["beat record", 50, "s", "L3: 50 points"], ["problem solved", 100, "e up", "L4: 100 points"]];
   const axis = `<div class="hb hb-ax" aria-hidden="true"><span class="hb-n"></span><span class="hb-at">${LV.map(([l, v, al, t]) => `<i class="${al.split(" ").map(c => "a-" + c).join(" ")}" style="left:${v}%" title="${t}">${l}</i>`).join("")}</span><span></span></div>`;
-  const nRuns = formalRuns().length, nRev = REVIEWERS.length;
+  const nRuns = S.runs ? formalRuns().length : (st.n_formal_runs || 0), nRev = REVIEWERS.length;   // n_formal_runs: same count, from the build
   const plus = n => (n >= 1000 ? Math.floor(n / 1000) * 1000 : Math.floor(n / 10) * 10) + "+";
   const stats = `<div class="hst3">${[[st.n_full, "problems for each AI to conquer"], [plus(nRev), "physicists reviewed problems and results"], [plus(nRuns), "runs re-checked"]].map(([n, t]) => `<div><b>${n}</b><span>${t}</span></div>`).join("")}</div>`;
   const LOGO = { "OpenAI": "openai", "Anthropic": "claude", "Google DeepMind": "gemini", "xAI": "grok", "DeepSeek": "deepseek", "Moonshot AI": "kimi", "Zhipu AI": "zai", "MiniMax": "minimax", "NVIDIA": "nvidia", "Tencent": "hunyuan" };
-  const mkM = Object.fromEntries(st.models.map(m => [m.key, m]));
-  const bmk = HERO_BENCH_MK.map(([k, x, y], i) => { const m = mkM[k]; if (!m || !LOGO[m.provider]) return "";
-    return `<i class="${i === 0 ? "top" : ""}" style="left:${x}%;top:${y}%" title="${esc(m.name)}: ${fmt1(m.mean_full)}"><svg><use href="#lg-${LOGO[m.provider]}"/></svg></i>`; }).join("");
   const bars = comp.map((m, i) => `<a class="hb ${VENDOR[m.provider] || "v-oth"}" href="#leaderboard" title="${esc(m.name)} · ${esc(m.harness)}: ${fmt1(m.mean_full)}">
       <span class="hb-n"><span class="hb-r">${i + 1}</span>${LOGO[m.provider] ? `<svg class="blogo" aria-hidden="true"><use href="#lg-${LOGO[m.provider]}"/></svg>` : ""}${esc(m.name)}</span>
       <span class="hb-t"><span class="hb-f" style="width:${(100 * m.mean_full / vmax).toFixed(1)}%"></span></span><span class="hb-v">${fmt1(m.mean_full)}</span></a>`).join("");
   return `<section class="view home hp">
-    <div class="hero">
-      <h1 class="htitle" aria-label="OpenRSI-Physics">OPENRSI-PHYSICS</h1>
-      <p class="hsub">An open initiative that combines human expertise, autonomous AI research and rigorous verification for discovery in physics.</p>
-      ${instStrip()}
-    </div>
-    <div class="feat3">
-      <a href="#leaderboard" class="feat"><h2 class="feat-h">OpenPhysics-Bench</h2><div class="hart"><img src="img/hero-bench-landscape.webp" width="720" height="900" decoding="async" alt="Path-traced ceramic mountain landscape on a round base, drawn as a picture of the leaderboard. Height stands for score: the base is 0 points and the summit 100, with faint contour lines every 10 points. A thin gold path climbs from the foothills. The ${comp.length} AI models are small vendor logos on the slope, each at the height of its mean score over the 50 problems, from ${esc(comp[comp.length - 1].name)} near the foot (${fmt1(comp[comp.length - 1].mean_full)} points) to ${esc(comp[0].name)}, highest at ${fmt1(comp[0].mean_full)} points, where the solid path ends; models with nearly equal scores sit side by side on the same contour. Above the top model the path continues as a dotted line to the pale, unreached summit."><div class="hmk" aria-hidden="true">${bmk}</div><span class="hcap"><b>Leaderboard as an ascent</b> · logo height = mean score</span></div><p><span class="bignum">${comp.length}</span> models evaluated</p></a>
-      <a href="#discoveries" class="feat"><h2 class="feat-h">Discoveries</h2><div class="hart"><img src="img/hero-d7-packing.webp" width="720" height="900" decoding="async" alt="Path-traced render of the D7 sphere packing found by an AI agent: a rounded piece of the crystal of equal glossy spheres in a strictly jammed periodic arrangement with many empty sites, on a white background. A cut-away shows the 22 spheres of one period in gold, surrounded by their periodic copies in blue."><span class="hcap"><b>D7</b> · strictly jammed sphere packing, density 0.4525</span></div><p><span class="bignum">${N.length}</span> results found by AI agents so far</p></a>
-      <a href="#commons" class="feat"><h2 class="feat-h">Physics Commons</h2><div class="hart"><img src="img/hero-commons-sphere.webp" width="720" height="900" decoding="async" alt="Path-traced render of the 832 open problems of the Physics Commons Founding Collection as small ceramic spheres on a globe. Problems are placed by the wording of their statements, so each of the 19 fields forms a region and similar problems sit close together; colour shows the five major groups of fields in shades of blue and teal. The 49 problems marked as landmark problems are larger gold spheres, and thin arcs join each problem to its parent problem, where it has one, and to the problem closest to it in wording within its field."><span class="hcap"><b>Founding Collection</b> · 832 problems · <span class="sw g"></span>49 landmarks</span></div><p><span class="bignum">10,000</span> open problems for you</p></a>
-    </div>
+    ${homeTop(st)}
     <div class="home-sec">
       <div class="lb-head"><h2>OpenPhysics-Bench leaderboard</h2><a href="#leaderboard">Full leaderboard →</a></div>
       ${stats}
@@ -3013,7 +3093,7 @@ function viewRun(id) {
     ${r.scan_stale ? `<p class="note">This run finished after our last scan of the run logs. Its score is final; working time, sessions and the automatic log check will be filled in at the next scan.</p>` : ""}
     ${r.old_context ? `<p class="note">This run used the setting from before 2026-11-14, when the agent kept more of its conversation in memory before summarizing it.</p>` : ""}
     <div class="rtabs" role="tablist">${[["log", "Step-by-step log"], ["audit", "Automatic log check"], ["score", "Score over time & sessions"], ["details", "Resources & tokens"]].map(([k, l]) => `<button data-tab="${k}" aria-pressed="${k === tab0}">${l}</button>`).join("")}</div>
-    ${pane("log", `<div id="trace">${r.trace ? `<p class="loading">Loading the log…</p>` : S.site.trace_base ? `<p class="muted">No step-by-step log is published for this run (only finished runs of the main table have one).</p>` : `<p class="muted">${S.site.public ? "The full step-by-step log of this run is not shown on this site; the logs of all OpenPhysics-Bench runs are published as a Hugging Face dataset (see the OpenPhysics-Bench repository). This site includes" : "The full step-by-step log of this run is not shown on this site. This site includes"} full logs for ${S.site.sample_traces.length} sample runs: ${S.site.sample_traces.map(x => `<a href="#run-${x}">${x}</a>`).join(", ")}.</p>`}</div>`)}
+    ${pane("log", `<div id="trace">${r.trace ? `<p class="loading">Loading the log…</p>` : S.site.trace_base ? (r.pilot ? `<p class="muted">No step-by-step log is published for this run. It is a trial run, made while the problem was being designed and before the formal runs, so it is outside the leaderboard; the public log dataset on Hugging Face contains the formal main-table runs only. Its score, checks and resources are on the other tabs${(() => { const de = S.site.discovery.entries.filter(e => (e.runs || []).includes(id)); return de.length ? `; the result it found is described in ${de.map(e => `<a href="#${esc(e.did)}">${esc(e.did)}</a>`).join(", ")}` : ""; })()}.</p>` : `<p class="muted">No step-by-step log is published for this run (only finished runs of the main table have one).</p>`) : `<p class="muted">${S.site.public ? "The full step-by-step log of this run is not shown on this site; the logs of all OpenPhysics-Bench runs are published as a Hugging Face dataset (see the OpenPhysics-Bench repository). This site includes" : "The full step-by-step log of this run is not shown on this site. This site includes"} full logs for ${S.site.sample_traces.length} sample runs: ${S.site.sample_traces.map(x => `<a href="#run-${x}">${x}</a>`).join(", ")}.</p>`}</div>`)}
     ${pane("audit", `<p class="small muted" style="margin:0 0 8px">From the run manager's logs and the final re-scoring of the answer.</p><div class="scroll"><table class="audit"><tbody>${auditRows(r)}</tbody></table></div>`)}
     ${pane("score", `<div class="two">
       <div class="panel"><div class="panel-h"><h3>Score over working time</h3></div>
@@ -3171,7 +3251,8 @@ function viewAbout() {
 
 /* 2026-12-01 terms: Contributor Terms for Physics Commons (user decisions 12-01; structure after agents-last-exam.org/terms).
    Licenses as stated in the physics-commons repo (LICENSE, CONTRIBUTING.md) and this site's NOTICE. Privacy line checked:
-   index.html and hero.js set no cookies, use no browser storage and load no analytics. */
+   index.html and hero.js set no cookies and use no browser storage. 2026-12-01 rv (user): the public site loads Statcounter
+   (anonymous visit statistics; snippet added by logs/ux_1130/sync_public.sh); the Privacy item says so. */
 const COMMONS_REPO = "https://github.com/OpenRSI-Foundation/physics-commons";
 function viewTerms() {
   const sec = (t, items) => `<li><h2>${t}</h2><ul>${items.map(x => `<li>${x}</li>`).join("")}</ul></li>`;
@@ -3208,7 +3289,9 @@ function viewTerms() {
       "OpenRSI Foundation is not liable for any loss or damage arising from the use of this site or from submitting to it.",
       "These terms may be updated. Changes are posted on this page with a new date."])}
     ${sec("Privacy", [
-      "This site sets no cookies, runs no analytics and collects no personal data itself; submissions are made through GitHub and are public under GitHub's terms."])}
+      `This site uses <a href="https://statcounter.com/" target="_blank" rel="noopener">Statcounter</a> for anonymous visit statistics. Statcounter may set cookies and records data such as the pages viewed, the referring page, the browser and an approximate location, under <a href="https://statcounter.com/about/legal/" target="_blank" rel="noopener">Statcounter's privacy policy</a>.`,
+      "Apart from these statistics, the site collects no personal data itself; submissions are made through GitHub and are public under GitHub's terms.",
+      "This item was updated on 1 December 2026, when visit statistics were added."])}
     ${sec("Questions", [
       `Please ask in the <a href="${COMMONS_REPO}/issues" target="_blank" rel="noopener">issues of the Physics Commons repository</a> on GitHub.`])}
     </ol></div></section>`;
@@ -3436,6 +3519,7 @@ function bfTime(el, curves) {
 function go() {
   if (!S.site) return;
   const h = (location.hash || "#home").slice(1);
+  if (!S.runs && !EARLY_ROUTE()) { $app.innerHTML = `<p class="loading">Loading benchmark data…</p>`; S.runsP.then(go, e => { $app.innerHTML = `<p class="err">Could not load the data files (${esc(e.message)}). The page needs data/runs.json next to it.</p>`; }); return; }
   if ((h === "commons" || h.startsWith("commons/f/")) && document.getElementById("cn-svg") && S.cf !== undefined) { cnRoute(h, true); return; }   // cnav: stay on the page, animate
   let v = h, sub = null, html;
   if (h === "home" || h === "") html = viewHome();
@@ -3526,9 +3610,32 @@ function bind() {
   }
 }
 window.addEventListener("hashchange", go);
+/* 2026-12-01 rv (user): Statcounter (public site only; the script is added before </body> by logs/ux_1130/sync_public.sh).
+   Its own history tracking ignores hash changes, so each route change of this hash-routed page is recorded with the
+   documented _statcounter.record_pageview(). No-op when the script is absent or blocked. */
+window.addEventListener("hashchange", () => { try { const sc = window._statcounter; if (sc && typeof sc.record_pageview === "function") sc.record_pageview(); } catch (e) {} });
 window.addEventListener("load", typeset);   // KaTeX scripts are deferred: typeset again once they are in
+// first paint: hero, three cards and logo rows before any data file arrives (homepage only)
+if (EARLY_ROUTE() && EARLY_ROUTE() !== "terms") { try { $app.innerHTML = `<section class="view home hp">${homeTop(null)}</section>`; } catch (e) { console.warn(e); } }
 load().then(go).catch(e => { $app.innerHTML = `<p class="err">Could not load the data files (${esc(e.message)}). The page needs data/site.json, data/tasks.json and data/runs.json next to it.</p>`; });
 })();
 </script>
+<!-- Default Statcounter code for OpenRSI-Physics
+https://openrsi.foundation/openrsi-physics -->
+<script type="text/javascript">
+var sc_project=13375632; 
+var sc_invisible=1; 
+var sc_security="d7e91a26"; 
+</script>
+<script type="text/javascript"
+src="https://www.statcounter.com/counter/counter.js"
+async></script>
+<noscript><div class="statcounter"><a title="Web Analytics"
+href="https://statcounter.com/" target="_blank"><img
+class="statcounter"
+src="https://c.statcounter.com/13375632/0/d7e91a26/1/"
+alt="Web Analytics"
+referrerPolicy="no-referrer-when-downgrade"></a></div></noscript>
+<!-- End of Statcounter Code -->
 </body>
 </html>
