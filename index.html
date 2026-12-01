@@ -441,7 +441,10 @@ svg.fig .fl-w { font-size: 10px; font-weight: 600; fill: var(--paper) } svg.fig 
 .bars-head, .brow { grid-template-columns: 2rem minmax(0, 1fr) 3.6rem 4.6rem 6.6rem }
 .bars-head .r { white-space: nowrap }
 /* 2026-12-01 sun: Leaderboard subfield chart = Physics Commons navigator design (.cn-* rules below), smaller figure, legend in two columns */
-.lb-cn { margin: 4px 0 18px } .lb-cn .cn-wrap { grid-template-columns: minmax(0, 460px) minmax(0, 1fr); gap: 16px 32px }
+.lb-cn { margin: 4px 0 26px }
+.lb-chip { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; padding: 3px 4px 3px 10px; background: var(--tint); border: 1px solid var(--hair); border-radius: 999px; font: 400 var(--s-sm)/1.3 var(--f-sans) }
+.lb-chip button { padding: 3px 9px; border: 1px solid var(--hair); border-radius: 999px; background: var(--paper); color: var(--ink); font: 500 var(--s-xs)/1.2 var(--f-sans); cursor: pointer }
+.lb-chip button:hover { border-color: var(--ink) } .lb-chip button:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px } .lb-cn .cn-wrap { grid-template-columns: minmax(0, 460px) minmax(0, 1fr); gap: 16px 32px }
 .lb-cn-t { margin: 0 0 6px; font: 600 var(--s-xs)/1.3 var(--f-sans); letter-spacing: .08em; text-transform: uppercase; color: var(--muted) }
 .lb-cn .cn-idx { display: block; columns: 3; column-gap: 18px } .lb-cn .cn-g { margin-bottom: 10px } .lb-cn .cn-gn { break-after: avoid; break-inside: avoid } .lb-cn .cn-idx li { break-inside: avoid }
 .lb-cn .cn-idx.lb-z { columns: 1 } .lb-cn .cn-idx ul.lb-one { display: block; columns: 2; column-gap: 18px }
@@ -1326,8 +1329,15 @@ function lbMount() {   // after render: labels need the drawn size (as in cnMoun
   cnFigEvents(svg, lbCtx); cnLabels(lbCtx());
   $app.querySelectorAll(".lb-cn .cn-idx a[data-id]").forEach(a => { const seg = svg.querySelector(`a[data-id="${CSS.escape(a.dataset.id)}"]`); if (!seg) return;
     a.onmouseenter = a.onfocus = () => seg.classList.add("hl"); a.onmouseleave = a.onblur = () => seg.classList.remove("hl"); });
-  $app.querySelectorAll(".lb-cn [data-dom]").forEach(b => {
-    b.onclick = e => { e.preventDefault(); S.lbDom = b.dataset.dom; keepScroll(); const t = $app.querySelector(S.lbDom ? ".lb-cn .lb-up" : `.lb-cn .lb-gb[data-dom="${CSS.escape(b.dataset.dom || "")}"]`) || $app.querySelector(".lb-cn .lb-gb"); if (t) t.focus({ preventScroll: true }); };
+  // 2026-12-01 sun2 (user): the chart sits above the leaderboard block; choosing a subfield scrolls the filtered table into view
+  // (smooth unless reduced motion) and the table head shows a "Showing: <subfield> · All subfields" chip.
+  $app.querySelectorAll(".lb-cn [data-dom], .lb-chip [data-dom]").forEach(b => {
+    b.onclick = e => { e.preventDefault(); S.lbDom = b.dataset.dom; keepScroll();
+      const t = $app.querySelector(S.lbDom ? ".lb-chip button" : `.lb-cn .lb-gb[data-dom="${CSS.escape(b.dataset.dom || "")}"]`) || $app.querySelector(".lb-cn .lb-gb"); if (t) t.focus({ preventScroll: true });
+      const lb = document.getElementById("leaderboard-table"), hd = document.querySelector("header.bar"), top = lb && lb.getBoundingClientRect().top;
+      if (S.lbDom && lb && (top < 0 || top > innerHeight * 0.35)) {
+        const red = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+        window.scrollTo({ top: top + scrollY - (hd ? hd.getBoundingClientRect().height : 0) - 10, behavior: red ? "auto" : "smooth" }); } };
     if (b.tagName !== "BUTTON") b.onkeydown = e => { if (e.key === " ") { e.preventDefault(); b.onclick(e); } };
     else if (b.dataset.id) { const a = svg.querySelector(`a[data-id="${CSS.escape(b.dataset.id)}"]`); if (a) { b.onmouseenter = b.onfocus = () => cnHover(a, true, lbCtx()); b.onmouseleave = b.onblur = () => cnHover(a, false, lbCtx()); } }
   });
@@ -1387,13 +1397,13 @@ function viewLeaderboard() {
       </div>
     </div>
 
+    ${domTabs}
     <div id="leaderboard-table" class="lbx">
       <div class="lb-head"><h2>Leaderboard</h2><div class="lb-tools">
         <div class="seg" role="group" aria-label="View"><button id="lb-table" aria-pressed="${S.lbView !== "pareto"}">Table</button><button id="lb-pareto" aria-pressed="${S.lbView === "pareto"}" title="Score against cost per problem">Pareto</button></div>
-        ${dom ? `<span class="small muted">${total} problems in this field</span>` : `<div class="seg" role="group" aria-label="Task set"><button id="lb-full" aria-pressed="${!lite}" title="All ${st.n_full} problems">All ${st.n_full}</button><button id="lb-lite" aria-pressed="${lite}" title="Lite: a ${st.n_lite}-problem quick version (easier on purpose)">Lite ${st.n_lite}</button></div>`}</div></div>
+        ${dom ? `<span class="lb-chip">Showing: <b>${esc((DSHORT[dom] || [dom])[0])}</b> · ${total} problems <button type="button" data-dom="" title="Show all ${st.n_full} problems">All subfields ✕</button></span>` : `<div class="seg" role="group" aria-label="Task set"><button id="lb-full" aria-pressed="${!lite}" title="All ${st.n_full} problems">All ${st.n_full}</button><button id="lb-lite" aria-pressed="${lite}" title="Lite: a ${st.n_lite}-problem quick version (easier on purpose)">Lite ${st.n_lite}</button></div>`}</div></div>
       <p class="lead-line">Average points per problem (0–100). <b>Matching the best published result gives 20</b>; beating it gives at most 50; only a strong result (L4) earns full credit.${lite ? ` Lite is a ${st.n_lite}-problem quick version, easier on purpose.` : ""}</p>
       ${scoringNote()}
-      ${domTabs}
       ${S.lbView === "pareto" ? pareto(rows, dom, lite, total) : `<div class="bars" style="--ref:${(100 * 20 / vmax).toFixed(2)}%"><div class="bars-head"><span></span><span class="reflab"><span class="hide-sm" title="The model, and the agent program it works in">Model · agent program</span><i>20&nbsp;=&nbsp;<span class="hide-sm">published&nbsp;</span>record</i></span><span class="r">Score</span><span class="r" title="What one 6-hour run costs at the vendor's public prices">$ / problem</span><span class="r" title="Amount of text the model read and wrote in one run; a token is about ¾ of a word">Tokens / problem</span></div>
       <ol class="barl">${bars}</ol></div>`}
       <p class="lb-note">Each run: one model working alone on one problem for 6 hours, on 8 CPU cores without a GPU. Cost is what the run would cost at the vendor's public prices. Tokens are the pieces of text the model reads and writes (about ¾ of a word each). <a href="#method">How scores and costs are computed →</a></p>
@@ -3394,7 +3404,7 @@ function viewMethod() {
    (outreach replies, inbox proposals, released task files); reviewers from the review tracker (named reviewers with a
    tracker row, the AfterQuery placeholder rows left out); advisory: experts who replied to outreach with concrete guidance. */
 const CORE_TEAM = [["Yixiong Chen", "Johns Hopkins University"], ["Yue Ma", "UCSD"], ["Shujia Liang", "Stanford"], ["Bo Liu", "Stanford"],
-  ["Yichen Feng", "University of Washington"], ["Xinyi Bai", "Cornell"], ["Yitong Li", "HKU"], ["Xinyang Han", "UC Berkeley"], ["Yuetai Li", "University of Washington"],
+  ["Yichen Feng", "University of Washington"], ["Yitong Li", "HKU"], ["Xinyang Han", "UC Berkeley"], ["Yuetai Li", "University of Washington"],
   ["Cara Li", "Harvard"], ["Yiyou Sun", "UC Berkeley"], ["Sunan Xiang", "Google"]];
 const PROBLEM_AUTHORS = [   // [name, affiliation, task ids, note]
   ["Bartłomiej Czech", "Independent researcher", ["frontier-hec-klein-bottle"], "proposed the Klein-bottle facet question"],
