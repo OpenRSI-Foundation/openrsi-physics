@@ -1,0 +1,196 @@
+<p class="blede">Can an AI agent push the frontier of physics on its own? OpenPhysics-Bench puts that question to the hardest test we could build: <b>50 open physics problems</b>, each with a published best result to beat. An agent gets six hours on its own computer with no human help, and its final answer is graded by the problem's exact checking program on a fresh copy of the task. We ran <b>19 model and harness systems</b> through the full set, <b>1,150 runs</b> in all. The best systems now match the published state of the art on most problems and beat it on many: GPT-6.2 Astra matches the record line on 47 of 50 problems and clearly beats it on 39.</p>
+
+<h2>Why open problems</h2>
+<p>Exam-style benchmarks have a short life. Question sets that looked out of reach two years ago are close to their ceiling, and a high score on them says little about whether a model can do research. Research is different in three ways: nobody knows the answer, progress takes hours of sustained work rather than one clever step, and a result counts only if someone else can verify it (Figure 1).</p>
+<figure class="figbox bfig bcmp-fig">
+  <div class="fig-title"><span class="fig-n">Figure 1.</span> From exam questions to open problems</div>
+  <div class="bcmp">
+    <section class="bcmp-col bcmp-old" aria-label="Exam-style benchmarks">
+      <div class="bcmp-h"><span class="eyebrow">Previous evaluations</span><b>Exam-style benchmarks</b></div>
+      <svg class="bcmp-viz" viewBox="0 0 300 132" role="img" aria-label="Scores on exam-style benchmarks rise quickly and flatten just below a fixed ceiling">
+        <line class="bc-ax" x1="34" y1="112" x2="286" y2="112"/><line class="bc-ax" x1="34" y1="112" x2="34" y2="12"/>
+        <line class="bc-ceil" x1="34" y1="26" x2="286" y2="26"/>
+        <text x="286" y="20" text-anchor="end">ceiling: every answer in the key</text>
+        <path class="bc-old" d="M40 106 C 92 64, 128 40, 176 33 S 252 29, 282 28.5"/>
+        <circle class="bc-oldpt" cx="40" cy="106" r="3.5"/><circle class="bc-oldpt" cx="88" cy="70" r="3.5"/><circle class="bc-oldpt" cx="136" cy="41" r="3.5"/><circle class="bc-oldpt" cx="184" cy="32.5" r="3.5"/><circle class="bc-oldpt" cx="232" cy="29.6" r="3.5"/><circle class="bc-oldpt" cx="280" cy="28.6" r="3.5"/>
+        <text x="160" y="128" text-anchor="middle">successive model generations</text>
+        <text transform="translate(22 66) rotate(-90)" text-anchor="middle">score</text>
+      </svg>
+      <dl class="bcmp-l">
+        <div><dt>Problem</dt><dd>Question with a known answer</dd></div>
+        <div><dt>Effort</dt><dd>Minutes per item</dd></div>
+        <div><dt>Grading</dt><dd>Answer matched to a key</dd></div>
+        <div><dt>Ceiling</dt><dd>Scores saturate near the ceiling</dd></div>
+        <div><dt>Risk</dt><dd>The answer may be memorized</dd></div>
+      </dl>
+    </section>
+    <section class="bcmp-col bcmp-new" aria-label="OpenPhysics-Bench">
+      <div class="bcmp-h"><span class="eyebrow">This benchmark</span><b>OpenPhysics-Bench</b></div>
+      <svg class="bcmp-viz" viewBox="0 0 300 132" role="img" aria-label="During a six-hour run the agent's best checked answer improves step by step and crosses the published record line">
+        <rect class="bc-above" x="34" y="12" width="252" height="40"/>
+        <line class="bc-ax" x1="34" y1="112" x2="286" y2="112"/><line class="bc-ax" x1="34" y1="112" x2="34" y2="12"/>
+        <line class="bc-rec" x1="34" y1="52" x2="286" y2="52"/>
+        <text x="40" y="47">best published record</text>
+        <polyline class="bc-new" points="34,108 70,108 70,95 112,95 112,82 150,82 150,70 196,70 196,58 228,58 228,40 286,40"/>
+        <circle class="bc-hit" cx="228" cy="40" r="5"/>
+        <text class="bc-hitt" x="282" y="32" text-anchor="end">agent beats the record</text>
+        <text x="34" y="125" text-anchor="middle">0 h</text><text x="286" y="125" text-anchor="end">6 h</text>
+        <text x="160" y="128" text-anchor="middle">one autonomous run</text>
+        <text transform="translate(22 66) rotate(-90)" text-anchor="middle">checked result</text>
+      </svg>
+      <dl class="bcmp-l">
+        <div><dt>Problem</dt><dd>Open problem, no known answer</dd></div>
+        <div><dt>Effort</dt><dd>6 hours of autonomous work</dd></div>
+        <div><dt>Grading</dt><dd>Exact checker on a fresh copy</dd></div>
+        <div><dt>Yardstick</dt><dd>The best published record</dd></div>
+        <div><dt>Upside</dt><dd>An agent can beat the record</dd></div>
+      </dl>
+    </section>
+  </div>
+  <figcaption class="fig-cap">Exam-style benchmarks grade recall against a fixed key, so scores flatten below a ceiling. OpenPhysics-Bench grades hours of open-ended work against the best published result, so the scale stays open above the record.</figcaption>
+</figure>
+<p>Physics is an unusually good place to measure this. Many open questions in physics and mathematical physics ask for an object that can be checked exactly: a better construction, a tighter bound, a certificate, or a proof that a computer verifies. A sphere packing is jammed or it is not; a Lean proof compiles or it does not. That lets us score genuine open problems without a human judge in the loop, and it means every claimed improvement comes with evidence anyone can re-run.</p>
+
+<h2>How it works</h2>
+<figure class="figbox bfig">
+  <div class="fig-title"><span class="fig-n">Figure 2.</span> One run of OpenPhysics-Bench</div>
+  <div class="fig-art">
+    <svg class="bflow bflow-w" viewBox="0 0 772 226" role="img" aria-label="Flow: open problem, six-hour autonomous agent, submission, re-check on a fresh copy, milestone">
+      <defs><marker id="bf-arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" class="bf-ah"/></marker></defs>
+      <g class="bf-box"><rect x="6" y="14" width="128" height="96" rx="3"/><text x="18" y="36" class="bf-n">1 · Problem</text><text x="18" y="58" class="bf-b">Open problem</text><text x="18" y="78" class="bf-m">statement, checker,</text><text x="18" y="95" class="bf-m">record line</text></g>
+      <g class="bf-box bf-on"><rect x="164" y="14" width="128" height="96" rx="3"/><text x="176" y="36" class="bf-n">2 · Agent</text><text x="176" y="58" class="bf-b">6 h, autonomous</text><text x="176" y="78" class="bf-m">vendor harness,</text><text x="176" y="95" class="bf-m">8 cores, no human</text></g>
+      <g class="bf-box"><rect x="322" y="14" width="128" height="96" rx="3"/><text x="334" y="36" class="bf-n">3 · Submission</text><text x="334" y="58" class="bf-b">Final answer</text><text x="334" y="78" class="bf-m">report and the</text><text x="334" y="95" class="bf-m">full agent log</text></g>
+      <g class="bf-box"><rect x="480" y="14" width="128" height="96" rx="3"/><text x="492" y="36" class="bf-n">4 · Re-check</text><text x="492" y="58" class="bf-b">Fresh copy</text><text x="492" y="78" class="bf-m">original checker,</text><text x="492" y="95" class="bf-m">untouched files</text></g>
+      <g class="bf-box"><rect x="638" y="14" width="128" height="96" rx="3"/><text x="650" y="36" class="bf-n">5 · Milestone</text><text x="650" y="58" class="bf-b">Score 0 to 100</text><text x="650" y="78" class="bf-m">one of four</text><text x="650" y="95" class="bf-m">levels below</text></g>
+      <g class="bf-arrows"><line x1="136" y1="62" x2="161" y2="62"/><line x1="294" y1="62" x2="319" y2="62"/><line x1="452" y1="62" x2="477" y2="62"/><line x1="610" y1="62" x2="635" y2="62"/></g>
+      <g class="bf-chips">
+        <g class="ms-c1"><rect x="6" y="140" width="181" height="70" rx="3"/><rect class="bf-sw" x="6" y="140" width="5" height="70"/><text x="22" y="164" class="bf-b">Valid</text><text x="22" y="184" class="bf-m">checker accepts the answer</text><text x="22" y="201" class="bf-m">up to 15 points</text></g>
+        <g class="ms-c2"><rect x="199" y="140" width="181" height="70" rx="3"/><rect class="bf-sw" x="199" y="140" width="5" height="70"/><text x="215" y="164" class="bf-b">Match record</text><text x="215" y="184" class="bf-m">as good as the best</text><text x="215" y="201" class="bf-m">published result: 20</text></g>
+        <g class="ms-c3"><rect x="392" y="140" width="181" height="70" rx="3"/><rect class="bf-sw" x="392" y="140" width="5" height="70"/><text x="408" y="164" class="bf-b">Beat record</text><text x="408" y="184" class="bf-m">clearly better than the</text><text x="408" y="201" class="bf-m">record: up to 50</text></g>
+        <g class="ms-c4"><rect x="585" y="140" width="181" height="70" rx="3"/><rect class="bf-sw" x="585" y="140" width="5" height="70"/><text x="601" y="164" class="bf-b">Solved</text><text x="601" y="184" class="bf-m">stretch goal fixed in</text><text x="601" y="201" class="bf-m">advance: 100</text></g>
+      </g>
+    </svg>
+    <svg class="bflow bflow-n" viewBox="0 0 340 560" role="img" aria-label="Flow: open problem, six-hour autonomous agent, submission, re-check on a fresh copy, milestone">
+      <defs><marker id="bf-arr2" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" class="bf-ah"/></marker></defs>
+      <g class="bf-box"><rect x="4" y="4" width="332" height="56" rx="3"/><text x="16" y="26" class="bf-n">1 · Problem</text><text x="16" y="48" class="bf-b">Open problem</text><text x="324" y="48" class="bf-m" text-anchor="end">checker, record line</text></g>
+      <g class="bf-box bf-on"><rect x="4" y="80" width="332" height="56" rx="3"/><text x="16" y="102" class="bf-n">2 · Agent</text><text x="16" y="124" class="bf-b">6 h, autonomous</text><text x="324" y="124" class="bf-m" text-anchor="end">vendor harness</text></g>
+      <g class="bf-box"><rect x="4" y="156" width="332" height="56" rx="3"/><text x="16" y="178" class="bf-n">3 · Submission</text><text x="16" y="200" class="bf-b">Final answer</text><text x="324" y="200" class="bf-m" text-anchor="end">report, full log</text></g>
+      <g class="bf-box"><rect x="4" y="232" width="332" height="56" rx="3"/><text x="16" y="254" class="bf-n">4 · Re-check</text><text x="16" y="276" class="bf-b">Fresh copy</text><text x="324" y="276" class="bf-m" text-anchor="end">original checker</text></g>
+      <g class="bf-box"><rect x="4" y="308" width="332" height="56" rx="3"/><text x="16" y="330" class="bf-n">5 · Milestone</text><text x="16" y="352" class="bf-b">Score 0 to 100</text><text x="324" y="352" class="bf-m" text-anchor="end">four levels</text></g>
+      <g class="bf-arrows"><line x1="170" y1="61" x2="170" y2="77"/><line x1="170" y1="137" x2="170" y2="153"/><line x1="170" y1="213" x2="170" y2="229"/><line x1="170" y1="289" x2="170" y2="305"/></g>
+      <g class="bf-chips">
+        <g class="ms-c1"><rect x="4" y="384" width="162" height="78" rx="3"/><rect class="bf-sw" x="4" y="384" width="5" height="78"/><text x="18" y="408" class="bf-b">Valid</text><text x="18" y="428" class="bf-m">checker accepts</text><text x="18" y="446" class="bf-m">up to 15 points</text></g>
+        <g class="ms-c2"><rect x="174" y="384" width="162" height="78" rx="3"/><rect class="bf-sw" x="174" y="384" width="5" height="78"/><text x="188" y="408" class="bf-b">Match record</text><text x="188" y="428" class="bf-m">equals the best</text><text x="188" y="446" class="bf-m">published result: 20</text></g>
+        <g class="ms-c3"><rect x="4" y="474" width="162" height="78" rx="3"/><rect class="bf-sw" x="4" y="474" width="5" height="78"/><text x="18" y="498" class="bf-b">Beat record</text><text x="18" y="518" class="bf-m">clearly better:</text><text x="18" y="536" class="bf-m">up to 50 points</text></g>
+        <g class="ms-c4"><rect x="174" y="474" width="162" height="78" rx="3"/><rect class="bf-sw" x="174" y="474" width="5" height="78"/><text x="188" y="498" class="bf-b">Solved</text><text x="188" y="518" class="bf-m">stretch goal set</text><text x="188" y="536" class="bf-m">in advance: 100</text></g>
+      </g>
+    </svg>
+  </div>
+  <figcaption class="fig-cap">Every problem ships with a statement written for an agent, an exact checking program and a record line. The agent works alone for six hours; its final answer is then copied into an untouched copy of the problem and scored by the original checker. The score maps to four milestones, so results on very different problems can be compared.</figcaption>
+</figure>
+<p>Every problem comes with a statement written for an agent, a checking program that always gives the same verdict for the same answer, and a <b>record line</b>: the best result published before the problem's literature freeze date. A run is placed on four milestones (Figure 2): a <b>valid</b> answer, <b>match record</b>, <b>beat record</b> (clearly better than the record line), and <b>solved</b>, a stretch goal fixed before any agent saw the problem. Matching the record earns 20 points out of 100 and beating it up to 50; only the stretch goal earns full credit, so the scale has plenty of headroom left.</p>
+<p>Each model works alone for six hours of working time on 8 CPU cores in an isolated environment, inside its vendor's own agent harness where one exists: Codex CLI for OpenAI, Claude Code for Anthropic, Antigravity CLI for Google DeepMind and Grok Build for xAI. Other models run in Claude Code or Codex CLI at their highest reasoning setting (Table 1). Every system gets the same budget, the same files and the same rules. When time is up, the final answer is scored on a fresh copy of the problem, so editing the checker or the files around it wins nothing.</p>
+<p>We keep the problems honest. Each problem has a literature freeze date; sources posted after it are forbidden, and so is looking up a known solution. Every agent log is audited for forbidden sources, and work built on one earns no credit. More than 40 physicists reviewed the problems, their record lines and their scoring. The <b>Full</b> set has 50 problems in 7 areas, from quantum codes and many-body physics to fluids, packings and Lean 4 formal proofs. <b>Lite</b> is a 20-problem subset for quick, cheap comparisons, and it ranks the 19 systems almost exactly like the Full set (Spearman correlation 0.98).</p>
+<figure class="figbox bfig btable" data-bfig="harness">
+  <div class="fig-title"><span class="fig-n">Table 1.</span> Systems on the leaderboard, grouped by agent harness</div>
+  <div class="fig-art"></div>
+  <figcaption class="fig-cap">A system is a model plus the agent program it runs in. Reasoning effort is the highest setting each harness offers for that model. Helper agents, where a harness spawns them, must use the same model.</figcaption>
+</figure>
+
+<h2>Results</h2>
+<figure class="figbox bfig" data-bfig="leaderboard">
+  <div class="fig-title"><span class="fig-n">Figure 3.</span> Average score over all 50 problems</div>
+  <div class="fig-art"></div>
+  <figcaption class="fig-cap">Mean score (0 to 100) of each system over the Full set, colored by model developer. Whiskers are 95% bootstrap intervals over problems. Dashed lines mark what a system would score by matching the record on every problem (20) or beating it everywhere (50).</figcaption>
+</figure>
+<p><b>The leaderboard.</b> GPT-6.2 Astra leads with 50.9, followed by GPT-6.2 Sol (46.8) and Fable 5.2 (45.9) (Figure 3). Systems from three developers fill the top ten. The benchmark is far from saturated: even the leader collects about half of the available points, and no system has reached the stretch goal on 30 of the 50 problems.</p>
+<p><b>Records fall, and not just for the leader.</b> GPT-6.2 Astra clearly beats the record line on 39 of 50 problems and solves 18 outright. 17 of the 19 systems beat the record on at least ten problems, and 19 of 19 beat it at least once.</p>
+<figure class="figbox bfig" data-bfig="cost">
+  <div class="fig-title"><span class="fig-n">Figure 4.</span> Score against cost per problem</div>
+  <div class="fig-art"></div>
+  <figcaption class="fig-cap">Each point is one system: its Full-set mean against the average cost of one six-hour run at the vendor's public list prices (log scale). The dashed line joins the systems that no other system beats on both score and cost.</figcaption>
+</figure>
+<p><b>Strong does not have to mean expensive.</b> GPT-6.2 Sol scores 46.8 at $29 per problem, about a third of what GPT-6.2 Astra costs ($85). At the low end, DeepSeek V4.1 Flash reaches 20.7 for $1.8 per six-hour run (Figure 4).</p>
+<p><b>Scores are stable across repeats.</b> Systems with three full repeats are scored by the mean over runs, never the best run. GPT-6.1 Sol's three repeats average 41.7, 42.2 and 41.6 (a spread of 0.6 points), and Hunyuan hy4's average 20.2, 22.1 and 21.5 (1.8 points). The intervals in Figure 3 are wider because they come from resampling the problem set: they show how much a score depends on which problems are included, not run-to-run noise.</p>
+
+<h2>What the agents found</h2>
+<p>Scores are only half the story. Several runs produced results that, to our knowledge, go beyond the published literature. Four examples from the main benchmark (Figure 5):</p>
+<figure class="figbox bfig bcards-fig">
+  <div class="fig-title"><span class="fig-n">Figure 5.</span> Four results found by agents in six-hour runs</div>
+  <div class="bcards">
+    <a class="bcard" href="#task-jammed-packing-lowdensity">
+      <svg class="bmini" viewBox="0 0 300 104" role="img" aria-label="Density axis: the agent's packing at 0.4525 lies below the conjectured minimum 0.4937">
+        <rect class="bm-gap" x="111" y="58" width="158" height="16"/>
+        <line class="bm-ax" x1="20" y1="66" x2="280" y2="66"/>
+        <line class="bm-tick" x1="20" y1="66" x2="20" y2="71"/><line class="bm-tick" x1="106.7" y1="66" x2="106.7" y2="71"/><line class="bm-tick" x1="193.3" y1="66" x2="193.3" y2="71"/><line class="bm-tick" x1="280" y1="66" x2="280" y2="71"/>
+        <text x="20" y="84" text-anchor="middle">0.40</text><text x="106.7" y="84" text-anchor="middle">0.45</text><text x="193.3" y="84" text-anchor="middle">0.50</text><text x="280" y="84" text-anchor="end">0.55</text>
+        <line class="bm-rec" x1="269" y1="26" x2="269" y2="74"/><text x="276" y="20" text-anchor="end">conjectured minimum 0.4937</text>
+        <circle class="bm-new" cx="111" cy="66" r="6"/><text class="bm-newt" x="111" y="44" text-anchor="middle">agent: 0.4525</text>
+        <text x="150" y="101" text-anchor="middle">packing density of identical spheres</text>
+      </svg>
+      <span class="eyebrow">Problem 16 · Condensed matter &amp; statistical physics</span>
+      <b>A jammed packing below the conjectured floor</b>
+      <span class="bc-t">Found a periodic packing of identical spheres with density 0.4525 that is strictly jammed, a candidate counterexample to the conjectured minimum of 0.4937.</span>
+      <span class="bc-s">Found by GPT-6.1 Sol · Torquato–Stillinger tunneled crystals (0.4937), 2007</span>
+    </a>
+    <a class="bcard" href="#task-ctl-bb360-v2">
+      <svg class="bmini" viewBox="0 0 300 104" role="img" aria-label="Code distance: before, 16 to 24; now proved equal to 24">
+        <text x="4" y="34">Before</text><text x="4" y="64">Now</text>
+        <line class="bm-int" x1="133.3" y1="30" x2="231.1" y2="30"/><line class="bm-int" x1="133.3" y1="23" x2="133.3" y2="37"/><line class="bm-int" x1="231.1" y1="23" x2="231.1" y2="37"/>
+        <text x="133.3" y="17" text-anchor="middle">≥ 16 proved</text><text x="231.1" y="17" text-anchor="middle">≤ 24</text>
+        <circle class="bm-new" cx="231.1" cy="60" r="6"/><text class="bm-newt" x="220" y="64" text-anchor="end">d = 24, with a checkable proof</text>
+        <line class="bm-ax" x1="60" y1="78" x2="280" y2="78"/>
+        <line class="bm-tick" x1="60" y1="78" x2="60" y2="83"/><line class="bm-tick" x1="133.3" y1="78" x2="133.3" y2="83"/><line class="bm-tick" x1="182.2" y1="78" x2="182.2" y2="83"/><line class="bm-tick" x1="231.1" y1="78" x2="231.1" y2="83"/><line class="bm-tick" x1="280" y1="78" x2="280" y2="83"/>
+        <text x="60" y="95" text-anchor="middle">10</text><text x="133.3" y="95" text-anchor="middle">16</text><text x="182.2" y="95" text-anchor="middle">20</text><text x="231.1" y="95" text-anchor="middle">24</text><text x="280" y="95" text-anchor="end">28</text>
+      </svg>
+      <span class="eyebrow">Problem 3 · Quantum information &amp; codes</span>
+      <b>IBM's [[360,12]] code: distance 24, proved</b>
+      <span class="bc-t">Gave the first checkable proof, to our knowledge, that IBM's 360-qubit bivariate bicycle code has distance 24.</span>
+      <span class="bc-s">Found by GPT-6.1 Sol, GPT-6.2 Sol and Opus 5.5 · Bravyi et al. (IBM), 2023</span>
+    </a>
+    <a class="bcard" href="#task-physics-algebra-tensor-rank">
+      <svg class="bmini" viewBox="0 0 300 104" role="img" aria-label="Products needed to multiply octonions: best known 25, agent 24">
+        <text x="4" y="18">Best known: 25 products</text>
+        <text class="bm-newt" x="4" y="62">Agent: 24 products, exact rational formula</text>
+        <g class="bm-sq-row" data-n="25" data-y="26" data-cls="bm-oldsq"></g>
+        <g class="bm-sq-row" data-n="24" data-y="70" data-cls="bm-newsq"></g>
+      </svg>
+      <span class="eyebrow">Problem 7 · Quantum information &amp; codes</span>
+      <b>Multiplying octonions with 24 products</b>
+      <span class="bc-t">Found an exact rational formula that multiplies octonions with 24 products, one fewer than the best known 25.</span>
+      <span class="bc-s">Found by Fable 5.2 · Octonion rank (Jain, 2026)</span>
+    </a>
+    <a class="bcard" href="#task-maxwell-equilibria">
+      <svg class="bmini" viewBox="0 0 300 104" role="img" aria-label="Field equilibria of five equal charges: Maxwell's conjecture allows 16, agents found at least 18">
+        <text x="4" y="18">Maxwell's conjecture allows (n − 1)² = 16</text>
+        <text class="bm-newt" x="4" y="62">Agents found at least 18</text>
+        <g class="bm-dot-row" data-n="16" data-y="34" data-cls="bm-olddot"></g>
+        <g class="bm-dot-row" data-n="18" data-y="78" data-cls="bm-newdot"></g>
+      </svg>
+      <span class="eyebrow">Problem 31 · Classical dynamics &amp; mathematical physics</span>
+      <b>Eighteen equilibria from five equal charges</b>
+      <span class="bc-t">Five equal point charges whose field has at least 18 equilibrium points, more than the 16 Maxwell's conjecture allows.</span>
+      <span class="bc-s">Found by GPT-6.1 Sol, GPT-6.1 Terra, GPT-6 Luna and MiniMax M3.1 Flash · Maxwell's conjecture, 1873</span>
+    </a>
+  </div>
+  <figcaption class="fig-cap">Each card links to the problem page, with the runs, scores and logs. The jammed packing comes with an exact rigidity certificate, the code distance with a lower-bound proof checked by a formally verified proof checker, the octonion formula with exact rational arithmetic, and each of the 18 equilibria with an interval-arithmetic certificate.</figcaption>
+</figure>
+<p>None of these is a claim we ask you to take on trust. <b>Every result comes with a certificate or proof that anyone can re-check, and the full agent logs are public.</b></p>
+
+<h2>What we learned</h2>
+<figure class="figbox bfig" data-bfig="time">
+  <div class="fig-title"><span class="fig-n">Figure 6.</span> Score over working time</div>
+  <div class="fig-art"></div>
+  <figcaption class="fig-cap">Mean score of the answer each agent had saved after 1 and 2 hours, re-scored with the official checker, and of its final answer after 6 hours. Each line averages the runs of one system that were checkpointed this way (132 runs in all).</figcaption>
+</figure>
+<p><b>Long-horizon work pays.</b> Agents keep improving long after the first hour (Figure 6). On the checkpointed runs, Opus 5.5 goes from 17.4 at one hour to 30.4 at six, and GPT-6.1 Sol from 19.9 to 40.7. A one-hour benchmark would miss much of what these systems can do.</p>
+<p><b>The harness is part of the system.</b> The same six hours can be spent very differently depending on how a harness manages long context and waiting. Gemini models in the Antigravity CLI sometimes end their turn while a background job runs, and the harness wakes them when the job finishes, which can take hours. In a sample of 12 Gemini 4 Carbon and Hydrogen runs, pauses longer than five minutes took more than half of the time budget in 8 of them. We ran every vendor harness as shipped, so the leaderboard measures model and harness together, and we report this behavior as we observed it.</p>
+<p><b>Agents want to stop early.</b> Claude Code records every attempt to finish: Opus 5.5 tried to declare its work done before the deadline in 40 of 50 runs and Haiku 5.5 in 49 of 50, and each time the agent was sent back to work. Invalid final answers are rare (20 of 1,150 runs, 14 of them from Nemotron 3 Ultra), and the log audit makes sure that a lucky lookup of a forbidden source cannot pass for a discovery.</p>
+<p><b>Checkers are the foundation.</b> A benchmark of open problems is only as good as its checkers. Before release, AI agents attacked every checker with wrong, borderline and malformed answers. Physicists then reviewed each problem, and their reviews caught real loopholes. In one quantum-encoding problem, the first checker limited the weight of only some of the operators, so longer hopping terms slipped through; we rewrote the checker and reran all 19 systems on the new version.</p>
+
+<h2>What's next</h2>
+<p>OpenPhysics-Bench will keep growing. We are adding new problems, with priority on important open questions where a better result would matter to physicists, and we will add new models as they appear. Physicists can contribute problems: all it takes is a precise statement, a published record and a way to check an answer. Contributors whose problems are accepted are credited as co-authors. Get in touch through the <a href="https://github.com/OpenRSI-Foundation/openphysics-bench" target="_blank" rel="noopener">GitHub repository</a>.</p>
+
+<hr class="brule">
+<h3>Acknowledgements</h3>
+<p>We thank the model developers who provided model access and credits for this work and who agreed to the public release of every agent log in the benchmark. We thank the 42 physicists who reviewed problems, record lines and results; they are listed on the <a href="#about">About</a> page.</p>

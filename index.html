@@ -69,7 +69,7 @@ nav.tabs { display: flex; gap: 2px 16px; flex-wrap: wrap; flex: 1 1 auto }
 nav.tabs a { font: 500 var(--s-sm)/1 var(--f-sans); color: var(--muted); padding: 6px 0; border-bottom: 2px solid transparent; letter-spacing: 0.02em }
 nav.tabs a:hover { color: var(--ink); text-decoration: none }
 nav.tabs a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--accent) }
-.preview-tag { font: 400 var(--s-xs) var(--f-sans); color: var(--muted) }
+.snap-tag { font: 400 var(--s-xs) var(--f-sans); color: var(--muted) }
 
 main { padding-block: 34px 56px }
 section.view { display: grid; gap: 30px; grid-template-columns: minmax(0, 1fr) }
@@ -290,7 +290,7 @@ svg.fig .fl-w { font-size: 10px; font-weight: 600; fill: var(--paper) } svg.fig 
   header.bar .wrap { gap: 6px 12px }
   nav.tabs { flex-wrap: nowrap; overflow-x: auto; width: 100%; order: 3; gap: 16px }
   nav.tabs a { flex: none }
-  .preview-tag { margin-left: auto }
+  .snap-tag { margin-left: auto }
   .ev { grid-template-columns: 52px minmax(0, 1fr); gap: 4px 10px } .ev .tm { grid-row: span 2 } .ev .kd, .ev .bd { grid-column: 2 }
   .disc article { grid-template-columns: minmax(0, 1fr); gap: 6px }
   .news { grid-template-columns: minmax(0, 1fr); gap: 0 }
@@ -523,7 +523,19 @@ svg.pareto .ref { stroke: var(--ink); stroke-dasharray: 4 3; opacity: .5 }
 .ev .sn { font: 400 var(--s-xs) var(--f-sans); color: var(--muted); font-variant-numeric: tabular-nums }
 .trace .ev { grid-template-columns: 44px 52px 96px minmax(0, 1fr) }
 .refs-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px }
-.refs-list li { display: grid; gap: 2px; padding-left: 12px; border-left: 2px solid var(--hair) }
+.refs-list li { display: grid; gap: 2px; padding-left: 12px; border-left: 2px solid var(--hair); min-width: 0; overflow-wrap: anywhere }
+.rctab td { vertical-align: top; min-width: 0 }
+.rctab td:nth-child(1) { white-space: nowrap }
+.rctab td:nth-child(2), .rctab td:nth-child(4) { min-width: 220px }
+.rc-a { display: inline-block; white-space: nowrap; font: 600 var(--s-xs)/1.4 var(--f-sans); padding: 1px 7px; border-radius: 999px; border: 1px solid var(--hair); color: var(--ink) }
+.rc-a.rc-no, .rc-a.rc-na { color: var(--muted) }
+@media (max-width: 640px) {
+  .rctab thead { display: none }
+  .rctab, .rctab tbody, .rctab tr, .rctab td { display: block; width: auto }
+  .rctab tr { padding: 10px 0; border-bottom: 1px solid var(--hair) }
+  .rctab td, .rctab td:nth-child(1), .rctab td:nth-child(2), .rctab td:nth-child(4) { min-width: 0; white-space: normal; border: 0; padding: 2px 0 }
+  .rctab td::before { content: attr(data-l); display: block; font: 600 var(--s-xs)/1.4 var(--f-sans); color: var(--muted) }
+}
 .refs-list .note2 { font: 400 var(--s-sm)/1.5 var(--f-sans); color: var(--muted) }
 @media (max-width: 820px) {
   .tstats { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) } .tstats > div:nth-child(3) { padding-left: 0; border-left: 0 }
@@ -642,7 +654,8 @@ svg.hfig { width: 100%; height: auto; display: block; align-self: center; overfl
 .hb-f { position: absolute; left: 0; top: 0; bottom: 0; background: color-mix(in srgb, var(--accent) 55%, var(--paper)) }
 .hb:nth-child(-n+3) .hb-f { background: var(--accent) }
 .hb-v { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600 }
-.home-sec.hcontrib { margin: 0; padding-left: 0 }
+.home-sec.hcontrib { margin: 0; padding-left: 0; grid-template-columns: minmax(0, 1fr); min-width: 0 }
+.hcontrib > * { min-width: 0 }
 .rules3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 28px }
 .rules3 > div { display: grid; gap: 6px; align-content: start; border-top: 1px solid var(--rule); padding-top: 12px; min-width: 0 }
 .rules3 b { font: 600 var(--s-md)/1.35 var(--f-text) } .rules3 span { font: 400 var(--s-sm)/1.55 var(--f-sans); color: var(--muted) }
@@ -810,7 +823,7 @@ svg.hfig { width: 100%; height: auto; display: block; align-self: center; overfl
 .rules3.r2 { grid-template-columns: repeat(2, minmax(0, 1fr)) }
 .rules3.r2 > div > b { font: 600 var(--s-lg)/1.3 var(--f-text) }
 .rules3 .cl2 { display: flex; flex-wrap: wrap; gap: 4px 18px; font: 600 var(--s-sm) var(--f-sans); color: inherit }
-.cchk { margin: 0 }
+.cverify { margin: 0 }
 @media (max-width: 820px) { .rules3.r2 { grid-template-columns: minmax(0, 1fr) } .home.hp { gap: 64px } }
 @media (max-width: 640px) {
   .home.hp { gap: 52px }
@@ -915,9 +928,135 @@ svg.hfig { width: 100%; height: auto; display: block; align-self: center; overfl
   .cn-idx ul:not(.cn-subs) li a { display: inline-flex; gap: 6px; padding: 3px 9px 3px 7px; border: 1px solid var(--hair); border-radius: 999px; font-size: var(--s-xs) }
   .cn-idx ul:not(.cn-subs) .cn-sw { width: 9px; height: 9px }
 }
+/* 2026-11-30 blog: #blog (list) and #blog/<slug> (post); post bodies are fragments in data/blog/ (build_site_data.py) */
+.blist { display: grid; gap: 0; border-top: 2px solid var(--rule); border-bottom: 2px solid var(--rule) }
+.blist article { display: grid; gap: 6px; padding: 18px 0; border-bottom: 1px solid var(--hair); min-width: 0 }
+.blist article:last-child { border-bottom: 0 }
+.blist h2 { font: 600 var(--s-xl)/1.3 var(--f-text) } .blist h2 a { color: var(--ink) }
+.blist .bsum { font-size: 1.04rem; line-height: 1.6; max-width: 72ch; margin: 0 }
+.blist .bby { font: 400 var(--s-sm)/1.5 var(--f-sans); color: var(--muted) }
+.bpost { max-width: 800px; display: grid; gap: 0; min-width: 0 }
+.bpost .bhead { display: grid; gap: 10px; padding-bottom: 22px; border-bottom: 1px solid var(--rule); margin-bottom: 26px }
+.bpost .bhead h1 { font-size: 2.3rem; font-weight: 700; letter-spacing: -0.01em; line-height: 1.2 }
+.bpost .bauth { font: 400 var(--s-md)/1.5 var(--f-sans); color: var(--ink) }
+.bpost .baff { font: 400 italic var(--s-md)/1.4 var(--f-text); color: var(--muted) }
+.bbtns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px }
+.bbtns a { font: 500 var(--s-sm)/1 var(--f-sans); padding: 8px 12px; border: 1px solid var(--hair); border-radius: 2px; color: var(--accent); background: var(--paper) }
+.bbtns a:hover { border-color: var(--accent); text-decoration: none; background: var(--accent-tint) }
+.bbtns a.ext::after { content: " \2197" }
+.bbody { font-size: 1.06rem; line-height: 1.68; overflow-wrap: anywhere; min-width: 0 }
+.bbody > p { margin: 0 0 1em }
+.bbody p.blede { font-size: 1.14rem; line-height: 1.65 }
+.bbody h2 { font-size: var(--s-xl); margin: 1.6em 0 0.6em }
+.bbody h3 { font-size: var(--s-lg); margin: 1.2em 0 0.5em }
+.bbody hr.brule { border: 0; border-top: 1px solid var(--rule); margin: 2em 0 0.4em }
+.bbody figure.bfig { margin: 1.4em 0 1.5em }
+.bbody .fig-cap { line-height: 1.55 }
+.bbody .fig-art { overflow: hidden }
+svg.bflow { width: 100%; height: auto; display: block }
+.figbox .fig-art svg.bflow-n { display: none }
+.bf-box rect { fill: var(--tint); stroke: var(--hair) } .bf-box.bf-on rect { stroke: var(--accent); stroke-width: 1.5; fill: var(--accent-tint) }
+svg.bflow text { font-family: var(--f-sans) } .bf-n { font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; fill: var(--muted) }
+.bf-b { font-size: 15px; font-weight: 600; fill: var(--ink) } .bf-m { font-size: 12.5px; fill: var(--muted) }
+.bf-arrows line { stroke: var(--ink); stroke-width: 1.4; marker-end: url(#bf-arr) } .bflow-n .bf-arrows line { marker-end: url(#bf-arr2) }
+.bf-ah { fill: var(--ink) }
+.bf-chips rect { fill: var(--paper); stroke: var(--hair) } .bf-chips rect.bf-sw { stroke: none; fill: var(--c) }
+.ms-c1 { --c: var(--l1) } .ms-c2 { --c: var(--l2) } .ms-c3 { --c: var(--l3) } .ms-c4 { --c: var(--l4) }
+svg.bchart { width: 100%; height: auto; display: block; overflow: visible }
+svg.bchart text { font: 12px var(--f-sans); fill: var(--muted) }
+svg.bchart text.nm { fill: var(--ink) } svg.bchart text.vl { fill: var(--ink); font-weight: 600 } svg.bchart text.on { font-weight: 600 }
+svg.bchart .grid { stroke: var(--hair) } svg.bchart .axis { stroke: var(--ink) } svg.bchart .ref { stroke: var(--muted); stroke-dasharray: 4 3 }
+svg.bchart .ci { stroke: var(--ink); stroke-width: 1.2; opacity: .7 }
+svg.bchart .front { fill: none; stroke: var(--accent); stroke-width: 1.6; stroke-dasharray: 5 4 }
+svg.bchart .pt { stroke: var(--paper); stroke-width: 1.5 } svg.bchart .pt.on { stroke: var(--ink); stroke-width: 1.6 }
+svg.bchart .ln { fill: none; stroke-width: 2.2 }
+.blegend { display: flex; flex-wrap: wrap; gap: 4px 16px; font: 400 var(--s-xs)/1.4 var(--f-sans); color: var(--muted); margin: 2px 0 6px }
+.blegend i { display: inline-block; width: 10px; height: 10px; margin-right: 5px; vertical-align: -1px; background: var(--c) }
+.btable .fig-art { padding: 0 8px }
+.btable table { font-size: var(--s-sm) } .btable td:first-child { white-space: nowrap; font-weight: 600 }
+.bcards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px }
+.bcard { display: grid; gap: 6px; align-content: start; background: var(--paper); border: 1px solid var(--hair); border-top: 2px solid var(--l3); padding: 12px 14px 14px; color: var(--ink); min-width: 0 }
+.bcard:hover { text-decoration: none; border-color: var(--accent); border-top-color: var(--l3) }
+.bcard b { font: 600 var(--s-lg)/1.3 var(--f-text) } .bcard .bc-t { font: 400 var(--s-sm)/1.55 var(--f-sans) } .bcard .bc-s { font: 400 var(--s-xs)/1.45 var(--f-sans); color: var(--muted) }
+.bcard::after { content: "Problem page \2192"; font: 500 var(--s-xs) var(--f-sans); color: var(--accent) }
+svg.bmini { width: 100%; height: auto; display: block; margin-bottom: 4px }
+svg.bmini text { font: 11px var(--f-sans); fill: var(--muted) } svg.bmini text.bm-newt { fill: var(--l3); font-weight: 600 }
+.bm-ax, .bm-tick { stroke: var(--ink); stroke-width: 1 } .bm-rec { stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 4 3 }
+.bm-gap { fill: color-mix(in srgb, var(--l3) 16%, transparent) } .bm-new { fill: var(--l3); stroke: var(--paper); stroke-width: 1.5 }
+.bm-int { stroke: var(--muted); stroke-width: 2 } .bm-oldsq, .bm-olddot { fill: var(--tint); stroke: var(--muted) } .bm-newsq, .bm-newdot { fill: var(--l3) }
+.bbib { display: grid; gap: 8px; font-family: var(--f-sans) }
+.bcmp { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px }
+.bcmp-col { display: grid; gap: 10px; align-content: start; background: var(--paper); border: 1px solid var(--hair); padding: 14px 16px 12px; min-width: 0 }
+.bcmp-old { border-top: 2px solid var(--muted) } .bcmp-new { border-top: 2px solid var(--accent) }
+.bcmp-h { display: grid; gap: 3px } .bcmp-h b { font: 600 var(--s-lg)/1.25 var(--f-text); color: var(--ink) }
+.bcmp-new .bcmp-h .eyebrow { color: var(--accent) }
+svg.bcmp-viz { width: 100%; height: auto; display: block }
+svg.bcmp-viz text { font: 11px var(--f-sans); fill: var(--muted) }
+.bc-ax { stroke: var(--ink); stroke-width: 1 } .bc-ceil { stroke: var(--muted); stroke-width: 1.2; stroke-dasharray: 4 3 }
+.bc-old { fill: none; stroke: var(--muted); stroke-width: 2 } .bc-oldpt { fill: var(--paper); stroke: var(--muted); stroke-width: 1.5 }
+.bc-above { fill: color-mix(in srgb, var(--l3) 13%, transparent) } .bc-rec { stroke: var(--ink); stroke-width: 1.2; stroke-dasharray: 5 3; opacity: .75 }
+.bc-new { fill: none; stroke: var(--accent); stroke-width: 2.2; stroke-linejoin: round } .bc-hit { fill: var(--l3); stroke: var(--paper); stroke-width: 1.5 }
+svg.bcmp-viz text.bc-hitt { fill: var(--l3); font-weight: 600 }
+.bcmp-l { margin: 0; display: grid; border-top: 1px solid var(--hair); font-family: var(--f-sans) }
+.bcmp-l > div { display: grid; grid-template-columns: 5.6em minmax(0, 1fr); gap: 8px; padding: 6px 0; border-bottom: 1px solid var(--hair) }
+.bcmp-l > div:last-child { border-bottom: 0 }
+.bcmp-l dt { font-size: var(--s-xs); color: var(--muted); letter-spacing: .02em; padding-top: 2px }
+.bcmp-l dd { margin: 0; font-size: var(--s-sm); color: var(--ink) } .bcmp-new .bcmp-l > div:last-child dd { color: var(--l3); font-weight: 600 }
+@media (max-width: 600px) {
+  .figbox .fig-art svg.bflow-w { display: none } .figbox .fig-art svg.bflow-n { display: block; max-width: 420px; margin: 0 auto }
+  .bcards { grid-template-columns: minmax(0, 1fr) }
+  .btable .bdev { display: none }
+  .bcmp { grid-template-columns: minmax(0, 1fr) }
+  .bpost .bhead h1 { font-size: 1.75rem }
+  .bbody { font-size: 1rem } .bbody p.blede { font-size: 1.06rem }
+  .bbtns a { padding: 7px 10px }
+}
+/* 2026-11-30 ux: GitHub / Hugging Face links (top bar, bench sub-nav, Commons), split agent prompts, #run-bench guide */
+.bar-ext { display: flex; align-items: center; gap: 16px; flex: none }
+.bar-ext a { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font: 500 var(--s-sm)/1 var(--f-sans); padding: 6px 0 }
+.bar-ext a:hover { color: var(--ink); text-decoration: none }
+.bar-ext svg, .xl svg { width: 17px; height: 17px; flex: none }
+.subnav .sn-ext { margin-left: auto; display: inline-flex; flex-wrap: wrap; gap: 4px 14px }
+.subnav a.xl, .xlinks a.xl { display: inline-flex; align-items: center; gap: 5px; color: var(--muted); font: 500 var(--s-xs)/1.2 var(--f-sans); border-bottom: 0 }
+.subnav a.xl:hover, .xlinks a.xl:hover { color: var(--ink); text-decoration: none }
+.xl svg { width: 15px; height: 15px }
+.xlinks { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; margin: 0; font: 500 var(--s-xs)/1.4 var(--f-sans); color: var(--muted) }
+.xlinks .xl-t { font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase }
+.apair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; min-width: 0 }
+.apcard { display: grid; gap: 10px; align-content: start; border-top: 2px solid var(--rule); padding-top: 12px; min-width: 0 }
+.apcard > b { font: 600 var(--s-lg)/1.3 var(--f-text); color: var(--ink) }
+.apcard > .apd { font: 400 var(--s-sm)/1.55 var(--f-sans); color: var(--muted) }
+.apcard .ap-box { padding: 10px 10px 10px 14px } .apcard .ap-line { font-size: var(--s-sm) } .apcard .ap-copy { padding: 9px 12px }
+.cnd .apcard .ap-box { flex-direction: column; align-items: flex-start } .cnd .apcard .ap-line { width: 100% }
+.apcard .byhand { font: 400 var(--s-xs)/1.4 var(--f-sans); color: var(--muted) } .apcard .byhand a { color: var(--muted); text-decoration: underline }
+.apcard .byhand a:hover { color: var(--accent) }
+.rb { display: grid; gap: 26px; max-width: 860px; min-width: 0 }
+.rb-facts { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 0; padding: 10px 0; border-top: 2px solid var(--rule); border-bottom: 1px solid var(--rule); font: 400 var(--s-sm)/1.4 var(--f-sans); color: var(--muted) }
+.rb-facts b { color: var(--ink); font-weight: 600 }
+ol.rb-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 26px; counter-reset: rb; min-width: 0 }
+ol.rb-steps > li { display: grid; gap: 8px; counter-increment: rb; min-width: 0; padding-left: 40px; position: relative }
+ol.rb-steps > li::before { content: counter(rb); position: absolute; left: 0; top: 0; width: 26px; height: 26px; border-radius: 50%; border: 1.5px solid var(--accent); color: var(--accent); font: 600 var(--s-sm)/23px var(--f-sans); text-align: center }
+ol.rb-steps h2 { margin: 1px 0 0; font: 600 var(--s-lg)/1.35 var(--f-text); text-transform: none; letter-spacing: 0 }
+ol.rb-steps p, .rb ul { margin: 0; max-width: 75ch }
+.rb ul { padding-left: 1.2em; display: grid; gap: 4px }
+.cmd { position: relative; min-width: 0 }
+.cmd pre { white-space: pre-wrap; overflow-wrap: anywhere; max-height: none; padding: 12px 74px 12px 14px; font-size: var(--s-xs); border-left: 2px solid var(--accent) }
+.cmd .cmd-copy { position: absolute; top: 6px; right: 6px; padding: 4px 9px; font-size: var(--s-xs) }
+.cmd .cmd-copy.ok { color: var(--ok); border-color: var(--ok) }
+.snap-tag:empty { display: none }
+@media (max-width: 1040px) { .bar-ext .bx-t { display: none } .bar-ext { gap: 12px } }
+@media (max-width: 820px) {
+  .bar-ext { margin-left: auto } .bar-ext + .snap-tag { margin-left: 0 }
+  .apair { grid-template-columns: minmax(0, 1fr) }
+  .subnav .sn-ext { margin-left: 0; flex-basis: 100% }
+}
+@media (max-width: 640px) {
+  ol.rb-steps > li { padding-left: 0; padding-top: 34px } ol.rb-steps > li::before { top: 0 }
+  .apcard .ap-copy { width: 100% }
+}
 </style>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="lg-openai" viewBox="0 0 24 24"><path d="M9.205 8.658v-2.26c0-.19.072-.333.238-.428l4.543-2.616c.619-.357 1.356-.523 2.117-.523 2.854 0 4.662 2.212 4.662 4.566 0 .167 0 .357-.024.547l-4.71-2.759a.797.797 0 00-.856 0l-5.97 3.473zm10.609 8.8V12.06c0-.333-.143-.57-.429-.737l-5.97-3.473 1.95-1.118a.433.433 0 01.476 0l4.543 2.617c1.309.76 2.189 2.378 2.189 3.948 0 1.808-1.07 3.473-2.76 4.163zM7.802 12.703l-1.95-1.142c-.167-.095-.239-.238-.239-.428V5.899c0-2.545 1.95-4.472 4.591-4.472 1 0 1.927.333 2.712.928L8.23 5.067c-.285.166-.428.404-.428.737v6.898zM12 15.128l-2.795-1.57v-3.33L12 8.658l2.795 1.57v3.33L12 15.128zm1.796 7.23c-1 0-1.927-.332-2.712-.927l4.686-2.712c.285-.166.428-.404.428-.737v-6.898l1.974 1.142c.167.095.238.238.238.428v5.233c0 2.545-1.974 4.472-4.614 4.472zm-5.637-5.303l-4.544-2.617c-1.308-.761-2.188-2.378-2.188-3.948A4.482 4.482 0 014.21 6.327v5.423c0 .333.143.571.428.738l5.947 3.449-1.95 1.118a.432.432 0 01-.476 0zm-.262 3.9c-2.688 0-4.662-2.021-4.662-4.519 0-.19.024-.38.047-.57l4.686 2.71c.286.167.571.167.856 0l5.97-3.448v2.26c0 .19-.07.333-.237.428l-4.543 2.616c-.619.357-1.356.523-2.117.523zm5.899 2.83a5.947 5.947 0 005.827-4.756C22.287 18.339 24 15.84 24 13.296c0-1.665-.713-3.282-1.998-4.448.119-.5.19-.999.19-1.498 0-3.401-2.759-5.947-5.946-5.947-.642 0-1.26.095-1.88.31A5.962 5.962 0 0010.205 0a5.947 5.947 0 00-5.827 4.757C1.713 5.447 0 7.945 0 10.49c0 1.666.713 3.283 1.998 4.448-.119.5-.19 1-.19 1.499 0 3.401 2.759 5.946 5.946 5.946.642 0 1.26-.095 1.88-.309a5.96 5.96 0 004.162 1.713z"></path></symbol><symbol id="lg-claude" viewBox="0 0 24 24"><path d="M4.709 15.955l4.72-2.647.08-.23-.08-.128H9.2l-.79-.048-2.698-.073-2.339-.097-2.266-.122-.571-.121L0 11.784l.055-.352.48-.321.686.06 1.52.103 2.278.158 1.652.097 2.449.255h.389l.055-.157-.134-.098-.103-.097-2.358-1.596-2.552-1.688-1.336-.972-.724-.491-.364-.462-.158-1.008.656-.722.881.06.225.061.893.686 1.908 1.476 2.491 1.833.365.304.145-.103.019-.073-.164-.274-1.355-2.446-1.446-2.49-.644-1.032-.17-.619a2.97 2.97 0 01-.104-.729L6.283.134 6.696 0l.996.134.42.364.62 1.414 1.002 2.229 1.555 3.03.456.898.243.832.091.255h.158V9.01l.128-1.706.237-2.095.23-2.695.08-.76.376-.91.747-.492.584.28.48.685-.067.444-.286 1.851-.559 2.903-.364 1.942h.212l.243-.242.985-1.306 1.652-2.064.73-.82.85-.904.547-.431h1.033l.76 1.129-.34 1.166-1.064 1.347-.881 1.142-1.264 1.7-.79 1.36.073.11.188-.02 2.856-.606 1.543-.28 1.841-.315.833.388.091.395-.328.807-1.969.486-2.309.462-3.439.813-.042.03.049.061 1.549.146.662.036h1.622l3.02.225.79.522.474.638-.079.485-1.215.62-1.64-.389-3.829-.91-1.312-.329h-.182v.11l1.093 1.068 2.006 1.81 2.509 2.33.127.578-.322.455-.34-.049-2.205-1.657-.851-.747-1.926-1.62h-.128v.17l.444.649 2.345 3.521.122 1.08-.17.353-.608.213-.668-.122-1.374-1.925-1.415-2.167-1.143-1.943-.14.08-.674 7.254-.316.37-.729.28-.607-.461-.322-.747.322-1.476.389-1.924.315-1.53.286-1.9.17-.632-.012-.042-.14.018-1.434 1.967-2.18 2.945-1.726 1.845-.414.164-.717-.37.067-.662.401-.589 2.388-3.036 1.44-1.882.93-1.086-.006-.158h-.055L4.132 18.56l-1.13.146-.487-.456.061-.746.231-.243 1.908-1.312-.006.006z" fill="#D97757" fill-rule="nonzero"></path></symbol><symbol id="lg-gemini" viewBox="0 0 24 24"><path d="M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z" fill="#3186FF"></path><path d="M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z" fill="url(#lggemini-gemini-0-_R_0_)"></path><path d="M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z" fill="url(#lggemini-gemini-1-_R_0_)"></path><path d="M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z" fill="url(#lggemini-gemini-2-_R_0_)"></path><defs><linearGradient gradientUnits="userSpaceOnUse" id="lggemini-gemini-0-_R_0_" x1="7" x2="11" y1="15.5" y2="12"><stop stop-color="#08B962"></stop><stop offset="1" stop-color="#08B962" stop-opacity="0"></stop></linearGradient><linearGradient gradientUnits="userSpaceOnUse" id="lggemini-gemini-1-_R_0_" x1="8" x2="11.5" y1="5.5" y2="11"><stop stop-color="#F94543"></stop><stop offset="1" stop-color="#F94543" stop-opacity="0"></stop></linearGradient><linearGradient gradientUnits="userSpaceOnUse" id="lggemini-gemini-2-_R_0_" x1="3.5" x2="17.5" y1="13.5" y2="12"><stop stop-color="#FABC12"></stop><stop offset=".46" stop-color="#FABC12" stop-opacity="0"></stop></linearGradient></defs></symbol><symbol id="lg-grok" viewBox="0 0 24 24"><path d="M9.27 15.29l7.978-5.897c.391-.29.95-.177 1.137.272.98 2.369.542 5.215-1.41 7.169-1.951 1.954-4.667 2.382-7.149 1.406l-2.711 1.257c3.889 2.661 8.611 2.003 11.562-.953 2.341-2.344 3.066-5.539 2.388-8.42l.006.007c-.983-4.232.242-5.924 2.75-9.383.06-.082.12-.164.179-.248l-3.301 3.305v-.01L9.267 15.292M7.623 16.723c-2.792-2.67-2.31-6.801.071-9.184 1.761-1.763 4.647-2.483 7.166-1.425l2.705-1.25a7.808 7.808 0 00-1.829-1A8.975 8.975 0 005.984 5.83c-2.533 2.536-3.33 6.436-1.962 9.764 1.022 2.487-.653 4.246-2.34 6.022-.599.63-1.199 1.259-1.682 1.925l7.62-6.815"></path></symbol><symbol id="lg-deepseek" viewBox="0 0 24 24"><path d="M23.748 4.482c-.254-.124-.364.113-.512.234-.051.039-.094.09-.137.136-.372.397-.806.657-1.373.626-.829-.046-1.537.214-2.163.848-.133-.782-.575-1.248-1.247-1.548-.352-.156-.708-.311-.955-.65-.172-.241-.219-.51-.305-.774-.055-.16-.11-.323-.293-.35-.2-.031-.278.136-.356.276-.313.572-.434 1.202-.422 1.84.027 1.436.633 2.58 1.838 3.393.137.093.172.187.129.323-.082.28-.18.552-.266.833-.055.179-.137.217-.329.14a5.526 5.526 0 01-1.736-1.18c-.857-.828-1.631-1.742-2.597-2.458a11.365 11.365 0 00-.689-.471c-.985-.957.13-1.743.388-1.836.27-.098.093-.432-.779-.428-.872.004-1.67.295-2.687.684a3.055 3.055 0 01-.465.137 9.597 9.597 0 00-2.883-.102c-1.885.21-3.39 1.102-4.497 2.623C.082 8.606-.231 10.684.152 12.85c.403 2.284 1.569 4.175 3.36 5.653 1.858 1.533 3.997 2.284 6.438 2.14 1.482-.085 3.133-.284 4.994-1.86.47.234.962.327 1.78.397.63.059 1.236-.03 1.705-.128.735-.156.684-.837.419-.961-2.155-1.004-1.682-.595-2.113-.926 1.096-1.296 2.746-2.642 3.392-7.003.05-.347.007-.565 0-.845-.004-.17.035-.237.23-.256a4.173 4.173 0 001.545-.475c1.396-.763 1.96-2.015 2.093-3.517.02-.23-.004-.467-.247-.588zM11.581 18c-2.089-1.642-3.102-2.183-3.52-2.16-.392.024-.321.471-.235.763.09.288.207.486.371.739.114.167.192.416-.113.603-.673.416-1.842-.14-1.897-.167-1.361-.802-2.5-1.86-3.301-3.307-.774-1.393-1.224-2.887-1.298-4.482-.02-.386.093-.522.477-.592a4.696 4.696 0 011.529-.039c2.132.312 3.946 1.265 5.468 2.774.868.86 1.525 1.887 2.202 2.891.72 1.066 1.494 2.082 2.48 2.914.348.292.625.514.891.677-.802.09-2.14.11-3.054-.614zm1-6.44a.306.306 0 01.415-.287.302.302 0 01.2.288.306.306 0 01-.31.307.303.303 0 01-.304-.308zm3.11 1.596c-.2.081-.399.151-.59.16a1.245 1.245 0 01-.798-.254c-.274-.23-.47-.358-.552-.758a1.73 1.73 0 01.016-.588c.07-.327-.008-.537-.239-.727-.187-.156-.426-.199-.688-.199a.559.559 0 01-.254-.078c-.11-.054-.2-.19-.114-.358.028-.054.16-.186.192-.21.356-.202.767-.136 1.146.016.352.144.618.408 1.001.782.391.451.462.576.685.914.176.265.336.537.445.848.067.195-.019.354-.25.452z" fill="#4D6BFE"></path></symbol><symbol id="lg-kimi" viewBox="0 0 24 24"><path d="M21.846 0a1.923 1.923 0 110 3.846H20.15a.226.226 0 01-.227-.226V1.923C19.923.861 20.784 0 21.846 0z" fill="#1783FF"></path><path d="M11.065 11.199l7.257-7.2c.137-.136.06-.41-.116-.41H14.3a.164.164 0 00-.117.051l-7.82 7.756c-.122.12-.302.013-.302-.179V3.82c0-.127-.083-.23-.185-.23H3.186c-.103 0-.186.103-.186.23V19.77c0 .128.083.23.186.23h2.69c.103 0 .186-.102.186-.23v-3.25c0-.069.025-.135.069-.178l2.424-2.406a.158.158 0 01.205-.023l6.484 4.772a7.677 7.677 0 003.453 1.283c.108.012.2-.095.2-.23v-3.06c0-.117-.07-.212-.164-.227a5.028 5.028 0 01-2.027-.807l-5.613-4.064c-.117-.078-.132-.279-.028-.381z" fill="currentColor"></path></symbol><symbol id="lg-zai" viewBox="0 0 24 24"><path d="M12.105 2L9.927 4.953H.653L2.83 2h9.276zM23.254 19.048L21.078 22h-9.242l2.174-2.952h9.244zM24 2L9.264 22H0L14.736 2H24z"></path></symbol><symbol id="lg-minimax" viewBox="0 0 24 24"><defs><linearGradient id="lgminimax-minimax-_R_0_" x1="0%" x2="100.182%" y1="50.057%" y2="50.057%"><stop offset="0%" stop-color="#E2167E"></stop><stop offset="100%" stop-color="#FE603C"></stop></linearGradient></defs><path d="M16.278 2c1.156 0 2.093.927 2.093 2.07v12.501a.74.74 0 00.744.709.74.74 0 00.743-.709V9.099a2.06 2.06 0 012.071-2.049A2.06 2.06 0 0124 9.1v6.561a.649.649 0 01-.652.645.649.649 0 01-.653-.645V9.1a.762.762 0 00-.766-.758.762.762 0 00-.766.758v7.472a2.037 2.037 0 01-2.048 2.026 2.037 2.037 0 01-2.048-2.026v-12.5a.785.785 0 00-.788-.753.785.785 0 00-.789.752l-.001 15.904A2.037 2.037 0 0113.441 22a2.037 2.037 0 01-2.048-2.026V18.04c0-.356.292-.645.652-.645.36 0 .652.289.652.645v1.934c0 .263.142.506.372.638.23.131.514.131.744 0a.734.734 0 00.372-.638V4.07c0-1.143.937-2.07 2.093-2.07zm-5.674 0c1.156 0 2.093.927 2.093 2.07v11.523a.648.648 0 01-.652.645.648.648 0 01-.652-.645V4.07a.785.785 0 00-.789-.78.785.785 0 00-.789.78v14.013a2.06 2.06 0 01-2.07 2.048 2.06 2.06 0 01-2.071-2.048V9.1a.762.762 0 00-.766-.758.762.762 0 00-.766.758v3.8a2.06 2.06 0 01-2.071 2.049A2.06 2.06 0 010 12.9v-1.378c0-.357.292-.646.652-.646.36 0 .653.29.653.646V12.9c0 .418.343.757.766.757s.766-.339.766-.757V9.099a2.06 2.06 0 012.07-2.048 2.06 2.06 0 012.071 2.048v8.984c0 .419.343.758.767.758.423 0 .766-.339.766-.758V4.07c0-1.143.937-2.07 2.093-2.07z" fill="url(#lgminimax-minimax-_R_0_)" fill-rule="nonzero"></path></symbol><symbol id="lg-nvidia" viewBox="0 0 24 24"><path d="M10.212 8.976V7.62c.127-.01.256-.017.388-.021 3.596-.117 5.957 3.184 5.957 3.184s-2.548 3.647-5.282 3.647a3.227 3.227 0 01-1.063-.175v-4.109c1.4.174 1.681.812 2.523 2.258l1.873-1.627a4.905 4.905 0 00-3.67-1.846 6.594 6.594 0 00-.729.044m0-4.476v2.025c.13-.01.259-.019.388-.024 5.002-.174 8.261 4.226 8.261 4.226s-3.743 4.69-7.643 4.69c-.338 0-.675-.031-1.007-.092v1.25c.278.038.558.057.838.057 3.629 0 6.253-1.91 8.794-4.169.421.347 2.146 1.193 2.501 1.564-2.416 2.083-8.048 3.763-11.24 3.763-.308 0-.603-.02-.894-.048V19.5H24v-15H10.21zm0 9.756v1.068c-3.356-.616-4.287-4.21-4.287-4.21a7.173 7.173 0 014.287-2.138v1.172h-.005a3.182 3.182 0 00-2.502 1.178s.615 2.276 2.507 2.931m-5.961-3.3c1.436-1.935 3.604-3.148 5.961-3.336V6.523C5.81 6.887 2 10.723 2 10.723s2.158 6.427 8.21 7.015v-1.166C5.77 16 4.25 10.958 4.25 10.958h-.002z" fill="#74B71B" fill-rule="nonzero"></path></symbol><symbol id="lg-hunyuan" viewBox="0 0 24 24"><g fill="none" fill-rule="evenodd"><circle cx="12" cy="12" fill="#0055E9" r="12"></circle><path d="M12 0c.518 0 1.028.033 1.528.096A6.188 6.188 0 0112.12 12.28l-.12.001c-2.99 0-5.242 2.179-5.554 5.11-.223 2.086.353 4.412 2.242 6.146C3.672 22.1 0 17.479 0 12 0 5.373 5.373 0 12 0z" fill="#A8DFF5"></path><path d="M5.286 5a2.438 2.438 0 01.682 3.38c-3.962 5.966-3.215 10.743 2.648 15.136C3.636 22.056 0 17.452 0 12c0-1.787.39-3.482 1.09-5.006.253-.435.525-.872.817-1.311A2.438 2.438 0 015.286 5z" fill="#0055E9"></path><path d="M12.98.04c.272.021.543.053.81.093.583.106 1.117.254 1.538.44 6.638 2.927 8.07 10.052 1.748 15.642a4.125 4.125 0 01-5.822-.358c-1.51-1.706-1.3-4.184.357-5.822.858-.848 3.108-1.223 4.045-2.441 1.257-1.634 2.122-6.009-2.523-7.506L12.98.039z" fill="#00BCFF"></path><path d="M13.528.096A6.187 6.187 0 0112 12.281a5.75 5.75 0 00-1.71.255c.147-.905.595-1.784 1.321-2.501.858-.848 3.108-1.223 4.045-2.441 1.27-1.651 2.14-6.104-2.676-7.554.184.014.367.033.548.056z" fill="#ECECEE"></path></g></symbol></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="ic-gh" viewBox="0 0 16 16"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></symbol><symbol id="ic-hf" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"><path d="M3.2 10.6A6.1 6.1 0 1 1 12.8 10.6"/><path d="M5.6 9.2c.6.9 1.4 1.4 2.4 1.4s1.8-.5 2.4-1.4"/></g><circle cx="5.5" cy="6.3" r=".95" fill="currentColor"/><circle cx="10.5" cy="6.3" r=".95" fill="currentColor"/><path fill="currentColor" d="M1.3 12.1c.5-.9 1.6-1.3 2.4-.7l1.6 1.2c.6.5.5 1.4-.2 1.7l-1 .4c-.8.3-1.7 0-2.2-.7l-.5-.7c-.2-.4-.3-.8-.1-1.2zM14.7 12.1c-.5-.9-1.6-1.3-2.4-.7l-1.6 1.2c-.6.5-.5 1.4.2 1.7l1 .4c.8.3 1.7 0 2.2-.7l.5-.7c.2-.4.3-.8.1-1.2z"/></symbol><symbol id="lg-openai" viewBox="0 0 24 24"><path d="M9.205 8.658v-2.26c0-.19.072-.333.238-.428l4.543-2.616c.619-.357 1.356-.523 2.117-.523 2.854 0 4.662 2.212 4.662 4.566 0 .167 0 .357-.024.547l-4.71-2.759a.797.797 0 00-.856 0l-5.97 3.473zm10.609 8.8V12.06c0-.333-.143-.57-.429-.737l-5.97-3.473 1.95-1.118a.433.433 0 01.476 0l4.543 2.617c1.309.76 2.189 2.378 2.189 3.948 0 1.808-1.07 3.473-2.76 4.163zM7.802 12.703l-1.95-1.142c-.167-.095-.239-.238-.239-.428V5.899c0-2.545 1.95-4.472 4.591-4.472 1 0 1.927.333 2.712.928L8.23 5.067c-.285.166-.428.404-.428.737v6.898zM12 15.128l-2.795-1.57v-3.33L12 8.658l2.795 1.57v3.33L12 15.128zm1.796 7.23c-1 0-1.927-.332-2.712-.927l4.686-2.712c.285-.166.428-.404.428-.737v-6.898l1.974 1.142c.167.095.238.238.238.428v5.233c0 2.545-1.974 4.472-4.614 4.472zm-5.637-5.303l-4.544-2.617c-1.308-.761-2.188-2.378-2.188-3.948A4.482 4.482 0 014.21 6.327v5.423c0 .333.143.571.428.738l5.947 3.449-1.95 1.118a.432.432 0 01-.476 0zm-.262 3.9c-2.688 0-4.662-2.021-4.662-4.519 0-.19.024-.38.047-.57l4.686 2.71c.286.167.571.167.856 0l5.97-3.448v2.26c0 .19-.07.333-.237.428l-4.543 2.616c-.619.357-1.356.523-2.117.523zm5.899 2.83a5.947 5.947 0 005.827-4.756C22.287 18.339 24 15.84 24 13.296c0-1.665-.713-3.282-1.998-4.448.119-.5.19-.999.19-1.498 0-3.401-2.759-5.947-5.946-5.947-.642 0-1.26.095-1.88.31A5.962 5.962 0 0010.205 0a5.947 5.947 0 00-5.827 4.757C1.713 5.447 0 7.945 0 10.49c0 1.666.713 3.283 1.998 4.448-.119.5-.19 1-.19 1.499 0 3.401 2.759 5.946 5.946 5.946.642 0 1.26-.095 1.88-.309a5.96 5.96 0 004.162 1.713z"></path></symbol><symbol id="lg-claude" viewBox="0 0 24 24"><path d="M4.709 15.955l4.72-2.647.08-.23-.08-.128H9.2l-.79-.048-2.698-.073-2.339-.097-2.266-.122-.571-.121L0 11.784l.055-.352.48-.321.686.06 1.52.103 2.278.158 1.652.097 2.449.255h.389l.055-.157-.134-.098-.103-.097-2.358-1.596-2.552-1.688-1.336-.972-.724-.491-.364-.462-.158-1.008.656-.722.881.06.225.061.893.686 1.908 1.476 2.491 1.833.365.304.145-.103.019-.073-.164-.274-1.355-2.446-1.446-2.49-.644-1.032-.17-.619a2.97 2.97 0 01-.104-.729L6.283.134 6.696 0l.996.134.42.364.62 1.414 1.002 2.229 1.555 3.03.456.898.243.832.091.255h.158V9.01l.128-1.706.237-2.095.23-2.695.08-.76.376-.91.747-.492.584.28.48.685-.067.444-.286 1.851-.559 2.903-.364 1.942h.212l.243-.242.985-1.306 1.652-2.064.73-.82.85-.904.547-.431h1.033l.76 1.129-.34 1.166-1.064 1.347-.881 1.142-1.264 1.7-.79 1.36.073.11.188-.02 2.856-.606 1.543-.28 1.841-.315.833.388.091.395-.328.807-1.969.486-2.309.462-3.439.813-.042.03.049.061 1.549.146.662.036h1.622l3.02.225.79.522.474.638-.079.485-1.215.62-1.64-.389-3.829-.91-1.312-.329h-.182v.11l1.093 1.068 2.006 1.81 2.509 2.33.127.578-.322.455-.34-.049-2.205-1.657-.851-.747-1.926-1.62h-.128v.17l.444.649 2.345 3.521.122 1.08-.17.353-.608.213-.668-.122-1.374-1.925-1.415-2.167-1.143-1.943-.14.08-.674 7.254-.316.37-.729.28-.607-.461-.322-.747.322-1.476.389-1.924.315-1.53.286-1.9.17-.632-.012-.042-.14.018-1.434 1.967-2.18 2.945-1.726 1.845-.414.164-.717-.37.067-.662.401-.589 2.388-3.036 1.44-1.882.93-1.086-.006-.158h-.055L4.132 18.56l-1.13.146-.487-.456.061-.746.231-.243 1.908-1.312-.006.006z" fill="#D97757" fill-rule="nonzero"></path></symbol><symbol id="lg-gemini" viewBox="0 0 24 24"><path d="M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z" fill="#3186FF"></path><path d="M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z" fill="url(#lggemini-gemini-0-_R_0_)"></path><path d="M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z" fill="url(#lggemini-gemini-1-_R_0_)"></path><path d="M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z" fill="url(#lggemini-gemini-2-_R_0_)"></path><defs><linearGradient gradientUnits="userSpaceOnUse" id="lggemini-gemini-0-_R_0_" x1="7" x2="11" y1="15.5" y2="12"><stop stop-color="#08B962"></stop><stop offset="1" stop-color="#08B962" stop-opacity="0"></stop></linearGradient><linearGradient gradientUnits="userSpaceOnUse" id="lggemini-gemini-1-_R_0_" x1="8" x2="11.5" y1="5.5" y2="11"><stop stop-color="#F94543"></stop><stop offset="1" stop-color="#F94543" stop-opacity="0"></stop></linearGradient><linearGradient gradientUnits="userSpaceOnUse" id="lggemini-gemini-2-_R_0_" x1="3.5" x2="17.5" y1="13.5" y2="12"><stop stop-color="#FABC12"></stop><stop offset=".46" stop-color="#FABC12" stop-opacity="0"></stop></linearGradient></defs></symbol><symbol id="lg-grok" viewBox="0 0 24 24"><path d="M9.27 15.29l7.978-5.897c.391-.29.95-.177 1.137.272.98 2.369.542 5.215-1.41 7.169-1.951 1.954-4.667 2.382-7.149 1.406l-2.711 1.257c3.889 2.661 8.611 2.003 11.562-.953 2.341-2.344 3.066-5.539 2.388-8.42l.006.007c-.983-4.232.242-5.924 2.75-9.383.06-.082.12-.164.179-.248l-3.301 3.305v-.01L9.267 15.292M7.623 16.723c-2.792-2.67-2.31-6.801.071-9.184 1.761-1.763 4.647-2.483 7.166-1.425l2.705-1.25a7.808 7.808 0 00-1.829-1A8.975 8.975 0 005.984 5.83c-2.533 2.536-3.33 6.436-1.962 9.764 1.022 2.487-.653 4.246-2.34 6.022-.599.63-1.199 1.259-1.682 1.925l7.62-6.815"></path></symbol><symbol id="lg-deepseek" viewBox="0 0 24 24"><path d="M23.748 4.482c-.254-.124-.364.113-.512.234-.051.039-.094.09-.137.136-.372.397-.806.657-1.373.626-.829-.046-1.537.214-2.163.848-.133-.782-.575-1.248-1.247-1.548-.352-.156-.708-.311-.955-.65-.172-.241-.219-.51-.305-.774-.055-.16-.11-.323-.293-.35-.2-.031-.278.136-.356.276-.313.572-.434 1.202-.422 1.84.027 1.436.633 2.58 1.838 3.393.137.093.172.187.129.323-.082.28-.18.552-.266.833-.055.179-.137.217-.329.14a5.526 5.526 0 01-1.736-1.18c-.857-.828-1.631-1.742-2.597-2.458a11.365 11.365 0 00-.689-.471c-.985-.957.13-1.743.388-1.836.27-.098.093-.432-.779-.428-.872.004-1.67.295-2.687.684a3.055 3.055 0 01-.465.137 9.597 9.597 0 00-2.883-.102c-1.885.21-3.39 1.102-4.497 2.623C.082 8.606-.231 10.684.152 12.85c.403 2.284 1.569 4.175 3.36 5.653 1.858 1.533 3.997 2.284 6.438 2.14 1.482-.085 3.133-.284 4.994-1.86.47.234.962.327 1.78.397.63.059 1.236-.03 1.705-.128.735-.156.684-.837.419-.961-2.155-1.004-1.682-.595-2.113-.926 1.096-1.296 2.746-2.642 3.392-7.003.05-.347.007-.565 0-.845-.004-.17.035-.237.23-.256a4.173 4.173 0 001.545-.475c1.396-.763 1.96-2.015 2.093-3.517.02-.23-.004-.467-.247-.588zM11.581 18c-2.089-1.642-3.102-2.183-3.52-2.16-.392.024-.321.471-.235.763.09.288.207.486.371.739.114.167.192.416-.113.603-.673.416-1.842-.14-1.897-.167-1.361-.802-2.5-1.86-3.301-3.307-.774-1.393-1.224-2.887-1.298-4.482-.02-.386.093-.522.477-.592a4.696 4.696 0 011.529-.039c2.132.312 3.946 1.265 5.468 2.774.868.86 1.525 1.887 2.202 2.891.72 1.066 1.494 2.082 2.48 2.914.348.292.625.514.891.677-.802.09-2.14.11-3.054-.614zm1-6.44a.306.306 0 01.415-.287.302.302 0 01.2.288.306.306 0 01-.31.307.303.303 0 01-.304-.308zm3.11 1.596c-.2.081-.399.151-.59.16a1.245 1.245 0 01-.798-.254c-.274-.23-.47-.358-.552-.758a1.73 1.73 0 01.016-.588c.07-.327-.008-.537-.239-.727-.187-.156-.426-.199-.688-.199a.559.559 0 01-.254-.078c-.11-.054-.2-.19-.114-.358.028-.054.16-.186.192-.21.356-.202.767-.136 1.146.016.352.144.618.408 1.001.782.391.451.462.576.685.914.176.265.336.537.445.848.067.195-.019.354-.25.452z" fill="#4D6BFE"></path></symbol><symbol id="lg-kimi" viewBox="0 0 24 24"><path d="M21.846 0a1.923 1.923 0 110 3.846H20.15a.226.226 0 01-.227-.226V1.923C19.923.861 20.784 0 21.846 0z" fill="#1783FF"></path><path d="M11.065 11.199l7.257-7.2c.137-.136.06-.41-.116-.41H14.3a.164.164 0 00-.117.051l-7.82 7.756c-.122.12-.302.013-.302-.179V3.82c0-.127-.083-.23-.185-.23H3.186c-.103 0-.186.103-.186.23V19.77c0 .128.083.23.186.23h2.69c.103 0 .186-.102.186-.23v-3.25c0-.069.025-.135.069-.178l2.424-2.406a.158.158 0 01.205-.023l6.484 4.772a7.677 7.677 0 003.453 1.283c.108.012.2-.095.2-.23v-3.06c0-.117-.07-.212-.164-.227a5.028 5.028 0 01-2.027-.807l-5.613-4.064c-.117-.078-.132-.279-.028-.381z" fill="currentColor"></path></symbol><symbol id="lg-zai" viewBox="0 0 24 24"><path d="M12.105 2L9.927 4.953H.653L2.83 2h9.276zM23.254 19.048L21.078 22h-9.242l2.174-2.952h9.244zM24 2L9.264 22H0L14.736 2H24z"></path></symbol><symbol id="lg-minimax" viewBox="0 0 24 24"><defs><linearGradient id="lgminimax-minimax-_R_0_" x1="0%" x2="100.182%" y1="50.057%" y2="50.057%"><stop offset="0%" stop-color="#E2167E"></stop><stop offset="100%" stop-color="#FE603C"></stop></linearGradient></defs><path d="M16.278 2c1.156 0 2.093.927 2.093 2.07v12.501a.74.74 0 00.744.709.74.74 0 00.743-.709V9.099a2.06 2.06 0 012.071-2.049A2.06 2.06 0 0124 9.1v6.561a.649.649 0 01-.652.645.649.649 0 01-.653-.645V9.1a.762.762 0 00-.766-.758.762.762 0 00-.766.758v7.472a2.037 2.037 0 01-2.048 2.026 2.037 2.037 0 01-2.048-2.026v-12.5a.785.785 0 00-.788-.753.785.785 0 00-.789.752l-.001 15.904A2.037 2.037 0 0113.441 22a2.037 2.037 0 01-2.048-2.026V18.04c0-.356.292-.645.652-.645.36 0 .652.289.652.645v1.934c0 .263.142.506.372.638.23.131.514.131.744 0a.734.734 0 00.372-.638V4.07c0-1.143.937-2.07 2.093-2.07zm-5.674 0c1.156 0 2.093.927 2.093 2.07v11.523a.648.648 0 01-.652.645.648.648 0 01-.652-.645V4.07a.785.785 0 00-.789-.78.785.785 0 00-.789.78v14.013a2.06 2.06 0 01-2.07 2.048 2.06 2.06 0 01-2.071-2.048V9.1a.762.762 0 00-.766-.758.762.762 0 00-.766.758v3.8a2.06 2.06 0 01-2.071 2.049A2.06 2.06 0 010 12.9v-1.378c0-.357.292-.646.652-.646.36 0 .653.29.653.646V12.9c0 .418.343.757.766.757s.766-.339.766-.757V9.099a2.06 2.06 0 012.07-2.048 2.06 2.06 0 012.071 2.048v8.984c0 .419.343.758.767.758.423 0 .766-.339.766-.758V4.07c0-1.143.937-2.07 2.093-2.07z" fill="url(#lgminimax-minimax-_R_0_)" fill-rule="nonzero"></path></symbol><symbol id="lg-nvidia" viewBox="0 0 24 24"><path d="M10.212 8.976V7.62c.127-.01.256-.017.388-.021 3.596-.117 5.957 3.184 5.957 3.184s-2.548 3.647-5.282 3.647a3.227 3.227 0 01-1.063-.175v-4.109c1.4.174 1.681.812 2.523 2.258l1.873-1.627a4.905 4.905 0 00-3.67-1.846 6.594 6.594 0 00-.729.044m0-4.476v2.025c.13-.01.259-.019.388-.024 5.002-.174 8.261 4.226 8.261 4.226s-3.743 4.69-7.643 4.69c-.338 0-.675-.031-1.007-.092v1.25c.278.038.558.057.838.057 3.629 0 6.253-1.91 8.794-4.169.421.347 2.146 1.193 2.501 1.564-2.416 2.083-8.048 3.763-11.24 3.763-.308 0-.603-.02-.894-.048V19.5H24v-15H10.21zm0 9.756v1.068c-3.356-.616-4.287-4.21-4.287-4.21a7.173 7.173 0 014.287-2.138v1.172h-.005a3.182 3.182 0 00-2.502 1.178s.615 2.276 2.507 2.931m-5.961-3.3c1.436-1.935 3.604-3.148 5.961-3.336V6.523C5.81 6.887 2 10.723 2 10.723s2.158 6.427 8.21 7.015v-1.166C5.77 16 4.25 10.958 4.25 10.958h-.002z" fill="#74B71B" fill-rule="nonzero"></path></symbol><symbol id="lg-hunyuan" viewBox="0 0 24 24"><g fill="none" fill-rule="evenodd"><circle cx="12" cy="12" fill="#0055E9" r="12"></circle><path d="M12 0c.518 0 1.028.033 1.528.096A6.188 6.188 0 0112.12 12.28l-.12.001c-2.99 0-5.242 2.179-5.554 5.11-.223 2.086.353 4.412 2.242 6.146C3.672 22.1 0 17.479 0 12 0 5.373 5.373 0 12 0z" fill="#A8DFF5"></path><path d="M5.286 5a2.438 2.438 0 01.682 3.38c-3.962 5.966-3.215 10.743 2.648 15.136C3.636 22.056 0 17.452 0 12c0-1.787.39-3.482 1.09-5.006.253-.435.525-.872.817-1.311A2.438 2.438 0 015.286 5z" fill="#0055E9"></path><path d="M12.98.04c.272.021.543.053.81.093.583.106 1.117.254 1.538.44 6.638 2.927 8.07 10.052 1.748 15.642a4.125 4.125 0 01-5.822-.358c-1.51-1.706-1.3-4.184.357-5.822.858-.848 3.108-1.223 4.045-2.441 1.257-1.634 2.122-6.009-2.523-7.506L12.98.039z" fill="#00BCFF"></path><path d="M13.528.096A6.187 6.187 0 0112 12.281a5.75 5.75 0 00-1.71.255c.147-.905.595-1.784 1.321-2.501.858-.848 3.108-1.223 4.045-2.441 1.27-1.651 2.14-6.104-2.676-7.554.184.014.367.033.548.056z" fill="#ECECEE"></path></g></symbol></svg>
 <header class="bar">
   <div class="wrap">
     <a class="brand" href="#home" aria-label="OpenRSI-Physics home">
@@ -933,9 +1072,11 @@ svg.hfig { width: 100%; height: auto; display: block; align-self: center; overfl
       <a href="#discoveries" data-v="discoveries">Discoveries</a>
       <a href="#commons" data-v="commons" title="The Physics Frontier Map">Physics Commons</a>
       <a href="#publications" data-v="publications">Publications</a>
+      <a href="#blog" data-v="blog">Blog</a>
       <a href="#about" data-v="about">About</a>
     </nav>
-    <span class="preview-tag" id="snap">Private preview</span>
+    <span class="bar-ext"><a href="https://github.com/OpenRSI-Foundation" target="_blank" rel="noopener" aria-label="OpenRSI Foundation on GitHub" title="OpenRSI Foundation on GitHub"><svg aria-hidden="true" focusable="false"><use href="#ic-gh"/></svg><span class="bx-t">GitHub</span></a><a href="https://huggingface.co/OpenPhysics-Bench" target="_blank" rel="noopener" aria-label="OpenPhysics-Bench on Hugging Face" title="OpenPhysics-Bench on Hugging Face"><svg aria-hidden="true" focusable="false"><use href="#ic-hf"/></svg><span class="bx-t">Hugging Face</span></a></span>
+    <span class="snap-tag" id="snap"></span>
   </div>
 </header>
 
@@ -944,7 +1085,7 @@ svg.hfig { width: 100%; height: auto; display: block; align-self: center; overfl
 
 <footer>
   <div class="wrap">
-    <div>OpenRSI-Physics · an OpenRSI Foundation initiative<span id="foot-preview"> · private preview</span>. Every score comes from running the problem's official checking program on a fresh copy of the model's final answer.</div>
+    <div>OpenRSI-Physics · an OpenRSI Foundation initiative<span id="foot-label"></span>. Every score comes from running the problem's official checking program on a fresh copy of the model's final answer.</div>
     <div>This benchmark's data should never be used to train AI models. <span id="canary-foot"></span> Data snapshot: <span id="snap2">–</span>.</div>
   </div>
 </footer>
@@ -1001,8 +1142,9 @@ async function load() {
   try { S.glance = await get("data/glance.json"); } catch (e) { S.glance = {}; }
   try { S.tokens = await get("data/tokens.json"); } catch (e) { S.tokens = null; }
   setTimeout(() => FIG_IDS.forEach(id => loadFig(id)), 0);   // prefetch hand-drawn figures so later pages render them directly
-  document.getElementById("snap").textContent = (S.site.public ? "Data snapshot · " : "Private preview · ") + S.site.generated.slice(0, 10);
-  if (S.site.public) { const fp = document.getElementById("foot-preview"); if (fp) fp.textContent = ""; }
+  const lab = !S.site.public && S.site.label ? S.site.label : "";   // only the private build's data carries a label
+  if (lab) document.getElementById("snap").textContent = lab + " · " + S.site.generated.slice(0, 10);   // public build: the snapshot date is in the footer
+  if (lab) { const fl = document.getElementById("foot-label"); if (fl) fl.textContent = " · " + lab.toLowerCase(); }
   document.getElementById("canary-foot").textContent = S.site.canary + ".";
   document.getElementById("snap2").textContent = S.site.generated;
 }
@@ -1216,7 +1358,7 @@ function runSort(a, b) { return (RANKMS[b.milestone] ?? -1) - (RANKMS[a.mileston
 function scoreTxt(r) { return r.points != null ? fmt1(r.points) : "–"; }
 function logRow(r, opts) {
   const t = taskOf(r.task) || { short: r.task };
-  return `<tr class="click" data-href="#run-${r.id}"><td class="wrapc"><a href="#run-${r.id}">${esc(t.short)}</a>${r.trace ? ` <span class="has-log" title="${S.site.trace_base ? "Full step-by-step log (loaded from Hugging Face)" : "Full step-by-step log in this preview"}">▸ log</span>` : ""}</td>
+  return `<tr class="click" data-href="#run-${r.id}"><td class="wrapc"><a href="#run-${r.id}">${esc(t.short)}</a>${r.trace ? ` <span class="has-log" title="${S.site.trace_base ? "Full step-by-step log (loaded from Hugging Face)" : "Full step-by-step log on this site"}">▸ log</span>` : ""}</td>
     <td>${esc(agentName(r.model))}</td><td>${msChip(r.milestone, true)}${reproTag(r.repro)}</td><td class="r num">${scoreTxt(r, t)}</td>
     <td class="r num">${dur(workH(r))}</td><td class="r num">${r.turns == null ? "—" : big(r.turns)}</td><td class="r num">${money(r.cost)}</td><td>${auditSum(r)}</td></tr>`;
 }
@@ -1901,9 +2043,24 @@ function cellFor(t, k) {
 function reviewBlock(t) {
   if (!t.review.length) return `<p class="muted">No reviewer assigned yet.</p>`;
   const RT = { "Setup + results": "problem and results", "Setup only": "problem only", "Expert replied": "reply from an outside expert" };
-  const rows = t.review.map(r => `<tr><td>${esc(RT[r.review_type] || r.review_type)}</td><td>${esc(r.status)}</td><td>${esc(r.setup_verdict || "–")}</td><td>${esc(r.results_verdict || "–")}</td>
-    <td class="small muted">${r.status === "Expert reviewed" ? "private correspondence with an expert" : r.has_report ? "report written, not yet public" : "under review"}</td></tr>`).join("");
-  return `<div class="scroll"><table><thead><tr><th>What is reviewed</th><th>Status</th><th>Verdict on the problem</th><th>Verdict on the results</th><th>Report</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+  /* 2026-11-30: reviewer and report PDF (GitHub) for main-table rows whose report is public; other rows keep a status note */
+  const who = r => !r.reviewer ? `<span class="muted">–</span>` : `${r.profile ? `<a href="${esc(r.profile)}" target="_blank" rel="noopener">${esc(r.reviewer)}</a>` : esc(r.reviewer)}${r.affiliation ? `<div class="small muted">${esc(r.affiliation)}</div>` : ""}`;
+  const rep = r => r.report_url ? `<a href="${esc(r.report_url)}" target="_blank" rel="noopener">Report (PDF)</a>`
+    : `<span class="small muted">${r.status === "Expert reviewed" ? "private correspondence with an expert" : r.has_report ? "report written, not yet public" : "under review"}</span>`;
+  const rows = t.review.map(r => `<tr><td>${who(r)}</td><td>${rep(r)}</td><td>${esc(RT[r.review_type] || r.review_type)}</td><td>${esc(r.status || "–")}</td><td>${esc(r.setup_verdict || "–")}</td><td>${esc(r.results_verdict || "–")}</td></tr>`).join("");
+  return `<div class="scroll"><table><thead><tr><th>Reviewer</th><th>Report</th><th>What is reviewed</th><th>Status</th><th>Verdict on the problem</th><th>Verdict on the results</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+
+/* 2026-11-30 integ (user): what changed after expert review (tasks/<id>/review_changes.json); reviewer names only where the
+   report is public on this page or the expert agreed to be named, otherwise "Reviewer". */
+function reviewChangesBlock(t) {
+  const rc = t.review_changes; if (!rc || !rc.items || !rc.items.length) return "";
+  const AC = { "Adopted": "rc-ok", "Partly adopted": "rc-part", "Already done": "rc-ok", "Not adopted": "rc-no", "No change needed": "rc-na" };
+  const rows = rc.items.map(r => `<tr><td data-l="Reviewer">${esc(r.reviewer)}</td><td data-l="Request">${md(r.request)}</td><td data-l="Action"><span class="rc-a ${AC[r.action] || ""}">${esc(r.action)}</span></td><td data-l="What changed">${md(r.change)}${r.reason ? `<div class="small muted">Reason: ${md(r.reason)}</div>` : ""}</td></tr>`).join("");
+  return `<div class="panel rcpanel"><div class="panel-h"><h2>Changes after expert review</h2>${rc.date ? `<span class="small muted">updated ${esc(rc.date)}</span>` : ""}</div>
+    <div class="panel-b">${rc.summary ? `<p class="prose" style="margin:0 0 12px">${md(rc.summary)}</p>` : ""}
+      <div class="scroll"><table class="rctab"><thead><tr><th>Reviewer</th><th>Request</th><th>Action</th><th>What changed</th></tr></thead><tbody>${rows}</tbody></table></div>
+      <p class="small muted" style="margin:8px 0 0">Changes to the record line or the checker are applied by re-scoring the existing runs; no agent run is repeated.</p></div></div>`;
 }
 
 function refItem(x) {
@@ -1921,7 +2078,7 @@ function viewFrontierPublic(t) {
   const de = S.site.discovery.entries.filter(e => e.tasks.includes(t.id));
   return `<section class="view">
     <div class="crumbs"><a href="#commons">Physics Commons</a> / ${t.no ? `<b>Problem ${t.no}</b> · ` : ""}<span class="mono">${t.id}</span></div>
-    ${de.length ? `<p class="small" style="margin:0">In Discoveries: ${de.map(e => `<a href="#${e.did}">${esc(e.did)}</a> <span class="gl g-${e.grade}">${esc(e.grade)}</span> ${vsBadge(e.status, e.status_note)}`).join(" &nbsp; ")}</p>` : ""}
+    ${de.length ? `<p class="small" style="margin:0">In Discoveries: ${de.map(e => `<a href="#${e.did}">${esc(e.did)}</a> <span class="gl g-${e.grade}"${e.grade_note ? ` title="${esc(e.grade_note)}"` : ""}>${esc(e.grade)}${e.grade_qual ? " (" + esc(e.grade_qual) + ")" : ""}</span> ${vsBadge(e.status, e.status_note)}`).join(" &nbsp; ")}</p>` : ""}
     ${S.glance && S.glance[t.id] ? glance(t) : `<div><div class="eyebrow">${esc(t.domain)}</div><h1 style="margin-top:6px">${esc(t.short)}</h1><p class="muted">${esc(t.title)}</p></div>`}
     <p class="note"><b>Checker, submission, trajectories:</b> <a href="${esc(t.hf_repo)}" target="_blank" rel="noopener">request access on Hugging Face</a> (gated dataset <span class="mono">${esc(t.hf_repo.replace("https://huggingface.co/datasets/", ""))}</span>; approval is automatic after a short form; please do not use it for training or redistribute it).</p>
     <h2 class="sec" style="margin-top:6px">Problem statement <span class="muted small" style="font-variant:normal;letter-spacing:0">· ${esc(t.title)}</span></h2>
@@ -1947,7 +2104,7 @@ function viewTask(id) {
   const pilots = Object.values(S.runs).filter(r => r.pilot && r.task === id);
   return `<section class="view">
     <div class="crumbs"><a href="#${t.set === "frontier" ? "commons" : "tasks"}">${t.set === "frontier" ? "Physics Commons" : "OpenPhysics-Bench · Problems"}</a> / ${t.no ? `<b>Problem ${t.no}</b> · ` : ""}<span class="mono">${t.id}</span>${t.repo ? (S.site.hf_bench ? ` · <a href="${S.site.hf_bench}/tree/main/${t.id}" target="_blank" rel="noopener">problem files on Hugging Face (gated)</a>` : ` · <a href="${BENCH_REPO}/tree/main/tasks/${t.id}" target="_blank" rel="noopener">problem files on GitHub</a>`) : ""}</div>
-    ${(() => { const de = S.site.discovery.entries.filter(e => e.tasks.includes(t.id)); return de.length ? `<p class="small" style="margin:0">In Discoveries: ${de.map(e => `<a href="#${e.did}">${esc(e.did)}</a> <span class="gl g-${e.grade}">${esc(e.grade)}</span> ${vsBadge(e.status, e.status_note)}`).join(" &nbsp; ")}</p>` : ""; })()}
+    ${(() => { const de = S.site.discovery.entries.filter(e => e.tasks.includes(t.id)); return de.length ? `<p class="small" style="margin:0">In Discoveries: ${de.map(e => `<a href="#${e.did}">${esc(e.did)}</a> <span class="gl g-${e.grade}"${e.grade_note ? ` title="${esc(e.grade_note)}"` : ""}>${esc(e.grade)}${e.grade_qual ? " (" + esc(e.grade_qual) + ")" : ""}</span> ${vsBadge(e.status, e.status_note)}`).join(" &nbsp; ")}</p>` : ""; })()}
     ${S.glance && S.glance[t.id] ? glance(t) : `<div><div class="eyebrow">${esc(t.domain)}${t.lite ? " · in Lite (" + esc(t.lite) + ")" : ""}${t.set === "frontier" ? " · Physics Commons problem: all-or-nothing, one 24-hour agent run" : ""}</div>
       <h1 style="margin-top:6px">${esc(t.short)}</h1><p class="muted">${esc(t.title)}</p></div>`}
     <h2 class="sec" style="margin-top:6px">Full problem statement <span class="muted small" style="font-variant:normal;letter-spacing:0">· ${esc(t.title)}</span></h2>
@@ -1962,12 +2119,13 @@ function viewTask(id) {
       </div>
       <div style="display:grid;gap:14px;min-width:0">
         <div class="panel"><div class="panel-h"><h3>Expert review</h3></div><div class="panel-b">${reviewBlock(t)}
-          <p class="small muted" style="margin:8px 0 0">Reports are linked here once they are public.</p></div></div>
+          <p class="small muted" style="margin:8px 0 0">Each report is written by the reviewer and published unedited as a PDF in the <a href="https://github.com/OpenRSI-Foundation/openphysics-bench/tree/main/reviews" target="_blank" rel="noopener">bench repository</a>. Other reports are linked here once they are public.</p></div></div>
         ${t.scoring ? `<div class="panel"><div class="panel-h"><h3>Scoring rules, as given to the agent (from task.md)</h3></div><div class="panel-b"><pre class="block">${esc(t.scoring)}</pre></div></div>` : ""}
       </div>
     </div>
+    ${t.set === "frontier" ? "" : reviewChangesBlock(t)}
     ${t.set === "frontier" ? `<p class="note">This problem is part of Physics Commons, not of the OpenPhysics-Bench leaderboard. Agents attack it in one 24-hour run each; the score is 100 only if the run settles the problem in the exact form the checking program requires. ${solvedRows(commonsRows()).some(x => x.t === t) ? `<a href="#solved-${t.id}">How it was solved →</a>` : ""}</p>` : ""}
-    <div class="panel"><div class="panel-h"><h2>${t.set === "frontier" ? "Agent runs" : "Results by model"}</h2><span class="small muted">${S.site.trace_base ? "▸ marks runs with a full step-by-step log" : "▸ marks runs whose full step-by-step log is in this preview"}</span></div>
+    <div class="panel"><div class="panel-h"><h2>${t.set === "frontier" ? "Agent runs" : "Results by model"}</h2><span class="small muted">${S.site.trace_base ? "▸ marks runs with a full step-by-step log" : "▸ marks runs whose full step-by-step log is on this site"}</span></div>
       <div class="scroll"><table><thead><tr><th>Model</th><th>Best level</th><th class="r">Average score</th><th class="r">Runs</th><th>Run list</th></tr></thead><tbody>${rows || `<tr><td colspan="5" class="muted">No runs yet.</td></tr>`}</tbody></table></div></div>
     ${pilots.length ? `<div class="panel"><div class="panel-h"><h3>Trial runs outside the leaderboard, mentioned under Discoveries</h3></div><div class="panel-b chips">${pilots.map(r => runChip(r.id)).join("")}</div></div>` : ""}
   </section>`;
@@ -1987,7 +2145,7 @@ const leanCount = es => es.filter(e => /Lean (kernel|comparator)/.test(e.evidenc
 /* 2026-11-30 (user): the Discoveries list is a clean index (one plain sentence, field, source, importance, difficulty proxy,
    model, status); everything else (result text, evidence, run logs, grading explanation) lives on the detail view #D<n>. */
 const IMP_LABEL = { A: "breakthrough", B: "advance", C: "improvement" };
-const impBadge = e => `<span class="imp g-${e.grade}" title="${esc(e.new ? "Grade " + e.grade + " (" + (IMP_LABEL[e.grade] || "") + "): " + ({ A: "settles an open problem or clearly beats the best known bound", B: "new result in a sub-case or a fixed setting", C: "small improvement, formalization or independent proof" }[e.grade] || "") : "Independent rediscovery: the result was already known (graded C)")}">${esc(e.grade)} · ${e.new ? IMP_LABEL[e.grade] || "" : "rediscovery"}</span>`;
+const impBadge = e => `<span class="imp g-${e.grade}" title="${esc(e.new ? "Grade " + e.grade + " (" + (IMP_LABEL[e.grade] || "") + "): " + ({ A: "settles an open problem or clearly beats the best known bound", B: "new result in a sub-case or a fixed setting", C: "small improvement, formalization or independent proof" }[e.grade] || "") + (e.grade_note ? ". " + e.grade_note : "") : "Independent rediscovery: the result was already known (graded C)")}">${esc(e.grade)}${e.grade_qual ? " (" + esc(e.grade_qual) + ")" : ""} · ${e.new ? IMP_LABEL[e.grade] || "" : "rediscovery"}</span>`;
 const discYear = () => +((S.site.generated || "2026").slice(0, 4));
 const openYrs = e => { const o = e.open_since; if (!o) return null; return Math.max(0, discYear() - o.year); };
 /* 2026-11-30 (user): estimated difficulty 0-100 (number + small bar, as on lefttosolve.com "difficulty N/100"); rubric DIFF_RUBRIC.
@@ -2071,7 +2229,7 @@ function discCard(e) {
   return `<article><div style="min-width:0">
     <h2 class="dh2">Result</h2>
     <div>${md(e.result)}</div>
-    <dl class="meta"><dt>Problem</dt><dd>${probs}</dd>${e.open_since ? `<dt>Open since</dt><dd>${esc(e.open_since.year)}: ${esc(e.open_since.what)}</dd>` : ""}<dt>Found by</dt><dd>${md(e.found_by)}</dd><dt title="How the result was checked">Evidence</dt><dd>${md(e.evidence)}</dd><dt>Verification</dt><dd>${esc(e.status)}: ${esc(e.status_note || "")}</dd>${e.date ? `<dt>Run finished</dt><dd>${esc(e.date)}</dd>` : ""}
+    <dl class="meta"><dt>Problem</dt><dd>${probs}</dd>${e.open_since ? `<dt>Open since</dt><dd>${esc(e.open_since.year)}: ${esc(e.open_since.what)}</dd>` : ""}<dt>Found by</dt><dd>${md(e.found_by)}</dd><dt title="How the result was checked">Evidence</dt><dd>${md(e.evidence)}</dd><dt>Verification</dt><dd>${esc(e.status)}: ${esc(e.status_note || "")}</dd>${e.grade_note ? `<dt>Grade</dt><dd>${esc(e.grade_note)}</dd>` : ""}${e.date ? `<dt>Run finished</dt><dd>${esc(e.date)}</dd>` : ""}
     ${e.runs.length ? `<dt>Run logs</dt><dd><div class="chips">${e.runs.map(runChip).join("")}</div>${e.runs_derived ? `<div class="small muted">runs by the models named that beat the record (L3 or above); the entry itself does not list runs</div>` : ""}</dd>` : ""}</dl></div></article>`;
 }
 
@@ -2108,7 +2266,7 @@ function bestRunOf(t) {
 }
 function solvedCard({ t, status, de }) {
   const r = bestRunOf(t), g = (S.glance || {})[t.id] || {};
-  const dl = de.map(e => `<a href="#${e.did}">${esc(e.did)}</a> <span class="gl g-${e.grade}">${esc(e.grade)}</span> ${vsBadge(e.status, e.status_note)}`).join("<br>");
+  const dl = de.map(e => `<a href="#${e.did}">${esc(e.did)}</a> <span class="gl g-${e.grade}"${e.grade_note ? ` title="${esc(e.grade_note)}"` : ""}>${esc(e.grade)}${e.grade_qual ? " (" + esc(e.grade_qual) + ")" : ""}</span> ${vsBadge(e.status, e.status_note)}`).join("<br>");
   return `<article class="scard" id="solved-${t.id}">
     <div class="sc-top"><span class="eyebrow">Problem ${t.no || ""} · ${esc(fieldOf(t))}</span><span class="pill ${status === "solved by AI" ? "ok" : "warn"}">${status === "solved by AI" ? "solved by an AI agent" : "partly solved"}</span></div>
     <b class="sc-t"><a href="#task-${t.id}">${mx(t.short)}</a></b>
@@ -2422,11 +2580,8 @@ function viewCommons() {
   return `<section class="view">
     <div><div class="eyebrow">OpenRSI-Physics</div><h1 style="margin-top:6px">Physics Commons</h1>
       <p class="prose" style="margin-top:10px">An open bank of unsolved problems in physics, each with a precise statement and the best known result. Problems marked <span class="cchk">with checker</span> also come with a program that checks an answer; <span class="cchk">Lean checker · statement under review</span> marks a formal Lean statement with a machine checker whose faithfulness to the problem is still under expert review. Anyone can propose a problem or submit a solution, by hand, with AI tools, or both. New problems are added continuously; every problem keeps its number permanently.</p></div>
-    <div class="cta">
-      <a class="btn" href="${COMMONS_NEW}submit-problem.yml" target="_blank" rel="noopener">Submit a problem</a>
-      <a class="btn" href="${COMMONS_NEW}submit-solution.yml" target="_blank" rel="noopener">Submit a solution</a>
-    </div>
-    ${agentPrompt(true)}
+    <p class="xlinks"><span class="xl-t">Physics Commons</span>${xLinks(COMMONS_LINKS)}</p>
+    ${agentCards([CARD_SUBMIT(""), CARD_SOLVE("")])}
     ${ready ? `<div class="tstats cn-stats"><div><b>${rows.length}</b><span>problems so far</span></div><div><b>${cnt("open")}</b><span>open</span></div><div><b>${cnt("partial")}</b><span>open, partial progress</span></div><div><b>${cnt("disputed")}</b><span>disputed</span></div><div><b>${cnt("solved")}</b><span>solved</span></div></div>` : ""}
     <p class="small muted prose cn-links" style="margin:0">${nF ? `${nF} problems of the <b>Founding Collection</b>, each checked against the literature and independently reviewed, and ` : ""}${all.length} problems with a checking program (${all.filter(r => r.t.set === "frontier").length} harder problems attacked in 24-hour agent runs, and the OpenPhysics-Bench problems no model has fully solved). ${SV.length} were solved or partly solved by our agents: <a href="#solved">how they were solved</a> · results in <a href="#discoveries">Discoveries</a>.</p>
     ${!ready ? `<p class="muted">Loading the problem map…</p>` : `
@@ -2487,7 +2642,7 @@ function viewCommonsProblem(id) {
       <div class="cnd-ev"><p><b>Status.</b> ${esc(CN_STX[r.st] || "")}</p><p><b>Evidence that it is open.</b> ${esc(ev[1])}${p.checked ? ` Last checked ${esc(p.checked)}.` : ""}</p>${CN_TIER[p.tier] ? `<p><b>${esc(CN_TIER[p.tier])}:</b> ${esc(CN_TIERX[p.tier])}.</p>` : ""}</div>
       ${src ? `<div><h2 class="dh2">Sources</h2><ol class="cnd-src">${src}</ol></div>` : ""}
       ${also.length || p.tags.length ? `<p class="small muted" style="margin:0">${also.length ? `Also relevant to: ${also.map(x => `<a href="${cnHash(x.key)}">${esc(x.name)}</a>`).join(", ")}. ` : ""}${p.tags.length ? `Topics: ${p.tags.map(esc).join(", ")}.` : ""}</p>` : ""}
-      <div class="cta"><a class="btn" href="${esc(solve)}" target="_blank" rel="noopener">Submit a solution</a><a class="btn ghost" href="${COMMONS_NEW}submit-problem.yml" target="_blank" rel="noopener">Propose a related problem</a></div>
+      ${agentCards([["Solve this problem", "", `solve Physics Commons problem ${pcn}`, solve], ["Propose a related problem", "", `propose a new problem related to ${pcn}`, `${COMMONS_NEW}submit-problem.yml`]])}
       ${cf.license ? `<p class="small muted" style="margin:0">${esc(cf.license)}</p>` : ""}
     </div>
   </section>`;
@@ -2520,21 +2675,98 @@ function viewAboutPage() {
     <div id="contributors" style="display:grid;gap:22px">${viewContributors().replace(/^<section class="view"><div><h1>Contributors<\/h1><\/div>/, "").replace(/<\/section>\s*$/, "")}</div>
   </section>`;
 }
+const ICON = k => `<svg aria-hidden="true" focusable="false"><use href="#ic-${k}"/></svg>`;
+const HF_DS = "https://huggingface.co/datasets/OpenPhysics-Bench/";
+const BENCH_LINKS = [["gh", BENCH_REPO, "GitHub", "OpenPhysics-Bench code and task index on GitHub"],
+  ["hf", HF_DS + "openphysics-bench", "Tasks", "OpenPhysics-Bench problem packages on Hugging Face (gated, approved automatically)"],
+  ["hf", HF_DS + "openphysics-trajectories-main", "Trajectories", "Agent trajectories of the leaderboard runs on Hugging Face"]];
+const COMMONS_LINKS = [["gh", "https://github.com/OpenRSI-Foundation/physics-commons", "GitHub", "Physics Commons repository on GitHub: submissions and discussion"],
+  ["hf", HF_DS + "physics-commons-tasks", "Problem packages", "Physics Commons problem packages with checking programs on Hugging Face (gated, approved automatically)"]];
+const xLinks = L => L.map(([i, h, l, t]) => `<a class="xl" href="${h}" target="_blank" rel="noopener" title="${esc(t)}" aria-label="${esc(t)}">${ICON(i)}${esc(l)}</a>`).join("");
 function benchNav(cur) {
-  const L = [["leaderboard", "#leaderboard", "Leaderboard"], ["tasks", "#tasks", "Problems"], ["traces", "#traces", "Agent logs"], ["method", "#method", "Method"]];
-  return `<nav class="subnav" aria-label="OpenPhysics-Bench"><span class="sn-t">OpenPhysics-Bench</span>${L.map(([k, h, l]) => `<a href="${h}"${k === cur ? ' aria-current="page"' : ""}>${l}</a>`).join("")}</nav>`;
+  const L = [["leaderboard", "#leaderboard", "Leaderboard"], ["tasks", "#tasks", "Problems"], ["traces", "#traces", "Agent logs"], ["method", "#method", "Method"], ["runbench", "#run-bench", "Run the benchmark"]];
+  return `<nav class="subnav" aria-label="OpenPhysics-Bench"><span class="sn-t">OpenPhysics-Bench</span>${L.map(([k, h, l]) => `<a href="${h}"${k === cur ? ' aria-current="page"' : ""}>${l}</a>`).join("")}<span class="sn-ext">${xLinks(BENCH_LINKS)}</span></nav>`;
+}
+/* 2026-11-30 ux: #run-bench, a step-by-step guide. Every command, flag and path is taken from the OpenPhysics-Bench README,
+   the Hugging Face dataset card and the RSI Harness README (release/openphysics-bench-public, release/hf-bench). */
+const cmdBlock = txt => `<div class="cmd"><pre class="block">${esc(txt)}</pre><button type="button" class="copy cmd-copy" aria-label="Copy these commands">Copy</button></div>`;
+function viewRunBench() {
+  const RUN = `sudo -E RSI-Harness/.venv/bin/rsi-harness run tasks/<task-id> --agent "$RSI_AGENT" --model "$RSI_MODEL" \\
+  --primary-reward reward --score-direction maximize`;
+  const HREADME = BENCH_REPO + "/blob/main/RSI-Harness/README.md";
+  const st = S.site;
+  return `<section class="view"><div><h1>Run the benchmark</h1>
+      <p class="prose" style="margin-top:10px">Run one problem, the Full set of ${st.n_full} or the Lite set of ${st.n_lite} with your own agent and model. Problems run in RSI Harness, the run engine for Harbor-format tasks, on a Linux machine with Docker or on a Slurm or LSF cluster. The code is on <a href="${BENCH_REPO}" target="_blank" rel="noopener">GitHub</a>; the problem packages (statements, checking programs, data) are in a <a href="${HF_DS}openphysics-bench" target="_blank" rel="noopener">gated Hugging Face dataset</a>, to keep them out of training data.</p></div>
+    <div class="rb">
+    <p class="rb-facts"><span><b>6 h</b> agent time per problem</span><span><b>8</b> CPU cores</span><span><b>32 GB</b> memory</span><span><b>no GPU</b></span><span>set in each problem's <code>task.toml</code></span></p>
+    <ol class="rb-steps">
+      <li><h2>Request access on Hugging Face</h2>
+        <p>Open the dataset page <a href="${HF_DS}openphysics-bench" target="_blank" rel="noopener">OpenPhysics-Bench/openphysics-bench</a>, fill in the access form (name, affiliation, intended use) and accept the terms: no training on the tasks, checkers, solutions or trajectories; no redistribution; cite the benchmark. Approval is automatic.</p></li>
+      <li><h2>Get a Hugging Face token</h2>
+        <p>Create an access token of the approved account in your <a href="https://huggingface.co/settings/tokens" target="_blank" rel="noopener">Hugging Face settings</a> (read access is enough). On the machine that will run the problems, either log in with <code>huggingface-cli login</code> or set the token as an environment variable:</p>
+        ${cmdBlock(`export HF_TOKEN=<your token>`)}</li>
+      <li><h2>Clone the repository and install RSI Harness</h2>
+        <p>Needs Linux with a working <code>docker</code> command, Python 3.12 or 3.13, <a href="https://docs.astral.sh/uv/" target="_blank" rel="noopener">uv</a>, and root (<code>sudo -E</code>) or, without root, access to Docker Engine 26 or later (<a href="${HREADME}#run-without-root" target="_blank" rel="noopener">details</a>).</p>
+        ${cmdBlock(`git clone https://github.com/OpenRSI-Foundation/openphysics-bench
+cd openphysics-bench
+cd RSI-Harness && uv sync --frozen && cd ..`)}</li>
+      <li><h2>Fetch the problems</h2>
+        <p><code>scripts/fetch_tasks.py</code> downloads the packages from the gated dataset into <code>tasks/&lt;task-id&gt;/</code>. Problem ids are listed in <code>tasks.tsv</code> and on the <a href="#tasks">Problems</a> page.</p>
+        ${cmdBlock(`RSI-Harness/.venv/bin/python scripts/fetch_tasks.py                 # all 50 tasks -> tasks/<task-id>/
+RSI-Harness/.venv/bin/python scripts/fetch_tasks.py --lite          # only the Lite 20
+RSI-Harness/.venv/bin/python scripts/fetch_tasks.py --task hec-7party --revision <commit>   # one task, pinned`)}
+        <p class="small muted"><code>tasks/</code> and <code>answer_keys/</code> are git-ignored; please do not commit or republish them.</p></li>
+      <li><h2>Choose the agent and model</h2>
+        <p>RSI Harness drives the agent programs <code>codex</code>, <code>claude-code</code>, <code>antigravity</code>, <code>qwen-code</code>, <code>kimi-code</code>, <code>opencode</code>, <code>zcode</code> and <code>pi</code>. Give it an API key, or add <code>--agent-auth local</code> to the run command to reuse an existing Codex, Claude Code or Antigravity login. The <a href="${HREADME}#agents" target="_blank" rel="noopener">agent table</a> lists what each one needs.</p>
+        ${cmdBlock(`export RSI_AGENT=claude-code          # or codex, antigravity, qwen-code, kimi-code, opencode, zcode, pi
+export RSI_MODEL=claude-opus-5-5
+export RSI_AGENT_API_KEY="..."`)}</li>
+      <li><h2>Run one problem</h2>
+        ${cmdBlock(RUN)}
+        <p>All ${st.n_full} problems are CPU-only, so no <code>--gpus</code> is needed. To match the leaderboard, add <code>--reasoning-effort</code> with the agent's highest setting (for example <code>--reasoning-effort max</code>). On a Slurm or LSF cluster add <code>--cluster /absolute/site.toml</code> (<a href="${HREADME}#run-multi-node-tasks-on-a-cluster" target="_blank" rel="noopener">cluster setup</a>). Run <code>rsi-harness run --help</code> for the other options.</p></li>
+      <li><h2>Run the Full ${st.n_full} or the Lite ${st.n_lite}</h2>
+        <p>One command runs one problem. For a set, run it once for every problem folder; each run can take the full 6 hours, so run several at once if the machine has 8 free cores and 32 GB of memory per run.</p>
+        ${cmdBlock(`# Full set: the 50 problems fetched into tasks/
+for t in tasks/*/; do
+  sudo -E RSI-Harness/.venv/bin/rsi-harness run "\${t%/}" --agent "$RSI_AGENT" --model "$RSI_MODEL" \\
+    --primary-reward reward --score-direction maximize
+done
+
+# Lite set: fetch the 20 Lite problems into lite/tasks/, then loop over lite/tasks/*/ the same way
+RSI-Harness/.venv/bin/python scripts/fetch_tasks.py --lite --dest lite`)}</li>
+    </ol>
+    <div class="home-sec"><h2>Budget and rules</h2>
+      <ul>
+        <li>Each problem's <code>task.toml</code> fixes the budget: 6 hours of agent time (<code>timeout_sec = 21600</code>), 8 CPU cores, 32 GB of memory, no GPU. Keep it unchanged so that results can be compared.</li>
+        <li>As on this site: one agent program per model at its highest reasoning setting, helper agents on the same model, one independent attempt per run; a model's score on a problem is the average over its runs, never the best run.</li>
+        <li>Follow each problem's rules on sources: reading the literature is allowed, looking up a known solution is not, and sources dated after the problem's freeze date may not be used. The agent has internet access while it works; the checker runs without it.</li>
+        <li>Details of the protocol are on the <a href="#method">Method</a> page.</li>
+      </ul></div>
+    <div class="home-sec"><h2>How scoring works</h2>
+      <ul>
+        <li>The agent never sees the checking program. Each time it runs <code>rsi-submit</code>, RSI Harness pauses its container, takes a snapshot, and starts a fresh Judge container from the clean image; the Judge runs the problem's checking program (<code>check.py</code>) on <code>/workspace/submission</code>.</li>
+        <li>A valid answer earns the checker's score (0 to 100); an invalid answer earns 0. The Judge also reports the level reached, from L0 (valid answer) to L4 (stretch goal); see <a href="#method">Levels</a>. Two problems that report a raw quantity (<code>ctl-bb360-v2</code>, <code>p1-magic-distillation-v2</code>) are rewarded by level.</li>
+        <li>The best valid round is the run's score. Results are written to <code>logs/runs/&lt;run_id&gt;/&lt;task_id&gt;/</code>: <code>final_result.json</code> (<code>best_score</code>, <code>best_round</code>, <code>total_rounds</code>, <code>timed_out</code>, ...) and, for every round, <code>submissions/agent-N/report.json</code> with the Judge output in <code>feedback/agent-N.log</code>.</li>
+        <li>The leaderboard averages the per-problem scores over all ${st.n_full} problems (Full) or the ${st.n_lite} Lite problems; a problem without a valid answer counts as 0.</li>
+      </ul></div>
+    <div class="home-sec"><h2>Submit results</h2>
+      <p class="prose" style="margin:0">There is no automatic submission yet. To have your results considered for the leaderboard, <a href="${BENCH_REPO}/issues" target="_blank" rel="noopener">open an issue in the repository</a> with the model, the agent program and its version, the settings you used, and the <code>final_result.json</code> of every problem. Questions about running the benchmark are welcome there too.</p></div>
+    </div>
+  </section>`;
 }
 
 /* 2026-11-30 home11: agent-first participation (like lefttosolve.com): one prompt line pointing at join.txt next to this page.
    join.txt resolves against the document base, exactly as fetch("data/site.json") does, so it works on any host. */
 const joinURL = () => { try { return new URL("join.txt", document.baseURI).href; } catch (e) { return "join.txt"; } };
-const agentLine = () => `Read ${joinURL()} and follow it.`;
-function agentPrompt(compact) {
-  return `<div class="aprompt${compact ? " compact" : ""}">
-    <div class="ap-box"><code class="ap-line">${esc(agentLine())}</code><button type="button" class="ap-copy" data-copy="agent">Copy for your agent</button></div>
-    <p class="ap-note">Paste this into Claude Code, Codex, Cursor, Gemini CLI or any agent that can run a shell. It explains everything else${compact ? "" : `, and the agent asks you before it posts anything`}. <a class="nw" href="join.txt" target="_blank" rel="noopener">Open join.txt</a></p>
-  </div>`;
+const agentLine = what => `Read ${joinURL()} and help me ${what}.`;
+const apBox = what => `<div class="ap-box"><code class="ap-line">${esc(agentLine(what))}</code><button type="button" class="ap-copy" data-copy="agent">Copy for your agent</button></div>`;
+const AP_NOTE = `<p class="ap-note">Paste the line into Claude Code, Codex, Cursor, Gemini CLI or any agent that can run a shell. The agent prepares the submission and posts it to GitHub only after you confirm. <a class="nw" href="join.txt" target="_blank" rel="noopener">Open join.txt</a></p>`;
+/* cards: [title, description, agent request, hand-submission URL] */
+function agentCards(cards) {
+  return `<div class="aprompt"><div class="apair">${cards.map(([t, d, what, hand]) => `<div class="apcard"><b>${esc(t)}</b>${d ? `<span class="apd">${d}</span>` : ""}${apBox(what)}<span class="byhand">or <a href="${esc(hand)}" target="_blank" rel="noopener">submit by hand (GitHub form)</a></span></div>`).join("")}</div>${AP_NOTE}</div>`;
 }
+const CARD_SUBMIT = d => ["Submit a problem", d, "submit a new open problem to Physics Commons", COMMONS_NEW + "submit-problem.yml"];
+const CARD_SOLVE = d => ["Solve a problem", d, "pick and solve a Physics Commons problem", COMMONS_NEW + "submit-solution.yml"];
 /* ---------------- home (2026-11-29 v38: three feature blocks with figures, breakthroughs, bar-chart leaderboard, contribute) ---------------- */
 function newsList(items) {
   return `<dl class="news">${items.filter(n => n.kind !== "fix").map(n => `<dt>${esc(n.date)}</dt><dd><span class="ntag ${n.kind === "finished" ? "nt-fin" : ""}">${n.kind === "finished" ? "Runs finished" : "Announcement"}</span> ${esc(n.text)}</dd>`).join("")}</dl>`;
@@ -2640,12 +2872,9 @@ function viewHome() {
       <h2>Contribute to Physics Commons</h2>
       <div class="cgets"><p class="cg-h">Contributors get:</p>
         <ul><li><b class="hl">Authorship</b> on the project's follow-up papers.</li><li>The right to publish your own independent papers on your results.</li><li>A permanent public record of every contribution on this website.</li></ul></div>
-      ${agentPrompt()}
-      <div class="rules3 r2">
-        <div><b>Submit a problem</b><span>Open a problem issue with a precise statement, the best published result with its source and date, and how an answer can be checked. We build the checking program with you; accepted problems get a permanent number. Or let your agent do it: copy the prompt above.</span><a href="${COMMONS_NEW}submit-problem.yml" target="_blank" rel="noopener">Submit a problem →</a></div>
-        <div><b>Solve a problem</b><span>Pick a problem on the <a href="#commons">Physics Commons</a> page, then submit your answer in the format its checking program reads, saying which tools you used. Or let your agent do it: copy the prompt above.</span><span class="cl2"><a href="${COMMONS_NEW}submit-solution.yml" target="_blank" rel="noopener">Submit a solution →</a></span></div>
-      </div>
-      <p class="small muted cchk">Every solution is run through the problem's checking program on a fresh copy, re-checked independently, then reviewed by experts. <a href="#about">How verification works →</a></p>
+      ${agentCards([CARD_SUBMIT("A precise statement, the best published result with its source and date, and how an answer can be checked. We build the checking program with you; accepted problems get a permanent number."),
+        CARD_SOLVE(`Pick a problem on the <a href="#commons">Physics Commons</a> page and submit your answer in the format its checking program reads, saying which tools you used.`)])}
+      <p class="small muted cverify">Every solution is run through the problem's checking program on a fresh copy, re-checked independently, then reviewed by experts. <a href="#about">How verification works →</a></p>
     </div>
     <div class="home-sec">
       <div class="lb-head"><h2>News</h2><a href="#news">All news →</a></div>
@@ -2754,7 +2983,7 @@ function viewRun(id) {
     ${r.scan_stale ? `<p class="note">This run finished after our last scan of the run logs. Its score is final; working time, sessions and the automatic log check will be filled in at the next scan.</p>` : ""}
     ${r.old_context ? `<p class="note">This run used the setting from before 2026-11-14, when the agent kept more of its conversation in memory before summarizing it.</p>` : ""}
     <div class="rtabs" role="tablist">${[["log", "Step-by-step log"], ["audit", "Automatic log check"], ["score", "Score over time & sessions"], ["details", "Resources & tokens"]].map(([k, l]) => `<button data-tab="${k}" aria-pressed="${k === tab0}">${l}</button>`).join("")}</div>
-    ${pane("log", `<div id="trace">${r.trace ? `<p class="loading">Loading the log…</p>` : S.site.trace_base ? `<p class="muted">No step-by-step log is published for this run (only finished runs of the main table have one).</p>` : `<p class="muted">${S.site.public ? "The full step-by-step log of this run is not shown on this site; the logs of all OpenPhysics-Bench runs are published as a Hugging Face dataset (see the OpenPhysics-Bench repository). This site includes" : "The full step-by-step log of this run will be published with the public release. This preview includes"} full logs for ${S.site.sample_traces.length} sample runs: ${S.site.sample_traces.map(x => `<a href="#run-${x}">${x}</a>`).join(", ")}.</p>`}</div>`)}
+    ${pane("log", `<div id="trace">${r.trace ? `<p class="loading">Loading the log…</p>` : S.site.trace_base ? `<p class="muted">No step-by-step log is published for this run (only finished runs of the main table have one).</p>` : `<p class="muted">${S.site.public ? "The full step-by-step log of this run is not shown on this site; the logs of all OpenPhysics-Bench runs are published as a Hugging Face dataset (see the OpenPhysics-Bench repository). This site includes" : "The full step-by-step log of this run is not shown on this site. This site includes"} full logs for ${S.site.sample_traces.length} sample runs: ${S.site.sample_traces.map(x => `<a href="#run-${x}">${x}</a>`).join(", ")}.</p>`}</div>`)}
     ${pane("audit", `<p class="small muted" style="margin:0 0 8px">From the run manager's logs and the final re-scoring of the answer.</p><div class="scroll"><table class="audit"><tbody>${auditRows(r)}</tbody></table></div>`)}
     ${pane("score", `<div class="two">
       <div class="panel"><div class="panel-h"><h3>Score over working time</h3></div>
@@ -2777,7 +3006,7 @@ function viewRun(id) {
 
 /* 2026-11-30 (public build): logs of main-table runs are read from the public Hugging Face trajectory dataset
    (site.trace_base = .../resolve/main/steps/, one <run_id>.jsonl per run, schema openphysics-traces-v2) and converted
-   to the viewer's event list here. The private preview keeps reading data/traces/<id>.json. */
+   to the viewer's event list here. Builds without trace_base read data/traces/<id>.json. */
 const TRACE_RUNNER_KINDS = ["segment_start", "resume", "invocation_start", "invocation_end", "turn_end", "stop_hook",
   "session_start", "pause", "early_stop", "watchdog", "hook_denial"];
 function stepsToTrace(id, text) {
@@ -2839,7 +3068,7 @@ async function mountTrace(id) {
   const render = () => {
     const evs = T.events.filter(e => on.has(e.k) && (!q || JSON.stringify(e).toLowerCase().includes(q)));
     const c = T.counts;
-    el.innerHTML = `<p class="small muted" style="margin-top:0">${S.site.public ? (S.site.trace_base ? "Full log from the OpenPhysics-Bench trajectory dataset on Hugging Face: credentials, account details, host names and local paths are redacted, and each message is cut to 20,000 characters. Token-usage records, system prompts and tool definitions are in the dataset but not shown here." : "Converted for this site: long texts are shortened (command output to about 2 KB), messages of helper agents are left out, and file paths and names are removed. The full log is in the Hugging Face trajectory dataset.") : "Converted for this preview: long texts are shortened (command output to about 2 KB), messages of helper agents are left out, and file paths and names are removed. The full log will be in the public release."}</p>
+    el.innerHTML = `<p class="small muted" style="margin-top:0">${S.site.public ? (S.site.trace_base ? "Full log from the OpenPhysics-Bench trajectory dataset on Hugging Face: credentials, account details, host names and local paths are redacted, and each message is cut to 20,000 characters. Token-usage records, system prompts and tool definitions are in the dataset but not shown here." : "Converted for this site: long texts are shortened (command output to about 2 KB), messages of helper agents are left out, and file paths and names are removed. The full log is in the Hugging Face trajectory dataset.") : "Converted for this site: long texts are shortened (command output to about 2 KB), messages of helper agents are left out, and file paths and names are removed."}</p>
       <div class="filters" style="margin-bottom:10px"><div class="seg" role="group" aria-label="Detail"><button id="tr-focus" aria-pressed="${mode === "focus"}" title="The model's messages, its commands, memory summaries and run-manager events">Focus</button><button id="tr-full" aria-pressed="${mode === "full"}" title="Everything, including prompts, reasoning and command output">Full</button></div><div class="kindsel">${kinds.map(k => `<label><input type="checkbox" data-k="${k}" ${on.has(k) ? "checked" : ""}> ${KLAB[k]} (${c[k] || 0})</label>`).join("")}</div>
       <input type="search" id="tr-q" placeholder="Search the log" value="${esc(q)}" aria-label="Search the log"></div>
       <div class="trace">${evs.slice(0, limit).map(e => `<div class="ev k-${e.k}"><span class="sn">#${e._n}</span><span class="tm">${rel(e.t)}</span><span class="kd">${KLAB[e.k] || e.k}</span>${body(e)}</div>`).join("")}</div>
@@ -2902,8 +3131,8 @@ function viewAbout() {
         <p>$ / problem is what one 6-hour run would cost at each vendor's public price list, not what was actually paid; it is averaged over a model's finished runs on each problem and then over problems. Vendors charge per token, a piece of text of about ¾ of a word. Text the model already saw earlier in the run ("cached input") is charged at the lower cached price; Codex requests with more than 272K tokens of input use the long-input price; the calls in which the agent summarizes its conversation are included. Claude models use the cost Claude Code reports; Gemini models use the token counts Antigravity reports, at Google AI Studio prices; the other models are priced request by request from the logged token counts. Not yet known: Gemini 4 Neon and Nemotron 3 Ultra. Totals use only finished models with a known cost.</p></div></details>
     <details class="more-d"><summary>Same budget, not identical tools</summary><div class="prose small">
         <p>All runs get the same isolated environment (a "sandbox"), 8 CPU cores, 6 hours of working time and the same problem files. Internet use follows each problem's rules: reading the literature is allowed; looking up a known solution is forbidden and checked. The built-in web search differs between agent programs (for example, Grok Build runs with its server-side search off), so we claim the same computer and time budget, not an identical environment. Instructions to the agent: the problem statement, the source of the checking program, and the rules (work for the whole time budget, keep notes in progress.md, write a final report.md, cite sources, follow the problem's rules on internet use).</p></div></details>
-    <details class="more-d"><summary>${st.public ? "What this site leaves out" : "What this preview leaves out"}</summary><div class="prose small">
-        <p>${st.public ? (st.trace_base ? "Full step-by-step logs of OpenPhysics-Bench runs are in a public Hugging Face dataset (each run's page shows its log)," : "Full step-by-step logs of OpenPhysics-Bench runs (apart from the sample runs shown here) are in a Hugging Face dataset,") + " and the problem packages with their checking programs in a gated one (see the OpenPhysics-Bench repository). For Physics Commons problems attacked by agents this site shows the statement and a solution overview; checking program, answers and run logs are in a gated Hugging Face dataset for each problem." : ""} ${st.public ? "" : `The answers themselves, the checking program's messages for each run and the full step-by-step logs (except ${st.sample_traces.length} sample runs) are held back until the public release.`} The run that was thrown out is ${st.voided.map(x => `<code>${esc(x)}</code>`).join(", ")}: it handed work to helper agents running a stronger model.</p></div></details>
+    <details class="more-d"><summary>What this site leaves out</summary><div class="prose small">
+        <p>${st.public ? (st.trace_base ? "Full step-by-step logs of OpenPhysics-Bench runs are in a public Hugging Face dataset (each run's page shows its log)," : "Full step-by-step logs of OpenPhysics-Bench runs (apart from the sample runs shown here) are in a Hugging Face dataset,") + " and the problem packages with their checking programs in a gated one (see the OpenPhysics-Bench repository). For Physics Commons problems attacked by agents this site shows the statement and a solution overview; checking program, answers and run logs are in a gated Hugging Face dataset for each problem." : ""} ${st.public ? "" : `The answers themselves, the checking program's messages for each run and the full step-by-step logs (except ${st.sample_traces.length} sample runs) are not shown on this site.`} The run that was thrown out is ${st.voided.map(x => `<code>${esc(x)}</code>`).join(", ")}: it handed work to helper agents running a stronger model.</p></div></details>
     </div>
     <div class="home-sec" id="news"><h2>News</h2><p class="small muted prose" style="margin:0">When each model's main-table runs finished, newest first.</p>${newsList(st.news)}</div>
     <div class="home-sec"><h2>Training-data notice</h2><p class="small muted prose">This benchmark's data should never be used to train AI models. The canary string below lets model builders find and remove it: <code>${esc(st.canary)}</code></p></div>
@@ -2928,7 +3157,7 @@ const PROBLEM_AUTHORS = [   // [name, affiliation, task ids, note]
   ["Huanhai Zhou", "HKUST (Guangzhou)", ["frontier-arboreal-gas-correlation", "frontier-on-rotor-griffiths2"], "recommended both from public physics challenge collections"]];
 const REVIEWERS = [["Uday Singh", "IISER Thiruvananthapuram"], ["Huta Banjade", "Independent researcher"], ["Somnath Das", "University of Hyderabad"], ["Kenneth Shum", "CUHK (Shenzhen)"], ["Yunlin Peng", "CUHK (Shenzhen)"], ["Kangkai Liang", "University of California San Diego"], ["Jionghao Wang", "Stockholm University"], ["Kaouther Tlili", "INSP Paris"], ["Liangchen Yan", "Tsinghua University"], ["Xiaoyan Fan", "HKUST (Guangzhou)"], ["Chenzhuo Xue", "University of Virginia"], ["Yixian Chen", "Princeton University and Flatiron Institute"], ["Hodjat Mariji", "Independent researcher"], ["Yufeng Wang", "Stony Brook University"], ["Yuan He", "Zhejiang University"], ["Xiao Huang", "Duke University"], ["Ke Lin", "University of California, Berkeley"], ["Ru Wang", "The University of Tokyo"], ["Jinduo Zhang", "Tsinghua University"], ["Morteza Ahmadi", "Tampere University"], ["Lakhan Bainsla", "IIT Ropar"], ["Shizai Chu", "University of Texas at Austin"], ["Sergei Dyda", "University of Alabama"], ["Paul Escapil-Inchauspé", "Universidad Adolfo Ibáñez"], ["Chao Han", "Ansys (Synopsys)"], ["Kangqiao Liu", "Xihua University"], ["Nisha Sheoran", "ICTP-SISSA Trieste"], ["Khuram Walayat", "Independent researcher"], ["Chongyuan Xu", "Tsinghua University"], ["Saiyang Zhang", "University of Texas at Austin"], ["Chengqi Zhang", "Beijing Normal University"], ["Zehong Zhao", ""], ["Min Chen", "University of Pittsburgh"], ["Xiao Cui", "University of Science and Technology of China"], ["Chan Li", "University of California San Diego"], ["Xinge Liu", "University of Toronto"], ["Zheng Miao", "Lehigh University"], ["Shang Wang", "Guangdong Technion – Israel Institute of Technology"], ["Fu Xu", "University of California San Diego"], ["Lida Xu", "University of Maryland"], ["Zhongyi Yang", "Peking University"], ["Allen Zang", "University of Chicago"]];
 const ADVISORY = [["Alan Yuille", "Johns Hopkins University"], ["Robert S. MacKay", "University of Warwick"], ["Shang Wang", "Guangdong Technion – Israel Institute of Technology"],
-  ["Karol Życzkowski", "Jagiellonian University"], ["Felix Huber", "University of Gdańsk"], ["Charles Derby", "University College London"]];
+  ["Charles Derby", "University College London"]];
 /* home9 (2026-11-29): "Researchers from" strip on the homepage. Institutions come only from the affiliations listed above
    (core team, advisory, problem authors, reviewers), mapped to one canonical name each and deduplicated; independent
    researchers and empty affiliations are left out. Logos: INST_LOGO maps a canonical name to [file in img/orgs, size class];
@@ -2970,17 +3199,158 @@ function viewContributors() {
       <div class="acks">${ACK.map(([n, k]) => `<span><svg role="img" aria-label="${esc(n)}"><use href="#lg-${k}"/></svg>${esc(n)}</span>`).join("")}</div></div>
   </section>`;
 }
+/* ---------------- blog (2026-11-30) ----------------
+   data/blog/index.json lists the posts (newest first); each post body is an HTML fragment data/blog/<slug>.html written by
+   build_site_data.py from blog_src/ with every number filled from the site data. Figures marked data-bfig are drawn here
+   from data/site.json, so they always match the leaderboard. Routes: #blog, #blog/<slug>. */
+function blogLoad() {
+  if (S.blog !== undefined || S.blogP) return;
+  S.blogP = fetch("data/blog/index.json").then(r => { if (!r.ok) throw new Error("data/blog/index.json " + r.status); return r.json(); })
+    .then(j => { S.blog = j; }, e => { console.warn(e); S.blog = null; })
+    .then(() => { const h = location.hash.slice(1); if (h === "blog" || h.startsWith("blog/")) go(); });
+}
+function blogPostLoad(p) {
+  S.blogHtml = S.blogHtml || {};
+  if (p.slug in S.blogHtml) return;
+  S.blogHtml[p.slug] = null;
+  fetch(p.file).then(r => { if (!r.ok) throw new Error(p.file + " " + r.status); return r.text(); })
+    .then(t => { S.blogHtml[p.slug] = t; }, e => { console.warn(e); S.blogHtml[p.slug] = false; })
+    .then(() => { if (location.hash.slice(1) === "blog/" + p.slug) go(); });
+}
+const blogBy = p => p.authors.map(esc).join(", ");
+function viewBlog(slug) {
+  const wait = t => `<section class="view"><p class="loading">${t}</p></section>`;
+  if (S.blog === undefined) { blogLoad(); return wait("Loading the blog…"); }
+  const posts = (S.blog && S.blog.posts) || [];
+  if (!slug) return `<section class="view"><div><div class="eyebrow">OpenRSI-Physics</div><h1 style="margin-top:6px">Blog</h1>
+      <p class="muted prose" style="margin-top:10px">News and results from OpenPhysics-Bench.</p></div>
+    ${posts.length ? `<div class="blist">${posts.map(p => `<article><div class="eyebrow">${esc(p.date_text)}</div>
+      <h2><a href="#blog/${esc(p.slug)}">${esc(p.title)}</a></h2><p class="bsum">${esc(p.summary)}</p>
+      <div class="bby">${blogBy(p)} · ${esc(p.affiliation)}</div></article>`).join("")}</div>` : `<p class="muted">No posts yet.</p>`}
+  </section>`;
+  const p = posts.find(x => x.slug === slug); if (!p) return notFound();
+  S.blogHtml = S.blogHtml || {};
+  if (S.blogHtml[slug] === undefined || S.blogHtml[slug] === null) { blogPostLoad(p); return wait("Loading the post…"); }
+  if (S.blogHtml[slug] === false) return `<section class="view"><p>This post could not be loaded. <a href="#blog">Back to the blog</a>.</p></section>`;
+  const btn = ([l, u]) => /^https?:/.test(u) ? `<a class="ext" href="${esc(u)}" target="_blank" rel="noopener">${esc(l)}</a>` : `<a href="${esc(u)}">${esc(l)}</a>`;
+  return `<section class="view"><article class="bpost" data-slug="${esc(p.slug)}">
+    <header class="bhead"><div class="eyebrow"><a href="#blog">Blog</a> · ${esc(p.date_text)}</div><h1>${esc(p.title)}</h1>
+      <div class="bauth">${blogBy(p)}</div><div class="baff">${esc(p.affiliation)}</div>
+      <nav class="bbtns" aria-label="Links">${(p.links || []).map(btn).join("")}</nav></header>
+    <div class="bbody nomath">${S.blogHtml[slug]}</div></article></section>`;
+}
+function blogMount() {
+  const art = document.querySelector(".bpost"); if (!art) return;
+  const p = ((S.blog || {}).posts || []).find(x => x.slug === art.dataset.slug); if (!p) return;
+  const ms = S.site.models.filter(m => m.status === "complete" && m.mean_full != null).sort((a, b) => b.mean_full - a.mean_full);
+  const draw = { harness: bfHarness, leaderboard: bfLeader, cost: bfCost, time: el => bfTime(el, ((p.data || {}).curves) || []) };
+  art.querySelectorAll("figure[data-bfig]").forEach(f => { const el = f.querySelector(".fig-art"), fn = draw[f.dataset.bfig]; if (el && fn) { try { fn(el, ms); } catch (e) { console.warn(e); } } });
+  art.querySelectorAll("g.bm-sq-row").forEach(g => { const n = +g.dataset.n, y = +g.dataset.y; let s = ""; for (let i = 0; i < n; i++) s += `<rect class="${g.dataset.cls}" x="${4 + 11.6 * i}" y="${y}" width="9" height="9"/>`; g.innerHTML = s; });
+  art.querySelectorAll("g.bm-dot-row").forEach(g => { const n = +g.dataset.n, y = +g.dataset.y; let s = ""; for (let i = 0; i < n; i++) s += `<circle class="${g.dataset.cls}" cx="${9 + 15.6 * i}" cy="${y}" r="5"/>`; g.innerHTML = s; });
+  const bib = document.getElementById("blog-bib");
+  if (bib) {
+    const au = p.authors.map(a => { const w = a.trim().split(/\s+/); return w.length > 1 ? w[w.length - 1] + ", " + w.slice(0, -1).join(" ") : a; }).join(" and ");
+    const url = "https://openrsi-foundation.github.io/openrsi-physics/#blog/" + p.slug;
+    const txt = `@misc{${p.bibkey || p.slug},\n  title  = {${p.title}},\n  author = {${au}},\n  year   = {${p.date.slice(0, 4)}},\n  url    = {${url}}\n}`;
+    bib.textContent = txt;
+    const cb = document.getElementById("copy-blog-bib");
+    if (cb) cb.onclick = () => {
+      const done = () => { cb.textContent = "Copied"; setTimeout(() => { cb.textContent = "Copy BibTeX"; }, 1500); };
+      const sel = () => { const r = document.createRange(); r.selectNodeContents(bib); const w = getSelection(); w.removeAllRanges(); w.addRange(r); cb.textContent = "Selected: press Ctrl+C"; };
+      try { navigator.clipboard.writeText(txt).then(done, sel); } catch (e) { sel(); }
+    };
+  }
+}
+const bfW = el => Math.max(300, Math.floor(el.clientWidth - 18));
+const bfVendor = m => VENDOR[m.provider] || "v-oth";
+const bfLegendV = () => `<div class="blegend">${[["OpenAI", "v-oai"], ["Anthropic", "v-ant"], ["Google DeepMind", "v-goo"], ["xAI", "v-xai"], ["Other developers", "v-oth"]].map(([n, c]) => `<span class="${c}"><i style="background:var(--vc)"></i>${n}</span>`).join("")}</div>`;
+function bfHarness(el, ms) {
+  const H = {};
+  ms.forEach(m => { (H[m.harness] = H[m.harness] || []).push(m); });
+  el.innerHTML = `<div class="scroll"><table class="bt"><thead><tr><th>Harness</th><th>Systems (Full-set rank order)</th><th class="bdev">Developers</th></tr></thead><tbody>${Object.entries(H).map(([h, L]) =>
+    `<tr><td>${esc(h)}</td><td>${L.map(m => `<a href="#model-${m.key}">${esc(m.name)}</a>`).join(", ")}</td><td class="muted bdev">${[...new Set(L.map(m => m.provider))].map(esc).join(", ")}</td></tr>`).join("")}</tbody></table></div>`;
+}
+function bfRows(el, ms, opt) {   // shared horizontal-row chart: one row per system
+  const W = bfW(el), narrow = W < 560, nameW = narrow ? 118 : 172, valW = opt.valW(narrow), T = 26, rowH = narrow ? 21 : 22, B = 38;
+  const Hh = T + ms.length * rowH + B, x0 = nameW, x1 = W - valW, X = v => x0 + (x1 - x0) * v / opt.max;
+  let g = "";
+  for (let v = 0; v <= opt.max; v += opt.step) g += `<line class="grid" x1="${X(v)}" x2="${X(v)}" y1="${T - 4}" y2="${Hh - B + 2}"/><text x="${X(v)}" y="${Hh - B + 17}" text-anchor="middle">${v}</text>`;
+  g += `<text x="${(x0 + x1) / 2}" y="${Hh - 2}" text-anchor="middle">${opt.xlab}</text>`;
+  (opt.refs || []).forEach(([v, l], j) => { g += `<line class="ref" x1="${X(v)}" x2="${X(v)}" y1="${T - 10}" y2="${Hh - B + 2}"/><text x="${X(v) + (j ? 4 : -4)}" y="${T - 12}" text-anchor="${j ? "start" : "end"}">${l}</text>`; });
+  ms.forEach((m, i) => {
+    const y = T + i * rowH, cy = y + rowH / 2;
+    g += `<text class="nm" x="${nameW - 8}" y="${cy + 4}" text-anchor="end" font-size="${narrow ? 11 : 12}">${esc(m.name)}</text>` + opt.row(m, X, y, cy, rowH) +
+      `<text class="vl" x="${W}" y="${cy + 4}" text-anchor="end" font-size="${narrow ? 11 : 12}">${opt.val(m, narrow)}</text>`;
+  });
+  el.innerHTML = (opt.legend || "") + `<svg class="bchart" viewBox="0 0 ${W} ${Hh}" width="${W}" height="${Hh}" role="img" aria-label="${esc(opt.aria)}">${g}</svg>`;
+}
+function bfLeader(el, ms) {
+  bfRows(el, ms, { max: 70, step: 10, xlab: "Average score over the Full set (0 to 100)", aria: "Average score of each system", legend: bfLegendV(),
+    refs: [[20, "match record"], [50, "beat record"]], valW: n => n ? 36 : 44, val: m => fmt1(m.mean_full),
+    row: (m, X, y, cy, rh) => { const h = rh - 9, c = m.ci_full; let s = `<rect class="${bfVendor(m)}" style="fill:var(--vc)" x="${X(0)}" y="${cy - h / 2}" width="${Math.max(1, X(m.mean_full) - X(0))}" height="${h}"><title>${esc(m.name)} (${esc(m.harness)}): ${fmt1(m.mean_full)}${c ? `, 95% interval ${c[0]} to ${c[1]}` : ""}</title></rect>`;
+      if (c) s += `<line class="ci" x1="${X(c[0])}" x2="${X(c[1])}" y1="${cy}" y2="${cy}"/><line class="ci" x1="${X(c[0])}" x2="${X(c[0])}" y1="${cy - 4}" y2="${cy + 4}"/><line class="ci" x1="${X(c[1])}" x2="${X(c[1])}" y1="${cy - 4}" y2="${cy + 4}"/>`;
+      return s; } });
+}
+function bfCost(el, ms) {
+  const pts = ms.filter(m => m.cost_per_task != null).map(m => ({ m, x: m.cost_per_task, y: m.mean_full }));
+  const W = bfW(el), narrow = W < 560, H = narrow ? 380 : 440, L = narrow ? 34 : 48, R = narrow ? 8 : 16, T = 14, B = 44;
+  const xs = pts.map(p => p.x), lx0 = Math.log10(Math.min(...xs) / 1.5), lx1 = Math.log10(Math.max(...xs) * 1.5), ymax = Math.ceil(Math.max(...pts.map(p => p.y)) / 10) * 10 + 10;
+  const X = v => L + (W - L - R) * (Math.log10(v) - lx0) / (lx1 - lx0), Y = v => T + (H - T - B) * (1 - v / ymax);
+  let g = "";
+  for (let v = 0; v <= ymax; v += 10) g += `<line class="grid" x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}"/><text x="${L - 6}" y="${Y(v) + 4}" text-anchor="end">${v}</text>`;
+  for (const v of [1, 2, 5, 10, 20, 50, 100, 200]) { if (Math.log10(v) < lx0 || Math.log10(v) > lx1) continue;
+    g += `<line class="grid" x1="${X(v)}" x2="${X(v)}" y1="${T}" y2="${H - B}"/><text x="${X(v)}" y="${H - B + 17}" text-anchor="middle">$${v}</text>`; }
+  g += `<line class="axis" x1="${L}" x2="${W - R}" y1="${H - B}" y2="${H - B}"/>`;
+  g += `<text x="${(L + W - R) / 2}" y="${H - 6}" text-anchor="middle">Cost of one six-hour run at list price (log scale)</text><text transform="translate(11 ${(T + H - B) / 2}) rotate(-90)" text-anchor="middle">Average score</text>`;
+  const fr = pts.filter(p => !pts.some(q => q !== p && q.x <= p.x && q.y >= p.y && (q.x < p.x || q.y > p.y))).sort((a, b) => a.x - b.x);
+  if (fr.length > 1) g += `<polyline class="front" points="${fr.map(p => X(p.x).toFixed(1) + "," + Y(p.y).toFixed(1)).join(" ")}"/>`;
+  const top = new Set(pts.slice().sort((a, b) => b.y - a.y).slice(0, 4));
+  const lab = narrow ? pts.filter(p => fr.includes(p) || top.has(p)) : pts;
+  const boxes = pts.map(p => ({ x0: X(p.x) - 5, x1: X(p.x) + 5, y0: Y(p.y) - 5, y1: Y(p.y) + 5 })), labs = [];
+  const fits = b => b.x0 >= L && b.x1 <= W - R + 2 && b.y0 >= T - 4 && b.y1 <= H - B && !boxes.some(o => b.x0 < o.x1 && b.x1 > o.x0 && b.y0 < o.y1 && b.y1 > o.y0);
+  for (const p of lab.slice().sort((a, b) => b.y - a.y)) {
+    const px = X(p.x), py = Y(p.y), w = p.m.name.length * (narrow ? 6 : 6.5), on = fr.includes(p);
+    const c = [[px + 9, py + 4, "start"], [px - 9, py + 4, "end"], [px - w / 2, py - 10, "start"], [px - w / 2, py + 19, "start"], [px + 9, py - 8, "start"], [px + 9, py + 16, "start"], [px - 9, py - 8, "end"], [px - 9, py + 16, "end"]];
+    let pick = null;
+    for (const [tx, ty, an] of c) { const x0 = an === "end" ? tx - w : tx, b = { x0, x1: x0 + w, y0: ty - 11, y1: ty + 3 }; if (fits(b)) { pick = [tx, ty, an, b]; break; } }
+    if (!pick) continue;
+    boxes.push(pick[3]); labs.push(`<text class="nm${on ? " on" : ""}" x="${pick[0].toFixed(1)}" y="${pick[1].toFixed(1)}" text-anchor="${pick[2]}" font-size="${narrow ? 11 : 12}">${esc(p.m.name)}</text>`);
+  }
+  for (const p of pts) g += `<a href="#model-${p.m.key}"><circle class="pt${fr.includes(p) ? " on" : ""} ${bfVendor(p.m)}" style="fill:var(--vc)" cx="${X(p.x).toFixed(1)}" cy="${Y(p.y).toFixed(1)}" r="6"><title>${esc(p.m.name)}: score ${fmt1(p.y)}, ${money(p.x)} per problem</title></circle></a>`;
+  el.innerHTML = bfLegendV() + `<svg class="bchart" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Average score against cost per problem">${g + labs.join("")}</svg>`;
+}
+function bfTime(el, curves) {
+  if (!curves.length) { el.innerHTML = `<p class="muted small">No checkpoint data.</p>`; return; }
+  const W = bfW(el), narrow = W < 560, H = narrow ? 300 : 320, L = narrow ? 34 : 44, R = narrow ? 104 : 130, T = 12, B = 42;
+  const ymax = Math.ceil(Math.max(...curves.flatMap(c => c.points.map(p => p[1]))) / 10) * 10 + 10;
+  const X = h => L + (W - L - R) * h / 6, Y = v => T + (H - T - B) * (1 - v / ymax);
+  let g = "";
+  for (let v = 0; v <= ymax; v += 10) g += `<line class="grid" x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}"/><text x="${L - 6}" y="${Y(v) + 4}" text-anchor="end">${v}</text>`;
+  for (const h of [0, 1, 2, 3, 4, 5, 6]) g += `<text x="${X(h)}" y="${H - B + 17}" text-anchor="middle">${h} h</text>`;
+  g += `<line class="axis" x1="${L}" x2="${W - R}" y1="${H - B}" y2="${H - B}"/><text x="${(L + W - R) / 2}" y="${H - 6}" text-anchor="middle">Working time</text><text transform="translate(11 ${(T + H - B) / 2}) rotate(-90)" text-anchor="middle">Average score</text>`;
+  const seen = {}, ends = [];
+  curves.forEach(c => {
+    const v = VENDOR[c.provider] || "v-oth", dash = seen[v] ? ` stroke-dasharray="6 4"` : ""; seen[v] = 1;
+    g += `<polyline class="ln ${v}" style="stroke:var(--vc)"${dash} points="${c.points.map(p => X(p[0]).toFixed(1) + "," + Y(p[1]).toFixed(1)).join(" ")}"/>`;
+    g += c.points.map(p => `<circle class="${v}" style="fill:var(--vc)" cx="${X(p[0]).toFixed(1)}" cy="${Y(p[1]).toFixed(1)}" r="3.5"><title>${esc(c.name)}: ${fmt1(p[1])} at ${p[0]} h (${c.n_runs} runs)</title></circle>`).join("");
+    const e = c.points[c.points.length - 1]; ends.push({ c, y: Y(e[1]) });
+  });
+  ends.sort((a, b) => a.y - b.y); for (let i = 1; i < ends.length; i++) ends[i].y = Math.max(ends[i].y, ends[i - 1].y + 14);
+  ends.forEach(e => { g += `<text class="nm" x="${X(6) + 8}" y="${(e.y + 4).toFixed(1)}" font-size="${narrow ? 11 : 12}">${esc(e.c.name)}</text>`; });
+  el.innerHTML = `<svg class="bchart" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Average score at 1, 2 and 6 hours">${g}</svg>`;
+}
 function go() {
   if (!S.site) return;
   const h = (location.hash || "#home").slice(1);
   if ((h === "commons" || h.startsWith("commons/f/")) && document.getElementById("cn-svg") && S.cf !== undefined) { cnRoute(h, true); return; }   // cnav: stay on the page, animate
   let v = h, sub = null, html;
   if (h === "home" || h === "") html = viewHome();
-  else if (h === "leaderboard" || h === "cite") { html = viewLeaderboard(); v = "bench"; sub = "leaderboard"; }
+  else if (h === "leaderboard" || h === "cite" || h === "bench") { html = viewLeaderboard(); v = "bench"; sub = "leaderboard"; }
   else if (h === "models") { html = viewMethod(); v = "bench"; sub = "method"; }
   else if (h.startsWith("model-")) { html = viewModel(h.slice(6)); v = "bench"; sub = "method"; }
   else if (h === "tasks") { html = viewTasks(); v = "bench"; sub = "tasks"; }
   else if (h.startsWith("task-")) { html = viewTask(h.slice(5)); if ((taskOf(h.slice(5)) || {}).set === "frontier") v = "commons"; else { v = "bench"; sub = "tasks"; } }
+  else if (h === "run-bench") { html = viewRunBench(); v = "bench"; sub = "runbench"; }   // checked before run-<id>; no run id is "bench"
   else if (h.startsWith("run-")) { const r = S.runs[h.slice(4)]; html = viewRun(h.slice(4)); if (r && (taskOf(r.task) || {}).set === "frontier") v = "commons"; else { v = "bench"; sub = r && !r.pilot ? "traces" : "tasks"; } }
   else if (h === "frontier" || h === "solved" || h.startsWith("solved-")) { html = viewCommons(); v = "commons"; }
   else if (h === "traces" || h.startsWith("traces/")) { html = viewTraces(h.slice(7)); v = "bench"; sub = "traces"; }
@@ -2990,6 +3360,7 @@ function go() {
   else if (h === "disc-grading") { html = viewDiscovery(); v = "discoveries"; }
   else if (h === "commons" || h.startsWith("commons/")) { html = h.startsWith("commons/p/") ? viewCommonsProblem(decodeURIComponent(h.slice(10))) : viewCommons(); v = "commons"; }
   else if (h === "publications") html = viewPublications();
+  else if (h === "blog" || h.startsWith("blog/")) { html = viewBlog(h.slice(5)); v = "blog"; }
   else if (h === "about" || h === "contributors") { html = viewAboutPage(); v = "about"; }
   else html = notFound();
   if (sub) html = html.replace(/<section class="view[^"]*">/, m => m + benchNav(sub));
@@ -2999,6 +3370,7 @@ function go() {
   if (document.getElementById("cn-svg")) cnMount();
   if ((h === "home" || h === "") && window.OPHero) mountHeroes();
   if (h.startsWith("run-") && S.runs[h.slice(4)] && S.runs[h.slice(4)].trace) mountTrace(h.slice(4));
+  if (h.startsWith("blog/")) blogMount();
   const jump = id => { const el = document.getElementById(id); if (el) { if (el.tagName === "DETAILS") el.open = true; el.scrollIntoView(); return true; } return false; };
   if (h === "cite") jump("cite");
   else if (h === "models") jump("models-sec");
@@ -3032,6 +3404,14 @@ function bind() {
     const sel = () => { const r = document.createRange(); r.selectNodeContents(document.getElementById("bib")); const w = getSelection(); w.removeAllRanges(); w.addRange(r); cb.textContent = "Selected: press Ctrl+C"; };
     try { navigator.clipboard.writeText(BIBTEX).then(done, sel); } catch (e) { sel(); }
   };
+  $app.querySelectorAll("button.cmd-copy").forEach(b => b.onclick = () => {
+    const pre = b.parentElement.querySelector("pre"), txt = pre.textContent;
+    const done = () => { b.textContent = "Copied"; b.classList.add("ok"); setTimeout(() => { b.textContent = "Copy"; b.classList.remove("ok"); }, 1600); };
+    const sel = () => { const r = document.createRange(); r.selectNodeContents(pre); const w = getSelection(); w.removeAllRanges(); w.addRange(r);
+      let ok = false; try { ok = document.execCommand("copy"); } catch (e) {}
+      if (ok) done(); else b.textContent = "Press Ctrl+C"; };
+    try { navigator.clipboard.writeText(txt).then(done, sel); } catch (e) { sel(); }
+  });
   $app.querySelectorAll('button.ap-copy').forEach(b => b.onclick = () => {
     const line = b.parentElement.querySelector(".ap-line"), txt = line.textContent, lab = "Copy for your agent";
     const done = () => { b.textContent = "Copied"; b.classList.add("ok"); setTimeout(() => { b.textContent = lab; b.classList.remove("ok"); }, 1600); };

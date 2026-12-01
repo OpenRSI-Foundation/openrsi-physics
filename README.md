@@ -7,7 +7,7 @@ to serve it.
 ## Contents
 | Path | What |
 |---|---|
-| `index.html` | the whole site (plain JavaScript, hash routes such as `#leaderboard`, `#tasks`, `#task-<id>`, `#run-<id>`, `#discoveries`, `#commons`) |
+| `index.html` | the whole site (plain JavaScript, hash routes such as `#leaderboard`, `#tasks`, `#task-<id>`, `#run-<id>`, `#run-bench`, `#discoveries`, `#commons`, `#blog`) |
 | `data/site.json` | models, leaderboard numbers, Discoveries entries, news |
 | `data/tasks.json` | OpenPhysics-Bench problems (statement, prior state, scoring section of the task, per-model results) and Physics Commons problems attacked by agents (statement, prior state, solution overview) |
 | `data/runs.json` | every OpenPhysics-Bench leaderboard run: score, level, cost, tokens, progress curve, machine audit |
@@ -15,6 +15,7 @@ to serve it.
 | `data/glance.json` | one-screen summary and figure parameters of each problem |
 | `data/commons.json` | machine-readable list of our own Physics Commons problems (see `join.txt`) |
 | `data/commons_founding.json` | Physics Commons Founding Collection and subfield taxonomy |
+| `data/blog/` | blog posts: `index.json` (list) and one HTML fragment per post |
 | `figs/` | hand-drawn problem figures (SVG) with captions and sources (JSON) |
 | `img/` | homepage images and institution logos |
 | `vendor/katex/` | KaTeX stylesheet and fonts (the KaTeX scripts load from cdnjs) |
