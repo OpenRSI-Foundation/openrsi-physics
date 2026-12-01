@@ -60,11 +60,11 @@ Submissions fall under the [Contributor Terms](https://openrsi.foundation/openrs
 ## Cite
 
 ```bibtex
-@misc{openrsiphysics2026,
-  title  = {OpenRSI-Physics: Open Problems in Physics for Long-Horizon AI Agents},
-  author = {{OpenRSI Foundation}},
-  year   = {2026},
-  note   = {Preprint in preparation; entry is provisional}
+@misc{openphysicsbench2026,
+  title        = {OpenPhysics Bench: open problems in physics for long-horizon AI agents},
+  author       = {{OpenRSI Foundation}},
+  year         = {2026},
+  howpublished = {\url{https://github.com/OpenRSI-Foundation/openphysics-bench}}
 }
 ```
 

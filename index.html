@@ -1210,11 +1210,11 @@ async function load() {
 }
 
 /* ---------------- leaderboard (homepage) ---------------- */
-const BIBTEX = `@misc{openrsiphysics2026,
-  title  = {OpenRSI-Physics: Open Problems in Physics for Long-Horizon AI Agents},
-  author = {{OpenRSI Foundation}},
-  year   = {2026},
-  note   = {Preprint in preparation; entry is provisional}
+const BIBTEX = `@misc{openphysicsbench2026,
+  title        = {OpenPhysics Bench: open problems in physics for long-horizon AI agents},
+  author       = {{OpenRSI Foundation}},
+  year         = {2026},
+  howpublished = {\\url{https://github.com/OpenRSI-Foundation/openphysics-bench}}
 }`;
 function forest(mean, ci, complete) {
   const W = 150, H = 16, x = v => 4 + (W - 8) * Math.max(0, Math.min(100, v)) / 100;
@@ -1349,7 +1349,7 @@ function viewLeaderboard() {
       <div class="lb-head"><h2>News</h2><a href="#news">All news →</a></div>
       ${newsList(st.news.slice(0, 4))}
     </div>
-    <details class="cite-box" id="cite"><summary>Cite OpenRSI-Physics</summary><pre class="bib" id="bib">${esc(BIBTEX)}</pre><button class="copy" id="copy-bib">Copy BibTeX</button></details>
+    <details class="cite-box" id="cite"><summary>Cite OpenPhysics Bench</summary><pre class="bib" id="bib">${esc(BIBTEX)}</pre><button class="copy" id="copy-bib">Copy BibTeX</button></details>
   </section>`;
 }
 /* 2026-12-01 rv (user): what a leaderboard row is and how its score is formed, next to the chart. Runs per problem come from
@@ -2675,6 +2675,7 @@ function viewCommons() {
       <p class="prose" style="margin-top:10px">An open bank of unsolved problems in physics, each with a precise statement and the best known result. Problems marked <span class="cchk">with checker</span> also come with a program that checks an answer; <span class="cchk">Lean checker · statement under review</span> marks a formal Lean statement with a machine checker whose faithfulness to the problem is still under expert review. Anyone can propose a problem or submit a solution, by hand, with AI tools, or both. New problems are added continuously; every problem keeps its number permanently.</p></div>
     <p class="xlinks"><span class="xl-t">Physics Commons</span>${xLinks(COMMONS_LINKS)}</p>
     ${agentCards([CARD_SUBMIT(""), CARD_SOLVE("")])}
+    <p class="small muted prose cverify">Every new issue gets an automatic first reply within about an hour. If the problem has a checking program, the checker's verdict on a fresh copy of the problem files is posted in the issue, normally within a day. The literature comparison and expert review are done by people, take longer, and are reported in the same thread.</p>
     ${ready ? `<div class="tstats cn-stats"><div><b>${rows.length}</b><span>problems so far</span></div><div><b>${cnt("open")}</b><span>open</span></div><div><b>${cnt("partial")}</b><span>open, partial progress</span></div><div><b>${cnt("disputed")}</b><span>disputed</span></div><div><b>${cnt("solved")}</b><span>solved</span></div></div>` : ""}
     <p class="small muted prose cn-links" style="margin:0">${nF ? `${nF} problems of the <b>Founding Collection</b>, each checked against the literature and independently reviewed, and ` : ""}${all.length} problems with a checking program (${all.filter(r => r.t.set === "frontier").length} harder problems attacked in 24-hour agent runs, and the OpenPhysics-Bench problems no model has fully solved). ${SV.length} were solved or partly solved by our agents: <a href="#solved">how they were solved</a> · results in <a href="#discoveries">Discoveries</a>.</p>
     ${!ready ? `<p class="muted">Loading the problem map…</p>` : `
