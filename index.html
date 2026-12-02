@@ -1386,7 +1386,6 @@ function viewLeaderboard() {
   const lfm = lf.models || [], maxShift = lfm.length ? Math.max(...lfm.map(x => Math.abs(x.rank_full - x.rank_lite))) : null;
   const sameTop = (() => { let k = 0; while (k < lfm.length && lfm.some(x => x.rank_full === k + 1 && x.rank_lite === k + 1)) k++; return k; })();
   const disc = st.discovery.entries.filter(e => e.new);
-  const reviewed = S.tasks.filter(t => t.set === "full" && t.review.some(r => /Signed off|Expert reviewed/.test(r.status))).length;
   const show = SHOWCASE.filter(x => taskOf(x[0]) && taskOf(x[0]).set === "full");
   return `<section class="view home">
     <div class="hero">
@@ -1414,9 +1413,9 @@ function viewLeaderboard() {
     <div class="home-sec">
       <h2>Why the benchmark can be trusted</h2>
       <div class="trust trust3">
-        <div>${icon("check")}<b>A physicist in the field checks each problem</b><span>A physicist working in that area checks the problem statement, the published record and how answers are scored.</span></div>
+        <div>${icon("check")}<b>Expert review of Full problems</b><span>${reviewCoverage(st)}</span></div>
         <div>${icon("box")}<b>Every checking program withstood deliberate cheating attempts</b><span>Before release, AI agents tried to trick every checking program with wrong, borderline and badly formatted answers, to make sure it accepts only correct work.</span></div>
-        <div>${icon("rec")}<b>Physicists hunted for loopholes in every problem</b><span>Physicists look for ways to game each problem or its checking program. Confirmed issues are fixed, and the affected runs are scored again or rerun.</span></div>
+        <div>${icon("rec")}<b>Physicists look for loopholes</b><span>Physicists look for ways to game the problems or their checking programs. Confirmed issues are fixed, and the affected runs are scored again or rerun.</span></div>
       </div>
     </div>
 
@@ -2209,15 +2208,23 @@ function cellFor(t, k) {
   return `<td><a class="cell" style="--c:${c}" href="#task-${t.id}" title="${esc(mName(k))}: best level ${m}${e.mean_points != null ? ", average score " + fmt1(e.mean_points) : ""}, ${e.n} run(s)">${label}</a></td>`;
 }
 
+function reviewCoverage(site) {
+  const { written_reports, confirmed_by_email } = site.review_coverage;
+  return `${written_reports} Full problems have written expert reports and ${confirmed_by_email} were confirmed by email.`;
+}
+
 function reviewBlock(t) {
-  if (!t.review.length) return `<p class="muted">No outside expert review.</p>`;
+  const email = t.review.find(r => r.status === "Expert reviewed (confirmed by email)");
+  if (email && t.review.length === 1) return `<p style="margin:0">${esc(email.status)}</p>`;
   const RT = { "Setup + results": "problem and results", "Setup only": "problem only", "Expert replied": "reply from an outside expert" };
-  /* 2026-11-30: reviewer and report PDF (GitHub) for main-table rows whose report is public; other rows keep a status note */
   const who = r => !r.reviewer ? `<span class="muted">–</span>` : `${r.profile ? `<a href="${esc(r.profile)}" target="_blank" rel="noopener">${esc(r.reviewer)}</a>` : esc(r.reviewer)}${r.affiliation ? `<div class="small muted">${esc(r.affiliation)}</div>` : ""}`;
   const rep = r => r.report_url ? `<a href="${esc(r.report_url)}" target="_blank" rel="noopener">Report (PDF)</a>`
-    : `<span class="small muted">${r.status === "Expert reviewed" ? "private correspondence with an expert" : r.has_report ? "report not public" : "–"}</span>`;
+    : `<span class="muted">–</span>`;
   const rows = t.review.map(r => `<tr><td>${who(r)}</td><td>${rep(r)}</td><td>${esc(RT[r.review_type] || r.review_type)}</td><td>${esc(r.status || "–")}</td><td>${esc(r.setup_verdict || "–")}</td><td>${esc(r.results_verdict || "–")}</td></tr>`).join("");
-  return `<div class="scroll"><table><thead><tr><th>Reviewer</th><th>Report</th><th>What is reviewed</th><th>Status</th><th>Verdict on the problem</th><th>Verdict on the results</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+  const note = t.review.find(r => r.note)?.note;
+  return `<div class="scroll"><table><thead><tr><th>Reviewer</th><th>Report</th><th>What is reviewed</th><th>Status</th><th>Verdict on the problem</th><th>Verdict on the results</th></tr></thead><tbody>${rows}</tbody></table></div>
+    ${note ? `<p class="small muted" style="margin:8px 0 0">${esc(note)}</p>` : ""}
+    ${t.review.some(r => r.report_url) ? `<p class="small muted" style="margin:8px 0 0">Browse all published reports in the <a href="${BENCH_REPO}/tree/main/reviews" target="_blank" rel="noopener">bench repository</a>.</p>` : ""}`;
 }
 
 /* 2026-11-30 integ (user): what changed after expert review (tasks/<id>/review_changes.json); reviewer names only where the
@@ -2288,8 +2295,7 @@ function viewTask(id) {
         ${refsBlock(t)}
       </div>
       <div style="display:grid;gap:14px;min-width:0">
-        <div class="panel"><div class="panel-h"><h3>Expert review</h3></div><div class="panel-b">${reviewBlock(t)}
-          <p class="small muted" style="margin:8px 0 0">Each report is written by the reviewer and published unedited as a PDF in the <a href="https://github.com/OpenRSI-Foundation/openphysics-bench/tree/main/reviews" target="_blank" rel="noopener">bench repository</a>. Other reports are linked here once they are public.</p></div></div>
+        ${t.review.length ? `<div class="panel"><div class="panel-h"><h3>Expert review</h3></div><div class="panel-b">${reviewBlock(t)}</div></div>` : ""}
         ${t.scoring ? `<div class="panel"><div class="panel-h"><h3>Scoring rules, as given to the agent (from task.md)</h3></div><div class="panel-b"><pre class="block">${esc(t.scoring)}</pre></div></div>` : ""}
       </div>
     </div>
@@ -3321,7 +3327,7 @@ function viewAbout() {
     ["build", "Build", "Validate", "Physicists and adversarial tests", [
       "A physicist working in the field checks the statement, the published record and how answers are scored.",
       "Before release, AI agents tried to trick every checking program with wrong, borderline and badly formatted answers, to make sure it accepts only correct work.",
-      "Physicists look for loopholes in each problem. Confirmed issues are fixed, and the affected runs are scored again or rerun."]],
+      "Physicists look for loopholes. Confirmed issues are fixed, and the affected runs are scored again or rerun."]],
     ["run", "Run", "Run the agent", "6 hours, 8 cores, the vendor's agent program", [
       "Each model works alone in its vendor's agent program (Claude Code, Codex CLI, Grok Build or Antigravity CLI) at the highest reasoning setting the program offers; helper agents must use the same model.",
       "6 hours of working time on 8 CPU cores with about 30 GB of memory and no GPU, in an isolated environment.",
@@ -3336,7 +3342,7 @@ function viewAbout() {
       "Results that beat a record are re-checked independently (a separate re-implementation or audit; so far done by AI agents) and searched against the literature for earlier work.",
       `A confirmed rule violation leads to a published score correction; ${st.voided.length} run was thrown out.`]],
     ["check", "Check", "Expert review", "Human review, graded A / B / C", [
-      "Physicists review each problem and its results; review status is shown on every problem page.",
+      `${reviewCoverage(st)} Reviews are shown on the corresponding problem pages.`,
       "New findings are listed under Discoveries with a permanent number (D1, D2, ...), a significance grade and a verification status. The grade is our preliminary grading, made by comparing each result with the strongest related known result: A (breakthrough) settles an open problem or clearly beats the best bound, B (advance) is a new result in a special case or fixed setting, C (improvement) is a small improvement, an independent proof or a computer-checked version of known mathematics.",
       "The verification status is separate from the grade and has five levels: checker-accepted, machine-verified (Lean kernel or an exact or certified checker), audited (an independent re-check by a separate AI agent, with no expert sign-off), expert-reviewed (an expert in the field checked the result itself and found it correct) and peer-reviewed."]]];
   const flow = `<div class="phases" aria-hidden="true"><span class="p-build">Build the problem</span><span class="p-run">Run and score</span><span class="p-check">Check the results</span></div>
