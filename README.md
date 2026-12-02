@@ -34,8 +34,9 @@ repository holds the source of its website: **https://openrsi.foundation/openrsi
 - **1,150 six-hour runs** of 19 models in agent programs such as Codex CLI, Claude Code and Antigravity CLI, on **50 open problems**, with no
   human help during a run. Every answer is scored by a checking program or a proof assistant against the best
   published result.
-- The top model (GPT-6.2 Astra, Codex CLI) beat the published result on **39 of 50** problems. On **30** problems
-  no run reached the goal set in advance (L4).
+- The top model (GPT-6.2 Astra, Codex CLI) beat the published result on **31** problems (+8 reproductions)
+  and reached L4 on **10** (+8 reproductions). Of the **42** problems eligible for record-improvement counts,
+  **30** had no qualifying L4 run.
 - Scores are means over a model's runs, never the best of several runs. **42 physicists** reviewed the problems and
   results.
 - **38 results** found by agents are listed in Discoveries, among them:

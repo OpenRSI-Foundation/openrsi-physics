@@ -892,6 +892,7 @@ footer a { color: inherit }
 .rules3.r2 > div > b { font: 600 var(--s-lg)/1.3 var(--f-text) }
 .rules3 .cl2 { display: flex; flex-wrap: wrap; gap: 4px 18px; font: 600 var(--s-sm) var(--f-sans); color: inherit }
 .cverify { margin: 0 }
+.chal-intro { margin: 10px 0 0; color: var(--muted) }   /* 2026-12-02 red team */
 @media (max-width: 820px) { .rules3.r2 { grid-template-columns: minmax(0, 1fr) } .home.hp { gap: 64px } }
 @media (max-width: 640px) {
   .home.hp { gap: 52px }
@@ -1169,10 +1170,11 @@ const EARLY_ROUTE = () => { const h = (location.hash || "#home").slice(1); retur
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const fmt1 = x => x == null ? "–" : Number(x).toFixed(1);
 const msCount = x => x == null ? "–" : (Number.isInteger(x) ? String(x) : x.toFixed(1));   // 2026-11-28: run-averaged counts
+const withReproductions = (n, repro) => msCount(n) + (repro ? ` <span class="muted small">(+${msCount(repro)} reproductions)</span>` : "");
 const money = x => x == null ? "–" : (x < 10 ? "$" + x.toFixed(1) : "$" + Math.round(x).toLocaleString("en-US"));
 const big = x => x == null || x === "" ? "–" : (x >= 1e9 ? (x / 1e9).toFixed(2) + "B" : x >= 1e6 ? (x / 1e6).toFixed(1) + "M" : x >= 1e3 ? (x / 1e3).toFixed(1) + "k" : String(x));
 const msChip = (m, fill) => m ? `<span class="ms ms-${esc(m)}${fill ? " fill" : ""}">${esc(m)}</span>` : "";
-const reproTag = on => on ? ` <span class="muted small" title="On this problem L3 means reproducing a known result; it is not counted as beating the record">reproduces known result</span>` : "";
+const reproTag = on => on ? ` <span class="muted small" title="This run counts toward the separate reproduction total">reproduces known result</span>` : "";
 const modelOf = k => S.site.models.find(m => m.key === k);
 const mName = k => (modelOf(k) || {}).name || k;
 const taskOf = id => S.tasks.find(t => t.id === id);
@@ -1475,7 +1477,7 @@ function pareto(rows, dom, lite, total) {
     g += `<line class="grid" x1="${X(v)}" x2="${X(v)}" y1="${T}" y2="${H - B}"/><text x="${X(v)}" y="${H - B + 18}" text-anchor="middle">$${v}</text>`;
   }
   g += `<line class="axis" x1="${L}" x2="${W - R}" y1="${H - B}" y2="${H - B}"/>`;
-  if (ymax >= 30) g += `<line class="ref" x1="${L}" x2="${W - R}" y1="${Y(30)}" y2="${Y(30)}"/><text x="${W - R}" y="${Y(30) - 6}" text-anchor="end">30 = published record</text>`;
+  if (ymax >= 20) g += `<line class="ref" x1="${L}" x2="${W - R}" y1="${Y(20)}" y2="${Y(20)}"/><text x="${W - R}" y="${Y(20) - 6}" text-anchor="end">20 = published record</text>`;
   g += `<text x="${(L + W - R) / 2}" y="${H - 6}" text-anchor="middle">Cost per problem at list price (log scale) →</text>`;
   g += `<text transform="translate(12 ${(T + H - B) / 2}) rotate(-90)" text-anchor="middle">Average score →</text>`;
   // frontier: no other model is both cheaper (or equal) and better
@@ -1500,7 +1502,7 @@ function pareto(rows, dom, lite, total) {
     <p class="lb-note">Each point is one model in its agent program: its average score over ${what} against what one run costs on average at the vendor's public prices. The dashed line joins the models that no other model beats on both score and cost (the Pareto frontier); their names are in bold.${left.length ? ` Not plotted: ${left.map(r => esc(r.m.name) + (r.complete ? " (cost not known yet)" : " (still running)")).join(", ")}.` : ""}</p>`;
 }
 function spectrum() {
-  const d = [["L0", "valid answer"], ["L1", "reaches a known starting point"], ["L2", "matches the reference result (usually the published record)"], ["L3", "clearly beats it (on reproduction problems: reproduces a known result)"], ["L4", "reaches a stretch goal set in advance"]];
+  const d = [["L0", "valid answer"], ["L1", "reaches a known starting point"], ["L2", "matches the reference result (usually the published record)"], ["L3", "clearly beats it or reproduces a known result on a reproduction problem"], ["L4", "reaches a stretch goal set in advance"]];
   return `<div class="legend" aria-label="Level scale">${d.map(([l, t]) => `<span>${msChip(l, true)} ${t}</span>`).join("")}</div>`;
 }
 
@@ -1603,7 +1605,7 @@ function viewModel(k) {
       <div><span>Average score, Lite ${st.n_lite} (quick version)</span><b class="num">${m.mean_lite != null ? fmt1(m.mean_lite) + (m.lite_tasks_done < st.n_lite ? " (" + m.lite_tasks_done + " problems so far)" : "") : "–"}</b></div>
       <div><span>Problems finished</span><b class="num">${m.full_tasks_done}/${st.n_full}</b></div>
       <div><span>Runs</span><b class="num">${m.full_runs}${m.running_runs ? " + " + m.running_runs + " running" : ""}</b></div>
-      <div title="L2: matches the reference result; L3: beats it; L4: reaches the stretch goal. With repeat runs, each problem counts the share of runs reaching the level (averaged over runs, not the best run), so a count can be fractional."><span>Problems at L2+ / L3+ / L4 (matched / beat the record / stretch goal)</span><b class="num">${msCount(m.n_L2)} / ${msCount(m.n_L3)}${m.n_L3_repro ? ` <span class="muted small" title="L3 on reproduction problems: reproduces a known result, not counted as beating the record">(+${msCount(m.n_L3_repro)} reproductions)</span>` : ""} / ${msCount(m.n_L4)}</b></div>
+      <div title="Each problem counts the share of runs reaching the level. At L3+ and L4, reproductions are shown separately."><span>Problems at L2+ / L3+ / L4 (matched / beat the record / stretch goal)</span><b class="num">${msCount(m.n_L2)} / ${withReproductions(m.n_L3, m.n_L3_repro)} / ${withReproductions(m.n_L4, m.n_L4_repro)}</b></div>
       <div><span>Cost per 6-hour run (list price)</span><b class="num">${m.cost_per_task == null ? esc(m.cost_note || "–") : money(m.cost_per_task)}</b></div>
       <div><span>Cost, all ${st.n_full} problems</span><b class="num">${money(m.cost_total_full)}</b></div>
     </div>
@@ -2185,7 +2187,8 @@ function viewTasks() {
   }
   const doms = st.domains.map(d => `<option ${f.dom === d ? "selected" : ""}>${esc(d)}</option>`).join("");
   return `<section class="view">
-    <div><h1>Problems</h1><p class="muted prose">${S.taskView === "gallery" ? "Each card shows a picture of the problem, its goal in one sentence and the best level any model has reached so far. Switch to the results table to see every model on every problem." : "Each cell is one model on one problem: the colour is the best level it reached over its runs and the number is its average score (0–100). Dashed cells are still running."} Two pairs of problems share a name: the “v2” versions of BB84 capacity and three-body orbits are separate, harder problems (a certified threshold, a nonlinear stability proof), and both problems of each pair are in the set.</p></div>
+    <div><h1>Problems</h1><p class="muted prose">${S.taskView === "gallery" ? "Each card shows a picture of the problem, its goal in one sentence and the best level any model has reached so far. Switch to the results table to see every model on every problem." : "Each cell is one model on one problem: the colour is the best level it reached over its runs and the number is its average score (0–100). Dashed cells are still running."} Two pairs of problems share a name: the “v2” versions of BB84 capacity and three-body orbits are separate, harder problems (a certified threshold, a nonlinear stability proof), and both problems of each pair are in the set.</p>
+    <p class="prose small chal-intro"><b>Red team.</b> Every problem can be challenged: an ambiguous statement, a record line that misses a better result published before the freeze date, a checker that accepts a wrong answer or rejects a correct one, or unreasonable scoring. Open a <a href="${CHALLENGE_BENCH}" target="_blank" rel="noopener">Challenge a problem</a> issue; each problem page links to it with the problem filled in. A confirmed challenge is fixed, credited on the Contributors page, and its author is offered authorship on the project's follow-up papers, including updated versions of the OpenPhysics-Bench paper. ${RED_TEAM_NOTE}</p></div>
     <div class="filters">
       <label class="small muted" for="f-dom">Field</label><select id="f-dom"><option value="">All fields</option>${doms}</select>
       <label class="small muted" for="f-set">Set</label><select id="f-set"><option value="">All ${st.n_full}</option><option value="lite" ${f.set === "lite" ? "selected" : ""}>Lite ${st.n_lite} (quick version) only</option><option value="nonlite" ${f.set === "nonlite" ? "selected" : ""}>Not in Lite</option></select>
@@ -2255,6 +2258,7 @@ function viewFrontierPublic(t) {
       ${refsBlock(t)}
     </div>
     <p class="note">This problem is part of Physics Commons, not of the OpenPhysics-Bench leaderboard. Agents take it on in one 24-hour run each; it counts as solved only if the run settles the problem in the exact form the checking program requires.</p>
+    ${t.no ? challengeNote(challengeFor(t)) : ""}
   </section>`;
 }
 function viewTask(id) {
@@ -2289,6 +2293,7 @@ function viewTask(id) {
         ${t.scoring ? `<div class="panel"><div class="panel-h"><h3>Scoring rules, as given to the agent (from task.md)</h3></div><div class="panel-b"><pre class="block">${esc(t.scoring)}</pre></div></div>` : ""}
       </div>
     </div>
+    ${t.no ? challengeNote(challengeFor(t)) : ""}
     ${t.set === "frontier" ? "" : reviewChangesBlock(t)}
     ${t.set === "frontier" ? `<p class="note">This problem is part of Physics Commons, not of the OpenPhysics-Bench leaderboard. Agents take it on in one 24-hour run each; the score is 100 only if the run settles the problem in the exact form the checking program requires. ${solvedRows(commonsRows()).some(x => x.t === t) ? `<a href="#solved-${t.id}">How it was solved →</a>` : ""}</p>` : ""}
     <div class="panel"><div class="panel-h"><h2>${t.set === "frontier" ? "Agent runs" : "Results by model"}</h2><span class="small muted">${S.site.trace_base ? "▸ marks runs with a full step-by-step log" : "▸ marks runs whose full step-by-step log is on this site"}</span></div>
@@ -2418,6 +2423,17 @@ function discCard(e) {
 /* ---------------- Physics Commons (2026-11-28 v35) ---------------- */
 const COMMONS_NEW = "https://github.com/OpenRSI-Foundation/physics-commons/issues/new?template=";
 const BENCH_REPO = "https://github.com/OpenRSI-Foundation/openphysics-bench";
+/* 2026-12-02 red team (user-approved): "Challenge a problem" issue forms, prefilled with the problem (field id "problem").
+   Bench problems go to the openphysics-bench repository, Physics Commons problems (PC-n, frontier Problem n) to physics-commons. */
+const CHALLENGE_BENCH = BENCH_REPO + "/issues/new?template=challenge-problem.yml";
+const CHALLENGE_COMMONS = COMMONS_NEW + "challenge-problem.yml";
+const challengeURL = (base, title, problem) => `${base}&title=${encodeURIComponent(title)}&problem=${encodeURIComponent(problem)}`;
+function challengeFor(t) {   // a task object (bench or frontier)
+  return t.set === "frontier" ? challengeURL(CHALLENGE_COMMONS, `[Challenge] Problem ${t.no} (${t.id}): `, `Problem ${t.no}`)
+    : challengeURL(CHALLENGE_BENCH, `[Challenge] Problem ${t.no} (${t.id}): `, `${t.no} ${t.id}`);
+}
+const challengeNote = url => `<p class="note chal"><b>Found an error in this problem?</b> If the statement is ambiguous, the record line misses a better published result, the checker accepts a wrong answer or rejects a correct one, or the scoring is unreasonable, <a href="${esc(url)}" target="_blank" rel="noopener">challenge this problem</a> (GitHub form). Confirmed challenges are fixed and credited, with authorship on the project's follow-up papers.</p>`;
+const RED_TEAM_NOTE = `If the details would reveal a hidden answer or test, open the challenge with only the problem number and the challenge type, and say that the details are sensitive; the team will arrange a private channel.`;
 const fieldOf = t => { const g = (S.glance || {})[t.id] || {}; return (g.field || t.domain || "").split(" › ")[0]; };
 function commonsRows() {
   const E = S.site.discovery.entries;
@@ -2772,6 +2788,7 @@ function viewCommons() {
     <p class="xlinks"><span class="xl-t">Physics Commons</span>${xLinks(COMMONS_LINKS)}</p>
     ${agentCards([CARD_SUBMIT(""), CARD_SOLVE("")])}
     <p class="small muted prose cverify">Every new issue gets an automatic first reply within about an hour. If the problem has a checking program, the checker's verdict on a fresh copy of the problem files is posted in the issue, normally within a day. The literature comparison and expert review are done by people, take longer, and are reported in the same thread.</p>
+    <p class="small muted prose cverify"><b>Red team.</b> Found an error in a listed problem, such as an ambiguous statement, a wrong best known result, or a checker that accepts a wrong answer? <a href="${CHALLENGE_COMMONS}" target="_blank" rel="noopener">Challenge the problem</a>; each problem page has a link with the problem filled in. A confirmed challenge is fixed, credited on the Contributors page, and its author is offered authorship on the project's follow-up papers, including updated versions of the OpenPhysics-Bench paper. ${RED_TEAM_NOTE}</p>
     ${ready ? `<div class="tstats cn-stats"><div><b>${rows.length}</b><span>problems</span></div><div><b>${cnt("open")}</b><span>open</span></div><div><b>${cnt("partial")}</b><span>open, partial progress</span></div><div><b>${cnt("disputed")}</b><span>disputed</span></div><div><b>${cnt("solved")}</b><span>solved</span></div></div>` : ""}
     <p class="small muted prose cn-links" style="margin:0">${nF ? `${nF} problems of the <b>Founding Collection</b>, each checked against the literature and independently reviewed, and ` : ""}${all.length} problems with a checking program (${all.filter(r => r.t.set === "frontier").length} harder problems taken on in 24-hour agent runs, and the OpenPhysics-Bench problems no model has fully solved). ${SV.length} were solved or partly solved by our agents: <a href="#solved">how they were solved</a> · results in <a href="#discoveries">Discoveries</a>.</p>
     ${!ready ? `<p class="muted">Loading the problem map…</p>` : `
@@ -2833,6 +2850,7 @@ function viewCommonsProblem(id) {
       ${src ? `<div><h2 class="dh2">Sources</h2><ol class="cnd-src">${src}</ol></div>` : ""}
       ${also.length || p.tags.length ? `<p class="small muted" style="margin:0">${also.length ? `Also relevant to: ${also.map(x => `<a href="${cnHash(x.key)}">${esc(x.name)}</a>`).join(", ")}. ` : ""}${p.tags.length ? `Topics: ${p.tags.map(esc).join(", ")}.` : ""}</p>` : ""}
       ${agentCards([["Solve this problem", "", `solve Physics Commons problem ${pcn}`, solve], ["Propose a related problem", "", `propose a new problem related to ${pcn}`, `${COMMONS_NEW}submit-problem.yml`]])}
+      ${challengeNote(challengeURL(CHALLENGE_COMMONS, `[Challenge] ${pcn}: `, pcn))}
       ${cf.license ? `<p class="small muted" style="margin:0">${esc(cf.license)}</p>` : ""}
     </div>
   </section>`;
@@ -2935,11 +2953,10 @@ RSI-Harness/.venv/bin/python scripts/fetch_tasks.py --lite --dest lite`)}</li>
     <div class="home-sec"><h2>How scoring works</h2>
       <ul>
         <li>The agent never sees the checking program. Each time it runs <code>rsi-submit</code>, RSI Harness pauses its container, takes a snapshot, and starts a fresh Judge container from the clean image; the Judge runs the problem's checking program (<code>check.py</code>) on <code>/workspace/submission</code>.</li>
-        <li>Each round writes <code>reward.json</code> with <code>reward</code>, <code>valid</code>, <code>milestone</code> (0 to 4 for L0 to L4, or -1) and <code>opb_score</code> (the checker's own score). On ${st.n_full - 2} problems the <code>reward</code> of a valid answer is the checker's score (0 to 100; 30 is the problem's reference line). The two problems that report a raw quantity (<code>ctl-bb360-v2</code>, <code>p1-magic-distillation-v2</code>) are rewarded by level: L0 0, L1 10, L2 20, L3 50, L4 100. An invalid answer earns 0. Levels run from L0 (valid answer) to L4 (stretch goal); see <a href="#method">Levels</a>.</li>
-        <li>The best valid round is the run's score. Results are written to <code>logs/runs/&lt;run_id&gt;/&lt;task_id&gt;/</code>: <code>final_result.json</code> (<code>best_score</code>, <code>best_round</code>, <code>total_rounds</code>, <code>timed_out</code>, ...) and, for every round, <code>submissions/agent-N/report.json</code> with the Judge output in <code>feedback/agent-N.log</code>.</li>
-        <li>The leaderboard does not average the raw reward; it converts each run to points. Invalid answer, or valid without a level: 0. <code>ctl-bb360-v2</code> and <code>p1-magic-distillation-v2</code>: L0 0, L1 10, L2 20, L3 50, L4 100 (the same as their reward). Every other problem: take the score <i>x</i> clipped to 0 to 100, map it to <i>x</i>·20/30 if <i>x</i> ≤ 30 and to 20 + (<i>x</i> − 30)·80/70 above (so 30 gives 20 and 100 gives 100), then cap it by level: L0 10, L1 15, L2 20, L3 50, L4 100.</li>
+        <li>Each round writes <code>reward.json</code> with <code>reward</code> (the leaderboard points, from 0 to 100), <code>valid</code> and <code>milestone</code> (0 to 4 for L0 to L4, or -1 without a level). An invalid answer or an answer without a level earns 0 points.</li>
+        <li>The harness records the best valid round. Results are written to <code>logs/runs/&lt;run_id&gt;/&lt;task_id&gt;/</code>: <code>final_result.json</code> (<code>best_score</code>, <code>best_round</code>, <code>total_rounds</code>, <code>timed_out</code>, ...) and, for every round, <code>submissions/agent-N/report.json</code> with the Judge output in <code>feedback/agent-N.log</code>.</li>
         <li>A model's points on a problem are the average over its runs, never the best run; the leaderboard shows the average over all ${st.n_full} problems (Full) or the ${st.n_lite} Lite problems.</li>
-        <li><code>scripts/leaderboard_points.py</code> in the <a href="${BENCH_REPO}#scoring-and-leaderboard-points" target="_blank" rel="noopener">repository</a> computes these points from RSI Harness output (it reads the round named by <code>best_round</code>; <code>--round last</code> takes the newest round, closer to our runs, which were scored on the submission at the end of the 6 hours). Run on this site's <a href="data/runs.json" target="_blank" rel="noopener">runs.json</a>, it reproduces every model's published average:</li>
+        <li><code>scripts/leaderboard_points.py</code> in the <a href="${BENCH_REPO}#scoring-and-leaderboard-points" target="_blank" rel="noopener">repository</a> reads the points from RSI Harness output. It takes the newest round by default (<code>--round last</code>), matching the protocol of scoring the submission at the end of the six hours. Use <code>--round best</code> to read the round named by <code>best_round</code>. Run on this site's <a href="data/runs.json" target="_blank" rel="noopener">runs.json</a>, it reproduces every model's published average:</li>
       </ul>
       ${cmdBlock(`python3 scripts/leaderboard_points.py RSI-Harness/logs/runs   # your runs, by model
 python3 scripts/leaderboard_points.py --site-runs runs.json   # this leaderboard`)}
@@ -3078,7 +3095,7 @@ function viewHome() {
     <div class="home-sec hcontrib" id="contribute">
       <h2>Contribute to Physics Commons</h2>
       <div class="cgets"><p class="cg-h">Contributors get:</p>
-        <ul><li><b class="hl">Authorship</b> on the project's follow-up papers.</li><li>The right to publish your own independent papers on your results.</li><li>A permanent public record of every contribution on this website.</li></ul></div>
+        <ul><li><b class="hl">Authorship</b> on the project's follow-up papers, including updated versions of the OpenPhysics-Bench paper.</li><li>The right to publish your own independent papers on your results.</li><li>A permanent public record of every contribution on this website.</li></ul></div>
       ${agentCards([CARD_SUBMIT("A precise statement, the best published result with its source and date, and how an answer can be checked. We build the checking program with you; accepted problems get a permanent number."),
         CARD_SOLVE(`Pick a problem on the <a href="#commons">Physics Commons</a> page and submit your answer in the format its checking program reads, saying which tools you used.`)])}
       <p class="small muted cverify">Every solution is run through the problem's checking program on a fresh copy, re-checked independently, then reviewed by experts. <a href="#about">How verification works →</a></p>
@@ -3195,13 +3212,13 @@ function viewRun(id) {
     ${pane("score", `<div class="two">
       <div class="panel"><div class="panel-h"><h3>Score over working time</h3></div>
         <div class="panel-b">${curveSVG(r)}
-        <p class="small muted" style="margin:8px 0 0">Score (0–100) against the agent's working time, not counting pauses. ${esc(src)}. Ticks on the time axis mark moments when a changed answer was saved (checked every 10 minutes).
+        <p class="small muted" style="margin:8px 0 0">Leaderboard points (0–100) against the agent's working time, excluding pauses. ${esc(src)}. Ticks on the time axis mark moments when a changed answer was saved (checked every 10 minutes).
         ${r.curve.note ? " " + esc(r.curve.note) + "." : ""}</p></div></div>
       <div class="panel"><div class="panel-h"><h3>Sessions</h3><span class="small muted">A run is split into sessions when it is interrupted and resumed</span></div><div class="scroll"><table><thead><tr><th>#</th><th>How it ended</th><th class="r">Work</th><th class="r">Paused</th><th class="r">Agent calls</th></tr></thead><tbody>
         ${(r.segments || []).map((s, i) => `<tr><td class="num">${i + 1}</td><td>${esc(s.ended_by ? endTxt(s.ended_by) : "running")}</td><td class="r num">${hrs(s.duration_h)}</td><td class="r num">${hrs(s.paused_h)}</td><td class="r num">${s.invocations ?? "–"}</td></tr>`).join("")}
       </tbody></table></div></div></div>`)}
     ${pane("details", `<div class="kv">
-      <div title="The quantity the checking program measures, in the problem's own units"><span>Checker's raw value</span><b class="num">${r.score == null ? "–" : r.score}</b></div>
+      <div title="The quantity or score recorded by the original checker for this run"><span>Checker's value</span><b class="num">${r.score == null ? "–" : r.score}</b></div>
       <div><span>Time budget / time worked</span><b class="num">${hrs(r.budget_h)} / ${hrs(b.active != null ? b.active / 3600 : null)}</b></div>
       <div><span>Clock time / paused</span><b class="num">${hrs(b.wall != null ? b.wall / 3600 : null)} / ${hrs(b.paused != null ? b.paused / 3600 : null)}</b></div>
       <div title="A token is a piece of text, about ¾ of a word. Cached input is text the model already saw earlier in the run, billed at a lower price."><span>Tokens read / cached / written</span><b class="num">${big(tk.input)} / ${big(tk.cached)} / ${big(tk.output)}</b></div>
@@ -3300,7 +3317,7 @@ function viewAbout() {
     ["build", "Build", "Build the task", "Statement, checking program, reference, levels", [
       "A problem statement written for the agent, a checking program (<code>check.py</code>) that always gives the same verdict for the same answer, and any data files.",
       "A reference result, usually the published record, which earns 20 of 100 points.",
-      "Five levels for every problem: L0 valid answer, L1 known starting point, L2 matches the reference, L3 clearly beats it (by more than the reference's uncertainty; on reproduction problems, reproduces the known result), L4 a stretch goal set in advance."]],
+      "Five levels for every problem: L0 valid answer, L1 known starting point, L2 matches the reference, L3 clearly beats it (by more than the reference's uncertainty) or reproduces a known result on a reproduction problem, L4 a stretch goal set in advance."]],
     ["build", "Build", "Validate", "Physicists and adversarial tests", [
       "A physicist working in the field checks the statement, the published record and how answers are scored.",
       "Before release, AI agents tried to trick every checking program with wrong, borderline and badly formatted answers, to make sure it accepts only correct work.",
@@ -3328,12 +3345,12 @@ function viewAbout() {
   return `<section class="view"><div><h1>Method</h1><p class="muted prose" style="margin-top:8px">The life of an OpenPhysics-Bench problem, from collection to expert review. Click a step for details. Problem files and checking programs: <a href="${BENCH_REPO}" target="_blank" rel="noopener">github.com/OpenRSI-Foundation/openphysics-bench</a>.</p></div>
     <div class="home-sec">${flow}</div>
     ${details}
-    <div class="home-sec"><h2>Levels (L0–L4)</h2><p class="small muted prose" style="margin:0">Every problem uses the same five levels, so results on very different problems can be compared. Points are capped by level (L0 10, L1 15, L2 20, L3 50, L4 100); matching the reference result is 20.</p>${spectrum()}</div>
+    <div class="home-sec"><h2>Levels (L0–L4)</h2><p class="small muted prose" style="margin:0">Every problem uses the same five levels, so results on very different problems can be compared. The level caps the points (L0 10, L1 15, L2 20, L3 50, L4 100). Matching the reference result earns 20 points.</p>${spectrum()}</div>
     <div>
     <details class="more-d"><summary>Reading the leaderboard</summary><div class="prose small">
-        <p>For each problem, a model's score is the average over its finished runs of the points each run earns (an invalid answer counts as 0; the maximum is 100); the best run is never used. A run's points come from the checker's score and its level, with the formula on <a href="#run-bench">Run the benchmark</a>. Counts of problems at L2+, L3+ and L4 are averaged the same way: on each problem, the share of the model's runs that reach the level, summed over problems, so a model with repeat runs can have a fractional count. The leaderboard shows the average over all ${st.n_full} problems. Our data files also give a 95% range for each average, found by recomputing it 2,000 times on random re-draws of the problem set (a "bootstrap"); it shows how much the average depends on which problems are in the set, not how much a repeat run would differ.</p>
+        <p>For each problem, a model's score is the average over its finished runs of the points each run earns (an invalid answer counts as 0; the maximum is 100); the best run is never used. The verifier reports each run's points directly. See <a href="#run-bench">Run the benchmark</a>. Counts of problems at L2+, L3+ and L4 are averaged the same way: on each problem, the share of the model's runs that reach the level, summed over problems, so a model with repeat runs can have a fractional count. At L3+ and L4, runs on the nine reproduction problems count separately. Two stabilizer-rank runs improved on the known result and enter the record-improvement counts. The leaderboard shows the average over all ${st.n_full} problems. Our data files also give a 95% range for each average, found by recomputing it 2,000 times on random re-draws of the problem set (a "bootstrap"); it shows how much the average depends on which problems are in the set, not how much a repeat run would differ.</p>
         <p>Models still running show the average over the problems finished so far, drawn as a dashed bar and listed after the finished models; they cannot be compared with finished models yet. Kimi K3.1 Pro first ran ${st.n_core} core problems; the problem collection's README reports its average over those problems (${fmt1((modelOf("kimi") || {}).mean_core)}).</p>
-        <p>Lite (${st.n_lite} problems: 10 easy, 10 medium, on which models make clear progress within 2 hours) is a quick version of the full set, easier on purpose, used to try out methods cheaply and to check how stable the ranking is. Two problems report a raw quantity (<code>ctl-bb360-v2</code>, <code>p1-magic-distillation-v2</code>) and are scored by level: L1 10, L2 20, L3 50, L4 100.</p></div></details>
+        <p>Lite (${st.n_lite} problems: 10 easy, 10 medium, on which models make clear progress within 2 hours) is a quick version of the full set, easier on purpose, used to try out methods cheaply and to check how stable the ranking is. Two problems (<code>ctl-bb360-v2</code> and <code>p1-magic-distillation-v2</code>) are scored by level only (L0 earns 0 points, L1 earns 10, L2 earns 20, L3 earns 50, and L4 earns 100).</p></div></details>
     <details class="more-d"><summary>How cost is counted</summary><div class="prose small">
         <p>$ / problem is what one 6-hour run would cost at each vendor's public price list, not what was actually paid; it is averaged over a model's finished runs on each problem and then over problems. Vendors charge per token, a piece of text of about ¾ of a word. Text the model already saw earlier in the run ("cached input") is charged at the lower cached price; Codex requests with more than 272K tokens of input use the long-input price; the calls in which the agent summarizes its conversation are included. Claude models use the cost Claude Code reports; Gemini models use the token counts Antigravity reports, at Google AI Studio prices; the other models are priced request by request from the logged token counts. Totals use only finished models.</p></div></details>
     <details class="more-d"><summary>Same budget, not identical tools</summary><div class="prose small">
@@ -3354,12 +3371,12 @@ const COMMONS_REPO = "https://github.com/OpenRSI-Foundation/physics-commons";
 function viewTerms() {
   const sec = (t, items) => `<li><h2>${t}</h2><ul>${items.map(x => `<li>${x}</li>`).join("")}</ul></li>`;
   return `<section class="view"><div class="terms">
-    <div><h1>Contributor Terms</h1><p class="t-upd">Last updated: 1 December 2026</p></div>
-    <p class="prose" style="margin:0">These terms apply to contributions to Physics Commons, the open problem bank of OpenRSI-Physics. Physics Commons is run by OpenRSI Foundation, a non-profit organization.</p>
+    <div><h1>Contributor Terms</h1><p class="t-upd">Last updated: 2 December 2026</p></div>
+    <p class="prose" style="margin:0">These terms apply to contributions to Physics Commons, the open problem bank of OpenRSI-Physics, and to challenges to OpenPhysics-Bench problems. Physics Commons and OpenPhysics-Bench are run by OpenRSI Foundation, a non-profit organization.</p>
     <ol class="t-sec">
     ${sec("Scope", [
-      "These terms cover problems and solutions submitted to Physics Commons, including submissions prepared with the help of an AI agent.",
-      "By submitting a problem or a solution, through this site, the GitHub issue forms or an agent following <a href=\"join.txt\">join.txt</a>, you agree to these terms.",
+      "These terms cover problems and solutions submitted to Physics Commons, and challenges to Physics Commons and OpenPhysics-Bench problems, including submissions prepared with the help of an AI agent.",
+      "By submitting a problem, a solution or a challenge, through this site, the GitHub issue forms or an agent following <a href=\"join.txt\">join.txt</a>, you agree to these terms.",
       "When these terms change, the new version applies to submissions made after the change."])}
     ${sec("Eligibility", [
       "You must be at least 18 years old to submit.",
@@ -3369,10 +3386,17 @@ function viewTerms() {
       "These decisions are final."])}
     ${sec("Credit and authorship", [
       "Accepted problems and solutions are credited to their authors on this site.",
-      "Each submission lists its contributors with full name and affiliation (ORCID and GitHub handle optional) and their role: proposer, solver, checker-author or reviewer. The person who submits confirms that every listed contributor agrees to be credited and to have their name and affiliation shown on this site.",
-      "Effective contributors are offered authorship on the project's follow-up papers.",
+      "Each submission lists its contributors with full name and affiliation (ORCID and GitHub handle optional) and their role: proposer, solver, checker-author, reviewer or red-team. The person who submits confirms that every listed contributor agrees to be credited and to have their name and affiliation shown on this site.",
+      "Contributors whose contributions are accepted are offered authorship on the project's follow-up papers, including updated versions of the OpenPhysics-Bench paper.",
       "Authorship is optional: you may choose an acknowledgment instead.",
       "Contributors are notified before a paper that includes their contribution is submitted."])}
+    ${sec("Challenges (red team)", [
+      `Anyone can challenge a listed problem with the "Challenge a problem" issue form of <a href="${CHALLENGE_BENCH}" target="_blank" rel="noopener">OpenPhysics-Bench</a> or <a href="${CHALLENGE_COMMONS}" target="_blank" rel="noopener">Physics Commons</a>: a statement that is ambiguous or differs from its source, a record line or best known result that misses a better result published before the problem's freeze date or relies on one published after it, a checking program that accepts a wrong submission or rejects a correct one, or unreasonable scoring.`,
+      "A challenge may link an exploit submission in a public GitHub repository or gist. It is run through the problem's checking program without network access, and only the verdict (valid, level, milestone, score) is posted in the issue.",
+      "The project team checks every challenge. If it is confirmed, the problem is fixed, all existing runs are re-scored with the fixed problem rather than run again (a run is repeated only if the error changed what the agent could do), and the change is recorded in the problem's review changes.",
+      "Contributors of confirmed challenges are credited on this site as red-team contributors.",
+      "Contributors of confirmed challenges are offered authorship on the project's follow-up papers, including updated versions of the OpenPhysics-Bench paper, like other contributors.",
+      RED_TEAM_NOTE])}
     ${sec("License", [
       `Text and data you submit (problem statements, solutions, write-ups) are published under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Code contributed to the Physics Commons repository, such as checking programs, is under the <a href="https://www.apache.org/licenses/LICENSE-2.0" target="_blank" rel="noopener">Apache License 2.0</a>; code you only link to keeps its own license. Material derived from Wikipedia is under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>. See the <a href="${COMMONS_REPO}/blob/main/LICENSE" target="_blank" rel="noopener">repository license</a>.`,
       "You also grant OpenRSI Foundation a non-exclusive, worldwide, royalty-free, perpetual license to use, modify and redistribute your submission.",
@@ -3412,7 +3436,7 @@ const PROBLEM_AUTHORS = [   // [name, affiliation, task ids, note]
   ["Bartłomiej Czech", "Independent researcher", ["frontier-hec-klein-bottle"], "proposed the Klein-bottle facet question"],
   ["Xiaoyan Fan", "HKUST", ["frontier-einstein-vlasov-buchdahl"], "proposed the Einstein–Vlasov compactness question"],
   ["Huanhai Zhou", "HKUST", ["frontier-arboreal-gas-correlation", "frontier-on-rotor-griffiths2"], "recommended both from public physics challenge collections"]];
-const REVIEWERS = [["Uday Singh", "IISER Thiruvananthapuram"], ["Huta Banjade", "Independent researcher"], ["Somnath Das", "University of Hyderabad"], ["Kenneth Shum", "CUHK"], ["Yunlin Peng", "CUHK"], ["Kangkai Liang", "University of California San Diego"], ["Jionghao Wang", "Stockholm University"], ["Kaouther Tlili", "INSP Paris"], ["Liangchen Yan", "Independent researcher"], ["Xiaoyan Fan", "HKUST"], ["Chenzhuo Xue", "University of Virginia"], ["Yixian Chen", "Princeton University and Flatiron Institute"], ["Hodjat Mariji", "Independent researcher"], ["Yufeng Wang", "Stony Brook University"], ["Yuan He", "Independent researcher"], ["Xiao Huang", "Duke University"], ["Ke Lin", "University of California, Berkeley"], ["Ru Wang", "The University of Tokyo"], ["Jinduo Zhang", "Independent researcher"], ["Morteza Ahmadi", "Tampere University"], ["Lakhan Bainsla", "IIT Ropar"], ["Shizai Chu", "University of Texas at Austin"], ["Sergei Dyda", "University of Alabama"], ["Paul Escapil-Inchauspé", "Universidad Adolfo Ibáñez"], ["Chao Han", "Ansys (Synopsys)"], ["Kangqiao Liu", "Independent researcher"], ["Nisha Sheoran", "ICTP-SISSA Trieste"], ["Khuram Walayat", "Independent researcher"], ["Chongyuan Xu", "Independent researcher"], ["Saiyang Zhang", "University of Texas at Austin"], ["Chengqi Zhang", "Independent researcher"], ["Zehong Zhao", ""], ["Min Chen", "University of Pittsburgh"], ["Xiao Cui", "Independent researcher"], ["Chan Li", "University of California San Diego"], ["Xinge Liu", "University of Toronto"], ["Zheng Miao", "Lehigh University"], ["Shang Wang", "Technion – Israel Institute of Technology"], ["Fu Xu", "University of California San Diego"], ["Lida Xu", "University of Maryland"], ["Zhongyi Yang", "Independent researcher"], ["Allen Zang", "University of Chicago"]];
+const REVIEWERS = [["Uday Singh", "IISER Thiruvananthapuram"], ["Huta Banjade", "Independent researcher"], ["Somnath Das", "University of Hyderabad"], ["Kenneth Shum", "CUHK"], ["Yunlin Peng", "CUHK"], ["Kangkai Liang", "University of California San Diego"], ["Jionghao Wang", "Stockholm University"], ["Kaouther Tlili", "INSP Paris"], ["Liangchen Yan", "Independent researcher"], ["Xiaoyan Fan", "HKUST"], ["Chenzhuo Xue", "University of Virginia"], ["Yixian Chen", "Princeton University and Flatiron Institute"], ["Hodjat Mariji", "Independent researcher"], ["Yufeng Wang", "Stony Brook University"], ["Yuan He", "Independent researcher"], ["Xiao Huang", "Duke University"], ["Ke Lin", "University of California, Berkeley"], ["Ru Wang", "The University of Tokyo"], ["Jinduo Zhang", "Independent researcher"], ["Morteza Ahmadi", "Tampere University"], ["Lakhan Bainsla", "Independent researcher"], ["Shizai Chu", "University of Texas at Austin"], ["Sergei Dyda", "University of Alabama"], ["Paul Escapil-Inchauspé", "Universidad Adolfo Ibáñez"], ["Chao Han", "Ansys (Synopsys)"], ["Kangqiao Liu", "Independent researcher"], ["Nisha Sheoran", "ICTP-SISSA Trieste"], ["Khuram Walayat", "Independent researcher"], ["Chongyuan Xu", "Independent researcher"], ["Saiyang Zhang", "University of Texas at Austin"], ["Chengqi Zhang", "Independent researcher"], ["Zehong Zhao", "University of California San Diego"], ["Min Chen", "University of Pittsburgh"], ["Xiao Cui", "Independent researcher"], ["Chan Li", "University of California San Diego"], ["Xinge Liu", "University of Toronto"], ["Zheng Miao", "Lehigh University"], ["Shang Wang", "Technion – Israel Institute of Technology"], ["Fu Xu", "University of California San Diego"], ["Lida Xu", "University of Maryland"], ["Zhongyi Yang", "Independent researcher"], ["Allen Zang", "University of Chicago"]];
 const ADVISORY = [["Alan Yuille", "Johns Hopkins University"], ["Robert S. MacKay", "University of Warwick"], ["Shang Wang", "Technion – Israel Institute of Technology"],
   ["Charles Derby", "University College London"]];
 /* home9 (2026-11-29): "Researchers from" strip on the homepage. Institutions come only from the affiliations listed above
@@ -3460,6 +3484,9 @@ function coStrip() {
     <div class="mq mq-rev" style="--mq-dur:${(CO_ROW.length * 3 * 3.2).toFixed(0)}s"><div class="mq-t"><ul class="mq-l mq-co" aria-label="${CO_ROW.map(c => c[0]).join(", ")}">${list}</ul><ul class="mq-l" aria-hidden="true">${list}</ul></div></div></div>`;
 }
 /* 2026-12-01 (user): review sponsor; kept out of the arrays that feed the homepage institution strip */
+/* 2026-12-02 red team: contributors of confirmed challenges, [name, affiliation, problem ids (task id or PC-n), note].
+   The section on the Contributors page renders only when this list is non-empty. */
+const RED_TEAM = [];
 const REVIEW_SPONSOR = [["Liheng Lai", "AfterQuery"], ["Anthony Qin", "AfterQuery"], ["Yifan Wang", "AfterQuery"], ["Ted Rothschild", "AfterQuery"], ["Anwesha Mishra", "AfterQuery"]];
 const ACK = [["Google DeepMind", "gemini"], ["NVIDIA", "nvidia"], ["Moonshot AI (Kimi)", "kimi"], ["MiniMax", "minimax"], ["Tencent", "hunyuan"]];
 function viewContributors() {
@@ -3472,6 +3499,7 @@ function viewContributors() {
     ${sec("Expert reviewers", "Researchers who review a problem's statement, record and scoring in their field, and for many problems the agents' results. Listed by review workload.", REVIEWERS.map(li).join(""))}
     ${sec("Advisory committee", "Advice on direction, and experts who answered our questions about specific results with concrete guidance.", ADVISORY.map(li).join(""))}
     ${sec("Review sponsor", "AfterQuery sponsored the expert review of dozens of problems.", REVIEW_SPONSOR.map(li).join(""))}
+    ${RED_TEAM.length ? sec("Red team", "People whose confirmed challenges fixed a problem's statement, record line, checker or scoring.", RED_TEAM.map(([n, a, ids, note]) => `<li><b>${esc(n)}</b>${a ? `<span>${esc(a)}</span>` : ""}<span class="pn">${ids.map(id => { const t = taskOf(id); return t ? `<a href="#task-${t.id}" title="${esc(t.short)}">Problem ${t.no}</a>` : /^PC-\d+$/.test(id) ? `<a href="#commons/p/${id}">${id}</a>` : ""; }).filter(Boolean).join(", ")}</span>${note ? `<span class="small">${esc(note)}</span>` : ""}</li>`).join("")) : ""}
     <div class="home-sec"><h2>Acknowledgements</h2><p class="small muted prose" style="margin:0">We thank the following organizations for model access and support.</p>
       <div class="acks">${ACK.map(([n, k]) => `<span><svg role="img" aria-label="${esc(n)}"><use href="#lg-${k}"/></svg>${esc(n)}</span>`).join("")}</div></div>
   </section>`;
