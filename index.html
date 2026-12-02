@@ -1404,7 +1404,7 @@ function viewLeaderboard() {
       <div class="lb-head"><h2>Leaderboard</h2><div class="lb-tools">
         <div class="seg" role="group" aria-label="View"><button id="lb-table" aria-pressed="${S.lbView !== "pareto"}">Table</button><button id="lb-pareto" aria-pressed="${S.lbView === "pareto"}" title="Score against cost per problem">Pareto</button></div>
         ${dom ? `<span class="lb-chip">Showing: <b>${esc((DSHORT[dom] || [dom])[0])}</b> · ${total} problems <button type="button" data-dom="" title="Show all ${st.n_full} problems">All subfields ✕</button></span>` : `<div class="seg" role="group" aria-label="Task set"><button id="lb-full" aria-pressed="${!lite}" title="All ${st.n_full} problems">All ${st.n_full}</button><button id="lb-lite" aria-pressed="${lite}" title="Lite: a ${st.n_lite}-problem quick version (easier on purpose)">Lite ${st.n_lite}</button></div>`}</div></div>
-      <p class="lead-line">Average points per problem (0–100). <b>Matching the best published result gives 20</b>; beating it gives at most 50; only a strong result (L4) earns full credit.${lite ? ` Lite is a ${st.n_lite}-problem quick version, easier on purpose.` : ""}</p>
+      <p class="lead-line">Average points per problem (0–100). <b>Matching the best published result usually gives 20</b>; beating it gives at most 50 at L3; only a strong result (L4) earns full credit.${lite ? ` Lite is a ${st.n_lite}-problem quick version, easier on purpose.` : ""}</p>
       ${scoringNote()}
       ${S.lbView === "pareto" ? pareto(rows, dom, lite, total) : `<div class="bars" style="--ref:${(100 * 20 / vmax).toFixed(2)}%"><div class="bars-head"><span></span><span class="reflab"><span class="hide-sm" title="The model, and the agent program it works in">Model · agent program</span><i>20&nbsp;=&nbsp;<span class="hide-sm">published&nbsp;</span>record</i></span><span class="r">Score</span><span class="r" title="What one 6-hour run costs at the vendor's public prices">$ / problem</span><span class="r" title="Amount of text the model read and wrote in one run; a token is about ¾ of a word">Tokens / problem</span></div>
       <ol class="barl">${bars}</ol></div>`}
@@ -2282,7 +2282,7 @@ function viewTask(id) {
       <div class="prose">
         ${t.problem ? `<h3>Problem</h3>${paras(t.problem)}` : ""}
         ${t.prior ? `<h3>What was known before</h3>${paras(t.prior)}` : ""}
-        ${t.ref_type || t.ref_note ? `<h3>Reference result (earns 20 points)</h3><p>${t.ref_type ? `<b>${esc(REFL[t.ref_type] || t.ref_type)}.</b> ` : ""}${md(t.ref_note)}</p>` : ""}
+        ${t.ref_type || t.ref_note ? `<h3>Reference result</h3><p>${t.ref_type ? `<b>${esc(REFL[t.ref_type] || t.ref_type)}.</b> ` : ""}${md(t.ref_note)}</p>` : ""}
         ${t.milestone_note ? `<h3>Levels for this problem</h3><p>${md(t.milestone_note)}</p>` : ""}
         ${t.disclosures.map(d => `<p class="note">${md(d)}</p>`).join("")}
         ${refsBlock(t)}
@@ -3157,7 +3157,7 @@ function curveSVG(r) {
   const step = xmax > 12 ? 4 : 1;
   for (let h = 0; h <= xmax + 1e-9; h += step) g += `<text x="${x(h)}" y="${H - B + 16}" text-anchor="middle">${h}h</text>`;
   g += `<line class="axis" x1="${L}" x2="${W - R}" y1="${y(0)}" y2="${y(0)}"/>`;
-  g += `<line class="ref" x1="${L}" x2="${W - R}" y1="${y(20)}" y2="${y(20)}"/><text x="${W - R}" y="${y(20) - 5}" text-anchor="end">reference result = 20</text>`;
+  g += `<line class="ref" x1="${L}" x2="${W - R}" y1="${y(20)}" y2="${y(20)}"/><text x="${W - R}" y="${y(20) - 5}" text-anchor="end">20 points</text>`;
   for (const t of r.snap_ticks || []) g += `<line class="tick" x1="${x(t)}" x2="${x(t)}" y1="${y(0)}" y2="${y(0) + 5}"/>`;
   if (pts.length && !r.curve.source) {   // final result only: no line, since intermediate values are unknown
     const f = pts[pts.length - 1];
@@ -3316,7 +3316,7 @@ function viewAbout() {
       "Each problem's open status and record are checked against the literature, with the date of that search recorded."]],
     ["build", "Build", "Build the task", "Statement, checking program, reference, levels", [
       "A problem statement written for the agent, a checking program (<code>check.py</code>) that always gives the same verdict for the same answer, and any data files.",
-      "A reference result, usually the published record, which earns 20 of 100 points.",
+      "A reference result, usually the published record. Matching it typically earns 20 of 100 points.",
       "Five levels for every problem: L0 valid answer, L1 known starting point, L2 matches the reference, L3 clearly beats it (by more than the reference's uncertainty) or reproduces a known result on a reproduction problem, L4 a stretch goal set in advance."]],
     ["build", "Build", "Validate", "Physicists and adversarial tests", [
       "A physicist working in the field checks the statement, the published record and how answers are scored.",
@@ -3345,7 +3345,7 @@ function viewAbout() {
   return `<section class="view"><div><h1>Method</h1><p class="muted prose" style="margin-top:8px">The life of an OpenPhysics-Bench problem, from collection to expert review. Click a step for details. Problem files and checking programs: <a href="${BENCH_REPO}" target="_blank" rel="noopener">github.com/OpenRSI-Foundation/openphysics-bench</a>.</p></div>
     <div class="home-sec">${flow}</div>
     ${details}
-    <div class="home-sec"><h2>Levels (L0–L4)</h2><p class="small muted prose" style="margin:0">Every problem uses the same five levels, so results on very different problems can be compared. The level caps the points (L0 10, L1 15, L2 20, L3 50, L4 100). Matching the reference result earns 20 points.</p>${spectrum()}</div>
+    <div class="home-sec"><h2>Levels (L0–L4)</h2><p class="small muted prose" style="margin:0">Every problem uses the same five levels, so results on very different problems can be compared. The level caps the points (L0 10, L1 15, L2 20, L3 50, L4 100). Each task’s grading rules specify how many points its reference result earns.</p>${spectrum()}</div>
     <div>
     <details class="more-d"><summary>Reading the leaderboard</summary><div class="prose small">
         <p>For each problem, a model's score is the average over its finished runs of the points each run earns (an invalid answer counts as 0; the maximum is 100); the best run is never used. The verifier reports each run's points directly. See <a href="#run-bench">Run the benchmark</a>. Counts of problems at L2+, L3+ and L4 are averaged the same way: on each problem, the share of the model's runs that reach the level, summed over problems, so a model with repeat runs can have a fractional count. At L3+ and L4, runs on the nine reproduction problems count separately. Two stabilizer-rank runs improved on the known result and enter the record-improvement counts. The leaderboard shows the average over all ${st.n_full} problems. Our data files also give a 95% range for each average, found by recomputing it 2,000 times on random re-draws of the problem set (a "bootstrap"); it shows how much the average depends on which problems are in the set, not how much a repeat run would differ.</p>
