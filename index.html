@@ -636,7 +636,9 @@ table.commons td:first-child { width: 3em } table.commons .wrapc { min-width: 16
 .people li .pn { display: block; margin-top: 2px; color: var(--ink) }
 .acks { display: flex; flex-wrap: wrap; gap: 14px 34px; align-items: center; margin-top: 8px }
 .acks span { display: inline-flex; align-items: center; gap: 10px; font: 600 var(--s-md) var(--f-sans); color: var(--ink) }
-.acks svg { width: 30px; height: 30px; flex: none; color: var(--ink) }
+.acks svg, .acks .ack-wordmark { height: 30px; flex: none; color: var(--ink) }
+.acks svg { width: 30px }
+.acks .ack-wordmark { width: 164px; background: currentColor; mask: var(--ack-mark) center / contain no-repeat }
 @media (max-width: 640px) { .solved { grid-template-columns: minmax(0, 1fr) } .people { grid-template-columns: minmax(0, 1fr) } }
 .pubs { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 18px 28px }
 .pubs article { display: grid; gap: 6px; align-content: start; border-top: 1px solid var(--rule); padding-top: 12px; min-width: 0 }
@@ -3494,7 +3496,7 @@ function coStrip() {
    The section on the Contributors page renders only when this list is non-empty. */
 const RED_TEAM = [];
 const REVIEW_SPONSOR = [["Liheng Lai", "AfterQuery"], ["Anthony Qin", "AfterQuery"], ["Yifan Wang", "AfterQuery"], ["Ted Rothschild", "AfterQuery"], ["Anwesha Mishra", "AfterQuery"], ["Rudra Bharat", "AfterQuery"], ["Muktahal Birring", "AfterQuery"]];
-const ACK = [["Google DeepMind", "gemini"], ["NVIDIA", "nvidia"], ["Moonshot AI (Kimi)", "kimi"], ["MiniMax", "minimax"], ["Tencent", "hunyuan"]];
+const ACK = [["Google DeepMind", "gemini"], ["NVIDIA", "nvidia"], ["Moonshot AI (Kimi)", "kimi"], ["MiniMax", "minimax"], ["Tencent", "hunyuan"], ["AfterQuery", null, "img/afterquery.svg"]];
 function viewContributors() {
   const li = ([n, a]) => `<li><b>${esc(n)}</b>${a ? `<span>${esc(a)}</span>` : ""}</li>`;
   const sec = (title, note, items) => `<div class="home-sec"><h2>${title}</h2>${note ? `<p class="small muted prose" style="margin:0">${note}</p>` : ""}<ul class="people">${items}</ul></div>`;
@@ -3507,7 +3509,9 @@ function viewContributors() {
     ${sec("Review sponsor", "AfterQuery sponsored the expert review of dozens of problems.", REVIEW_SPONSOR.map(li).join(""))}
     ${RED_TEAM.length ? sec("Red team", "People whose confirmed challenges fixed a problem's statement, record line, checker or scoring.", RED_TEAM.map(([n, a, ids, note]) => `<li><b>${esc(n)}</b>${a ? `<span>${esc(a)}</span>` : ""}<span class="pn">${ids.map(id => { const t = taskOf(id); return t ? `<a href="#task-${t.id}" title="${esc(t.short)}">Problem ${t.no}</a>` : /^PC-\d+$/.test(id) ? `<a href="#commons/p/${id}">${id}</a>` : ""; }).filter(Boolean).join(", ")}</span>${note ? `<span class="small">${esc(note)}</span>` : ""}</li>`).join("")) : ""}
     <div class="home-sec"><h2>Acknowledgements</h2><p class="small muted prose" style="margin:0">We thank the following organizations for model access and support.</p>
-      <div class="acks">${ACK.map(([n, k]) => `<span><svg role="img" aria-label="${esc(n)}"><use href="#lg-${k}"/></svg>${esc(n)}</span>`).join("")}</div></div>
+      <div class="acks">${ACK.map(([n, k, src]) => src
+        ? `<span class="ack-wordmark" role="img" aria-label="${esc(n)}" style="--ack-mark:url('${esc(src)}')"></span>`
+        : `<span><svg role="img" aria-label="${esc(n)}"><use href="#lg-${k}"/></svg>${esc(n)}</span>`).join("")}</div></div>
   </section>`;
 }
 /* ---------------- blog (2026-11-30) ----------------
