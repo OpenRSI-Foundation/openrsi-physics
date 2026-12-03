@@ -1599,7 +1599,7 @@ function viewModel(k) {
   };
   return `<section class="view">
     <div class="crumbs"><a href="#models">Method · Models</a> / ${esc(m.name)}</div>
-    <div><h1>${esc(m.name)}</h1><p class="muted">${esc(m.provider)} · agent program ${esc(m.harness)} · reasoning setting ${esc(m.effort)}${m.release_date ? " · released " + esc(m.release_date) : ""}</p></div>
+    <div><h1>${esc(m.name)}</h1><p class="muted">${esc(m.provider)} · agent program ${esc(m.harness)} · reasoning setting ${esc(m.effort)}${m.context_window ? " · context window " + big(m.context_window) + " tokens" : ""}${m.release_date ? " · released " + esc(m.release_date) : ""}</p></div>
     <div class="kv">
       <div><span>Status</span><b>${esc(m.status)}</b></div>
       <div><span>Average score, all ${st.n_full} problems</span><b class="num">${m.mean_full != null ? fmt1(m.mean_full) : (m.mean_completed != null ? fmt1(m.mean_completed) + " (" + m.full_tasks_done + " problems so far)" : "–")}</b></div>
@@ -3045,7 +3045,7 @@ function mountHeroes() {   // 2026-11-29: live-drawn feature images from the loa
 }
 // hero8 (2026-11-29): canvas positions (% of 720 x 900) of the model markers on img/hero-bench-landscape.webp, exported from the
 // renderer camera by figs_src/hero/markers_mtn.py (height on the slope = the model's mean score); [key, x %, y %]
-const HERO_BENCH_MK = /*HERO8_MK*/[["astra",66.11,34.73],["sol62",59.92,40.51],["fable",54.54,40.99],["opus",45.88,44.73],["sol",66.94,40.34],["neon",51.46,44.62],["terra",37.55,44.8],["sonnet",31.98,43.64],["carbon",46.85,49.28],["hydrogen",37.0,49.41],["kimi",29.95,49.43],["grok",37.94,55.06],["haiku",43.7,57.16],["hy4",48.98,58.57],["deepseek",60.24,56.49],["luna",54.11,57.21],["glm",65.46,57.75],["minimax",39.2,60.07],["nemotron",61.51,66.61]]/*HERO8_MK_END*/;
+const HERO_BENCH_MK = /*HERO8_MK*/[["astra",66.11,34.73],["sol62",59.92,40.51],["fable",54.54,40.99],["opus",45.88,44.73],["sol",66.94,40.34],["neon",51.46,44.62],["terra",37.55,44.8],["sonnet",31.98,43.64],["carbon",46.85,49.28],["hydrogen",37.0,49.41],["kimi",29.95,49.43],["minimax78",41.84,54.32],["grok",36.19,54.27],["haiku",46.03,57.54],["hy4",51.89,57.66],["luna",60.01,56.53],["deepseek",65.9,56.64],["glm",40.72,59.34],["minimax",35.08,58.98],["nemotron",61.54,66.6]]/*HERO8_MK_END*/;
 /* 2026-12-01 rv (user): hero and the three feature cards, shared by the full homepage and the first-paint shell (st = null:
    rendered before any data file has arrived; numbers are left blank and filled when site.json is in). Commons count = the
    curated Founding Collection (site.commons.count, from data/commons_founding.json at build time); the sphere image is the
@@ -3333,7 +3333,7 @@ function viewAbout() {
     ["run", "Run", "Run the agent", "6 hours, 8 cores, the vendor's agent program", [
       "Each model works alone in its vendor's agent program (Claude Code, Codex CLI, Grok Build or Antigravity CLI) at the highest reasoning setting the program offers; helper agents must use the same model.",
       "6 hours of working time on 8 CPU cores with about 30 GB of memory and no GPU, in an isolated environment.",
-      "Time lost to usage limits, login failures, service outages or an overloaded model server does not count: the clock pauses and the deadline moves.",
+      "Where the runner credits time lost to usage limits or service failures, the clock pauses and the deadline moves. MiniMax M4 received no extra wait credit for HTTP 429 responses.",
       "Agents must use the whole time, except on problems with a known maximum score, where they may stop once the original checking program confirms it."]],
     ["run", "Run", "Score", "Original checker on a fresh copy", [
       "When time is up, the final answer is copied into a fresh, untouched copy of the problem folder and the original checking program scores it (with hidden answer keys where the problem has them).",

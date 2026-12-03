@@ -29,9 +29,9 @@ OpenRSI-Physics is an initiative of the [OpenRSI Foundation](https://openrsi.fou
 It asks whether AI agents can push the frontier of physics on their own, and checks the answer by machine. This
 repository holds the source of its website: **https://openrsi.foundation/openrsi-physics/**
 
-## At a glance (1 December 2026)
+## At a glance (3 December 2026)
 
-- **1,150 six-hour runs** of 19 models in agent programs such as Codex CLI, Claude Code and Antigravity CLI, on **50 open problems**, with no
+- **1,200 six-hour runs** of 20 models in agent programs such as Codex CLI, Claude Code and Antigravity CLI, on **50 open problems**, with no
   human help during a run. Every answer is scored by a checking program or a proof assistant against the best
   published result.
 - The top model (GPT-6.2 Astra, Codex CLI) beat the published result on **31** problems (+8 reproductions)
