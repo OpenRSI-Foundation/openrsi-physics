@@ -3367,6 +3367,10 @@ function viewAbout() {
         <p>${st.public ? (st.trace_base ? "Full step-by-step logs of OpenPhysics-Bench runs are in a public Hugging Face dataset (each run's page shows its log)," : "Full step-by-step logs of OpenPhysics-Bench runs (apart from the sample runs shown here) are in a Hugging Face dataset,") + " and the problem packages with their checking programs in a gated one (see the OpenPhysics-Bench repository). For Physics Commons problems that agents took on this site shows the statement and a solution overview; checking program, answers and run logs are in a gated Hugging Face dataset for each problem." : ""} ${st.public ? "" : `The answers themselves, the checking program's messages for each run and the full step-by-step logs (except ${st.sample_traces.length} sample runs) are not shown on this site.`} The run that was thrown out is ${st.voided.map(x => `<code>${esc(x)}</code>`).join(", ")}: it handed work to helper agents running a stronger model.</p></div></details>
     </div>
     <div class="home-sec" id="news"><h2>News</h2><p class="small muted prose" style="margin:0">When each model's main-table runs finished, newest first.</p>${newsList(st.news)}</div>
+    ${st.checker_revisions?.length ? `<div class="home-sec" id="checker-revisions"><h2>Checker revision log</h2>
+      ${st.checker_revisions.map(entry => `<div class="prose"><h3>${esc(entry.date)}</h3><p>${esc(entry.credit)}</p>
+        <ul>${entry.problems.map(problem => `<li><a href="#task-${esc(problem.id)}">${esc(problem.title)}</a>. ${esc(problem.text)}</li>`).join("")}</ul>
+        <p>${esc(entry.result)}</p></div>`).join("")}</div>` : ""}
     <div class="home-sec"><h2>Training-data notice</h2><p class="small muted prose">This benchmark's data should never be used to train AI models. The canary string below lets model builders find and remove it: <code>${esc(st.canary)}</code></p></div>
   </section>`;
 }
