@@ -1602,8 +1602,8 @@ function viewModel(k) {
     <div><h1>${esc(m.name)}</h1><p class="muted">${esc(m.provider)} · agent program ${esc(m.harness)} · reasoning setting ${esc(m.effort)}${m.context_window ? " · context window " + big(m.context_window) + " tokens" : ""}${m.release_date ? " · released " + esc(m.release_date) : ""}</p></div>
     <div class="kv">
       <div><span>Status</span><b>${esc(m.status)}</b></div>
-      <div><span>Average score, all ${st.n_full} problems</span><b class="num">${m.mean_full != null ? fmt1(m.mean_full) : (m.mean_completed != null ? fmt1(m.mean_completed) + " (" + m.full_tasks_done + " problems so far)" : "–")}</b></div>
-      <div><span>Average score, Lite ${st.n_lite} (quick version)</span><b class="num">${m.mean_lite != null ? fmt1(m.mean_lite) + (m.lite_tasks_done < st.n_lite ? " (" + m.lite_tasks_done + " problems so far)" : "") : "–"}</b></div>
+      <div><span>Average score, all ${st.n_full} problems</span><b class="num">${m.mean_full != null ? fmt1(m.mean_full) : (m.mean_completed != null ? fmt1(m.mean_completed) + " (" + m.full_tasks_done + " completed problems)" : "–")}</b></div>
+      <div><span>Average score, Lite ${st.n_lite} (quick version)</span><b class="num">${m.mean_lite != null ? fmt1(m.mean_lite) + (m.lite_tasks_done < st.n_lite ? " (" + m.lite_tasks_done + " completed problems)" : "") : "–"}</b></div>
       <div><span>Problems finished</span><b class="num">${m.full_tasks_done}/${st.n_full}</b></div>
       <div><span>Runs</span><b class="num">${m.full_runs}${m.running_runs ? " + " + m.running_runs + " running" : ""}</b></div>
       <div title="Each problem counts the share of runs reaching the level. At L3+ and L4, reproductions are shown separately."><span>Problems at L2+ / L3+ / L4 (matched / beat the record / stretch goal)</span><b class="num">${msCount(m.n_L2)} / ${withReproductions(m.n_L3, m.n_L3_repro)} / ${withReproductions(m.n_L4, m.n_L4_repro)}</b></div>
@@ -2841,6 +2841,8 @@ function viewCommonsProblem(id) {
     ["Status", cnStatus(r)], ["Open since", p.year ? `${p.year}${yrs > 0 ? ` <span class="muted">(${yrs} year${yrs === 1 ? "" : "s"})</span>` : ""}` : ""],
     ["Kind", CN_TIER[p.tier] ? `${p.tier === "landmark" ? `<span class="ctier land">Landmark</span>` : esc(CN_TIER[p.tier])}` : ""],
     ["Type", esc(CN_TYPE[p.type] || "")], ["Evidence", `<span title="${esc(p.evidence)}">${esc(ev[0])}</span>`], ["Last checked", esc(p.checked || "")],
+    /* Commons scoped machine checkers */
+    ["Checker scope", p.checker_scope ? esc(p.checker_scope) + " (This checker covers the stated milestone.)" : ""],
     ["Checker", p.verification === "lean" ? `<span title="${esc(CN_LEANX)}">Lean checker <span class="muted small">(formal Lean statement, proof checked by machine)</span></span>`
       : p.checker ? `<span title="A machine verifier for this problem is registered in Physics Commons">With checker (${esc(p.checker)})</span>`
       : p.verification === "expert" ? `<span title="No machine checker: a solution is judged by expert review">Expert review</span>` : ""]]
