@@ -2278,12 +2278,14 @@ function viewFrontierPublic(t) {
     </div>
     ${sourceAuditBlock(t)}
     <p class="note">This problem is part of Physics Commons, not of the OpenPhysics-Bench leaderboard. Agents take it on in one 24-hour run each; it counts as solved only if the run settles the problem in the exact form the checking program requires.</p>
-    ${t.no ? challengeNote(challengeFor(t)) : ""}
+    ${t.no ? commonsCommunityReviews(S.cf?.community_own?.[`Problem ${t.no}`]) : ""}
+    ${t.no ? challengeNote(challengeFor(t), isCommonsTask(t) ? `Problem ${t.no}` : "") : ""}
   </section>`;
 }
 function viewTask(id) {
   const t = taskOf(id);
   if (!t) return notFound();
+  if (t.no && isCommonsTask(t)) cnLoad();
   if (S.site.public && t.set === "frontier") return viewFrontierPublic(t);
   const rows = S.site.models.filter(m => t.models[m.key]).map(m => {
     const e = t.models[m.key];
@@ -2312,7 +2314,8 @@ function viewTask(id) {
         ${t.scoring ? `<div class="panel"><div class="panel-h"><h3>Scoring rules, as given to the agent (from task.md)</h3></div><div class="panel-b"><pre class="block">${esc(t.scoring)}</pre></div></div>` : ""}
       </div>
     </div>
-    ${t.no ? challengeNote(challengeFor(t)) : ""}
+    ${t.no ? commonsCommunityReviews(S.cf?.community_own?.[`Problem ${t.no}`]) : ""}
+    ${t.no ? challengeNote(challengeFor(t), isCommonsTask(t) ? `Problem ${t.no}` : "") : ""}
     ${t.set === "frontier" ? "" : reviewChangesBlock(t)}
     ${sourceAuditBlock(t)}
     ${t.set === "frontier" ? `<p class="note">This problem is part of Physics Commons, not of the OpenPhysics-Bench leaderboard. Agents take it on in one 24-hour run each; the score is 100 only if the run settles the problem in the exact form the checking program requires. ${solvedRows(commonsRows()).some(x => x.t === t) ? `<a href="#solved-${t.id}">How it was solved →</a>` : ""}</p>` : ""}
@@ -2452,15 +2455,23 @@ function challengeFor(t) {   // a task object (bench or frontier)
   return t.set === "frontier" ? challengeURL(CHALLENGE_COMMONS, `[Challenge] Problem ${t.no} (${t.id}): `, `Problem ${t.no}`)
     : challengeURL(CHALLENGE_BENCH, `[Challenge] Problem ${t.no} (${t.id}): `, `${t.no} ${t.id}`);
 }
-const challengeNote = url => `<p class="note chal"><b>Found an error in this problem?</b> If the statement is ambiguous, the record line misses a better published result, the checker accepts a wrong answer or rejects a correct one, or the scoring is unreasonable, <a href="${esc(url)}" target="_blank" rel="noopener">challenge this problem</a> (GitHub form). Confirmed challenges are fixed and credited, with authorship on the project's follow-up papers.</p>`;
+const reviewProblemURL = problem => challengeURL(COMMONS_NEW + "review-problem.yml", `[Review] ${problem}`, problem);
+const reviewProblemButton = problem => problem ? ` <span class="cta" style="display:inline-flex;vertical-align:middle;margin-left:6px"><a class="btn" href="${esc(reviewProblemURL(problem))}" target="_blank" rel="noopener">Review this problem</a></span>` : "";
+function commonsCommunityReviews(p) {
+  const rows = (p?.community_reviews || []).map(r => {
+    const credit = r.contributors.map(person => esc(person.name) + (person.affiliation ? " (" + esc(person.affiliation) + ")" : "")).join(", ");
+    return `<li><a href="${esc(r.url)}">Review #${esc(r.issue)}</a>${credit ? " · " + credit : ""} · <time datetime="${esc(r.date)}">${esc(r.date)}</time>
+      <div>Importance ${esc(r.importance)}/5 · Statement: ${esc(r.statement)} · Checker: ${esc(r.checker)}</div></li>`;
+  }).join("");
+  return rows ? `<section class="panel"><div class="panel-h"><h2>Community reviews</h2></div><div class="panel-b prose"><ul>${rows}</ul></div></section>` : "";
+}
+const challengeNote = (url, problem) => `<p class="note chal"><b>Found an error in this problem?</b> If the statement is ambiguous, the record line misses a better published result, the checker accepts a wrong answer or rejects a correct one, or the scoring is unreasonable, <a href="${esc(url)}" target="_blank" rel="noopener">challenge this problem</a> (GitHub form).${reviewProblemButton(problem)} Confirmed challenges are fixed and credited, with authorship on the project's follow-up papers.</p>`;
 const RED_TEAM_NOTE = `If the details would reveal a hidden answer or test, open the challenge with only the problem number and the challenge type, and say that the details are sensitive; the team will arrange a private channel.`;
 const fieldOf = t => { const g = (S.glance || {})[t.id] || {}; return (g.field || t.domain || "").split(" › ")[0]; };
+const isCommonsTask = t => t.set === "frontier" || !Object.values(t.models).some(e => (e.milestones || []).includes("L4"));
 function commonsRows() {
   const E = S.site.discovery.entries;
-  return S.tasks.filter(t => {
-    if (t.set === "frontier") return true;
-    return !Object.values(t.models).some(e => (e.milestones || []).includes("L4"));
-  }).map(t => {
+  return S.tasks.filter(isCommonsTask).map(t => {
     const ents = Object.values(t.models), runs = ents.flatMap(e => e.runs).map(r => S.runs[r]).filter(Boolean);
     const solved = runs.some(r => r.milestone === "L4" || (r.points != null && r.points >= 100));
     const de = E.filter(e => e.new && e.tasks.includes(t.id));
@@ -2522,7 +2533,7 @@ function cnLoad() {
   if (S.cf !== undefined || S.cfP) return;
   S.cfP = fetch("data/commons_founding.json").then(r => { if (!r.ok) throw new Error("data/commons_founding.json " + r.status); return r.json(); })
     .then(j => { S.cf = j; }, e => { console.warn(e); S.cf = null; })
-    .then(() => { S.cAll = S.cTree = null; const h = location.hash.slice(1); if (h === "commons" || h.startsWith("commons/")) go(); });
+    .then(() => { S.cAll = S.cTree = null; const h = location.hash.slice(1); if (h === "commons" || h.startsWith("commons/") || h.startsWith("task-")) go(); });
 }
 function cnRows() {
   if (S.cAll) return S.cAll;
@@ -2872,7 +2883,8 @@ function viewCommonsProblem(id) {
       ${src ? `<div><h2 class="dh2">Sources</h2><ol class="cnd-src">${src}</ol></div>` : ""}
       ${also.length || p.tags.length ? `<p class="small muted" style="margin:0">${also.length ? `Also relevant to: ${also.map(x => `<a href="${cnHash(x.key)}">${esc(x.name)}</a>`).join(", ")}. ` : ""}${p.tags.length ? `Topics: ${p.tags.map(esc).join(", ")}.` : ""}</p>` : ""}
       ${agentCards([["Solve this problem", "", `solve Physics Commons problem ${pcn}`, solve], ["Propose a related problem", "", `propose a new problem related to ${pcn}`, `${COMMONS_NEW}submit-problem.yml`]])}
-      ${challengeNote(challengeURL(CHALLENGE_COMMONS, `[Challenge] ${pcn}: `, pcn))}
+      ${commonsCommunityReviews(p)}
+      ${challengeNote(challengeURL(CHALLENGE_COMMONS, `[Challenge] ${pcn}: `, pcn), pcn)}
       ${cf.license ? `<p class="small muted" style="margin:0">${esc(cf.license)}</p>` : ""}
     </div>
   </section>`;
