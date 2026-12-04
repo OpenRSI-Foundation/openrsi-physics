@@ -1161,6 +1161,7 @@ ol.rb-steps p, .rb ul { margin: 0; max-width: 75ch }
     <div>OpenRSI-Physics · an OpenRSI Foundation initiative<span id="foot-label"></span>. Every score comes from running the problem's official checking program on a fresh copy of the model's final answer.</div>
     <div>This benchmark's data should never be used to train AI models. <span id="canary-foot"></span></div>
     <div><a href="#terms">Terms</a></div>
+    <div><a href="mailto:openphysics.support@gmail.com">Contact: openphysics.support@gmail.com</a></div>
   </div>
 </footer>
 
@@ -2243,6 +2244,13 @@ function reviewChangesBlock(t) {
       <p class="small muted" style="margin:8px 0 0">Changes to the record line or the checker are applied by re-scoring the existing runs; no agent run is repeated.</p></div></div>`;
 }
 
+function sourceAuditBlock(t) {
+  const notes = t.source_audit_notes;
+  if (!notes?.length) return "";
+  return `<section class="panel source-audit"><div class="panel-h"><h2>Source audit</h2><span class="small muted">4 December 2026</span></div>
+    <div class="panel-b prose">${notes.map(note => `<p>${esc(note)}</p>`).join("")}</div></section>`;
+}
+
 function refItem(x) {
   const u = /^https?:\/\//.test(x.url || "") ? x.url : "";
   return `<li><span>${u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(x.cite)}</a>` : esc(x.cite)}</span>${x.note ? `<span class="note2">${esc(x.note)}</span>` : ""}</li>`;
@@ -2268,6 +2276,7 @@ function viewFrontierPublic(t) {
       ${t.our_results || t.significance ? `<h3>Solution overview</h3>${t.our_results ? `<p><b>Result.</b> ${md(t.our_results)}</p>` : ""}${t.significance ? `<p><b>Approach and significance.</b> ${md(t.significance)}</p>` : ""}` : ""}
       ${refsBlock(t)}
     </div>
+    ${sourceAuditBlock(t)}
     <p class="note">This problem is part of Physics Commons, not of the OpenPhysics-Bench leaderboard. Agents take it on in one 24-hour run each; it counts as solved only if the run settles the problem in the exact form the checking program requires.</p>
     ${t.no ? challengeNote(challengeFor(t)) : ""}
   </section>`;
@@ -2305,6 +2314,7 @@ function viewTask(id) {
     </div>
     ${t.no ? challengeNote(challengeFor(t)) : ""}
     ${t.set === "frontier" ? "" : reviewChangesBlock(t)}
+    ${sourceAuditBlock(t)}
     ${t.set === "frontier" ? `<p class="note">This problem is part of Physics Commons, not of the OpenPhysics-Bench leaderboard. Agents take it on in one 24-hour run each; the score is 100 only if the run settles the problem in the exact form the checking program requires. ${solvedRows(commonsRows()).some(x => x.t === t) ? `<a href="#solved-${t.id}">How it was solved →</a>` : ""}</p>` : ""}
     <div class="panel"><div class="panel-h"><h2>${t.set === "frontier" ? "Agent runs" : "Results by model"}</h2><span class="small muted">${S.site.trajectory_repo ? "▸ marks runs with a log in the gated dataset" : "▸ marks runs whose full step-by-step log is on this site"}</span></div>
       <div class="scroll"><table><thead><tr><th>Model</th><th>Best level</th><th class="r">Average score</th><th class="r">Runs</th><th>Run list</th></tr></thead><tbody>${rows || `<tr><td colspan="5" class="muted">No runs yet.</td></tr>`}</tbody></table></div></div>
