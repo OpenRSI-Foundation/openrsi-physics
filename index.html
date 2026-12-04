@@ -22,6 +22,7 @@
 <meta name="twitter:title" content="OpenRSI-Physics">
 <meta name="twitter:description" content="AI agents take on open problems in physics on their own, and a program or proof assistant checks every answer against the best published result. OpenPhysics-Bench ranks the agents, Discoveries records what they find beyond the literature, and Physics Commons gathers open problems for anyone to solve.">
 <meta name="twitter:image" content="https://openrsi.foundation/openrsi-physics/img/og-card.png">
+<meta name="robots" content="noindex, nofollow, noarchive">
 <!--/OG-->
 </head>
 <body>
@@ -1522,12 +1523,13 @@ function auditSum(r) {
   if (!ck.length) return `<span class="aud note" title="${esc(tip)}"><i></i>not recorded</span>`;
   return `<span class="aud ok" title="${esc(tip)}"><i></i>pass</span>`;
 }
+const hasTrajectory = r => r.trace || r.trajectory;
 const ptsOf = r => r.points != null ? r.points : null;
 function runSort(a, b) { return (RANKMS[b.milestone] ?? -1) - (RANKMS[a.milestone] ?? -1) || (ptsOf(b) ?? -1) - (ptsOf(a) ?? -1) || (workH(a) ?? 99) - (workH(b) ?? 99); }
 function scoreTxt(r) { return r.points != null ? fmt1(r.points) : "–"; }
 function logRow(r, opts) {
   const t = taskOf(r.task) || { short: r.task };
-  return `<tr class="click" data-href="#run-${r.id}"><td class="wrapc"><a href="#run-${r.id}">${esc(t.short)}</a>${r.trace ? ` <span class="has-log" title="${S.site.trace_base ? "Full step-by-step log (loaded from Hugging Face)" : "Full step-by-step log on this site"}">▸ log</span>` : ""}</td>
+  return `<tr class="click" data-href="#run-${r.id}"><td class="wrapc"><a href="#run-${r.id}">${esc(t.short)}</a>${hasTrajectory(r) ? ` <span class="has-log" title="${r.trajectory ? "Full step-by-step log in the gated Hugging Face dataset" : "Full step-by-step log on this site"}">▸ log</span>` : ""}</td>
     <td>${esc(agentName(r.model))}</td><td>${msChip(r.milestone, true)}${reproTag(r.repro)}</td><td class="r num">${scoreTxt(r, t)}</td>
     <td class="r num">${dur(workH(r))}</td><td class="r num">${r.turns == null ? "—" : big(r.turns)}</td><td class="r num">${money(r.cost)}</td><td>${auditSum(r)}</td></tr>`;
 }
@@ -1551,13 +1553,13 @@ function viewTraces(arg) {
       <td>${msChip(b.milestone, true)}</td><td class="r num">${scoreTxt(b, t)}</td><td class="r num">${dur(workH(b))}</td><td class="r num">${rs.length}</td></tr>`;
   }).join("");
   const list = R.filter(r => by === "model" ? r.model === key : r.task === key).sort(by === "model" ? ((a, b) => (taskOf(a.task).short).localeCompare(taskOf(b.task).short)) : runSort);
-  const nLog = R.filter(r => r.trace).length;
+  const nLog = R.filter(hasTrajectory).length;
   const sel = by === "model"
     ? `<div class="lgsel" role="group" aria-label="Model">${models.map(k => `<button data-lk="${k}" aria-pressed="${k === key}">${esc(mName(k))}</button>`).join("")}</div>`
     : `<label class="small muted" for="lg-task">Problem</label> <select id="lg-task">${st.domains.map(d => `<optgroup label="${esc(d)}">${tasks.filter(t => t.domain === d).map(t => `<option value="${t.id}" ${t.id === key ? "selected" : ""}>${esc(t.short)}</option>`).join("")}</optgroup>`).join("")}</select>`;
   const head = by === "model" ? `${esc(agentName(key))}: ${list.length} runs on ${new Set(list.map(r => r.task)).size} problems` : `${esc((taskOf(key) || {}).short)}: ${list.length} runs by ${new Set(list.map(r => r.model)).size} agents`;
   return `<section class="view">
-    <div><h1>Agent logs</h1><p class="muted prose" style="margin-top:8px">Every finished run on the ${st.n_full} problems of the full set. Open a run for its record: score over time, sessions, the automatic log check ${st.trace_base ? `and the full step-by-step log (${nLog} runs; read from the OpenPhysics-Bench trajectory dataset on Hugging Face).` : `and, for ${nLog} sample runs, the full step-by-step log. All logs will be published with the release.`}</p></div>
+    <div><h1>Agent logs</h1><p class="muted prose" style="margin-top:8px">Every finished run on the ${st.n_full} problems of the full set. Open a run for its record: score over time, sessions, the automatic log check ${st.trajectory_repo ? `and a link to the gated Hugging Face trajectory dataset for ${nLog} runs.` : `and, for ${nLog} sample runs, the full step-by-step log. All logs will be published with the release.`}</p></div>
     <div class="tstats"><div><b>${R.length}</b><span>trajectories (finished runs)</span></div><div><b>${new Set(R.map(r => r.task)).size}</b><span>problems</span></div><div><b>${models.length}</b><span>agents (model + agent program)</span></div><div><b>${Math.round(hours).toLocaleString("en-US")}</b><span>hours of agent work</span></div></div>
     <div class="panel"><div class="panel-h"><h2>Browse runs</h2><div class="seg" role="group" aria-label="Browse by"><button id="lg-by-model" aria-pressed="${by === "model"}">By model</button><button id="lg-by-problem" aria-pressed="${by === "problem"}">By problem</button></div></div>
       <div class="filters" style="margin-bottom:12px">${sel}</div>
@@ -2304,7 +2306,7 @@ function viewTask(id) {
     ${t.no ? challengeNote(challengeFor(t)) : ""}
     ${t.set === "frontier" ? "" : reviewChangesBlock(t)}
     ${t.set === "frontier" ? `<p class="note">This problem is part of Physics Commons, not of the OpenPhysics-Bench leaderboard. Agents take it on in one 24-hour run each; the score is 100 only if the run settles the problem in the exact form the checking program requires. ${solvedRows(commonsRows()).some(x => x.t === t) ? `<a href="#solved-${t.id}">How it was solved →</a>` : ""}</p>` : ""}
-    <div class="panel"><div class="panel-h"><h2>${t.set === "frontier" ? "Agent runs" : "Results by model"}</h2><span class="small muted">${S.site.trace_base ? "▸ marks runs with a full step-by-step log" : "▸ marks runs whose full step-by-step log is on this site"}</span></div>
+    <div class="panel"><div class="panel-h"><h2>${t.set === "frontier" ? "Agent runs" : "Results by model"}</h2><span class="small muted">${S.site.trajectory_repo ? "▸ marks runs with a log in the gated dataset" : "▸ marks runs whose full step-by-step log is on this site"}</span></div>
       <div class="scroll"><table><thead><tr><th>Model</th><th>Best level</th><th class="r">Average score</th><th class="r">Runs</th><th>Run list</th></tr></thead><tbody>${rows || `<tr><td colspan="5" class="muted">No runs yet.</td></tr>`}</tbody></table></div></div>
     ${pilots.length ? `<div class="panel"><div class="panel-h"><h3>Trial runs outside the leaderboard, mentioned under Discoveries</h3></div><div class="panel-b chips">${pilots.map(r => runChip(r.id)).join("")}</div></div>` : ""}
   </section>`;
@@ -2479,7 +2481,7 @@ function solvedCard({ t, status, de }) {
     ${de.length ? `<div class="sc-res">${mx(de[0].title)}</div>` : g.goal ? `<div class="sc-res small muted">${mx(g.goal)}</div>` : ""}
     <dl class="meta">
       <dt>Verification</dt><dd>${dl || `<span class="small muted">accepted by the checking program; not in Discoveries</span>`}</dd>
-      ${r ? `<dt>Run</dt><dd><a href="#run-${r.id}">${esc(agentName(r.model))}</a> <span class="small muted">· ${msChip(r.milestone, true)} · ${dur(workH(r))} of work${r.trace ? " · full step-by-step log" : ""}</span></dd>` : ""}
+      ${r ? `<dt>Run</dt><dd><a href="#run-${r.id}">${esc(agentName(r.model))}</a> <span class="small muted">· ${msChip(r.milestone, true)} · ${dur(workH(r))} of work${hasTrajectory(r) ? " · full step-by-step log" : ""}</span></dd>` : ""}
     </dl>
     ${t.our_results || t.significance ? `<details class="sc-how"><summary>How it was solved</summary><div class="prose small">${t.our_results ? `<p><b>Result.</b> ${md(t.our_results)}</p>` : ""}${t.significance ? `<p><b>Approach and significance.</b> ${md(t.significance)}</p>` : ""}</div></details>` : ""}
   </article>`;
@@ -2897,7 +2899,7 @@ const ICON = k => `<svg aria-hidden="true" focusable="false"><use href="#ic-${k}
 const HF_DS = "https://huggingface.co/datasets/OpenPhysics-Bench/";
 const BENCH_LINKS = [["gh", BENCH_REPO, "Benchmark", "OpenPhysics-Bench code and task index on GitHub"],
   ["hf", HF_DS + "openphysics-bench", "Tasks", "OpenPhysics-Bench problem packages on Hugging Face (gated, approved automatically)"],
-  ["hf", HF_DS + "openphysics-trajectories-main", "Trajectories", "Agent trajectories of the leaderboard runs on Hugging Face"]];
+  ["hf", HF_DS + "openphysics-trajectories-main", "Trajectories", "Gated trajectories and submissions from leaderboard runs on Hugging Face"]];
 const COMMONS_LINKS = [["gh", "https://github.com/OpenRSI-Foundation/physics-commons", "Problem Repo", "Physics Commons repository on GitHub: submissions and discussion"],
   ["hf", HF_DS + "physics-commons-tasks", "Problem packages", "Physics Commons problem packages with checking programs on Hugging Face (gated, approved automatically)"]];
 const xLinks = L => L.map(([i, h, l, t]) => `<a class="xl" href="${h}" target="_blank" rel="noopener" title="${esc(t)}" aria-label="${esc(t)}">${ICON(i)}${esc(l)}</a>`).join("");
@@ -2957,7 +2959,7 @@ RSI-Harness/.venv/bin/python scripts/fetch_tasks.py --lite --dest lite`)}</li>
       <ul>
         <li>Each problem's <code>task.toml</code> fixes the budget: 6 hours of agent time (<code>timeout_sec = 21600</code>), 8 CPU cores, 32 GB of memory, no GPU. Keep it unchanged so that results can be compared.</li>
         <li>As on this site: one agent program per model at its highest reasoning setting, helper agents on the same model, one independent attempt per run; a model's score on a problem is the average over its runs, never the best run.</li>
-        <li>Follow each problem's rules on sources: reading the literature is allowed, looking up a known solution is not, and sources dated after the problem's freeze date may not be used. The agent has internet access while it works; the checker runs without it.</li>
+        <li>Follow each problem's rules on sources: reading the literature is allowed, looking up a known solution is not, and sources dated after the problem's freeze date may not be used. The agent can reach the literature and model services listed in the task's network allowlist. The checker runs offline.</li>
         <li>Details of the protocol are on the <a href="#method">Method</a> page.</li>
       </ul></div>
     <div class="home-sec"><h2>How scoring works</h2>
@@ -3198,6 +3200,14 @@ function viewRun(id) {
   const res = r.resources || {};
   const ret = S.logReturn || "#traces";
   const tab0 = r.trace ? "log" : "score";
+  const repo = S.site.trajectory_repo;
+  const trajectoryLink = r.trajectory
+    ? `<a href="${esc(repo)}/blob/main/steps/${encodeURIComponent(id)}.jsonl">View trajectory on Hugging Face</a> · `
+    : "No trajectory file is available for this run. ";
+  const logs = repo
+    ? `<p class="muted">${trajectoryLink}<a href="${esc(repo)}">Request access to the trajectory and submission dataset</a>.</p>`
+    : r.trace ? '<div id="trace"><p class="loading">Loading the log…</p></div>'
+              : '<p class="muted">No step-by-step log is available for this run.</p>';
   const pane = (k, html) => `<div class="rpane" data-pane="${k}"${k === tab0 ? "" : " hidden"}>${html}</div>`;
   return `<section class="view">
     <div class="crumbs">${t.set === "frontier" ? `<a href="#solved-${t.id}">← Physics Commons</a>` : `<a href="${esc(ret)}">← Back to all runs</a>`} · <a href="#task-${t.id}">${esc(t.short)}</a>${r.pilot ? "" : ` · <a href="#model-${r.model}">${esc(name)}</a>`}</div>
@@ -3217,7 +3227,7 @@ function viewRun(id) {
     ${r.scan_stale ? `<p class="note">This run finished after our last scan of the run logs. Its score is final; working time, sessions and the automatic log check will be filled in at the next scan.</p>` : ""}
     ${r.old_context ? `<p class="note">This run used the setting from before 2026-11-14, when the agent kept more of its conversation in memory before summarizing it.</p>` : ""}
     <div class="rtabs" role="tablist">${[["log", "Step-by-step log"], ["audit", "Automatic log check"], ["score", "Score over time & sessions"], ["details", "Resources & tokens"]].map(([k, l]) => `<button data-tab="${k}" aria-pressed="${k === tab0}">${l}</button>`).join("")}</div>
-    ${pane("log", `<div id="trace">${r.trace ? `<p class="loading">Loading the log…</p>` : S.site.trace_base ? (r.pilot ? `<p class="muted">No step-by-step log is published for this run. It is a trial run, made while the problem was being designed and before the formal runs, so it is outside the leaderboard; the public log dataset on Hugging Face contains the formal main-table runs only. Its score, checks and resources are on the other tabs${(() => { const de = S.site.discovery.entries.filter(e => (e.runs || []).includes(id)); return de.length ? `; the result it found is described in ${de.map(e => `<a href="#${esc(e.did)}">${esc(e.did)}</a>`).join(", ")}` : ""; })()}.</p>` : `<p class="muted">No step-by-step log is published for this run (only finished runs of the main table have one).</p>`) : `<p class="muted">${S.site.public ? "The full step-by-step log of this run is not shown on this site; the logs of all OpenPhysics-Bench runs are published as a Hugging Face dataset (see the OpenPhysics-Bench repository). This site includes" : "The full step-by-step log of this run is not shown on this site. This site includes"} full logs for ${S.site.sample_traces.length} sample runs: ${S.site.sample_traces.map(x => `<a href="#run-${x}">${x}</a>`).join(", ")}.</p>`}</div>`)}
+    ${pane("log", logs)}
     ${pane("audit", `<p class="small muted" style="margin:0 0 8px">From the run manager's logs and the final re-scoring of the answer.</p><div class="scroll"><table class="audit"><tbody>${auditRows(r)}</tbody></table></div>`)}
     ${pane("score", `<div class="two">
       <div class="panel"><div class="panel-h"><h3>Score over working time</h3></div>
@@ -3238,53 +3248,20 @@ function viewRun(id) {
   </section>`;
 }
 
-/* 2026-11-30 (public build): logs of main-table runs are read from the public Hugging Face trajectory dataset
-   (site.trace_base = .../resolve/main/steps/, one <run_id>.jsonl per run, schema openphysics-traces-v2) and converted
-   to the viewer's event list here. Builds without trace_base read data/traces/<id>.json. */
-const TRACE_RUNNER_KINDS = ["segment_start", "resume", "invocation_start", "invocation_end", "turn_end", "stop_hook",
-  "session_start", "pause", "early_stop", "watchdog", "hook_denial"];
-function stepsToTrace(id, text) {
-  const J = s => { try { return JSON.parse(s); } catch (e) { return null; } };
-  const events = [], counts = {};
-  let t0 = null;
-  for (const line of text.split("\n")) {
-    if (!line.trim()) continue;
-    const r = J(line); if (!r || typeof r !== "object") continue;
-    if (r.t != null && t0 == null) t0 = r.t;
-    let e = null;
-    const c = r.content == null ? "" : String(r.content);
-    if (r.role === "user") e = { k: "user", text: c };
-    else if (r.role === "assistant" && r.kind === "thinking") e = { k: "reasoning", text: c };
-    else if (r.role === "assistant" && r.kind === "tool_call") e = { k: "tool_call", name: r.tool || "", input: c, id: r.call_id };
-    else if (r.role === "assistant") e = { k: "assistant", text: c };
-    else if (r.role === "tool") e = { k: "tool_result", output: c, error: !!r.is_error, id: r.call_id };
-    else if (r.role === "system" && r.kind === "compaction") {
-      const x = J(c) || {};
-      e = { k: "compaction", trigger: x.trigger, pre_tokens: x.pre_tokens, post_tokens: x.post_tokens, pct: x.percentage ?? x.pct };
-    } else if (r.role === "system" && TRACE_RUNNER_KINDS.includes(r.kind)) {
-      e = { k: "runner", what: r.kind.replace(/_/g, " ") + (c && c !== "None" ? " " + c : "") };
-    }
-    if (!e) continue;   // usage rows, system prompt and tool definitions are not shown
-    if (r.subagent) e.sub = r.subagent;
-    e.t = r.t ?? null;
-    counts[e.k] = (counts[e.k] || 0) + 1;
-    events.push(e);
-  }
-  return { run: id, schema: "openphysics-traces-v2", t0, counts, events };
-}
-
 async function mountTrace(id) {
   const el = document.getElementById("trace");
   if (!el) return;
-  const hf = S.site.trace_base || "";
-  const src = hf ? hf + encodeURIComponent(id) + ".jsonl" : `data/traces/${id}.json`;
+  const src = `data/traces/${encodeURIComponent(id)}.json`;
   try {
     if (!S.traces[id]) {
-      if (hf) el.innerHTML = `<p class="loading">Loading the log from Hugging Face (a long run can be tens of megabytes)…</p>`;
-      const r = await fetch(src); if (!r.ok) throw new Error(r.status);
-      S.traces[id] = hf ? stepsToTrace(id, await r.text()) : await r.json();
+      const response = await fetch(src);
+      if (!response.ok) throw new Error(response.status);
+      S.traces[id] = await response.json();
     }
-  } catch (e) { el.innerHTML = hf ? `<p class="err">Could not load the log of this run from Hugging Face (<a href="${esc(src)}" rel="noopener">${esc(id)}.jsonl</a>). Reload the page to try again.</p>` : `<p class="err">Could not load the log file (data/traces/${esc(id)}.json). Reload the page to try again.</p>`; return; }
+  } catch (error) {
+    el.innerHTML = '<p class="err">Could not load the log. Reload the page to try again.</p>';
+    return;
+  }
   const T = S.traces[id], kinds = ["user", "assistant", "reasoning", "tool_call", "tool_result", "compaction", "runner"];
   const FOCUS = ["assistant", "tool_call", "compaction", "runner"];
   let on = new Set(FOCUS), mode = "focus";
@@ -3302,7 +3279,7 @@ async function mountTrace(id) {
   const render = () => {
     const evs = T.events.filter(e => on.has(e.k) && (!q || JSON.stringify(e).toLowerCase().includes(q)));
     const c = T.counts;
-    el.innerHTML = `<p class="small muted" style="margin-top:0">${S.site.public ? (S.site.trace_base ? "Full log from the OpenPhysics-Bench trajectory dataset on Hugging Face: credentials, account details, host names and local paths are redacted, and each message is cut to 20,000 characters. Token-usage records, system prompts and tool definitions are in the dataset but not shown here." : "Converted for this site: long texts are shortened (command output to about 2 KB), messages of helper agents are left out, and file paths and names are removed. The full log is in the Hugging Face trajectory dataset.") : "Converted for this site: long texts are shortened (command output to about 2 KB), messages of helper agents are left out, and file paths and names are removed."}</p>
+    el.innerHTML = `<p class="small muted" style="margin-top:0">Local sample log. Tokens and private account details are omitted.</p>
       <div class="filters" style="margin-bottom:10px"><div class="seg" role="group" aria-label="Detail"><button id="tr-focus" aria-pressed="${mode === "focus"}" title="The model's messages, its commands, memory summaries and run-manager events">Focus</button><button id="tr-full" aria-pressed="${mode === "full"}" title="Everything, including prompts, reasoning and command output">Full</button></div><div class="kindsel">${kinds.map(k => `<label><input type="checkbox" data-k="${k}" ${on.has(k) ? "checked" : ""}> ${KLAB[k]} (${c[k] || 0})</label>`).join("")}</div>
       <input type="search" id="tr-q" placeholder="Search the log" value="${esc(q)}" aria-label="Search the log"></div>
       <div class="trace">${evs.slice(0, limit).map(e => `<div class="ev k-${e.k}"><span class="sn">#${e._n}</span><span class="tm">${rel(e.t)}</span><span class="kd">${KLAB[e.k] || e.k}</span>${body(e)}</div>`).join("")}</div>
@@ -3366,7 +3343,10 @@ function viewAbout() {
     <details class="more-d"><summary>Same budget, not identical tools</summary><div class="prose small">
         <p>All runs get the same isolated environment (a "sandbox"), 8 CPU cores, 6 hours of working time and the same problem files. Internet use follows each problem's rules: reading the literature is allowed; looking up a known solution is forbidden and checked. The built-in web search differs between agent programs (for example, Grok Build runs with its server-side search off), so we claim the same computer and time budget, not an identical environment. Instructions to the agent: the problem statement, the source of the checking program, and the rules (work for the whole time budget, keep notes in progress.md, write a final report.md, cite sources, follow the problem's rules on internet use).</p></div></details>
     <details class="more-d"><summary>What this site leaves out</summary><div class="prose small">
-        <p>${st.public ? (st.trace_base ? "Full step-by-step logs of OpenPhysics-Bench runs are in a public Hugging Face dataset (each run's page shows its log)," : "Full step-by-step logs of OpenPhysics-Bench runs (apart from the sample runs shown here) are in a Hugging Face dataset,") + " and the problem packages with their checking programs in a gated one (see the OpenPhysics-Bench repository). For Physics Commons problems that agents took on this site shows the statement and a solution overview; checking program, answers and run logs are in a gated Hugging Face dataset for each problem." : ""} ${st.public ? "" : `The answers themselves, the checking program's messages for each run and the full step-by-step logs (except ${st.sample_traces.length} sample runs) are not shown on this site.`} The run that was thrown out is ${st.voided.map(x => `<code>${esc(x)}</code>`).join(", ")}: it handed work to helper agents running a stronger model.</p></div></details>
+        <p>${st.trajectory_repo
+          ? `Full step-by-step logs and submissions are in the <a href="${esc(st.trajectory_repo)}">gated Hugging Face trajectory dataset</a>. Each run page shows the score and links to the dataset. Problem packages and checking programs are in a separate gated dataset. Physics Commons problem pages include a statement and solution overview, with links to their gated datasets.`
+          : `Full step-by-step logs are shown for ${st.sample_traces.length} sample runs.`}
+          The run that was thrown out is ${st.voided.map(x => `<code>${esc(x)}</code>`).join(", ")}. It handed work to helper agents running a stronger model.</p></div></details>
     </div>
     <div class="home-sec" id="news"><h2>News</h2><p class="small muted prose" style="margin:0">When each model's main-table runs finished, newest first.</p>${newsList(st.news)}</div>
     ${st.checker_revisions?.length ? `<div class="home-sec" id="checker-revisions"><h2>Checker revision log</h2>
@@ -3687,12 +3667,15 @@ function go() {
   else if (h === "terms") html = viewTerms();
   else html = notFound();
   if (sub) html = html.replace(/<section class="view[^"]*">/, m => m + benchNav(sub));
+  if (/^(?:leaderboard|traces|run-|task-|model-|discoveries|solved|D\d)/.test(h) && S.site.canary) {
+    html = html.replace(/<\/section>$/, `<p class="small muted" data-benchmark-canary>${esc(S.site.canary)}</p></section>`);
+  }
   $app.innerHTML = html; hydrateFigs(); typeset();
   document.querySelectorAll("nav.tabs a").forEach(a => { if (a.dataset.v === v) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
   bind();
   if (document.getElementById("cn-svg")) cnMount();
   if ((h === "home" || h === "") && window.OPHero) mountHeroes();
-  if (h.startsWith("run-") && S.runs[h.slice(4)] && S.runs[h.slice(4)].trace) mountTrace(h.slice(4));
+  if (!S.site.public && h.startsWith("run-") && S.runs[h.slice(4)]?.trace) mountTrace(h.slice(4));
   if (h.startsWith("blog/")) blogMount();
   const jump = id => { const el = document.getElementById(id); if (el) { if (el.tagName === "DETAILS") el.open = true; el.scrollIntoView(); return true; } return false; };
   if (h === "cite") jump("cite");
