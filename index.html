@@ -2251,6 +2251,13 @@ function sourceAuditBlock(t) {
     <div class="panel-b prose">${notes.map(note => `<p>${esc(note)}</p>`).join("")}</div></section>`;
 }
 
+function checkerUpdateBlock(t) {
+  const note = t.checker_update_note;
+  if (!note) return "";
+  return `<section class="panel checker-update"><div class="panel-h"><h2>Checker update</h2><span class="small muted">4 December 2026</span></div>
+    <div class="panel-b prose"><p>${esc(note)}</p></div></section>`;
+}
+
 function refItem(x) {
   const u = /^https?:\/\//.test(x.url || "") ? x.url : "";
   return `<li><span>${u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(x.cite)}</a>` : esc(x.cite)}</span>${x.note ? `<span class="note2">${esc(x.note)}</span>` : ""}</li>`;
@@ -2318,6 +2325,7 @@ function viewTask(id) {
     ${t.no ? challengeNote(challengeFor(t), isCommonsTask(t) ? `Problem ${t.no}` : "") : ""}
     ${t.set === "frontier" ? "" : reviewChangesBlock(t)}
     ${sourceAuditBlock(t)}
+    ${checkerUpdateBlock(t)}
     ${t.set === "frontier" ? `<p class="note">This problem is part of Physics Commons, not of the OpenPhysics-Bench leaderboard. Agents take it on in one 24-hour run each; the score is 100 only if the run settles the problem in the exact form the checking program requires. ${solvedRows(commonsRows()).some(x => x.t === t) ? `<a href="#solved-${t.id}">How it was solved →</a>` : ""}</p>` : ""}
     <div class="panel"><div class="panel-h"><h2>${t.set === "frontier" ? "Agent runs" : "Results by model"}</h2><span class="small muted">${S.site.trajectory_repo ? "▸ marks runs with a log in the gated dataset" : "▸ marks runs whose full step-by-step log is on this site"}</span></div>
       <div class="scroll"><table><thead><tr><th>Model</th><th>Best level</th><th class="r">Average score</th><th class="r">Runs</th><th>Run list</th></tr></thead><tbody>${rows || `<tr><td colspan="5" class="muted">No runs yet.</td></tr>`}</tbody></table></div></div>
