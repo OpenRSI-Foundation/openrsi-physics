@@ -2308,6 +2308,7 @@ function viewFrontierPublic(t) {
     </div>
     ${sourceAuditBlock(t)}
     <p class="note">This problem is part of Physics Commons, not of the OpenPhysics-Bench leaderboard. Agents take it on in one 24-hour run each; it counts as solved only if the run settles the problem in the exact form the checking program requires.</p>
+    ${t.no ? commonsCommunityEntries(S.cf?.community_own?.[`Problem ${t.no}`]) : ""}
     ${t.no ? commonsCommunityReviews(S.cf?.community_own?.[`Problem ${t.no}`]) : ""}
     ${t.no ? challengeNote(challengeFor(t), isCommonsTask(t) ? `Problem ${t.no}` : "") : ""}
   </section>`;
@@ -2316,6 +2317,7 @@ function viewTask(id) {
   const t = taskOf(id);
   if (!t) return notFound();
   if (t.no && isCommonsTask(t)) cnLoad();
+  if (t.no) cnLoad();
   if (S.site.public && t.set === "frontier") return viewFrontierPublic(t);
   const rows = S.site.models.filter(m => t.models[m.key]).map(m => {
     const e = t.models[m.key];
@@ -2344,6 +2346,7 @@ function viewTask(id) {
         ${t.scoring ? `<div class="panel"><div class="panel-h"><h3>Scoring rules, as given to the agent (from task.md)</h3></div><div class="panel-b"><pre class="block">${esc(t.scoring)}</pre></div></div>` : ""}
       </div>
     </div>
+    ${t.no ? commonsCommunityEntries(S.cf?.community_own?.[`Problem ${t.no}`]) : ""}
     ${t.no ? commonsCommunityReviews(S.cf?.community_own?.[`Problem ${t.no}`]) : ""}
     ${t.no ? challengeNote(challengeFor(t), isCommonsTask(t) ? `Problem ${t.no}` : "") : ""}
     ${t.set === "frontier" ? "" : reviewChangesBlock(t)}
@@ -2496,7 +2499,7 @@ function commonsCommunityReviews(p) {
   }).join("");
   return rows ? `<section class="panel"><div class="panel-h"><h2>Community reviews</h2></div><div class="panel-b prose"><ul>${rows}</ul></div></section>` : "";
 }
-const challengeNote = (url, problem) => `<p class="note chal"><b>Found an error in this problem?</b> If the statement is ambiguous, the record line misses a better published result, the checker accepts a wrong answer or rejects a correct one, or the scoring is unreasonable, <a href="${esc(url)}" target="_blank" rel="noopener">challenge this problem</a> (GitHub form).${reviewProblemButton(problem)} Confirmed challenges are fixed and credited, with authorship on the project's follow-up papers.</p>`;
+const challengeNote = (url, problem) => `<p class="note chal"><b>Found an error in this problem?</b> If the statement is ambiguous, the record line misses a better published result, the checker accepts a wrong answer or rejects a correct one, or the scoring is unreasonable, <a href="${esc(url)}" target="_blank" rel="noopener">challenge this problem</a> (GitHub form).${reviewProblemButton(problem)} Confirmed challenges are fixed and credited. Their authors are offered authorship on the project's follow-up papers, including updated versions of the OpenPhysics-Bench paper.</p>`;
 const RED_TEAM_NOTE = `If the details would reveal a hidden answer or test, open the challenge with only the problem number and the challenge type, and say that the details are sensitive; the team will arrange a private channel.`;
 const fieldOf = t => { const g = (S.glance || {})[t.id] || {}; return (g.field || t.domain || "").split(" › ")[0]; };
 const isCommonsTask = t => t.set === "frontier" || !Object.values(t.models).some(e => (e.milestones || []).includes("L4"));
@@ -2560,6 +2563,55 @@ const CNG = { W: 500, C: 250, R0: 70, r1: 73, r2: 194, r3: 197, r4: 246, gap: 1.
 const CN_VARIANT = () => window.__cnavV || "A";   // design variants kept for comparison: A proportional + radial labels (chosen), B equal angles + curved labels, C thin donut + outside labels
 const cnHash = (f, s) => "#commons" + (f ? "/f/" + f + (s ? "/s/" + s : "") : "");
 const cnParse = h => { const m = /^commons(?:\/f\/([a-z_]+)(?:\/s\/([a-z0-9-]+))?)?$/.exec(h); return m ? { f: m[1] || "", s: m[2] || "" } : { f: "", s: "" }; };
+
+/* Physics Commons community activity (2026-12-06) */
+const CA_K = [["problems", "new problems", "var(--accent)"], ["solutions", "solutions", "var(--l2)"], ["reviews", "reviews", "var(--l3)"], ["challenges", "challenges", "var(--l4)"]];
+function commonsActivity(a) {
+  if (!a || !a.days?.length) return "";
+  const W = 560, H = 150, pad = 26, n = a.days.length, bw = Math.min(56, (W - pad) / n * 0.62), step = (W - pad) / n;
+  const mx = Math.max(...a.days.map(d => CA_K.reduce((s, [k]) => s + (d[k] || 0), 0)), 1);
+  const bars = a.days.map((d, i) => { let y = H - 22, out = ""; const x = pad + i * step + (step - bw) / 2;
+    CA_K.forEach(([k, l, c]) => { const h = (d[k] || 0) / mx * (H - 40); if (h > 0) { y -= h; out += `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${h.toFixed(1)}" fill="${c}"><title>${esc(d.date)}: ${d[k]} ${l}</title></rect>`; } });
+    const tot = CA_K.reduce((s, [k]) => s + (d[k] || 0), 0);
+    return out + `<text x="${(x + bw / 2).toFixed(1)}" y="${(y - 4).toFixed(1)}" text-anchor="middle" class="ca-n">${tot}</text><text x="${(x + bw / 2).toFixed(1)}" y="${H - 6}" text-anchor="middle" class="ca-d">${esc(d.date.slice(5))}</text>`; }).join("");
+  const g = a.grades || {};
+  const recent = (a.recent || []).slice(0, 8).map(r => `<li><span class="ca-tag">${r.kind === "problem" ? "New problem" : "Solution" + (r.grade ? " · Grade " + esc(r.grade) : "")}</span>
+    <a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.problem)}</a> ${esc(r.title)}${r.contributors?.length ? ` <span class="small muted">· ${commonsCommunityCredits(r.contributors)}</span>` : ""}</li>`).join("");
+  return `<section class="ca home-sec" aria-label="Community activity">
+    <style>.ca{display:grid;gap:12px}
+    .ca h2{margin:0}.ca svg{width:100%;max-width:${W}px;height:auto;display:block}
+    .ca-n{font:600 11px var(--f-sans);fill:var(--ink)}.ca-d{font:11px var(--f-sans);fill:var(--muted)}
+    .ca-key{display:flex;flex-wrap:wrap;gap:12px;font:var(--s-xs) var(--f-sans);color:var(--muted)}.ca-key i{display:inline-block;width:10px;height:10px;margin-right:5px;vertical-align:-1px}
+    .ca ul{margin:0;padding-left:18px;display:grid;gap:6px}.ca-tag{font:600 var(--s-xs) var(--f-sans);color:var(--accent);margin-right:6px}
+    @media (max-width:640px){.ca .tstats{grid-template-columns:repeat(2,minmax(0,1fr))}.ca .tstats>div:nth-child(3){border-left:0;padding-left:0}}</style>
+    <div><div class="lb-head"><h2>Built by the community</h2></div><p class="small prose" style="margin:6px 0 0">Since the launch on ${esc(a.since)}, <b>${a.contributors}</b> contributors have opened <b>${a.submissions}</b> submissions: new problems, solutions, reviews and challenges. Every accepted contribution is credited by name on its problem page.</p></div>
+    <div class="tstats"><div><b>${a.contributors}</b><span>contributors</span></div><div><b>${a.submissions}</b><span>submissions</span></div><div><b>${a.accepted_solutions}</b><span>accepted solutions${g.A ? ` (${g.A} grade A)` : ""}</span></div><div><b>${a.accepted_problems}</b><span>new problems added</span></div></div>
+    <div><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Submissions per day since the launch">${bars}</svg>
+      <div class="ca-key">${CA_K.map(([, l, c]) => `<span><i style="background:${c}"></i>${l}</span>`).join("")}<span>Submissions per day (UTC)</span></div></div>
+    ${recent ? `<div><h3 style="margin:0 0 6px;font-size:var(--s-md)">Recently accepted</h3><ul>${recent}</ul></div>` : ""}
+  </section>`;
+}
+/* End Physics Commons community activity */
+/* Physics Commons community contributions */
+function commonsCommunityCredits(people) {
+  return (people || []).map(p => esc(p.name) + (p.affiliation ? " (" + esc(p.affiliation) + ")" : "")).join(", ");
+}
+function commonsCommunityEntries(p) {
+  const rows = (p?.community_solutions || []).map(s => {
+    const credit = commonsCommunityCredits(s.contributors);
+    const report = s.verification_report;
+    return `<article class="prose"><h3><a href="${esc(s.url)}">Submission #${esc(s.issue)}</a></h3>
+      <p><b>${esc(s.status)}</b>${s.grade ? " · Grade " + esc(s.grade) : ""}${credit ? " · " + credit : ""}${s.trace ? ` · <a href="${esc(s.trace)}">Trace available</a>` : ""}</p>
+      <p>${esc(s.result)}</p>
+      ${report ? `<details><summary>Verification report</summary>
+        ${report.map(r => `<p><b>${esc(r.checker)}</b> ${esc(r.checked)}<br>Limits and open doubts: ${esc(r.limits)}</p>`).join("")}</details>` : ""}
+    </article>`;
+  }).join("");
+  const revisions = (p?.community_revisions || []).map(r => `<li>${esc(r.date.slice(0, 10))} · ${esc(r.problem)} · Submission #${esc(r.issue)} withdrawn. ${esc(r.reason)}${r.challenge ? ` <a href="${esc(r.challenge)}">Challenge</a>` : ""}</li>`).join("");
+  return (rows ? `<div><h2 class="dh2">Community solutions</h2>${rows}</div>` : "") +
+    (revisions ? `<div><h2 class="dh2">Community revisions</h2><ul>${revisions}</ul></div>` : "");
+}
+/* End Physics Commons community contributions */
 function cnLoad() {
   if (S.cf !== undefined || S.cfP) return;
   S.cfP = fetch("data/commons_founding.json").then(r => { if (!r.ok) throw new Error("data/commons_founding.json " + r.status); return r.json(); })
@@ -2573,7 +2625,7 @@ function cnRows() {
     const t = r.t, g = (S.glance || {})[t.id] || {}, m = cf.bench_map[t.id];
     rows.push({ kind: "b", id: t.id, num: String(t.no || ""), no: t.no || 0, title: t.short || t.title, sum: g.plain || g.goal || t.title || "",
       field: m ? m[0] : "", sub: m ? m[1] : "other", st: r.status === "solved by AI" ? "solved" : r.status === "partial" ? "partial" : "open",
-      stLab: r.status === "solved by AI" ? "solved by an AI agent" : null, year: null, tier: "", href: "#task-" + t.id, sv: r });
+      stLab: r.status === "solved by AI" ? "solved by an AI agent" : cf.community_own?.[`Problem ${t.no}`]?.community_status || null, year: null, tier: "", href: "#task-" + t.id, sv: r });
   });
   cf.problems.forEach(p => {
     const status = p.status;
@@ -2581,7 +2633,7 @@ function cnRows() {
       st: status === "partially_resolved" ? "partial" : (CN_ST[status] ? status : "open"),
       stLab: p.no === 713 && status === "solved" ? "Solved · forced alternatives C/D"
         : p.status_note || p.redirect_to ? gcStatuses[status] : undefined,
-      year: p.year, tier: p.tier, ver: p.verification || "", href: "#commons/p/" + p.id, p });
+      stLab: p.community_status, year: p.year, tier: p.tier, ver: p.verification || "", href: "#commons/p/" + p.id, p });
   });
   S.cAll = rows; return rows;
 }
@@ -2905,11 +2957,14 @@ function viewCommons() {
       <p class="prose" style="margin-top:10px">A public catalog of physics problems, each with a precise statement and the best known result. Problems marked <span class="cchk">with checker</span> also come with a program that checks an answer; <span class="cchk">Lean checker</span> marks a formal Lean statement whose proof is checked by machine. Anyone can propose a problem or submit a solution, by hand, with AI tools, or both. New problems are added continuously; every problem keeps its number permanently.</p></div>
     <p class="xlinks"><span class="xl-t">Physics Commons</span>${xLinks(COMMONS_LINKS)}</p>
     ${GC ? `<div><a class="gc-entry" href="${gcIndex}">Explore the grand challenges →</a></div>` : ""}
+    ${commonsActivity(S.cf?.community_activity)}
     ${agentCards([CARD_SUBMIT(""), CARD_SOLVE("")])}
-    <p class="small muted prose cverify">Every new issue gets an automatic first reply within about an hour. If the problem has a checking program, the checker's verdict on a fresh copy of the problem files is posted in the issue, normally within a day. The literature comparison and expert review are done by people, take longer, and are reported in the same thread.</p>
+    <p class="small muted prose cverify">AI-checked means two independent AI checks found no serious issue. It records automated verification only. These results may contain errors and can be challenged. Checker-accepted means the official checking program accepted the result. Machine-verified means Lean or an exact verifier checked the result. Expert-reviewed means an expert confirmed the result.</p>
+    <p class="small muted prose cverify">For work from an autonomous AI run, add a trajectory with the agent's tool calls and outputs to the submission materials. Remove credentials and personal data first. The trajectory may be published with the result. It is required for record improvements, A-grade results and submissions concerning landmark or grand challenge problems.</p>
     <p class="small muted prose cverify"><b>Red team.</b> Found an error in a listed problem, such as an ambiguous statement, a wrong best known result, or a checker that accepts a wrong answer? <a href="${CHALLENGE_COMMONS}" target="_blank" rel="noopener">Challenge the problem</a>; each problem page has a link with the problem filled in. A confirmed challenge is fixed, credited on the Contributors page, and its author is offered authorship on the project's follow-up papers, including updated versions of the OpenPhysics-Bench paper. ${RED_TEAM_NOTE}</p>
     ${ready ? `<div class="tstats cn-stats"><div><b>${rows.length}</b><span>problems</span></div><div><b>${cnt("open")}</b><span>open</span></div><div><b>${cnt("partial")}</b><span>open, partial progress</span></div><div><b>${cnt("disputed")}</b><span>disputed</span></div><div><b>${cnt("solved")}</b><span>solved</span></div>${cnt("equivalent") ? `<div><b>${cnt("equivalent")}</b><span>equivalent entries</span></div>` : ""}</div>` : ""}
     <p class="small muted prose cn-links" style="margin:0">${nF ? `${nF} problems of the <b>Founding Collection</b>, each checked against the literature and independently reviewed, and ` : ""}${all.length} problems with a checking program (${all.filter(r => r.t.set === "frontier").length} harder problems taken on in 24-hour agent runs, and the OpenPhysics-Bench problems no model has fully solved). ${SV.length} were solved or partly solved by our agents: <a href="#solved">how they were solved</a> · results in <a href="#discoveries">Discoveries</a>.</p>
+    ${commonsCommunityEntries({community_revisions: S.cf?.community_revisions})}
     ${!ready ? `<p class="muted">Loading the problem map…</p>` : `
     <div class="home-sec" id="cn-root">
       <div class="lb-head"><h2>Browse by field</h2></div>
@@ -2990,6 +3045,9 @@ function viewCommonsProblem(id) {
       <div><h2 class="dh2">Problem</h2><div class="prose">${String(p.statement).split(/\n\n+/).map(x => `<p>${mx(x)}</p>`).join("")}</div></div>
       <div class="cnd-ev">${p.status_note ? `<p><b>Status.</b> ${esc(p.status_note)}</p>${grandChallenge?.status_refs ? gcRefs(grandChallenge.status_refs) : ""}` : `<p><b>Status.</b> ${esc(CN_STX[r.st] || "")}</p><p><b>Evidence that it is open.</b> ${esc(ev[1])}${p.checked ? ` Last checked ${esc(p.checked)}.` : ""}</p>`}${CN_TIER[p.tier] ? `<p><b>${esc(CN_TIER[p.tier])}:</b> ${esc(CN_TIERX[p.tier])}.</p>` : ""}</div>
       ${cnRelationList(cf, p)}
+      ${p.proposers?.length ? `<p>Proposed by ${commonsCommunityCredits(p.proposers)}.</p>` : ""}
+      ${p.best_known ? `<div><h2 class="dh2">Best known result</h2><p>${esc(p.best_known)}</p></div>` : ""}
+      ${commonsCommunityEntries(p)}
       ${src ? `<div><h2 class="dh2">Sources</h2><ol class="cnd-src">${src}</ol></div>` : ""}
       ${also.length || p.tags.length ? `<p class="small muted" style="margin:0">${also.length ? `Also relevant to: ${also.map(x => `<a href="${cnHash(x.key)}">${esc(x.name)}</a>`).join(", ")}. ` : ""}${p.tags.length ? `Topics: ${p.tags.map(esc).join(", ")}.` : ""}</p>` : ""}
       ${agentCards([["Solve this problem", "", `solve Physics Commons problem ${pcn}`, solve], ["Propose a related problem", "", `propose a new problem related to ${pcn}`, `${COMMONS_NEW}submit-problem.yml`]])}
