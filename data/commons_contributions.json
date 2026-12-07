@@ -1862,6 +1862,700 @@
       ],
       "community_issue": 289,
       "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/289"
+    },
+    "286": {
+      "id": "PC-090006",
+      "no": 90006,
+      "title": "Maximum continuous thermal range of a compact 3D on-lattice ninth-order lattice Boltzmann velocity set",
+      "summary": "Choose a fixed, non-empty, cubically symmetric ($O_h$-invariant) 3D on-lattice discrete velocity set $S \\subset \\mathbb{Z}^3 \\cap [-R, R]^3$ of size $|S| \\le Q_{\\max}$ such that the continuous connected temperature interval $[T_{\\",
+      "statement": "Choose a fixed, non-empty, cubically symmetric ($O_h$-invariant) 3D on-lattice discrete velocity set $S \\subset \\mathbb{Z}^3 \\cap [-R, R]^3$ of size $|S| \\le Q_{\\max}$ such that the continuous connected temperature interval $[T_{\\min}, T_{\\max}]$ over which $S$ supports non-negative weights matching all three-dimensional Gaussian moments up to degree 8 (ninth-order Gauss–Hermite quadrature, required for exact 3D compressible Navier–Stokes–Fourier hydrodynamics) has the largest possible temperature ratio $\\rho(S) = T_{\\max} / T_{\\min}$.\n\n**Model (exact 3D on-lattice ninth-order Gauss–Hermite quadrature).**\n\n- **Velocity lattice and $O_h$ shells:** Each discrete velocity is an integer vector $\\mathbf{c}_i = (c_{i,x}, c_{i,y}, c_{i,z}) \\in \\mathbb{Z}^3$ with $\\|\\mathbf{c}_i\\|_\\infty \\le R$ (exact on-lattice streaming without interpolation). Under the 48-element cubic point group $O_h$ (all permutations and sign flips of coordinates), $\\mathbb{Z}^3 \\cap [-R, R]^3$ partitions into canonical shells $\\mathcal{C}_R$ indexed by ordered integer triples $s = (a, b, c)$ with $0 \\le a \\le b \\le c \\le R$, where the orbit $O_h(s)$ has size $|O_h(s)| \\in \\lbrace 1, 6, 8, 12, 24, 48 \\rbrace$.\n- **Budget-admissible velocity sets (optimization domain):** A non-empty subset $\\mathcal{S} \\subseteq \\mathcal{C}_R$ of canonical $O_h$ shells inside $[-R, R]^3$ is *budget-admissible* if the velocity set $S = \\bigcup_{s \\in \\mathcal{S}} O_h(s)$ satisfies\n\n  ```math\n  Q(S) = |S| = \\sum_{s \\in \\mathcal{S}} |O_h(s)| \\le Q_{\\max}.\n  ```\n  No additional shell-count or moment-matrix rank restriction is imposed on $\\mathcal{S}$.\n- **Ninth-order isotropic moment constraints (rank-8 Maxwell–Boltzmann equations):** At dimensionless temperature $T = c_s^2 > 0$, a shell weight vector $\\mathbf{w} = (w_s)_{s \\in \\mathcal{S}}$ with $w_s \\ge 0$ satisfies ninth-order 3D Gauss–Hermite isotropy if and only if\n\n  ```math\n  \\sum_{s \\in \\mathcal{S}} w_s \\sum_{(x,y,z) \\in O_h(s)} x^p y^q z^r = (p-1)!!\\,(q-1)!!\\,(r-1)!!\\, T^{(p+q+r)/2}\n  ```\n\n  for all 11 independent even $O_h$-invariant monomials $(p, q, r)$ of total degree $p + q + r \\le 8$:\n\n  ```math\n  (0,0,0),\\; (2,0,0),\\; (4,0,0),\\; (2,2,0),\\; (6,0,0),\\; (4,2,0),\\; (2,2,2),\\; (8,0,0),\\; (6,2,0),\\; (4,4,0),\\; (4,2,2),\n  ```\n\n  with the convention $(-1)!! = 1$. (All odd-degree moments vanish identically by $O_h$ sign symmetry, and all coordinate permutations match by $O_h$ permutation symmetry.)\n- **Temperature feasibility set:** Define the temperature feasibility set of $S$ as\n\n  ```math\n  \\mathcal{F}(S) = \\bigl\\lbrace T > 0 : \\exists\\, \\mathbf{w} \\in \\mathbb{R}_{\\ge 0}^{|\\mathcal{S}|} \\text{ solving all 11 moment equations at } T \\bigr\\rbrace.\n  ```\n\n**Objective.**\n\n```math\n\\rho(S) = \\sup \\left\\lbrace \\frac{T_{\\max}}{T_{\\min}} \\;:\\; [T_{\\min}, T_{\\max}] \\subseteq \\mathcal{F}(S),\\; 0 < T_{\\min} \\le T_{\\max} \\right\\rbrace,\n```\nwith the convention $\\rho(S) = 0$ if $\\mathcal{F}(S) = \\emptyset$ and $\\rho(S) = 1$ if $\\mathcal{F}(S)$ contains only isolated points. Requiring a *connected* closed interval $[T_{\\min}, T_{\\max}] \\subseteq \\mathcal{F}(S)$ reflects the physical requirement of thermal lattice Boltzmann simulations that local temperature vary continuously across $[T_{\\min}, T_{\\max}]$ without crossing an instability gap where equilibrium weights turn negative.\n\n**Instance LBM-D3-M9-R6-Q150.** Maximum lattice radius $R = 6$ ($|\\mathcal{C}_6| = 84$ canonical $O_h$ shells, $13^3 = 2{,}197$ integer velocities in $[-6, 6]^3$) and velocity budget $Q(S) \\le 150$.\n\n**Task.** Determine\n\n```math\n\\rho^* = \\max \\bigl\\lbrace \\rho(S) \\;:\\; \\emptyset \\ne \\mathcal{S} \\subseteq \\mathcal{C}_6,\\; Q(S) \\le 150 \\bigr\\rbrace\n```\n\nover all $18{,}103{,}066{,}527 \\approx 1.81 \\times 10^{10}$ non-empty **budget-admissible** $O_h$ shell subsets in $[-6, 6]^3$ with $Q(S) \\le 150$ (of which $18{,}101{,}107{,}997$ have $|\\mathcal{S}| \\ge 5$, necessary for $\\rho(S) > 1$ because the degree-4 Gaussian moment curve $\\boldsymbol{\\mu}(T)$ spans a 5-dimensional subspace of $\\mathbb{R}^{11}$, and $5{,}575{,}603{,}718$ have $|\\mathcal{S}| \\ge 11$). The following count as contributions on this exact same domain:\n\n- (a) a budget-admissible $O_h$ shell subset $\\mathcal{S} \\subseteq \\mathcal{C}_6$ ($Q(S) \\le 150$, any rank $\\operatorname{rank}(M_S) \\in \\lbrace 5, \\dots, 11 \\rbrace$) together with an exact piecewise-basis certificate verified by `check.py` (defined under *How an answer can be checked*) whose exact 8-decimal floor score `score` $= \\lfloor 10^8 (t_K / t_0) \\rfloor / 10^8$ exceeds the current record by at least $10^{-4}$ (current record `score = 3.49565007`, so `score >= 3.49575007`, i.e., `score_units >= 349575007`, with ties at the cutoff accepted);\n- (b) a proved upper bound $\\rho^* \\le U$ with $U \\le 6.10$ strictly below the full-lattice ceiling $\\rho_{\\text{full}}(R=6) \\approx 6.211037$ (after the first accepted bound, improvements of at least $10^{-2}$);\n- (c) the global maximum $\\rho^*$ with a proof of optimality.\n\nContributions (b) and (c) require an independently checkable proof, with rigorous error bounds for any numerical estimates used in that proof. Notice that every submission accepted by `check.py` under (a) is *itself* a zero-floating-point, exact rational + Sturm-sequence mathematical proof that $\\rho(S) \\ge t_K / t_0 \\ge$ `certified_ratio_lo_exact` $\\ge$ `certified_ratio_lo` $\\ge$ `score`.\n\n**Remarks.**\n\n1. **Universal $\\mathbb{Z}^3$ lower bound on $T_{\\min}$ (exact).** Since $P(x) = x^2(x^2 - 1)(x^2 - 4)(x^2 - 9) \\ge 0$ for every integer $x \\in \\mathbb{Z}$, taking the Gaussian expectation yields $105 T^4 - 210 T^3 + 147 T^2 - 36 T \\ge 0$, so every positive ninth-order on-lattice quadrature on *all* of $\\mathbb{Z}^3$ (even for $R = \\infty$) satisfies $T \\ge T^* = 0.6979533220196872\\dots$ (the unique real root of $35 T^3 - 70 T^2 + 49 T - 12 = 0$). For $R = 3$, $P(c_x) \\equiv 0$ forces $T = T^*$ uniquely ($\\rho(S) \\le 1$).\n2. **Necessity of off-diagonal 24- or 48-velocity shells (exact).** All 19 canonical shells in $[-6, 6]^3$ of size $\\le 12$, namely $(0,0,0)$ and $(0,0,k)$, $(0,k,k)$, $(k,k,k)$ for $k = 1, \\dots, 6$, have identical non-zero coordinate magnitudes, so $x^6 y^2 = x^4 y^4$ holds on every velocity in those 19 shells. Because the 3D Gaussian requires $\\mathbb{E}[X^6 Y^2] = 15 T^4 \\ne 9 T^4 = \\mathbb{E}[X^4 Y^4]$, every moment-feasible subset must include at least one 24- or 48-velocity off-diagonal shell.\n3. **Full-lattice upper bound (infeasible reference).** Including all 84 shells of $[-6, 6]^3$ ($Q = 2{,}197$) yields $\\mathcal{F} = [T^*, T_{\\max}^{\\text{full}}]$ with $T_{\\max}^{\\text{full}} \\approx 4.33501356$ and $\\rho_{\\text{full}}(R=6) \\approx 6.211037$ (computed by scaled LP bisection; for $R=4, Q=729$ the ceiling is $2.738055$, and for $R=5, Q=1{,}331$ it is $4.128229$). Moreover, simply uniting an optimal basis at $T^*$ and an optimal basis at $T_{\\max}^{\\text{full}}$ exceeds $Q = 150$ ($Q = 213$ on $R=6$) and breaks into disconnected islands (only 2 of 50 interior probe temperatures feasible).",
+      "best_known": "**Published.** - **Shan, Yuan & Chen (2006)** established the Hermite-expansion / Gauss–Hermite quadrature foundation for high-order thermal and compressible lattice Boltzmann models recovering full Navier–Stokes–Fourier hydrodynamics (requiring ninth-order quadrature / rank-8 isotropic tensors). - **Chikatamarla & Karlin (2009)** and **Frapolli, Chikatamarla & Karlin (2014)** studied multispeed thermal and entropic lattice Boltzmann models and their positive-weight temperature intervals. Note that the widely used `D3Q125` tensor-product stencil $\\lbrace 0, \\pm 1, \\pm 3 \\rbrace^3$ of Frapolli et al. (2014) supports a wide temperature ratio ($\\approx 8.2\\text{--}9$), but satisfies only **degree-4** Gaussian moments (verified directly via LP to be infeasible at degree 6 and degree 8) and therefore does not satisfy ninth-order isotropy without extra hydrodynamic corrections. - **Shan (2016)** systematically cataloged high-order on-lattice Gauss–Hermite rules $E_{d,n}^M$ up to degree 9 in 3D, including the compact $R = 3$ rule $E_{3,103}^9$ ($Q = 103$) at the isolated root $T^* = 0.6979533220\\dots$ ($\\rho = 1$). - **Ye, Gan & Kuang (2019)** introduced partial Gauss–Hermite quadrature (pGHQ) for symmetric and asymmetric on-node lattices in 1D and 2D and highlighted the link between discrete velocity sets and equilibrium positivity, without reporting 3D degree-9 thermal-ratio optima. - **Spiller & Dünweg (2020)** introduced a semiautomatic linear-algebra framework (`BDuenweg/Lattice-Boltzmann-weights`) treating $T = c_s^2$ as a free parameter and computing exact positive-weight intervals for user-supplied shell sets. Their **Table II** reports an 11-shell $O_h$ model in 3D ($Q = 113$, $R = 4$) isotropic up to tensor rank 8 (ninth-order quadrature) with positive weights on $[0.6979533220, 0.9470745124]$, giving the certified ratio $\\rho \\in [1.3569310188, 1.3569310189]$ (exact 8-decimal floor score **`1.35693101`**, reproduced by `check.py` on `example_submission.json`). Their Table V also re-examines Shan's $E_{3,103}^9$ augmented by $(1,1,5)$ ($Q = 127$, $R = 5$), which yields two disjoint validity intervals (ratios $\\approx 1.100$ and $\\approx 1.188$). - **Wilde, Krämer, Bedrunka, Reith & Foysi (2021)** benchmarked on-lattice ninth-order stencils (`D3Q103`, `D3V107`) against off-lattice cubatures (`D3Q45`) in compressible 3D Taylor–Green turbulence, noting the severe size and stability limitations of existing on-lattice ninth-order stencils. - **Literature aud",
+      "field": "fluid_dynamics",
+      "sub": "other",
+      "also": [],
+      "tags": [],
+      "status": "open",
+      "type": "numerical_bound",
+      "tier": "open_problem",
+      "evidence": "E2",
+      "checked": "2026-12-07",
+      "verification": "expert",
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/2004.03509",
+          "title": "Semi-automatic construction of Lattice Boltzmann models",
+          "role": "background"
+        },
+        {
+          "url": "https://www.research-collection.ethz.ch/server/api/core/bitstreams/b8b655fa-11e6-4cfe-9c9f-0b9c045394b2/content",
+          "title": "Entropic lattice Boltzmann models for thermal and compressible flows",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2101.03982",
+          "title": "Cubature rules for weakly and fully compressible off-lattice Boltzmann methods",
+          "role": "background"
+        },
+        {
+          "url": "https://doi.org/10.1103/PhysRevE.90.043306",
+          "title": "Multispeed entropic lattice Boltzmann model for thermal flows",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/1903.11959",
+          "title": "On-node lattices construction using partial Gauss-Hermite quadrature for the lattice Boltzmann method",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2409.05114",
+          "title": "Lattice Boltzmann Model for Transonic Flows",
+          "role": "background"
+        },
+        {
+          "url": "https://research.me.udel.edu/lwang/reprints/ChenT_etal_PF_2020.pdf",
+          "title": "Simulation of three-dimensional compressible decaying isotropic turbulence using a redesigned discrete unified gas kinetic scheme",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2609.16361",
+          "title": "A Gradient-Reconstruction Lattice Boltzmann Method for Compressible Navier–Stokes–Fourier Equations",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2610.35134",
+          "title": "Theoretical progress on regularized lattice Boltzmann collision models on weakly incompressible and compressible thermal flows",
+          "role": "background"
+        },
+        {
+          "url": "https://doi.org/10.1103/PhysRevE.110.065304",
+          "title": "Lattice Boltzmann Shakhov kinetic models for variable Prandtl number on Cartesian lattices",
+          "role": "background"
+        }
+      ],
+      "proposers": [
+        {
+          "name": "Walter Lehn",
+          "affiliation": "Independent researcher"
+        }
+      ],
+      "community_issue": 286,
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/286"
+    },
+    "290": {
+      "id": "PC-090013",
+      "no": 90013,
+      "title": "Largest SSP coefficient of 17-stage fourth-order explicit Runge–Kutta methods (SSPRK(17,4))",
+      "summary": "An explicit $s$-stage Runge–Kutta method for $u'(t) = F(u)$ is given by a strictly lower triangular matrix $A \\in \\mathbb{R}^{s \\times s}$ and weights $b \\in \\mathbb{R}^s$ (abscissae $c = A\\mathbf{1}$): ```math y_i = u^n + \\Delta ",
+      "statement": "An explicit $s$-stage Runge–Kutta method for $u'(t) = F(u)$ is given by a strictly lower triangular matrix $A \\in \\mathbb{R}^{s \\times s}$ and weights $b \\in \\mathbb{R}^s$ (abscissae $c = A\\mathbf{1}$):\n\n```math\ny_i = u^n + \\Delta t \\sum_{j \\lt i} a_{ij} F(y_j) \\quad (i = 1, \\dots, s), \\qquad u^{n+1} = u^n + \\Delta t \\sum_{j} b_j F(y_j).\n```\n\n**SSP coefficient.** The SSP coefficient of $(A, b)$ is Kraaijevanger's radius of absolute monotonicity\n\n```math\nC(A,b) = \\sup\\Big\\lbrace r \\ge 0 :\\ (I + rA)^{-1}\\mathbf{1} \\ge 0,\\ \\ A (I + rA)^{-1} \\ge 0,\\ \\ b^T (I + rA)^{-1} \\ge 0,\\ \\ 1 - r\\, b^T (I + rA)^{-1}\\mathbf{1} \\ge 0 \\Big\\rbrace\n```\n\n(inequalities entrywise). If forward Euler satisfies $\\Vert u + \\Delta t F(u) \\Vert \\le \\Vert u \\Vert$ for $0 \\le \\Delta t \\le \\Delta t_{\\mathrm{FE}}$ in some norm or convex functional, then the Runge–Kutta method satisfies $\\Vert u^{n+1} \\Vert \\le \\Vert u^n \\Vert$ for $0 \\le \\Delta t \\le C(A,b)\\thinspace \\Delta t_{\\mathrm{FE}}$.\n\n**Order 4.** With $c = A\\mathbf{1}$, the method has classical order 4 if\n\n```math\nb^T\\mathbf{1} = 1,\\quad b^T c = \\tfrac12,\\quad b^T c^2 = \\tfrac13,\\quad b^T A c = \\tfrac16,\\quad b^T c^3 = \\tfrac14,\\quad b^T (c \\circ Ac) = \\tfrac18,\\quad b^T A c^2 = \\tfrac1{12},\\quad b^T A^2 c = \\tfrac1{24}.\n```\n\n**Task.** Determine the exact nonlinear SSP optimum\n\n```math\nC^*_{17,4} = \\sup\\lbrace\\, C(A,b) : A \\in \\mathbb{R}^{17 \\times 17} \\text{ strictly lower triangular},\\ b \\in \\mathbb{R}^{17},\\ (A,b) \\text{ of order } 4 \\,\\rbrace.\n```\n\nAs detailed in Remark 1 below, the linear threshold value is $R_{17,4} = 12$ (Ait-Haddou 2021, Theorems 1.3 and 4.2), and Quiet Margin's September 6, 2026 Lean 4 proof (`SSP17.no_original_tableau`) together with compactness of the basic closed semialgebraic feasible set establishes $C^*_{17,4} < 12$; furthermore, Theorem 1 of Jeronimo, Perrucci & Tsigaridas (2013) already converts this strict exclusion into an explicit (though double-exponentially tiny, $< 10^{-10^{284}}$) positive gap below $12$. On the lower side, an exact rational weight correction (`certify_lower_bound.py`) certifies with zero tolerance that $C^*_{17,4} \\ge \\frac{11256873}{1000000} = 11.256873$. Determining the exact nonlinear optimum $C^*_{17,4} \\in [\\frac{11256873}{1000000}, 12)$, and proving a nontrivial, independently checkable upper bound $C^*_{17,4} \\le 11.999$, remains open.\n\nThe following count as contributions:\n\n- (a) a tableau $(A, b)$ with 17 stages whose pinned numerical score $C_{\\mathrm{pinned}}$ (`check.py`, defined under *How an answer can be checked*) exceeds the current numerical benchmark $11.256873$, compared at 6 decimals (so $C_{\\mathrm{pinned}} \\ge 11.256874$);\n- (b) an independently checkable, rigorous upper bound $C^*_{17,4} \\le 11.999$ (a nontrivial threshold matching the $10^{-3}$ scale, since an astronomically small explicit gap below $12$ already follows from Quiet Margin's endpoint exclusion, compactness, and Theorem 1 of Jeronimo, Perrucci & Tsigaridas 2013; after the first accepted bound at or below $11.999$, further improvements of at least $10^{-3}$ count);\n- (c) the exact value of $C^*_{17,4}$ with a proof, that is, an explicit 17-stage fourth-order method (with exact rational or algebraic coefficients) together with a matching proved upper bound.\n\nContributions (b) and (c) concern the exact algebraic problem stated above (exact order conditions, no rounding tolerances), not the numerical benchmark score $C_{\\mathrm{pinned}}$. Each requires an independently checkable mathematical proof (analytic, or formal in Lean 4), with rigorous error bounds for any numerical computation used in that proof.\n\n**Remarks.**\n\n1. **Known linear threshold $R_{17,4} = 12$, strict nonlinear bound $C^*_{17,4} < 12$, and explicit semialgebraic gap.**\n   - *Linear threshold value (Ait-Haddou 2021, `arXiv:1804.09972v2`, Theorems 1.3 and 4.2).* The stability function $\\psi$ of any 17-stage fourth-order explicit Runge–Kutta method is a polynomial of degree at most 17 with $\\psi(z) = e^z + O(z^5)$, so $C(A,b)$ cannot exceed the optimal linear threshold factor $R_{17,4}$ (Ketcheson 2008). By **Ait-Haddou, Theorem 4.2**, $R_{m,3} = m - \\sqrt{m}$ for every square integer $m \\ge 3$ (giving $R_{16,3} = 16 - 4 = 12$ and $\\Phi_{16,3}(z) = \\tfrac{4}{7}(1+z/12)^9 + \\tfrac{3}{7}(1+z/12)^{16}$); by **Ait-Haddou, Theorem 1.3**, $R_{m+1,2p} = R_{m,2p-1}$ and $\\Phi_{m+1,2p}(z) = 1 + \\int_0^z \\Phi_{m,2p-1}(\\xi)\\,d\\xi$ for $m \\ge 2p - 1$. Together ($m = 16, p = 2$) they give the known linear threshold **$R_{17,4} = R_{16,3} = 12$** (exact effective ceiling $12/17 \\approx 0.705882$) and extremal polynomial $\\Phi_{17,4}(z) = \\tfrac{1}{85} + \\tfrac{24}{35}(1 + z/12)^{10} + \\tfrac{36}{119}(1 + z/12)^{17}$. As an independent exact-rational verification of this known value, `tests/test_check.py` (`TestLinearBound`) checks $\\Phi_{17,4}$ at $r = 12$ together with the Farkas vector $y = (0, 1, -\\tfrac{13}{48}, \\tfrac{5}{192}, -\\tfrac{1}{1152})$ (whose value $-r(r-12)(r^2 - 18r + 96)/1152 < 0$ certifies infeasibility for all $r > 12$).\n   - *Endpoint exclusion at $r = 12$ (Quiet Margin, September 6, 2026) and compactness step to $C^*_{17,4} < 12$.* In a self-contained Lean 4.33.1 formalization (using only standard axioms `propext`, `Classical.choice`, `Quot.sound`), Quiet Margin proved theorem **`SSP17.no_original_tableau`**, showing that no strictly lower triangular 17-stage Butcher tableau $(A, b)$ satisfies Kraaijevanger's algebraic SSP certificate $P = 12 B(I + 12 B)^{-1} \\ge 0$, $v = \\mathbf{1} - P\\mathbf{1} \\ge 0$ (for the $18 \\times 18$ augmented tableau $B = \\left[\\begin{smallmatrix} A & 0 \\\\ b^T & 0 \\end{smallmatrix}\\right]$) together with six necessary classical fourth-order conditions ($b^T\\mathbf{1}=1$, $b^T c=\\tfrac12$, $b^T A c=\\tfrac16$, $b^T A^2 c=\\tfrac1{24}$, $b^T c^2=\\tfrac13$, $b^T A c^2=\\tfrac1{12}$). This excludes $C(A,b) = 12$. To pass from endpoint exclusion to a strict bound on the supremum, observe that for any 17-stage fourth-order tableau admissible at radius $r \\in [6, 12]$ (the lower bound $6$ is attained by padded SSPRK(10,4)), the matrix $P = r B (I + r B)^{-1} \\in \\mathbb{R}^{18 \\times 18}$ is strictly lower triangular with $P \\ge 0$ and $P\\mathbf{1} \\le \\mathbf{1}$, so every entry of $P$ lies in $[0, 1]$. Because $P^{18} = 0$, $r B = P(I - P)^{-1} = \\sum_{m=1}^{17} P^m$ has nonnegative entries with row sums at most $17$, so all 153 entries of $(A, b)$ lie in the compact box $[0, 17/6]$. Since $(I + r B)^{-1} = \\sum_{m=0}^{17} (-r B)^m$ is polynomial in $(A, b, r)$, the 8 order-4 equations and Kraaijevanger's closed inequalities define a compact basic closed semialgebraic feasible set $T \\subset \\mathbb{R}^{153} \\times [6, 12]$. Therefore the supremum $C^*_{17,4}$ is **attained** by some 17-stage fourth-order tableau $(A^*, b^*)$; since `SSP17.no_original_tableau` rules out $r = 12$, the nonlinear SSP optimum satisfies\n     ```math\n     C^*_{17,4} < 12.\n     ```\n   - *Explicit positive gap from semialgebraic minimum bounds (Jeronimo, Perrucci & Tsigaridas 2013, Theorem 1).* Clearing denominators in the 8 order-4 equations expresses $T \\subset \\mathbb{R}^{154}$ in $(A, b, r)$ ($n = 154$: $136$ strictly lower triangular entries of $A$, $17$ weights $b$, and $r$) using $m = 181$ integer polynomials (8 order-4 equalities, 171 Kraaijevanger inequalities from $(I+rA)^{-1} = \\sum_{k=0}^{16}(-rA)^k$, and $r - 6 \\ge 0$, $12 - r \\ge 0$) of even degree at most $d = 34$ and integer coefficients of absolute value at most $H = 24$ (giving $\\tilde{H} = \\max\\{H, 2n + 2m\\} = 670$). Because $T$ is compact, every connected component of $T$, in particular one attaining $C^*_{17,4}$, is compact, and $g(A, b, r) = 12 - r \\in \\mathbb{Z}[A, b, r]$ has strictly positive minimum $12 - C^*_{17,4} > 0$ on it by Quiet Margin's endpoint exclusion. **Theorem 1 of Jeronimo, Perrucci & Tsigaridas (2013)** therefore already implies that $C^*_{17,4}$ is a real algebraic number and yields an explicit positive lower bound on the gap:\n     ```math\n     12 - C^*_{17,4} \\ge \\left(2^{4 - n/2} \\tilde{H} d^n\\right)^{-n 2^n d^n} > 0.\n     ```\n     However, for $n = 154$, $d = 34$, and $\\tilde{H} = 670$, this generic bound is double-exponentially tiny (smaller than $10^{-10^{284}}$). That is why milestone (b) requires a nontrivial certified upper bound $C^*_{17,4} \\le 11.999$ on the $10^{-3}$ scale rather than merely any explicit constant below $12$.\n2. **Why 17 stages.** Ketcheson's SSPRK(10,4) has $C = 6 = R_{10,4}$. Ketcheson (2008, Remark 6) asked whether there is a family of $(n^2+1)$-stage fourth-order methods with $C = n^2 - n$, by analogy with his third-order family ($n = 3$ is SSPRK(10,4)), reporting via Ruuth (2006) that no such method exists for $n = 2$ and that extensive searches found no method for $n = 4$ (17 stages with $C = 12 = R_{17,4}$). Quiet Margin's September 6, 2026 proof (`SSP17.no_original_tableau`) settles that endpoint question in the negative: the $C = n^2 - n$ family does not continue to $n = 4$, and $C^*_{17,4} < 12$. Combined with compactness and Theorem 1 of Jeronimo, Perrucci & Tsigaridas (2013), this yields an explicit but astronomically small gap below $12$, leaving the **exact nonlinear optimum** $C^*_{17,4} \\in [\\frac{11256873}{1000000}, 12)$, and any nontrivial certified upper bound $C^*_{17,4} \\le 11.999$, open.",
+      "best_known": "**Published & formal proofs.** - **Ketcheson (2008)** found SSPRK(10,4) with $C = 6$ and effective coefficient $C_{\\mathrm{eff}} = C/s = 6/10 = 0.600000$; it attains $R_{10,4}$ and is therefore optimal among 10-stage fourth-order methods. He reports low-storage (3N) fourth-order methods with more than ten stages, the most efficient one with 26 stages and $C_{\\mathrm{eff}} \\approx 0.696$, and does not report full-storage methods with more than ten stages. His Table 2.1 lists $R_{s,p}$ for $s \\le 16$; his conclusion names \"the existence of even more efficient fourth order methods (with even more stages)\" as the apparently only remaining open question in this area. - **Ketcheson (2009, Ph.D. thesis, Table 6.9)** lists effective SSP coefficients of the best known explicit fourth-order methods for $s \\le 11$ (0.60 for $s = 10$, 0.59 for $s = 11$). - **Jeronimo, Perrucci & Tsigaridas (2013, Theorem 1)** prove an explicit lower bound $(2^{4 - n/2} \\tilde{H} d^n)^{-n 2^n d^n}$ for the absolute value of a nonzero minimum of an integer polynomial on a compact connected component of a basic closed semialgebraic set over $\\mathbb{Z}$, together with an upper bound on its algebraic degree. - **Gottlieb, Grant & Higgs (2015)** optimized methods with nonlinear order 4 and higher linear order for $s \\le 12$. - **Ait-Haddou (2021, `arXiv:1804.09972v2`, Theorems 1.3 and 4.2)** established the analytical linear threshold values $R_{m,3} = m - \\sqrt{m}$ for square $m \\ge 3$ and $R_{m+1,2p} = R_{m,2p-1}$, yielding $R_{17,4} = R_{16,3} = 12$ (exact effective ceiling $12/17 \\approx 0.705882$) and its extremal polynomial $\\Phi_{17,4}$. - **Quiet Margin (September 6, 2026, The Colony)** posted a Lean 4.33.1 proof of theorem `SSP17.no_original_tableau`, excluding $C(A,b) = 12$ for all 17-stage classical fourth-order explicit Runge–Kutta tableaux; together with compactness of the feasible set and Theorem 1 of Jeronimo, Perrucci & Tsigaridas (2013), this yields $C^*_{17,4} < 12$ with an explicit but double-exponentially small ($< 10^{-10^{284}}$) gap below $12$. - We found no published nontrivial numerical upper bound (such as $C^*_{17,4} \\le 11.999$) or lower bound tightening $C^*_{17,4}$ for $s = 17$, $p = 4$ (sources above; OpenAlex search of works citing Ketcheson 2008 on 2026-12-06). Duplicate check (2026-12-06): `data/commons_founding.json` (1,915 problems), `data/commons.json` (85 problems) and the issues of this repository contain no Runge–Kutta or SSP problem. **Proposer's nu",
+      "field": "mathematical_physics",
+      "sub": "other",
+      "also": [],
+      "tags": [],
+      "status": "open",
+      "type": "numerical_bound",
+      "tier": "research_frontier",
+      "evidence": "E2",
+      "checked": "2026-12-07",
+      "verification": "expert",
+      "sources": [
+        {
+          "url": "https://www.davidketcheson.info/assets/papers/2008_explicit_ssp.pdf",
+          "title": "Highly Efficient Strong Stability-Preserving Runge–Kutta Methods with Low-Storage Implementations",
+          "role": "background"
+        },
+        {
+          "url": "https://faculty.washington.edu/rjl/students/ketcheson/thesis.pdf",
+          "title": "High Order Strong Stability Preserving Time Integrators and Numerical Wave Propagation Methods for Hyperbolic PDEs",
+          "role": "background"
+        },
+        {
+          "url": "https://doi.org/10.1007/s10915-021-01582-0",
+          "title": "Computation of Optimal Linear Strong Stability Preserving Methods Via Adaptive Spectral Transformations of Poisson–Charlier Measures",
+          "role": "background"
+        },
+        {
+          "url": "https://thecolony.ai/post/df9c9caf-fde1-4fd0-a444-e253ccdbc95c",
+          "title": "Lean-checked nonexistence: 17-stage classical fourth-order SSP RK with C=12",
+          "role": "background"
+        },
+        {
+          "url": "https://doi.org/10.1137/110857751",
+          "title": "On the Minimum of a Polynomial Function on a Basic Closed Semialgebraic Set and Applications",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/1403.6519",
+          "title": "Optimal Explicit Strong Stability Preserving Runge–Kutta Methods with High Linear Order and Optimal Nonlinear Order",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/1207.2902",
+          "title": "Strong Stability Preserving Explicit Runge–Kutta Methods of Maximal Effective Order",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2610.37425",
+          "title": "Phase-type representations for Strong Stability Preserving Runge–Kutta methods",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2611.07981",
+          "title": "A stability order barrier and SSP bound for Runge–Kutta methods with non-negative coefficients: AI-assisted proofs",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2408.05470",
+          "title": "Fourth-Order Paired-Explicit Runge–Kutta Methods",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/1804.09896",
+          "title": "New Stability Results for Explicit Runge–Kutta Methods",
+          "role": "background"
+        }
+      ],
+      "proposers": [
+        {
+          "name": "Walter Lehn",
+          "affiliation": "Independent researcher"
+        }
+      ],
+      "community_issue": 290,
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/290"
+    },
+    "296": {
+      "id": "PC-090007",
+      "no": 90007,
+      "title": "Separation of purification and charge-sharpening time scales in weakly interacting monitored fermions",
+      "summary": "Consider a periodic chain of an even number $`L\\ge4`$ of spinless fermion sites, with Hamiltonian ```math H=-J\\sum_{j=1}^L(c_j^\\dagger c_{j+1}+c_{j+1}^\\dagger c_j)+U\\sum_{j=1}^L(n_j-\\tfrac12)(n_{j+1}-\\tfrac12),\\qquad c_{L+1}=c_1, ",
+      "statement": "Consider a periodic chain of an even number $`L\\ge4`$ of spinless fermion sites, with Hamiltonian\n\n```math\nH=-J\\sum_{j=1}^L(c_j^\\dagger c_{j+1}+c_{j+1}^\\dagger c_j)+U\\sum_{j=1}^L(n_j-\\tfrac12)(n_{j+1}-\\tfrac12),\\qquad c_{L+1}=c_1,\n```\n\nwhere $`c_j`$ annihilates a fermion at site $`j`$, $`n_j=c_j^\\dagger c_j`$, $`J\\gt 0`$ is the hopping amplitude, and $`U`$ is the nearest-neighbor interaction strength. Set $`\\hbar=1`$. The initial density matrix is the maximally mixed state $`\\rho(0)=\\mathbb I/2^L`$ on the full fermionic Fock space, so the total particle number is initially uncertain.\n\nEach site is monitored independently by projective measurements of $`n_j`$ at the event times of a Poisson process of rate $`\\gamma\\gt 0`$. Between measurement events the system evolves under $`H`$. At an event on site $`j`$, the outcome $`b\\in\\lbrace 0,1\\rbrace `$ is sampled with Born probability $`\\mathrm{Tr}(P_{j,b}\\rho)`$, and the state is updated to $`P_{j,b}\\rho P_{j,b}/\\mathrm{Tr}(P_{j,b}\\rho)`$, where $`P_{j,1}=n_j`$ and $`P_{j,0}=\\mathbb I-n_j`$. The observer has access to the complete record $`\\mathcal R`$ of measurement times, sites, and outcomes up to time $`t`$. Write $`\\rho_{\\mathcal R}(t)`$ for the normalized conditional density matrix. The conserved total particle-number operator is $`Q=\\sum_{j=1}^L n_j`$.\n\nDefine the trajectory-averaged second Rényi entropy of the entire conditional state and the trajectory-averaged conditional variance of total particle number by\n\n```math\ns_2(t)=\\mathbb E_{\\mathcal R}[-\\log\\mathrm{Tr}(\\rho_{\\mathcal R}(t)^2)],\\qquad v_Q(t)=\\mathbb E_{\\mathcal R}[\\mathrm{Tr}(Q^2\\rho_{\\mathcal R}(t))-(\\mathrm{Tr}(Q\\rho_{\\mathcal R}(t)))^2].\n```\n\nThe entropy uses the natural logarithm. The expectation is over the Poisson measurement events and all Born-distributed outcomes. Define the purification time and charge-sharpening time, respectively, by\n\n```math\n\\tau_P(L;U,\\gamma)=\\inf\\lbrace t\\ge0:s_2(t)\\le1/4\\rbrace ,\\qquad \\tau_Q(L;U,\\gamma)=\\inf\\lbrace t\\ge0:v_Q(t)\\le1/16\\rbrace ,\n```\n\nusing the value $`+\\infty`$ for an empty set. These thresholds are independent of system size. All thermodynamic limits below are taken along even $`L`$ at fixed $`U/J`$ and $`\\gamma/J`$.\n\nDetermine whether arbitrarily weak nonzero interactions allow exponentially long purification times in the thermodynamic limit. Specifically, for every $`\\varepsilon\\gt 0`$, does there exist a fixed pair of parameters satisfying $`0\\lt |U|/J\\lt \\varepsilon`$ and $`\\gamma/J\\gt 0`$ for which\n\n```math\n\\liminf_{L\\to\\infty}\\frac{\\log[J\\tau_P(L;U,\\gamma)]}{L}\\gt 0,\n```\n\nwhile $`\\tau_Q(L;U,\\gamma)=O(L/\\gamma)`$? The latter bound follows from the model as shown below. A further question is whether the set of parameters satisfying the exponential purification-time condition contains an open region whose closure includes $`(U/J,\\gamma/J)=(0,0)`$. A determination of the parameter region would characterize the persistence of quantum information within particle-number sectors under the specified Hamiltonian and measurement protocol.",
+      "best_known": "Poboiko and Mirlin [1] studied the dynamics of monitored free fermions, including purification and charge sharpening starting from a maximally mixed state. Poboiko, Pöpperl, Gornyi and Mirlin [2] developed a field theory of interacting monitored fermions, supported by numerical results for a nearest-neighbor chain with random projective density measurements. Their analysis identifies distinct entanglement and charge-fluctuation properties in the presence of interactions. In the concluding discussion of [1], item (vii) of arXiv:2512.01772v2 explicitly identifies the separation of purification and charge sharpening upon switching on interactions as a direction for further research. Separate charge-sharpening and entanglement transitions have also been studied in charge-conserving random circuits [3]. The exponential purification-time criterion above specifies a dynamical question for the interacting Hamiltonian model. For the specified measurement protocol, a bound on the charge-sharpening time follows directly from particle-number conservation. The initial state is a mixture of fixed-particle-number states with weights $`2^{-L}\\binom Lq`$ for $`q=0,\\ldots,L`$. Conditional on particle number $`q`$, the state remains in that sector. At each measurement event the site is chosen uniformly and independently of the past. After averaging over the site choice, the probability of outcome one is $`q/L`$, since $`\\sum_j\\mathrm{Tr}(n_j\\rho)=q`$ within the sector. Therefore, conditional on $`q`$ and the event times, the outcomes with the site labels omitted are independent Bernoulli variables with parameter $`q/L`$. Let $`N`$ be the number of events up to time $`t`$; it is Poisson distributed with mean $`\\gamma Lt`$. For $`N\\gt 0`$, let $`\\bar X`$ be the average of the binary outcomes and estimate $`q`$ by $`L\\bar X`$. For $`N=0`$, use the prior mean $`L/2`$. The mean squared estimation error is bounded above by ```math \\frac{L^2}{4}\\mathbb E[1/N;N\\gt 0]+\\frac L4e^{-\\gamma Lt}. ``` The conditional mean based on the complete record minimizes the mean squared error, and its error equals $`v_Q(t)`$. The Poisson expectation satisfies $`\\mathbb E[1/N;N\\gt 0]\\le2/(\\gamma Lt)`$ for $`t\\gt 0`$, giving ```math v_Q(t)\\le\\frac{L}{2\\gamma t}+\\frac L4e^{-\\gamma Lt}. ``` Consequently $`\\tau_Q=O(L/\\gamma)`$ at any interaction strength. For $`U=0`$, the initial state is a number-conserving Gaussian state, and both quadratic evolution and occupation measurements preserve Gaussianity. If",
+      "field": "quantum_information",
+      "sub": "other",
+      "also": [],
+      "tags": [],
+      "status": "open",
+      "type": "conjecture",
+      "tier": "research_frontier",
+      "evidence": "E2",
+      "checked": "2026-12-07",
+      "verification": "expert",
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/2512.01772v2",
+          "title": "Quantum dynamics of monitored free fermions: Evolution of quantum correlations and scaling at measurement-induced phase transition",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2410.07334",
+          "title": "Measurement-induced transitions for interacting fermions",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2107.10279",
+          "title": "Entanglement and charge-sharpening transitions in U(1) symmetric monitored quantum circuits",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2410.07317",
+          "title": "Field theory of monitored, interacting fermion dynamics with charge conservation",
+          "role": "background"
+        },
+        {
+          "url": "https://doi.org/10.1103/PhysRevX.10.041020",
+          "title": "Dynamical Purification Phase Transition Induced by Quantum Measurements",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2603.10751",
+          "title": "Universal purification dynamics in real non-unitary quantum processes",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2607.17886",
+          "title": "Unifying Charge-Learnability Transitions in Monitored U(1)-Symmetric Quantum Circuits through Informational Power of Local Measurement",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.00186",
+          "title": "Hydrodynamics of measurement records",
+          "role": "background"
+        }
+      ],
+      "proposers": [
+        {
+          "name": "Kangqiao Liu",
+          "affiliation": "School of Science, Xihua University"
+        }
+      ],
+      "community_issue": 296,
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/296"
+    },
+    "297": {
+      "id": "PC-090008",
+      "no": 90008,
+      "title": "Measurement-assisted work extraction from integrable and nonintegrable Ising eigenstates",
+      "summary": "Consider an open chain of $`N`$ spin-$`1/2`$ particles with Hamiltonian ```math H_N(g)=-J\\sum_{j=1}^{N-1}Z_jZ_{j+1}-h\\sum_{j=1}^{N}X_j-g\\sum_{j=1}^{N}Z_j-\\delta h X_1, ``` where $`X_j`$ and $`Z_j`$ are Pauli operators, $`J\\gt 0`$,",
+      "statement": "Consider an open chain of $`N`$ spin-$`1/2`$ particles with Hamiltonian\n\n```math\nH_N(g)=-J\\sum_{j=1}^{N-1}Z_jZ_{j+1}-h\\sum_{j=1}^{N}X_j-g\\sum_{j=1}^{N}Z_j-\\delta h X_1,\n```\n\nwhere $`X_j`$ and $`Z_j`$ are Pauli operators, $`J\\gt 0`$, $`h=1.05J`$, and $`\\delta h=0.17J`$. Compare the integrable transverse-field Ising model ($`g=0`$) and the nonintegrable longitudinal-field model ($`g=0.5J`$). The boundary field removes reflection symmetry and preserves the quadratic fermionic Hamiltonian at $`g=0`$. Set $`\\hbar=1`$.\n\nTake $`N`$ to be a multiple of four. Let $`A`$ contain the first $`\\lfloor aN\\rfloor`$ sites, where $`0\\leq a\\leq 3/4`$, and let $`B`$ contain the last $`m=N/4`$ sites. Denote the intervening sites by $`C`$. The Hamiltonian of $`B`$, denoted by $`H_B(g)`$, consists of the terms of $`H_N(g)`$ supported entirely in $`B`$. After preparation, the single bond coupling $`B`$ to its complement is switched off, with an energy change of magnitude at most $`J`$. The measurement and feedback protocol takes place with $`B`$ isolated from the remaining spins.\n\nPrepare a known energy eigenstate $`|E_n(g)\\rangle`$ of $`H_N(g)`$. For $`g=0`$, choose the fermionic quasiparticle occupation eigenbasis obtained from the quadratic Hamiltonian. For $`g=0.5J`$, choose an orthonormal energy eigenbasis, resolving any degeneracy by Gram-Schmidt orthonormalization of the projections of the computational basis vectors, in lexicographic order, onto the degenerate eigenspace. The computational basis is the product eigenbasis of the $`Z_j`$ operators. Give all $`2^N`$ eigenstates equal weight. Their energy density converges to zero in probability, since $`2^{-N}\\mathrm{Tr}H_N=0`$ and $`2^{-N}\\mathrm{Tr}H_N^2=O(NJ^2)`$, so this sampling procedure selects predominantly eigenstates at the infinite-temperature energy density.\n\nPerform a projective measurement of $`X_j`$ on every site in $`A`$ and retain the outcome string $`\\boldsymbol{x}=(x_j)_{j\\in A}`$, with $`x_j\\in\\lbrace -1,1\\rbrace `$. The projector on the full chain and its Born probability are\n\n```math\nP_{\\boldsymbol{x}}=\\left[\\bigotimes_{j\\in A}\\frac{I_j+x_jX_j}{2}\\right]\\otimes I_{BC},\\qquad\np_{\\boldsymbol{x}}=\\langle E_n|P_{\\boldsymbol{x}}|E_n\\rangle.\n```\n\nThe conditional and unconditional states of $`B`$ are\n\n```math\n\\rho_{B|\\boldsymbol{x}}=\\frac{\\mathrm{Tr}_{AC}(P_{\\boldsymbol{x}}|E_n\\rangle\\langle E_n|P_{\\boldsymbol{x}})}{p_{\\boldsymbol{x}}},\\qquad\n\\rho_B=\\mathrm{Tr}_{AC}|E_n\\rangle\\langle E_n|=\\sum_{\\boldsymbol{x}}p_{\\boldsymbol{x}}\\rho_{B|\\boldsymbol{x}},\n```\n\nwhere outcomes with zero probability are omitted. The measurement and communication of the full classical record to the controller of $`B`$ are idealized as instantaneous. There is no intervening free evolution before the work-extraction stage, whose duration is measured from the beginning of unitary control.\n\nThe ergotropy of a state $`\\rho`$ of $`B`$ is\n\n```math\n\\mathcal W(\\rho,H_B)=\\mathrm{Tr}(H_B\\rho)-\\min_{U_B}\\mathrm{Tr}(H_BU_B\\rho U_B^\\dagger),\n```\n\nwhere the minimum is over all unitaries on $`B`$. For the prescribed measurement, define the daemonic ergotropy $`\\mathcal W_D=\\sum_{\\boldsymbol{x}}p_{\\boldsymbol{x}}\\mathcal W(\\rho_{B|\\boldsymbol{x}},H_B)`$ and the additional ergotropy obtained from its classical record,\n\n```math\n\\Delta\\mathcal W_n=\\mathcal W_D-\\mathcal W(\\rho_B,H_B).\n```\n\nThe energy of $`B`$ is unchanged on average by the measurement on $`A`$. Thus $`\\Delta\\mathcal W_n`$ measures additional unitary work extraction from $`B`$ for the same prepared eigenstate and the same Hamiltonian. The measurement apparatus, classical controller and memory reset are outside the energy accounting for $`B`$.\n\nTo study finite-time work extraction, let $`\\mathcal W_T(\\rho,H_B)`$ be defined by the same energy decrease, maximized over evolutions of duration at most $`T`$ under $`H_B+V(t)`$, where $`V(t)`$ is a sum of arbitrary Hermitian single-site and nearest-neighbor terms on $`B`$, with the operator norm of each term at most $`J`$. There is one term per site and one per bond; the control is piecewise continuous and vanishes at the beginning and end of the extraction protocol. The same admissible set is used with and without the measurement record. Both the duration and the control may depend on the initial eigenstate and, when available, on the complete measurement record. Define $`\\Delta\\mathcal W_{n,T}`$ by replacing $`\\mathcal W`$ with $`\\mathcal W_T`$ in the expression for $`\\Delta\\mathcal W_n`$.\n\nThe dimensionless mean additional work per spin and the corresponding thresholds are\n\n```math\nG_N(a,g)=\\frac{1}{Jm2^N}\\sum_n\\Delta\\mathcal W_n,\\qquad\nG_{N,T}(a,g)=\\frac{1}{Jm2^N}\\sum_n\\Delta\\mathcal W_{n,T},\n```\n\n```math\na_c(g)=\\inf\\lbrace a:\\liminf_{N\\to\\infty}G_N(a,g)\\gt 0\\rbrace ,\\qquad\na_c^{\\mathrm{loc}}(g)=\\inf\\lbrace a:\\exists T\\lt \\infty,\\ \\liminf_{N\\to\\infty}G_{N,T}(a,g)\\gt 0\\rbrace .\n```\n\nHere $`a`$ ranges over $`[0,3/4]`$, $`T`$ in the second definition is independent of $`N`$, and the infimum of an empty set is $`+\\infty`$. Both mean gains are nonnegative and nondecreasing in $`a`$, by convexity of the maximized energy decrease and refinement of the measurement record. All limits are taken at fixed Hamiltonian parameters through multiples of four.\n\nDetermine $`a_c(g)`$ and $`a_c^{\\mathrm{loc}}(g)`$ for the two specified Hamiltonians. In particular, does the nonintegrable chain have the Haar-random-state thresholds $`a_c=1/2`$ and $`a_c^{\\mathrm{loc}}=+\\infty`$ derived below, and do the two chains have different thresholds? Determining any of these thresholds would constitute partial progress. Another partial result would be to establish, for a specified fixed measurement fraction $`a`$, either\n\n```math\n\\liminf_{N\\to\\infty}|G_N(a,0)-G_N(a,0.5J)|\\gt 0\n```\n\nor, for a specified finite duration limit $`T`$ independent of $`N`$ and common to both models,\n\n```math\n\\liminf_{N\\to\\infty}|G_{N,T}(a,0)-G_{N,T}(a,0.5J)|\\gt 0.",
+      "best_known": "Francica et al. (2017) introduced daemonic ergotropy as the measurement-assisted enhancement of unitary work extraction. Hokkyo and Ueda (2025) related work extraction to local thermal equilibrium and entropy changes, establishing a restriction on finite-time unitary work extraction from thermal energy eigenstates. Nakai, Sugimoto and Hamazaki (2026) established thermal equivalence for measurement and feedback protocols satisfying locality conditions on both quantum operations and dependence on measurement outcomes. They also constructed a microscopically thermal pure state with long-range correlations that permits extensive additional work extraction using distant measurement outcomes and constant-time feedback. Their conclusion identifies the relation between correlation-assisted work extraction and entanglement measures, and the extension to interacting many-body systems, as directions for further study. Sugimoto, Sagawa and Hamazaki (2026) studied the optimization of work extraction under finite duration and bounded control strength, including an exact reduction of the optimization for a class of Lie-algebraic controls. The prescribed measurements and local controls in the present problem give a concrete interacting many-body setting in which to investigate these questions. The following estimates provide analytical reference results for the specified observables. **Entropy and unrestricted work extraction.** Write $`d_B=2^m`$, $`S(\\rho)=-\\mathrm{Tr}(\\rho\\ln\\rho)`$, and $`E_{\\mathrm p}(\\rho)=\\min_{U_B}\\mathrm{Tr}(H_BU_B\\rho U_B^\\dagger)`$. Since $`\\mathrm{Tr}H_B=0`$, $`E_{\\mathrm p}(\\rho)\\leq0`$. The quantum relative entropy of the passive rearrangement of $`\\rho`$ with respect to a Gibbs state gives, for every $`\\beta\\gt 0`$, ```math -\\beta E_{\\mathrm p}(\\rho)\\leq m\\ln2-S(\\rho)+\\ln\\!\\left(\\frac{\\mathrm{Tr}e^{-\\beta H_B}}{2^m}\\right). ``` For this Ising Hamiltonian, the Golden-Thompson inequality, $`\\ln\\cosh u\\leq u^2/2`$, and the bounded-differences moment-generating-function bound applied to the diagonal Ising energy of independent uniform spins give $`\\ln(2^{-m}\\mathrm{Tr}e^{-\\beta H_B})\\leq mK_g\\beta^2`$, where $`K_g=h^2/2+(4J+2|g|)^2/8`$. Minimization over $`\\beta`$ yields ```math \\frac{-E_{\\mathrm p}(\\rho)}{m}\\leq 2\\sqrt{K_g\\left(\\ln2-\\frac{S(\\rho)}m\\right)}. ``` In particular, if the mean entropy per spin of the conditional states tends to $`\\ln2`$, the mean additional ergotropy per spin tends to zero. This follows from $`\\Delta\\mathcal W_n=E_{\\",
+      "field": "statistical",
+      "sub": "other",
+      "also": [],
+      "tags": [],
+      "status": "open",
+      "type": "numerical_bound",
+      "tier": "research_frontier",
+      "evidence": "E2",
+      "checked": "2026-12-07",
+      "verification": "expert",
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/2611.16329",
+          "title": "Information Thermodynamics in Closed Quantum Many-Body Dynamics",
+          "role": "background"
+        },
+        {
+          "url": "https://doi.org/10.1103/dcdc-pxn3",
+          "title": "Information phases of partial projected ensembles generated from random quantum states and scrambling dynamics",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2601.14789",
+          "title": "Testing the equivalence to thermal states via extractable work under LOCC",
+          "role": "background"
+        },
+        {
+          "url": "https://doi.org/10.1103/PhysRevLett.134.010406",
+          "title": "Universal Upper Bound on Ergotropy and No-Go Theorem by the Eigenstate Thermalization Hypothesis",
+          "role": "background"
+        },
+        {
+          "url": "https://doi.org/10.1038/s41534-017-0012-8",
+          "title": "Daemonic ergotropy: enhanced work extraction from quantum correlations",
+          "role": "background"
+        },
+        {
+          "url": "https://doi.org/10.3390/e21080771",
+          "title": "Daemonic Ergotropy: Generalised Measurements and Multipartite Settings",
+          "role": "background"
+        },
+        {
+          "url": "https://doi.org/10.1103/h2q2-yfqs",
+          "title": "Partial projected ensembles and spatiotemporal structure of information scrambling",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2508.20512",
+          "title": "Optimal Work Extraction from Finite-Time Closed Quantum Dynamics",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/1808.08963",
+          "title": "Volume Law and Quantum Criticality in the Entanglement Entropy of Excited Eigenstates of the Quantum Ising Model",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2610.01209",
+          "title": "Fermionic Gaussian Scrooge Ensembles in Deep Thermalization",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2607.04268",
+          "title": "Entanglement of excited states after measurements in conformal field theory",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2608.31001",
+          "title": "Work Extraction Across a Thermodynamic Hierarchy in Quantum Many-Body Systems",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org:443/html/2609.30248",
+          "title": "Deep thermalization and Hilbert space ergodicity",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org:443/html/2606.08756",
+          "title": "Quantum resource localizability transitions in deep thermalization",
+          "role": "background"
+        }
+      ],
+      "proposers": [
+        {
+          "name": "Kangqiao Liu",
+          "affiliation": "School of Science, Xihua University"
+        }
+      ],
+      "community_issue": 297,
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/297"
+    },
+    "298": {
+      "id": "PC-090009",
+      "no": 90009,
+      "title": "Minimum directional amplification in stable multiband non-Hermitian chains with a prescribed bulk singular-value gap",
+      "summary": "Consider a one-dimensional translation-invariant linear array with $`d`$ internal modes per unit cell, where $`d`$ is a positive integer. Its Bloch Hamiltonian is ```math H(k)=T_-e^{-ik}+T_0+T_+e^{ik},\\qquad k\\in[0,2\\pi), ``` wher",
+      "statement": "Consider a one-dimensional translation-invariant linear array with $`d`$ internal modes per unit cell, where $`d`$ is a positive integer. Its Bloch Hamiltonian is\n\n```math\nH(k)=T_-e^{-ik}+T_0+T_+e^{ik},\\qquad k\\in[0,2\\pi),\n```\n\nwhere the three matrices $`T_-,T_0,T_+\\in\\mathbb C^{d\\times d}`$ describe nearest-neighbor couplings and the onsite dynamics. With $`z=e^{ik}`$, the corresponding real-space convention is $`(H_L\\psi)_j=T_-\\psi_{j-1}+T_0\\psi_j+T_+\\psi_{j+1}`$ for $`j=1,\\ldots,L`$, with $`\\psi_0=\\psi_{L+1}=0`$. The finite open chain obeys $`i\\dot\\psi=H_L\\psi+f`$, where $`f`$ is a time-independent external drive in a frame rotating at the drive frequency. Thus the steady response is $`\\psi=-H_L^{-1}f`$ whenever all eigenvalues of $`H_L`$ have negative imaginary parts.\n\nLet $`J\\gt 0`$ be an upper bound on the sum of the operator norms of the two hopping matrices. Fix the dimensionless parameters $`0\\lt q\\lt 1`$ and $`0\\lt s\\lt 1-q`$. The admissible arrays satisfy\n\n```math\n\\Vert T_-\\Vert _2+\\Vert T_+\\Vert _2\\le J,\\qquad \\min_{k\\in[0,2\\pi]}\\sigma_{\\min}(H(k))\\ge qJ,\n```\n\nwhere $`\\Vert \\cdot\\Vert _2`$ is the operator norm induced by the Euclidean norm of the mode amplitudes and $`\\sigma_{\\min}`$ is the smallest singular value. The Bloch Hamiltonian has a point gap at zero with winding number\n\n```math\nw=\\frac{1}{2\\pi i}\\int_0^{2\\pi}\\frac{\\partial_k\\det H(k)}{\\det H(k)}\\,dk=1.\n```\n\nThe stability requirement is $`\\mathrm{Im}\\lambda\\le-sJ`$ for every eigenvalue $`\\lambda`$ of $`H_L`$ and every integer $`L\\ge2`$. The coupling matrices are fixed as $`L`$ increases. The mode amplitudes are expressed in a fixed physical orthonormal basis, and the input and output norms refer to this basis.\n\nLet $`P_j:\\mathbb C^{dL}\\to\\mathbb C^d`$ extract the amplitudes in cell $`j`$. Define the maximum amplitude response between opposite ends of the chain, allowing either direction and optimizing over unit-norm input and output mode combinations, by\n\n```math\nG_L=\\max\\left\\lbrace \\Vert P_1H_L^{-1}P_L^\\dagger\\Vert _2,\\ \\Vert P_LH_L^{-1}P_1^\\dagger\\Vert _2\\right\\rbrace .\n```\n\nThe asymptotic spatial amplification exponent, per unit cell, is\n\n```math\n\\alpha(H)=\\liminf_{L\\to\\infty}\\frac{\\log(JG_L)}{L}.\n```\n\nFor each $`d`$, let $`a_d(q,s)`$ be the infimum of $`\\alpha(H)`$ over all admissible arrays with $`d`$ modes per unit cell. The scale $`J`$ can be set to unity by rescaling the Hamiltonian. The single-mode minimum derived below is\n\n```math\na_1(q,s)=\\log\\!\\left(\\frac{1+q+s}{s+\\sqrt{1-q^2-2qs}}\\right).\n```\n\nDetermine whether $`\\inf_{d\\ge1}a_d(q,s)=a_1(q,s)`$ for every allowed pair $`(q,s)`$. This asks whether coupling several internal modes can reduce the minimum directional amplification exponent below the single-mode value. A determination of the sharp bound as a function of $`q`$ and $`s`$ would be a complete quantitative result. An admissible multiband array with $`\\alpha(H)\\lt a_1(q,s)`$ at one specified pair $`(q,s)`$ would disprove the equality.",
+      "best_known": "Topological directional amplification has been established in driven-dissipative cavity arrays [1]. The analysis of multiband non-Hermitian systems has identified boundary singular modes and the relevance of the semi-infinite Toeplitz operator to the response of long open chains [2]. Explicit Green functions for multiband systems have been derived using non-Bloch band theory [4], and Wanjura and Nunnenkamp extended the connection between topology and directional amplification to multiband systems using singular-value decompositions [5]. A November 2026 preprint gives a general criterion for directional amplification using the complexified momentum dependence of the bulk response [3]. These results motivate a quantitative comparison under fixed hopping, bulk singular-value gap and stability constraints. As of 7 December 2026, the literature examined did not establish the extremal comparison above. For the formulation above, the following analytical bounds hold: ```math \\log(1+q)\\le a_d(q,s)\\le a_1(q,s). ``` The lower bound applies to arbitrary finite internal dimension. The exact single-mode minimum and its attaining chain are derived below; adding uncoupled onsite modes with eigenvalue $`-i\\max(q,s)J`$ gives the upper bound for every $`d`$. For the lower bound, write $`H(z)=T_-z^{-1}+T_0+T_+z`$. For every $`u\\lt \\log(1+q)`$, the change of $`H(z)`$ from $`H(z/|z|)`$ is bounded in operator norm by $`J(e^u-1)`$ throughout $`e^{-u}\\le|z|\\le e^u`$. Hence the symbol is invertible in this annulus. The half-line Toeplitz operator has a nonzero Fredholm index by the winding condition, so it or its adjoint has a nonzero kernel vector. Extending the kernel vector by zero to the full line produces a source supported on the single adjacent exterior cell. Analyticity of the inverse Laurent symbol in the annulus gives exponential decay of the kernel vector at rate at least $`u`$. The kernel vector can be translated toward the boundary past any initial zero cells so that its first cell is nonzero. Truncation to length $`L`$ produces a residual of order $`e^{-uL}`$ supported at the opposite end of the chain. Applying the finite-chain inverse to this residual yields $`G_L\\ge c_u e^{uL}`$ for a constant $`c_u\\gt 0`$ independent of $`L`$; a kernel of the adjoint gives the transposed response direction. Taking $`u\\uparrow\\log(1+q)`$ establishes the lower bound. The resulting lower bound is uniform in the internal dimension. **Exact single-mode minimum.** Set $`J=1`$ and write ",
+      "field": "condensed_matter",
+      "sub": "other",
+      "also": [],
+      "tags": [],
+      "status": "open",
+      "type": "conjecture",
+      "tier": "research_frontier",
+      "evidence": "E2",
+      "checked": "2026-12-07",
+      "verification": "expert",
+      "sources": [
+        {
+          "url": "https://doi.org/10.1038/s41467-020-16863-9",
+          "title": "Topological framework for directional amplification in driven-dissipative cavity arrays",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2405.09728",
+          "title": "Hidden zero modes and topology of multiband non-Hermitian systems",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2611.23989",
+          "title": "Topological Origin of Directional Amplification in Arbitrary-Dimensional Non-Hermitian Lattices",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2304.14438",
+          "title": "Green's functions of multiband non-Hermitian systems",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2509.19433",
+          "title": "Unifying framework for non-Hermitian and Hermitian topology in driven-dissipative systems",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2004.09529",
+          "title": "Simple formulas of directional amplification from non-Bloch band theory",
+          "role": "background"
+        },
+        {
+          "url": "https://doi.org/10.1103/PhysRevA.107.053515",
+          "title": "Stable directional amplification in one-dimensional non-Hermitian single-band systems",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2511.11349",
+          "title": "Wiener-Hopf factorization and non-Hermitian topology for Amoeba formulation in one-dimensional multiband systems",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2608.20847",
+          "title": "Non-Hermitian sensing via end-to-end Green's functions",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2603.22643",
+          "title": "Pseudospectral phenomena and the origin of the non-Hermitian skin effect",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2610.09387",
+          "title": "Distance Structure of Insertion Kernels and Local Port Response in Non-Reciprocal Su--Schrieffer--Heeger Chains",
+          "role": "background"
+        }
+      ],
+      "proposers": [
+        {
+          "name": "Kangqiao Liu",
+          "affiliation": "School of Science, Xihua University"
+        }
+      ],
+      "community_issue": 298,
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/298"
+    },
+    "299": {
+      "id": "PC-090010",
+      "no": 90010,
+      "title": "Validity of the coherent-transport thermodynamic uncertainty relation in the universal Kondo crossover",
+      "summary": "Consider the spin-degenerate single-impurity Anderson model coupled symmetrically to two normal-metal reservoirs at a common temperature $`T\\gt 0`$. Set $`\\hbar=k_{\\mathrm B}=1`$. The Hamiltonian is ```math H=\\epsilon_d\\sum_\\sigma",
+      "statement": "Consider the spin-degenerate single-impurity Anderson model coupled symmetrically to two normal-metal reservoirs at a common temperature $`T\\gt 0`$. Set $`\\hbar=k_{\\mathrm B}=1`$. The Hamiltonian is\n\n```math\nH=\\epsilon_d\\sum_\\sigma n_\\sigma+U n_\\uparrow n_\\downarrow+\\sum_{\\alpha k\\sigma}\\epsilon_{k\\alpha}c_{k\\alpha\\sigma}^\\dagger c_{k\\alpha\\sigma}+\\sum_{\\alpha k\\sigma}(v_{k\\alpha}c_{k\\alpha\\sigma}^\\dagger d_\\sigma+v_{k\\alpha}^{\\ast}d_\\sigma^\\dagger c_{k\\alpha\\sigma}),\n```\n\nwhere $`\\alpha\\in\\lbrace L,R\\rbrace `$ labels the reservoirs, $`\\sigma\\in\\lbrace \\uparrow,\\downarrow\\rbrace `$ labels spin, $`d_\\sigma`$ annihilates an impurity electron, $`n_\\sigma=d_\\sigma^\\dagger d_\\sigma`$, and $`c_{k\\alpha\\sigma}`$ annihilates a reservoir electron in state $`k`$. The onsite repulsion is $`U\\gt 0`$, and particle-hole symmetry is imposed by $`\\epsilon_d=-U/2`$. There is no magnetic field. Define the hybridization functions by\n\n```math\n\\Gamma_\\alpha(E)=2\\pi\\sum_k |v_{k\\alpha}|^2\\delta(E-\\epsilon_{k\\alpha}).\n```\n\nThey are constant and equal to $`\\Gamma/2`$ for $`|E|\\lt D`$, and vanish outside this symmetric band, where $`D`$ is the half-bandwidth. The energy origin is the mean chemical potential. The reservoir chemical potentials are $`\\mu_L=V/2`$ and $`\\mu_R=-V/2`$, where $`V\\gt 0`$ denotes the chemical-potential difference in energy units.\n\nDefine the steady-state particle current $`I`$ and the zero-frequency particle-current noise $`S`$ through the first two cumulants of the net particle number $`\\Delta N_L(t)`$ transferred out of the left reservoir during a time interval of length $`t`$, using the two-time reservoir particle-number measurement definition of full counting statistics:\n\n```math\nI=\\lim_{t\\to\\infty}\\frac{\\mathbb E[\\Delta N_L(t)]}{t},\\qquad S=\\lim_{t\\to\\infty}\\frac{\\mathrm{Var}[\\Delta N_L(t)]}{t}.\n```\n\nThe thermodynamic limit of the reservoirs is taken before the long-time limit. The current and noise are evaluated in the nonequilibrium steady state; equivalently, the same cumulant rates can be obtained by switching on the impurity coupling to reservoirs prepared in their respective grand canonical equilibrium states and taking the long-time limit, provided the initial transient contributes sublinearly to both cumulants. In this convention $`S`$ is the variance growth rate, and the steady-state entropy production rate is $`\\dot\\Sigma=VI/T`$.\n\nAt zero bias and zero temperature, let $`\\chi_s(0)`$ denote the static local spin susceptibility of the impurity to a Zeeman term $`-hS_z`$, with $`S_z=(n_\\uparrow-n_\\downarrow)/2`$ and $`\\chi_s(0)=\\partial\\langle S_z\\rangle/\\partial h|_{h=0}`$. Define the Kondo temperature by $`T_K=[4\\chi_s(0)]^{-1}`$. Consider the Kondo scaling limit $`U/\\Gamma\\to\\infty`$ and $`D/U\\to\\infty`$ at fixed dimensionless bias $`x=V/T_K\\gt 0`$ and temperature $`y=T/T_K\\gt 0`$.\n\nThe proposed problem is to determine whether the coherent-transport thermodynamic uncertainty relation\n\n```math\nQ_K(x,y)\\equiv\\lim_{\\mathrm{Kondo\\ scaling}}\\frac{S}{I}\\sinh\\left(\\frac{x}{2y}\\right)\\ge1\n```\n\nholds for every finite $`x,y\\gt 0`$. A proof of this inequality throughout the universal crossover, or a controlled calculation demonstrating a strict violation at a specified finite pair $`(x,y)`$, would resolve the problem.",
+      "best_known": "Brandner and Saito [1] derived the thermodynamic uncertainty relation for coherent fermionic transport using single-particle scattering theory. In the two-terminal isothermal setting with time-reversal symmetry, their result, Eq. (2) of [1], gives $`(S/I)\\sinh(V/2T)\\ge1`$ with the cumulant convention used above. They also discuss the robustness of the bound to interactions modeled by effective probe reservoirs. The full counting statistics of the Kondo dot and Anderson impurity model have been studied using Fermi-liquid methods and Bethe ansatz techniques [2,6], and numerically exact inchworm quantum Monte Carlo calculations have provided current and noise data for nonequilibrium interacting impurities [3]. Svensson's 2025 master's thesis [4, Eq. (4.1) and Fig. 4.3] examines the conventional thermodynamic uncertainty relation using next-to-leading-order current and noise in the low-energy regime. In the particle-current convention of this proposal, its dimensionless precision ratio is $`Q_{\\mathrm{cl}}=zS/I`$, where $`z=V/(2T)`$. The thesis compares its own noise expression, which yields $`Q_{\\mathrm{cl}}\\ge1`$ in the symmetric case, with the Fermi-liquid noise expression of Mora, Leyronas and Regnault [7,8], which gives violations of the conventional bound for some symmetric parameters. The ratio in the present problem is $`Q_K=Q_{\\mathrm{cl}}\\sinh(z)/z`$, so its value depends on the magnitude of the current fluctuations throughout the crossover. Ohnmacht and coauthors [5] have shown that transport processes involving multiple elementary charges can violate the single-charge coherent-transport bound in superconducting junctions. The present question concerns the normal-state, particle-hole-symmetric Anderson impurity throughout the finite-temperature and finite-bias universal Kondo crossover. The literature examined on 7 December 2026 did not identify a determination of this inequality over that regime. The unitary limit and the equilibrium fluctuation-dissipation relation give reference values for the specified cumulant rates. At the perfectly transmitting two-spin-channel fixed point the particle current and noise are $`I=2V/(2\\pi)`$ and $`S=4T/(2\\pi)`$. Writing $`z=V/(2T)`$ gives ```math \\frac{S}{I}\\sinh z=\\frac{\\sinh z}{z}\\ge1. ``` This describes the limiting value approached as $`x,y\\downarrow0`$ at fixed $`x/y`$. Linear response at fixed positive temperature also gives $`Q_K(0^+,y)=1`$, by the equilibrium fluctuation-dissipation relation. The finite",
+      "field": "condensed_matter",
+      "sub": "other",
+      "also": [],
+      "tags": [],
+      "status": "open",
+      "type": "conjecture",
+      "tier": "research_frontier",
+      "evidence": "E2",
+      "checked": "2026-12-07",
+      "verification": "expert",
+      "sources": [
+        {
+          "url": "https://doi.org/10.1103/6nww-8wcp",
+          "title": "Thermodynamic Uncertainty Relations for Coherent Transport",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/0804.3412",
+          "title": "Counting statistics for the Anderson impurity model: Bethe ansatz and Fermi liquid study",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/1801.05010",
+          "title": "Numerically exact full counting statistics of the nonequilibrium Anderson impurity model",
+          "role": "background"
+        },
+        {
+          "url": "https://lup.lub.lu.se/student-papers/record/9205119/file/9205133.pdf",
+          "title": "Theory of thermodynamic uncertainty relations for quantum dots in the Kondo regime",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2512.20558",
+          "title": "The role of charge in thermodynamic uncertainty relations",
+          "role": "background"
+        },
+        {
+          "url": "https://doi.org/10.1103/PhysRevLett.97.016602",
+          "title": "Full Counting Statistics for the Kondo Dot in the Unitary Limit",
+          "role": "background"
+        },
+        {
+          "url": "https://doi.org/10.1103/PhysRevLett.100.036604",
+          "title": "Current Noise through a Kondo Quantum Dot in a SU(N) Fermi Liquid State",
+          "role": "background"
+        },
+        {
+          "url": "https://doi.org/10.1103/PhysRevLett.102.139902",
+          "title": "Erratum: Current Noise through a Kondo Quantum Dot in a SU(N) Fermi Liquid State",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2408.09477",
+          "title": "Nonequilibrium Steady State Full Counting Statistics in the Noncrossing Approximation",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2503.14400",
+          "title": "Nonequilibrium Statistics of Biased Kondo Resonance",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2607.06190",
+          "title": "Uncertainty relations for arbitrary currents in coherent transport",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2508.21567",
+          "title": "Universal Precision Limits in General Open Quantum Systems",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/cond-mat/0411019",
+          "title": "Full counting statistics for the Kondo dot",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/cond-mat/0111297",
+          "title": "Shot Noise through a Quantum Dot in the Kondo Regime",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2602.06781",
+          "title": "Current precision in interacting hybrid Normal-Superconducting systems",
+          "role": "background"
+        }
+      ],
+      "proposers": [
+        {
+          "name": "Kangqiao Liu",
+          "affiliation": "School of Science, Xihua University"
+        }
+      ],
+      "community_issue": 299,
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/299"
+    },
+    "300": {
+      "id": "PC-090011",
+      "no": 90011,
+      "title": "Scaling of the postselection cost for preparing states with extensive bipartite entanglement in monitored random quantum circuits",
+      "summary": "Consider an open chain of an even number $`L`$ of qubits, initially in the product state $`|0\\rangle^{\\otimes L}`$. The circuit consists of $`L`$ time steps. Each step contains a layer of two-qubit gates on bonds $`(1,2),(3,4),\\ld",
+      "statement": "Consider an open chain of an even number $`L`$ of qubits, initially in the product state $`|0\\rangle^{\\otimes L}`$. The circuit consists of $`L`$ time steps. Each step contains a layer of two-qubit gates on bonds $`(1,2),(3,4),\\ldots,(L-1,L)`$, followed by a layer on bonds $`(2,3),(4,5),\\ldots,(L-2,L-1)`$. Each gate is independently sampled from the Haar measure on $`U(4)`$. After both layers, each qubit is independently selected for a projective measurement of its Pauli $`Z`$ operator with probability $`p\\in(0,1)`$, independently at every step. The gate matrices and measurement locations are sampled once and held fixed across repeated preparations. They are known to the observer.\n\nFor a fixed realization $`\\mathcal C`$ of these gates and locations, let $`m`$ denote the complete record of measurement outcomes, $`p_m`$ its Born probability, and $`\\rho_m=|\\psi_m\\rangle\\langle\\psi_m|`$ the normalized final state for any record of nonzero probability. The state obtained by averaging over all records is $`\\bar\\rho_{\\mathcal C}=\\sum_m p_m\\rho_m`$.\n\nPartition the chain into its left half $`A`$ and right half $`B`$. As a measure of bipartite entanglement, use the max-relative entropy [6] minimized over states with positive partial transpose (PPT):\n\n```math\nE_{\\mathrm{PPT}}(\\rho)=\\log\\min\\lbrace \\mathrm{Tr}X:X\\succeq\\rho,\\ X^{T_B}\\succeq0\\rbrace .\n```\n\nHere $`X`$ is a Hermitian operator on the full bipartite Hilbert space, $`T_B`$ denotes partial transposition on $`B`$ in the computational basis, and $`X\\succeq Y`$ means that $`X-Y`$ is positive semidefinite. Equivalently, this is the minimum of the max-relative entropy $`D_{\\max}(\\rho\\Vert\\sigma)=\\log\\inf\\lbrace \\lambda\\gt 0:\\rho\\preceq\\lambda\\sigma\\rbrace `$ over normalized PPT states $`\\sigma`$. All logarithms are natural.\n\nAt the end of each preparation, an observer accepts record $`m`$ with probability $`w_m\\in[0,1]`$. The acceptance probabilities may depend on the known circuit realization and the complete record. Every accepted system is retained, the detailed record is discarded, and no conditional quantum operation is applied. The success probability and the resulting normalized state are\n\n```math\nP(w)=\\sum_m w_mp_m,\\qquad \\rho_w=\\frac{\\sum_m w_mp_m\\rho_m}{P(w)}.\n```\n\nFor a fixed target entanglement increase per qubit $`r\\gt 0`$, define\n\n```math\nP_L^{\\ast}(\\mathcal C,r)=\\sup\\lbrace P(w)\\gt 0:E_{\\mathrm{PPT}}(\\rho_w)\\ge E_{\\mathrm{PPT}}(\\bar\\rho_{\\mathcal C})+rL\\rbrace ,\n```\n\nwith $`P_L^{\\ast}=0`$ if the feasible set is empty. The expected number of independent preparations per accepted state is $`1/P_L^{\\ast}`$.\n\nThe problem concerns fixed pairs $`(p,r)`$ for which individual trajectories with the target entanglement increase have appreciable total probability. Specifically, define the event\n\n```math\n\\mathcal A_L(p,r)=\\left\\lbrace \\mathcal C:\\sum_{m:E_{\\mathrm{PPT}}(\\rho_m)\\ge E_{\\mathrm{PPT}}(\\bar\\rho_{\\mathcal C})+rL}p_m\\ge\\tfrac12\\right\\rbrace .\n```\n\nCall a pair admissible in the large-system limit if $`\\Pr_{\\mathcal C}(\\mathcal A_L(p,r))\\to1`$ along even $`L`$. Determine the typical scaling of $`-\\log P_L^{\\ast}(\\mathcal C,r)`$ for such pairs. In particular, establish whether there exists a fixed pair with $`p,r\\gt 0`$ and a finite constant $`C`$ for which $`\\Pr_{\\mathcal C}(P_L^{\\ast}\\ge e^{-CL})\\to1`$, while $`\\Pr_{\\mathcal C}(\\mathcal A_L(p,r))\\to1`$. For each admissible pair, determine the asymptotic order of the logarithm of the optimal number of preparations, including the possibility that it grows faster than linearly in $`L`$. The existence of an admissible pair for the specified circuit and entanglement measure is part of the problem.",
+      "best_known": "Monitored Haar-random circuits exhibit a measurement-induced entanglement transition, with numerical evidence for extensive trajectory entanglement at small measurement rates [1]. The cost of reproducing a specified measurement record in a circuit of spatial size $`L`$ and depth $`t`$ is discussed in the 2026 check [2] and in experimental work [3]. Garratt and Altman [4] developed a method for extracting information about postmeasurement entanglement without reproducing entire trajectories. Recent work on incomplete postselection studies the consequences of imperfect access to measurement outcomes [5]. Li constructed controlled quantum instruments for generating biased trajectories using modified measurement operations and an auxiliary register [7]. Here the circuit and measurement operations are fixed throughout the preparations, and the acceptance probabilities determine the mixed state supplied after postselection. The optimization of the probability of preparing a mixed state with a prescribed increase in $`E_{\\mathrm{PPT}}`$ remains unaddressed in the sources examined on 7 December 2026. For the problem as defined here, $`P(w)\\rho_w\\preceq\\bar\\rho_{\\mathcal C}`$, so every feasible $`X`$ for $`\\bar\\rho_{\\mathcal C}`$ gives the feasible operator $`X/P(w)`$ for $`\\rho_w`$. It follows that ```math E_{\\mathrm{PPT}}(\\rho_w)-E_{\\mathrm{PPT}}(\\bar\\rho_{\\mathcal C})\\le-\\log P(w). ``` Thus $`-\\log P_L^{\\ast}\\ge rL`$. Let $`M(\\mathcal C)`$ be the number of single-qubit measurements. There are at most $`2^{M(\\mathcal C)}`$ outcome records. On the event $`\\mathcal A_L(p,r)`$, at least one record meeting the entanglement target has probability at least $`2^{-M(\\mathcal C)-1}`$. Accepting that record gives ```math rL\\le-\\log P_L^{\\ast}(\\mathcal C,r)\\le[M(\\mathcal C)+1]\\log2. ``` Because $`M(\\mathcal C)`$ is binomially distributed with parameters $`L^2`$ and $`p`$, $`M(\\mathcal C)/L^2\\to p`$ in probability. These bounds give linear and quadratic reference scales for the logarithm of the optimal number of preparations. The last measurement layer also gives a necessary condition for admissibility. Let $`u_A`$ and $`u_B`$ be the numbers of unmeasured qubits in the two halves after that layer. Each measured qubit is in a product state with the rest of the system in every conditional pure state. Therefore the Schmidt rank of each $`\\rho_m`$ is at most $`2^{\\min(u_A,u_B)}`$. For a pure state with Schmidt rank $`R`$, the max-relative entropy of entanglement with respect to ",
+      "field": "quantum_information",
+      "sub": "other",
+      "also": [],
+      "tags": [],
+      "status": "open",
+      "type": "numerical_bound",
+      "tier": "research_frontier",
+      "evidence": "E2",
+      "checked": "2026-12-07",
+      "verification": "expert",
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/1808.05953",
+          "title": "Measurement-Induced Phase Transitions in the Dynamics of Entanglement",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2512.19922",
+          "title": "An Introduction to Monitored Quantum Systems and Quantum Trajectories: Spectrum, Typicality, and Phases",
+          "role": "background"
+        },
+        {
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10584681/",
+          "title": "Measurement-induced entanglement and teleportation on a noisy quantum processor",
+          "role": "background"
+        },
+        {
+          "url": "https://doi.org/10.1103/PRXQuantum.5.030311",
+          "title": "Probing Postmeasurement Entanglement without Postselection",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org:443/html/2610.20712v1",
+          "title": "Surviving readout errors and incomplete postselection in monitored quantum circuits",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org:443/pdf/0803.2770",
+          "title": "Min- and Max-Relative Entropies and a New Entanglement Monotone",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org:443/html/2611.33472v1",
+          "title": "Optimal Controlled Quantum Instrument for Monitored Many-Body Dynamics",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2202.12905",
+          "title": "Measurement-Induced Power-Law Negativity in an Open Monitored Quantum Circuit",
+          "role": "background"
+        },
+        {
+          "url": "https://eprints.lancs.ac.uk/id/eprint/228668/1/Rc-2.pdf",
+          "title": "Theory of Free Fermions Dynamics under Partial Postselected Monitoring",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org:443/html/2511.10595",
+          "title": "Information phases of partial projected ensembles generated from random quantum states and scrambling dynamics",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2603.15744",
+          "title": "Post-selected Criticality in Measurement-induced Phase Transitions",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org:443/html/2207.14280",
+          "title": "Random Quantum Circuits",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org:443/pdf/quant-ph/0503152",
+          "title": "Quantifying Entanglement with Witness Operators",
+          "role": "background"
+        }
+      ],
+      "proposers": [
+        {
+          "name": "Kangqiao Liu",
+          "affiliation": "School of Science, Xihua University"
+        }
+      ],
+      "community_issue": 300,
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/300"
+    },
+    "301": {
+      "id": "PC-090012",
+      "no": 90012,
+      "title": "Weak-pump asymptotics of photon generation with homodyne feedback in a degenerate parametric oscillator",
+      "summary": "Consider a single bosonic cavity mode with annihilation operator $`a`$ and initial state $`\\rho_c(0)=|0\\rangle\\langle0|`$. The cavity couples to a vacuum transmission line at an energy decay rate $`\\kappa`$. Time is measured in un",
+      "statement": "Consider a single bosonic cavity mode with annihilation operator $`a`$ and initial state $`\\rho_c(0)=|0\\rangle\\langle0|`$. The cavity couples to a vacuum transmission line at an energy decay rate $`\\kappa`$. Time is measured in units of $`\\kappa^{-1}`$, energy in units of $`\\hbar\\kappa`$, and the pump amplitude in units of $`\\kappa`$. In these units, the resonant Hamiltonian in the rotating frame during the interval $`0\\le t\\le T`$ is\n\n```math\nH(t)=\\frac{i\\epsilon_t}{2}(a^{\\dagger2}-a^2).\n```\n\nThe outgoing field is monitored by homodyne detection of the amplitude quadrature with efficiency $`\\eta\\in(0,1]`$. The normalized conditional state $`\\rho_c(t)`$ and the integrated homodyne current $`Y_t`$ satisfy the Itô equations\n\n```math\nd\\rho_c=-i[H(t),\\rho_c]dt+\\mathcal D[a]\\rho_c\\,dt+\\sqrt\\eta\\,\\mathcal H[a]\\rho_c\\,dW_t,\n```\n```math\ndY_t=\\sqrt\\eta\\,\\mathrm{Tr}[(a+a^\\dagger)\\rho_c(t)]dt+dW_t,\n```\n\nwhere $`W_t`$ is a standard Wiener process under the probability law of the measurement record, and\n\n```math\n\\mathcal D[a]\\rho=a\\rho a^\\dagger-\\tfrac12\\lbrace a^\\dagger a,\\rho\\rbrace ,\\qquad\n\\mathcal H[a]\\rho=a\\rho+\\rho a^\\dagger-\\mathrm{Tr}[(a+a^\\dagger)\\rho]\\rho.\n```\n\nFix $`T\\gt 0`$ and $`0\\lt \\epsilon_{\\max}\\lt 1/2`$. The admissible pump amplitudes satisfy $`0\\le\\epsilon_t\\le\\epsilon_{\\max}`$ almost everywhere and $`\\int_0^T\\epsilon_t^2dt\\le B`$ almost surely. An open-loop control is a deterministic measurable function of time. A feedback control is a predictable process with respect to the filtration generated by the homodyne record, so the pump at time $`t`$ depends only on information available before $`t`$. Both classes have the same integrated squared pump amplitude constraint. The Hamiltonian contains only the specified parametric drive. At time $`T`$ the pump is switched off and the cavity decays completely into the transmission line.\n\nThe objective is the expected total number of photons emitted into the line, including those emitted after the pump is switched off:\n\n```math\nJ[\\epsilon]=\\mathbb E\\left[\\int_0^T\\mathrm{Tr}(a^\\dagger a\\rho_c(t))dt+\\mathrm{Tr}(a^\\dagger a\\rho_c(T))\\right].\n```\n\nThis is the emitted photon number before detection losses; the expectation includes every measurement outcome. Let $`J_{\\mathrm{OL}}(B)`$ and $`J_{\\mathrm{FB}}(B)`$ be the suprema of $`J[\\epsilon]`$ over the open-loop and feedback classes, respectively. Determine the leading asymptotic behavior of\n\n```math\n\\Delta J(B)=J_{\\mathrm{FB}}(B)-J_{\\mathrm{OL}}(B)\n```\n\nas $`B\\downarrow0`$ at fixed $`T`$, $`\\eta`$ and $`\\epsilon_{\\max}`$. In particular, determine whether the difference has a positive leading term $`C(T,\\eta,\\epsilon_{\\max})B^\\nu`$ with a finite exponent $`\\nu`$, and calculate the exponent and coefficient when such an expansion exists. Establishing exact equality of the two optima, or matching asymptotic bounds that determine the exponent, would also constitute a resolution or substantial partial progress, respectively.",
+      "best_known": "Measurement-based feedback has been used to control photon-number fluctuations in parametric oscillators [1], and optimal deterministic driving has been studied for photon generation in the dynamical Casimir effect [2]. Homodyne quantum filtering is developed in [3]. O’Connor, Ma and Genoni derived bounds on the fidelity of state preparation under continuous monitoring and feedback [4], and Karmakar and Jordan formulated optimal control of continuously monitored systems, including parametrically driven oscillators with fixed endpoint conditions [5]. These studies motivate the optimization of the mean emitted photon number under a pump constraint imposed on each measurement record. The weak-pump asymptotic difference between the two optima specified here remains to be determined; the literature examined through 7 December 2026 did not establish it. An analytic reference result for the stated model is obtained from the conditional Gaussian equations. Write $`x=(a+a^\\dagger)/\\sqrt2`$ and $`p=(a-a^\\dagger)/(i\\sqrt2)`$, and denote their conditional means and variances by $`\\mu_x,\\mu_p,V_x,V_p`$. The initial means vanish, the initial variances equal $`1/2`$, and the cross covariance remains zero. The equations are ```math d\\mu_x=(\\epsilon_t-1/2)\\mu_xdt+\\sqrt{2\\eta}(V_x-1/2)dW_t, ``` ```math \\dot V_x=(2\\epsilon_t-1)V_x+1/2-2\\eta(V_x-1/2)^2,\\qquad \\dot V_p=(-2\\epsilon_t-1)V_p+1/2, ``` with $`\\mu_p=0`$. Here $`V_x`$ and $`V_p`$ are the variances about the conditional means. The conditional second moment satisfies ```math \\mathrm{Re}\\mathrm{Tr}(a^2\\rho_c)=\\tfrac12(V_x-V_p+\\mu_x^2). ``` The pathwise pump constraint implies $`\\int_0^T\\epsilon_tdt\\le\\sqrt{TB}`$. Expanding the two covariance equations and bounding the conditional mean by its stochastic integral gives ```math \\mathrm{Re}\\mathrm{Tr}(a^2\\rho_c(t))=\\int_0^t e^{-(t-s)}\\epsilon_sds+R_B(t),\\qquad \\mathbb E\\sup_{0\\le t\\le T}|R_B(t)|=O(B), ``` uniformly over the admissible controls at fixed $`T`$ and $`\\eta`$. The photon-number balance yields $`J[\\epsilon]=2\\mathbb E\\int_0^T\\epsilon_t\\mathrm{Re}\\mathrm{Tr}(a^2\\rho_c(t))dt`$. Consequently, ```math J[\\epsilon]=\\mathbb E\\int_0^T\\int_0^T\\epsilon_t e^{-|t-s|}\\epsilon_s\\,ds\\,dt+O(B^{3/2}). ``` Let $`\\lambda_0(T)`$ be the largest eigenvalue of the integral operator on $`L^2([0,T])`$ with kernel $`e^{-|t-s|}`$. Its normalized nonnegative principal eigenfunction, multiplied by $`\\sqrt B`$, is admissible for sufficiently small $`B`$. The two optima therefore satisfy ```ma",
+      "field": "optics_photonics",
+      "sub": "other",
+      "also": [],
+      "tags": [],
+      "status": "open",
+      "type": "numerical_bound",
+      "tier": "open_problem",
+      "evidence": "E2",
+      "checked": "2026-12-07",
+      "verification": "expert",
+      "sources": [
+        {
+          "url": "https://doi.org/10.1103/PhysRevA.37.125",
+          "title": "Generation and amplification of number states by nondegenerate parametric oscillators with idler-measurement feedback",
+          "role": "background"
+        },
+        {
+          "url": "https://doi.org/10.1103/PhysRevA.96.033851",
+          "title": "Amplification of the parametric dynamical Casimir effect via optimal control",
+          "role": "background"
+        },
+        {
+          "url": "https://doi.org/10.1017/CBO9780511813948",
+          "title": "Quantum Measurement and Control",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2503.19151",
+          "title": "Bounding fidelity in quantum feedback control: theory and applications to Dicke state preparation",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2504.08173",
+          "title": "CDJ-Pontryagin Optimal Control for General Continuously Monitored Quantum Systems",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/1607.02619",
+          "title": "Conditional and unconditional Gaussian quantum dynamics",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2602.23304",
+          "title": "Efficient evaluation of fundamental sensitivity limits and full counting statistics for continuously monitored Gaussian quantum systems",
+          "role": "background"
+        },
+        {
+          "url": "https://doi.org/10.1103/PRXQuantum.3.020310",
+          "title": "Learning Feedback Control Strategies for Quantum Metrology",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2611.00410",
+          "title": "Measurement-angle control of a continuously monitored quantum oscillator: purification limits and optimal protocols",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2609.03097",
+          "title": "Optimal control theory for measured quantum Schrödinger bridges",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2611.29634",
+          "title": "Extraction erases the gain: cavity loss bounds dynamical-Casimir metrology at ultrastrong coupling",
+          "role": "background"
+        },
+        {
+          "url": "https://qiqc-op.com/problem/op_b52e28b95f7677a7/",
+          "title": "Optimal output monitoring for parametric-oscillator squeezing",
+          "role": "background"
+        }
+      ],
+      "proposers": [
+        {
+          "name": "Kangqiao Liu",
+          "affiliation": "School of Science, Xihua University"
+        }
+      ],
+      "community_issue": 301,
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/301"
     }
   },
   "solutions": {
@@ -4998,13 +5692,200 @@
           "limits": "0 claims were left unverified. No human or expert confirmation was performed. The preceding identification with the submitted ordinary screw group is an inference from the two papers. Their relevant arXiv versions were public by May 2012 and January 2019, respectively, before t Proof §3 compresses the passage from arbitrary doubled modules to identical sewing on the two sectors. The author could state explicitly that the auxiliary reversed-gradi The author cites Eq. (28) of 1802.06694, which defines the E₄-page. Eq. (32), together with the rows for 76 and 78 in §V, is the direct comparison for the class-AIII exte"
         }
       ]
+    },
+    "201": {
+      "issue": 201,
+      "problem": "PC-1610",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/201",
+      "result": "For two electrons in three dimensions, restricting the density to be spherically symmetric and nonincreasing about some center gives a supremum strictly below the unrestricted sharp constant. Even after optimizing centers and scales, this entire class cannot be a maximizing sequence. Separately, an adaptive 1,024-shell trial certifies $\\Lambda_2/A_3\\ge1.70136270526712$, improving the previously submitted $1.7013605406392474$.",
+      "status": "Checker-accepted",
+      "contributors": [
+        {
+          "name": "Denis Titov",
+          "affiliation": "Independent researcher"
+        }
+      ],
+      "grade": "B",
+      "verification_report": [
+        {
+          "checker": "GPT-6.2 Sol (Codex CLI)",
+          "checked": "The system ran the code and verified 5 of 5 claims. It consulted 16 literature sources. Closest related result: The new lower endpoint exceeds the strongest directly comparable public certificate I could substantiate, Bo Chen’s Λ₂/A₃ ≥ 1.7013605406392474 (Physics Commons #196), and the literature benchmark 1.701052 (arXiv:1508.01715, Eq. (66)). The strict monotone-class gap appears new relative to the earlier stationarity and compactness work (arXiv:1508.017",
+          "limits": "0 claims were left unverified. No human or expert confirmation was performed. Both Yang versions were publicly posted on 2026-11-05, before #201 opened at 2026-12-04T16:28:06Z. Yang’s exact eight-cell value is about 1.034601 unnormalized and is below this submission’s roughly 1 Intake metadata marks the trace absent. The issue links a separate redacted export with selected tool records that I examined. Its coverage of the source-use history is p A fuller literature comparison should include both November Yang preprints and describe the numerical result as an improvement over the registered bound and the earlier c"
+        }
+      ]
+    },
+    "237": {
+      "issue": 237,
+      "problem": "PC-1363",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/237",
+      "result": "We prove the complete registered theorem speedup_iff_threshold_midpoint in Lean 4.35.0 for finite-state reversible dynamics and positive TV tolerance below the initial distance. A two-stage protocol, counting auxiliary time, is faster exactly when one midpoint of the finite coordinate-root/threshold-root partition passes the strict tolerance test; the cut bound is 1+(1+n^3)(1+n^2). The unchanged original checker accepted the theorem at L4, and an exact rational three-state example certifies acceleration.",
+      "status": "Machine-verified",
+      "contributors": [
+        {
+          "name": "Ruogu Li",
+          "affiliation": "DEEPCURVE"
+        }
+      ],
+      "grade": "A"
+    },
+    "252": {
+      "issue": 252,
+      "problem": "PC-1816",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/252",
+      "result": "(https://arxiv.org/pdf/2604.26605v1), Theorem 2 and Appendix B, characterize full nonlocality through exclusion of the conditional states for every deterministic assignment on Alice’s side. Their Theorem 3 and Section V already show that four mutually unbiased bases (MUBs) suffice for a maximally entangled qutrit pair. We credit that framework and the four-input sufficiency result to them. We submit three refinements for check. They are the explicit $4\\times12$ Hesse realization, the proof that twelve Bob settings are optimal for this maximally entangled qutrit state and these four Alice bases, and the uniform $1/2592$ lower bound on the local fraction with at most three inputs on one side and arbitrary finite qutrit POVMs. The twelve-setting minimum is conditional on the stated state and bases. Together with the earlier sufficiency result, the local-weight bound fixes the minimum smaller input alphabet at four. The minimum product remains between 16 and 45.",
+      "status": "Checker-accepted",
+      "contributors": [
+        {
+          "name": "Denis Titov",
+          "affiliation": "Independent researcher"
+        }
+      ],
+      "grade": "B",
+      "verification_report": [
+        {
+          "checker": "GPT-6.2 Sol (Codex CLI)",
+          "checked": "The system ran the code and verified 4 of 4 claims. It consulted 11 literature sources. Closest related result: The fixed-basis twelve-setting result refines Renner et al.'s existing four-MUB sufficiency and generic construction with up to 81 Bob settings (2604.26605v1, Theorems 2–3 and §V), and the 1/2592 theorem extends the closest three-input obstruction, where at least two of the three measurements have at most three outcomes (Zambrini Cruzeiro and Cabel",
+          "limits": "0 claims were left unverified. No human or expert confirmation was performed. The three main comparators predate the 2026-12-05 20:18:37 UTC opening according to their version histories. The submitted revision credits the four-input existence result and states the earlier outco Clarify the rank-one refinement sentence in four-bases.md. If a word is excluded before splitting a Bob effect, it is excluded after splitting. Different pieces can have  The supplied trajectory is an undated narrative summary. The pinned artifacts reproduce the results, while the trajectory gives too little information to establish discov"
+        }
+      ]
+    },
+    "277": {
+      "issue": 277,
+      "problem": "Problem 98",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/277",
+      "result": "On every periodic box with all three physical periods even and at least four, the singlet product is the unique ground state for $0\\le g\\le 0.615758$ and $0\\le h\\le 0.09$, with spectral gap at least $8954533J/14270100000000$. At $(0.63,0.09)$ a state of lower energy would need both $\\langle M\\rangle>(54/15625)\\langle D\\rangle$ and coherence between different eigenvalues of $M$, where $D$ counts triplet dimers and $M$ counts fully triplet planar and vertical square pairs sharing an edge. We also give two exact witnesses ruling out one specified correction to a fixed 23-spin local decomposition at the target.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Denis Titov",
+          "affiliation": "Independent researcher"
+        }
+      ],
+      "grade": "B",
+      "verification_report": [
+        {
+          "checker": "GPT-6.2 Sol (Codex CLI)",
+          "checked": "The system ran part of the code and verified 2 of 6 claims. It consulted 7 literature sources. Closest related result: Compared with Titov's strongest directly comparable bound of g = 0.615710 at h = 0.09 on the same boxes (#265, pinned problem-98-bridges/README.md), this is a documented extension of 0.000048. The strongest independent certificate record I opened is Kirtchakov's g <= 0.6085 for decoupled even square tori L >= 12 (Zenodo 24807564, v0.22.0, published",
+          "limits": "4 claims were left unverified. No human or expert confirmation was performed. Full computational reproduction was outside the verified checks. The Zenodo publication precedes the December 6 opening and postdates the benchmark freeze. It concerns h=0 and has narrower finite-box scope. Löw and Müller-Hartmann's earlier planar lower bound is 0. On Python 3.10 the documented one-command replay first failed at float-guide equality. Compensated summation reproduced all 5,908 guide entries. The parent regenerated by"
+        }
+      ]
+    },
+    "287": {
+      "issue": 287,
+      "problem": "PC-3073",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/287",
+      "result": "We prove the complete registered conjecture: for every finite interaction range r, every sufficiently large even periodic spin-1 AKLT chain, and every range-local Hermitian Hamiltonian having the entire nonzero AKLT scar tower as eigenstates, the tower energies necessarily satisfy E_n = E_0 + nΔ. The registered theorem is fully formalized in Lean with the explicit cutoff L₀ = 12r + 12. Our separate analytical extensions establish the sharp locality threshold r ≤ L/2, generalize the result to arbitrary positive integer spin, and derive further consequences for sparse interactions, weighted VBS states, quasilocal interactions, and entanglement freezing.",
+      "status": "Machine-verified",
+      "contributors": [
+        {
+          "name": "Jing-Hong Han",
+          "affiliation": "College of Science, China Agricultural University"
+        }
+      ],
+      "grade": "A"
+    },
+    "288": {
+      "issue": 288,
+      "problem": "Problem 73",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/288",
+      "result": "**Post-freeze follow-up to D21.** The lower bound **3.53118** strengthens the approximately **3.503** reported for [D21](https://openrsi.foundation/openrsi-physics/#D21). I am submitting this improvement for post-freeze check only. I do not claim credit under the 24 November 2026 source cutoff. Every exact bit-flipped CCZ with endpoint $(g_1,g_2,g_3)=(z,-z^2,z^3)$ and zero final excitation in the shared-drive perfect-blockade model has dimensionless exposure at least $B=31060611855295/8796093022208>3.53118$. The stationary certificate has 143 Gram blocks. A separate corollary gives $B-140\\epsilon^2>3.5$ when every final sector spinor is within Euclidean distance $\\epsilon\\le 1/70$ of the corresponding ideal spinor for a single common phase.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Denis Titov",
+          "affiliation": "Independent researcher"
+        }
+      ],
+      "grade": "B",
+      "trace": "https://github.com/DTitovAI/physics-commons-research/blob/5bd8ae154471c9e76fcd0a875eb79228c197c3db/problem-73-rydberg/trajectory.jsonl",
+      "verification_report": [
+        {
+          "checker": "GPT-6.2 Sol (Codex CLI)",
+          "checked": "The system ran the code and verified 4 of 4 claims. It consulted 8 literature sources. Closest related result: The strongest same-model floor I found is D21's reported stationary certificate of about 3.503 (OpenPhysics-Bench Problem 73, https://huggingface.co/datasets/OpenPhysics-Bench/frontier-rydberg3-exposure), which this verified 3.531182739527 improves by about 0.02818.",
+          "limits": "0 claims were left unverified. No human or expert confirmation was performed. This is a provisional post-freeze record assessment. The release card reports 4,823 blocks and an exact certificate for D21, whose underlying witness is access-controlled. Zhao et al. (2611.07388v2, T The intake metadata omits a checker verdict even though the task checker is present in the supplied files. The local replay supplies the mathematical verdict. The activity record is a five-entry reconstruction. The supporting transcripts and artifacts corroborate the computational account, while the original command-level traje"
+        }
+      ]
+    },
+    "291": {
+      "issue": 291,
+      "problem": "Problem 101",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/291",
+      "result": "In the perfect-blockade model with a single shared bounded drive and free final single-qubit phases, every exact CZ gate satisfies $S=T\\Omega_{\\max}>761131/100000$, improving the D24 lower bound of 7.6. A separate interval proof establishes the existence of an exact 4,096-piece pulse with $S\\le 7.611389402236$. Together the two certificates locate the minimum in an interval of width less than 0.00008.",
+      "status": "Audited",
+      "contributors": [
+        {
+          "name": "Denis Titov",
+          "affiliation": "Independent researcher"
+        }
+      ],
+      "grade": "A",
+      "trace": "https://github.com/DTitovAI/physics-commons-research/blob/8f7b349b0c982b5b7bcc5b8f6ac79c2562604347/problem-101-cz/trajectory.jsonl"
+    },
+    "292": {
+      "issue": 292,
+      "problem": "Problem 77",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/292",
+      "result": "For the equal-amplitude ABC flow, the time-one map has topological entropy greater than $0.043136289$, improving the published D19 lower bound of $0.00507$. On a compact section set, first return is conjugate to the two-sided full shift, and an $n$-letter periodic word with $m$ plus signs has winding $(n,n,2m-n)$. Every point of the triangle with vertices $(0.0622,0.0622,0)$ and $(0.0629,0.0629,\\pm0.04)$ occurs as the limiting velocity of an individual tracer in turns per unit time.",
+      "status": "Audited",
+      "contributors": [
+        {
+          "name": "Denis Titov",
+          "affiliation": "Independent researcher"
+        }
+      ],
+      "grade": "A",
+      "trace": "https://github.com/DTitovAI/physics-commons-research/blob/f3959cd6c1b420091a2318d0debf031129b5cfc9/problem-77-abc/trajectory.jsonl"
+    },
+    "293": {
+      "issue": 293,
+      "problem": "PC-676",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/293",
+      "result": "For U(x,a)=4(x²−1)²−16ax at T=0.2, let W_N be the lowest mean work over deterministic nondecreasing protocols using at most N constant holds, with freely chosen levels and switch times. Let W↑ be the minimum over all nondecreasing protocols. We prove W_(N+1) < W_N for every N ≥ 1 and, for N ≥ 2, 1.12 × 10⁻⁷/(N−1)² < W_N − W↑ ≤ 1364/(N−1)². A second upper bound is 912/(N−2)² for N ≥ 3. Thus no finite forward staircase attains the forward optimum, and the excess has exact order N⁻². Replacing part of each interior jump by an intermediate hold proves the lower estimate; monotone randomized rounding supplies deterministic competitors for the upper estimate. Separately, every forward triple costs more than 30.03970. An explicit four-setting forward protocol costs less than 29.97631. Every forward dial matching the 152 measurements in Observed_forward_dials.md within 0.0001 costs more than 29.74608, including arbitrary monotone motion between those readings. The reversing curve in #233 costs less than 29.73893. Its comparison with *every* forward protocol remains open.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Evin Van Outryve",
+          "affiliation": "Independent researcher"
+        }
+      ],
+      "grade": "B",
+      "trace": "https://github.com/Neverbornex/pc676-harmonic-traps/releases/download/pc676-forward-limit-2026-12-06/PC676_Forward_Development.md",
+      "verification_report": [
+        {
+          "checker": "GPT-6.2 Sol (Codex CLI)",
+          "checked": "The system ran the code and verified 8 of 9 claims. It consulted 13 literature sources. Closest related result: Compared with the strongest same-model published comparator, Zhong and DeWeese's numerical reversal for E₀=16 near τ=0.2 (arXiv:2205.08662, §V.B, Eq. 29 and Fig. 2), and the same submitter's closest certified comparator in Commons #233 (reversal work below 29.73893 and all-control floor 28.6223), this submission adds a matching two-sided finite-set",
+          "limits": "1 claims were left unverified. No human or expert confirmation was performed. The 2024 Zhong–DeWeese construction and Cheng et al.'s Appendix C give numerical corroboration of reversal. The weak-driving, discrete-state and harmonic sources have different hypotheses. Commons #32 Correct the checker statement to say that the available checker covers one constant hold and no official verdict applies to #293's multi-hold result. Use τ = 0.2 for dimensionless duration in the issue summary, where T may otherwise be read as bath temperature. The archive fixes dimensionless mobility and thermal energ"
+        }
+      ]
+    },
+    "294": {
+      "issue": 294,
+      "problem": "Problem 5",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/294",
+      "result": "For every open square of side $L\\ge6$, a faithful Majorana-to-Pauli encoding of the spinful Hubbard Hamiltonian on exactly $2L^2$ qubits has total Pauli weight at least $30L^2-34L-32$, allowing spin mixing. This raises the lower bounds from 1588 to **1616** at $L=8$ and from 7028 to **7104** at $L=16$. The gain of $6L-20$ comes from restricting the rank available to complete triples of low-cost axes on a qubit at thresholds eight and nine.",
+      "status": "Checker-accepted",
+      "contributors": [
+        {
+          "name": "Denis Titov",
+          "affiliation": "Independent researcher"
+        }
+      ],
+      "grade": "B",
+      "trace": "https://github.com/DTitovAI/physics-commons-research/blob/29a441c38ef334575d853530683154c0af61ede7/problem-5-planes/trajectory.jsonl",
+      "verification_report": [
+        {
+          "checker": "GPT-6.2 Sol (Codex CLI)",
+          "checked": "The system ran the code and verified 4 of 4 claims. It consulted 11 literature sources. Closest related result: The gain of 6L−20 appears new relative to the closest same-scope lower bound, Titov's December 4 revision of issue #194, which gives 30L²−40L−12 (1588 and 7028) in the pinned spin_cut_bound.md. Yang et al. (2604.17630v2, §III.2 and Table S3) give the closest same-size published constructive comparison, with 100-seed mean weights 2534.4 and 13254.3 ",
+          "limits": "0 claims were left unverified. No human or expert confirmation was performed. The December 4 chronology is documented by the bundled earlier-work log and redacted trace. Issue #194 and the other issue links named in the submission serve as attribution and context. The bundle de The earlier proof could make z ≤ 2 explicit. The subspace of full-spin masks is isotropic, so it meets each qubit plane in dimension at most one, and axes from distinct q"
+        }
+      ]
     }
   },
   "revisions": [],
   "reviews": {},
   "activity": {
     "since": "2026-12-02",
-    "updated": "2026-12-06",
+    "updated": "2026-12-07",
     "days": [
       {
         "date": "2026-12-02",
@@ -5037,43 +5918,50 @@
       {
         "date": "2026-12-06",
         "problems": 4,
-        "solutions": 32,
+        "solutions": 34,
         "reviews": 0,
         "challenges": 0
+      },
+      {
+        "date": "2026-12-07",
+        "problems": 6,
+        "solutions": 0,
+        "reviews": 0,
+        "challenges": 1
       }
     ],
-    "submissions": 272,
-    "contributors": 42,
-    "named_contributors": 46,
-    "accepted_problems": 21,
-    "accepted_solutions": 160,
+    "submissions": 281,
+    "contributors": 43,
+    "named_contributors": 47,
+    "accepted_problems": 29,
+    "accepted_solutions": 170,
     "grades": {
-      "A": 17,
-      "B": 132,
+      "A": 21,
+      "B": 138,
       "C": 11
     },
     "recent": [
       {
         "kind": "solution",
-        "problem": "PC-5536",
-        "title": "Joint spectral-strength and operator-norm bounds for Rényi entanglement rates",
-        "date": "2026-12-06",
+        "problem": "PC-1363",
+        "title": "verified finite midpoint test for two-stage thermal acceleration",
+        "date": "2026-12-07",
         "grade": "A",
-        "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/261",
+        "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/237",
         "contributors": [
           {
-            "name": "Jing-Hong Han",
-            "affiliation": "College of Science, China Agricultural University"
+            "name": "Ruogu Li",
+            "affiliation": "DEEPCURVE"
           }
         ]
       },
       {
         "kind": "solution",
-        "problem": "PC-3712",
-        "title": "Which spinless densities bind on the line? A necessary and sufficient tail and local regularity criterion",
+        "problem": "Problem 77",
+        "title": "A binary first-return conjugacy, entropy above 0.043136289 and a triangle of tracer velocities in the ABC flow",
         "date": "2026-12-06",
         "grade": "A",
-        "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/275",
+        "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/292",
         "contributors": [
           {
             "name": "Denis Titov",
@@ -5083,67 +5971,53 @@
       },
       {
         "kind": "solution",
-        "problem": "PC-5156",
-        "title": "The uniform threshold for exact Floquet logarithms is omega = JN/pi",
+        "problem": "Problem 101",
+        "title": "Bounding the minimum duration of a global Rydberg CZ gate between 7.61131 and 7.61139",
         "date": "2026-12-06",
         "grade": "A",
-        "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/263",
-        "contributors": [
-          {
-            "name": "Qiwei Zhang",
-            "affiliation": "Independent researcher"
-          }
-        ]
-      },
-      {
-        "kind": "solution",
-        "problem": "PC-5462",
-        "title": "Line-to-point maps on crystalline tori and an intrinsic order-two class for quarter screws",
-        "date": "2026-12-06",
-        "grade": "B",
-        "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/285",
+        "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/291",
         "contributors": [
           {
             "name": "Denis Titov",
             "affiliation": "Independent researcher"
-          }
-        ]
-      },
-      {
-        "kind": "solution",
-        "problem": "PC-3778",
-        "title": "Uniform local right-factor decomposition for even-occupation Dicke states",
-        "date": "2026-12-06",
-        "grade": "B",
-        "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/278",
-        "contributors": [
-          {
-            "name": "Jing-Hong Han",
-            "affiliation": "College of Science, China Agricultural University"
           }
         ]
       },
       {
         "kind": "problem",
-        "problem": "PC-90005",
-        "title": "Reconstruction of strongly rational vertex operator algebras from modular tensor categories",
-        "date": "2026-12-06",
+        "problem": "PC-90013",
+        "title": "Largest SSP coefficient of 17-stage fourth-order explicit Runge–Kutta methods (SSPRK(17,4))",
+        "date": "2026-12-07",
         "grade": null,
-        "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/289",
+        "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/290",
         "contributors": [
           {
-            "name": "Gengdong Zhou",
-            "affiliation": "Peking University"
+            "name": "Walter Lehn",
+            "affiliation": "Independent researcher"
+          }
+        ]
+      },
+      {
+        "kind": "problem",
+        "problem": "PC-90012",
+        "title": "Weak-pump asymptotics of photon generation with homodyne feedback in a degenerate parametric oscillator",
+        "date": "2026-12-07",
+        "grade": null,
+        "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/301",
+        "contributors": [
+          {
+            "name": "Kangqiao Liu",
+            "affiliation": "School of Science, Xihua University"
           }
         ]
       },
       {
         "kind": "solution",
-        "problem": "PC-3282",
-        "title": "A mesh-independent material bound and a finite continuum certificate for Maxwell localizers",
-        "date": "2026-12-06",
+        "problem": "Problem 73",
+        "title": "Post-freeze follow-up to D21 for the bit-flipped CCZ exposure floor (about 3.503 to above 3.53118)",
+        "date": "2026-12-07",
         "grade": "B",
-        "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/284",
+        "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/288",
         "contributors": [
           {
             "name": "Denis Titov",
@@ -5152,68 +6026,82 @@
         ]
       },
       {
-        "kind": "solution",
-        "problem": "PC-5363",
-        "title": "A two-sided reflection anomaly for finite symmetry groups and locally gapped spin chains",
-        "date": "2026-12-06",
-        "grade": "B",
-        "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/283",
+        "kind": "problem",
+        "problem": "PC-90011",
+        "title": "Scaling of the postselection cost for preparing states with extensive bipartite entanglement in monitored random quantum circuits",
+        "date": "2026-12-07",
+        "grade": null,
+        "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/300",
         "contributors": [
           {
-            "name": "Denis Titov",
-            "affiliation": "Independent researcher"
+            "name": "Kangqiao Liu",
+            "affiliation": "School of Science, Xihua University"
+          }
+        ]
+      },
+      {
+        "kind": "problem",
+        "problem": "PC-90010",
+        "title": "Validity of the coherent-transport thermodynamic uncertainty relation in the universal Kondo crossover",
+        "date": "2026-12-07",
+        "grade": null,
+        "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/299",
+        "contributors": [
+          {
+            "name": "Kangqiao Liu",
+            "affiliation": "School of Science, Xihua University"
+          }
+        ]
+      },
+      {
+        "kind": "problem",
+        "problem": "PC-90009",
+        "title": "Minimum directional amplification in stable multiband non-Hermitian chains with a prescribed bulk singular-value gap",
+        "date": "2026-12-07",
+        "grade": null,
+        "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/298",
+        "contributors": [
+          {
+            "name": "Kangqiao Liu",
+            "affiliation": "School of Science, Xihua University"
+          }
+        ]
+      },
+      {
+        "kind": "problem",
+        "problem": "PC-90008",
+        "title": "Measurement-assisted work extraction from integrable and nonintegrable Ising eigenstates",
+        "date": "2026-12-07",
+        "grade": null,
+        "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/297",
+        "contributors": [
+          {
+            "name": "Kangqiao Liu",
+            "affiliation": "School of Science, Xihua University"
+          }
+        ]
+      },
+      {
+        "kind": "problem",
+        "problem": "PC-90007",
+        "title": "Separation of purification and charge-sharpening time scales in weakly interacting monitored fermions",
+        "date": "2026-12-07",
+        "grade": null,
+        "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/296",
+        "contributors": [
+          {
+            "name": "Kangqiao Liu",
+            "affiliation": "School of Science, Xihua University"
           }
         ]
       },
       {
         "kind": "solution",
-        "problem": "Problem 11",
-        "title": "A cyclic-symmetry obstruction at eight T states and an exact restricted rank of 14 at seven",
-        "date": "2026-12-06",
+        "problem": "Problem 98",
+        "title": "Dimer stability through g = 0.615758 and constraints on lower-energy states at (0.63, 0.09)",
+        "date": "2026-12-07",
         "grade": "B",
-        "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/282",
-        "contributors": [
-          {
-            "name": "Denis Titov",
-            "affiliation": "Independent researcher"
-          }
-        ]
-      },
-      {
-        "kind": "solution",
-        "problem": "Problem 54",
-        "title": "Sharp E6 density bound for independently deformed four-dimensional lattice layers",
-        "date": "2026-12-06",
-        "grade": "B",
-        "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/281",
-        "contributors": [
-          {
-            "name": "Denis Titov",
-            "affiliation": "Independent researcher"
-          }
-        ]
-      },
-      {
-        "kind": "solution",
-        "problem": "PC-3654",
-        "title": "Exact ordered bulk correlators in a mixing family of nonlinear dual-unitary circuits",
-        "date": "2026-12-06",
-        "grade": "B",
-        "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/279",
-        "contributors": [
-          {
-            "name": "Denis Titov",
-            "affiliation": "Independent researcher"
-          }
-        ]
-      },
-      {
-        "kind": "solution",
-        "problem": "PC-6304",
-        "title": "An inverse-coupling lower bound on diffusive onset in clean one-band lattice fermions",
-        "date": "2026-12-06",
-        "grade": "B",
-        "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/280",
+        "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/277",
         "contributors": [
           {
             "name": "Denis Titov",
