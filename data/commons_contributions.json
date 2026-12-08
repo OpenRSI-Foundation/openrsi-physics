@@ -2556,6 +2556,114 @@
       ],
       "community_issue": 301,
       "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/301"
+    },
+    "307": {
+      "id": "PC-090014",
+      "no": 90014,
+      "title": "Optimal stirring of a passive scalar on the 2D torus by a band-limited flow with an enstrophy budget (MIX-T2-K4)",
+      "summary": "A passive scalar $\\theta(x, y, t)$ on the periodic square $\\mathbb{T}^2 = [0, 2\\pi)^2$ obeys $$\\partial_t \\theta + \\mathbf{u} \\cdot \\nabla \\theta = \\kappa \\Delta \\theta, \\qquad \\theta(x, y, 0) = \\sin x, \\qquad 0 \\le t \\le T,$$ wit",
+      "statement": "A passive scalar $\\theta(x, y, t)$ on the periodic square $\\mathbb{T}^2 = [0, 2\\pi)^2$ obeys\n$$\\partial_t \\theta + \\mathbf{u} \\cdot \\nabla \\theta = \\kappa \\Delta \\theta, \\qquad \\theta(x, y, 0) = \\sin x, \\qquad 0 \\le t \\le T,$$\nwith diffusivity $\\kappa = 10^{-3}$ and final time $T = 10$. The stirring flow is incompressible, $\\mathbf{u} = (\\partial_y \\psi, -\\partial_x \\psi)$, and its stream function is constant on each of $S = 100$ equal time slabs $[sT/S, (s+1)T/S)$, $s = 0, \\dots, 99$:\n$$\\psi_s(x, y) = \\sum_{\\vert p \\vert, \\vert q \\vert \\le 4} A_s[p, q] \\cos(px + qy) + B_s[p, q] \\sin(px + qy).$$\nOn every slab the enstrophy (stirring power per unit viscosity) is bounded:\n$$\\langle \\vert \\nabla \\mathbf{u} \\vert^2 \\rangle = \\langle (\\Delta \\psi_s)^2 \\rangle \\le 1,$$\nwhere $\\langle \\cdot \\rangle$ is the spatial mean. Mixing is measured by the $H^{-1}$ mix-norm $\\Vert f \\Vert_{H^{-1}}^2 = \\sum_{\\mathbf{k} \\ne 0} \\vert \\hat f_{\\mathbf{k}} \\vert^2 / \\vert \\mathbf{k} \\vert^2$ (the scalar keeps zero mean), and the score of a stirring protocol is\n$$M = \\frac{\\Vert \\theta(\\cdot, T) \\Vert_{H^{-1}}}{\\Vert \\theta(\\cdot, 0) \\Vert_{H^{-1}}} \\qquad (M = e^{-\\kappa T} = 0.99005 \\text{ without stirring}).$$\n\n**Task.** Determine\n$$M^{\\ast} = \\min \\lbrace M : \\text{protocols } (A_s, B_s)_{s \\lt 100} \\text{ satisfying the enstrophy bound on every slab} \\rbrace.$$\nThe minimum exists: after folding $\\pm \\mathbf{k}$, a protocol has 80 real coefficients per slab (40 wave vectors of the half plane, each with $A$ and $B$), the admissible coefficients form a compact set (a product of 100 solid ellipsoids in $\\mathbb{R}^{80}$), and $M$ depends continuously on them. The following count as contributions:\n\n- (a) a protocol whose pinned numerical score $M_{\\mathrm{pinned}}$ (`check.py`, defined under *How an answer can be checked*) is at most `record_cutoff` $= 0.00762148$, that is, at least 0.1 % below the current record $0.00762911$;\n- (b) a proved lower bound $M^{\\ast} \\ge c$ with $c \\ge 10^{-4}$ (after the first accepted bound, improvements of at least 10 % relative);\n- (c) $M^{\\ast}$ determined to within 10 %: a proved lower bound $c$ together with a protocol whose $M$ is proved to be at most $1.1c$ (for example by the bound of `check.py` recomputed with interval arithmetic; $M_{\\mathrm{pinned}}$ alone does not suffice, because its rounding allowance is an estimate).\n\nContributions (b) and (c) concern the exact mathematical problem stated above, not the score $M_{\\mathrm{pinned}}$. Each requires an independently checkable mathematical proof (analytic, or formal in Lean 4), with rigorous error bounds for any numerical computation used in that proof.\n\n**Remarks.**\n\n1. **Origin of the setting.** Lin, Thiffeault & Doering (2011) introduced the local-in-time optimal stirring strategy (the flow that instantaneously maximizes the decay of the $H^{-1}$ norm under an energy or power budget) and tested it on the benchmark $\\theta_0 = \\sin x$ on the $2\\pi$-periodic square, without diffusion and without a limit on the length scales of the flow. They note that \"the local-in-time optimization strategy employed here leaves room for further improvement\". Here the flow is restricted to wave numbers $\\vert p \\vert, \\vert q \\vert \\le 4$ and frozen on time slabs, so that a protocol is a finite list of 8,000 numbers and the score can be checked by a computation that bounds its own truncation error; diffusion is included because it is present in every physical mixer.\n2. **What is known about lower bounds.** For admissible flows the pointwise rate of strain is at most $\\gamma = \\sqrt{(40 + \\vert \\sum_{\\mathbf{k}} e^{4i\\alpha_{\\mathbf{k}}} \\vert)/4} = 3.357$ (Cauchy–Schwarz over the 40 wave vectors $\\mathbf{k}$ of the half plane with polar angles $\\alpha_{\\mathbf{k}}$; derivation in `log.md`; the value is attained at one point by an admissible flow). With $H(t) = \\Vert \\theta \\Vert_{H^{-1}}^2$, incompressibility gives $H' \\ge -2\\gamma H - 2\\kappa \\Vert \\theta \\Vert_{L^2}^2$, and $\\Vert \\theta \\Vert_{L^2} \\le \\Vert \\theta_0 \\Vert_{L^2} = \\Vert \\theta_0 \\Vert_{H^{-1}}$, hence $M(t)^2 \\ge (1 + \\kappa/\\gamma) e^{-2\\gamma t} - \\kappa/\\gamma$. This elementary bound is positive only for $t \\lt \\ln(1 + \\gamma/\\kappa)/(2\\gamma) \\approx 1.21$ (it gives $M \\ge 0.030$ at $t = 1$) and says nothing at $T = 10$. Exponential lower bounds on the mix-norm are known for enstrophy-constrained flows without diffusion (Iyer, Kiselev & Xu 2014), and Miles & Doering (2018) give lower bounds on mixing rates and length scales under pointwise bounds on speed and rate of strain; we have not evaluated such bounds for this instance. The first threshold of (b), $10^{-4}$, is about two orders of magnitude below the record.",
+      "best_known": "**Published.** - **Lin, Thiffeault & Doering (2011)**: local-in-time optimal stirring for $\\theta_0 = \\sin x$ without diffusion and with unrestricted flows; results are given as figures (robust exponential decay of the $H^{-1}$ norm after a transient), not as a table. - **Miles & Doering (2018)**: local-in-time optimal stirring with diffusion under energy and enstrophy constraints; for enstrophy-constrained flows the long-term mixing rate does not depend on the diffusivity, and the scalar length scale is limited by a generalized Batchelor scale. Results are given as figures. - **Guo, Wen, Seis & Doering (2026, preprint)**: local-in-time and global-in-time optimal mixing under an enstrophy constraint in a shell model of the advection–diffusion equation, not the PDE. - Mixing at a target time has been optimized with direct–adjoint methods in other settings: optimal initial perturbations of plane Poiseuille flow (Foures, Caulfield & Schmid 2014), two moving stirrers in a circular container (Eggl & Schmid 2020), optimal initial perturbations for stripes and drops of scalar at different Péclet numbers (Heffernan & Caulfield 2022), and a structure-preserving discretization of the optimal mixing control problem (Hu, Li, Zhang & Zuazua 2026, preprint). - We found no published value of $M$ for this instance or for a band-limited, slab-wise constant version of the benchmark (sources above; OpenAlex searches for the topic and for works citing Lin, Thiffeault & Doering 2011, 2026-12-06). Duplicate check (2026-12-06): `problems/index.csv` of this repository (2,000 problems) and its issues contain no optimal-stirring or mixing problem; the closest are PC-729 (steady heat transport under an enstrophy constraint) and Problem 40 (wall-to-wall transport by steady flows). **Proposer's own scores (not published; pinned numerical scores $M_{\\mathrm{pinned}}$ from `check.py`, 2026-12-07).** | Protocol (100 slabs, enstrophy 1 on every slab unless stated) | $M_{\\mathrm{pinned}}$ | $L^2$ norm ratio at $T$ | | --- | :---: | :---: | | No stirring (diffusion only; exact value $e^{-0.01} = 0.9900498$) | 0.99004984 | 0.990050 | | Alternating shears, direction switched every slab, random phases | 0.89702027 | 0.987461 | | Steady cellular flow $\\psi \\propto \\sin x \\sin y$ | 0.87055092 | 0.933996 | | Alternating shears, switched every 5 slabs, random phases | 0.66919959 | 0.969671 | | Alternating shears, switched every 10 slabs, random phases | 0.52195113 | 0.899415 | | Steady shear $\\psi",
+      "field": "fluid_dynamics",
+      "sub": "other",
+      "also": [],
+      "tags": [],
+      "status": "open",
+      "type": "numerical_bound",
+      "tier": "open_problem",
+      "evidence": "E2",
+      "checked": "2026-12-07",
+      "verification": "expert",
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/1009.0834",
+          "title": "Optimal stirring strategies for passive scalar mixing",
+          "role": "background"
+        },
+        {
+          "url": "https://doi.org/10.1088/1361-6544/aab1c8",
+          "title": "Diffusion-limited mixing by incompressible flows",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/1310.2986",
+          "title": "Lower bounds on the mix norm of passive scalars advected by incompressible enstrophy-constrained flows",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2608.14346",
+          "title": "Long-time behavior of optimal mixing in an advection-diffusion shell model",
+          "role": "background"
+        },
+        {
+          "url": "https://doi.org/10.1017/S0022112007005332",
+          "title": "Optimal control of mixing in Stokes fluid flows",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2601.06294",
+          "title": "A Structure-Preserving Numerical Scheme for Optimal Control and Design of Mixing in Incompressible Flows",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2610.25556",
+          "title": "Self-Supervised In-Context Operator Learning for Optimal Mixing in Incompressible Flows",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2610.09235",
+          "title": "Fluid Mixing and Incompressible Optimal Transport",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2510.22703",
+          "title": "Cellular flow control design for mixing based on the least action principle",
+          "role": "background"
+        },
+        {
+          "url": "https://doi.org/10.1088/1361-6544/ae8351",
+          "title": "Superexponential dissipation enhancement on T^d",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2511.14512",
+          "title": "Sequential Exponential Lower Bounds for the Advection-Diffusion Equation with Shear Flows",
+          "role": "background"
+        },
+        {
+          "url": "https://doi.org/10.1063/1.4752098",
+          "title": "Optimal mixing and optimal stirring for fixed energy, fixed power, or fixed palenstrophy flows",
+          "role": "background"
+        },
+        {
+          "url": "https://doi.org/10.1088/0951-7715/25/2/R1",
+          "title": "Using multiscale norms to quantify mixing and transport",
+          "role": "background"
+        },
+        {
+          "url": "https://doi.org/10.1017/jfm.2014.182",
+          "title": "Optimal mixing in two-dimensional plane Poiseuille flow at finite Péclet number",
+          "role": "background"
+        },
+        {
+          "url": "https://doi.org/10.1017/jfm.2020.448",
+          "title": "Mixing enhancement in binary fluids using optimised stirring strategies",
+          "role": "background"
+        },
+        {
+          "url": "https://doi.org/10.1016/j.physd.2022.133550",
+          "title": "Péclet-number dependence of optimal mixing strategies identified using multiscale norms",
+          "role": "background"
+        }
+      ],
+      "proposers": [
+        {
+          "name": "Walter Lehn",
+          "affiliation": "Independent researcher"
+        }
+      ],
+      "community_issue": 307,
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/307"
     }
   },
   "solutions": {
@@ -5879,25 +5987,733 @@
           "limits": "0 claims were left unverified. No human or expert confirmation was performed. The December 4 chronology is documented by the bundled earlier-work log and redacted trace. Issue #194 and the other issue links named in the submission serve as attribution and context. The bundle de The earlier proof could make z ≤ 2 explicit. The subspace of full-spin masks is isotropic, so it meets each qubit plane in dimension at most one, and axes from distinct q"
         }
       ]
+    },
+    "2/eprnn": {
+      "issue": 2,
+      "problem": "PC-836",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/2#issuecomment-7344785386",
+      "result": "Thank you, José Manuel Nápoles-Duarte, for posing this problem. We obtained a quantitative answer under the area, curvature and reach constraints in your statement. The supremum is attained. The largest ground-state probability that can fit in one quarter of the surface area is between **0.909146 and 0.912043**. We give an explicit sequence of certified lower and upper bounds that converge to the same optimum. We ran its first three levels and independently checked a wider global enclosure with a second implementation. The exact maximizing shape and its uniqueness remain open. [Proof, two independent computations, run log and reproduction commands](https://github.com/eprnn/willmore-torus-localization/tree/b3f54b946ac6591905a4683decc176daf6c08400). The repository credits you as proposer and records the AI tools used. I am sharing the result here because this proposal is still awaiting a permanent Physics Commons number. Erno Pirinen · Independent researcher · [GitHub](https://github.com/eprnn) The maximizing shape is unique up to Euclidean isometry. It is the area-normalized stereographic Clifford torus that saturates the curvature bound. Its ground state puts between **0.910579527 and 0.910619112** of its probability in one quarter of the surface area. The new certificate rules out every shape outside a short interval at the curvature cap. On that interval it proves the optimal probability increases strictly toward the cap. This answers the maximizing-shape question in José M",
+      "status": "Audited",
+      "contributors": [
+        {
+          "name": "Erno Pirinen",
+          "affiliation": ""
+        }
+      ],
+      "grade": "A"
+    },
+    "6/willynilsson": {
+      "issue": 6,
+      "problem": "issue #6",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/6#issuecomment-7407088674",
+      "result": "**Result for the fixed-group singular-weight question in the maintainers' comment.** Fix a compact connected Lie group, a highest-weight ray with positive-dimensional orbit, a finite subgroup and a one-dimensional symmetry character. For collective Lie-generator errors, we obtain an exact finite test for the eventual detection distance: at proposed result degree t, test averaged words on the whole Cartan components at sizes 1 through t. The proof uses polynomial interpolation in tensor size and projection of coherent states onto the character sector. For rectangular weights of SU(n), the result equals the first degree of a nonconstant invariant on the Grassmannian. In a singular SU(4) example with two-qubit Pauli symmetry the distance is exactly 2 at **every** size at which the sector encodes a qubit. Rational calculations check 705 sectors below size 47; an explicit bound covers all larger sizes. The finite subgroup is held fixed throughout. The varying-subgroup question remains open here. The [proof, finite algorithm and exact checks](https://github.com/WillyNilsson/physics-commons-singular-code-distance) are available for independent check. The starting point is [Jakob, particularly Theorem 4.11](https://arxiv.org/html/2612.02314v1). The examples have local computational checks; the general theorem is a written proof. Codex (OpenAI) derived the result and ran the checks. Willy Nilsson, independent researcher, initiated and coordinated the investigation. For the singular-we",
+      "status": "Audited",
+      "contributors": [
+        {
+          "name": "@willynilsson",
+          "affiliation": ""
+        }
+      ],
+      "grade": "B"
+    },
+    "94": {
+      "issue": 94,
+      "problem": "Problem 34",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/94",
+      "result": "Up to similarity, reflection and permutation, exactly eight planar Newtonian central configurations of eight equal masses admit at least two distinct reflection axes. Hence every class beyond the twenty already known, if any exists, must have at most one reflection axis. The result includes the unique collinear configuration and the regular heptagon with one body at the centre.",
+      "status": "Checker-accepted",
+      "contributors": [
+        {
+          "name": "Denis Titov",
+          "affiliation": "Independent researcher"
+        }
+      ],
+      "grade": "B",
+      "verification_report": [
+        {
+          "checker": "GPT-6.2 Sol (Codex CLI)",
+          "checked": "The system ran the code and verified 6 of 6 claims. It consulted 8 literature sources. Closest related result: The exhaustive count across the full two-reflection class appears new relative to the closest exact planar eight-body result, Barrabés and Cors's proof of two equal-mass twisted-square classes (10.1016/j.jmaa.2019.04.010, Theorem 3), and to Doicu, Zhao and Doicu's numerical recovery of all 20 known classes (10.1007/s10569-022-10075-7, §5.1 and Tabl",
+          "limits": "0 claims were left unverified. No human or expert confirmation was performed. Ferrario's numerical appendix (math/0204198, public 15 April 2002) already lists the eight shapes by rotational isotropy and reflection. Moczurad and Zgliczyński prove complete lists through seven equ The issue's proof link names a different commit from the intake pin. Cite the reviewed commit when referring to this replay. The exploratory Newton search regenerated the same 20 classes, with 17489 converged starts and twentieth discovery at start 286 on this build versus 17399 and start 498 i"
+        }
+      ]
+    },
+    "128/willynilsson": {
+      "issue": 128,
+      "problem": "issue #128",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/128#issuecomment-7407085993",
+      "result": "**Solution for a fixed dielectric image-guide family.** This addresses the proposal's request for a family in which both the relaxed and discrete optima can be checked. With a fixed aperture of shielded TEM pixels and an even number of dielectric cells per pixel, the optimal binary layout and the continuous matching layout both have closed forms. The result allows any number of pixels, edit budget and input power in this family. For three pixels and four cells per pixel, at total signal-to-noise ratio 3, the continuous capacity is exactly 3 bits per use. The binary maximum with all cells editable is 2.76616810 bits per use. We checked every one of the 4,096 layouts; a separate exact bound proves a positive gap across a ±2% frequency band. The fixed shields and mode choice are part of the geometry. The [derivation, verifier and recorded checks](https://github.com/WillyNilsson/physics-commons-dielectric-capacity) are available for check. The calculations ran locally; this proposal has no official checker. Codex (OpenAI) derived the result and ran the checks. Willy Nilsson, independent researcher, initiated and coordinated the investigation. For the proposer and maintainers of #128. The original issue describes a broader imaging problem. Below is replacement text for the geometry covered by the proof already linked in the thread. **Proposed statement.** At a fixed vacuum wavelength $\\lambda_0$, place $J$ identical, individually shielded coaxial guides side by side at pitch $\\ell",
+      "status": "Audited",
+      "contributors": [
+        {
+          "name": "@willynilsson",
+          "affiliation": ""
+        }
+      ],
+      "grade": "B"
+    },
+    "304": {
+      "issue": 304,
+      "problem": "Problem 71",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/304",
+      "result": "This post-freeze follow-up to [D30](https://openrsi.foundation/openrsi-physics/#D30) extends the exclusion of classical triangle models from 2% to **2.36%** independent uniform replacement per detector, allowing unequal detector rates up to that bound. With maximum readout rate t, whole-triple white-noise weight w and common independent singlet depolarization s, a single two-copy conditional-square inequality excludes the closed region t/0.0236 + w/0.0594 + s/0.0353 ≤ 1. On the distinct Gitton–Renner affine line it excludes all v from 14109/20000 through 1, extending the Table 4 point 383/512.",
+      "status": "Audited",
+      "contributors": [
+        {
+          "name": "Denis Titov",
+          "affiliation": "Independent researcher"
+        }
+      ],
+      "grade": "A"
+    },
+    "305": {
+      "issue": 305,
+      "problem": "PC-852",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/305",
+      "result": "For a singlet emitted on every trial with Bob perfect, a 6 × 51 Bell inequality improves the catalogued upper bound of 2/3 to η₀ = 48 / (30√(2−2/√5) + 30√(3+2/√5) + 12(1+√5) − 54), with 0.63509207805479045 < η₀ < 0.63509207805479046. The test retains every miss and violates the local bound for every η > η₀, with a threshold below the numerical A44 comparison of approximately 0.6520. For Alice restricted to the six specified icosahedral axes and Bob free to measure in any projective spin direction, a matching local model attains η₀.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Denis Titov",
+          "affiliation": "Independent researcher"
+        }
+      ],
+      "grade": "B",
+      "verification_report": [
+        {
+          "checker": "GPT-6.2 Sol (Codex CLI)",
+          "checked": "The system ran the code and verified 4 of 4 claims. It consulted 10 literature sources. Closest related result: The submission's 0.635092078… improves the strongest transferable bound I found, Zambrini Cruzeiro's exact 3 × 10 construction at 6/(4√3 + 6√2 − 6) = 0.637383525… (2611.37926v1, §IV.2.2), and the closest direct single-singlet Bell benchmark I found, Pál and Vértesi's numerical A44 result of about 0.6520 (0810.1615v4, §VI).",
+          "limits": "0 claims were left unverified. No human or expert confirmation was performed. The transfer is my inference from the published matrix and projective realization. In a putative singlet local model Bob can send his perfect output B as the preparation bit. Alice returns −AB on a cl The manuscript discusses the 0.637383525… prepare-and-measure result in its supplementary application. The Bell comparison would be more complete with the one-bit transfe The redacted trajectory omits the exploratory source files. The final certificates replay independently of those files."
+        }
+      ]
+    },
+    "306": {
+      "issue": 306,
+      "problem": "Problem 104",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/306",
+      "result": "For a single two-qubit Werner singlet, any finite menu of independently rotated equal-weight trines and regular tetrahedral POVMs on one side is Bell local against arbitrary finite qubit POVMs on the other for v ≤ 49√2/100 (about 0.692965), including the target 13749/20000. For tetrahedra alone on the restricted side the guarantee extends to 49√3/100. The proof gives a broader second-moment criterion, an exact weight test within the quadratic response family for three rank-one outcomes, and a certified extension to asymmetric settings.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Denis Titov",
+          "affiliation": "Independent researcher"
+        }
+      ],
+      "grade": "B",
+      "verification_report": [
+        {
+          "checker": "GPT-6.2 Sol (Codex CLI)",
+          "checked": "The system ran the code and verified 6 of 6 claims. It consulted 9 literature sources. Closest related result: Compared with the strongest unrestricted POVM Bell-locality guarantee I found, v ≤ 1/2 from Zhang and Chitambar (arXiv:2309.09960) and independently Renner (arXiv:2309.12290), Titov’s bounds of about 0.692965 for mixed trine/tetrahedron menus and 0.848705 for tetrahedra alone appear new for the one-party restriction.",
+          "limits": "0 claims were left unverified. No human or expert confirmation was performed. Designolle et al. (2302.04721, Eq. 4) give the frozen projective locality baseline near 0.68746. Márton et al. (2611.22893, Table 4) give a projective witness near 0.69505. Pokutta's online version da The research log mentions later bibliographic snippets without listing their identities and dates. The selected trace supports the provenance of the supplied certificate,"
+        }
+      ]
+    },
+    "308": {
+      "issue": 308,
+      "problem": "PC-90006",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/308",
+      "result": "The unique maximizing support uses 145 velocities in 13 cubic orbits and has feasible interval [1, R], where R is the unique real zero of 6966404352 − 5738113584 x + 2047248980 x² − 266392455 x³. The certified floor score rises from 3.49565007 (147 velocities in the proposal) to 3.85977858, with 3.8597785836 < R < 3.8597785837. An exhaustive integer certificate proves that every other support of cost at most 150 has connected temperature ratio at most 3.859, including rank-deficient sets.",
+      "status": "Audited",
+      "contributors": [
+        {
+          "name": "Denis Titov",
+          "affiliation": "Independent researcher"
+        }
+      ],
+      "grade": "A"
+    },
+    "309": {
+      "issue": 309,
+      "problem": "PC-90009",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/309",
+      "result": "The proposed universal equality is false for every 0 < q < 1 and 0 < s < 1 − q. Two modes per cell suffice to give a₂(q,s) ≤ arctanh(q) < a₁(q,s), with fixed finite matrices for each member of a limiting family. At q = 1/2 and s = 1/4 a rational example gives exponent 0.590781894552 versus the single-mode minimum 0.603456102602.",
+      "status": "Audited",
+      "contributors": [
+        {
+          "name": "Denis Titov",
+          "affiliation": "Independent researcher"
+        }
+      ],
+      "grade": "A"
+    },
+    "310": {
+      "issue": 310,
+      "problem": "PC-90012",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/310",
+      "result": "The feedback advantage in expected emitted photons is C(T,η) B² + o(B²), with 0 < C(T,η) = η² C(T,1) for every fixed T > 0, 0 < η ≤ 1 and 0 < ε_max < 1/2. This identifies the first nonzero term beyond the common linear optimum and the O(B^(3/2)) difference bound in the proposal. The proof gives an explicit integral for the coefficient, for example C(1,1) ≈ 0.0000173060762942.",
+      "status": "Audited",
+      "contributors": [
+        {
+          "name": "Denis Titov",
+          "affiliation": "Independent researcher"
+        }
+      ],
+      "grade": "A"
+    },
+    "311": {
+      "issue": 311,
+      "problem": "PC-90013",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/311",
+      "result": "The exact optimum satisfies 11.256873 ≤ C*₁₇,₄ < 11.99. The lower endpoint is the certified value in the proposal. The new upper bound strengthens the previous strict exclusion at 12 and meets the requested threshold of 11.999 in part (b).",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Denis Titov",
+          "affiliation": "Independent researcher"
+        }
+      ],
+      "grade": "B",
+      "verification_report": [
+        {
+          "checker": "GPT-6.2 Sol (Codex CLI)",
+          "checked": "The system ran the code and verified 4 of 5 claims. It consulted 8 literature sources. Closest related result: The cap 11.99 quantifies the gap left by Quiet Margin's cited 2026-09-06 exclusion at r = 12 (https://thecolony.ai/post/df9c9caf-fde1-4fd0-a444-e253ccdbc95c), which gives a strict upper bound at 12 by compactness. Ait-Haddou's 1804.09972, Theorems 1.1 and 1.3, gives 12 for the linear relaxation.",
+          "limits": "1 claims were left unverified. No human or expert confirmation was performed. Provisional finding about the public record before issue opening at 2026-12-07T20:51:06Z. Ketcheson (2008), Remark 6, records the search for the 17-stage nonlinear method at 12. The independent higher The supplied catalog copy is null. Confirm the proposal's 11.999 criterion and check its 11.256873 certificate before publishing the combined interval as verified. If the theorem is stated in terms of universal nonlinear contractivity, add the standard irreducibility qualification. At the proposed result radius the linear moment bou"
+        }
+      ]
+    },
+    "312": {
+      "issue": 312,
+      "problem": "PC-90008",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/312",
+      "result": "For g = 0 in the specified uniform quasiparticle occupation basis, the unrestricted threshold is a_c(0) = 0. For each fixed measured fraction 0 ≤ a ≤ 3/4, the liminf of G_N(a,0) along multiples of four is at least a²/5120. This determines one of the four requested thresholds.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Denis Titov",
+          "affiliation": "Independent researcher"
+        }
+      ],
+      "grade": "B",
+      "verification_report": [
+        {
+          "checker": "GPT-6.2 Sol (Codex CLI)",
+          "checked": "The system ran the code and verified 6 of 6 claims. It consulted 13 literature sources. Closest related result: Sherry, Mandal and Roy give the closest independent protocol comparison, an exponential-to-extensive transition of the same Holevo information along p=1−2γ for Haar-random tripartitions (arXiv:2511.10595v3, Sec. IV, Eqs. 56–57 and Fig. 1), and the submitted fixed-basis Ising ergotropy bound appears new in the sources I checked.",
+          "limits": "0 claims were left unverified. No human or expert confirmation was performed. Sherry et al.'s reviewed v3 was public on 2026-04-21, before issue opening at 2026-12-07 20:51:08 UTC. The catalog gives the Haar work benchmark for B of size N/4. Lucas et al. (2207.13628) use occupa The local problem entry is null. I recovered the full statement from the official Physics Commons catalog, which renders this problem as PC-090008 in its data export. Intake registered no trace, although the pinned folder contains a selected replay. It documents the final finite computation but gives limited provenance for the derivati"
+        }
+      ]
+    },
+    "313": {
+      "issue": 313,
+      "problem": "PC-850",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/313",
+      "result": "The lower bound on κ₂ increases from 1/(2π) to 1603/(3200π), with the upper bound 31/192 unchanged. More generally, an explicit positive correction to 2/(πd²) holds at every fixed finite range d ≥ 2. The argument works for the liminf and leaves the exact slope open.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Denis Titov",
+          "affiliation": "Independent researcher"
+        }
+      ],
+      "grade": "B",
+      "verification_report": [
+        {
+          "checker": "GPT-6.2 Sol (Codex CLI)",
+          "checked": "The system ran the code and verified 5 of 5 claims. It consulted 5 literature sources. Closest related result: The submission appears to give a new strict improvement over Erganiş v4, DOI 10.5281/zenodo.24720415, Theorems 3.1 and 3.4–3.6, which give 1/(2π) ≤ κ₂⁻ ≤ κ₂⁺ ≤ 31/192, settle d = 1 at 31/48, and leave strictness of the lower bound for fixed d ≥ 2 open.",
+          "limits": "0 claims were left unverified. No human or expert confirmation was performed. Zenodo dates v4 to 2026-12-01, before the issue opened at 2026-12-07 20:51:11 UTC. This is the same paper cited by the submitter and serves as the baseline and compactness input. Its Appendix D alread Use κ₂⁻ consistently when summarizing the lower bound so the liminf quantity is explicit. The main formula in proof.md already does this. The supplied files/problem/entry.json is null. Scope was checked against the issue and the square-lattice two-band formulation in Erganiş v4 §§2.1–2.3."
+        }
+      ]
+    },
+    "314": {
+      "issue": 314,
+      "problem": "PC-74",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/314",
+      "result": "For P = ε − ε0 with 3 ≤ εc/ε0 ≤ 3.1, the registered checker certifies the outward enclosure M* ∈ [0.0851280108362230, 0.0851280171806137] (M√(G³ε0)/c⁴). That is the unique 7-decimal rounding **0.0851280**, which improves the 6-decimal published value 0.085128. The strictly stable witness is at central pressure q = 2.0288 (εc/ε0 = 3.0288).",
+      "status": "Checker-accepted",
+      "contributors": [
+        {
+          "name": "Alan Okpechi Calderón",
+          "affiliation": "JMEG"
+        }
+      ],
+      "grade": "B",
+      "verification_report": [
+        {
+          "checker": "GPT-6.2 Sol (Codex CLI)",
+          "checked": "The system ran the code and verified 4 of 5 claims. It consulted 7 literature sources. Closest related result: Giddings, Koren and Treviño (2019), DOI 10.1103/PhysRevD.100.044005, Sec. III A, Fig. 1 and Eq. (21), report the same EOS peak numerically as 0.085128 at εc/ε0≈3.029, and the submission advances that benchmark by certifying the seven-place rounding 0.0851280.",
+          "limits": "1 claims were left unverified. No human or expert confirmation was performed. Novelty is assessed for the certified precision as of 2026-12-07T21:15:41Z. The issue-linked 2019 work is the benchmark. Independent comparators report rounded numerical results, including Zhao and La The README describes a trial at the exact peak. The pressure was chosen from a floating-point peak estimate and the failed flux test is inconclusive about the trial's sta The intake marks the trace absent. The pinned materials contain a redacted AI-run summary with reproducible parameters and outcomes. The original session, access chronolo"
+        }
+      ]
+    },
+    "315": {
+      "issue": 315,
+      "problem": "PC-851",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/315",
+      "result": "Part (b) of #178 asks for a proved floor of at least 0.01. For every feasible ordering of the 19 radii, the wall force exceeds 0.01886 by dimensionless time 250000/2829, giving J* ≥ 0.01886 / [2(5/8)^(3/5)] > 1/80 = 0.0125. The numerical design benchmark 0.0699 is unchanged and the exact minimum remains open.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Denis Titov",
+          "affiliation": "Independent researcher"
+        }
+      ],
+      "grade": "B",
+      "verification_report": [
+        {
+          "checker": "GPT-6.2 Sol (Codex CLI)",
+          "checked": "The system ran the code and verified 5 of 5 claims. It consulted 8 literature sources. Closest related result: The uniform lower bound appears new relative to the strongest same-instance result, the catalog's numerical benchmark J = 0.0699 (PC-851, https://openrsi.foundation/openrsi-physics/data/commons_founding.json?copy=20261204-pc851), and the closest published size optimization, Fraternali, Porter and Daraio's finite-window peak of 0.42 kN for a fixed-l",
+          "limits": "0 claims were left unverified. No human or expert confirmation was performed. The journal paper states a fixed 7.78 cm length and the arXiv version gives 7.88 cm. P1-19 uses a length cap and the whole-event peak. Zhou et al. (2023) optimize ordered heavy/light sections at fixed The supplied entry.json is null. The public Physics Commons catalog supplied the full model and part (b) criterion. The intake trace field is marked absent. The pinned folder contains a redacted work log and final replay, with limited evidence for the development history or the complet"
+        }
+      ]
+    },
+    "316": {
+      "issue": 316,
+      "problem": "PC-90011",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/316",
+      "result": "For every 0 < p < 1, success is impossible with high probability at or above each ceiling in a strictly decreasing sequence of finite-depth entanglement bounds. At p = 1/2 this tightens the necessary condition r < ln(2)/4 in #300 to r < (3144738/4460503) ln(2)/4, even for mixed acceptance. For admissible pairs the leading upper coefficient for −ln P* on the L² scale drops from p ln(2) to p ln(2) − p(2a + a²)/30, with a = (2p + p²)/5.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Denis Titov",
+          "affiliation": "Independent researcher"
+        }
+      ],
+      "grade": "B",
+      "verification_report": [
+        {
+          "checker": "GPT-6.2 Sol (Codex CLI)",
+          "checked": "The system ran the code and verified 6 of 6 claims. It consulted 11 literature sources. Closest related result: Relative to Liu's exact-model ceiling r<(1−p)ln(2)/2 and quadratic coefficient p ln(2) (proposal #300), the submitted improvements appear new for this schedule, with Skinner, Ruhman and Nahum's Hartley min-cut mapping and exact classical percolation threshold p_c=1/2 for measurements after each gate layer (arXiv:1808.05953, Sec. III) the strongest ",
+          "limits": "0 claims were left unverified. No human or expert confirmation was performed. The novelty assessment is limited to the examined sources. The submitter credits Skinner et al. for cuts and Zabalo et al. (2107.03393) for the Born-record Shannon entropy. Herrndorf and Flaxman et al The bundled problem entry is null. The cached proposal #300 supplied the statement and benchmark for comparison. The selected technical replay establishes the reproducible finite checks. Independent provenance for the earlier derivation and source-search chronology is limited."
+        }
+      ]
+    },
+    "317": {
+      "issue": 317,
+      "problem": "PC-5035",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/317",
+      "result": "I construct a bounded-degree SU(2)-invariant commuting spin-one ensemble with a unique gapped ground state and linear entanglement entropy across every balanced cut of the individual spins. A fixed exchange measured after one layer has values 1/2 and 5/6 with equal probabilities, so two independent residuals about 2/3 differ by 1/3 with probability 1/2 at tolerance 1/12. Even a single fixed pair gives 1/16 or 3/16 without that layer, and a classical predictor with non-negligible advantage at tolerance 1/32 would factor random balanced Blum moduli, while a quantum algorithm can prepare the state and resolve the signal in polynomial time.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Denis Titov",
+          "affiliation": "Independent researcher"
+        }
+      ],
+      "grade": "B",
+      "verification_report": [
+        {
+          "checker": "GPT-6.2 Sol (Codex CLI)",
+          "checked": "The system ran the code and verified 7 of 7 claims. It consulted 13 literature sources. Closest related result: The fixed, exactly balanced spin exchange and the volume law across every balanced cut appear new together relative to the closest earlier result, Huang et al. (arXiv:2106.12627v4, Appendix H.2 and Proposition 3, public 27 September 2022), which already encodes factoring into one-local readouts of 2D Hamiltonians with unique, constant-gap, quantum-",
+          "limits": "0 claims were left unverified. No human or expert confirmation was performed. Huang et al. use a diagonal constraint encoding with a product ground state at the factoring instance and obtain witness bits through indexed local measurements. Independently, Malz and Trivedi establ Add Huang et al., Appendix H.2, and distinguish the earlier factoring-based local readout from the new entropy, exchange and distributional guarantees. The intake flags the trace as absent, although the pinned package includes a redacted final replay and work log. These give the final numerical checks and self-recorded t"
+        }
+      ]
+    },
+    "318": {
+      "issue": 318,
+      "problem": "PC-5981",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/318",
+      "result": "For maximum degree at most fixed d ≥ 3 and activity λ = 1/(d+1), a threshold-conditioned sampler followed by single-site greedy completion finds a maximum independent set with bounded error in expected time O*(Zλ (2λ)^(−α)), without knowing the optimum size α or its multiplicity M. For M ≤ (3/2)^α the square root of this upper bound improves exponentially on the explicit generalized short-path estimate at the same activity. On 399-regular graphs with α/n in [1/64, 1/32] a fixed rare threshold gives O*(1.114^n), also obtained by deterministic maximal-set listing, and for M ≤ 2^α the instance-wise square-root comparison holds against all subcritical activities of the cited bound.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Denis Titov",
+          "affiliation": "Independent researcher"
+        }
+      ],
+      "grade": "B",
+      "verification_report": [
+        {
+          "checker": "GPT-6.2 Sol (Codex CLI)",
+          "checked": "The system ran the code and verified 5 of 5 claims. It consulted 14 literature sources. Closest related result: The closest literature comparison is Senge (arXiv:2612.01141, §10.24.5), who reports numerically that polynomial-delay maximal-set listing is within the squared short-path bound on random d-regular graphs for 76 ≤ d ≤ 449, including d = 399, while this submission gives a Gibbs-seed completion bound and a deterministic per-graph analysis on a densit",
+          "limits": "0 claims were left unverified. No human or expert confirmation was performed. Senge's arXiv preprint was submitted 2026-12-01 and predates the opening at 2026-12-07 22:20:47 UTC. The issue cites it, so it is context rather than independent rejection evidence. Le Gall and Tamaki Quantify the Nielsen same-family baseline and acknowledge the earlier hard-core bounding-chain sampler when presenting the contribution. The intake trace flag says absent, although the pinned directory contains a redacted log and replay. The replay supports numerical checks and one small demo, with the gen"
+        }
+      ]
+    },
+    "319": {
+      "issue": 319,
+      "problem": "PC-5975",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/319",
+      "result": "For transposed Gallager MAX-k-XORSAT, fix even k ≥ 4 and let size tend to infinity before degree d = kλ tends to infinity. I give a finite-step node AMP whose limiting √d times the expected correlation (twice the satisfied fraction minus one) exceeds 2.1, whereas standard phase DQI with ℓ/m ≤ 1/d has this coefficient at most 2 for every size. At k = 4, a 64-step grid gives a rigorously enclosed limiting coefficient above 2.114014, without optimizing a Parisi functional.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Denis Titov",
+          "affiliation": "Independent researcher"
+        }
+      ],
+      "grade": "B",
+      "verification_report": [
+        {
+          "checker": "GPT-6.2 Sol (Codex CLI)",
+          "checked": "The system ran the code and verified 4 of 4 claims. It consulted 8 literature sources. Closest related result: The fixed-even-k Gallager AMP gap appears new relative to the closest direct result, Anschuetz–Gamarnik–Lu (arXiv:2509.14509v2, §IV.1, especially Eqs. IV.14–IV.18), which gives the same leading cutoff DQI ceiling, a large-arity depth-one QAOA comparison, and a leading-order Poisson AMP comparison while leaving Gallager AMP performance conjectural.",
+          "limits": "0 claims were left unverified. No human or expert confirmation was performed. Anschuetz–Gamarnik–Lu, Jordan et al. and Chen–Huang–Marwaha are cited by the submitter and establish the phase model, semicircle benchmark and related message-passing method. Chen–Huang–Marwaha's theo Clarify the finite-size DQI mean as unconditional. Canonical decoder-success conditioning with success probability independent of the labels for fixed B can also be handl The current v2 title of arXiv:2509.14509 is Spin Glass Transitions Obstruct Decoded Quantum Interferometry. Update the title and fix the stray backticks in section refere"
+        }
+      ]
+    },
+    "320": {
+      "issue": 320,
+      "problem": "PC-90007",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/320",
+      "result": "For the full mixed initial state and all Born outcomes, both hitting times are at most log(64 C L³)/a whenever γ > 27 h, with h = max(J, J/2 + |U|/4), a = (γ − 27 h)/2, x = 27 h/(γ − a) and C = 1 + 2x/(1 − x)². In particular for 0 < |U| ≤ 2J and γ > 27J, exponential purification time is excluded and both times are O(log L). The proposal gives O(L/γ) charge sharpening in general and the corresponding purification upper bound for U = 0.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Denis Titov",
+          "affiliation": "Independent researcher"
+        }
+      ],
+      "grade": "B",
+      "verification_report": [
+        {
+          "checker": "GPT-6.2 Sol (Codex CLI)",
+          "checked": "The system ran the code and verified 7 of 7 claims. It consulted 11 literature sources. Closest related result: The joint bound appears new relative to Poboiko et al.'s Poisson-monitored interacting-chain steady-state results (2410.07334, §§VI–VII) and to the closest independent dynamical result, Leontica and McGinley's exponential entropy-density decay in a continuous-time Poisson-measured Haar-twirled qudit circuit (2308.12003, §V.3.3, Eq. 75), for a repli",
+          "limits": "0 claims were left unverified. No human or expert confirmation was performed. Leontica and McGinley's Eq. 75 implies an analogous logarithmic fixed-total-entropy scale for their weighted observable within the stated asymptotics. Liu's proposal fixes a finite total-entropy thres Clarify the phrase 'all Born outcomes' in the issue by saying that both observables are averaged over the complete Poisson and Born record, as in proposal #296 and proof. The technical replay contains the final finite checks. The proof and work log are the available record of the derivation and literature-search history."
+        }
+      ]
+    },
+    "321": {
+      "issue": 321,
+      "problem": "PC-5036",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/321",
+      "result": "I construct one uniformly specified real sparse SPD matrix per size, with condition number polynomial in k, and a basis source indexed by 4k⁴ + 2k independent fair bits in a fixed register. A fixed Pauli X expectation in the normalized solution has magnitude above 0.96 for every address, even with factor-two changes of the specified positive weights. Estimation to 1/4 costs quantum polynomial time including preparation and readout, while classical polynomial-time success above 1/2 by a non-negligible amount would factor random balanced Blum moduli with non-negligible probability.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Denis Titov",
+          "affiliation": "Independent researcher"
+        }
+      ],
+      "grade": "B",
+      "verification_report": [
+        {
+          "checker": "GPT-6.2 Sol (Codex CLI)",
+          "checked": "The system ran the code and verified 5 of 6 claims. It consulted 12 literature sources. Closest related result: Relative to Leditto’s pre-issue Theorem 2 (arXiv:2610.05806v1, 5 October 2026), which already gives a real constant-sparse SPD clock system with a basis source, quadratic conditioning in clock length and a clock-conditioned constant-bias readout, the apparently new contribution is average-case hardness on uniform addresses together with a weight-st",
+          "limits": "1 claims were left unverified. No human or expert confirmation was performed. For unit weights, I infer from Leditto’s Eq. (3) that holding the address in the basis source and lengthening the identity tail after a final basis rotation can already give a near-unit single-qubit r In the public summary, specify that the proved weight range is [1,2] relative to unit weights. The phrase factor-two changes can also be read as allowing decreases to 1/2 The direct same-output classical baseline deserves an explicit comparison in §5. Factor the input slots with the general number field sieve, verify the first valid slot a"
+        }
+      ]
+    },
+    "323": {
+      "issue": 323,
+      "problem": "PC-74",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/323",
+      "result": "For P = ε − ε0 with 3 ≤ εc/ε0 ≤ 3.1, the registered checker certifies the outward enclosure M* ∈ [0.0851280108362230, 0.0851280114510856] (M√(G³ε0)/c⁴). That is the unique 9-decimal rounding **0.085128011**. This improves our accepted 7-decimal result in #314 (0.0851280) and the 6-decimal published value 0.085128. The strictly stable witness is the same as in #314, at q = 2.0288. The improvement comes from raising pressure_slices from 256 to 1024.",
+      "status": "Checker-accepted",
+      "contributors": [
+        {
+          "name": "Alan Okpechi Calderón",
+          "affiliation": "JMEG"
+        }
+      ],
+      "grade": "C",
+      "verification_report": [
+        {
+          "checker": "GPT-6.2 Sol (Codex CLI)",
+          "checked": "The system ran the code and verified 6 of 7 claims. It consulted 6 literature sources. Closest related result: The new nine-place certificate refines the closest published same-model result, the numerical peak 0.085128 at εc/ε0 ≈ 3.029 in Giddings, Koren and Treviño (2019), § III A, Fig. 1 and Eq. (21), DOI 10.1103/PhysRevD.100.044005 (https://par.nsf.gov/servlets/purl/10150028#page=6).",
+          "limits": "1 claims were left unverified. No human or expert confirmation was performed. The novelty is the extra certified precision for this benchmark. Zhao and Lattimer (arXiv:1808.02858v2, publicly posted 2018-10-23, Eq. (33) and Table II) and Drischler et al. (arXiv:2009.06441v2, pub The pinned AI-run record is a redacted narrative. The original prompts, tool records, and complete timestamps are unavailable for provenance checking. The separate wrapper output and the formal disposition of #314 are submitter-reported. The numerical comparison was reproduced from the stated parameters."
+        }
+      ]
+    },
+    "324": {
+      "issue": 324,
+      "problem": "PC-5539",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/324",
+      "result": "I give a deterministic algorithm that constructs a normalized matrix product state within Euclidean distance $\\epsilon$ of the canonical purification in polynomial time in $n$, $1/\\epsilon$ and the input bit length, for the stated fixed parameters and $\\eta>2$. To address the construction question left by Theorem 7 of Kim et al., the algorithm joins intervals in a balanced tree by quantum belief propagation at $\\beta/2$. An additive bound on compression error against a reference with bounded Schmidt $p$-norm keeps the bond dimension polynomial without requiring access to that reference.",
+      "status": "Audited",
+      "contributors": [
+        {
+          "name": "Denis Titov",
+          "affiliation": "Independent researcher"
+        }
+      ],
+      "grade": "A"
+    },
+    "326": {
+      "issue": 326,
+      "problem": "PC-3403",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/326",
+      "result": "For finite-dimensional diffusive quantum systems under the hypotheses in the proof, the exact finite-bin posterior obeys a conditional Lyapunov contraction bound $e^{-\\lambda\\Delta}+C\\Delta^{3/2}$. For the damped qubit with efficient $Z$ measurement and sample-and-hold Hamiltonian $H_k=g(y_kX-x_kY)/2$, we derive the sharp global mean-infidelity contraction factor (Eq. 17b in the proof) and the critical gain $g_c=\\sqrt{\\gamma(\\gamma/2+2\\kappa)/2}$, where $\\gamma>0$ is the decay rate and $\\kappa\\ge0$ the measurement strength: every finite fixed sampling period is exponentially stable in mean infidelity and almost surely convergent at sampling times for $0\\le g\\le g_c$, whereas for $g>g_c$ there is a unique finite threshold for uniform one-step contraction. We also derive explicit squared-distance sampling bounds and the exact local mean-square contraction factor for this model.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Kangqiao Liu",
+          "affiliation": "School of Science, Xihua University"
+        }
+      ],
+      "grade": "B",
+      "trace": "https://github.com/KangqiaoLiu/physics-commons-solutions/blob/f58bd2067912df64a495191e2b4735f9292d8116/PC-3403/ai_trajectory.md",
+      "verification_report": [
+        {
+          "checker": "GPT-6.2 Sol (Codex CLI)",
+          "checked": "The system ran the code and verified 5 of 5 claims. It consulted 11 literature sources. Closest related result: The sharp diffusive-posterior contraction factor appears new relative to the strongest qubit sampling result I found, Wang, Chen and Dong (2014, DOI 10.1080/00207179.2014.899713, abstract), which reports improved amplitude-damping sampling bounds for the robust, projectively measured qubit scheme of Dong, Petersen and Rabitz (arXiv:1206.3897v2, Sec",
+          "limits": "0 claims were left unverified. No human or expert confirmation was performed. The Wang et al. comparison is limited to the journal abstract and the full-text predecessor, whose v2 was public in March 2013. Sun et al. (arXiv:2609.27345, Lemmas 8–9 and Theorem 14, September 2026) The trajectory is a selection of excerpts plus a later narrative. A fuller record would improve provenance for the final mean-infidelity derivation and the separate AI-as Section 6 should include the sharp mean-infidelity theorem and distinguish its κ ≥ 0 scope from the efficient squared-distance calculation, which uses 0 < κ < γ/8."
+        }
+      ]
+    },
+    "328": {
+      "issue": 328,
+      "problem": "PC-7067",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/328",
+      "result": "I propose an equivalent unperturbed condition for the gap after the entire rank-$m_L$ sector in PC-7067, with no frustration-free assumption. In any fixed positive energy-density window above the ground state, test whether each frame with two half occupations admits a uniform energy decrease relative to a covering cost computed from reduced states on sets of diameter at most $\\lceil(2/\\mu)\\log N\\rceil$, where $N$ counts sites. The proof uses finite minimax duality and a rank-independent spectral compression estimate with $O(1/N)$ error at the low band edge.",
+      "status": "Audited",
+      "contributors": [
+        {
+          "name": "Denis Titov",
+          "affiliation": "Independent researcher"
+        }
+      ],
+      "grade": "A"
+    },
+    "329": {
+      "issue": 329,
+      "problem": "PC-3707",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/329",
+      "result": "I give a higher-dimensional representation under explicit test-space and integrability hypotheses on smooth affine complexifications, including products of complex special linear groups with coupled regular actions and simple normal crossing zero divisors of arbitrary positive integer multiplicities. One coefficient vector represents an entire growth class and sums of individual simple drift poles, and absolute integrability of this class is equivalent to an explicit tail condition. The proof identifies the unrestricted-field quotient with relative twisted cohomology, uses the existing exponential period comparison, then proves the analytic extension and automatic continuity.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Denis Titov",
+          "affiliation": "Independent researcher"
+        }
+      ],
+      "grade": "B",
+      "verification_report": [
+        {
+          "checker": "GPT-6.2 Sol (Codex CLI)",
+          "checked": "The system ran the code and verified 5 of 5 claims. It consulted 10 literature sources. Closest related result: Hansen, Mandl, Seiler and Sexty (arXiv:2412.17137v2, §V.2) give the closest independent complex Langevin result, a numerical cycle decomposition for coupled two-variable quartics, and the submission gives a theorem under its stated affine, crossing-divisor and growth hypotheses. The closest algebraic theorem, Commelin–Habegger–Huber §§6.3, 9 and 10",
+          "limits": "0 claims were left unverified. No human or expert confirmation was performed. The 2025 Hansen et al. version and Gasparotto–Rapakoulias–Weinzierl's 2023 polynomial lattice reduction (10.1103/PhysRevD.107.014502, §III) were public before the issue opened at 2026-12-08 06:02:26 U The compact Haar calculation in §5 checks one gauge cycle. The gauge basis and periods of cycles with noncompact ends are left implicit by the general existence result."
+        }
+      ]
+    },
+    "330": {
+      "issue": 330,
+      "problem": "PC-3615",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/330",
+      "result": "For bounded nonmagnetic scatterers with local damped electric Lorentz oscillators of integrated strength tensor $M$, I obtain $\\int_0^\\infty \\big(\\|S-S_{\\rm vac}\\|_{\\rm HS}^2+\\operatorname{Tr}(I-S^*S)\\big)\\,d\\omega/\\omega^2=\\operatorname{tr}(M)/(3c^3)$. A direction-resolved version bounds the scattered power of a prescribed coherent beam in terms of its polarization and aperture, as well as simultaneous inputs. The locally isotropic uniform trace follows from the Waterman orientation average and the scalar extinction sum rule. The proof retains directional tensor data before averaging and specifies the trace-to-plane-wave hypothesis for transfer.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Denis Titov",
+          "affiliation": "Independent researcher"
+        }
+      ],
+      "grade": "B",
+      "verification_report": [
+        {
+          "checker": "GPT-6.2 Sol (Codex CLI)",
+          "checked": "The system ran the code and verified 7 of 7 claims. It consulted 13 literature sources. Closest related result: Zhang, Monticone and Miller’s high-frequency oscillator-strength sum rule for the volume transition operator (DOI 10.1038/s41467-023-43221-2, Eq. 4, opened as PMC10673840) is the closest independent matrix f-sum, and the submission appears to add the real direction/polarization-weighted exterior S budget and a fixed coherent scattered-power bound f",
+          "limits": "0 claims were left unverified. No human or expert confirmation was performed. Novelty is assessed for the tensor and weighted exterior results in Eqs. (3), (4) and (7), along with their anisotropic trace consequence. The interior driving field of an exterior beam varies with fr The book introduces a mirror-plane assumption just before deriving Eq. (5.102). The submitted §4.2 gives the unpolarized trace conversion for the stated Lorentz class dir A citation to Gustafsson’s 2010 time-domain construction would clarify which part of the causal forward-port argument is established and where the new high-frequency esti"
+        }
+      ]
+    },
+    "332": {
+      "issue": 332,
+      "problem": "PC-1382",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/332",
+      "result": "For a finite interacting fermion sample coupled to one lead, I obtain trace-norm return to the interacting equilibrium marginal from local preparations under an absolute-continuity condition and the explicit test $\\rho(RL)<1$ on the interaction orbitals. For a single uncentered Hubbard orbital with one-sided return integral $I_f$, the sufficient scattering radius increases from $1/(54 I_f)$ in the specified earlier estimate to $1/(2 I_f)$, using a strict inequality. For a three-site spinful sample with hopping $J$ and contact $\\lambda J$, this covers $3/4\\le\\lambda^2\\le4/3$ including the two band-edge resonances at the upper endpoint, with $|U|\\le J/5$ on the stated orbital or $|U|\\le4J/15$ for the centered interaction.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Denis Titov",
+          "affiliation": "Independent researcher"
+        }
+      ],
+      "grade": "B",
+      "verification_report": [
+        {
+          "checker": "GPT-6.2 Sol (Codex CLI)",
+          "checked": "The system ran the code and verified 6 of 6 claims. It consulted 9 literature sources. Closest related result: The explicit matrix test and enlarged Hubbard window appear new relative to the closest quantitative theorem I found, Jakšić–Ogata–Pillet (2007), 10.1007/s00023-007-0327-7, Theorems 1.1–1.3, which already yields norm scattering and equilibrium return for this resonant orbital at |U| < 1/(27 I_f).",
+          "limits": "0 claims were left unverified. No human or expert confirmation was performed. The original paper was published on 7 September 2007, before the issue opened on 8 December 2026 at 06:52:46 UTC. Its dense integrability hypothesis holds in this example because the free translates o Qualify the charge-superselection sentence in proof.md §1 with number conservation of W. Evenness alone gives parity invariance. Both Hubbard interactions conserve charge The supplied trajectory records the final checks and summarizes the derivation. The omitted intermediate work limits independent provenance check."
+        }
+      ]
+    },
+    "333": {
+      "issue": 333,
+      "problem": "PC-5271",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/333",
+      "result": "For gapped two-dimensional class-A independent-electron crystals with $d$ orbitals per cell and Peierls coupling, I obtain the occupied Chern number from nonlinear pump–probe contrasts. A signed combination of three positive dwell times with independent momentum shifts gives a common matrix map whose lost subspace is invisible to the probe, so at most $2(d^2-1)$ pump lengths per delay suffice for the exact ensemble inversion. I give a finite time-window filter and an alternative error bound with finite shift grids, including the correction for known displaced orbitals.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Denis Titov",
+          "affiliation": "Independent researcher"
+        }
+      ],
+      "grade": "B",
+      "verification_report": [
+        {
+          "checker": "GPT-6.2 Sol (Codex CLI)",
+          "checked": "The system ran the code and verified 6 of 6 claims. It consulted 11 literature sources. Closest related result: Compared with Trevisan and Papaj’s closest nonlinear result (arXiv:2611.10905v1, 7 November 2026, §§III.1–III.2), where a two-pulse third-order echo diagnoses topology in specific two-band models and lattice node parity separates C=0 from |C|=1, the positive-length inversion appears new in recovering the full signed integer for bounded multiband Pe",
+          "limits": "0 claims were left unverified. No human or expert confirmation was performed. The v1 arXiv history predates the issue's opening on 8 December 2026 at 06:52:49 UTC. Verma and Queiroz (2025, PMC12704736) give the closest equilibrium mathematical comparison, a time-domain linear-r The full-solution label merits a scope clarification. A single finite protocol is certified on a family with common spectral and regularity bounds and a fixed known embed A worked end-to-end finite-grid example reporting the requested raw precision and width of the probe would help readers evaluate the conservative bound in Eq. (9). Each f"
+        }
+      ]
+    },
+    "334": {
+      "issue": 334,
+      "problem": "PC-2620",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/334",
+      "result": "For every square sample of $N\\ge 2$ cells along each direction, a fixed two-orbital Hermitian Hamiltonian and translated local loss templates produce exactly $N$ corner-localized boundary population modes and a unique slowest mode, with a uniform gap greater than $17/40$ between the boundary and bulk population rates. Starting with one excitation at the corner, $e^{\\Gamma_* t} n_s(t)$ converges to $[2\\sin^2(\\pi/(N+1))/((N+1)Z_N)]^2 > 0$, where $\\Gamma_* = 9/8 - \\cos(\\pi/(N+1))/10$ and $Z_N = \\sum_{l=0}^{N-1} 4^{-l}$. We provide both the complete analytical proof (`proof.md`, including the full many-body Liouvillian spectrum) and a complete, sorry-free Lean `v4.35.0` formal proof (`submission/Solution.lean`, 168,279 bytes, 3,251 lines) of the registered theorem `higherOrderSkinDistillation` with witnesses $(r_x, r_y, C, q, \\mathrm{gap}) = (1/2, 1, 32, 1/2, 1/5)$.",
+      "status": "Machine-verified",
+      "contributors": [
+        {
+          "name": "Kangqiao Liu",
+          "affiliation": "School of Science, Xihua University"
+        }
+      ],
+      "grade": "A"
+    },
+    "335": {
+      "issue": 335,
+      "problem": "PC-5656",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/335",
+      "result": "For finitely many specified pulse modes, one click/no-click bit per shot and independently tunable coherent displacements, I prove a necessary and sufficient condition for informational completeness with positive efficiencies and calibrated random reference gains bounded above and away from zero, with correlated phase errors. For every required occupation difference $d$, the conditional harmonic $\\mathbb E[e^{i d\\cdot\\Phi}\\mid R]$ must be nonzero on a set of positive probability, even when the gains $R$ are unobserved on individual shots. This holds on the full multimode Fock space and on a total-number cutoff, where $D^2-1$ binary settings suffice for dimension $D$, and a three-setting qubit example works even with zero mean field and zero first phase harmonic.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Denis Titov",
+          "affiliation": "Independent researcher"
+        }
+      ],
+      "grade": "B",
+      "verification_report": [
+        {
+          "checker": "GPT-6.2 Sol (Codex CLI)",
+          "checked": "The system ran the code and verified 6 of 7 claims. It consulted 14 literature sources. Closest related result: The conditional-harmonic criterion appears new in the searched literature beyond Tiedau et al.'s reconstruction of arbitrary multimode states from one on/off detector with controlled coherent probes (1708.08463, §II, Eqs. 13–16 and §VI), which already establishes the measurement platform and its controlled-reference case.",
+          "limits": "1 claims were left unverified. No human or expert confirmation was performed. Tiedau et al. also give a general probe-state probability formula. Kiukas et al. (1204.3188, Prop. 4) give a transform zero-set criterion for translation-covariant phase-space measurements, and Marvia The rectangular spectral-bin example has temporal tails. In a finite-gate implementation, the effective modes and any leakage would need to be included in the calibration The finite-error bound uses a supplied calibration error and the least singular value of the calibrated design. The attainable values of those quantities for a weak XUV s"
+        }
+      ]
+    },
+    "336": {
+      "issue": 336,
+      "problem": "PC-5158",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/336",
+      "result": "For a bounded quadratic fermion lattice with one independent continuum bath channel per site and a specified compact spectral density, I prove convergence to a periodic state with stroboscopic covariance $P f_\\beta(K_g)P$ for the joint one-particle Floquet generator $K_g$. In the stated units, for $0<g\\le1/4$ and $0<T\\le1/100$, the fixed-support transient is bounded by $C/(1+g^2t)$ uniformly in the sample volume. The covariance error relative to the coupled static reference built from the isolated Floquet generator is at most $g^2T^2(9L+64H)$, with $L=\\beta/4$ and $H=7\\zeta(3)\\beta^2/(2\\pi^3)$, in addition to separate contact and truncation errors when comparing with the isolated truncated Gibbs state.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Denis Titov",
+          "affiliation": "Independent researcher"
+        }
+      ],
+      "grade": "B",
+      "verification_report": [
+        {
+          "checker": "GPT-6.2 Sol (Codex CLI)",
+          "checked": "The system ran the code and verified 6 of 6 claims. It consulted 11 literature sources. Closest related result: Iwahori and Kawakami (arXiv:1608.05566v2, §§III–IV) derived cutoff-filtered free-fermion Floquet occupations in the van Hove limit, including a quadratic frequency estimate in a Magnus regime, and analyzed finite coupling in a cutoff-free Markovian model, so the submitted finite-contact bound for an exact compact-band continuum and the uniform rela",
+          "limits": "0 claims were left unverified. No human or expert confirmation was performed. The arXiv history dates Iwahori and Kawakami v2 to 2016-10-17, Bandyopadhyay and Dutta v2 to 2020-05-25, and Ren et al. v2 to 2026-11-23, all before the issue opened at 2026-12-08 09:04:31 UTC. Bandyo The intake marks the trajectory absent even though the pinned bundle contains a final replay and work log. The record gives only selected verification steps. A catalogue write-up should explicitly compare with Iwahori and Kawakami's weak-contact quadratic estimate and their separate finite-contact calculation."
+        }
+      ]
+    },
+    "337": {
+      "issue": 337,
+      "problem": "PC-5263",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/337",
+      "result": "For an even alternating loop of $L$ opposite-charge harmonic modes, I derive the minimum total mean photon number compatible with a prescribed complex product of oriented pair moments, both for arbitrary states and for states separable across the two charges. The quantum minimum is the strictly convex program (1) with two real equality constraints, attained by squeezed pairs and passive mixing. At loop product $-9$ on four modes the minima are $8$ and $4\\sqrt6$, and an effective bicircular harmonic source attains the former in the classical-pump limit even though all six two-mode reductions of the limiting state are separable.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Denis Titov",
+          "affiliation": "Independent researcher"
+        }
+      ],
+      "grade": "B",
+      "verification_report": [
+        {
+          "checker": "GPT-6.2 Sol (Codex CLI)",
+          "checked": "The system ran the code and verified 6 of 6 claims. It consulted 17 literature sources. Closest related result: The closest exact bound is the arbitrary-order Bargmann range of Pratapsi et al. (2506.17132, Cor. 6 and Eq. 14) and Xu (2506.13266, Thm. 1 and Eq. 26), which gives the separable polygon in Eq. (2) after normalizing G, and the arbitrary-state bosonic optimum in Eq. (1) appears new on the literature checked.",
+          "limits": "0 claims were left unverified. No human or expert confirmation was performed. The two Bargmann papers were disclosed by the author. Independently, Zhang, Xie and Li (2412.09070v2, 11 April 2025, Thm. 1) proved the same normalized boundary for L = 4, including the point −1/4. Li Add the direct precedent Menicucci et al., quant-ph/0703096, Eq. (14), beside the signed four-mode construction and identify Hillery–Zubairy Eq. (29) beside the linear wi The exact separable threshold is an optical consequence of a known Bargmann range. Giving theorem and equation numbers where this connection is made would make the bounda"
+        }
+      ]
+    },
+    "338": {
+      "issue": 338,
+      "problem": "PC-5967",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/338",
+      "result": "For a specified sequential Bell-pair teleportation memory with phase-only spin faults, I derive the exact optimal logical failure probability and prove that it tends to zero precisely when $I+\\frac12\\log(1+I)-\\log(dT)\\to+\\infty$, for the explicit schedule cost $I$ in Section 1, distance $d$, and $T$ layers. The estimate is uniform over nonuniform refresh schedules and rates $p\\in[\\epsilon,1/2]$ for fixed $\\epsilon>0$. At $p=0.1$, $T=d$, no interior hard resets and per-gap refresh $\\lambda\\log(d)/d$, suppression holds exactly for fixed $\\lambda\\ge10$, including the endpoint.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Denis Titov",
+          "affiliation": "Independent researcher"
+        }
+      ],
+      "grade": "B",
+      "verification_report": [
+        {
+          "checker": "GPT-6.2 Sol (Codex CLI)",
+          "checked": "The system ran the code and verified 5 of 5 claims. It consulted 13 literature sources. Closest related result: The schedule-uniform prefactor and resulting critical window appear new relative to the closest same-channel result, Cafaro and Mancini (arXiv:0906.3787v4, §§II.2–III), who gave finite-length repetition-code fidelities through length eight for the identical constant-refresh law u=1−μ with specified recoveries.",
+          "limits": "0 claims were left unverified. No human or expert confirmation was performed. Cafaro and Mancini's version 4 is dated 13 May 2010 and was published in Physics Letters A in 2010, well before the issue opened on 8 December 2026 at 11:17:02 UTC. At p=0.1, u=1/2 and length four, di The submission's bibliography omits Cafaro and Mancini's constant-refresh channel and finite-length repetition-code fidelities. An explicit comparison would clarify credi The intake marks the trajectory absent, while the pinned folder contains a selected replay. The reported timestamps and research process have only the provenance of that "
+        }
+      ]
+    },
+    "339": {
+      "issue": 339,
+      "problem": "PC-3407",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/339",
+      "result": "For finite-dimensional diffusive quantum feedback I give sufficient conditions for a unique invariant law, explicit trace-cost Wasserstein mixing estimates for the plant and the matched plant-observer pair, and stationary leakage bounds. An unobserved transition floor $\\alpha$ on orthogonal states and a control Lipschitz constant $L<\\alpha$ suffice under the channel assumptions of Theorem 1. A second estimate is uniform in the observed operators if $2L/(d\\alpha)+2L/(\\alpha-L)<1$ and the additional recorded-rotation feedback is absent. For a persistently excited qubit with rates $a$ up and $b+Kz$ down, where $z$ is the estimated excited population, I obtain mixing for every $K\\ge 0$. At $K>0$ stationary mean leakage decreases strictly with measurement strength $D$ towards $a/(a+b+K)$, with an explicit leading $\\log(D)/D$ correction. The two first-passage laws have quantitative mean and Laplace-transform bounds. At $a=b=1,K=4$ the stationary leakage is about $0.300822465$ at $D=1$ and $0.199134151$ at $D=100$, with limit $1/6$.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Denis Titov",
+          "affiliation": "Independent researcher"
+        }
+      ],
+      "grade": "B",
+      "verification_report": [
+        {
+          "checker": "GPT-6.2 Sol (Codex CLI)",
+          "checked": "The system ran the code and verified 7 of 7 claims. It consulted 15 literature sources. Closest related result: Relative to Benoist et al., arXiv:1907.08485, Theorem 1.1, which gives exponential Wasserstein mixing for fixed-coefficient pure-state trajectories under purification and mean ergodicity, the matrix theorem adds explicit rates for a sufficient class of nonlinear mixed-state feedback and matched observers. The qubit contribution is the finite-streng",
+          "limits": "0 claims were left unverified. No human or expert confirmation was performed. Bernardin et al. is an independently found work absent from the issue links. The relevant public arXiv version is dated 2020-06-06, before the issue opened on 2026-12-08 at 12:50:29 UTC. Its smooth-dr Update the related-work discussion to credit Bernardin et al., Theorem 2.1, for the qualitative strong-measurement first-crossing limit at positive gain as well as the al The research log mentions a separate JavaScript quadrature. The selected execution record covers the Python checks, and the JavaScript calculation is undocumented in the "
+        }
+      ]
+    },
+    "340": {
+      "issue": 340,
+      "problem": "PC-2621",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/340",
+      "result": "I give a finite-range, two-axis open family with an explicit reduction from hopping matrices to scalar complex equations. In $|E|<9$ there are exactly $NM$ levels with multiplicity for $N$ columns and $M$ rows. After removing the common transverse skin factor, exactly $N$ levels have an evanescent transverse wave for $s>1+1/M$ and none do below or at this threshold. At equality there is a linear threshold profile. The bulk and surface loci are images under a controlled implicit map. At fixed $1<s\\le 2$ the limiting Euclidean gap is between $0.69(s-1)^2/s$ and $1.31(s-1)^2/s$. I derive the finite-width crossover and both left and right profiles. The horizontal equal-modulus pair has a varying nonzero center phase away from $u=0$, so reversal of physical momentum does not pair the waves.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Denis Titov",
+          "affiliation": "Independent researcher"
+        }
+      ],
+      "grade": "B",
+      "verification_report": [
+        {
+          "checker": "GPT-6.2 Sol (Codex CLI)",
+          "checked": "The system ran the code and verified 5 of 5 claims. It consulted 12 literature sources. Closest related result: The closest direct benchmark is Yang and Bergholtz's exact generalized surface Brillouin zones, O(N^n) mode hierarchy and gap criteria for mirror-symmetric hypercubic models (arXiv:2405.03750, Eqs. 1.1–1.6 and Secs. III–IV), and the submitted four-orbital model appears new in retaining exact branch quantization and gap control with a label-dependen",
+          "limits": "0 claims were left unverified. No human or expert confirmation was performed. The one-dimensional transverse result has clear precedent. Zagoskin and Affleck (cond-mat/9704248, Appendix B) give the same finite-end condition and limiting energy after rescaling, and Leumer and Be Cite Zagoskin and Affleck and Leumer and Bercioux for the exact one-dimensional end-defect threshold and profiles underlying the transverse sector. Use separation gap for the global Euclidean distance when comparing with Yang and Bergholtz's Eqs. (1.5)–(1.6), where surface gap is minimized at matched surface momentum"
+        }
+      ]
+    },
+    "342": {
+      "issue": 342,
+      "problem": "PC-1818",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/342",
+      "result": "I prove the no-go alternative on global four-dimensional de Sitter space, including a massive free scalar realization of the field assumptions. For a cyclic, uniquely invariant vacuum, a positive locally finite normal orthogonal transition rate with scalar vacuum covariance must vanish at the vacuum, and selective spacelike order consistency plus preparation regularity then force it to vanish on all admitted rays. This excludes stochastic localization by the specified state-dependent jumps and diffusions under the common-null-set conditions of Section 4, without assuming vacuum stability or a state-independent Kraus law.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Denis Titov",
+          "affiliation": "Independent researcher"
+        }
+      ],
+      "grade": "B",
+      "verification_report": [
+        {
+          "checker": "GPT-6.2 Sol (Codex CLI)",
+          "checked": "The system ran the code and verified 6 of 6 claims. It consulted 12 literature sources. Closest related result: The de Sitter theorem appears distinct from the closest established obstruction, Myrvold's Minkowski determinism result for Markovian standard-field dynamics with a stable Poincaré-invariant vacuum, the forward spectrum condition and state-independent spacelike-commuting evolution operators (arXiv:1709.03219, §§II–IV).",
+          "limits": "0 claims were left unverified. No human or expert confirmation was performed. The new part appears to be the combination of a vanishing covariant normal rate measure in de Sitter space with transfer to state-dependent preparations under Eq. (2). Borchers–Buchholz and Bros–Mosch The issue's full-solution label is broader than the theorem's scope. The issue notes qualify the claim, and the catalog summary should carry those qualifications, especia Intake marked the trajectory absent, but the pinned folder contains a selected replay and research log. Their coverage is the final finite verification, and discovery pro"
+        }
+      ]
     }
   },
   "revisions": [],
   "reviews": {},
   "activity": {
     "since": "2026-12-02",
-    "updated": "2026-12-07",
+    "updated": "2026-12-08",
     "days": [
       {
         "date": "2026-12-02",
         "problems": 19,
-        "solutions": 49,
+        "solutions": 50,
         "reviews": 0,
         "challenges": 0
       },
       {
         "date": "2026-12-03",
         "problems": 11,
-        "solutions": 76,
+        "solutions": 78,
         "reviews": 0,
         "challenges": 2
       },
@@ -5924,86 +6740,37 @@
       },
       {
         "date": "2026-12-07",
-        "problems": 6,
-        "solutions": 0,
+        "problems": 8,
+        "solutions": 19,
         "reviews": 0,
         "challenges": 1
+      },
+      {
+        "date": "2026-12-08",
+        "problems": 0,
+        "solutions": 21,
+        "reviews": 0,
+        "challenges": 0
       }
     ],
-    "submissions": 281,
-    "contributors": 43,
-    "named_contributors": 47,
-    "accepted_problems": 29,
-    "accepted_solutions": 170,
+    "submissions": 326,
+    "contributors": 45,
+    "named_contributors": 48,
+    "accepted_problems": 30,
+    "accepted_solutions": 207,
     "grades": {
-      "A": 21,
-      "B": 138,
-      "C": 11
+      "A": 29,
+      "B": 166,
+      "C": 12
     },
     "recent": [
       {
         "kind": "solution",
-        "problem": "PC-1363",
-        "title": "verified finite midpoint test for two-stage thermal acceleration",
-        "date": "2026-12-07",
+        "problem": "PC-2620",
+        "title": "A corner-localized decay branch with a unique slowest mode in an open Lindblad lattice",
+        "date": "2026-12-08",
         "grade": "A",
-        "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/237",
-        "contributors": [
-          {
-            "name": "Ruogu Li",
-            "affiliation": "DEEPCURVE"
-          }
-        ]
-      },
-      {
-        "kind": "solution",
-        "problem": "Problem 77",
-        "title": "A binary first-return conjugacy, entropy above 0.043136289 and a triangle of tracer velocities in the ABC flow",
-        "date": "2026-12-06",
-        "grade": "A",
-        "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/292",
-        "contributors": [
-          {
-            "name": "Denis Titov",
-            "affiliation": "Independent researcher"
-          }
-        ]
-      },
-      {
-        "kind": "solution",
-        "problem": "Problem 101",
-        "title": "Bounding the minimum duration of a global Rydberg CZ gate between 7.61131 and 7.61139",
-        "date": "2026-12-06",
-        "grade": "A",
-        "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/291",
-        "contributors": [
-          {
-            "name": "Denis Titov",
-            "affiliation": "Independent researcher"
-          }
-        ]
-      },
-      {
-        "kind": "problem",
-        "problem": "PC-90013",
-        "title": "Largest SSP coefficient of 17-stage fourth-order explicit Runge–Kutta methods (SSPRK(17,4))",
-        "date": "2026-12-07",
-        "grade": null,
-        "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/290",
-        "contributors": [
-          {
-            "name": "Walter Lehn",
-            "affiliation": "Independent researcher"
-          }
-        ]
-      },
-      {
-        "kind": "problem",
-        "problem": "PC-90012",
-        "title": "Weak-pump asymptotics of photon generation with homodyne feedback in a degenerate parametric oscillator",
-        "date": "2026-12-07",
-        "grade": null,
-        "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/301",
+        "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/334",
         "contributors": [
           {
             "name": "Kangqiao Liu",
@@ -6013,11 +6780,39 @@
       },
       {
         "kind": "solution",
-        "problem": "Problem 73",
-        "title": "Post-freeze follow-up to D21 for the bit-flipped CCZ exposure floor (about 3.503 to above 3.53118)",
-        "date": "2026-12-07",
+        "problem": "PC-7067",
+        "title": "A necessary and sufficient gap-stability criterion from unperturbed low-energy marginals on logarithmic regions",
+        "date": "2026-12-08",
+        "grade": "A",
+        "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/328",
+        "contributors": [
+          {
+            "name": "Denis Titov",
+            "affiliation": "Independent researcher"
+          }
+        ]
+      },
+      {
+        "kind": "solution",
+        "problem": "PC-5539",
+        "title": "Constructing the purified Gibbs MPS in polynomial time at every fixed temperature for 1D power-law chains",
+        "date": "2026-12-08",
+        "grade": "A",
+        "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/324",
+        "contributors": [
+          {
+            "name": "Denis Titov",
+            "affiliation": "Independent researcher"
+          }
+        ]
+      },
+      {
+        "kind": "solution",
+        "problem": "PC-1818",
+        "title": "A de Sitter no-go theorem for state-dependent collapse with finite normal transition rates",
+        "date": "2026-12-08",
         "grade": "B",
-        "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/288",
+        "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/342",
         "contributors": [
           {
             "name": "Denis Titov",
@@ -6026,82 +6821,110 @@
         ]
       },
       {
-        "kind": "problem",
-        "problem": "PC-90011",
-        "title": "Scaling of the postselection cost for preparing states with extensive bipartite entanglement in monitored random quantum circuits",
-        "date": "2026-12-07",
-        "grade": null,
-        "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/300",
+        "kind": "solution",
+        "problem": "PC-2621",
+        "title": "Counting a non-mirror surface band and locating its gap closure in an open four-orbital lattice",
+        "date": "2026-12-08",
+        "grade": "B",
+        "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/340",
         "contributors": [
           {
-            "name": "Kangqiao Liu",
-            "affiliation": "School of Science, Xihua University"
-          }
-        ]
-      },
-      {
-        "kind": "problem",
-        "problem": "PC-90010",
-        "title": "Validity of the coherent-transport thermodynamic uncertainty relation in the universal Kondo crossover",
-        "date": "2026-12-07",
-        "grade": null,
-        "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/299",
-        "contributors": [
-          {
-            "name": "Kangqiao Liu",
-            "affiliation": "School of Science, Xihua University"
-          }
-        ]
-      },
-      {
-        "kind": "problem",
-        "problem": "PC-90009",
-        "title": "Minimum directional amplification in stable multiband non-Hermitian chains with a prescribed bulk singular-value gap",
-        "date": "2026-12-07",
-        "grade": null,
-        "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/298",
-        "contributors": [
-          {
-            "name": "Kangqiao Liu",
-            "affiliation": "School of Science, Xihua University"
-          }
-        ]
-      },
-      {
-        "kind": "problem",
-        "problem": "PC-90008",
-        "title": "Measurement-assisted work extraction from integrable and nonintegrable Ising eigenstates",
-        "date": "2026-12-07",
-        "grade": null,
-        "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/297",
-        "contributors": [
-          {
-            "name": "Kangqiao Liu",
-            "affiliation": "School of Science, Xihua University"
-          }
-        ]
-      },
-      {
-        "kind": "problem",
-        "problem": "PC-90007",
-        "title": "Separation of purification and charge-sharpening time scales in weakly interacting monitored fermions",
-        "date": "2026-12-07",
-        "grade": null,
-        "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/296",
-        "contributors": [
-          {
-            "name": "Kangqiao Liu",
-            "affiliation": "School of Science, Xihua University"
+            "name": "Denis Titov",
+            "affiliation": "Independent researcher"
           }
         ]
       },
       {
         "kind": "solution",
-        "problem": "Problem 98",
-        "title": "Dimer stability through g = 0.615758 and constraints on lower-energy states at (0.63, 0.09)",
-        "date": "2026-12-07",
+        "problem": "PC-3407",
+        "title": "Mixing of nonlinear quantum filters under persistent noise and a strict stationary cooling law",
+        "date": "2026-12-08",
         "grade": "B",
-        "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/277",
+        "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/339",
+        "contributors": [
+          {
+            "name": "Denis Titov",
+            "affiliation": "Independent researcher"
+          }
+        ]
+      },
+      {
+        "kind": "solution",
+        "problem": "PC-3615",
+        "title": "A material trace sum rule and polarization-resolved scattered-power bounds for the conventional electromagnetic S matrix",
+        "date": "2026-12-08",
+        "grade": "B",
+        "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/330",
+        "contributors": [
+          {
+            "name": "Denis Titov",
+            "affiliation": "Independent researcher"
+          }
+        ]
+      },
+      {
+        "kind": "solution",
+        "problem": "PC-5967",
+        "title": "Sharp suppression criterion for a photonic XZZX memory with a time-correlated spin emitter and nonuniform resets",
+        "date": "2026-12-08",
+        "grade": "B",
+        "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/338",
+        "contributors": [
+          {
+            "name": "Denis Titov",
+            "affiliation": "Independent researcher"
+          }
+        ]
+      },
+      {
+        "kind": "solution",
+        "problem": "PC-5263",
+        "title": "Exact photon budgets for cyclic harmonic pair correlations and a four-mode entanglement test",
+        "date": "2026-12-08",
+        "grade": "B",
+        "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/337",
+        "contributors": [
+          {
+            "name": "Denis Titov",
+            "affiliation": "Independent researcher"
+          }
+        ]
+      },
+      {
+        "kind": "solution",
+        "problem": "PC-5158",
+        "title": "A volume-uniform Floquet–Gibbs bound at finite contact strength with a quadratic finite-period correction",
+        "date": "2026-12-08",
+        "grade": "B",
+        "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/336",
+        "contributors": [
+          {
+            "name": "Denis Titov",
+            "affiliation": "Independent researcher"
+          }
+        ]
+      },
+      {
+        "kind": "solution",
+        "problem": "PC-5656",
+        "title": "An exact criterion for optical tomography with correlated reference noise, including a zero-mean reference",
+        "date": "2026-12-08",
+        "grade": "B",
+        "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/335",
+        "contributors": [
+          {
+            "name": "Denis Titov",
+            "affiliation": "Independent researcher"
+          }
+        ]
+      },
+      {
+        "kind": "solution",
+        "problem": "PC-1382",
+        "title": "An interaction-orbital criterion for return to mean-force equilibrium, including a resonant lead contact",
+        "date": "2026-12-08",
+        "grade": "B",
+        "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/332",
         "contributors": [
           {
             "name": "Denis Titov",
