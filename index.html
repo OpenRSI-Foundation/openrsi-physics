@@ -1651,10 +1651,12 @@ function runChip(rid) {
 
 /* ---------------- figure library: one renderer per family, all drawn from small per-task specs ---------------- */
 function mx(t) {
-  const src = String(t || ""), parts = [];
+  /* 2026-12-09 (#289): community text uses GitHub math $`x`$ and **bold**; normalize the math, then bold and `code` */
+  const src = String(t || "").replace(/\$`([^`\n]+)`\$/g, (m, x) => "$" + x + "$"), parts = [];
   let last = 0; src.replace(MATH_RX, (m, off) => { parts.push([src.slice(last, off), 0], [m, 1]); last = off + m.length; return m; });
   parts.push([src.slice(last), 0]);
-  return parts.map(([x, isM]) => isM ? esc(x) : mx1(x)).join("");
+  return parts.map(([x, isM]) => isM ? esc(x) : mx1(x).replace(/`([^`]+)`/g, "<code>$1</code>")).join("")
+    .replace(/\*\*([^*]+?)\*\*/g, "<b>$1</b>");
 }
 function mx1(t) {   // plain-text sub/superscripts; identifiers such as physical_jellium_logarithm are left alone
   const ids = [];
