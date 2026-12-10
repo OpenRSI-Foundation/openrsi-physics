@@ -2605,7 +2605,7 @@ function caChart(days) {
 function commonsActivity(a) {
   if (!a || !a.days?.length) return "";
   const g = a.grades || {}, days = a.days, today = days[days.length - 1], nd = days.length;
-  const card = r => `<a class="ca-card" href="${esc(r.url)}" target="_blank" rel="noopener">
+  const card = r => `<a class="ca-card" href="${esc(r.url)}"${/^https?:/.test(r.url || "") ? ' target="_blank" rel="noopener"' : ""}>
       <div class="ca-meta"><span class="ca-kind ${r.kind === "problem" ? "p" : "s"}">${r.kind === "problem" ? "New problem" : "Solution"}</span>${r.grade ? `<span class="ca-grade g${esc(r.grade)}">Grade ${esc(r.grade)}</span>` : ""}<span class="ca-id">${esc(r.problem)}</span></div>
       <div class="ca-title">${esc(r.title)}</div>
       ${r.contributors?.length ? `<div class="ca-who">${commonsCommunityCredits(r.contributors)}</div>` : ""}</a>`;
@@ -2662,8 +2662,8 @@ function commonsCommunityEntries(p) {
     const credit = commonsCommunityCredits(s.contributors);
     const report = s.verification_report;
     return `<article class="prose"><h3><a href="${esc(s.url)}">Submission #${esc(s.issue)}</a></h3>
-      <p><b>${esc(s.status)}</b>${s.grade ? " · Grade " + esc(s.grade) : ""}${credit ? " · " + credit : ""}${s.trace ? ` · <a href="${esc(s.trace)}">Trace available</a>` : ""}</p>
-      <p>${esc(s.result)}</p>
+      <p><b>${esc(s.status)}</b>${s.grade ? " · Grade " + esc(s.grade) : ""}${s.date ? ` · accepted <time datetime="${esc(s.date)}">${esc(s.date)}</time>` : ""}${credit ? " · " + credit : ""}${s.materials ? ` · <a href="${esc(s.materials)}">Materials</a>` : ""}${s.trace ? ` · <a href="${esc(s.trace)}">Trace available</a>` : ""}</p>
+      <p>${esc(s.result).replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>")}</p>
       ${report ? `<details><summary>Verification report</summary>
         ${report.map(r => `<p><b>${esc(r.checker)}</b> ${esc(r.checked)}<br>Limits and open doubts: ${esc(r.limits)}</p>`).join("")}</details>` : ""}
     </article>`;
