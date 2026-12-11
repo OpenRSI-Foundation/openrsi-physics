@@ -2662,7 +2662,7 @@ function commonsCommunityEntries(p) {
     const credit = commonsCommunityCredits(s.contributors);
     const report = s.verification_report;
     return `<article class="prose"><h3><a href="${esc(s.url)}">Submission #${esc(s.issue)}</a></h3>
-      <p><b>${esc(s.status)}</b>${s.grade ? " · Grade " + esc(s.grade) : ""}${s.date ? ` · accepted <time datetime="${esc(s.date)}">${esc(s.date)}</time>` : ""}${credit ? " · " + credit : ""}${s.materials ? ` · <a href="${esc(s.materials)}">Materials</a>` : ""}${s.trace ? ` · <a href="${esc(s.trace)}">Trace available</a>` : ""}</p>
+      <p><b>${esc(s.status)}</b>${s.grade ? " · Grade " + esc(s.grade) : ""}${s.date ? ` · accepted <time datetime="${esc(s.date)}">${esc(s.date)}</time>` : ""}${credit ? " · " + credit : ""}${s.materials ? ` · <a href="${esc(s.materials)}">Materials</a>` : ""}${s.materials && s.materials_original ? ` (<a href="${esc(s.materials_original)}">original repository</a>)` : ""}${s.trace ? ` · <a href="${esc(s.trace)}">Trace available</a>` : ""}</p>
       <p>${esc(s.result).replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>")}</p>
       ${report ? `<details><summary>Verification report</summary>
         ${report.map(r => `<p><b>${esc(r.checker)}</b> ${esc(r.checked)}<br>Limits and open doubts: ${esc(r.limits)}</p>`).join("")}</details>` : ""}
@@ -3627,7 +3627,7 @@ const COMMONS_REPO = "https://github.com/OpenRSI-Foundation/physics-commons";
 function viewTerms() {
   const sec = (t, items) => `<li><h2>${t}</h2><ul>${items.map(x => `<li>${x}</li>`).join("")}</ul></li>`;
   return `<section class="view"><div class="terms">
-    <div><h1>Contributor Terms</h1><p class="t-upd">Last updated: 2 December 2026</p></div>
+    <div><h1>Contributor Terms</h1><p class="t-upd">Last updated: 11 December 2026</p></div>
     <p class="prose" style="margin:0">These terms apply to contributions to Physics Commons, the open problem bank of OpenRSI-Physics, and to challenges to OpenPhysics-Bench problems. Physics Commons and OpenPhysics-Bench are run by OpenRSI Foundation, a non-profit organization.</p>
     <ol class="t-sec">
     ${sec("Scope", [
@@ -3656,6 +3656,7 @@ function viewTerms() {
     ${sec("License", [
       `Text and data you submit (problem statements, solutions, write-ups) are published under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Code contributed to the Physics Commons repository, such as checking programs, is under the <a href="https://www.apache.org/licenses/LICENSE-2.0" target="_blank" rel="noopener">Apache License 2.0</a>; code you only link to keeps its own license. Material derived from Wikipedia is under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>. See the <a href="${COMMONS_REPO}/blob/main/LICENSE" target="_blank" rel="noopener">repository license</a>.`,
       "You also grant OpenRSI Foundation a non-exclusive, worldwide, royalty-free, perpetual license to use, modify and redistribute your submission.",
+      "Accepted contributions are archived by OpenRSI Foundation, which keeps a copy of the linked materials at the pinned version and may redistribute it, under the materials' own license if they carry one, otherwise with text and data under CC BY 4.0 and code under the Apache License 2.0.",
       "We may adapt its format and add checking programs, while keeping your core target (the question posed or the result claimed) unchanged."])}
     ${sec("Submission warranties", [
       "By submitting you confirm that the work is your own, or that other people's work in it is properly attributed.",
