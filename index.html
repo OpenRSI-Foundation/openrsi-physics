@@ -2565,7 +2565,7 @@ function solvedCard({ t, status, de }) {
    The navigator is a sunburst: centre = Physics, ring 2 = 19 fields (angle proportional to the number of problems,
    grouped and coloured like the homepage figure, CSS variables --hU/--hQ/--hM/--hX/--hL), ring 3 = subfields.
    Clicking a field zooms it to the full circle (its subfields fill the ring); clicking the centre goes back. */
-const CN_ST = { open: ["open", ""], partial: ["open · partial progress", "warn"], disputed: ["disputed", "bad"], solved: ["solved", "ok"], equivalent: ["equivalent entry", ""] };
+const CN_ST = { open: ["open · find a solution", ""], partial: ["partly solved · push it further", "warn"], disputed: ["disputed", "bad"], solved: ["solved", "ok"], equivalent: ["equivalent entry", ""] };
 const CN_STX = { open: "Open: no solution is known.", partial: "Open, with partial progress: special cases or weaker versions have been settled, the full problem has not.",
   disputed: "Disputed: published claims or evidence conflict, and the question is not settled.", solved: "Solved: a recent paper reports a solution (see the sources)." };
 const CN_TIER = { landmark: "Landmark", grand_challenge: "Grand challenge", research_frontier: "Research frontier", open_problem: "Open problem" };
@@ -2581,7 +2581,7 @@ const CN_VARIANT = () => window.__cnavV || "A";   // design variants kept for co
 const cnHash = (f, s) => "#commons" + (f ? "/f/" + f + (s ? "/s/" + s : "") : "");
 const cnParse = h => { const m = /^commons(?:\/f\/([a-z_]+)(?:\/s\/([a-z0-9-]+))?)?$/.exec(h); return m ? { f: m[1] || "", s: m[2] || "" } : { f: "", s: "" }; };
 
-/* Physics Commons community activity (2026-12-06 v2) */
+/* Physics Commons community activity (2026-12-12 v3) */
 const CA_K = [["problems", "New problems", "var(--accent)"], ["solutions", "Solutions", "var(--l2)"], ["reviews", "Reviews", "var(--l3)"], ["challenges", "Challenges", "var(--l4)"]];
 const caSum = d => CA_K.reduce((s, [k]) => s + (d[k] || 0), 0);
 function caChart(days) {
@@ -2639,17 +2639,22 @@ function commonsActivity(a) {
     .ca-id{color:var(--muted);margin-left:auto;font-family:var(--f-mono);font-weight:400}
     .ca-title{font:var(--s-md)/1.35 var(--f-text);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
     .ca-who{font:var(--s-xs) var(--f-sans);color:var(--muted)}
+    .ca-lb{margin:0;padding-left:1.6em;display:grid;gap:0;max-width:44em}
+    .ca-lb li{padding:7px 0;border-bottom:1px solid var(--hair)}.ca-lb li>span{font:var(--s-md) var(--f-text)}
+    .ca-lb li{display:list-item}.ca-lb li b{float:right;font:600 var(--s-md) var(--f-sans)}
     @media (max-width:900px){.ca-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
     @media (max-width:720px){.ca-top{grid-template-columns:1fr}.ca-grid{grid-template-columns:1fr}}
     </style>
-    <div class="ca-head"><h2>Community activity</h2></div>
+    <div class="ca-head"><h2>The community at work</h2></div>
     <div class="ca-top">
-      <div><div class="ca-hero"><b>${a.submissions}</b><span>submissions in ${nd} days from <strong>${a.contributors}</strong> contributors${today ? ` · <em>+${caSum(today)} today</em>` : ""}</span></div>
+      <div><div class="ca-hero"><b>${a.submissions}</b><span>submissions in ${nd} days${today ? ` · <em>+${caSum(today)} today</em>` : ""}</span></div>
         ${caChart(days)}
         <div class="ca-key">${CA_K.map(([, l, c]) => `<span><i style="background:${c}"></i>${l}</span>`).join("")}</div></div>
     </div>
-    ${a.recent?.length ? `<div class="ca-sub"><h3>Latest accepted results</h3><a class="small" href="https://github.com/OpenRSI-Foundation/physics-commons/issues?q=label%3Aaccepted" target="_blank" rel="noopener">All accepted contributions →</a></div>
+    ${a.recent?.length ? `<div class="ca-sub"><h3>Fresh results from the community</h3><a class="small" href="https://github.com/OpenRSI-Foundation/physics-commons/issues?q=label%3Aaccepted" target="_blank" rel="noopener">All accepted contributions →</a></div>
     <div class="ca-grid">${a.recent.slice(0, 6).map(card).join("")}</div>` : ""}
+    ${a.leaders?.length ? `<div class="ca-sub"><h3>Top contributors</h3><span class="small muted">accepted results</span></div>
+    <ol class="ca-lb">${a.leaders.map(l => `<li><span>${esc(l.name)}${l.affiliation ? ` <span class="muted">· ${esc(l.affiliation)}</span>` : ""}</span><b>${l.results}${l.grade_a ? ` <span class="muted">(${l.grade_a} grade A)</span>` : ""}</b></li>`).join("")}</ol>` : ""}
   </section>`;
 }
 /* End Physics Commons community activity */
@@ -2881,6 +2886,9 @@ function cnFiltered() {
   const rows = cnRows().filter(r => (!sel.f || r.field === sel.f) && (!sel.s || r.sub === sel.s) && (!F.st || r.st === F.st) && (!F.k || (F.k === "c" ? r.kind === "b" || r.ver === "checker" || r.ver === "lean" : r.kind === F.k))
     && qs.every(w => r.q.includes(w.replace(/^pc-0*/, "pc-"))));
   const rk = r => r.tier in TR ? TR[r.tier] : r.kind === "b" ? 2 : 3;
+  const nc = r => (r.p?.community_solutions || S.cf?.community_own?.[`Problem ${r.num}`]?.community_solutions || []).length;   /* 12-12 */
+  if (F.so === "act") return rows.sort((a, b) => nc(b) - nc(a) || rk(a) - rk(b) || a.no - b.no);
+  if (F.so === "new") return rows.sort((a, b) => (nc(a) > 0) - (nc(b) > 0) || rk(a) - rk(b) || a.no - b.no);
   return rows.sort(F.so === "no" ? (a, b) => a.no - b.no : F.so === "old" ? (a, b) => (a.year || 9999) - (b.year || 9999) || a.no - b.no : (a, b) => rk(a) - rk(b) || a.no - b.no);
 }
 function cnStatus(r) { const s = CN_ST[r.st] || CN_ST.open; return `<span class="cst ${s[1]}">${esc(r.stLab || s[0])}</span>`; }
@@ -3025,10 +3033,10 @@ function viewCommons() {
     .cn-land .cn-info summary{cursor:pointer;font:600 var(--s-sm) var(--f-sans)}
     .cn-land .cn-info ul{margin:8px 0 0;padding-left:1.2em;display:grid;gap:6px}
     </style>
-    <div><div class="eyebrow">OpenRSI-Physics</div><h1 style="margin-top:6px">Physics Commons</h1>
-      <p class="cn-lede">Open physics problems, each with a precise statement and the best known result. Take one on, by hand or with an AI agent.</p></div>
-    <p class="cn-rule"><b>How it works:</b> propose a problem, or beat a best known result, in a GitHub issue. Once independent checks find no serious issue, it is listed with your name.</p>
-    ${ready ? `<div class="tstats cn-stats cn-tiles">${tile(rows.length, "problems")}${tile(nChk, "with a checking program")}${ca ? tile(ca.accepted_solutions, "community results accepted") + tile(nCand, "problems with a candidate solution") + tile(ca.contributors, "contributors") : ""}</div>` : ""}
+    <div><div class="eyebrow">OpenRSI-Physics · Physics Commons</div><h1 style="margin-top:6px">${ready ? rows.length.toLocaleString("en") + " open" : "Open"} physics problems. Point your agent at one.</h1>
+      <p class="cn-lede">${ready ? nChk.toLocaleString("en") + " of them come" : "Many come"} with a checking program that scores your submission automatically.</p></div>
+    <p class="cn-rule">Propose or solve a problem listed below. Once independent checks find no serious issue, it is listed with your name. Discoveries belong to the solvers, and contributors become co-authors on our flagship paper.</p>
+    ${ready ? `<div class="tstats cn-stats cn-tiles">${tile(rows.length.toLocaleString("en"), "open problems")}${tile(nChk, "with a checking program")}${ca ? tile(ca.accepted_solutions, "community results accepted") + tile(ca.problems_advanced ?? nCand, "problems advanced by the community") + tile(ca.people ?? ca.contributors, "contributors") + (ca.institutions ? tile(ca.institutions, "institutions") : "") : ""}</div>` : ""}
     ${agentCards([CARD_SUBMIT(""), CARD_SOLVE("")])}
     ${typeof commonsActivity === "function" ? commonsActivity(ca) : ""}
     ${!ready ? `<p class="muted">Loading the problem map…</p>` : `
@@ -3048,7 +3056,7 @@ function viewCommons() {
         <input type="search" id="cn-q" placeholder="Search title, topic or number" value="${esc(F.q)}" aria-label="Search problems">
         <label class="small muted" for="cn-st">Status</label><select id="cn-st"><option value="">All</option>${Object.entries(CN_ST).map(([k, v]) => `<option value="${k}" ${F.st === k ? "selected" : ""}>${v[0]}</option>`).join("")}</select>
         <label class="small muted" for="cn-k">Problems</label><select id="cn-k"><option value="">All</option><option value="c" ${F.k === "c" ? "selected" : ""}>With checker</option><option value="b" ${F.k === "b" ? "selected" : ""}>Our problems</option><option value="p" ${F.k === "p" ? "selected" : ""}>Founding Collection</option></select>
-        <label class="small muted" for="cn-so">Order</label><select id="cn-so"><option value="notable">Landmarks first</option><option value="no" ${F.so === "no" ? "selected" : ""}>Number</option><option value="old" ${F.so === "old" ? "selected" : ""}>Open longest</option></select>
+        <label class="small muted" for="cn-so">Order</label><select id="cn-so"><option value="notable">Landmarks first</option><option value="no" ${F.so === "no" ? "selected" : ""}>Number</option><option value="old" ${F.so === "old" ? "selected" : ""}>Open longest</option><option value="act" ${F.so === "act" ? "selected" : ""}>Most community results</option><option value="new" ${F.so === "new" ? "selected" : ""}>Untouched first</option></select>
       </div>
       <div class="ctab" id="cn-list"></div>
       <button type="button" class="cn-more" id="cn-more" hidden>Show more</button>
