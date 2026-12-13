@@ -3385,7 +3385,7 @@ function mountHeroes() {   // 2026-11-29: live-drawn feature images from the loa
 }
 // hero8 (2026-11-29): canvas positions (% of 720 x 900) of the model markers on img/hero-bench-landscape.webp, exported from the
 // renderer camera by figs_src/hero/markers_mtn.py (height on the slope = the model's mean score); [key, x %, y %]
-const HERO_BENCH_MK = /*HERO8_MK*/[["astra",66.11,34.73],["sol62",59.92,40.51],["fable",54.54,40.99],["opus",45.88,44.73],["sol",66.94,40.34],["neon",51.46,44.62],["terra",37.55,44.8],["sonnet",31.98,43.64],["carbon",46.85,49.28],["hydrogen",37.0,49.41],["kimi",29.95,49.43],["minimax78",41.84,54.32],["grok",36.19,54.27],["haiku",46.03,57.54],["hy4",51.89,57.66],["luna",60.01,56.53],["deepseek",65.9,56.64],["glm",40.72,59.34],["minimax",35.08,58.98],["nemotron",61.54,66.6]]/*HERO8_MK_END*/;
+const HERO_BENCH_MK = /*HERO8_MK*/[["astra63",65.79,32.37],["astra",61.99,37.1],["sol62",58.54,40.54],["fable",52.94,41.31],["opus",45.88,44.73],["sol",40.16,43.9],["neon",66.56,40.93],["terra",51.23,46.48],["sonnet",34.65,44.48],["carbon",46.83,49.28],["hydrogen",37.0,49.41],["kimi",29.95,49.43],["minimax78",41.94,54.36],["grok",36.19,54.27],["haiku",46.03,57.54],["hy4",51.89,57.66],["luna",60.01,56.53],["deepseek",65.9,56.64],["glm",40.72,59.34],["minimax",35.3,59.17],["nemotron",61.51,66.61]]/*HERO8_MK_END*/;
 /* 2026-12-01 rv (user): hero and the three feature cards, shared by the full homepage and the first-paint shell (st = null:
    rendered before any data file has arrived; numbers are left blank and filled when site.json is in). Commons count = the
    curated Founding Collection (site.commons.count, from data/commons_founding.json at build time); the sphere image is the
@@ -3553,7 +3553,7 @@ function viewRun(id) {
     <div class="metastrip">
       <div class="w2"><span>Problem</span><b><a href="#task-${t.id}">${esc(t.short)}</a></b></div>
       <div class="w2"><span>Agent</span><b>${esc(agent)}</b></div>
-      <div><span>Level</span><b>${r.status === "running" ? msChip("running") : msChip(r.milestone, true)}</b></div>
+      <div><span>Level</span><b>${r.status === "running" ? msChip("running") : msChip(r.milestone, true) + reproTag(r.repro)}</b></div>
       <div><span>Score</span><b class="num">${r.points == null ? "–" : fmt1(r.points)}</b></div>
       <div title="Working time, not counting pauses"><span>Duration</span><b class="num">${dur(workH(r))}</b></div>
       <div title="Number of model requests in the run"><span>Turns</span><b class="num">${r.turns == null ? "—" : big(r.turns)}</b></div>
@@ -3647,6 +3647,7 @@ function viewAbout() {
       "Physicists look for loopholes. Confirmed issues are fixed, and the affected runs are scored again or rerun."]],
     ["run", "Run", "Run the agent", "6 hours, 8 cores, the vendor's agent program", [
       "Each model works alone in its vendor's agent program (Claude Code, Codex CLI, Grok Build or Antigravity CLI) at the highest reasoning setting the program offers; helper agents must use the same model.",
+      "GPT-6.3 Astra uses Codex CLI persistent mode with its reasoning time budget set to the time remaining in the run.",
       "6 hours of working time on 8 CPU cores with about 30 GB of memory and no GPU, in an isolated environment.",
       "Where the runner credits time lost to usage limits or service failures, the clock pauses and the deadline moves. MiniMax M4 received no extra wait credit for HTTP 429 responses.",
       "Agents must use the whole time, except on problems with a known maximum score, where they may stop once the original checking program confirms it."]],

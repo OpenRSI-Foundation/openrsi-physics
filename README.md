@@ -31,7 +31,7 @@ repository holds the source of its website: **https://openrsi.foundation/openrsi
 
 ## At a glance (3 December 2026)
 
-- **1,200 six-hour runs** of 20 models in agent programs such as Codex CLI, Claude Code and Antigravity CLI, on **50 open problems**, with no
+- **1,250 six-hour runs** of 21 models in agent programs such as Codex CLI, Claude Code and Antigravity CLI, on **50 open problems**, with no
   human help during a run. Every answer is scored by a checking program or a proof assistant against the best
   published result.
 - The top model (GPT-6.2 Astra, Codex CLI) beat the published result on **31** problems (+8 reproductions)
