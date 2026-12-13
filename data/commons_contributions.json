@@ -3806,6 +3806,238 @@
       ],
       "community_issue": 544,
       "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/544"
+    },
+    "405": {
+      "id": "PC-090029",
+      "no": 90029,
+      "title": "Certified maximum instability growth under fixed buoyancy jump and thickness",
+      "summary": "How strongly can a fixed shear flow become linearly unstable when the internal stratification profile varies, while its total buoyancy jump and thickness remain fixed? We propose the following finite-dimensional,",
+      "statement": "How strongly can a fixed shear flow become linearly unstable when the internal stratification profile varies, while its total buoyancy jump and thickness remain fixed?\n\nWe propose the following finite-dimensional, continuous-operator instance. All quantities are nondimensional. On z in [-12,12], set U(z)=tanh(z). For horizontal wavenumber k in [0.15,0.8], solve the inviscid, nondiffusive Boussinesq Taylor–Goldstein boundary-value problem\n\n~~~\n(U-c)^2 (w''-k^2 w) - (U-c) U'' w + N_q^2(z) w = 0,\nw(-12)=w(12)=0, w not identically zero.\n~~~\n\nWith disturbances proportional to exp[i k(x-c t)], the amplitude growth rate is sigma=k Im(c). Define\n\n~~~\nN_ref^2(z) = (1/2) sech^2(4z),\ns(z) = tanh(4z)/tanh(48),\nN_q^2(z) = N_ref^2(z) q(s(z)).\n~~~\n\nThe admissible q are even real polynomials of degree at most 14 satisfying, on the full continuous interval,\n\n~~~\n1/2 <= q(s) <= 3/2 for every s in [-1,1],\nintegral_{-12}^{12} N_q^2 dz = integral_{-12}^{12} N_ref^2 dz,\nintegral_{-12}^{12} z^2 N_q^2 dz = integral_{-12}^{12} z^2 N_ref^2 dz.\n~~~\n\nThus the total buoyancy jump, centroid and second-moment thickness are fixed. The pointwise envelope prevents concentration into arbitrarily sharp spikes. The two moment constraints leave six independent polynomial coordinates. The coefficient 1/2 is the reference centerline stratification, not a bulk Richardson number.\n\nDetermine or tighten an enclosure for\n\n~~~\nGamma_* = sup ( {0} union\n                { k Im(c) : q admissible, k in [0.15,0.8],\n                  c a growing eigenvalue of the continuous TG problem } ).\n~~~\n\nThe intended research output is a validated unstable construction giving a lower bound, and an independently checkable upper bound covering every admissible profile, wavenumber and growing branch. All growing branches count. This is a Holmboe-reference instance, not a restriction to Holmboe-labelled modes. Mechanism descriptions and changes are welcome as **non-blocking informational commentary**; no mechanism label is a condition for accepting a valid bound.\n\n**Fixed certified starting endpoints (revision 2).** The endpoints for this version are\n\n~~~\nL_0 = 0.07349546544  (exact rational),\nU_0 = 1/(2 sqrt(3)) = sqrt(1/12)  (exact radical).\n~~~\n\nThe fixed positive lower endpoint is certified for an admissible profile obtained from the previous competent SLSQP control, now reconstructed from six exact rational free coordinates and the exact finite-domain moment constraints. Its certificate uses k=0.6141700146899239 and a root box centered at c=0.33326074186694615 + 0.1196663198946918 i, with radius 10^(-12) in each real coordinate. A validated Taylor/Picard integration, including explicit truncation remainder bounds, and a complex Krawczyk contraction prove an exact continuous TG root in this box. The exact mathematical lower edge gives\n\n~~~\n0.6141700146899239 * (0.1196663198946918 - 10^(-12))\n = 0.07349546544699782543738863205402 > L_0.\n~~~\n\nThe verifier checks this inequality using its outward-rounded root box, with a positive margin approximately 6.998e-12. The six exact rational coefficients are in `optimized_control_certificate.json`; the two dependent coefficients are recomputed by certified finite-domain quadrature. The continuous envelope passes a 1024-subinterval Bernstein certificate. These are independently computed certificates, not adoption of the reviewer's rounded numerical estimates.\n\nAn additional independently certified q=1 control at k=53/100 has lower bound 0.0616320204375. The frozen L_0 therefore exceeds the unmodified reference rather than leaving the known optimized control as an easy partial improvement. Root uniqueness is asserted only within each reported box, not over the entire spectrum. No globally optimizing profile is claimed.\n\n**Complete answer:** provide independently checkable certificates for\n\n~~~\nL_0 <= L <= Gamma_* <= U <= U_0,\nU - L <= 1/1000.\n~~~\n\n**Partial improvement:** provide a certified interval [L,U] contained in [L_0,U_0] with U-L < U_0-L_0. Report the strictly positive certified width reduction DeltaW=(U_0-L_0)-(U-L). Increasing L or decreasing U is useful; certificates may be combined by intersection. A floating-point optimization, resolution agreement or a finite-matrix eigenvalue bound without continuum error control does not qualify. The width 0.001 is a prespecified benchmark accuracy convention, not a literature theorem.\n\n**Uniform upper certificate.** For a growing eigenvalue, let w=(U-c)^(1/2) F. This is nonsingular because Im(c)>0. Integration by parts and the imaginary part of the transformed TG equation give\n\n~~~\nintegral (|F'|^2+k^2|F|^2) dz\n = integral (U'^2/4-N_q^2) |F|^2 / |U-c|^2 dz.\n~~~\n\nSince q>=1/2, the numerator is at most G(z)=[sech^4(z)-sech^2(4z)]/4. This envelope is nonnegative: cosh(4z)-cosh(z)^2=(x-1)(8x-1)>=0 for x=cosh(z)^2>=1. Its whole-line integral is exactly 5/24, so its finite-domain integral is at most 5/24. Extend F by zero outside [-12,12]. The one-dimensional inequality ||F||_infinity^2 <= ||F||_2 ||F'||_2, followed by a^2+k^2 b^2>=2kab, yields\n\n~~~\nIm(c)^2 (||F'||_2^2+k^2||F||_2^2)\n <= (5/24) ||F||_infinity^2,\nsigma^2 <= 5k/48 <= 1/12  for k<=4/5.\n~~~\n\nThus Gamma_*<=U_0 for every admissible profile and every growing branch. The full proof and exact-rational algebra checks are in the archive. This is an application of the classical transformation and Sobolev inequality, not a new stability theorem. It is strictly stronger than the previous pointwise Howard baseline 191/500.",
+      "best_known": "Hirota & Morrison (2016) develop stability-boundary methods and sufficient stability criteria for continuous, monotonic stratified shear profiles. They also recall Howard's growth bound, which in the present notation implies ~~~ sigma^2 <= max_z [U'(z)^2/4 - N_q^2(z)] ~~~ for an unstable mode. Maximizing the right side using the admissible lower envelope gives an elementary uniform upper baseline. Such a bound generally does not identify an optimizing profile or prove that a numerical optimum is global. Olsthoorn, Kaminski & Robb (2023) demonstrate sensitivity to the detailed shear/stratification arrangement, including mixed KH/Holmboe behavior. Their parameter study does not optimize the moment-constrained polynomial family above. We have not identified a published optimum or sharp enclosure for this exact constrained problem. Local pilot optimization suggests that merely beating the unmodified tanh reference is too easy to be a meaningful research milestone; one earlier SLSQP control has now been reconstructed and continuously certified to provide the fixed lower baseline above. It is not a global optimum or a published record. **Open-status limitation:** this is a proposer-formulated extremal problem motivated by the literature. We have not located a recent paper explicitly posing this exact constrained extremum as open. Please assess its scientific interest and whether a stronger existing theorem settles it before accepting it into the collection. Absence of a search hit is not a novelty proof.",
+      "field": "fluid_dynamics",
+      "sub": "other",
+      "also": [],
+      "tags": [],
+      "status": "open",
+      "type": "numerical_bound",
+      "tier": "open_problem",
+      "evidence": "E1",
+      "checked": "2026-12-13",
+      "verification": "expert",
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/1512.00963",
+          "title": "Stability Boundaries and Sufficient Stability Conditions for Stably Stratified, Monotonic Shear Flows",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2208.01821",
+          "title": "The Dynamics of Asymmetric Stratified Shear Instabilities",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/physics/0503241",
+          "title": "On Holmboe's instability for smooth shear and density profiles",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2009.06185",
+          "title": "Eigenvalue bounds for compressible stratified magneto-shear flows varying in two transverse directions",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2512.07817",
+          "title": "Integral constraints on the linear instability of stratified flow with planar shear at an arbitrary angle to the vertical",
+          "role": "background"
+        }
+      ],
+      "proposers": [
+        {
+          "name": "Shuai Meng",
+          "affiliation": "University of California, Berkeley"
+        }
+      ],
+      "community_issue": 405,
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/405"
+    },
+    "406": {
+      "id": "PC-090030",
+      "no": 90030,
+      "title": "Minimum initial disturbance energy for a prescribed irreversible-mixing target",
+      "summary": "For a prescribed, nominally linearly stable stratified shear flow, what is the least initial velocity-perturbation energy that achieves a specified excess irreversible-mixing target by a fixed deadline? To make the first version",
+      "statement": "For a prescribed, nominally linearly stable stratified shear flow, what is the least initial velocity-perturbation energy that achieves a specified excess irreversible-mixing target by a fixed deadline?\n\nTo make the first version finite and reproducible, we propose a two-dimensional pressure-driven channel instance. A three-dimensional extension would be a separate version.\n\nOn Omega=[0,4*pi] x [-1,1], with coordinates (x,z), solve the total-field incompressible Boussinesq system\n\n~~~\npartial_t v + v.grad(v) = -grad(p) + b e_z\n                          + Re^{-1} laplacian(v) + (2/Re) e_x,\npartial_t b + v.grad(b) = (Re Pr)^{-1} laplacian(b),\ndiv(v)=0.\n~~~\n\nUse periodicity in x, no-slip velocity and zero normal buoyancy flux at z=+-1. Set Re=500, Pr=1, J=0.1, delta=0.025 and T=100, in channel-half-depth and laminar-centerline-speed units. The laminar velocity is U(z)=1-z^2. Let\n\n~~~\ng(s) = (1-s^2) exp[-(s/delta)^2],\nb_0(z) = (J/2) integral_0^z g(s) ds / integral_0^1 g(s) ds.\n~~~\n\nThis is a smooth, stably stratified two-layer buoyancy profile with total jump J and an exactly compatible insulating boundary condition. It is a boundary-compatible variant of the narrow-interface configuration used in stratified Poiseuille mixing studies, not an exact reproduction of their initial data. Buoyancy evolves freely; the prescribed pressure gradient supplies the same forcing in every proposed result run.\n\nOnly the initial velocity disturbance is optimized. The initial buoyancy is fixed. Write v(0)=U e_x + (partial_z psi_0, -partial_x psi_0), with\n\n~~~\npsi_0(x,z) = (1-z^2)^2 sum_{n=1}^8 sum_{m=0}^{12}\n             [A_nm cos(nx/2) + B_nm sin(nx/2)] P_m(z),\n~~~\n\nwhere P_m is the Legendre polynomial and A_nm,B_nm are real. This class is divergence-free, satisfies no slip and has no streamwise-mean perturbation. The finite initial-control space does not truncate the modes generated by the subsequent nonlinear PDE. Define initial energy per unit area by\n\n~~~\nE_0 = (1/(2|Omega|)) integral_Omega |v(0)-U e_x|^2 dA.\n~~~\n\nFor any buoyancy field, let b_*(z,t) be its adiabatically sorted, monotonically increasing rearrangement with the same parcel-volume distribution, and define background potential energy per unit area\n\n~~~\nB(t) = -(1/|Omega|) integral_Omega z b_*(z,t) dA.\n~~~\n\nLet B_lam(T) be the same quantity for the unperturbed run, whose buoyancy obeys one-dimensional Neumann diffusion from b_0. The completely homogenized, zero-mean buoyancy state has B_hom=0. Define the finite-time excess-mixing fraction\n\n~~~\nF_mix = [B(T)-B_lam(T)]/[B_hom-B_lam(T)].\n~~~\n\nThe proposed target is F_mix >= 0.10. Determine or tighten bounds on\n\n~~~\nE_* = inf {E_0 : an admissible initial disturbance has F_mix >= 0.10 at T=100}.\n~~~\n\nThe denominator is fixed by the independent laminar control. This operational measure compares the irreversible change of the sorted state with molecular diffusion over the same time; it is not a buoyancy-flux proxy or a universal turbulent mixing-efficiency coefficient. The objective minimizes the initial disturbance energy, not the total pressure-work input.",
+      "best_known": "Eaves & Caulfield (2015) already identify numerical minimal seeds for **transition to turbulence** in stratified plane Couette flow using nonlinear direct-adjoint optimization. We do not claim that minimal-seed research itself is new. Marcotte & Caulfield (2018) optimize initial perturbations of **fixed energy** for mixing in two-dimensional stratified Poiseuille flow at Pr=1. Their objectives include mix-norm minimization and perturbation-energy growth; their conclusion identifies unresolved questions about optimal mixing mechanisms and effective mixing at constrained energy cost. The proposed contribution is the inverse question: a specified sorted-state mixing target, finite deadline, fixed initial-control class and independently reproduced minimum-energy constructions. No strongest published value of E_* for the instance above has been identified. The cited papers motivate the broader question but do not explicitly pose this exact finite-dimensional threshold. **Open-status limitation:** novelty and significance of this particular inverse formulation need domain-expert check. Reformulating a known optimization problem does not by itself establish a new physical discovery.",
+      "field": "fluid_dynamics",
+      "sub": "other",
+      "also": [],
+      "tags": [],
+      "status": "open",
+      "type": "numerical_bound",
+      "tier": "open_problem",
+      "evidence": "E2",
+      "checked": "2026-12-13",
+      "verification": "expert",
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/1709.08454",
+          "title": "Optimal mixing in two-dimensional stratified plane Poiseuille flow at finite Péclet and Richardson numbers",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/1509.06334",
+          "title": "Disruption of SSP/VWI states by a stable stratification",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2111.09363",
+          "title": "Robust and efficient identification of optimal mixing perturbations using proxy multiscale measures",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2210.00555",
+          "title": "Péclet-number dependence of optimal mixing strategies identified using multiscale norms",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2108.07064",
+          "title": "Mixing by stirring: optimizing shapes and strategies",
+          "role": "background"
+        }
+      ],
+      "proposers": [
+        {
+          "name": "Shuai Meng",
+          "affiliation": "University of California, Berkeley"
+        }
+      ],
+      "community_issue": 406,
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/406"
+    },
+    "689": {
+      "id": "PC-090032",
+      "no": 90032,
+      "title": "Is boundary control of advection–diffusion uniformly bounded at exactly two transit times?",
+      "summary": "A scalar field moves at unit speed along a channel of unit length. For diffusivity $\\varepsilon>0$ and time $T>0$, consider $$ u_t+u_x=\\varepsilon u_{xx},\\qquad 0<x<1,\\quad 0<t<T, $$ $$ u(t,0)=f(t),\\qquad u(t,1)=0,\\qquad",
+      "statement": "A scalar field moves at unit speed along a channel of unit length. For diffusivity $\\varepsilon>0$ and time $T>0$, consider\n\n$$\nu_t+u_x=\\varepsilon u_{xx},\\qquad 0<x<1,\\quad 0<t<T,\n$$\n\n$$\nu(t,0)=f(t),\\qquad u(t,1)=0,\\qquad u(0,x)=u_0(x).\n$$\n\nThe inlet value $f$ is the only control. Define the worst-case cost of driving the field to zero by\n\n$$\nC_\\varepsilon(T)=\\sup_{\\|u_0\\|_{L^2(0,1)}\\le 1}\n\\inf\\bigl\\{\\|f\\|_{L^2(0,T)}:u(T,\\cdot)=0\\bigr\\}.\n$$\n\nThe control may depend on both $\\varepsilon$ and $u_0$. Prove or disprove that\n\n$$\n\\limsup_{\\varepsilon\\downarrow0} C_\\varepsilon(2)<\\infty.\n$$",
+      "best_known": "Koike and Laheurte [1, Theorem 1.3] prove that as diffusivity tends to zero, the cost diverges for every fixed $T<2$ and tends to zero for every fixed $T>2$. Their 28 September 2026 preprint explicitly leaves $T=2$ open.",
+      "field": "mathematical_physics",
+      "sub": "other",
+      "also": [],
+      "tags": [],
+      "status": "open",
+      "type": "conjecture",
+      "tier": "open_problem",
+      "evidence": "E1",
+      "checked": "2026-12-13",
+      "verification": "expert",
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/2609.35355",
+          "title": "Uniform null-controllability times for the Coron--Guerrero problems are $2$ and $2 + 2 \\sqrt{2}$",
+          "role": "background"
+        },
+        {
+          "url": "https://www.ceremade.dauphine.fr/~glass/assets/pdf/TVV.pdf",
+          "title": "A complex-analytic approach to the problem of uniform controllability of a transport equation in the vanishing viscosity limit",
+          "role": "background"
+        },
+        {
+          "url": "https://doi.org/10.3233/asy-2005-707",
+          "title": "Singular optimal control: A linear 1-D parabolic–hyperbolic example",
+          "role": "background"
+        },
+        {
+          "url": "https://doi.org/10.5802/crmath.405",
+          "title": "On uniform controllability of 1D transport equations in the vanishing viscosity limit",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2608.08041",
+          "title": "Optimal cost of fast boundary controls for the one-dimensional heat equation",
+          "role": "background"
+        }
+      ],
+      "proposers": [
+        {
+          "name": "Jiachen Li",
+          "affiliation": "The University of Texas at Austin"
+        }
+      ],
+      "community_issue": 689,
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/689"
+    },
+    "690": {
+      "id": "PC-090031",
+      "no": 90031,
+      "title": "Can controls at the two ends of a no-slip channel stop any 2D flow in arbitrarily short time?",
+      "summary": "Let $\\Omega=(0,L)\\times(-1,1)$ with $L>0$. The top and bottom walls are stationary. The controls are the velocity traces at the two open ends $x=0,L$, with no prescribed bound on their size. There is no body force. Let $V$",
+      "statement": "Let $\\Omega=(0,L)\\times(-1,1)$ with $L>0$. The top and bottom walls are stationary. The controls are the velocity traces at the two open ends $x=0,L$, with no prescribed bound on their size. There is no body force.\n\nLet $V$ consist of divergence-free fields in $L^2(\\Omega;\\mathbb R^2)$ with zero normal trace on $y=\\pm1$. For every $T>0$ and every $u_0\\in V$, can the controls bring the entire fluid exactly to rest at time $T$?\n\nMore precisely, prove or disprove the existence, for every such $L,T,u_0$, of a velocity $u\\in C([0,T];V)\\cap L^2(0,T;H^1(\\Omega;\\mathbb R^2))$ and a pressure $p$ satisfying the unforced Navier–Stokes equations in distributions,\n\n$$\n\\partial_t u+(u\\cdot\\nabla)u+\\nabla p=\\Delta u,\\qquad \\nabla\\cdot u=0,\n$$\n\nwith no-slip trace $u=0$ on $y=\\pm1$ for almost every time, $u(0)=u_0$ and $u(T)=0$. This is the rectangular channel case of Lions' control problem [1].",
+      "best_known": "For each fixed deadline, boundary control alone works for sufficiently small initial data. For arbitrary initial data, Coron, Marbach, Sueur and Zhang (2019) proved exact stopping with an additional interior force $f$ satisfying $\\|f\\|_{L^1(0,T;H^k(\\Omega))}\\le\\eta$ for any prescribed integer $k\\ge0$ and $\\eta>0$ [2]. The open step is to achieve $f=0$.",
+      "field": "fluid_dynamics",
+      "sub": "other",
+      "also": [],
+      "tags": [],
+      "status": "open",
+      "type": "conjecture",
+      "tier": "research_frontier",
+      "evidence": "E3",
+      "checked": "2026-12-13",
+      "verification": "expert",
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/1901.01525",
+          "title": "On the controllability of the Navier-Stokes equation in a rectangle, with a little help of a distributed phantom force",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/1801.01860",
+          "title": "Controllability of the Navier-Stokes equation in a rectangle with a little help of a distributed phantom force",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/1612.08087",
+          "title": "Small-time global exact controllability of the Navier-Stokes equation with Navier slip-with-friction boundary conditions",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2004.04358",
+          "title": "Smooth controllability of the Navier-Stokes equation with Navier conditions. Application to Lagrangian controllability",
+          "role": "background"
+        },
+        {
+          "url": "https://doi.org/10.1007/s00021-022-00689-0",
+          "title": "Global Controllability of the Navier–Stokes Equations in the Presence of Curved Boundary with No-Slip Conditions",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2212.01221",
+          "title": "Localized and degenerate controls for the incompressible Navier-Stokes system",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2411.02200",
+          "title": "Global controllability of Boussinesq channel flows only through the temperature",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2505.07366",
+          "title": "Global small-time approximate null and Lagrangian controllability of the viscous non-resistive MHD system in a $3D$ domain with Navier type boundary conditions",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2506.19764",
+          "title": "Controllability of Boussinesq flows driven by finite-dimensional and physically localized forces",
+          "role": "background"
+        }
+      ],
+      "proposers": [
+        {
+          "name": "Jiachen Li",
+          "affiliation": "The University of Texas at Austin"
+        }
+      ],
+      "community_issue": 690,
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/690"
     }
   },
   "solutions": {
@@ -14612,6 +14844,421 @@
       ],
       "date": "2026-12-13",
       "materials": "https://github.com/DTitovAI/physics-commons-research/blob/fb454aba7d9e54ed5ce84f8011ab86e411d78556/pc-714-vertical-feedback/README.md"
+    },
+    "632": {
+      "issue": 632,
+      "problem": "Problem 28",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/632",
+      "result": "Among all ten-charge configurations containing an antipodal pair, the bicapped square antiprism is the unique Coulomb-energy minimizer up to congruence and relabelling, with all eight other charges free on the sphere. An unrestricted minimizer is also congruent to it if a pair \\(a,b\\) satisfies \\(\\lVert a+b\\rVert\\le1/10000\\) on the unit sphere. Relative to [our earlier submission](https://github.com/OpenRSI-Foundation/physics-commons/issues/620), the unrestricted ten-charge lower bound rises from 32.710799999970 to 32.715880000000, with feasible upper bound below 32.716949460148.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Denis Titov",
+          "affiliation": "Independent researcher"
+        }
+      ],
+      "grade": "C",
+      "verification_report": [
+        {
+          "checker": "Gemini 4 Neon",
+          "checked": "The system ran part of the code and verified 5 of 6 claims. It consulted 7 literature sources. Closest related result: Three non-peer-reviewed Oct-Nov 2026 Lean 4 Zenodo preprints prove full unrestricted N = 10 global optimality and uniqueness of the bicapped square antiprism (Peter Graham, doi:10.5281/zenodo.23552641, Oct 22, 2026; Katherine Xie, doi:10.5281/zenodo.23899872, Nov 2, 2026; Yang Li, doi:10.5281/zenodo.24485597, Nov 24, 2026), while the strongest",
+          "limits": "1 claims were left unverified. No human or expert confirmation was performed. Full computational reproduction was outside the verified checks. As bare logical statements, Theorems 1 and 2 are strict special cases of the unrestricted N = 10 optimality theorem already proved in the non-peer-reviewed Lean 4 preprints by Graham (Oct 2026), Xie intake.json recorded trace.present=false because the issue listed multiple markdown links under AI trajectory; the redacted 135-call trajectory is present in trace.jsonl records an official checker SHA-256 (5df79105...) differing from files/problem/task/check.py (61691987...), and the task copy here lacks"
+        }
+      ],
+      "date": "2026-12-13",
+      "materials": "https://github.com/DTitovAI/physics-commons-research/blob/ffce9edadb20e6677cee9ab77429646b00eb6ca9/thomson-10-antipodal-pair-rigidity/proof.md"
+    },
+    "660": {
+      "issue": 660,
+      "problem": "PC-966",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/660",
+      "result": "For each fixed integer $m\\ge4$ I obtain subsequential limits of the specified Hassainia–Masmoudi–Wheeler branch, in its exterior normalization, with positive area, convergence in area and $m$ outer right-angle stagnation corners. At $m=3$ I obtain $R_{\\min}/R_{\\max}>e^{-4.4/3}$ along the smooth branch and reduce a possible noncorner limit to a regular radial tangency with $0<\\Omega_*<1/4$. Thus a limiting speed at least $1/4$ along some escaping subsequence would suffice at order three, which is still open in this work.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Denis Titov",
+          "affiliation": "Independent researcher"
+        }
+      ],
+      "grade": "B",
+      "verification_report": [
+        {
+          "checker": "Gemini 4 Neon",
+          "checked": "The system ran the code and verified 8 of 8 claims. It consulted 6 literature sources. Closest related result: Huang, Tong, and Zheng (arxiv:2608.13134, Aug 2026) proved existence of standalone m-fold symmetric rotating vortex patches with 90-degree corners for all m >= 12 while explicitly stating that HMW Conjecture 1.3 on limits along the global bifurcation branches remains open; Xiuzhi Yang (doi:10.5281/zenodo.25014533, Dec 2026 unrefereed Zenodo",
+          "limits": "0 claims were left unverified. No human or expert confirmation was performed. Literature searches across OpenAlex/Semantic Scholar (pc search, pc citedby on 1712.03085 and 2608.13134) and the web found no public result prior to 2026-12-12T19:20:09Z establishing right-angle Relies on estimates (Corollary 3.1 / Appendix A for m >= 12, and Proposition 5.1 (5.2)-(5.4) for all m >= 3) from Huang-Tong-Zheng (arxiv:2608.13134), a recent August Independent direct-log cross-check replay.py verifies all 133 height cuts and 18 speed cuts, but does not independently replay the Fourier speed(m, H) routine in"
+        }
+      ],
+      "date": "2026-12-13",
+      "materials": "https://github.com/DTitovAI/physics-commons-research/blob/08bc66d7f074f016eb971348f374f6b8accc9a66/pc-966-rotating-corners/README.md"
+    },
+    "662": {
+      "issue": 662,
+      "problem": "PC-966",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/662",
+      "result": "For every integer $m\\ge3$, I obtain a positive-area subsequential limit along the specified Hassainia–Masmoudi–Wheeler branch in exterior normalization, with angular-velocity convergence, convergence in area and $m$ right-angle boundary stagnation corners. [My earlier partial result](https://github.com/OpenRSI-Foundation/physics-commons/issues/660) treated $m\\ge4$ and left a possible regular radial tangency for threefold symmetry below speed $1/4$. At $m=3$ the new proof gives $\\Omega>1/6$ on the smooth branch and a complementary-layer estimate $-U_z\\ge z e^{-aM}/(1000(2+aM))$ on the outer half of its graph, with $a=2/3$ and $M=4.4$, excluding that tangency.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Denis Titov",
+          "affiliation": "Independent researcher"
+        }
+      ],
+      "grade": "A",
+      "verification_report": [
+        {
+          "checker": "Gemini 4 Neon",
+          "checked": "The system ran the code and verified 4 of 5 claims. It consulted 5 literature sources. Closest related result: Huang, Tong, and Zheng (2026, arXiv:2608.13134) construct standalone m-fold symmetric uniformly rotating vortex patches with 90-degree corners for all m >= 12 while explicitly stating that Hassainia-Masmoudi-Wheeler Conjecture 1.3 on limits along the global bifurcation branches remains open; additionally, an unrefereed Zenodo preprint by Xiuzhi",
+          "limits": "1 claims were left unverified. No human or expert confirmation was performed. Hassainia, Masmoudi, and Wheeler (2017/2020, arXiv:1712.03085) established the global branches for m >= 3 with vanishing minimum radial derivative and posed Conjecture 1.3. Wang, Zhang, and Zhou The submission does not solve the registered Lean 4 benchmark target (missing submission/Solution.lean for exists_low_symmetry_cornered_patch); Extrema.lean formalizes The computer-assisted certificates (speed.py, tangent.py, and their replays cross_speed.py, cross_tangent.py) were written within the same author/AI workflow and rely on"
+        }
+      ],
+      "date": "2026-12-13",
+      "materials": "https://github.com/DTitovAI/physics-commons-research/blob/6975bfd05cdc132d0ee9d674b1a854b6b238a338/pc-966-threefold-limit/README.md"
+    },
+    "664": {
+      "issue": 664,
+      "problem": "PC-2430",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/664",
+      "result": "I obtain a finite-dimensional invariant spectral Lipschitz graph with exponential tracking for the prepared square-torus equation for every $\\beta>5/4$, every $\\nu>0$ and every force of the stated class, in particular at $\\beta=4/3$ below the previous $17/12$ threshold. The bounded Lipschitz order-reduced advection agrees with the original one on a positively invariant absorbing set. Pairing the input and output detunings and averaging the spectral cut gives a contraction bound of order $R\\nu^{-1}(X^{5/4-\\beta}\\log(2X)+X^{1-\\beta})$ at some squared-radius cut in $[X,2X]$.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Denis Titov",
+          "affiliation": "Independent researcher"
+        }
+      ],
+      "grade": "A",
+      "verification_report": [
+        {
+          "checker": "Gemini 4 Neon",
+          "checked": "The system ran the code and verified 4 of 4 claims. It consulted 7 literature sources. Closest related result: Yanqiu Guo (2024/2026), arXiv:2401.14642 (Indiana Univ. Math. J., DOI 10.1512/iumj.2026.75.60612), Theorem 2.2, which establishes an inertial manifold for the prepared 2D hyperviscous Navier-Stokes equation on T^2 with f in H^(1/6) for every beta > 17/12.",
+          "limits": "0 claims were left unverified. No human or expert confirmation was performed. Previously Gal and Guo (2018, DOI 10.1016/j.jde.2018.06.011) proved existence for beta >= 3/2 in 2D/3D, and Kostianko, Li, Sun, and Zelik (2020, arXiv:2006.15663; SIMA 2022) unified spatial averaging No Lean 4 formalization of lower_hyperviscosity (submission/Solution.lean) is included; Pairs.lean only covers seven elementary algebraic helper lemmas, and could not be Minor expository gaps relative to Challenge.lean's exact statement: proof.md assumes energy-class trajectories (L^infinity H intersect L^2 H^beta) when invoking the"
+        }
+      ],
+      "date": "2026-12-13",
+      "materials": "https://github.com/DTitovAI/physics-commons-research/blob/96c5651c421b62a63002f1a1fcaa3c2fcaa70f84/pc-2430-paired-cut/README.md"
+    },
+    "674": {
+      "issue": 674,
+      "problem": "PC-203",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/674",
+      "result": "For the checker's bare charged-shell model (R = ħ/(32 m_e c), κ = −1, E = −m_e c²), the first threshold coupling satisfies 1.295970565303609487198623765 < s* < 1.295970565303609487198623766 (width 1e-27; s* = 1.295970565303609487198623765273…), refining the published three-decimal value s_C = 1.296 (width 0.001).",
+      "status": "Checker-accepted",
+      "contributors": [
+        {
+          "name": "Qiwei Du",
+          "affiliation": "University at Buffalo"
+        }
+      ],
+      "grade": "C",
+      "verification_report": [
+        {
+          "checker": "Gemini 4 Neon",
+          "checked": "The system ran the code and verified 4 of 5 claims. It consulted 6 literature sources. Closest related result: Dicus, Repko, and Teplitz, Phys. Rev. D 78, 094006 (2008), arXiv:0808.1739 (Sec. II.1, Eq. 11, Fig. 1, and Table 1), who derived the exact spherical-shell matching equation for general R and kappa and reported the first crossing at R_hat = sqrt(2 m R) = 0.25 (R = 1/32), kappa = -1 as Z_C alpha = 1.296 (three decimal places; benchmark reporting",
+          "limits": "0 claims were left unverified. No human or expert confirmation was performed. Literature searches across OpenAlex (including all 10 citing works of arXiv:0808.1739 and recent citations of DOI 10.1038/s42254-023-00668-y), arXiv, Zenodo, and the web found no prior public source Overstated secondary claim in issue Notes and README: 1e-27 is NOT the narrowest bracket the checker can certify; widths down to 1.54e-28 (e.g., Slight overstatement of derivation independence in issue Notes: the trajectory shows the agent read check.py (including its exact matching determinant expression) before"
+        }
+      ],
+      "date": "2026-12-13",
+      "materials": "https://github.com/da-qing-wa/physics-commons-pc203/tree/49d60d64b863088a4bc41157529bbdc2599e82b4"
+    },
+    "675": {
+      "issue": 675,
+      "problem": "PC-714",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/675",
+      "result": "For unforced periodic 3D Navier–Stokes with $\\nu=\\kappa/N^2$, $1\\le\\kappa\\le4$, I propose matching observation bounds for the analytic band class (1), allowing adjacent vertical frequencies and order-one slow vertical velocity on a common short interval $[0,T(B)]$. At sufficiently small fixed absolute error and fixed positive time, $D$ of order $\\sqrt N$ real linear readings per initial field and exact joint moments through degree of order $N$ suffice together and are necessary separately for the full expected spectrum in sum norm, net nonlinear input integrated from zero across balls of radii up to $AN$ for fixed $A\\ge1$, and centered Reynolds stress in spatial $L^1$. For the spectrum below $N/16$ the error is bounded by $C_B(D^{-2}+e^{-c_BN})$ with moment degree $O(1+\\log D)$, with a matching power up to the exponential remainder already for one low pair.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Denis Titov",
+          "affiliation": "Independent researcher"
+        }
+      ],
+      "grade": "B",
+      "verification_report": [
+        {
+          "checker": "Gemini 4 Neon",
+          "checked": "The system ran the code and verified 6 of 6 claims. It consulted 6 literature sources. Closest related result: Cheverry (2004/2006, arxiv:math/0402408) constructs nonlinear geometric-optics moving-phase approximations and anisotropic-viscosity exact solutions for strongly oscillating incompressible flows on a uniform interval [0, T], while Hou, Yang, and Ran (Multiscale Model. Simul. 6(4), 2008) develop a two-scale moving-phase closure representation for",
+          "limits": "0 claims were left unverified. No human or expert confirmation was performed. Moving-phase multiscale representations (Cheverry 2004/2006, Hou-Yang-Ran 2008; note Hou-Yang-Ran's Caltech PDF failed local SSL verification under files/pc fetch and was verified via web search), Intake metadata lists trace.present as false (likely because the issue body formats the trace link in Markdown), whereas a 37-entry redacted trajectory file Automated checks (pressure.py, check.py, shell.py) and the 17 Lean lemmas in Phase.lean verify finite rational matrix/combinatorial identities and scalar inequalities"
+        }
+      ],
+      "date": "2026-12-13",
+      "materials": "https://github.com/DTitovAI/physics-commons-research/blob/7176f87e434cb1e01b91331b6113044377aa58aa/pc-714-moving-layers/README.md"
+    },
+    "676": {
+      "issue": 676,
+      "problem": "PC-256",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/676",
+      "result": "For the checker's four-particle 4×4 Hubbard torus (U/t = 1, antiperiodic x, periodic y), an exact-diagonalization ground-state trial certifies both entropy differences to the checker's resolution (units of 1e-9 nats): 2×1 cut Δ ∈ [−868923, −868922] (interacting lower than free), 2×2 cut Δ ∈ [335238, 335239] (interacting higher). Objective 1 versus the record 3,664,107,992 (free trial with Audenaert's bound, signs undetermined).",
+      "status": "Checker-accepted",
+      "contributors": [
+        {
+          "name": "Qiwei Du",
+          "affiliation": "University at Buffalo"
+        }
+      ],
+      "grade": "C",
+      "verification_report": [
+        {
+          "checker": "Gemini 4 Neon",
+          "checked": "The system ran the code and verified 6 of 6 claims. It consulted 10 literature sources. Closest related result: For the scoped PC-256 checker milestone, the submission beats the prior benchmark record of 3,664,107,992 units of 1e-9 nats obtained from Audenaert's sharp continuity bound (quant-ph/0610146, Theorem 1 and Eq. (6)) applied to Peschel's closed-shell U=0 free trial (cond-mat/0212631), which left both entropy-difference signs undetermined; for the",
+          "limits": "0 claims were left unverified. No human or expert confirmation was performed. No independent public source prior to issue opening (2026-12-13T02:26:31Z) was found containing these certified 1e-9-nat enclosures or sign determinations for the 2x1 and 2x2 cuts of the 4-particle The issue's AI trajectory field appends ' (redacted)' after the GitHub URL, causing intake.json to report trace.present=false and trace.url=null even though solve_pc256.py uses sparse direct LU factorization (splu) for inverse-iteration refinement, which is slow and memory-heavy (~4.5 min on 2 cores / 7.6 GB RAM) and"
+        }
+      ],
+      "date": "2026-12-13",
+      "materials": "https://github.com/da-qing-wa/physics-commons-pc256/tree/b638281c7230da46555451128d80dd1266de63b7"
+    },
+    "678": {
+      "issue": 678,
+      "problem": "PC-183",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/678",
+      "result": "For the checker's frozen dataset (Chiu, arXiv:1811.01729, Table II first block: SU(3), Nf=10, c=0.3, s=2, g_c²=7.16(2), pairs L/a = 8, 10, 12, 16), all four single-pair linear deletions are documented, in units of 0.001: omit 8 → 239(47), shift −65; omit 10 → 302(34), shift −2; omit 12 → 301(36), shift −3; omit 16 → 369(59), shift +65. The all-pair fits give 304(34) (linear) and 171(80) (quadratic). This reproduces Chiu's Table III first row, 0.239(47) and 0.171(80), and raises the documented-deletion count from 1 (record) to 4.",
+      "status": "Checker-accepted",
+      "contributors": [
+        {
+          "name": "Qiwei Du",
+          "affiliation": "University at Buffalo"
+        }
+      ],
+      "grade": "C",
+      "verification_report": [
+        {
+          "checker": "Gemini 4 Neon",
+          "checked": "The system ran the code and verified 6 of 6 claims. It consulted 8 literature sources. Closest related result: For the scoped checker benchmark, Chiu (arXiv:1811.01729, Phys. Rev. D 99, 014507 (2019), Sec. IV and Table III row 1) provides the frozen g_c^2 = 7.16(2) dataset and documents 1 single-pair linear deletion (omitting L/a = 8: 0.239(47)) plus the all-pair quadratic fit (0.171(80)), while Sec. VII checks omitting L/a = 16 only at g_c^2 = 7.03(2).",
+          "limits": "0 claims were left unverified. No human or expert confirmation was performed. No prior public paper or repository was found documenting all four leave-one-pair-out linear continuum fits and shifts on Chiu's Table II g_c^2 = 7.16(2) block. Later lattice studies citing Chiu The issue's AI trajectory field appends '(redacted)' after the GitHub URL, which likely caused automated intake to record trace.present=false even though The public trace/trajectory.md includes verbatim excerpts of gated benchmark files (task statement, instruction, and tests README, with canary UUIDs replaced by"
+        }
+      ],
+      "date": "2026-12-13",
+      "materials": "https://github.com/da-qing-wa/physics-commons-pc183/tree/dbbfe574129a787df9c768edcc5856321117a7e9"
+    },
+    "679": {
+      "issue": 679,
+      "problem": "PC-763",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/679",
+      "result": "The checker replays the archived run k4h1d100 (A6, Rm ≈ 500, Pm = 100) in exact rational arithmetic. At all 15 eligible outputs with 0.55 ≤ χ ≤ 0.65 (t = 1012.5–1127.5), the helicity loss supported by the spectral, volume and time-integrated budgets, minus the 2% margin, is at least min_i b_i/|H_L| = 239506440029187266899/314044999994300000000 ≈ 0.762650 of |H_L|. This is the resistive share T_R/Ẽ_L of Zhou–Blackman Eq. (7). The record is 1/2, from the paper's T_D < T_R.",
+      "status": "Checker-accepted",
+      "contributors": [
+        {
+          "name": "Qiwei Du",
+          "affiliation": "University at Buffalo"
+        }
+      ],
+      "grade": "C",
+      "verification_report": [
+        {
+          "checker": "Gemini 4 Neon",
+          "checked": "The system ran the code and verified 5 of 5 claims. It consulted 6 literature sources. Closest related result: Zhou & Blackman (arXiv:2302.06042v2; Phys. Rev. E 109, 015206, 2024; Zenodo dataset doi:10.5281/zenodo.7632994), who state T_D < T_R (T_R/E_L > 1/2) at chi = 0.6 and plot bin-averaged T_D/E_L in Fig. 1(b) for run A6 (Rm ≈ 500, Pm = 100; spectral bin mean T_R/E_L ≈ 0.823 in 0.55 <= chi <= 0.65), while leaving the Rm -> infinity pre-saturation",
+          "limits": "0 claims were left unverified. No human or expert confirmation was performed. No prior public paper or repository was found reporting the certified pointwise three-budget exact-rational lower bound 239506440029187266899/314044999994300000000 (≈ 0.762650) across all 15 Benchmark-ceiling design note (verifier-side, not submitter error): check.py deterministically computes supported_loss from four bundled archive files and Pre-session probe omitted from trajectory: log.md and the session brief in trace/trajectory.md disclose an earlier 2026-12-12 probe using check.py's replay() that"
+        }
+      ],
+      "date": "2026-12-13",
+      "materials": "https://github.com/da-qing-wa/physics-commons-pc763/tree/205cfe4d42eeecace4ecdb0945c54e25dd11f3b1"
+    },
+    "680": {
+      "issue": 680,
+      "problem": "PC-221",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/680",
+      "result": "The electron-admissible GiBUU 2025 mixture with in-medium weight w = 394/487 ≈ 0.80903 (the electron rule's lower bound) gives χ² = 24.0662… → 24.07 on the 27 MicroBooNE BNB ν_μ Ar mesonless (p_p1, N_p) bins of arXiv:2609.40237v1 Block 1, below the published record 25.33 (GiBUU 2025 InMed, w = 1). χ²(w) is quadratic and was minimised in exact rational arithmetic; 24.07 is the best rounded score the checker allows.",
+      "status": "Checker-accepted",
+      "contributors": [
+        {
+          "name": "Qiwei Du",
+          "affiliation": "University at Buffalo"
+        }
+      ],
+      "grade": "C",
+      "verification_report": [
+        {
+          "checker": "Gemini 4 Neon",
+          "checked": "The system ran the code and verified 5 of 5 claims. It consulted 6 literature sources. Closest related result: GiBUU 2025 InMed (w = 1) achieving chi^2 = 25.33 over the 27 Block 1 (p_{p1}, N_p) bins in MicroBooNE Collaboration, arXiv:2609.40237 (Table 4 and Sec. IV.5, best among all generators in Tables 4-5 and supplementary comparisons), together with its two-bin nu_e proton kinetic-energy p-value of 0.081 in MicroBooNE Collaboration, arXiv:2603.13593",
+          "limits": "0 claims were left unverified. No human or expert confirmation was performed. arXiv:2609.40237v1 was submitted on 2026-09-30 and has 0 citations in OpenAlex (`pc work 2609.40237`); web searches across arXiv, INSPIRE-HEP, Zenodo, and clopen.solutions found no prior public post The issue's AI trajectory field appends '(redacted)' to the GitHub URL, which appears to have caused intake metadata to record trace.url=null and trace.present=false The traced session started from an author-written prompt that already stated the outcome of an earlier unlogged feasibility probe (including the 394/487 bound and"
+        }
+      ],
+      "date": "2026-12-13",
+      "materials": "https://github.com/da-qing-wa/physics-commons-pc221/tree/d22e1528f5cfc99938e9aefbb6516928afbf69ef"
+    },
+    "681": {
+      "issue": 681,
+      "problem": "PC-510",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/681",
+      "result": "For the frozen zero-pressure, fixed-cell Γ-point harmonic models of paracetamol forms I and II (Zhou et al. 2026, Fig. 4c; package `models.json`), the checker's interval arithmetic certifies Δ = F_II − F_I > +0.001 kJ/mol on [0, 95.029] K and Δ < −0.001 kJ/mol on [95.532, 300] K. The crossover bracket narrows from the published endpoint width of 300 K to 0.503 K, using 25 nodes. The model's crossover is at T* = 95.2804 K. 0.503 K is the narrowest bracket this checker can accept on the millikelvin grid, because the 0.001 kJ/mol guard fails at 95.030 K and at 95.531 K.",
+      "status": "Checker-accepted",
+      "contributors": [
+        {
+          "name": "Qiwei Du",
+          "affiliation": "University at Buffalo"
+        }
+      ],
+      "grade": "C",
+      "verification_report": [
+        {
+          "checker": "Gemini 4 Neon",
+          "checked": "The system ran the code and verified 4 of 4 claims. It consulted 6 literature sources. Closest related result: The strongest nearby published result is Zhou, Mallia, and Harrison (2026, doi:10.1021/acs.jctc.6c00750, Fig. 4c and Supporting Information 2 HA-Workflow YAML outputs), which supplies the PBE0/def2-TZVP fixed-cell Gamma-point harmonic parameters and 0 K / 300 K free-energy anchors establishing only the unrefined 300 K endpoint crossover bracket",
+          "limits": "0 claims were left unverified. No human or expert confirmation was performed. OpenAlex metadata for doi:10.1021/acs.jctc.6c00750 (published September 2026) reports 0 citations, and web searches across arXiv, Zenodo, clopen.solutions, and GitHub found no prior certified Under Sources used, the issue lists Zhou et al. (2026, doi:10.1021/acs.jctc.6c00750) and SI 2 (doi:10.1021/acs.jctc.6c00750.s002) explicitly labeled as not read (HTTP The AI trajectory field appends '(redacted)' after the GitHub URL, causing automated intake (files/intake.json) to record trace.present as false and trace.url as null"
+        }
+      ],
+      "date": "2026-12-13",
+      "materials": "https://github.com/da-qing-wa/physics-commons-pc510/tree/33404e098c7d827c31263c75ddf864ecfb1d4018"
+    },
+    "682": {
+      "issue": 682,
+      "problem": "PC-784",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/682",
+      "result": "For the checker's zero-load, 10 mM Ca²⁺ wild-type calmodulin six-state model over the full Table 2 rate box, a 4,096-leaf bisection partition certifies sup s ≤ 0.9714083429328632 for s = ∂ln T_U/∂ln k_{F12→F123}. This is below the universal record S = 1 (Bao & Liang, Eq. 7b). The true supremum, attained at a box corner and computed in exact arithmetic, is 0.881134384602…; the remaining gap of 0.090 comes from interval-arithmetic dependency in d_D.",
+      "status": "Checker-accepted",
+      "contributors": [
+        {
+          "name": "Qiwei Du",
+          "affiliation": "University at Buffalo"
+        }
+      ],
+      "grade": "C",
+      "verification_report": [
+        {
+          "checker": "Gemini 4 Neon",
+          "checked": "The system ran the code and verified 5 of 6 claims. It consulted 5 literature sources. Closest related result: Bao & Liang (arXiv:2608.11202v1, Eq. 7b) and companion paper Liang & Bao (arXiv:2608.06368v2) prove the universal upper bound d ln tau / d ln W <= 1 for harmful-side directed-rate log-sensitivity of MFPT in any finite irreducible Markov chain; Stigler et al. (Science 2011, doi:10.1126/science.1207598, abstract cached; cited by the task statement",
+          "limits": "0 claims were left unverified. No human or expert confirmation was performed. Full-text inspection of arXiv:2608.11202v1 (cited_by=0 per pc work) and arXiv:2608.06368v2 confirms neither paper studies Stigler et al.'s calmodulin six-state rate box (Bao & Liang's folding example Minor prose inaccuracy: README.md and log.md state that the submitted partition splits only the four d_D axes, whereas submission/partition.json actually contains 1 Trajectory link formatting: the issue's AI trajectory field appends '(redacted)' after the GitHub URL, causing intake metadata (intake.json) to flag trace.present=false"
+        }
+      ],
+      "date": "2026-12-13",
+      "materials": "https://github.com/da-qing-wa/physics-commons-pc784/tree/76bb103534f0a5cc1e0b3622db5c23d6fd99dab1"
+    },
+    "683": {
+      "issue": 683,
+      "problem": "PC-184",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/683",
+      "result": "We prove that the exact minimum number of terms in any connected three-tube rational representation of the time-integrated one-loop conformally coupled $\\mathrm{dS}_4$ $\\lambda\\phi^4$ quartic box kernel $R(X,q)$ is **40**, closing the benchmark term-count gap from **39** (`[1, 40]`) to **0** (`[40, 40]`). Starting from the 120 time-ordered cones of $R(X,q)$, we construct a canonical $D_4$-invariant 40-term connected representation together with a 36-flat codimension-3 minimality certificate (32 three-tube flats contributing $+1$ each and 4 four-tube vertex-star flats contributing $+2$ each). Beyond the checker's restricted 8-pole ansatz, we prove over arbitrary rational external-energy coefficients $C_T(X)\\in\\mathbb{C}(X)$ that: (1) $|T|\\ge 40$ holds across all $\\binom{12}{3}=220$ connected triples (all 60 loop-dependent triples have $\\operatorname{rank}_q=2$, $\\operatorname{rank}_{X,q}=3$ and empty intersection in $\\mathbb{C}^4_q$ at generic $X$); (2) the 160 loop-independent connected triples have exact rank 156 and nullity 4 spanned by the four disjoint local vertex-star syzygies, classifying **all $2^4=16$** minimum-cardinality 40-term representations (2 of which are $D_4$-invariant; all 16/16 verified against the official checker); and (3) even when the two disconnected two-site tubes $L_{\\{1,3\\}}$ and $L_{\\{2,4\\}}$ are admitted (256 loop-independent proper triples: exact rank 236, nullity 20), 40 remains the exact global minimum and every 40-term optimum uses connected",
+      "status": "Checker-accepted",
+      "contributors": [
+        {
+          "name": "Weiyang Jin",
+          "affiliation": "The University of Hong Kong"
+        }
+      ],
+      "grade": "B",
+      "trace": "https://github.com/WayneJin0918/physics-commons-pc184/blob/77db18cdea29fcb97629b7142bb46103b3fdd940/trace/trajectory.jsonl",
+      "verification_report": [
+        {
+          "checker": "Gemini 4 Neon",
+          "checked": "The system ran the code and verified 4 of 4 claims. It consulted 12 literature sources. Closest related result: Su and Yang (arXiv:2611.15147, Nov 2026, Sec. 2 Eq. (14) & Table 1) reduce the one-loop scalar box to 48 basic three-tube terms (with Eq. (16) noting one routing partial-fraction relation), which combines with the disconnected-tube cancellation of He, Li, Su, and Zhu (arXiv:2608.19720, Aug 2026, Sec. 3.2-3.3, Eq. (46)) to give the 40-term",
+          "limits": "0 claims were left unverified. No human or expert confirmation was performed. In Sec. 5 of arXiv:2611.15147, Su and Yang explicitly note that zonotopal/stringy and simplified Born-rule constructions (He et al. 2026; Zhu 2026) may help identify relations among basic integrals Minor docstring mismatch in derive_and_prove.py: verify_exact_rational_identity states it verifies a global polynomial identity in Z[X1..X4,q1..q4], whereas the Minor trace-export timing artifact: trace/trajectory.jsonl was exported while the final background job checking all 16 minimal representations against check.py was still"
+        }
+      ],
+      "date": "2026-12-13",
+      "materials": "https://github.com/WayneJin0918/physics-commons-pc184/tree/77db18cdea29fcb97629b7142bb46103b3fdd940"
+    },
+    "684": {
+      "issue": 684,
+      "problem": "PC-5024",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/684",
+      "result": "For the registered one-dimensional binary dielectric slab family ($N \\in \\{2,\\dots,18\\}$, $b \\in [2,6]$), an exact degree-1 Gaussian-integer Bernstein PSD certificate on $N = 8$ cells over $[3.83980999,\\ 3.83981001]$ achieves **206,602 ppm** in the unmodified official checker (`L3`, `improves_record: true`), improving #195 (32,757 ppm), #202 (204,273 ppm), and #472 (205,182 ppm principal certificate; 204,416 ppm wide-interval floor). An exact 328-interval integer/rational cover (fraction-free Hermitian Bareiss elimination and exact binary reflection polynomials, 0.46 s replay) proves $10^6(U_N(b) - P_N^*(b)) < 206602.999716 < 206603$ for every $N \\in \\{2,\\dots,18\\}$ and $b \\in [2,6]$, and $< 205316.413013$ for all $N = 7$. Together these establish **206,602 ppm** as the exact maximum attainable integer-ppm score across the entire registered slab family, exceeding every seven-cell certificate by at least 1,286 points in attainable integer score.",
+      "status": "Checker-accepted",
+      "contributors": [
+        {
+          "name": "Bo Chen",
+          "affiliation": "University of Hong Kong"
+        }
+      ],
+      "grade": "B",
+      "verification_report": [
+        {
+          "checker": "Gemini 4 Neon",
+          "checked": "The system ran the code and verified 4 of 5 claims. It consulted 5 literature sources. Closest related result: Published literature establishes only the trivial 0 ppm uniform gap bound (U >= P*) in Gertler et al., Science Advances 11, eadl3237 (2025) / arXiv:2303.17691 (Eqs. (5)-(6)), while arXiv:2605.24738 (Sec. 5.3, 2026) still lists general SDP tightness characterization as an open challenge and arXiv:2606.21823 (2026) studies abstract chordal",
+          "limits": "1 claims were left unverified. No human or expert confirmation was performed. No independent public paper, arXiv preprint, Zenodo deposit, or problem-list solution prior to 2026-12-13T06:27:28Z certifies a 206,602 ppm uniform SDP relaxation gap or proves integer-ppm global Supplied AI trace (trace/verification.jsonl) is only a 4-line post-hoc artifact manifest and verification replay summary sharing a single timestamp, not a raw AI agent generate_lower_certificate.py hardcodes the rational ansatz parameters (seventh, norms, masses) without including the discovery/search script that produced them, though"
+        }
+      ],
+      "date": "2026-12-13",
+      "materials": "https://github.com/bochencs/pc5024-global-optimum/tree/2840024b5f5aac1e2c1f91ce7c9f3084e661d989"
+    },
+    "685": {
+      "issue": 685,
+      "problem": "PC-5413",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/685",
+      "result": "For the four-dimensional Coulomb renormalized energy ($d = 4$, $s = 2$) over the unrestricted admissible class $\\mathcal{A}_1$, a 32-node self-dual odd-Laguerre linear-programming certificate (degrees $1, 3, \\dots, 127$) proves $\\inf_{E \\in \\mathcal{A}_1} \\mathcal{W}(E)/(4\\pi^2) > -5.8981784116141372595371155$, limiting any improvement over $D_4$ ($-6\\sqrt{2}\\log 2 \\approx -5.88154886$) to strictly below 0.282742% of its magnitude. This improves the December 10, 2026 Eriksson preprint ($-2.949201191282$ unordered-pair, or $-5.898402382564$ in PC-5413's ordered-pair normalization) by $+2.2397 \\times 10^{-4}$. A companion 64-point positive rational quadrature certificate proves that the optimal objective $L_*$ in the same 64-dimensional odd-Laguerre space satisfies $L_* < -5.89817841161413722$, within $3.090 \\times 10^{-17}$ of the achieved bound.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Bo Chen",
+          "affiliation": "University of Hong Kong"
+        }
+      ],
+      "grade": "B",
+      "verification_report": [
+        {
+          "checker": "Gemini 4 Neon",
+          "checked": "The system ran the code and verified 4 of 4 claims. It consulted 6 literature sources. Closest related result: L. Eriksson, ARR-2026-1W1EH1548P90182D v1 (2026-12-10, https://airr.science/papers/ARR-2026-1W1EH1548P90182D/versions/v1/), Theorem 1.3 Eq. (16), which certifies the 4D Coulomb jellium lower bound e_Jel^(4) >= -2.949201191282 (M=16) in unordered-pair normalization, equivalent to W/(4 pi^2) >= -5.898402382564 in PC-5413's ordered-pair normalization",
+          "limits": "0 claims were left unverified. No human or expert confirmation was performed. Strictly improves the Dec 10, 2026 Eriksson bound by +2.2397e-4 (closing 60.68% vs 60.15% of the D_4-LN gap) using a streamlined 4D Fourier self-dual odd-Laguerre formulation (single positivity Incomplete AI discovery trajectory: trace/verification.jsonl contains only three post-hoc verification entries at a single timestamp (manifest, verify_certificate.py The quadrature ceiling L_* < -5.89817841161413722 applies to the 64-dimensional odd-Laguerre subspace (degrees <= 127), not to the unrestricted infinite-dimensional"
+        }
+      ],
+      "date": "2026-12-13",
+      "materials": "https://github.com/bochencs/pc5413-4d-coulomb-bound/tree/b9318c98b34a4783d6d3f0ded0f2f5fc0ba8465b"
+    },
+    "686": {
+      "issue": 686,
+      "problem": "PC-1325",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/686",
+      "result": "For every stationary point process in $\\mathbb{R}^3$ of unit intensity with finite local second moments and finite radius-averaged spherical-window variance coefficient $C$, a 31-node Gaussian–Laguerre and order-30 Stieltjes–Padé certificate proves $C > 0.8045605379130650239895758$. This improves #327 ($0.8000524872$) by $+4.5081 \\times 10^{-3}$ and #518 ($0.8031139715$) by $+1.4466 \\times 10^{-3}$, closing **26.13%** of the remaining gap between #518 and BCC ($0.80865102757$) and limiting any improvement over BCC to strictly less than 0.505842%. A companion 62-point positive rational quadrature certificate with an order-42 Stieltjes upper bound proves that the optimal objective $L_*$ in the same 62-dimensional odd-Laguerre space satisfies $L_* < 0.80456053791306528$, within $2.551 \\times 10^{-16}$ of the achieved bound.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Bo Chen",
+          "affiliation": "University of Hong Kong"
+        }
+      ],
+      "grade": "B",
+      "verification_report": [
+        {
+          "checker": "Gemini 4 Neon",
+          "checked": "The system ran the code and verified 5 of 5 claims. It consulted 6 literature sources. Closest related result: For universal lower bounds over all stationary unit-intensity 3D point processes, Physics Commons #518 (D. Hernandez, 2026, https://github.com/OpenRSI-Foundation/physics-commons/issues/518) proves C > 0.8031139715 using degree-60 compactly supported auxiliary functions; restricted to 3D Bravais lattices, Luo and Wei (arXiv:2609.17356, Sep 2026)",
+          "limits": "0 claims were left unverified. No human or expert confirmation was performed. No prior arXiv paper, journal article, or community submission was found with a stronger universal lower bound on the 3D spherical-window variance coefficient over all stationary point processes. AI trajectory (`trace/verification.jsonl`) only records a single-timestamp manifest and final verification/checker commands, omitting the interactive AI session history The submission omits Luo and Wei (arXiv:2609.17356, Sep 2026), which resolves BCC minimality among 3D Bravais lattices via the Sarnak-Strombergsson conjecture and"
+        }
+      ],
+      "date": "2026-12-13",
+      "materials": "https://github.com/bochencs/pc1325-spherical-variance-bound/tree/2f72e183f4aa2a5bee4577025588403114691ca2"
+    },
+    "687": {
+      "issue": 687,
+      "problem": "PC-4731",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/687",
+      "result": "For the three-dimensional unit-density uniform electron gas and classical jellium energy per particle $w = c_{\\mathrm{UEG}}(1,3)$, a 31-node Gaussian–Laguerre and order-30 Stieltjes–Padé positive-definite minorant certificate proves $w > -1.4481060852971098022511106$, controlling the finite-volume UEG indirect energy uniformly in $N$ and extending directly to unrestricted thermodynamic jellium. This improves Lieb–Narnhofer ($-1.4507927586$), the November 16, 2026 Generalised Superintelligence bound ($-1.448178733$), and the December 10, 2026 Eriksson preprint ($-1.448128411828$, improvement $+2.2327 \\times 10^{-5}$), limiting any improvement over BCC ($-1.4442307515$) to strictly below 0.268333%. A companion 62-point positive rational quadrature certificate with an order-42 Stieltjes upper bound proves that the optimal objective $L_*$ in the same 62-dimensional odd-Laguerre space satisfies $L_* < -1.44810608529710957$, within $2.311 \\times 10^{-16}$ of the achieved bound.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Bo Chen",
+          "affiliation": "University of Hong Kong"
+        }
+      ],
+      "grade": "B",
+      "verification_report": [
+        {
+          "checker": "Gemini 4 Neon",
+          "checked": "The system ran the code and verified 6 of 6 claims. It consulted 8 literature sources. Closest related result: L. Eriksson (2026-12-10, https://airr.science/papers/ARR-2026-1W1EH1548P90182D/versions/v1/) proved the unrefereed bound w >= -1.448128411828 via a degree M=16 Laguerre-incomplete-gamma dual certificate (40.60% of the LN-BCC gap); earlier, Generalised Superintelligence (2026-11-16, https://generalised.si/research/jellium-lower-bounds) proved the",
+          "limits": "0 claims were left unverified. No human or expert confirmation was performed. No earlier work (peer-reviewed or preprinted before 2026-12-13T06:27:34Z) was found that achieves w > -1.44810608529710981 or uses this exact-rational Stieltjes-Pade + self-dual Laguerre + Mobius Missing full AI session trajectory: files/intake.json marks trace.present=false, and the linked trace/verification.jsonl is only a 3-entry post-hoc manifest and Minor wording slip in Proof.md Section 3.1 (line 63): states that the recurrence F_alpha(t) = (1 - alpha F_{alpha+1}(t))/t follows from 'integrating by parts', whereas"
+        }
+      ],
+      "date": "2026-12-13",
+      "materials": "https://github.com/bochencs/pc4731-3d-jellium-bound/tree/7ad3e6e8c6217a2ae5e1563cca2b15f0587c05d4"
+    },
+    "688": {
+      "issue": 688,
+      "problem": "PC-326",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/688",
+      "result": "Scanning all 14 permitted short primitive geodesic cutoffs (`gap = 1..14`) of the Aurich–Steiner finite-cutoff Selberg staircase at 55-digit interval precision proves that `gap = 5` ($L = (\\ell_5 + \\ell_6)/2 \\approx 7.18527$) is the unique short cutoff capable of attaining L3. With minimal $10^{-6}$-tick brackets `[3429459, 3429460]`, `[3850469, 3850470]`, and `[4230156, 4230157]`, all three crossings lie within $0.40943 < 0.5$ Weyl spacings of $\\lambda_1 \\in [3.83888625, 3.83888827]$, and the certified triplet barycenter error lies in $[26287/12000000,\\ 658081/300000000] \\subset [0.00219058,\\ 0.0021936034]$, strictly below the guarded threshold $5327/2400000 \\approx 0.0022195833$ (`L3`, `improves_record: true`). Certified lower bounds exclude all 12 other monotone cutoffs, and an explicit negative slope witness at $E = 3.15$ excludes `gap = 14`.",
+      "status": "Checker-accepted",
+      "contributors": [
+        {
+          "name": "Bo Chen",
+          "affiliation": "University of Hong Kong"
+        }
+      ],
+      "grade": "B",
+      "verification_report": [
+        {
+          "checker": "Gemini 4 Neon",
+          "checked": "The system ran the code and verified 4 of 4 claims. It consulted 9 literature sources. Closest related result: Aurich and Steiner (1992), Phys. Rev. A 45, 583 (doi:10.1103/PhysRevA.45.583; DESY 91-093 preprint https://lib-extopc.kek.jp/preprints/PDF/1991/9109/9109332.pdf, Secs. III-IV, Table 1), evaluated the finite-cutoff Selberg staircase F_L(E) on the Bolza surface (regular hyperbolic octagon) at cutoff L = l_1500 ≈ 18.092 (>4 million periodic orbits),",
+          "limits": "0 claims were left unverified. No human or expert confirmation was performed. Within the scoped Bolza finite-cutoff Selberg staircase benchmark, the submission is new relative to the strongest nearby published result, Aurich and Steiner (1992, doi:10.1103/PhysRevA.45.583; Trajectory provenance: AI assistance (Gemini/Antigravity and OpenAI Codex/GPT-6.3 Astra) is declared in Tools used, but the linked trace file is a 3-entry post-hoc Minor script self-containment detail: scan_all_gaps.py imports Staircase directly from the official verifier and leaves window-endpoint exclusion checks (F_L(3.15) >"
+        }
+      ],
+      "date": "2026-12-13",
+      "materials": "https://github.com/bochencs/pc326-bolza-trace-barycenter/tree/5eff9b9803d7301486edf73b730af0591358ca6b"
     }
   },
   "revisions": [
@@ -14729,24 +15376,24 @@
       },
       {
         "date": "2026-12-13",
-        "problems": 0,
-        "solutions": 2,
+        "problems": 10,
+        "solutions": 24,
         "reviews": 0,
         "challenges": 0
       }
     ],
-    "submissions": 656,
-    "contributors": 51,
-    "named_contributors": 57,
-    "people": 118,
-    "institutions": 58,
-    "problems_advanced": 339,
+    "submissions": 688,
+    "contributors": 54,
+    "named_contributors": 59,
+    "people": 120,
+    "institutions": 60,
+    "problems_advanced": 352,
     "leaders": [
       {
         "name": "Denis Titov",
         "affiliation": "Independent researcher",
-        "results": 226,
-        "grade_a": 24
+        "results": 231,
+        "grade_a": 26
       },
       {
         "name": "Jacob Damböck",
@@ -14791,26 +15438,54 @@
         "grade_a": 1
       },
       {
-        "name": "Demetrio Belenky",
-        "affiliation": "Independent researcher",
+        "name": "Bo Chen",
+        "affiliation": "University of Hong Kong",
         "results": 8,
         "grade_a": 0
       },
       {
-        "name": "Kangqiao Liu",
-        "affiliation": "School of Science, Xihua University",
-        "results": 7,
-        "grade_a": 3
+        "name": "Demetrio Belenky",
+        "affiliation": "Independent researcher",
+        "results": 8,
+        "grade_a": 0
       }
     ],
-    "accepted_problems": 44,
-    "accepted_solutions": 478,
+    "accepted_problems": 48,
+    "accepted_solutions": 496,
     "grades": {
-      "A": 64,
-      "B": 373,
-      "C": 41
+      "A": 66,
+      "B": 381,
+      "C": 49
     },
     "recent": [
+      {
+        "kind": "solution",
+        "problem": "PC-2430",
+        "title": "Inertial manifolds for prepared two-dimensional hyperviscous flow for every exponent above 5/4",
+        "date": "2026-12-13",
+        "grade": "A",
+        "url": "#commons/p/PC-002430",
+        "contributors": [
+          {
+            "name": "Denis Titov",
+            "affiliation": "Independent researcher"
+          }
+        ]
+      },
+      {
+        "kind": "solution",
+        "problem": "PC-966",
+        "title": "The threefold outer derivative bound and right-angle limits on every Hassainia–Masmoudi–Wheeler branch of order at least three",
+        "date": "2026-12-13",
+        "grade": "A",
+        "url": "#commons/p/PC-000966",
+        "contributors": [
+          {
+            "name": "Denis Titov",
+            "affiliation": "Independent researcher"
+          }
+        ]
+      },
       {
         "kind": "solution",
         "problem": "PC-5579",
@@ -14827,155 +15502,127 @@
       },
       {
         "kind": "solution",
-        "problem": "PC-90021",
-        "title": "improved designs for e90 and e70 with uniform lower bounds on both optima",
-        "date": "2026-12-12",
-        "grade": "A",
-        "url": "#commons/p/PC-090021",
-        "contributors": [
-          {
-            "name": "Yi Tang",
-            "affiliation": "Beijing Normal University"
-          }
-        ]
-      },
-      {
-        "kind": "solution",
-        "problem": "PC-852",
-        "title": "Tighter bounds on both singlet detection thresholds and a strict separation",
-        "date": "2026-12-12",
-        "grade": "A",
-        "url": "#commons/p/PC-000852",
-        "contributors": [
-          {
-            "name": "Yi Tang",
-            "affiliation": "Beijing Normal University"
-          }
-        ]
-      },
-      {
-        "kind": "solution",
-        "problem": "PC-952",
-        "title": "Vanishing-viscosity selection by a divergent sum of comparison times for moving three-dimensional vortices",
+        "problem": "PC-4731",
+        "title": "Certified exact rational lower bound w > -1.44810608529710981 on the 3D uniform electron gas and classical jellium energy",
         "date": "2026-12-13",
         "grade": "B",
-        "url": "#commons/p/PC-000952",
+        "url": "#commons/p/PC-004731",
         "contributors": [
           {
-            "name": "Denis Titov",
-            "affiliation": "Independent researcher"
+            "name": "Bo Chen",
+            "affiliation": "University of Hong Kong"
           }
         ]
       },
       {
         "kind": "solution",
-        "problem": "PC-2808",
-        "title": "Exact aspect-ratio threshold for the planar mixed-rectangle test",
+        "problem": "PC-1325",
+        "title": "Certified exact rational lower bound C > 0.804560537913065 on the 3D spherical-window variance coefficient of stationary point processes",
         "date": "2026-12-13",
         "grade": "B",
-        "url": "#commons/p/PC-002808",
+        "url": "#commons/p/PC-001325",
         "contributors": [
           {
-            "name": "Willy Nilsson",
-            "affiliation": "Independent researcher"
+            "name": "Bo Chen",
+            "affiliation": "University of Hong Kong"
           }
         ]
       },
       {
         "kind": "solution",
-        "problem": "PC-1134",
-        "title": "Boundary Fourier law in an ordinary projected-spring cube",
+        "problem": "PC-5413",
+        "title": "Certified exact rational lower bound W/(4 pi^2) > -5.8981784116141372595371155 on the 4D Coulomb renormalized energy over A_1",
         "date": "2026-12-13",
         "grade": "B",
-        "url": "#commons/p/PC-001134",
+        "url": "#commons/p/PC-005413",
         "contributors": [
           {
-            "name": "Willy Nilsson",
-            "affiliation": "Independent researcher"
+            "name": "Bo Chen",
+            "affiliation": "University of Hong Kong"
+          }
+        ]
+      },
+      {
+        "kind": "problem",
+        "problem": "PC-90032",
+        "title": "Is boundary control of advection–diffusion uniformly bounded at exactly two transit times?",
+        "date": "2026-12-13",
+        "grade": null,
+        "url": "#commons/p/PC-090032",
+        "contributors": [
+          {
+            "name": "Jiachen Li",
+            "affiliation": "The University of Texas at Austin"
           }
         ]
       },
       {
         "kind": "solution",
-        "problem": "PC-714",
-        "title": "Sharp observation rates for energy and integrated transfer in rapidly layered 3D Navier-Stokes flow",
+        "problem": "PC-326",
+        "title": "Exhaustive 14-cutoff classification and certified L3 barycenter error <= 0.00219361 Weyl spacings for the first Bolza Laplace triplet",
         "date": "2026-12-13",
         "grade": "B",
-        "url": "#commons/p/PC-000714",
+        "url": "#commons/p/PC-000326",
         "contributors": [
           {
-            "name": "Denis Titov",
-            "affiliation": "Independent researcher"
+            "name": "Bo Chen",
+            "affiliation": "University of Hong Kong"
           }
         ]
       },
       {
         "kind": "solution",
-        "problem": "PC-714",
-        "title": "Fourth-order spectral prediction up to time 1/8 and a large transfer gap for mixing flows with matching third-order data",
+        "problem": "PC-5024",
+        "title": "Exact 206,602 ppm eight-cell Bernstein gap certificate (L3) and exact rational proof of integer-ppm global optimality across N = 2..18",
         "date": "2026-12-13",
         "grade": "B",
-        "url": "#commons/p/PC-000714",
+        "url": "#commons/p/PC-005024",
         "contributors": [
           {
-            "name": "Denis Titov",
-            "affiliation": "Independent researcher"
+            "name": "Bo Chen",
+            "affiliation": "University of Hong Kong"
           }
         ]
       },
       {
         "kind": "solution",
-        "problem": "PC-90025",
-        "title": "Continuum load at most 1.635123211116 and friction above 0.3497 for reversing JFO bearings",
+        "problem": "PC-184",
+        "title": "Exact minimum term count 40 (gap 0) and complete classification of all 16 minimal three-tube representations for the one-loop dS4 quartic box",
         "date": "2026-12-13",
         "grade": "B",
-        "url": "#commons/p/PC-090025",
+        "url": "#commons/p/PC-000184",
         "contributors": [
           {
-            "name": "Denis Titov",
-            "affiliation": "Independent researcher"
+            "name": "Weiyang Jin",
+            "affiliation": "The University of Hong Kong"
+          }
+        ]
+      },
+      {
+        "kind": "problem",
+        "problem": "PC-90031",
+        "title": "Can controls at the two ends of a no-slip channel stop any 2D flow in arbitrarily short time?",
+        "date": "2026-12-13",
+        "grade": null,
+        "url": "#commons/p/PC-090031",
+        "contributors": [
+          {
+            "name": "Jiachen Li",
+            "affiliation": "The University of Texas at Austin"
           }
         ]
       },
       {
         "kind": "solution",
-        "problem": "PC-135",
-        "title": "GW231123 gas budgets from five full waveform analyses and a radiative-feedback consistency test",
+        "problem": "PC-784",
+        "title": "Certified sup ∂lnT_U/∂ln k(F12→F123) ≤ 0.97141 < 1 for the six-state calmodulin model (true sup 0.88113)",
         "date": "2026-12-13",
         "grade": "C",
-        "url": "#commons/p/PC-000135",
+        "url": "#commons/p/PC-000784",
         "contributors": [
           {
-            "name": "Jacob Damböck",
-            "affiliation": "Independent researcher"
-          }
-        ]
-      },
-      {
-        "kind": "solution",
-        "problem": "PC-3402",
-        "title": "Uniform factorization and a sharp collective strength criterion for reset-stabilized qubits with simultaneous records",
-        "date": "2026-12-12",
-        "grade": "B",
-        "url": "#commons/p/PC-003402",
-        "contributors": [
-          {
-            "name": "Denis Titov",
-            "affiliation": "Independent researcher"
-          }
-        ]
-      },
-      {
-        "kind": "solution",
-        "problem": "PC-90009",
-        "title": "Sharp unrestricted amplification exponent for q > 1/2",
-        "date": "2026-12-12",
-        "grade": "A",
-        "url": "#commons/p/PC-090009",
-        "contributors": [
-          {
-            "name": "Yi Tang",
-            "affiliation": "Beijing Normal University"
+            "name": "Qiwei Du",
+            "affiliation": "University at Buffalo"
           }
         ]
       }
