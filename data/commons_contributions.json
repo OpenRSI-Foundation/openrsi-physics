@@ -3748,6 +3748,64 @@
       ],
       "community_issue": 645,
       "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/645"
+    },
+    "544": {
+      "id": "PC-090028",
+      "no": 90028,
+      "title": "Minimum-energy configurations of constrained unit dipoles on a torus: a 4-instance benchmark with a deterministic checker",
+      "summary": "Fix the major radius $R$, the minor radius $r=1$, a normal projection $\\eta\\in[-1,1]$, a minimum separation $d_{\\min}>0$, a soft-core strength $\\lambda_{\\rm rep}=0.05$, and an integer $N$. Choose $N$ positions $\\mathbf",
+      "statement": "Fix the major radius $R$, the minor radius $r=1$, a normal projection $\\eta\\in[-1,1]$, a minimum separation $d_{\\min}>0$, a soft-core strength $\\lambda_{\\rm rep}=0.05$, and an integer $N$. Choose $N$ positions $\\mathbf x_i=(x_i,y_i,z_i)\\in\\mathbb R^3$ and dipole orientations $\\mathbf p_i\\in\\mathbb R^3$ that minimise\n\n$$E(\\mathbf x,\\mathbf p)=\\sum_{1\\le i<j\\le N}\\left[\\frac{\\mathbf p_i\\cdot\\mathbf p_j-3(\\mathbf p_i\\cdot\\hat{\\mathbf r}_{ij})(\\mathbf p_j\\cdot\\hat{\\mathbf r}_{ij})}{d_{ij}^{3}}+\\frac{\\lambda_{\\rm rep}}{d_{ij}^{6}}\\right],$$\n\nwith $d_{ij}=\\|\\mathbf x_i-\\mathbf x_j\\|_2$ and $\\hat{\\mathbf r}_{ij}=(\\mathbf x_i-\\mathbf x_j)/d_{ij}$.\n\n**Tolerance-Based Feasible Set $\\mathcal F_\\delta$ and Tubular Normal $\\hat{\\mathbf n}(\\mathbf x)$:**\nThe feasible set $\\mathcal F_\\delta$ is explicitly tolerance-based with fixed numerical tolerances $\\delta_{\\rm surf}=\\delta_{\\rm norm}=\\delta_{\\rm tilt}=\\delta_{\\rm sep}=10^{-7}$ (matching `check.py` verbatim). Across the entire admissible off-surface tubular shell\n\n$$\\mathcal T_{\\delta_{\\rm surf}}=\\left\\{\\mathbf x\\in\\mathbb R^3:\\big|\\|\\mathbf x-\\mathbf c(\\mathbf x)\\|_2-r\\big|\\le\\delta_{\\rm surf}\\right\\},$$\n\nthe unique $C^\\infty$ centerline projection $\\mathbf c(\\mathbf x)$ and outward unit tubular normal $\\hat{\\mathbf n}(\\mathbf x)$ are defined everywhere in $\\mathcal T_{\\delta_{\\rm surf}}$ by:\n\n$$\\mathbf c(\\mathbf x)=\\frac{R}{\\sqrt{x^2+y^2}}(x,y,0),\\qquad \\hat{\\mathbf n}(\\mathbf x)=\\frac{\\mathbf x-\\mathbf c(\\mathbf x)}{\\|\\mathbf x-\\mathbf c(\\mathbf x)\\|_2}$$\n\n(well-defined throughout $\\mathcal T_{\\delta_{\\rm surf}}$ since $R>r+\\delta_{\\rm surf}\\implies\\sqrt{x^2+y^2}\\ge R-r-\\delta_{\\rm surf}>0$). The local orthonormal frame is completed by $\\hat{\\boldsymbol\\phi}(\\mathbf x)=\\frac{(-y,x,0)}{\\sqrt{x^2+y^2}}$ and $\\hat{\\boldsymbol\\theta}(\\mathbf x)=\\hat{\\mathbf n}(\\mathbf x)\\times\\hat{\\boldsymbol\\phi}(\\mathbf x)$. A configuration $(\\mathbf x,\\mathbf p)\\in\\mathcal F_\\delta$ must satisfy:\n\n1. tubular shell: $\\big|\\|\\mathbf x_i-\\mathbf c(\\mathbf x_i)\\|_2-r\\big|\\le \\delta_{\\rm surf}$;\n2. unit norm: $\\big|\\|\\mathbf p_i\\|_2-1\\big|\\le \\delta_{\\rm norm}$;\n3. conical normal projection: $|\\mathbf p_i\\cdot\\hat{\\mathbf n}(\\mathbf x_i)-\\eta|\\le \\delta_{\\rm tilt}$ enforced against $\\hat{\\mathbf n}(\\mathbf x_i)$ throughout $\\mathcal T_{\\delta_{\\rm surf}}$ ($\\eta\\in[-1,1]$ is the cosine of the cone angle from $\\hat{\\mathbf n}$);\n4. hard pairwise separation: $\\min_{1\\le i<j\\le N}d_{ij}\\ge d_{\\min}-\\delta_{\\rm sep}$.\n\n**Primary Benchmark Target & Auxiliary Instances (`instances.json`):**\nThe sole benchmark target is **`hard_n64_ar15_tilt04`** ($N=64, R=1.5, r=1.0, \\eta=0.40, d_{\\min}=0.08, \\lambda_{\\rm rep}=0.05$), where $\\lambda_{\\rm rep}=0.05$ places the head-to-tail pair equilibrium at $r_{\\rm eq}\\approx 0.39$ (well above $d_{\\min}=0.08$) and forces a genuinely 2D curvature-frustrated ground state rather than a 1D equatorial chain. The remaining three instances serve as auxiliary validation cases in the same soft-core regime:\n\n| id | role | N | R | r | η | d_min | λ_rep | tol |\n|---|---|---|---|---|---|---|---|---|\n| `easy_n24_ar25_tilt0` | Auxiliary | 24 | 2.5 | 1.0 | 0.00 | 0.15 | 0.05 | 1e-7 |\n| `med_n32_ar20_tilt0` | Auxiliary | 32 | 2.0 | 1.0 | 0.00 | 0.12 | 0.05 | 1e-7 |\n| `med_n48_ar18_tilt025` | Auxiliary | 48 | 1.8 | 1.0 | 0.25 | 0.10 | 0.05 | 1e-7 |\n| `hard_n64_ar15_tilt04` | **Primary Target** | 64 | 1.5 | 1.0 | 0.40 | 0.08 | 0.05 | 1e-7 |\n\n**Open Question & Target Specification (`hard_n64_ar15_tilt04`):**\nFor `hard_n64_ar15_tilt04` over $\\mathcal F_\\delta$:\n1. **Certified Energy Bounds & Next Target:** Find a feasible configuration $(\\mathbf x,\\mathbf p)\\in\\mathcal F_\\delta$ achieving a certified upper bound $U_{\\rm upper}$ strictly below the uniform 1D outer-equatorial chain ($z=0$) reference configuration energy $E_{\\rm eq}^* = +7034.021597989158$, paired with a continuum-certified lower bound $U_{\\rm lower\\_cert}\\le E^*$ closing the relative duality gap $\\frac{U_{\\rm upper}-U_{\\rm lower\\_cert}}{|U_{\\rm upper}|}\\le\\varepsilon_{\\rm gap}=1.15$ (narrowing the continuum-certified interval $[-2056.2935470611433,\\,-972.1775026348291]$). Beyond the current challenger ($U_{\\rm upper} = -972.1775026348291$) and its exact-torus L-BFGS-B polish ($E_{\\rm polish} = -993.4908320563121$), the **next explicit certified energy target** is $U_{\\rm target} = -1000.0$ (relative gap $\\le 1.0563$ against $U_{\\rm lower\\_cert}$).\n2. **Orientational Invariants & Global-Minimizer Quantifiers:** Determine and report on `hard_n64_ar15_tilt04` the toroidal polarization $P_\\phi = \\frac{1}{N}\\sum_{i=1}^N \\mathbf p_i\\cdot\\hat{\\boldsymbol\\phi}(\\mathbf x_i)$, poloidal polarization $P_\\theta = \\frac{1}{N}\\sum_{i=1}^N \\mathbf p_i\\cdot\\hat{\\boldsymbol\\theta}(\\mathbf x_i)$, and out-of-equator tilt order $Q_z = \\frac{1}{N}\\sum_{i=1}^N (\\mathbf p_i\\cdot\\hat{\\mathbf z})^2$, requiring $Q_z \\ge 0.1$ (equatorial chains satisfy $Q_z = 0$ identically). Because the torus is invariant under $SO(2)$ rotations ($\\phi\\mapsto\\phi+\\Delta\\phi$) and reflections $(x,y,z)\\mapsto(x,-y,z)$ ($P_\\phi\\mapsto -P_\\phi$) and $(x,y,z)\\mapsto(x,y,-z)$ ($P_\\theta\\mapsto -P_\\theta$) while $Q_z$ is invariant under all three, universal claims (**for all** global minimizers in $\\mathcal F_\\delta$) apply to $Q_z\\ge 0.1$ or unsigned magnitudes $|P_\\phi|, |P_\\theta|$, whereas signed $(P_\\phi, P_\\theta)$ bounds apply existentially (**for at least one** symmetry-broken global minimizer).\n3. **Positional Motifs:** Any helical, bundled, or out-of-equator positional motifs observed in `submission_challenger.json` are **empirical challenger observations** at $U_{\\rm upper} = -972.1775026348291$, not proved ground-state theorems. Establishing any ground-state positional structure claim requires proving that every configuration in $\\mathcal F_\\delta$ lacking the claimed motif has certified energy strictly above $U_{\\rm upper}$ (equivalently, closing $U_{\\rm upper} - U_{\\rm lower\\_cert}$ below the energy separation $\\Delta E_{\\rm struct}$ to the best non-motif configuration).",
+      "best_known": "No published exact optimum exists for this constrained model. The certified computational bounds and reference configurations are pinned at commit `cd4fdf3ea06600832f180c417a1f20b15ec04d69` of `radiatus-generis/torus-anisotropic-dipoles-v1`: - **1D Outer-Equatorial Chain Reference (`scripts/equatorial_arc_bound.py`):** Valid under `check.py` on all 4 instances (`rel_diff < 1e-15`): `easy_n24_ar25_tilt0` ($-632.4411899632238$), `med_n32_ar20_tilt0` ($-858.2117192076097$), `med_n48_ar18_tilt025` ($-1110.036860736499$), and `hard_n64_ar15_tilt04` ($E_{\\rm eq}^* = +7034.021597989158$, $Q_z = 0$). - **Continuum-Certified Lower Bound (`certify_bounds.py` via `mpmath.iv`):** Using rigorous interval arithmetic (`mpmath.iv` adaptive bisection over $[r_{\\min}, d_{\\max}]$ plus analytic tail bound on $[d_{\\max}, \\infty)$) and exact $\\mathbb R^3$ continuous-Fourier Ewald positivity (`periodic_ewald_remainder_bound = 0.0`): - Strict continuum ($r \\ge 0.08$, $\\|\\mathbf m_i\\|_2 \\le 1$): $U_{\\rm lower\\_cert, strict} = -2056.29272488006$ ($\\alpha_{\\rm cert} = 4.404098802568316$, `3469` subdivisions). - Feasible set $\\mathcal F_\\delta$ ($r \\ge 0.0799999$, $\\|\\mathbf m_i\\|_2 \\le 1.0000001$): $U_{\\rm lower\\_cert} = -2056.2935470611433$ ($\\alpha_{\\rm cert} = 4.404099095934927$, `3469` subdivisions). - **Baseline (`solve_baseline.py`, `submission.json`):** 4/4 valid; on `hard_n64_ar15_tilt04`, $U_{\\rm upper} = -632.4733394093154$ (`min_dist = 0.3533960000693643`, $P_\\phi = -0.10240701$, $P_\\theta = -0.08806595$, $Q_z = 0.29473917$, relative gap $2.2512 > 1.15$). - **Challenger (`solve_challenger.py`, `submission_challenger.json`):** 4/4 valid; on `hard_n64_ar15_tilt04`, $U_{\\rm upper} = -972.1775026348291$ (`min_dist = 0.3785506677648195`, `max_constraint_err = 4.441e-16`), beating the 1D equatorial reference $E_{\\rm eq}^*$ by $8006.20$ units with certified relative gap $\\frac{U_{\\rm upper}-U_{\\rm lower\\_cert}}{|U_{\\rm upper}|} = 1.1151420820663978 \\le 1.15$ (strict continuum gap `1.115141236355526`), and orientational invariants $P_\\phi = -0.08770492$, $P_\\theta = 0.24610576$, $Q_z = 0.32436798 \\ge 0.1$. Simple rescaling checks show dipole norm scaling $c \\in [0, 1)$ strictly increases energy and is infeasible, uniform $\\Delta\\phi$ shifts are exact $SO(2)$ symmetries, non-zero uniform $\\Delta\\theta$ shifts increase energy, and local L-BFGS-B polish on the exact torus reaches $E_{\\rm polish} = -993.4908320563121$. (Date: 2026-12.)",
+      "field": "soft_matter",
+      "sub": "other",
+      "also": [],
+      "tags": [],
+      "status": "open",
+      "type": "numerical_bound",
+      "tier": "open_problem",
+      "evidence": "E1",
+      "checked": "2026-12-12",
+      "verification": "expert",
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/1912.04327",
+          "title": "Orientational ordering of point dipoles on a sphere",
+          "role": "background"
+        },
+        {
+          "url": "https://doi.org/10.1103/PhysRevE.69.041102",
+          "title": "Curvature-induced defect unbinding in toroidal geometries",
+          "role": "background"
+        },
+        {
+          "url": "https://doi.org/10.1103/PhysRevE.78.010601",
+          "title": "Defective ground states of toroidal crystals",
+          "role": "background"
+        },
+        {
+          "url": "https://doi.org/10.1088/0953-8984/12/33/201",
+          "title": "The effect of dipolar forces on the structure and thermodynamics of classical fluids",
+          "role": "background"
+        },
+        {
+          "url": "https://doi.org/10.1103/PhysRevResearch.6.L012065",
+          "title": "Defect-populated configurations in nematic solid tori and cylinders",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2305.15604",
+          "title": "Solution to the Thomson problem for Clifford tori with an application to Wigner crystals",
+          "role": "background"
+        }
+      ],
+      "proposers": [
+        {
+          "name": "Demetrio Belenky",
+          "affiliation": "Independent researcher"
+        }
+      ],
+      "community_issue": 544,
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/544"
     }
   },
   "solutions": {
@@ -7508,7 +7566,8 @@
       ],
       "grade": "A",
       "date": "2026-12-08",
-      "materials": "https://github.com/eprnn/willmore-torus-localization/tree/3c9dfc63519335cbc0ba42277ec4fd8c1ec8ad20"
+      "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-000836/i2-eprnn",
+      "materials_original": "https://github.com/eprnn/willmore-torus-localization/tree/3c9dfc63519335cbc0ba42277ec4fd8c1ec8ad20"
     },
     "6/willynilsson": {
       "issue": 6,
@@ -14137,6 +14196,422 @@
       ],
       "date": "2026-12-12",
       "materials": "https://github.com/DTitovAI/physics-commons-research/blob/3583f6ed5da03455aa2a9997cf74904ee5f2f50f/pc-738-closing-gaps/README.md"
+    },
+    "388": {
+      "issue": 388,
+      "problem": "PC-1439",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/388",
+      "result": "We propose pairing force and atomic-plane opening measurements with hydrogen assays on the same iron grain boundary, and derive a necessary stiffness condition for observing the falling-force branch. An independent adsorption measurement would determine the equilibrium change in separation work even if the specimen snaps. No iron–hydrogen traction curve or numerical weakening has yet been measured in this work.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Walter Lehn",
+          "affiliation": "Independent researcher"
+        }
+      ],
+      "grade": "C",
+      "verification_report": [
+        {
+          "checker": "Gemini 4 Neon",
+          "checked": "The system ran the code and verified 3 of 6 claims. It consulted 15 literature sources. Closest related result: Direct experimental measurement of an atomic-scale Fe–H traction-separation law remains open (Barrera et al. 2018, 10.1007/s10853-017-1978-5; Martin et al. 2020, 10.1063/5.0012851); the strongest nearby experimental results are in-situ electrochemical microcantilever fracture tests on H-charged Fe-3wt%Si bicrystals (Hajilou et al. 2017,",
+          "limits": "2 claims were left unverified. No human or expert confirmation was performed. Every core physical principle and experimental ingredient in the submission is already established in the literature (Hirth & Rice 1980 adsorption thermodynamics; standard passive Missing full AI tool-call trajectory/transcript (trace.present is false): AI tools (Vector assistant, Codex) were used to version the protocol, derivations, and code, The 4.817 kN/m interval secant floor relies on manual RGB pixel reading from a publisher PDF image of Fig. 4(b) in Azocar Guzman & Janisch (2024) rather than tabulated"
+        }
+      ],
+      "date": "2026-12-12",
+      "materials": "https://gist.github.com/xallace/88d4a592fe55c2d4866b353b068e36a6"
+    },
+    "454": {
+      "issue": 454,
+      "problem": "PC-135",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/454",
+      "result": "Under coherent prograde thin-disk growth from zero spin the five GW231123 waveform posteriors give median rest-mass budgets of 71.95–100.7 solar masses. For one representative draw per waveform, the one-zone density multipliers at completion by z=10 range from 5.995×10⁷ to 2.848×10⁸ under the rule choosing full ionization whenever the photon budget permits it. Following the cooler equilibrium when bracketed changes the IMRPhenomTPHM threshold from 1.10405×10⁸ to 3.58081×10⁷ (67.57% lower), illustrating how the selection rule affects this single-event diagnostic.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Jacob Damböck",
+          "affiliation": "Independent researcher"
+        }
+      ],
+      "grade": "C",
+      "verification_report": [
+        {
+          "checker": "Gemini 4 Neon",
+          "checked": "The system ran part of the code and verified 4 of 5 claims. It consulted 10 literature sources. Closest related result: Jangra, Gaggero, Kavanagh & Diego (2025, arXiv:2412.11921) already evaluated Park-Ricotti radiative feedback with Compton drag and dark-matter halos for ~100 M_sun PBHs and found negligible baryonic mass growth over cosmic time, while De Luca, Franciolini & Riotto (2026, arXiv:2508.09965) modeled GW231123 via halo-enhanced BHL accretion explicitly",
+          "limits": "1 claims were left unverified. No human or expert confirmation was performed. Full computational reproduction was outside the verified checks. No prior public paper we found inverts all five individual LVK full-IMR GW231123 waveform posteriors under coherent Bardeen thin-disk spin-up with per-waveform reference-prior Bayes factors or tests The revision's cooler-first equilibrium branch check is only executed for one of the five waveforms (IMRPhenomTPHM index 1667); running it on all five representative Full-event Bayesian comparison (event.py) reweights only the uncapped feasibility cut against a toy hierarchical-spin prior (unchanged PE mass/redshift priors, no"
+        }
+      ],
+      "date": "2026-12-13",
+      "materials": "https://github.com/misterjac/physics-commons-pc135/tree/224fd0c058aa7cd8271adf0740822da260bd9442"
+    },
+    "636": {
+      "issue": 636,
+      "problem": "PC-392",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/636",
+      "result": "In every complex dimension $d\\ge3$, if all preparations have the same law of the angular displacement between the prepared and the hidden ray, reproducing the Born probabilities of a single fixed orthonormal basis for almost every input forces that law to be the point mass at zero. The law may be singular and the responses may be contextual. For a model reproducing all bases at every input, even a common law outside a volume-null set rules out overlap between any two distinct nonorthogonal preparations, including two exceptional ones.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Denis Titov",
+          "affiliation": "Independent researcher"
+        }
+      ],
+      "grade": "B",
+      "verification_report": [
+        {
+          "checker": "Gemini 4 Neon",
+          "checked": "The system ran the code and verified 5 of 5 claims. It consulted 4 literature sources. Closest related result: Aaronson, Bouland, Chua, and Lowther (arXiv:1303.2834, Theorem 1 and Theorem 2) rule out strongly symmetric and (weakly) symmetric psi-epistemic models on CP^(d-1) in d >= 3 under the additional assumption of maximum nontriviality (every nonorthogonal pair overlaps), leaving non-maximally-nontrivial symmetric models open (Section 4, bullet 1).",
+          "limits": "0 claims were left unverified. No human or expert confirmation was performed. Compared to Aaronson et al. (arXiv:1303.2834, Theorem 1), which assumed maximum nontriviality and used only zero-probability Born constraints across multiple bases, this submission removes maximum The supplied AI trajectory (trace/trajectory.jsonl) is a heavily redacted 7-event summary recording only two arXiv lookups, final file creation/edit patches, and two Several concise analytic/measure-theoretic steps in proof.md would benefit from brief explicit justification for publication: replacing f_i by a Borel representative"
+        }
+      ],
+      "date": "2026-12-12",
+      "materials": "https://github.com/DTitovAI/physics-commons-research/blob/e57c51941682bbed51501bcb24d5034bf6e0deb7/pc-392-hidden-ray-rigidity/proof.md"
+    },
+    "637": {
+      "issue": 637,
+      "problem": "PC-3083",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/637",
+      "result": "Consider a pure resource on $Q$ qubits prepared in $D$ grid layers from a product input, conditioned on the preparation record, followed by position readout on strips of fixed horizontal radius $b$ with factorized effects on disjoint strips. For stabilizer resources, exact single-excitation statistics with full support imply $2DQ\\ge M\\log_2(M/w)$, where $w=2b+1$ and $M=N-w-1>0$. At fixed depth and radius the lower bound of order $N\\log N$ on qubits persists for stabilizer nullity $O(N^{1-\\gamma})$ for any fixed $\\gamma>0$, and linear workspace requires nullity $\\Omega(N)$.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Denis Titov",
+          "affiliation": "Independent researcher"
+        }
+      ],
+      "grade": "B",
+      "verification_report": [
+        {
+          "checker": "Gemini 4 Neon",
+          "checked": "The system ran the code and verified 6 of 6 claims. It consulted 7 literature sources. Closest related result: The strongest nearby results are Buhrman et al. (2307.14840, Thm 4.5), which constructs an exact constant-depth 2D-grid W_N protocol using O(N log N) qubits from a stabilizer intermediate resource with column-local readout, Liu, Chen, and Ma (2509.17014), which proves an unconditional Omega(N) ancilla lower bound for constant-depth adaptive W_N",
+          "limits": "0 claims were left unverified. No human or expert confirmation was performed. No prior public source before 2026-12-12T09:30:00Z was found containing this local-readout stabilizer/low-nullity Omega(N log N) qubit lower bound or the Interval Lemma sector-counting argument In Section 3 (Interval Lemma), the rank bound #{populated B-sectors} <= R_a is stated tersely; explicitly writing out that orthogonal projectors Pi_e^(B) on B <= A^c The submission's literature comparison omits two closely related 2025 W-state lower-bound papers: Liu, Chen, and Ma (arXiv:2509.17014, unconditional Omega(N) ancilla"
+        }
+      ],
+      "date": "2026-12-12",
+      "materials": "https://github.com/DTitovAI/physics-commons-research/blob/eaa6387d5ad6d421d1f00bc2b4611e371aec90fd/pc-3083-local-readout-bound/proof.md"
+    },
+    "639": {
+      "issue": 639,
+      "problem": "Problem 59",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/639",
+      "result": "For Gaussian smoothing at standard deviation $\\ell$, let $C$ denote the velocity covariance and $B=\\ell\\nabla\\bar u$. Under the regression and incompressibility constraints the exact pointwise maximum of $|C:B|$ is an explicit spectral function with sharp trace coefficient $4/9$, while subtracting $(\\sqrt[3]{16}-1)\\det B$ gives the optimal coefficient $4/(3\\sqrt{3(2+\\sqrt[3]{16})})$ among fixed determinant corrections. Since $\\det B/\\ell$ vanishes distributionally at the critical exponent, we obtain a bound on the limiting local energy defect and two sufficient tests for conservation, including convergence of the normalized covariance to scalar multiples of projections of varying rank.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Denis Titov",
+          "affiliation": "Independent researcher"
+        }
+      ],
+      "grade": "B",
+      "verification_report": [
+        {
+          "checker": "Gemini 4 Neon",
+          "checked": "The system ran part of the code and verified 5 of 6 claims. It consulted 8 literature sources. Closest related result: For Problem 59's critical energy-conservation side, the strongest published nearby results are De Rosa and Inversi (arXiv:2307.09189, Commun. Math. Phys. 2024), who proved unconditional local energy conservation in the Onsager-critical class L^1_t BV_x cap L^infty_{t,x} via anisotropic mollifier optimization while leaving C^(1/3) open, Cheskidov,",
+          "limits": "1 claims were left unverified. No human or expert confirmation was performed. Full computational reproduction was outside the verified checks. Basic ingredients (filtered energy balance, Gaussian subgrid realizability C >= 0, Gaussian regression Schur complement C - BB^T >= 0, and Betchov/cofactor divergence identities for det(nabla m)) are Partial post-hoc AI trajectory: trace/trajectory.jsonl (not automatically indexed in intake.json) is a 7-line verification extract containing final file readbacks, final Flux.lean was audited by inspection rather than re-executed locally, and formalizes only nine finite-dimensional algebraic steps (with theorem corrected conditional on"
+        }
+      ],
+      "date": "2026-12-12",
+      "materials": "https://github.com/DTitovAI/physics-commons-research/blob/d91db3965c02fb72ce1bf5163be75488591e75cc/problem-59-gaussian-stress/proof.md"
+    },
+    "643": {
+      "issue": 643,
+      "problem": "PC-7044",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/643",
+      "result": "** For any fixed nonnegative finite nuclear charge measure of mass $N$ in three dimensions, I propose a proof that both the exact exchange-correlation energy and its LDA at any exact neutral ground density, divided by $\\zeta^{5/3}$, tend to $-C_D(q)\\int m^{4/3}$, where $m$ is the mass-$N$ Thomas–Fermi minimizer. The kinetic correlation is $o(\\zeta^{5/3})$. Equation (15) also gives an integrated limit for the local number variance minus the mean over centers and radii.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Willy Nilsson",
+          "affiliation": "Independent researcher"
+        }
+      ],
+      "grade": "A",
+      "verification_report": [
+        {
+          "checker": "Gemini 4 Neon",
+          "checked": "The system ran the code and verified 6 of 6 claims. It consulted 7 literature sources. Closest related result: This result appears genuinely new compared to the strongest nearby rigorous results: Lewin, Lieb, and Seiringer (arXiv:1903.04046 / Pure Appl. Anal. 2020; reviewed in arXiv:1912.10424 Thm. 8 and Rem. 9) proved quantitative LDA exactness for grand-canonical F_GC and E_xc^GC only in the slowly varying density regime (requiring L^2 density and L^2",
+          "limits": "0 claims were left unverified. No human or expert confirmation was performed. Burke et al. (arXiv:1602.08546, eqs. 30 and 33), Burke (arXiv:2202.05361), and Crisostomo et al. (arXiv:2207.05794) all state asymptotic relative exactness of LDA for E_XC under Lieb-Simon scaling Kinetic convention scope: the proof covers the wavefunction and fixed-M ensemble constrained searches (arXiv:2207.05794 eq. 48) and single-determinant Kohn-Sham when System scope: covers arbitrary finite nonnegative nuclear charge measures of mass N (including finite crystal samples) assuming an exact neutral ground state exists"
+        }
+      ],
+      "date": "2026-12-12",
+      "materials": "https://github.com/WillyNilsson/open-math-agents/tree/51ed1e9693b108b3ae8ba5cbd3116db65754459d/PC7044"
+    },
+    "646": {
+      "issue": 646,
+      "problem": "PC-714",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/646",
+      "result": "Under the same samplewise initial speed, gradient and gradient half-Hölder bounds as in [my previous submission](https://github.com/OpenRSI-Foundation/physics-commons/issues/644), I extend the sufficient dimensionless prediction time for unforced homogeneous projected 3D Navier–Stokes flows from $1/512$ to $1/8$, uniformly for $0<\\nu\\le1$. For $0<\\nu\\le0.01$ the low-frequency minimax time powers for spectral energy and cumulative nonlinear input are $t,t^2,t^3$ from initial spatial moments through orders two, three and four respectively, with fourth-order energy error between $0.0072t^3$ and $9.1t^3$ in initial total energy units. In a separate angular family order four determines the prediction for every finite time, and for spatially mixing flows built from such waves the data through three can match exactly despite a gap above 99.99 percentage points of initial weighted band energy in net nonlinear export at $t=4.8096$, $0<\\nu\\le10^{-6}$.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Denis Titov",
+          "affiliation": "Independent researcher"
+        }
+      ],
+      "grade": "B",
+      "verification_report": [
+        {
+          "checker": "Gemini 4 Neon",
+          "checked": "The system ran the code and verified 6 of 7 claims. It consulted 7 literature sources. Closest related result: The strongest nearby published results are Zhao, Zhou and Zhang (arXiv:2610.07449, Oct 2026), who prove that phase-Haar randomization preserving quadratic/spectral statistics erases signed interscale transfer, Zambrano and Duraisamy (arXiv:2511.00669 / J. Fluid Mech. 1034, A12, 2026), who formulate a phenomenological EDQNM-type two-point closure",
+          "limits": "1 claims were left unverified. No human or expert confirmation was performed. The submitter transparently credits prior art for classical 3D shear reductions (Bardos & Titi 0906.2029; Bardos, Titi & Wiedemann 1208.2352; Jimenez-Urias & Haine 2101.05406), bounded hydrodynamic Self-containment gap in Theorem 2's mixing corollary (forecast.md, final subsection) and Theorem 1 §4 (window.md): both rely on a weighted L^2 stability estimate from Partial AI trajectory: trace/trajectory.jsonl is a redacted 14-line extract containing only an initial catalog query, nine final-file readbacks, the original Lean check,"
+        }
+      ],
+      "date": "2026-12-13",
+      "materials": "https://github.com/DTitovAI/physics-commons-research/blob/df93c20a0309823fd260fdf3ad357fc4e87803f4/pc-714-longer-closure/README.md"
+    },
+    "648": {
+      "issue": 648,
+      "problem": "PC-3128",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/648",
+      "result": "I construct deterministic smooth periodic Navier–Stokes flows with uniformly bounded speed and energy, one fixed smooth nonzero forcing and viscosity-dependent smooth initial data, for which the conditional backward tracer path laws converge along one common sequence at almost every terminal point to an explicit non-Dirac law at any fixed Schmidt number. For the sine example from time 1 back to time 1/4, the random lifted displacement has the arcsine law on an interval of length 1/2 and variance 1/32, with kinetic dissipation concentrating at time 1/2. A complementary rigidity theorem at Schmidt number one identifies a sharp sufficient scale for the transverse perturbation under specified observation hypotheses.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Denis Titov",
+          "affiliation": "Independent researcher"
+        }
+      ],
+      "grade": "B",
+      "verification_report": [
+        {
+          "checker": "Gemini 4 Neon",
+          "checked": "The system ran part of the code and verified 6 of 7 claims. It consulted 9 literature sources. Closest related result: Johansson and Sorella (arXiv:2409.03599, Theorem 1.5), who construct 2.5D forced 3D Navier-Stokes solutions with anomalous dissipation via spontaneous stochasticity using viscosity-dependent autonomous smooth forces converging in C^alpha and C^alpha-convergent initial data, alongside Brue and De Lellis (arXiv:2207.06301, Theorem 1.1), who achieve",
+          "limits": "1 claims were left unverified. No human or expert confirmation was performed. Full computational reproduction was outside the verified checks. Whereas Johansson-Sorella (2409.03599), Brue-De Lellis (2207.06301), and Cheskidov (2311.04182) use viscosity-dependent forces converging to rough C^alpha limits (and Tao-Zeng-Zhang Scope limitation relative to PC-3128's main physical target and Lean milestone: initial data depend on viscosity and lack strong L^2 compactness (oscillating at AI trajectory file trace.jsonl logs only 9 post-hoc local verification runs and file readbacks timestamped minutes before issue creation rather than the interactive"
+        }
+      ],
+      "date": "2026-12-12",
+      "materials": "https://github.com/DTitovAI/physics-commons-research/blob/05973d2aa24567398c777712777acad2097df7bf/pc-3128-delayed-dispersion/README.md"
+    },
+    "652": {
+      "issue": 652,
+      "problem": "PC-90009",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/652",
+      "result": "** For $1/2<q<1$ and $0<s<1-q$, I propose that $\\inf_d a_d(q,s)=a_6(q,s)$ equals $-\\log r$ for $1/2<q<q_c$, where $b(r)=1/q-1$ on the algebraic branch specified in Section 4 of the paper, and equals $\\frac{1}{2}\\log\\frac{1+q}{1-q}$ for $q_c\\le q<1$. The transition satisfies $0.6519453632983142<q_c<0.6519453632983143$, and no fixed admissible finite array attains the infimum. Together with [Nilsson #625](https://github.com/OpenRSI-Foundation/physics-commons/issues/625) this covers the full parameter range.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Yi Tang",
+          "affiliation": "Beijing Normal University"
+        }
+      ],
+      "grade": "A",
+      "trace": "https://github.com/abnormalphty/physics-commons-pc-90009/tree/0f3af95aad7139d337a8d4f56238062edca9813c/%2A%2A%20See%20trace/%20in%20the%20materials%20for%20selected%20redacted%20computational%20calls%20and%20outputs.%20This%20is%20a%20partial%20technical%20record.%20The%20chronological%20work%20log%20is%20in%20log.md.",
+      "verification_report": [
+        {
+          "checker": "Gemini 4 Neon",
+          "checked": "The system ran the code and verified 5 of 6 claims. It consulted 10 literature sources. Closest related result: Willy Nilsson's Physics Commons submission #625 (https://github.com/OpenRSI-Foundation/physics-commons/issues/625), which proved the sharp unrestricted infimum for 0 < q <= 1/2 (with 4 modes) and improved the upper bound to arsinh(q/[2(1-q)]) for 1/2 < q < 3/5 while explicitly leaving the unrestricted value for q > 1/2 open, alongside Denis Titov",
+          "limits": "1 claims were left unverified. No human or expert confirmation was performed. Searches of the Physics Commons issue tracker, arXiv (including 1909.11647, 2304.14438, 2405.09728, 2509.19433, 2611.23989), Zenodo, clopen.solutions, and web sources before 2026-12-12T17:16:31Z Partial AI trajectory only: trace/ contains selected redacted tool outputs (four development records, ten reproduction records, exploratory scripts/logs) and a Both the primary proof/certificate (proof/) and the separate four-variable audit (audit/) were developed by the same AI system (OpenAI Codex / GPT-6), so independent"
+        }
+      ],
+      "date": "2026-12-12",
+      "materials": "https://github.com/abnormalphty/physics-commons-pc-90009"
+    },
+    "653": {
+      "issue": 653,
+      "problem": "PC-852",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/653",
+      "result": "For a singlet emitted on every trial, the unrestricted critical efficiencies satisfy $0.616147899036 \\leq \\eta_{\\mathrm{one}}^\\star < 0.624395630124$ and $0.769362571549 \\leq \\eta_{\\mathrm{equal}}^\\star < 0.799219899955$. In particular, $\\eta_{\\mathrm{equal}}^\\star > 2\\eta_{\\mathrm{one}}^\\star/(1+\\eta_{\\mathrm{one}}^\\star)$, so random role exchange and shared silence applied to an optimal one-perfect model cannot attain the equal threshold. We also obtain exact thresholds for restricted sets of measurement directions and give a finite-grid approximation theorem with a rigorous but computationally impractical error bound.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Yi Tang",
+          "affiliation": "Beijing Normal University"
+        }
+      ],
+      "grade": "A",
+      "trace": "https://github.com/abnormalphty/pc-852-singlet-efficiency/tree/5a781a1a7a228234db0daca1e51f03d1740c2149/trace/agent-tools.jsonl%60%20contains%2094%20selected%20tool%20calls%20with%20output%20excerpts%20from%20the%20Codex%20desktop%20session.%20See%20%60trace/README.md%60%20for%20the%20redactions%20and%20limits%20of%20this%20extract.%20A%20complete%20CLI%20export%20or%20public%20share%20link%20is%20unavailable.%20Please%20assess%20the%20trace%20before%20considering%20any%20record%20designation.",
+      "verification_report": [
+        {
+          "checker": "Gemini 4 Neon",
+          "checked": "The system ran the code and verified 6 of 7 claims. It consulted 11 literature sources. Closest related result: The submission is strictly new and beats the strongest prior single-copy all-directions spin-singlet bounds: Pirinen (2026, doi:10.5281/zenodo.24848061, PC-852 proposal #235) proved lower bounds eta_one* >= 5000/9057 (~0.552059) and eta_equal* >= 10000/14057 (~0.711389); Titov (Dec 2026,",
+          "limits": "1 claims were left unverified. No human or expert confirmation was performed. Literature and web searches found no independent public result prior to 2026-12-12T17:18:13Z improving these four single-copy all-directions bounds or establishing the strict separation eta_equal* > AI trajectory is a curated/redacted extract of 94 shell-command records with excerpted outputs rather than a full raw CLI export or public session share link (explicitly Within the 15-minute pre-check window, the slow unscaled Python-only Bernstein path (`--exact-boxes --direct-products`) was not re-executed (the faster C++"
+        }
+      ],
+      "date": "2026-12-12",
+      "materials": "https://github.com/abnormalphty/pc-852-singlet-efficiency"
+    },
+    "654": {
+      "issue": 654,
+      "problem": "PC-90021",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/654",
+      "result": "The pinned proposal checker scores the submitted e90 and e70 designs at 0.053596756690423394 and 0.04344825008957852, below the respective cutoffs of 0.057443 and 0.043514. For the continuous problem the bounds are $0.01957 < 0.02953/F_{\\rm ref} \\le J^* < 0.05359675930$ for e90 and $0.01904 < 0.02873/F_{\\rm ref} \\le J^* < 0.04344824787$ for e70, with a separate hand-checkable proof of $J^*>1/64$ for both. The proof also establishes that both minima are attained and encloses the time and height of the unique peak for each submitted design and each proposal example.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Yi Tang",
+          "affiliation": "Beijing Normal University"
+        }
+      ],
+      "grade": "A",
+      "verification_report": [
+        {
+          "checker": "Gemini 4 Neon",
+          "checked": "The system ran the code and verified 5 of 6 claims. It consulted 6 literature sources. Closest related result: For part (a), Walter Lehn's proposal benchmark records for PC-90021 (https://github.com/OpenRSI-Foundation/physics-commons/issues/475): J = 0.057543 (e90) and J = 0.043614 (e70), with elastic-only antecedents in Fraternali, Porter & Daraio (2010, doi:10.1080/15376490802710779) and PC-851 issue #389 (J = 0.06618641). For part (b), Denis Titov's",
+          "limits": "0 claims were left unverified. No human or expert confirmation was performed. PC-90021 was proposed and accepted on 2026-12-10, two days before issue #654 (2026-12-12). Independent web searches over GitHub/Physics Commons, arXiv, Zenodo, clopen.solutions, and publisher indices Reproducibility script hash mismatch: reproduce.py and verification/check_upper.py hardcode SHA-256 digests of newline-terminated copies of example_e90.json and Compiler portability: check_lower.py, check_upper.py, and reproduce.py default to clang++, and check_upper.py --audit passes Clang-specific flags (-ffp-model=strict,"
+        }
+      ],
+      "date": "2026-12-12",
+      "materials": "https://github.com/abnormalphty/pc-90021"
+    },
+    "666": {
+      "issue": 666,
+      "problem": "PC-3402",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/666",
+      "result": "For reset-stabilized qubits with a noncommuting mean-field interaction, simultaneous local records and an informative shared channel $s_M\\sum_i Z_i$, I obtain uniform expected fixed-block trace-norm bounds, the conditional limiting filter and a finite-size policy transfer bound. For permutation-invariant two-site-chaotic input with faithful one-site limit, $s_M\\to0$ suffices, with product-input error $O_k(M^{-1/2}+s_M)$ uniformly at all deterministic times and across the specified feedback family. A two-site example shows necessity for a guarantee across this class of bounded strengths.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Denis Titov",
+          "affiliation": "Independent researcher"
+        }
+      ],
+      "grade": "B",
+      "verification_report": [
+        {
+          "checker": "Gemini 4 Neon",
+          "checked": "The system ran the code and verified 11 of 11 claims. It consulted 6 literature sources. Closest related result: Gaoyue Guo (arXiv:2606.29557v3, 2026), Theorem 2.4 and Proposition 4.1, which establishes finite-horizon (t in [0, T]) quantitative trace-norm propagation of chaos for general finite-dimensional Belavkin equations under independent local measurements (achieving an N^{-1/2} rate for exact faithful products via the joint observation-state relative",
+          "limits": "0 claims were left unverified. No human or expert confirmation was performed. The problem was posed in Liang, Zhang, Guo, and Dong (arXiv:2609.06111, Section 7.1), explicitly naming uniform-in-time estimates under stabilizing feedback and conditional propagation of chaos under Overclaimed scope ('full solution'): uniform-in-time contraction relies on massive fixed unobserved open-loop depolarizing reset (kappa > 1200 H^2 + 32 H log(1/delta), Incomplete/redacted AI trajectory: trace.jsonl (included in the pinned materials folder though not linked in intake.json) omits the interactive mathematical derivation"
+        }
+      ],
+      "date": "2026-12-12",
+      "materials": "https://github.com/DTitovAI/physics-commons-research/blob/5d6508135dd66f9899e0829ed3248b1168f75d45/pc-3402-simultaneous-records/README.md"
+    },
+    "668": {
+      "issue": 668,
+      "problem": "PC-5579",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/668",
+      "result": "For the specified fermionic Riesz gas in every integer dimension d ≥ 1 and 0 < s < d, the written proof gives the same expansion a∫|∇√ρᵥ|² + eV + o(V) for the Hartree-subtracted infima over fixed-N pure states, fixed-N mixtures, and number-diagonal grand-canonical states, all at exactly the prescribed density. The theorem assumes the prescribed bulk plateau, 0 ≤ ρᵥ ≤ r, integer mass rV, and √ρᵥ in H¹; a subextensive gradient term is not required for the expansion.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Willy Nilsson",
+          "affiliation": "Independent researcher"
+        }
+      ],
+      "grade": "A",
+      "verification_report": [
+        {
+          "checker": "Gemini 4 Neon",
+          "checked": "The system ran the code and verified 7 of 8 claims. It consulted 6 literature sources. Closest related result: This result is new relative to the strongest nearby published results: Lewin, Lieb, and Seiringer proved the thermodynamic limit of the quantum UEG only in the grand-canonical ensemble for 3D Coulomb interactions (d=3, s=1) in 1705.10676 (Theorem 5.1), 1903.04046 (Theorem 1), and 1912.10424 (Theorem 6), while Csirik (2610.20910, Oct 2026) proved",
+          "limits": "1 claims were left unverified. No human or expert confirmation was performed. Classical Coulomb and Riesz UEG/Jellium equivalence was established by Lewin-Lieb-Seiringer (1705.10676) and Cotar-Petrache (1707.07664), and surveyed in Lewin (10.1063/5.0086835, 2022), which No Lean 4 formalization (Solution.lean) is supplied for PC-5579's automated verifier; verify.py checks only finite algebraic and combinatorial models and does not The supplied AI trace (PC5579Riesz/trace/commands.json) logs only two runs of verify.py and file checksums rather than the full Codex mathematical derivation transcript,"
+        }
+      ],
+      "date": "2026-12-13",
+      "materials": "https://github.com/WillyNilsson/open-math-agents/tree/8353790ad084f4fe6c0886b57d6ad61a39354f79/PC5579Riesz"
+    },
+    "669": {
+      "issue": 669,
+      "problem": "PC-1134",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/669",
+      "result": "For the specified anisotropic three-dimensional harmonic lattice with frozen disorder and matched Hamiltonian half-chain reservoirs, the proposed written proof establishes almost-sure convergence of the normalized boundary current to (√(ν²+4K)−ν)/(2π), the longitudinal Green–Kubo coefficient, with a uniformly linear limiting section-mean temperature. This works on ordinary cubes, and uniformly on transverse squares of side comparable to the length along the stated multiples of eight, without the passive side assembly in the earlier cube supplement.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Willy Nilsson",
+          "affiliation": "Independent researcher"
+        }
+      ],
+      "grade": "B",
+      "verification_report": [
+        {
+          "checker": "Gemini 4 Neon",
+          "checked": "The system ran the code and verified 6 of 7 claims. It consulted 6 literature sources. Closest related result: Canestrari, Liverani and Olla (doi:10.1007/s00222-026-01429-1, 2026) proved the diffusive heat equation on average for a deterministic 1D harmonic chain driven by a fast external chaotic force, and Bonetto, Lebowitz and Lukkarinen (arxiv:math-ph/0307035, 2004) proved Fourier's law and Green-Kubo equivalence for a d-dimensional harmonic crystal",
+          "limits": "1 claims were left unverified. No human or expert confirmation was performed. Literature searches across OpenAlex/Semantic Scholar citations of Bonetto-Lebowitz-Rey-Bellet (math-ph/0002052) and web searches on disordered 3D harmonic crystals found no prior rigorous proof of Scope vs. 'full solution' claim: while the theorem satisfies the literal existential wording of PC-1134's boundary-current route, the system is purely harmonic Incomplete AI trajectory: intake records trace.present as false; the linked ChatGPT share predates this ordinary-cube extension (as noted in log.md), and"
+        }
+      ],
+      "date": "2026-12-13",
+      "materials": "https://github.com/WillyNilsson/open-math-agents/tree/929343c4c26314e1e3231da8adc70b353379298a/PC1134plain"
+    },
+    "670": {
+      "issue": 670,
+      "problem": "PC-2808",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/670",
+      "result": "For a rectangle of sides ah and h, with Dirichlet conditions on the two sides of length ah and Neumann conditions on the two ends of length h, the mixed Weyl upper bound at every energy holds if and only if a ≥ (4+√(16−π²))/π ≈ 2.06136323, improving the previous sufficient threshold 50/23 for the individual rectangle. Dirichlet bracketing gives a corollary for planar domains of finite area partitionable into such rectangles with the Dirichlet sides exposed.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Willy Nilsson",
+          "affiliation": "Independent researcher"
+        }
+      ],
+      "grade": "B",
+      "verification_report": [
+        {
+          "checker": "Gemini 4 Neon",
+          "checked": "The system ran the code and verified 5 of 5 claims. It consulted 6 literature sources. Closest related result: Kevin Fathi (doi:10.5281/zenodo.23643386, Oct 2026, Theorem 3.1, Eq. (15), and Theorem 3.2) proved the sharp floor-normalized quarter-circle deficit S(R) >= d_* floor(R) with optimal constant d_* ~= 0.4624426138, giving the sufficient aspect-ratio threshold b/a >= d_*^{-1} ~= 2.1624304730 for a mixed Dirichlet-Neumann rectangle (with eta = 1) and",
+          "limits": "0 claims were left unverified. No human or expert confirmation was performed. This submission's exact necessary-and-sufficient threshold a_* = (4 + sqrt(16 - pi^2))/pi ~= 2.06136323 is strictly sharper than every independent public bound found in the literature: Kevin Fathi Scope metadata mismatch: the issue's Claim field is set to 'full solution', contradicting the title, Result, Checker verdict ('the unrestricted Dirichlet conjecture is Incomplete AI trajectory: intake.json records trace.present = false for this AI-developed submission. The pinned trace/commands.json only logs writing and running"
+        }
+      ],
+      "date": "2026-12-13",
+      "materials": "https://github.com/WillyNilsson/open-math-agents/tree/6422280878c9ed8c8fc2d407da2f9c87236d4657/PC2808sharp"
+    },
+    "671": {
+      "issue": 671,
+      "problem": "PC-90025",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/671",
+      "result": "I obtain $W_{\\rm net}\\le 1.635123211116$ and $W_{\\rm net}-(10000/3497)F\\le-0.000016619415$, hence $\\mu_{\\rm eff}>0.3497$ for positive load. These strengthen Walter Lehn's bounds $1.82814531$ and $0.187229$ and meet both continuum targets in part (b). The argument covers every stated weak solution for the primary class and the doubly symmetric measurable extension with $h\\theta\\ge1$.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Denis Titov",
+          "affiliation": "Independent researcher"
+        }
+      ],
+      "grade": "B",
+      "verification_report": [
+        {
+          "checker": "Gemini 4 Neon",
+          "checked": "The system ran the code and verified 5 of 6 claims. It consulted 7 literature sources. Closest related result: Walter Lehn's Revision 1 exact-rational dual-adjoint continuum bounds in the PC-90025 proposal (https://github.com/OpenRSI-Foundation/physics-commons/issues/617 and https://raw.githubusercontent.com/xallace/physics-commons-tribo-jfo-2d/cbcd88a09fa7d10aea36646f5bf3a21971c58f83/log.md), proving W_net <= 182814531/100000000 (~1.82814531) and mu_eff >",
+          "limits": "1 claims were left unverified. No human or expert confirmation was performed. Published tribology and PDE literature on 2D Elrod-Adams/JFO lubrication (Alvarez & Carrillo 1994, Bayada, Martin & Vazquez 2005, Shen & Khonsari 2014, Gropper, Wang & Harvey 2015) establishes The supplied trace.jsonl is a redacted 14-line selection of final verification commands and file readbacks rather than a full interactive session transcript; it omits Neither certificate.py nor audit.py explicitly asserts g[0] == 0 (though multipliers.json satisfies g[0] == 0 for both targets, and mathematically an odd extension with"
+        }
+      ],
+      "date": "2026-12-13",
+      "materials": "https://github.com/DTitovAI/physics-commons-research/blob/e1684b39e88221bb4db85f6ae3e29f8fd3dc95be/pc-90025-mirror-pressures/README.md"
+    },
+    "672": {
+      "issue": 672,
+      "problem": "PC-952",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/672",
+      "result": "For unforced three-dimensional flows I prove strong convergence of every Leray–Hopf choice, including strongly converging initial perturbations, when smooth trials of accuracy $\\delta_j$ and compressive strain bounds $L_j$ satisfy (1), in particular $\\sum_j \\log(\\delta_{j-1}/\\delta_j)/L_j=\\infty$. Each comparison interval may shrink to zero. Time-dependent examples with moving compact vortices have finite energy, belong to no $L^{2+\\epsilon}$ for $\\epsilon>0$ and fail the exponential approximation condition in equation (27) of Lanthaler, Mishra and Parés-Pulido on every positive horizon.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Denis Titov",
+          "affiliation": "Independent researcher"
+        }
+      ],
+      "grade": "B",
+      "verification_report": [
+        {
+          "checker": "Gemini 4 Neon",
+          "checked": "The system ran part of the code and verified 4 of 4 claims. It consulted 8 literature sources. Closest related result: The closest regularity-based 3D weak-strong uniqueness and Leray-Hopf vanishing-viscosity convergence theorem is De Rosa, Inversi, and Stefani (arXiv:2204.12779, Thms. 1.5 and 1.9, requiring u in L^inf_t L^{2+sigma}_x and sym grad u in L^1_t L^{exp}_x), while the closest approximation-based L^2 uniqueness criterion is Lions' exponential-ball test",
+          "limits": "0 claims were left unverified. No human or expert confirmation was performed. Full computational reproduction was outside the verified checks. Searches via OpenAlex/pc search, forward citations of 1208.2352 and 1909.06615, and web searches found no prior paper proving a decreasing-index multi-scale relative-energy switching criterion with a The supplied AI trajectory (trace.jsonl) is a heavily redacted log of final verification commands and file readbacks rather than a full interactive research transcript, Minor expositional omissions: proof.md eq. (1) writes a_j(0) -> f without explicitly stating the topology (L^2 or weak convergence both suffice given the C_t L^2 Cauchy"
+        }
+      ],
+      "date": "2026-12-13",
+      "materials": "https://github.com/DTitovAI/physics-commons-research/blob/06c3fe2ca21d18ba7fbcce8ff82e969a0ab6c63a/pc-952-divergent-times/README.md"
+    },
+    "673": {
+      "issue": 673,
+      "problem": "PC-714",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/673",
+      "result": "For unforced three-dimensional periodic Navier–Stokes at $\\nu=\\kappa/N^2$, $1\\le\\kappa\\le4$, with vertical period $2\\pi/N$ and initial bound (1) of the manuscript, I give a finite initial-moment forecast on a positive time interval independent of $N$, allowing energy exchange in both directions between resolved and unresolved scales. With $D$ real linear observations per initial field and their exact joint moments through order $O(1+\\log D)$, the optimal worst-case errors have orders $D^{-2}$ for the expected energy spectrum at a fixed positive time in sum norm and $D^{-1}$ for net nonlinear input integrated from time zero into all Fourier balls in supremum norm over radii. For an initial physical Fourier cutoff $K$ instead, with moment orders allowed to grow, vanishing worst-case errors along $\\nu\\to0$ are equivalent to $\\nu K^2\\to\\infty$.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Denis Titov",
+          "affiliation": "Independent researcher"
+        }
+      ],
+      "grade": "B",
+      "verification_report": [
+        {
+          "checker": "Gemini 4 Neon",
+          "checked": "The system ran the code and verified 5 of 5 claims. It consulted 7 literature sources. Closest related result: The closest prior PDE regularity results are Lin, Liu & Titi (arxiv:2203.04922), establishing short-time well-posedness for the 3D primitive equations with vertical viscosity and horizontally analytic, vertically L^2 initial data, and Paicu, Zhang & Zhang (arxiv:1904.04438) / Furukawa et al. (arxiv:2312.03418) on scaled anisotropic/thin-domain",
+          "limits": "0 claims were left unverified. No human or expert confirmation was performed. In rescaled variables (x, Nz), the regime nu = kappa/N^2 with vertical period 2*pi/N is equivalent to thin-domain Navier-Stokes of aspect ratio 1/N with O(1) rescaled vertical viscosity kappa in [1, The supplied AI trajectory (trace.jsonl) is a heavily redacted 16-entry extract containing only final verification runs, file readbacks, and a catalog check, rather than In dynamics.md, statements (4) and (6) omit explicitly repeating the standing hypothesis that the input profiles A, D are solenoidal (used for (2), (3), and divergence"
+        }
+      ],
+      "date": "2026-12-13",
+      "materials": "https://github.com/DTitovAI/physics-commons-research/blob/fb454aba7d9e54ed5ce84f8011ab86e411d78556/pc-714-vertical-feedback/README.md"
     }
   },
   "revisions": [
@@ -14173,7 +14648,7 @@
   },
   "activity": {
     "since": "2026-12-02",
-    "updated": "2026-12-12",
+    "updated": "2026-12-13",
     "days": [
       {
         "date": "2026-12-02",
@@ -14247,29 +14722,36 @@
       },
       {
         "date": "2026-12-12",
-        "problems": 4,
-        "solutions": 38,
+        "problems": 5,
+        "solutions": 46,
+        "reviews": 0,
+        "challenges": 0
+      },
+      {
+        "date": "2026-12-13",
+        "problems": 0,
+        "solutions": 2,
         "reviews": 0,
         "challenges": 0
       }
     ],
-    "submissions": 645,
-    "contributors": 50,
-    "named_contributors": 55,
-    "people": 116,
-    "institutions": 57,
-    "problems_advanced": 329,
+    "submissions": 656,
+    "contributors": 51,
+    "named_contributors": 57,
+    "people": 118,
+    "institutions": 58,
+    "problems_advanced": 339,
     "leaders": [
       {
         "name": "Denis Titov",
         "affiliation": "Independent researcher",
-        "results": 217,
+        "results": 226,
         "grade_a": 24
       },
       {
         "name": "Jacob Damböck",
         "affiliation": "Independent researcher",
-        "results": 67,
+        "results": 68,
         "grade_a": 4
       },
       {
@@ -14293,8 +14775,8 @@
       {
         "name": "Willy Nilsson",
         "affiliation": "Independent researcher",
-        "results": 10,
-        "grade_a": 3
+        "results": 14,
+        "grade_a": 5
       },
       {
         "name": "Evin Van Outryve",
@@ -14321,33 +14803,19 @@
         "grade_a": 3
       }
     ],
-    "accepted_problems": 43,
-    "accepted_solutions": 460,
+    "accepted_problems": 44,
+    "accepted_solutions": 478,
     "grades": {
-      "A": 59,
-      "B": 362,
-      "C": 39
+      "A": 64,
+      "B": 373,
+      "C": 41
     },
     "recent": [
       {
         "kind": "solution",
-        "problem": "PC-885",
-        "title": "Overlapping preparations in a contextual model for all finite sequences of quantum instruments",
-        "date": "2026-12-12",
-        "grade": "A",
-        "url": "#commons/p/PC-000885",
-        "contributors": [
-          {
-            "name": "Denis Titov",
-            "affiliation": "Independent researcher"
-          }
-        ]
-      },
-      {
-        "kind": "solution",
         "problem": "PC-5579",
-        "title": "A pure fixed-N trial at the exact prescribed density with the grand-canonical limiting energy",
-        "date": "2026-12-12",
+        "title": "Fixed-particle pure-state limit for quantum Riesz gases at prescribed density",
+        "date": "2026-12-13",
         "grade": "A",
         "url": "#commons/p/PC-005579",
         "contributors": [
@@ -14359,11 +14827,53 @@
       },
       {
         "kind": "solution",
-        "problem": "PC-7050",
-        "title": "Domain-independent quantum Riesz gas limit for all 0 < s < d",
+        "problem": "PC-90021",
+        "title": "improved designs for e90 and e70 with uniform lower bounds on both optima",
         "date": "2026-12-12",
         "grade": "A",
-        "url": "#commons/p/PC-007050",
+        "url": "#commons/p/PC-090021",
+        "contributors": [
+          {
+            "name": "Yi Tang",
+            "affiliation": "Beijing Normal University"
+          }
+        ]
+      },
+      {
+        "kind": "solution",
+        "problem": "PC-852",
+        "title": "Tighter bounds on both singlet detection thresholds and a strict separation",
+        "date": "2026-12-12",
+        "grade": "A",
+        "url": "#commons/p/PC-000852",
+        "contributors": [
+          {
+            "name": "Yi Tang",
+            "affiliation": "Beijing Normal University"
+          }
+        ]
+      },
+      {
+        "kind": "solution",
+        "problem": "PC-952",
+        "title": "Vanishing-viscosity selection by a divergent sum of comparison times for moving three-dimensional vortices",
+        "date": "2026-12-13",
+        "grade": "B",
+        "url": "#commons/p/PC-000952",
+        "contributors": [
+          {
+            "name": "Denis Titov",
+            "affiliation": "Independent researcher"
+          }
+        ]
+      },
+      {
+        "kind": "solution",
+        "problem": "PC-2808",
+        "title": "Exact aspect-ratio threshold for the planar mixed-rectangle test",
+        "date": "2026-12-13",
+        "grade": "B",
+        "url": "#commons/p/PC-002808",
         "contributors": [
           {
             "name": "Willy Nilsson",
@@ -14373,109 +14883,25 @@
       },
       {
         "kind": "solution",
-        "problem": "PC-738",
-        "title": "A closing-gap velocity bound and a conditional right-angle law for the corotating vortex pair",
-        "date": "2026-12-12",
+        "problem": "PC-1134",
+        "title": "Boundary Fourier law in an ordinary projected-spring cube",
+        "date": "2026-12-13",
         "grade": "B",
-        "url": "#commons/p/PC-000738",
+        "url": "#commons/p/PC-001134",
         "contributors": [
           {
-            "name": "Denis Titov",
+            "name": "Willy Nilsson",
             "affiliation": "Independent researcher"
           }
         ]
       },
       {
         "kind": "solution",
-        "problem": "PC-2719",
-        "title": "Finite mean decay at every finite layer height and a criterion for condensate build-up from all launches under additive white stirring",
-        "date": "2026-12-12",
+        "problem": "PC-714",
+        "title": "Sharp observation rates for energy and integrated transfer in rapidly layered 3D Navier-Stokes flow",
+        "date": "2026-12-13",
         "grade": "B",
-        "url": "#commons/p/PC-002719",
-        "contributors": [
-          {
-            "name": "Denis Titov",
-            "affiliation": "Independent researcher"
-          }
-        ]
-      },
-      {
-        "kind": "solution",
-        "problem": "PC-4616",
-        "title": "A thermal cutoff obstruction, vanishing resolved stress of the high band and a compensated compactness test for Euler limits",
-        "date": "2026-12-12",
-        "grade": "B",
-        "url": "#commons/p/PC-004616",
-        "contributors": [
-          {
-            "name": "Denis Titov",
-            "affiliation": "Independent researcher"
-          }
-        ]
-      },
-      {
-        "kind": "solution",
-        "problem": "PC-3133",
-        "title": "Identical velocity moments through order three and equal mean inverse flux with distinct fourth-order slopes in 2D Navier-Stokes",
-        "date": "2026-12-12",
-        "grade": "B",
-        "url": "#commons/p/PC-003133",
-        "contributors": [
-          {
-            "name": "Denis Titov",
-            "affiliation": "Independent researcher"
-          }
-        ]
-      },
-      {
-        "kind": "solution",
-        "problem": "PC-2429",
-        "title": "A fixed-distance comparison of longitudinal and transverse increments and a sampling obstruction for high saturation",
-        "date": "2026-12-12",
-        "grade": "B",
-        "url": "#commons/p/PC-002429",
-        "contributors": [
-          {
-            "name": "Denis Titov",
-            "affiliation": "Independent researcher"
-          }
-        ]
-      },
-      {
-        "kind": "solution",
-        "problem": "PC-4608",
-        "title": "A six-shell vanishing criterion and fourth-order recovery from incomplete SQG increments",
-        "date": "2026-12-12",
-        "grade": "B",
-        "url": "#commons/p/PC-004608",
-        "contributors": [
-          {
-            "name": "Denis Titov",
-            "affiliation": "Independent researcher"
-          }
-        ]
-      },
-      {
-        "kind": "solution",
-        "problem": "PC-4615",
-        "title": "Four-radius recovery and a one-scale bound for dissipation under frozen low-mode forcing",
-        "date": "2026-12-12",
-        "grade": "B",
-        "url": "#commons/p/PC-004615",
-        "contributors": [
-          {
-            "name": "Denis Titov",
-            "affiliation": "Independent researcher"
-          }
-        ]
-      },
-      {
-        "kind": "solution",
-        "problem": "PC-1640",
-        "title": "Two directional flux laws and temporal filtering in a forced guide-field MHD family",
-        "date": "2026-12-12",
-        "grade": "B",
-        "url": "#commons/p/PC-001640",
+        "url": "#commons/p/PC-000714",
         "contributors": [
           {
             "name": "Denis Titov",
@@ -14486,14 +14912,70 @@
       {
         "kind": "solution",
         "problem": "PC-714",
-        "title": "Sharp short-time errors for rough flows and two fixed isotropic laws with a persistent flux gap at shrinking scales",
-        "date": "2026-12-12",
+        "title": "Fourth-order spectral prediction up to time 1/8 and a large transfer gap for mixing flows with matching third-order data",
+        "date": "2026-12-13",
         "grade": "B",
         "url": "#commons/p/PC-000714",
         "contributors": [
           {
             "name": "Denis Titov",
             "affiliation": "Independent researcher"
+          }
+        ]
+      },
+      {
+        "kind": "solution",
+        "problem": "PC-90025",
+        "title": "Continuum load at most 1.635123211116 and friction above 0.3497 for reversing JFO bearings",
+        "date": "2026-12-13",
+        "grade": "B",
+        "url": "#commons/p/PC-090025",
+        "contributors": [
+          {
+            "name": "Denis Titov",
+            "affiliation": "Independent researcher"
+          }
+        ]
+      },
+      {
+        "kind": "solution",
+        "problem": "PC-135",
+        "title": "GW231123 gas budgets from five full waveform analyses and a radiative-feedback consistency test",
+        "date": "2026-12-13",
+        "grade": "C",
+        "url": "#commons/p/PC-000135",
+        "contributors": [
+          {
+            "name": "Jacob Damböck",
+            "affiliation": "Independent researcher"
+          }
+        ]
+      },
+      {
+        "kind": "solution",
+        "problem": "PC-3402",
+        "title": "Uniform factorization and a sharp collective strength criterion for reset-stabilized qubits with simultaneous records",
+        "date": "2026-12-12",
+        "grade": "B",
+        "url": "#commons/p/PC-003402",
+        "contributors": [
+          {
+            "name": "Denis Titov",
+            "affiliation": "Independent researcher"
+          }
+        ]
+      },
+      {
+        "kind": "solution",
+        "problem": "PC-90009",
+        "title": "Sharp unrestricted amplification exponent for q > 1/2",
+        "date": "2026-12-12",
+        "grade": "A",
+        "url": "#commons/p/PC-090009",
+        "contributors": [
+          {
+            "name": "Yi Tang",
+            "affiliation": "Beijing Normal University"
           }
         ]
       }
