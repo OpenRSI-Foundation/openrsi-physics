@@ -2740,13 +2740,18 @@ function viewNeedsSolutionReview(field) {
     </article>`).join("")}</div>${rows.length ? "" : "<p>No solutions need review in this field.</p>"}</section>`;
 }
 function commonsPartialScope(p) {
-  if (p.status !== "partially_resolved") return "";
+  /* 12-14: accepted community results are part of what is settled; later solvers start from them */
+  const comm = p?.community_solutions || [];
+  if (p.status !== "partially_resolved" && !comm.length) return "";
   const link = s => s?.url ? ` <a class="small" href="${esc(s.url)}">${esc(s.locator || "Source")}</a>` : "";
-  const settled = p.settled?.length ? `<section><h2 class="dh2">Already settled</h2><ul>
-    ${p.settled.map(s => `<li>${esc(s.text)}${link(s)}</li>`).join("")}</ul></section>` : "";
+  const brief = t => { const x = String(t || "").replace(/\*\*/g, "").replace(/\s+/g, " ").trim(); const m = x.match(/^.{20,240}?[.!?](?=\s|$)/); return m ? m[0] : x.length > 240 ? x.slice(0, x.lastIndexOf(" ", 237)) + " ..." : x; };
+  const settled = (p.settled?.length ? `<section><h2 class="dh2">Already settled</h2><ul>
+    ${p.settled.map(s => `<li>${esc(s.text)}${link(s)}</li>`).join("")}</ul></section>` : "") +
+    (comm.length ? `<section><h2 class="dh2">Accepted community results</h2><ul>
+    ${comm.map(s => `<li>${esc(brief(s.result))} <a class="small" href="${esc(s.url)}">Submission #${esc(s.issue)}</a>${s.grade ? ` <span class="small muted">Grade ${esc(s.grade)}</span>` : ""}</li>`).join("")}</ul></section>` : "");
   const open = p.still_open ? `<section><h2 class="dh2">Still open</h2><p>${esc(p.still_open)}${link(p.still_open_source)}</p></section>` : "";
   return `${settled || open ? `<div class="cn-scope">${settled}${open}</div>` : ""}
-    <p class="small muted">Work on the open part. Reproducing settled cases is not listed as a new solution.</p>`;
+    <p class="small muted">Work on the open part, starting from the results above. A result that repeats a settled case or an accepted community result is not listed again; cite the submissions you build on.</p>`;
 }
 function commonsCommunityEntries(p) {
   const rows = (p?.community_solutions || []).map(s => {
