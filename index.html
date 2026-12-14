@@ -2587,7 +2587,7 @@ const CN_VARIANT = () => window.__cnavV || "A";   // design variants kept for co
 const cnHash = (f, s) => "#commons" + (f ? "/f/" + f + (s ? "/s/" + s : "") : "");
 const cnParse = h => { const m = /^commons(?:\/f\/([a-z_]+)(?:\/s\/([a-z0-9-]+))?)?$/.exec(h); return m ? { f: m[1] || "", s: m[2] || "" } : { f: "", s: "" }; };
 
-/* Physics Commons community activity (2026-12-12 v3) */
+/* Physics Commons community activity (2026-12-14 v4) */
 const CA_K = [["problems", "New problems", "var(--accent)"], ["solutions", "Solutions", "var(--l2)"], ["reviews", "Reviews", "var(--l3)"], ["challenges", "Challenges", "var(--l4)"]];
 const caSum = d => CA_K.reduce((s, [k]) => s + (d[k] || 0), 0);
 function caChart(days) {
@@ -2608,6 +2608,24 @@ function caChart(days) {
   return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Submissions per day since the launch">
     <line x1="${L}" x2="${W - R}" y1="${base + 0.5}" y2="${base + 0.5}" class="ca-base"/>${cols}</svg>`;
 }
+/* 12-14 user: rank contributors by all accepted contributions, solutions, problems, or reviews and upheld challenges */
+const CA_LB = [["total", "All", "Accepted solutions, problems, reviews and upheld challenges"], ["results", "Solutions", "Accepted solutions"], ["problems", "Problems", "Accepted problems the person proposed"], ["checks", "Reviews and challenges", "Published reviews and upheld challenges"]];
+let caLbKey = "total", caLbData = null;
+const caLbVal = (l, k) => k === "total" ? (l.total ?? l.results ?? 0) : (l[k] || 0);
+function caLb(a) {
+  caLbData = a;
+  const k = caLbKey, rows = (a.leaders || []).filter(l => caLbVal(l, k) > 0)
+    .sort((x, y) => caLbVal(y, k) - caLbVal(x, k) || (y.grade_a || 0) - (x.grade_a || 0) || x.name.localeCompare(y.name)).slice(0, 10);
+  const detail = l => [l.results ? `Solutions: ${l.results}` + (l.grade_a ? ` (${l.grade_a} grade A)` : "") : "", l.problems ? `Problems: ${l.problems}` : "", l.reviews ? `Reviews: ${l.reviews}` : "", l.challenges ? `Upheld challenges: ${l.challenges}` : ""].filter(Boolean).join(" · ");
+  return `<ol class="ca-lb" id="ca-lb">${rows.map(l => `<li><span>${personLink(l.name, l.profile)}${l.affiliation ? ` <span class="muted">· ${esc(l.affiliation)}</span>` : ""}</span><b>${caLbVal(l, k)}</b><div class="ca-lbd small muted">${detail(l)}</div></li>`).join("")}</ol>`;
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest?.("[data-calb]"), ol = document.getElementById("ca-lb");
+  if (!b || !ol || !caLbData) return;
+  caLbKey = b.dataset.calb;
+  b.parentElement.querySelectorAll("[data-calb]").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+  ol.outerHTML = caLb(caLbData);
+});
 function commonsActivity(a) {
   if (!a || !a.days?.length) return "";
   const g = a.grades || {}, days = a.days, today = days[days.length - 1], nd = days.length;
@@ -2647,7 +2665,7 @@ function commonsActivity(a) {
     .ca-who{font:var(--s-xs) var(--f-sans);color:var(--muted)}
     .ca-lb{margin:0;padding-left:1.6em;display:grid;gap:0;max-width:44em}
     .ca-lb li{padding:7px 0;border-bottom:1px solid var(--hair)}.ca-lb li>span{font:var(--s-md) var(--f-text)}
-    .ca-lb li{display:list-item}.ca-lb li b{float:right;font:600 var(--s-md) var(--f-sans)}
+    .ca-lb li{display:list-item}.ca-lb li b{float:right;font:600 var(--s-md) var(--f-sans)}.ca-lbd{margin-top:2px}
     @media (max-width:900px){.ca-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
     @media (max-width:720px){.ca-top{grid-template-columns:1fr}.ca-grid{grid-template-columns:1fr}}
     </style>
@@ -2659,8 +2677,8 @@ function commonsActivity(a) {
     </div>
     ${a.recent?.length ? `<div class="ca-sub"><h3>Fresh results from the community</h3><a class="small" href="https://github.com/OpenRSI-Foundation/physics-commons/issues?q=label%3Aaccepted" target="_blank" rel="noopener">All accepted contributions →</a></div>
     <div class="ca-grid">${a.recent.slice(0, 6).map(card).join("")}</div>` : ""}
-    ${a.leaders?.length ? `<div class="ca-sub"><h3>Top contributors</h3><span class="small muted">accepted results</span></div>
-    <ol class="ca-lb">${a.leaders.map(l => `<li><span>${personLink(l.name, l.profile)}${l.affiliation ? ` <span class="muted">· ${esc(l.affiliation)}</span>` : ""}</span><b>${l.results}${l.grade_a ? ` <span class="muted">(${l.grade_a} grade A)</span>` : ""}</b></li>`).join("")}</ol>` : ""}
+    ${a.leaders?.length ? `<div class="ca-sub"><h3>Top contributors</h3><div class="seg" role="group" aria-label="Rank by">${CA_LB.map(([k, l, t]) => `<button type="button" data-calb="${k}" aria-pressed="${k === caLbKey}" title="${t}">${l}</button>`).join("")}</div></div>
+    ${caLb(a)}` : ""}
   </section>`;
 }
 /* End Physics Commons community activity */
