@@ -1285,6 +1285,13 @@ const BIBTEX = `@misc{openphysicsbench2026,
   primaryClass  = {cs.AI},
   url           = {https://arxiv.org/abs/2612.18501}
 }`;
+const BIBTEX_CN = `@misc{physicscommons2026,
+  title        = {Physics Commons: An Open Collection of Unsolved Problems in Physics for People and {AI} Agents},
+  author       = {Chen, Yixiong and Ma, Yue and Liang, Shujia and Liu, Bo and Feng, Yichen and {Physics Commons Contributors}},
+  year         = {2026},
+  howpublished = {OpenRSI Foundation},
+  url          = {https://openrsi.foundation/openrsi-physics/#commons}
+}`;
 function forest(mean, ci, complete) {
   const W = 150, H = 16, x = v => 4 + (W - 8) * Math.max(0, Math.min(100, v)) / 100;
   let g = `<line class="ax" x1="4" x2="${W - 4}" y1="${H / 2}" y2="${H / 2}"/><line class="ref" x1="${x(30)}" x2="${x(30)}" y1="1" y2="${H - 1}"/>`;
@@ -3133,6 +3140,8 @@ function viewCommons() {
     ${ready ? `<div class="tstats cn-stats cn-tiles">${tile(rows.length.toLocaleString("en"), "open problems")}${tile(nChk, "with a checking program")}${ca ? tile(ca.accepted_solutions, "community results accepted") + tile(ca.problems_advanced ?? nCand, "problems advanced by the community") + tile(ca.people ?? ca.contributors, "contributors") + (ca.institutions ? tile(ca.institutions, "institutions") : "") : ""}</div>` : ""}
     ${agentCards([CARD_SUBMIT(""), CARD_SOLVE("")])}
     <div class="cta"><a class="btn" href="#commons/needs-review">Needs review</a></div>
+    <details class="cite-box" id="cite-commons"><summary>Cite Physics Commons</summary><pre class="bib" id="bib-cn">${esc(BIBTEX_CN)}</pre>
+      <p class="small muted">For a single problem or result, also give its number, for example "Physics Commons, problem PC-1134", with the link to its page. If you use OpenPhysics-Bench, cite <a href="#cite">its paper</a> as well.</p></details>
     ${typeof commonsActivity === "function" ? commonsActivity(ca) : ""}
     ${!ready ? `<p class="muted">Loading the problem map…</p>` : `
     <div class="home-sec" id="cn-root">
