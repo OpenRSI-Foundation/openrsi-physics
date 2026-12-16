@@ -3903,6 +3903,10 @@ function viewBlog(slug) {
     ${posts.length ? `<div class="blist">${posts.map(p => `<article><div class="eyebrow">${esc(p.date_text)}</div>
       <h2><a href="#blog/${esc(p.slug)}">${esc(p.title)}</a></h2><p class="bsum">${esc(p.summary)}</p>
       <div class="bby">${blogBy(p)} · ${esc(p.affiliation)}</div></article>`).join("")}</div>` : `<p class="muted">No posts yet.</p>`}
+    ${((S.blog && S.blog.coverage) || []).length ? `<div style="margin-top:34px"><h2>Coverage elsewhere</h2>
+      <p class="muted prose" style="margin-top:6px">What others have written about OpenPhysics-Bench.</p>
+      <div class="blist" style="margin-top:14px">${S.blog.coverage.map(c => `<article><div class="eyebrow">${esc(c.outlet)} · ${esc(c.date_text)}${c.note ? " · " + esc(c.note) : ""}</div>
+      <div class="bsum"><a class="ext" href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.title)}</a></div></article>`).join("")}</div></div>` : ""}
   </section>`;
   const p = posts.find(x => x.slug === slug); if (!p) return notFound();
   S.blogHtml = S.blogHtml || {};
