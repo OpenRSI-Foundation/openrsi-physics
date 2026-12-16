@@ -1191,7 +1191,7 @@ ol.rb-steps p, .rb ul { margin: 0; max-width: 75ch }
   <div class="wrap">
     <div>OpenRSI-Physics · an OpenRSI Foundation initiative<span id="foot-label"></span>. Every score comes from running the problem's official checking program on a fresh copy of the model's final answer.</div>
     <div>This benchmark's data should never be used to train AI models. <span id="canary-foot"></span></div>
-    <div><a href="#terms">Terms</a></div>
+    <div><a href="#terms">Terms</a> · <a href="#sponsors">Sponsors</a></div>
     <div><a href="mailto:openphysics.support@gmail.com">Contact: openphysics.support@gmail.com</a></div>
   </div>
 </footer>
@@ -3893,6 +3893,33 @@ function viewContributors() {
         : `<span><svg role="img" aria-label="${esc(n)}"><use href="#lg-${k}"/></svg>${esc(n)}</span>`).join("")}</div></div>
   </section>`;
 }
+/* ---------------- sponsors (2026-12-16, user) ---------------- */
+const SPONSOR_MAIL = "openphysics.support@gmail.com";
+const SPONSOR_TIERS = [
+  ["Backer", "$200", "one-time", ["Logo and link in the \"Made possible by\" band on the Physics Commons page", "Logo and link on this page"]],
+  ["Supporter", "$500", "one-time", ["Everything in Backer, with a logo twice as large", "A one-line message next to your logo on this page", "A thank-you post in our news"]],
+  ["Sponsor", "$5,000", "per year", ["Everything in Supporter, with a larger logo shown ahead of Backers and Supporters", "Logo in the site footer on every page, all year", "One sponsored challenge a year: a focused push on a listed problem or roadmap node of your choice, carrying your name", "A monthly report: problems advanced, submissions checked, contributors active"]],
+  ["Lead sponsor", "$25,000", "per year", ["Everything in Sponsor, with the largest logo, shown first and on its own row", "\"Presented by\" name and logo at the top of the Physics Commons page", "Four sponsored challenges a year, one per quarter", "A quarterly call with the core team", "One Lead sponsor per industry"]],
+  ["In-kind sponsor", "Model credits or compute", "any amount", ["Model API credits, subscriptions or compute used to check, replay and review submissions", "Listed at the tier that matches the value of the support", "Named on the checks your support paid for, where you wish"]]];
+function viewSponsors() {
+  const mail = s => `<a class="btn" href="mailto:${SPONSOR_MAIL}?subject=${encodeURIComponent("Sponsorship: " + s)}">Become ${/^[AEIOU]/.test(s) ? "an" : "a"} ${esc(s.toLowerCase())}</a>`;
+  return `<section class="view">
+    <div><div class="eyebrow">OpenRSI-Physics</div><h1 style="margin-top:6px">Sponsors</h1>
+      <p class="prose" style="margin-top:10px;max-width:46em">OpenRSI-Physics is free for everyone: the problems, the leaderboard, Physics Commons and the checks on every submission. Sponsors pay for what it costs to run: expert review, the model credits and compute that check, replay and review each submission, hosting and storage as submissions grow, and the time it takes to curate problems and accepted results. Sponsors get visibility. They get <b>no say over benchmark scores, over which problems or results are listed, over grades, or over credit</b>.</p></div>
+    <div class="home-sec"><h2>Put your logo here</h2>
+      <div style="display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin-top:12px">${SPONSOR_TIERS.map(([n, p, per, items]) => `<article style="border:1px solid var(--hair);padding:16px;display:grid;gap:8px;align-content:start">
+        <div class="eyebrow">${esc(n)}</div><div style="font:600 var(--s-xl)/1.2 var(--f-text)">${esc(p)} <span class="small muted" style="font-weight:400">${esc(per)}</span></div>
+        <ul class="small" style="margin:0;padding-left:1.1em;display:grid;gap:5px">${items.map(i => `<li>${esc(i)}</li>`).join("")}</ul>
+        <div class="cta" style="margin-top:4px">${mail(n)}</div></article>`).join("")}</div>
+      <p class="small muted prose" style="margin-top:12px">To sponsor, write to <a href="mailto:${SPONSOR_MAIL}">${SPONSOR_MAIL}</a> with your organisation's name, website and the tier you have in mind. We reply with the payment details.</p></div>
+    <div class="home-sec"><h2>Made possible by</h2><p class="small muted prose" style="margin:0">We thank the following organizations for model access, review sponsorship and other support.</p>
+      <div class="acks">${ACK.map(([n, k, src]) => src
+        ? `<span class="ack-wordmark" role="img" aria-label="${esc(n)}" style="--ack-mark:url('${esc(src)}')"></span>`
+        : `<span><svg role="img" aria-label="${esc(n)}"><use href="#lg-${k}"/></svg>${esc(n)}</span>`).join("")}</div></div>
+    <div class="home-sec"><h2>What sponsorship is not</h2>
+      <p class="prose" style="max-width:46em">Sponsoring does not buy problems, results, rankings, grades or authorship. A sponsored challenge can only point at a problem that is already listed. Sponsor money is not a prize pool and is not paid to solvers. Prizes attached to a problem by third parties, such as the Clay Millennium Prizes, are offered under their own rules; if a prize is ever awarded for work done here, it is shared among the contributors according to their contributions, and the platform takes none of it.</p></div>
+  </section>`;
+}
 /* ---------------- blog (2026-11-30) ----------------
    data/blog/index.json lists the posts (newest first); each post body is an HTML fragment data/blog/<slug>.html written by
    build_site_data.py from blog_src/ with every number filled from the site data. Figures marked data-bfig are drawn here
@@ -4068,6 +4095,7 @@ function go() {
   else if (h === "publications") html = viewPublications();
   else if (h === "blog" || h.startsWith("blog/")) { html = viewBlog(h.slice(5)); v = "blog"; }
   else if (h === "about" || h === "contributors") { html = viewAboutPage(); v = "about"; }
+  else if (h === "sponsors") { html = viewSponsors(); v = "about"; }
   else if (h === "terms") html = viewTerms();
   else html = notFound();
   if (sub) html = html.replace(/<section class="view[^"]*">/, m => m + benchNav(sub));
