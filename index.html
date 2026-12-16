@@ -2760,6 +2760,13 @@ function commonsPartialScope(p) {
   return `${settled || open ? `<div class="cn-scope">${settled}${open}</div>` : ""}
     <p class="small muted">Work on the open part, starting from the results above. A result that repeats a settled case or an accepted community result is not listed again; cite the submissions you build on.</p>`;
 }
+function commonsBib(key, title, people, year, how, url) {
+  const au = (people || []).map(x => "{" + String(x.name || x).replace(/[{}\\]/g, "") + "}").join(" and ") || "{Physics Commons Contributors}";
+  return `@misc{${key},\n  title        = {${String(title).replace(/[{}\\]/g, "")}},\n  author       = {${au}},\n  year         = {${year}},\n  howpublished = {${how}},\n  url          = {${url}}\n}`;
+}
+function commonsCiteBox(label, bib) {
+  return `<details class="cite-box"><summary>${label}</summary><pre class="bib">${esc(bib)}</pre></details>`;
+}
 function commonsCommunityEntries(p) {
   const rows = (p?.community_solutions || []).map(s => {
     const credit = commonsCommunityCredits(s.contributors);
@@ -2770,6 +2777,7 @@ function commonsCommunityEntries(p) {
       ${s.made_with ? `<p class="small muted">Made with ${esc(s.made_with)}</p>` : ""}
       ${s.note ? `<p class="small muted">${esc(s.note)}</p>` : ""}
       ${solutionReviewCredits(s)}
+      ${commonsCiteBox("Cite this result", commonsBib("physicscommons:" + String(s.problem || "").replace(/\s+/g, "") + ":" + s.issue, (p?.title ? "Result on \"" + p.title + "\"" : "Result") + " (Physics Commons " + (s.problem || "") + ", submission #" + s.issue + ")", s.contributors, String(s.date || "2026").slice(0, 4), "Physics Commons", s.url))}
       ${report ? `<details><summary>Verification report</summary>
         ${report.map(r => `<p><b>${esc(r.checker)}</b> ${esc(r.checked)}<br>Limits and open doubts: ${esc(r.limits)}</p>`).join("")}</details>` : ""}
     </article>`;
