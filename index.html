@@ -2635,7 +2635,7 @@ function commonsActivity(a) {
   const card = r => `<a class="ca-card" href="${esc(r.url)}"${/^https?:/.test(r.url || "") ? ' target="_blank" rel="noopener"' : ""}>
       <div class="ca-meta"><span class="ca-kind ${r.kind === "problem" ? "p" : "s"}">${r.kind === "problem" ? "New problem" : "Solution"}</span>${r.grade ? `<span class="ca-grade g${esc(r.grade)}">Grade ${esc(r.grade)}</span>` : ""}<span class="ca-id">${esc(r.problem)}</span></div>
       <div class="ca-title">${esc(r.title)}</div>
-      ${r.contributors?.length ? `<div class="ca-who">${commonsCommunityCredits(r.contributors)}</div>` : ""}</a>`;
+      ${r.contributors?.length ? `<div class="ca-who">${r.contributors.map(p => esc(p.name) + (p.affiliation ? " (" + esc(p.affiliation) + ")" : "")).join(", ")}</div>` : ""}</a>`;
   return `<section class="ca home-sec" aria-label="Community activity">
     <style>
     .ca{display:grid;gap:18px}
