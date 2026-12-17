@@ -14843,6 +14843,109 @@
       ],
       "community_issue": 2248,
       "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/2248"
+    },
+    "2000": {
+      "id": "PC-090221",
+      "no": 90221,
+      "title": "What is the asymptotic exponential growth rate of the minimum stabilizer span of the n-qubit symmetric subspace?",
+      "summary": "Let $\\operatorname{Stab}_n$ be the pure $n$-qubit stabilizer states up to phase, represented by unit vectors in $(\\mathbb C^2)^{\\otimes n}$. Equivalently, these are Clifford images of $|0^n\\rangle$. Let",
+      "statement": "Let $\\operatorname{Stab}_n$ be the pure $n$-qubit stabilizer states up to phase, represented by unit vectors in $(\\mathbb C^2)^{\\otimes n}$. Equivalently, these are Clifford images of $|0^n\\rangle$. Let $\\operatorname{Sym}^n(\\mathbb C^2)$ be the permutation-invariant subspace, spanned by the $n+1$ Dicke vectors (uniform superpositions at each fixed Hamming weight). Define\n$$\n r_n=\\min\\{|S|: S\\subseteq\\operatorname{Stab}_n,\\ \n \\operatorname{Sym}^n(\\mathbb C^2)\\subseteq\\operatorname{span}_{\\mathbb C} S\\}.\n$$\nThe spanning vectors need not themselves be symmetric. Since $\\operatorname{Sym}^{m+n}(\\mathbb C^2)$ is contained in $\\operatorname{Sym}^m(\\mathbb C^2)\\otimes\\operatorname{Sym}^n(\\mathbb C^2)$ and stabilizer states tensor to stabilizer states, $r_{m+n}\\le r_m r_n$. Fekete's lemma gives the limit.\n\n**Question.** Determine the value of\n$$\n \\gamma_{\\rm sym}=\\lim_{n\\to\\infty}\\frac{\\log_2 r_n}{n}\n                 =\\inf_{n\\ge1}\\frac{\\log_2 r_n}{n}.\n$$",
+      "best_known": "**Bounds independent of the tensor-spectrum inputs.** We use $0\\le\\gamma_{\\rm sym}\\le 1/2$. Lovitz and Steffan identify $r_n$ with the generic stabilizer rank of an $n$-fold qubit tensor power and show $r_n=O(2^{n/2})$. Sinha and Lovitz give $\\Omega(n^2/\\log n)$ for the exact rank of tensor powers of any fixed pure non-stabilizer qubit (Corollary 6.4 at zero error). This also lower bounds $r_n$, but its normalized logarithm tends to zero.\n\n**Conditional implications.** Liu and Zhou's Theorem 1 assumes their Theorem A on compatible planar Euclidean spectral points. Under that input the $T$-state bound would give $\\gamma_{\\rm sym}\\ge1/384$. Separately, their Proposition A.1 assumes the semidirect-sum inequality (Theorem B) for the symbolic bound $\\omega_{\\mathbb C}(a,1/2,1/2)-1$, where $a=\\log_2(4/3)$. Evaluating this as $a-1/2+1/(16a)$ requires the rectangular tightness identity in their Theorem C. Li's upper bound $\\omega\\le9/4$ alone cannot supply that lower bound. The manuscript links below document these dependencies. Neither numerical implication is a premise of the question.",
+      "field": "quantum_information",
+      "sub": "other",
+      "also": [],
+      "tags": [],
+      "status": "open",
+      "type": "numerical_bound",
+      "tier": "research_frontier",
+      "evidence": "E2",
+      "checked": "2026-12-17",
+      "verification": "expert",
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/2110.07781",
+          "title": "New techniques for bounding stabilizer rank",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.02236",
+          "title": "Exponential lower bounds on exact stabilizer rank of magic states",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2610.06819",
+          "title": "Improved bounds on stabilizer extent and Clifford rank",
+          "role": "background"
+        }
+      ],
+      "proposers": [
+        {
+          "name": "Qingyun Qian",
+          "affiliation": "The Hong Kong University of Science and Technology (Guangzhou)",
+          "profile": "https://github.com/QingyunQian"
+        }
+      ],
+      "community_issue": 2000,
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/2000"
+    },
+    "2002": {
+      "id": "PC-090222",
+      "no": 90222,
+      "title": "Does the conditional mutual information of 1D amplitude-damped Haar-random circuits decay exponentially uniformly in depth?",
+      "summary": "Fix an amplitude-damping rate $0<\\gamma<3/5$. Start an open chain of $n$ qubits in $|0^n\\rangle$. Apply $d$ layers of independent Haar-random two-qubit gates on the pairs $(1,2),(3,4),\\ldots$ in odd layers and",
+      "statement": "Fix an amplitude-damping rate $0<\\gamma<3/5$. Start an open chain of $n$ qubits in $|0^n\\rangle$. Apply $d$ layers of independent Haar-random two-qubit gates on the pairs $(1,2),(3,4),\\ldots$ in odd layers and $(2,3),(4,5),\\ldots$ in even layers. Unmatched sites are idle during the unitary layer. After every layer apply $\\mathcal N_\\gamma$ independently to every qubit, including unmatched sites, where\n$$\n \\mathcal N_\\gamma(\\rho)=\\sum_{s=0}^1 K_s\\rho K_s^\\dagger,\\qquad\n K_0=\\begin{pmatrix}1&0\\\\0&\\sqrt{1-\\gamma}\\end{pmatrix},\\quad\n K_1=\\begin{pmatrix}0&\\sqrt\\gamma\\\\0&0\\end{pmatrix}.\n$$\n\nFor each circuit realization $\\mathcal C$, measure in the computational basis and write $X_S$ for the output bits on sites $S$. For pairwise disjoint subsets $A,B,C\\subseteq\\{1,\\ldots,n\\}$ with $A,C$ nonempty, let\n$$\n I_{\\mathcal C}(X_A:X_C\\mid X_B)\n =H(X_{A\\cup B})+H(X_{B\\cup C})-H(X_{A\\cup B\\cup C})-H(X_B)\n$$\nuse the Shannon entropies **in bits** of that circuit's output distribution. Sites outside the three sets are marginalized. Put $\\operatorname{dist}(A,C)=\\min_{i\\in A,j\\in C}|i-j|$.\n\n**Question.** For every fixed $0<\\gamma<3/5$, do constants $C_\\gamma,\\xi_\\gamma>0$ and $p_\\gamma\\ge0$ exist such that for all integers $n\\ge2$, $d\\ge1$, $\\ell\\ge1$ and all such sets with $\\operatorname{dist}(A,C)\\ge\\ell$,\n$$\n \\mathbb E_{\\mathcal C} I_{\\mathcal C}(X_A:X_C\\mid X_B)\n \\le C_\\gamma n^{p_\\gamma}\\exp(-\\ell/\\xi_\\gamma)?\n$$",
+      "best_known": "Pu et al. prove depth-uniform averaged CMI decay for $3/5\\le\\gamma<1$ in their one-dimensional Haar ensemble. In [Supplement V, Theorem 2, Eq. (S54)](https://arxiv.org/pdf/2612.01582#page=37), for $j<i$, $r=i-j-1$ and the full intervening buffer, their bound in natural units is\n$$\n \\mathbb E_{\\mathcal C} I(X_j:X_i\\mid X_{j+1:i-1})\\le 2(49/50)^{r/4}.\n$$\nFor bits divide the right side by $\\ln 2$. The authors use independent single-qubit Haar gates at unmatched sites. The cutoff in this proposal uses their stated theorem and makes no claim of a sharp transition.\n\nFor adjacent consecutive blocks $A,B,C$ in this order, expanding $A$ from right to left and $C$ from left to right by the chain rule gives the sum of these endpoint CMIs over $j\\in A,i\\in C$. That observation explains the relevance of the full buffer. Arbitrary disjoint subsets need not condition on every intervening site. We retain the subset quantifier of Lee et al., Definition 1, and restrict the question to the lower-noise interval above.",
+      "field": "quantum_information",
+      "sub": "other",
+      "also": [],
+      "tags": [],
+      "status": "open",
+      "type": "conjecture",
+      "tier": "research_frontier",
+      "evidence": "E3",
+      "checked": "2026-12-17",
+      "verification": "expert",
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/2612.01582",
+          "title": "Efficient Classical Algorithm for Non-Unital Noisy Quantum Circuit Sampling",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2510.06328",
+          "title": "Classical simulation of noisy random circuits from exponential decay of correlation",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2403.13927",
+          "title": "Noise-induced shallow circuits and absence of barren plateaus",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.06180",
+          "title": "Exploiting system geometry and spatial Markovianity to simulate quantum circuits",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2510.06346",
+          "title": "Limitations of Noisy Geometrically Local Quantum Circuits",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2610.00548",
+          "title": "A polynomial-time classical sampler for noisy quantum circuits from statistical mechanics",
+          "role": "background"
+        }
+      ],
+      "proposers": [
+        {
+          "name": "Qingyun Qian",
+          "affiliation": "The Hong Kong University of Science and Technology (Guangzhou)",
+          "profile": "https://github.com/QingyunQian"
+        }
+      ],
+      "community_issue": 2002,
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/2002"
     }
   },
   "solutions": {
@@ -15202,14 +15305,14 @@
       "grade": "A",
       "date": "2026-12-03",
       "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-000306/i39",
-      "materials_original": "https://github.com/unbowedgod/openrsi-physics-submissions/tree/e3c86b3de2366944c34cc3cb9d979ede8cec0b26/PC-306",
       "community_reviews": [
         {
           "verdict": "minor",
           "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/1753",
           "date": "2026-12-16"
         }
-      ]
+      ],
+      "materials_original": "https://github.com/unbowedgod/openrsi-physics-submissions/tree/e3c86b3de2366944c34cc3cb9d979ede8cec0b26/PC-306"
     },
     "40": {
       "issue": 40,
@@ -15374,14 +15477,14 @@
       ],
       "date": "2026-12-03",
       "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-000257/i70",
-      "materials_original": "https://github.com/misterjac/physics-commons-pc257",
       "community_reviews": [
         {
           "verdict": "confirmed",
           "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/1751",
           "date": "2026-12-16"
         }
-      ]
+      ],
+      "materials_original": "https://github.com/misterjac/physics-commons-pc257"
     },
     "71": {
       "issue": 71,
@@ -15456,14 +15559,14 @@
       "grade": "A",
       "date": "2026-12-04",
       "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-000384/i74",
-      "materials_original": "https://github.com/misterjac/physics-commons-pc384",
       "community_reviews": [
         {
           "verdict": "confirmed",
           "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/1775",
           "date": "2026-12-16"
         }
-      ]
+      ],
+      "materials_original": "https://github.com/misterjac/physics-commons-pc384"
     },
     "76": {
       "issue": 76,
@@ -15572,14 +15675,14 @@
       ],
       "date": "2026-12-04",
       "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-000268/i83",
-      "materials_original": "https://gist.github.com/xallace/f07dea521f076b08d07e2b236ff3ce5e",
       "community_reviews": [
         {
           "verdict": "confirmed",
           "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/1817",
           "date": "2026-12-16"
         }
-      ]
+      ],
+      "materials_original": "https://gist.github.com/xallace/f07dea521f076b08d07e2b236ff3ce5e"
     },
     "84": {
       "issue": 84,
@@ -15781,14 +15884,14 @@
       ],
       "date": "2026-12-04",
       "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-000357/i107",
-      "materials_original": "https://github.com/misterjac/physics-commons-pc357/tree/4bd3356e90361aee572787f5a0702b649fbd461e",
       "community_reviews": [
         {
           "verdict": "confirmed",
           "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/1766",
           "date": "2026-12-16"
         }
-      ]
+      ],
+      "materials_original": "https://github.com/misterjac/physics-commons-pc357/tree/4bd3356e90361aee572787f5a0702b649fbd461e"
     },
     "110": {
       "issue": 110,
@@ -15894,14 +15997,14 @@
       ],
       "date": "2026-12-04",
       "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-000429/i115",
-      "materials_original": "https://github.com/misterjac/physics-commons-pc429/tree/2a90b298bb29b97e3447ec93d17a61f2cf4d3c93",
       "community_reviews": [
         {
           "verdict": "confirmed",
           "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/1771",
           "date": "2026-12-16"
         }
-      ]
+      ],
+      "materials_original": "https://github.com/misterjac/physics-commons-pc429/tree/2a90b298bb29b97e3447ec93d17a61f2cf4d3c93"
     },
     "117": {
       "issue": 117,
@@ -16027,14 +16130,14 @@
       "grade": "B",
       "date": "2026-12-04",
       "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-000677/i124",
-      "materials_original": "https://github.com/misterjac/physics-commons-pc677/tree/bed769286e9d651feb19ecd452f172dbcc85bc33",
       "community_reviews": [
         {
           "verdict": "confirmed",
           "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/1758",
           "date": "2026-12-16"
         }
-      ]
+      ],
+      "materials_original": "https://github.com/misterjac/physics-commons-pc677/tree/bed769286e9d651feb19ecd452f172dbcc85bc33"
     },
     "126": {
       "issue": 126,
@@ -16156,14 +16259,14 @@
       ],
       "date": "2026-12-04",
       "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/Problem-5/i135",
-      "materials_original": "https://github.com/gawakkyu0603-bit/physics/tree/main/OpenRSI-Physics/problem-5-hubbard-encoding",
       "community_reviews": [
         {
           "verdict": "confirmed",
           "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/1755",
           "date": "2026-12-16"
         }
-      ]
+      ],
+      "materials_original": "https://github.com/gawakkyu0603-bit/physics/tree/main/OpenRSI-Physics/problem-5-hubbard-encoding"
     },
     "140": {
       "issue": 140,
@@ -19461,15 +19564,15 @@
       ],
       "date": "2026-12-08",
       "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-003403/i326",
-      "materials_original": "https://github.com/KangqiaoLiu/physics-commons-solutions/tree/f58bd2067912df64a495191e2b4735f9292d8116/PC-3403",
-      "made_with": "an OpenAI model (version not stated) via ChatGPT",
       "community_reviews": [
         {
           "verdict": "confirmed",
           "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/1731",
           "date": "2026-12-16"
         }
-      ]
+      ],
+      "materials_original": "https://github.com/KangqiaoLiu/physics-commons-solutions/tree/f58bd2067912df64a495191e2b4735f9292d8116/PC-3403",
+      "made_with": "an OpenAI model (version not stated) via ChatGPT"
     },
     "328": {
       "issue": 328,
@@ -20831,15 +20934,15 @@
       ],
       "date": "2026-12-09",
       "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-004709/i384",
-      "materials_original": "https://github.com/misterjac/physics-commons-pc4709/tree/9cad10de9a27dab5774ad32527437db91b177ba8",
-      "made_with": "GPT-6 via Codex",
       "community_reviews": [
         {
           "verdict": "confirmed",
           "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/1744",
           "date": "2026-12-16"
         }
-      ]
+      ],
+      "materials_original": "https://github.com/misterjac/physics-commons-pc4709/tree/9cad10de9a27dab5774ad32527437db91b177ba8",
+      "made_with": "GPT-6 via Codex"
     },
     "385": {
       "issue": 385,
@@ -20888,15 +20991,15 @@
       ],
       "date": "2026-12-09",
       "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-003654/i386",
-      "materials_original": "https://github.com/misterjac/physics-commons-pc3654/tree/0c1337abcf970d5c395104df1767675401ea7fe7",
-      "made_with": "GPT-6 via Codex",
       "community_reviews": [
         {
           "verdict": "confirmed",
           "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/1726",
           "date": "2026-12-16"
         }
-      ]
+      ],
+      "materials_original": "https://github.com/misterjac/physics-commons-pc3654/tree/0c1337abcf970d5c395104df1767675401ea7fe7",
+      "made_with": "GPT-6 via Codex"
     },
     "387": {
       "issue": 387,
@@ -21397,15 +21500,15 @@
       ],
       "date": "2026-12-09",
       "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-000850/i409",
-      "materials_original": "https://github.com/misterjac/physics-commons-pc850/tree/754a429ae1f53a187d922ec4c281bdea6e5331ec",
-      "made_with": "GPT-6 via Codex",
       "community_reviews": [
         {
           "verdict": "confirmed",
           "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/1733",
           "date": "2026-12-16"
         }
-      ]
+      ],
+      "materials_original": "https://github.com/misterjac/physics-commons-pc850/tree/754a429ae1f53a187d922ec4c281bdea6e5331ec",
+      "made_with": "GPT-6 via Codex"
     },
     "410": {
       "issue": 410,
@@ -21661,15 +21764,15 @@
       ],
       "date": "2026-12-09",
       "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-005260/i421",
-      "materials_original": "https://github.com/misterjac/physics-commons-pc5260/tree/436f00f23364e5713945375239253a7f78e4ecf7",
-      "made_with": "GPT-6 via Codex",
       "community_reviews": [
         {
           "verdict": "confirmed",
           "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/1734",
           "date": "2026-12-16"
         }
-      ]
+      ],
+      "materials_original": "https://github.com/misterjac/physics-commons-pc5260/tree/436f00f23364e5713945375239253a7f78e4ecf7",
+      "made_with": "GPT-6 via Codex"
     },
     "422": {
       "issue": 422,
@@ -23225,14 +23328,14 @@
       ],
       "date": "2026-12-12",
       "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-000621/i143",
-      "materials_original": "https://github.com/gawakkyu0603-bit/physics/tree/main/OpenRSI-Physics/physics-commons-pc621",
       "community_reviews": [
         {
           "verdict": "confirmed",
           "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/1749",
           "date": "2026-12-16"
         }
-      ]
+      ],
+      "materials_original": "https://github.com/gawakkyu0603-bit/physics/tree/main/OpenRSI-Physics/physics-commons-pc621"
     },
     "166": {
       "issue": 166,
@@ -24144,14 +24247,14 @@
       ],
       "date": "2026-12-12",
       "materials": "https://github.com/KangqiaoLiu/physics-commons-solutions/tree/462f3945440573537702c0fd8519b898c19d9563/PC-2227",
-      "made_with": "GPT-6.2 Astra, GPT-6.2 Sol via ChatGPT",
       "community_reviews": [
         {
           "verdict": "confirmed",
           "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/1739",
           "date": "2026-12-16"
         }
-      ]
+      ],
+      "made_with": "GPT-6.2 Astra, GPT-6.2 Sol via ChatGPT"
     },
     "494": {
       "issue": 494,
@@ -24425,15 +24528,15 @@
       ],
       "date": "2026-12-12",
       "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/Problem-34/i522",
-      "materials_original": "https://github.com/unbowedgod/openrsi-physics-submissions/tree/main/P34",
-      "made_with": "Claude Opus via Claude Code",
       "community_reviews": [
         {
           "verdict": "confirmed",
           "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/1745",
           "date": "2026-12-16"
         }
-      ]
+      ],
+      "materials_original": "https://github.com/unbowedgod/openrsi-physics-submissions/tree/main/P34",
+      "made_with": "Claude Opus via Claude Code"
     },
     "523": {
       "issue": 523,
@@ -24547,15 +24650,15 @@
       ],
       "date": "2026-12-12",
       "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-006139/i527",
-      "materials_original": "https://github.com/unbowedgod/openrsi-physics-submissions/tree/main/PC-6139",
-      "made_with": "Claude Opus via Claude Code",
       "community_reviews": [
         {
           "verdict": "minor",
           "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/1728",
           "date": "2026-12-16"
         }
-      ]
+      ],
+      "materials_original": "https://github.com/unbowedgod/openrsi-physics-submissions/tree/main/PC-6139",
+      "made_with": "Claude Opus via Claude Code"
     },
     "528": {
       "issue": 528,
@@ -24629,15 +24732,15 @@
       ],
       "date": "2026-12-12",
       "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/Problem-64/i530",
-      "materials_original": "https://github.com/unbowedgod/openrsi-physics-submissions/tree/main/P64",
-      "made_with": "Claude Opus via Claude Code",
       "community_reviews": [
         {
           "verdict": "minor",
           "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/1722",
           "date": "2026-12-16"
         }
-      ]
+      ],
+      "materials_original": "https://github.com/unbowedgod/openrsi-physics-submissions/tree/main/P64",
+      "made_with": "Claude Opus via Claude Code"
     },
     "532": {
       "issue": 532,
@@ -26046,7 +26149,14 @@
       "date": "2026-12-12",
       "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-002719/i659",
       "materials_original": "https://github.com/DTitovAI/physics-commons-research/blob/675d892ed89312a0a57e64ae33e53a3587802f53/pc-2719-layer-lifetimes/README.md",
-      "made_with": "GPT-6 via Codex"
+      "made_with": "GPT-6 via Codex",
+      "community_reviews": [
+        {
+          "verdict": "confirmed",
+          "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/2012",
+          "date": "2026-12-17"
+        }
+      ]
     },
     "661": {
       "issue": 661,
@@ -26071,7 +26181,14 @@
       "date": "2026-12-12",
       "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-000738/i661",
       "materials_original": "https://github.com/DTitovAI/physics-commons-research/blob/3583f6ed5da03455aa2a9997cf74904ee5f2f50f/pc-738-closing-gaps/README.md",
-      "made_with": "GPT-6 via Codex"
+      "made_with": "GPT-6 via Codex",
+      "community_reviews": [
+        {
+          "verdict": "minor",
+          "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/2006",
+          "date": "2026-12-17"
+        }
+      ]
     },
     "388": {
       "issue": 388,
@@ -26367,7 +26484,14 @@
       "date": "2026-12-12",
       "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-003402/i666",
       "materials_original": "https://github.com/DTitovAI/physics-commons-research/blob/5d6508135dd66f9899e0829ed3248b1168f75d45/pc-3402-simultaneous-records/README.md",
-      "made_with": "GPT-6 via Codex"
+      "made_with": "GPT-6 via Codex",
+      "community_reviews": [
+        {
+          "verdict": "confirmed",
+          "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/2008",
+          "date": "2026-12-17"
+        }
+      ]
     },
     "668": {
       "issue": 668,
@@ -26589,7 +26713,14 @@
       "date": "2026-12-13",
       "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-000966/i662",
       "materials_original": "https://github.com/DTitovAI/physics-commons-research/blob/6975bfd05cdc132d0ee9d674b1a854b6b238a338/pc-966-threefold-limit/README.md",
-      "made_with": "GPT-6 via Codex"
+      "made_with": "GPT-6 via Codex",
+      "community_reviews": [
+        {
+          "verdict": "confirmed",
+          "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/1922",
+          "date": "2026-12-16"
+        }
+      ]
     },
     "664": {
       "issue": 664,
@@ -26614,7 +26745,14 @@
       "date": "2026-12-13",
       "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-002430/i664",
       "materials_original": "https://github.com/DTitovAI/physics-commons-research/blob/96c5651c421b62a63002f1a1fcaa3c2fcaa70f84/pc-2430-paired-cut/README.md",
-      "made_with": "GPT-6 via Codex"
+      "made_with": "GPT-6 via Codex",
+      "community_reviews": [
+        {
+          "verdict": "confirmed",
+          "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/1917",
+          "date": "2026-12-16"
+        }
+      ]
     },
     "674": {
       "issue": 674,
@@ -27329,7 +27467,14 @@
       "date": "2026-12-13",
       "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-003595/i716",
       "materials_original": "https://github.com/jweihe/physics-commons-contributions/tree/1453911553a583577d6b2fb9c876f0543744d028/pc-3595-solution",
-      "made_with": "GPT-6.3 Astra via Codex"
+      "made_with": "GPT-6.3 Astra via Codex",
+      "community_reviews": [
+        {
+          "verdict": "confirmed",
+          "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/2004",
+          "date": "2026-12-17"
+        }
+      ]
     },
     "722": {
       "issue": 722,
@@ -28806,7 +28951,17 @@
         }
       ],
       "date": "2026-12-14",
-      "materials": "https://github.com/bochencs/frontier-p63-four-terminal-rayleigh/tree/13049e4b93822674cdee5f92e99ffc519d664f22"
+      "materials": "https://github.com/bochencs/frontier-p63-four-terminal-rayleigh/tree/13049e4b93822674cdee5f92e99ffc519d664f22",
+      "community_reviews": [
+        {
+          "verdict": "minor",
+          "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/1954",
+          "date": "2026-12-17",
+          "reviewer": "Yuzhe Zhao",
+          "affiliation": "Shanghai Jiao Tong University",
+          "profile": "https://www.linkedin.com/in/yuzhe-zhao-a907603ab/"
+        }
+      ]
     },
     "789": {
       "issue": 789,
@@ -29153,7 +29308,14 @@
       ],
       "date": "2026-12-14",
       "materials": "https://github.com/maxkrut/physics-commons-pc-844/tree/b9e7a0ba63bba7b693ce7aba38c077050e73ec2d",
-      "made_with": "GPT-6 via Codex"
+      "made_with": "GPT-6 via Codex",
+      "community_reviews": [
+        {
+          "verdict": "confirmed",
+          "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/1991",
+          "date": "2026-12-17"
+        }
+      ]
     },
     "781": {
       "issue": 781,
@@ -31314,7 +31476,6 @@
       ],
       "date": "2026-12-14",
       "materials": "https://github.com/bochencs/opb-p7-tensor-rank/tree/bdd2fd10197b6bd26310b799ffcdd67f421cdded",
-      "made_with": "an OpenAI model (version not stated)",
       "community_reviews": [
         {
           "verdict": "confirmed",
@@ -31326,7 +31487,8 @@
         }
       ],
       "verification_status": "Checker-accepted",
-      "status_label": "Community-reviewed"
+      "status_label": "Community-reviewed",
+      "made_with": "an OpenAI model (version not stated)"
     },
     "889": {
       "issue": 889,
@@ -31717,14 +31879,14 @@
       ],
       "date": "2026-12-14",
       "materials": "https://github.com/ZZongzheng0918/pc-5219-floquet-eth/tree/c4fbed3585bb65b869b10fb038330cfb2b3fe1b6",
-      "made_with": "GPT-6 via Codex",
       "community_reviews": [
         {
           "verdict": "confirmed",
           "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/1820",
           "date": "2026-12-16"
         }
-      ]
+      ],
+      "made_with": "GPT-6 via Codex"
     },
     "950": {
       "issue": 950,
@@ -32854,14 +33016,14 @@
       ],
       "date": "2026-12-15",
       "materials": "https://github.com/bochencs/pc287-gibbs-preserving-coherence-costs/tree/ce8f74d0cb1dc67813498631c04e39d94492e2ee",
-      "made_with": "an OpenAI model (version not stated)",
       "community_reviews": [
         {
           "verdict": "confirmed",
           "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/1832",
           "date": "2026-12-16"
         }
-      ]
+      ],
+      "made_with": "an OpenAI model (version not stated)"
     },
     "995": {
       "issue": 995,
@@ -32886,14 +33048,14 @@
       ],
       "date": "2026-12-15",
       "materials": "https://github.com/bochencs/pc2715-thermal-powerlaw-qst/tree/8b8ca7d574d7f4e6e24e8d1ddc5e47ba3e525501",
-      "made_with": "an OpenAI model (version not stated)",
       "community_reviews": [
         {
           "verdict": "confirmed",
           "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/1825",
           "date": "2026-12-16"
         }
-      ]
+      ],
+      "made_with": "an OpenAI model (version not stated)"
     },
     "997": {
       "issue": 997,
@@ -32918,14 +33080,14 @@
       ],
       "date": "2026-12-15",
       "materials": "https://github.com/bochencs/pc4232-constant-depth-dicke-ancilla/tree/a97f17a328f3ff31294ad904049ad22a81bcc01c",
-      "made_with": "an OpenAI model (version not stated)",
       "community_reviews": [
         {
           "verdict": "confirmed",
           "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/1835",
           "date": "2026-12-16"
         }
-      ]
+      ],
+      "made_with": "an OpenAI model (version not stated)"
     },
     "998": {
       "issue": 998,
@@ -32950,7 +33112,14 @@
       ],
       "date": "2026-12-15",
       "materials": "https://github.com/bochencs/pc4230-alltoall-circuit-speedup/tree/d6c0d74cfe23bf09e0dff77a81bfd7cda731bb16",
-      "made_with": "an OpenAI model (version not stated)"
+      "made_with": "an OpenAI model (version not stated)",
+      "community_reviews": [
+        {
+          "verdict": "confirmed",
+          "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/1836",
+          "date": "2026-12-16"
+        }
+      ]
     },
     "999": {
       "issue": 999,
@@ -33025,14 +33194,14 @@
       ],
       "date": "2026-12-15",
       "materials": "https://github.com/bochencs/pc1063-amortized-cnot-unitary/tree/843d0859c01974c7a23c50bd338dac003096ec47",
-      "made_with": "an OpenAI model (version not stated)",
       "community_reviews": [
         {
           "verdict": "confirmed",
           "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/1828",
           "date": "2026-12-16"
         }
-      ]
+      ],
+      "made_with": "an OpenAI model (version not stated)"
     },
     "1002": {
       "issue": 1002,
@@ -33057,7 +33226,14 @@
       ],
       "date": "2026-12-15",
       "materials": "https://github.com/bochencs/pc5978-planted-4xor-narrow-covers/tree/52381ed0d36164635271760ddc9174ca33734d68",
-      "made_with": "an OpenAI model (version not stated)"
+      "made_with": "an OpenAI model (version not stated)",
+      "community_reviews": [
+        {
+          "verdict": "minor",
+          "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/1869",
+          "date": "2026-12-16"
+        }
+      ]
     },
     "1003": {
       "issue": 1003,
@@ -33082,14 +33258,14 @@
       ],
       "date": "2026-12-15",
       "materials": "https://github.com/bochencs/pc2110-frouting-channel-reduction/tree/9be82682db16b2156f136a9fa53bc73ab81facac",
-      "made_with": "an OpenAI model (version not stated)",
       "community_reviews": [
         {
           "verdict": "confirmed",
           "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/1824",
           "date": "2026-12-16"
         }
-      ]
+      ],
+      "made_with": "an OpenAI model (version not stated)"
     },
     "1005": {
       "issue": 1005,
@@ -33114,7 +33290,14 @@
       ],
       "date": "2026-12-15",
       "materials": "https://github.com/bochencs/pc3766-1d-powerlaw-ground-state-algorithm/tree/906612b28beba7f73a7374c49f6f1a15cb900852",
-      "made_with": "an OpenAI model (version not stated)"
+      "made_with": "an OpenAI model (version not stated)",
+      "community_reviews": [
+        {
+          "verdict": "confirmed",
+          "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/1839",
+          "date": "2026-12-16"
+        }
+      ]
     },
     "1006": {
       "issue": 1006,
@@ -33139,7 +33322,14 @@
       ],
       "date": "2026-12-15",
       "materials": "https://github.com/bochencs/pc6783-hk-interacting-counterexample/tree/33a2f845d0439cdfc7b6cfa0d4c5276b61688c58",
-      "made_with": "an OpenAI model (version not stated)"
+      "made_with": "an OpenAI model (version not stated)",
+      "community_reviews": [
+        {
+          "verdict": "minor",
+          "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/1856",
+          "date": "2026-12-16"
+        }
+      ]
     },
     "1007": {
       "issue": 1007,
@@ -36859,15 +37049,15 @@
       ],
       "date": "2026-12-16",
       "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-001132/i1249",
-      "materials_original": "https://github.com/KangqiaoLiu/physics-commons-solutions/tree/fb788da20f8d979efd40ecae4f66c3d8eea8020b/PC-1132",
-      "made_with": "GPT-6.3 Astra via ChatGPT",
       "community_reviews": [
         {
           "verdict": "confirmed",
           "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/1801",
           "date": "2026-12-16"
         }
-      ]
+      ],
+      "materials_original": "https://github.com/KangqiaoLiu/physics-commons-solutions/tree/fb788da20f8d979efd40ecae4f66c3d8eea8020b/PC-1132",
+      "made_with": "GPT-6.3 Astra via ChatGPT"
     },
     "1250": {
       "issue": 1250,
@@ -38237,7 +38427,8 @@
         }
       ],
       "date": "2026-12-16",
-      "materials": "https://github.com/canerganis/chern-band-ideality/tree/fc4d4fb9e9b9703b5c7e3dcf9d649023ff8d6ded"
+      "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-000850/i19",
+      "materials_original": "https://github.com/canerganis/chern-band-ideality/tree/fc4d4fb9e9b9703b5c7e3dcf9d649023ff8d6ded"
     },
     "1156": {
       "issue": 1156,
@@ -40340,7 +40531,8 @@
         }
       ],
       "date": "2026-12-16",
-      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/9031fb70f698ae478100296150b9da8a7305dd66/problems/PC-090085-tanner-distance",
+      "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-090085/i1521",
+      "materials_original": "https://github.com/QingyunQian/OpenProblemHunter/tree/9031fb70f698ae478100296150b9da8a7305dd66/problems/PC-090085-tanner-distance",
       "made_with": "GPT-6 via Codex and ChatGPT"
     },
     "1523": {
@@ -40731,7 +40923,7 @@
         }
       ],
       "date": "2026-12-16",
-      "materials": "https://github.com/DTitovAI/physics-commons-research/tree/2b8156d05470e5eabb1c86f1f76f41321134ee20/pc-4935-plane-profiles",
+      "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-004935/i1593",
       "community_reviews": [
         {
           "verdict": "confirmed",
@@ -40739,6 +40931,7 @@
           "date": "2026-12-16"
         }
       ],
+      "materials_original": "https://github.com/DTitovAI/physics-commons-research/tree/2b8156d05470e5eabb1c86f1f76f41321134ee20/pc-4935-plane-profiles",
       "made_with": "GPT-6 via Codex"
     },
     "1595": {
@@ -40763,7 +40956,7 @@
         }
       ],
       "date": "2026-12-16",
-      "materials": "https://github.com/DTitovAI/physics-commons-research/tree/1e9f865c53f276afa94e63b50be310fe85a2660b/pc-5362-charged-twists",
+      "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-005362/i1595",
       "community_reviews": [
         {
           "verdict": "confirmed",
@@ -40771,6 +40964,7 @@
           "date": "2026-12-16"
         }
       ],
+      "materials_original": "https://github.com/DTitovAI/physics-commons-research/tree/1e9f865c53f276afa94e63b50be310fe85a2660b/pc-5362-charged-twists",
       "made_with": "GPT-6 via Codex"
     },
     "1619": {
@@ -40823,7 +41017,7 @@
         }
       ],
       "date": "2026-12-16",
-      "materials": "https://github.com/DTitovAI/physics-commons-research/tree/48fb7765d68dc3268fbb2e3c7ab6bd90917323d9/pc-4930-foliated-steps",
+      "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-004930/i1626",
       "community_reviews": [
         {
           "verdict": "confirmed",
@@ -40831,6 +41025,7 @@
           "date": "2026-12-16"
         }
       ],
+      "materials_original": "https://github.com/DTitovAI/physics-commons-research/tree/48fb7765d68dc3268fbb2e3c7ab6bd90917323d9/pc-4930-foliated-steps",
       "made_with": "GPT-6 via Codex"
     },
     "1627": {
@@ -41101,7 +41296,8 @@
         }
       ],
       "date": "2026-12-16",
-      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/1cfb4b28aa6a5ca2334f9576a3ef24c00585c013/problems/PC-090086-tanner-distance",
+      "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-090086/i1538",
+      "materials_original": "https://github.com/QingyunQian/OpenProblemHunter/tree/1cfb4b28aa6a5ca2334f9576a3ef24c00585c013/problems/PC-090086-tanner-distance",
       "made_with": "GPT-6 via Codex and ChatGPT"
     },
     "1622": {
@@ -41127,7 +41323,8 @@
         }
       ],
       "date": "2026-12-16",
-      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/f22de2a1d5ac08306583568233ebddb60edf2a3a/problems/PC-090082-tanner-distance",
+      "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-090082/i1622",
+      "materials_original": "https://github.com/QingyunQian/OpenProblemHunter/tree/f22de2a1d5ac08306583568233ebddb60edf2a3a/problems/PC-090082-tanner-distance",
       "made_with": "GPT-6 via Codex"
     },
     "1625": {
@@ -41152,7 +41349,7 @@
         }
       ],
       "date": "2026-12-16",
-      "materials": "https://github.com/DTitovAI/physics-commons-research/tree/2a0ef8b85ea00cb181adc6f49318db7d1c9c2982/pc-2570-thermal-loops",
+      "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-002570/i1625",
       "community_reviews": [
         {
           "verdict": "confirmed",
@@ -41160,6 +41357,7 @@
           "date": "2026-12-16"
         }
       ],
+      "materials_original": "https://github.com/DTitovAI/physics-commons-research/tree/2a0ef8b85ea00cb181adc6f49318db7d1c9c2982/pc-2570-thermal-loops",
       "made_with": "GPT-6 via Codex"
     },
     "1629": {
@@ -41185,7 +41383,8 @@
         }
       ],
       "date": "2026-12-16",
-      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/76e0fe309a08119de7e3f858adec413ace664d7f/problems/PC-090105-PC-090106-lifted-distance",
+      "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-090105/i1629",
+      "materials_original": "https://github.com/QingyunQian/OpenProblemHunter/tree/76e0fe309a08119de7e3f858adec413ace664d7f/problems/PC-090105-PC-090106-lifted-distance",
       "made_with": "GPT-6 via Codex"
     },
     "1630": {
@@ -41211,7 +41410,8 @@
         }
       ],
       "date": "2026-12-16",
-      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/76e0fe309a08119de7e3f858adec413ace664d7f/problems/PC-090105-PC-090106-lifted-distance",
+      "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-090106/i1630",
+      "materials_original": "https://github.com/QingyunQian/OpenProblemHunter/tree/76e0fe309a08119de7e3f858adec413ace664d7f/problems/PC-090105-PC-090106-lifted-distance",
       "made_with": "GPT-6 via Codex"
     },
     "1631": {
@@ -41262,7 +41462,7 @@
         }
       ],
       "date": "2026-12-16",
-      "materials": "https://github.com/DTitovAI/physics-commons-research/tree/e8975b1d8a4b7d343baff253f94d692b965696e0/pc-2959-central-heights",
+      "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-002959/i1643",
       "community_reviews": [
         {
           "verdict": "confirmed",
@@ -41270,6 +41470,7 @@
           "date": "2026-12-16"
         }
       ],
+      "materials_original": "https://github.com/DTitovAI/physics-commons-research/tree/e8975b1d8a4b7d343baff253f94d692b965696e0/pc-2959-central-heights",
       "made_with": "GPT-6 via Codex"
     },
     "1644": {
@@ -41294,7 +41495,7 @@
         }
       ],
       "date": "2026-12-16",
-      "materials": "https://github.com/DTitovAI/physics-commons-research/tree/67eae1c1a4a0b38a379f3fcb53077f0b1ff05194/pc-1744-trine-visibility",
+      "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-001744/i1644",
       "community_reviews": [
         {
           "verdict": "confirmed",
@@ -41302,6 +41503,7 @@
           "date": "2026-12-16"
         }
       ],
+      "materials_original": "https://github.com/DTitovAI/physics-commons-research/tree/67eae1c1a4a0b38a379f3fcb53077f0b1ff05194/pc-1744-trine-visibility",
       "made_with": "GPT-6 via Codex"
     },
     "1656": {
@@ -41326,7 +41528,7 @@
         }
       ],
       "date": "2026-12-16",
-      "materials": "https://github.com/DTitovAI/physics-commons-research/tree/28c1d58d468002aa47a80fbfa46d9e81ed58afc4/pc-4168-dimer-windows",
+      "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-004168/i1656",
       "community_reviews": [
         {
           "verdict": "confirmed",
@@ -41334,6 +41536,7 @@
           "date": "2026-12-16"
         }
       ],
+      "materials_original": "https://github.com/DTitovAI/physics-commons-research/tree/28c1d58d468002aa47a80fbfa46d9e81ed58afc4/pc-4168-dimer-windows",
       "made_with": "GPT-6 via Codex"
     },
     "1657": {
@@ -41358,7 +41561,7 @@
         }
       ],
       "date": "2026-12-16",
-      "materials": "https://github.com/DTitovAI/physics-commons-research/tree/8d4c6003ee924aacc54743c92eb5fc820d0cc837/pc-5230-flux-and-charge",
+      "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-005230/i1657",
       "community_reviews": [
         {
           "verdict": "confirmed",
@@ -41366,6 +41569,7 @@
           "date": "2026-12-16"
         }
       ],
+      "materials_original": "https://github.com/DTitovAI/physics-commons-research/tree/8d4c6003ee924aacc54743c92eb5fc820d0cc837/pc-5230-flux-and-charge",
       "made_with": "GPT-6 via Codex"
     },
     "1659": {
@@ -41502,7 +41706,8 @@
         }
       ],
       "date": "2026-12-16",
-      "materials": "https://github.com/DTitovAI/physics-commons-research/tree/276f13c7e498764d1ea1f808b5821d5ca2730907/pc-5540-time-cells",
+      "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-005540/i1671",
+      "materials_original": "https://github.com/DTitovAI/physics-commons-research/tree/276f13c7e498764d1ea1f808b5821d5ca2730907/pc-5540-time-cells",
       "made_with": "GPT-6 via Codex"
     },
     "1672": {
@@ -41527,7 +41732,8 @@
         }
       ],
       "date": "2026-12-16",
-      "materials": "https://github.com/DTitovAI/physics-commons-research/tree/0dbf6448f75dab4e1ebb8ee25a55546bae8133ac/pc-5464-finite-symmetry",
+      "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-005464/i1672",
+      "materials_original": "https://github.com/DTitovAI/physics-commons-research/tree/0dbf6448f75dab4e1ebb8ee25a55546bae8133ac/pc-5464-finite-symmetry",
       "made_with": "GPT-6 via Codex"
     },
     "1676": {
@@ -41581,7 +41787,8 @@
         }
       ],
       "date": "2026-12-16",
-      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/afd2682799fd63c5a4dfd780b62f82598a8dcd84/problems/PC-090115-six-gluon-slp",
+      "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-090115/i1686",
+      "materials_original": "https://github.com/QingyunQian/OpenProblemHunter/tree/afd2682799fd63c5a4dfd780b62f82598a8dcd84/problems/PC-090115-six-gluon-slp",
       "made_with": "GPT-6 via Codex and ChatGPT"
     },
     "1687": {
@@ -41606,7 +41813,8 @@
         }
       ],
       "date": "2026-12-16",
-      "materials": "https://github.com/DTitovAI/physics-commons-research/tree/6d5a60392c13c28334857d9dd709527ea9318e96/pc-2715-regional-purity",
+      "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-002715/i1687",
+      "materials_original": "https://github.com/DTitovAI/physics-commons-research/tree/6d5a60392c13c28334857d9dd709527ea9318e96/pc-2715-regional-purity",
       "made_with": "GPT-6 via Codex"
     },
     "1688": {
@@ -41631,7 +41839,8 @@
         }
       ],
       "date": "2026-12-16",
-      "materials": "https://github.com/DTitovAI/physics-commons-research/tree/da0e4e62486e7940a142528efa02e50c59c8334b/pc-3060-tower-boundary",
+      "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-003060/i1688",
+      "materials_original": "https://github.com/DTitovAI/physics-commons-research/tree/da0e4e62486e7940a142528efa02e50c59c8334b/pc-3060-tower-boundary",
       "made_with": "GPT-6 via Codex"
     },
     "1689": {
@@ -41770,7 +41979,8 @@
         }
       ],
       "date": "2026-12-16",
-      "materials": "https://github.com/DelicateNorman/pc-90115/tree/96d07aa199a6c6703904e7408baf28463b480fbf"
+      "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-090115/i1710",
+      "materials_original": "https://github.com/DelicateNorman/pc-90115/tree/96d07aa199a6c6703904e7408baf28463b480fbf"
     },
     "1712": {
       "issue": 1712,
@@ -41820,7 +42030,8 @@
         }
       ],
       "date": "2026-12-16",
-      "materials": "https://github.com/DTitovAI/physics-commons-research/tree/9ca52332b7dd0b4fc8817f15e7e7a29a61702184/pc-90116-variable-cuts",
+      "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-090116/i1718",
+      "materials_original": "https://github.com/DTitovAI/physics-commons-research/tree/9ca52332b7dd0b4fc8817f15e7e7a29a61702184/pc-90116-variable-cuts",
       "made_with": "GPT-6 via Codex"
     },
     "1720": {
@@ -42008,7 +42219,8 @@
         }
       ],
       "date": "2026-12-16",
-      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/069d926b9de799c8f450e1f659bed02465137237/problems/PC-090088-tanner-distance/cutoff33",
+      "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-090088/i1742",
+      "materials_original": "https://github.com/QingyunQian/OpenProblemHunter/tree/069d926b9de799c8f450e1f659bed02465137237/problems/PC-090088-tanner-distance/cutoff33",
       "made_with": "GPT-6 via Codex and ChatGPT"
     },
     "1746": {
@@ -42089,8 +42301,16 @@
         }
       ],
       "date": "2026-12-16",
-      "materials": "https://github.com/DTitovAI/physics-commons-research/tree/24559ecf6a6a03e52cd709e78d631a0f5f128ba5/pc-1400-strip-barrier",
-      "made_with": "GPT-6 via Codex"
+      "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-001400/i1763",
+      "materials_original": "https://github.com/DTitovAI/physics-commons-research/tree/24559ecf6a6a03e52cd709e78d631a0f5f128ba5/pc-1400-strip-barrier",
+      "made_with": "GPT-6 via Codex",
+      "community_reviews": [
+        {
+          "verdict": "confirmed",
+          "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/1849",
+          "date": "2026-12-16"
+        }
+      ]
     },
     "1764": {
       "issue": 1764,
@@ -42114,8 +42334,16 @@
         }
       ],
       "date": "2026-12-16",
-      "materials": "https://github.com/DTitovAI/physics-commons-research/tree/c5344217fca9b9b2ef8b0a35c6f80d31039f5db4/pc-6505-interface-energy",
-      "made_with": "GPT-6 via Codex"
+      "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-006505/i1764",
+      "materials_original": "https://github.com/DTitovAI/physics-commons-research/tree/c5344217fca9b9b2ef8b0a35c6f80d31039f5db4/pc-6505-interface-energy",
+      "made_with": "GPT-6 via Codex",
+      "community_reviews": [
+        {
+          "verdict": "confirmed",
+          "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/1853",
+          "date": "2026-12-16"
+        }
+      ]
     },
     "1770": {
       "issue": 1770,
@@ -42161,7 +42389,7 @@
       "note": "Accepted with scope: the result concerns the leading-order (algebraically truncated) coherent ratio only; higher orders in the Kondo crossover are not controlled. The complete proof of the inclusive cutoff y <= y_c = 2/(pi*sqrt(12-pi^2)) for all V/T, and of the single-minimum shape below it, is supplied by community check #1497 (Xinglang Zhang, Zhiqing Cui). The one- and two-charge thermal rate weights are those of Gogolin and Komnik, Eq. (21); the rate derivation and the match to the Mora-Leyronas-Regnault noise are independent checks of published results.",
       "trace": "https://github.com/unbowedgod/openrsi-physics-submissions/tree/main/PC-90010/trace",
       "date": "2026-12-17",
-      "materials": "https://github.com/unbowedgod/openrsi-physics-submissions/tree/main/PC-90010",
+      "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-090010/i536",
       "community_reviews": [
         {
           "verdict": "gap",
@@ -42169,6 +42397,7 @@
           "date": "2026-12-16"
         }
       ],
+      "materials_original": "https://github.com/unbowedgod/openrsi-physics-submissions/tree/main/PC-90010",
       "made_with": "Claude Opus via Claude Code"
     },
     "1667": {
@@ -42289,7 +42518,8 @@
         }
       ],
       "date": "2026-12-16",
-      "materials": "https://github.com/DTitovAI/physics-commons-research/tree/980aac4f860d7a4dcfbe006c26c16840d75bb019/pc-1596-magnetic-arcs",
+      "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-001596/i1719",
+      "materials_original": "https://github.com/DTitovAI/physics-commons-research/tree/980aac4f860d7a4dcfbe006c26c16840d75bb019/pc-1596-magnetic-arcs",
       "made_with": "GPT-6 via Codex"
     },
     "1723": {
@@ -42315,7 +42545,8 @@
         }
       ],
       "date": "2026-12-16",
-      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/dfe9975926fd2e21f9921624015761c93a13d572/problems/PC-090107-lifted-distance",
+      "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-090107/i1723",
+      "materials_original": "https://github.com/QingyunQian/OpenProblemHunter/tree/dfe9975926fd2e21f9921624015761c93a13d572/problems/PC-090107-lifted-distance",
       "made_with": "GPT-6 via Codex and ChatGPT"
     },
     "1735": {
@@ -42340,7 +42571,8 @@
         }
       ],
       "date": "2026-12-16",
-      "materials": "https://github.com/DTitovAI/physics-commons-research/tree/23cb7ac2e0d28dbc0a6760539faf22e22ec4fa5d/pc-5448-surface-volume",
+      "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-005448/i1735",
+      "materials_original": "https://github.com/DTitovAI/physics-commons-research/tree/23cb7ac2e0d28dbc0a6760539faf22e22ec4fa5d/pc-5448-surface-volume",
       "made_with": "GPT-6 via Codex"
     },
     "1736": {
@@ -42365,7 +42597,8 @@
         }
       ],
       "date": "2026-12-16",
-      "materials": "https://github.com/DTitovAI/physics-commons-research/tree/4a561a3b6d5284659cc3ae36332b2e314f2083ad/pc-597-fourth-power",
+      "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-000597/i1736",
+      "materials_original": "https://github.com/DTitovAI/physics-commons-research/tree/4a561a3b6d5284659cc3ae36332b2e314f2083ad/pc-597-fourth-power",
       "made_with": "GPT-6 via Codex"
     },
     "1741": {
@@ -42417,15 +42650,16 @@
         }
       ],
       "date": "2026-12-16",
-      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/ce9891d2f43defabe7329c03f4ccc63f6882bbee/problems/PC-090101-lifted-distance/exact",
-      "made_with": "GPT-6 via Codex and ChatGPT",
+      "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-090101/i1743",
       "community_reviews": [
         {
           "verdict": "confirmed",
           "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/1754",
           "date": "2026-12-16"
         }
-      ]
+      ],
+      "materials_original": "https://github.com/QingyunQian/OpenProblemHunter/tree/ce9891d2f43defabe7329c03f4ccc63f6882bbee/problems/PC-090101-lifted-distance/exact",
+      "made_with": "GPT-6 via Codex and ChatGPT"
     },
     "1750": {
       "issue": 1750,
@@ -42450,14 +42684,14 @@
       ],
       "date": "2026-12-17",
       "materials": "https://github.com/bochencs/pc0964-ns3d-projected-strain-sobolev/tree/38c1a4c088762bd979f037fb9e046df00fd016cc",
-      "made_with": "GPT-6",
       "community_reviews": [
         {
           "verdict": "minor",
           "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/1778",
           "date": "2026-12-16"
         }
-      ]
+      ],
+      "made_with": "GPT-6"
     },
     "1761": {
       "issue": 1761,
@@ -42534,14 +42768,14 @@
       ],
       "date": "2026-12-17",
       "materials": "https://github.com/bochencs/pc0236-almost-commuting-sqrt-rounding/tree/d4dbe99be40d0ea3f37342c9b28ac770524f22d2",
-      "made_with": "GPT-6",
       "community_reviews": [
         {
           "verdict": "confirmed",
           "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/1812",
           "date": "2026-12-16"
         }
-      ]
+      ],
+      "made_with": "GPT-6"
     },
     "1782": {
       "issue": 1782,
@@ -42594,14 +42828,14 @@
       ],
       "date": "2026-12-16",
       "materials": "https://github.com/bochencs/pc0109-cc-shift-coverage/tree/fea9d7e941bd9428d6e5b670672919ebff822999",
-      "made_with": "GPT-6",
       "community_reviews": [
         {
           "verdict": "confirmed",
           "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/1813",
           "date": "2026-12-16"
         }
-      ]
+      ],
+      "made_with": "GPT-6"
     },
     "1798": {
       "issue": 1798,
@@ -42626,14 +42860,14 @@
       ],
       "date": "2026-12-16",
       "materials": "https://github.com/bochencs/pc0107-horndeski-minimax-growth-slip/tree/574732893cb84fd37a8d639d9a3e9033dbd4e7d1",
-      "made_with": "GPT-6",
       "community_reviews": [
         {
           "verdict": "confirmed",
           "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/1814",
           "date": "2026-12-16"
         }
-      ]
+      ],
+      "made_with": "GPT-6"
     },
     "1800": {
       "issue": 1800,
@@ -42686,14 +42920,14 @@
       ],
       "date": "2026-12-17",
       "materials": "https://github.com/bochencs/pc0976-bartnik-spectral-flux-descent/tree/2fd68220c4fcc6f814b9ea3a2a70cc6ec5c3f1bc",
-      "made_with": "GPT-6",
       "community_reviews": [
         {
           "verdict": "confirmed",
           "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/1815",
           "date": "2026-12-16"
         }
-      ]
+      ],
+      "made_with": "GPT-6"
     },
     "1810": {
       "issue": 1810,
@@ -42717,15 +42951,16 @@
         }
       ],
       "date": "2026-12-17",
-      "materials": "https://github.com/DTitovAI/physics-commons-research/tree/81a807e6c79fca784985d2a62eed4132505c4ea3/pc-4160-overlap-pressure",
-      "made_with": "GPT-6 via Codex",
+      "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-004160/i1810",
       "community_reviews": [
         {
           "verdict": "confirmed",
           "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/1818",
           "date": "2026-12-16"
         }
-      ]
+      ],
+      "materials_original": "https://github.com/DTitovAI/physics-commons-research/tree/81a807e6c79fca784985d2a62eed4132505c4ea3/pc-4160-overlap-pressure",
+      "made_with": "GPT-6 via Codex"
     },
     "1811": {
       "issue": 1811,
@@ -42749,15 +42984,16 @@
         }
       ],
       "date": "2026-12-16",
-      "materials": "https://github.com/DTitovAI/physics-commons-research/tree/96b3f4d24a8ee0291f55bb6f53bc7748ce03e422/pc-6707-moving-flavor",
-      "made_with": "GPT-6 via Codex",
+      "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-006707/i1811",
       "community_reviews": [
         {
           "verdict": "confirmed",
           "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/1819",
           "date": "2026-12-16"
         }
-      ]
+      ],
+      "materials_original": "https://github.com/DTitovAI/physics-commons-research/tree/96b3f4d24a8ee0291f55bb6f53bc7748ce03e422/pc-6707-moving-flavor",
+      "made_with": "GPT-6 via Codex"
     },
     "1821": {
       "issue": 1821,
@@ -42782,14 +43018,14 @@
       ],
       "date": "2026-12-17",
       "materials": "https://github.com/bochencs/pc3458-nhg-fixed-metric-rigidity/tree/f07d8085cefc0aadbbb563b7ea3833da02ae9fe8",
-      "made_with": "GPT-6",
       "community_reviews": [
         {
           "verdict": "confirmed",
           "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/1829",
           "date": "2026-12-16"
         }
-      ]
+      ],
+      "made_with": "GPT-6"
     },
     "1822": {
       "issue": 1822,
@@ -42841,15 +43077,16 @@
         }
       ],
       "date": "2026-12-16",
-      "materials": "https://github.com/DTitovAI/physics-commons-research/tree/f539e1efce52e5b6de539cba0790dca7d790c278/pc-4159-conditional-cascades",
-      "made_with": "GPT-6 via Codex",
+      "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-004159/i1826",
       "community_reviews": [
         {
           "verdict": "confirmed",
           "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/1831",
           "date": "2026-12-16"
         }
-      ]
+      ],
+      "materials_original": "https://github.com/DTitovAI/physics-commons-research/tree/f539e1efce52e5b6de539cba0790dca7d790c278/pc-4159-conditional-cascades",
+      "made_with": "GPT-6 via Codex"
     },
     "1827": {
       "issue": 1827,
@@ -42873,15 +43110,16 @@
         }
       ],
       "date": "2026-12-17",
-      "materials": "https://github.com/DTitovAI/physics-commons-research/tree/e4de8e300d4b84b6d7832350e9733987328ada64/pc-4164-quench-windows",
-      "made_with": "GPT-6 via Codex",
+      "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-004164/i1827",
       "community_reviews": [
         {
           "verdict": "confirmed",
           "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/1830",
           "date": "2026-12-16"
         }
-      ]
+      ],
+      "materials_original": "https://github.com/DTitovAI/physics-commons-research/tree/e4de8e300d4b84b6d7832350e9733987328ada64/pc-4164-quench-windows",
+      "made_with": "GPT-6 via Codex"
     },
     "1834": {
       "issue": 1834,
@@ -42905,8 +43143,16 @@
         }
       ],
       "date": "2026-12-17",
-      "materials": "https://github.com/bochencs/pc1677-em-bh-scalar-rigidity/tree/2e68b6ca859b3c60ab3a762cc0317de5632b61cf",
-      "made_with": "GPT-6"
+      "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-001677/i1834",
+      "materials_original": "https://github.com/bochencs/pc1677-em-bh-scalar-rigidity/tree/2e68b6ca859b3c60ab3a762cc0317de5632b61cf",
+      "made_with": "GPT-6",
+      "community_reviews": [
+        {
+          "verdict": "confirmed",
+          "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/1840",
+          "date": "2026-12-16"
+        }
+      ]
     },
     "1837": {
       "issue": 1837,
@@ -42958,8 +43204,16 @@
         }
       ],
       "date": "2026-12-17",
-      "materials": "https://github.com/bochencs/pc0667-boltzmann-occupancy-continuation/tree/5738500c898991de3d102c3c42ad162ead644826",
-      "made_with": "GPT-6"
+      "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-000667/i1838",
+      "materials_original": "https://github.com/bochencs/pc0667-boltzmann-occupancy-continuation/tree/5738500c898991de3d102c3c42ad162ead644826",
+      "made_with": "GPT-6",
+      "community_reviews": [
+        {
+          "verdict": "minor",
+          "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/1844",
+          "date": "2026-12-16"
+        }
+      ]
     },
     "1841": {
       "issue": 1841,
@@ -42983,8 +43237,16 @@
         }
       ],
       "date": "2026-12-16",
-      "materials": "https://github.com/DTitovAI/physics-commons-research/tree/87a63757491514360f52aa9067d23ba0100352d4/pc-1322-jellium-dlr",
-      "made_with": "GPT-6 via Codex"
+      "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-001322/i1841",
+      "materials_original": "https://github.com/DTitovAI/physics-commons-research/tree/87a63757491514360f52aa9067d23ba0100352d4/pc-1322-jellium-dlr",
+      "made_with": "GPT-6 via Codex",
+      "community_reviews": [
+        {
+          "verdict": "confirmed",
+          "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/1845",
+          "date": "2026-12-16"
+        }
+      ]
     },
     "1842": {
       "issue": 1842,
@@ -43008,8 +43270,16 @@
         }
       ],
       "date": "2026-12-16",
-      "materials": "https://github.com/DTitovAI/physics-commons-research/tree/d1ca6ff0335ab8d21f741bb3a25c419cb82e315c/pc-1333-stealthy-disk-stack",
-      "made_with": "GPT-6 via Codex"
+      "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-001333/i1842",
+      "materials_original": "https://github.com/DTitovAI/physics-commons-research/tree/d1ca6ff0335ab8d21f741bb3a25c419cb82e315c/pc-1333-stealthy-disk-stack",
+      "made_with": "GPT-6 via Codex",
+      "community_reviews": [
+        {
+          "verdict": "confirmed",
+          "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/1847",
+          "date": "2026-12-16"
+        }
+      ]
     },
     "1846": {
       "issue": 1846,
@@ -43033,8 +43303,16 @@
         }
       ],
       "date": "2026-12-17",
-      "materials": "https://github.com/bochencs/pc3000-6d-rgauged-anomaly-rank/tree/cff62498117718d83360b32e1ab39ad7e107f85c",
-      "made_with": "GPT-6"
+      "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-003000/i1846",
+      "materials_original": "https://github.com/bochencs/pc3000-6d-rgauged-anomaly-rank/tree/cff62498117718d83360b32e1ab39ad7e107f85c",
+      "made_with": "GPT-6",
+      "community_reviews": [
+        {
+          "verdict": "confirmed",
+          "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/1851",
+          "date": "2026-12-16"
+        }
+      ]
     },
     "1850": {
       "issue": 1850,
@@ -43086,8 +43364,16 @@
         }
       ],
       "date": "2026-12-17",
-      "materials": "https://github.com/bochencs/pc4479-ea-single-bond-uniqueness/tree/8216a0fb4d35aecd85bcd788776deb24aa00de13",
-      "made_with": "GPT-6"
+      "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-004479/i1852",
+      "materials_original": "https://github.com/bochencs/pc4479-ea-single-bond-uniqueness/tree/8216a0fb4d35aecd85bcd788776deb24aa00de13",
+      "made_with": "GPT-6",
+      "community_reviews": [
+        {
+          "verdict": "minor",
+          "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/1857",
+          "date": "2026-12-16"
+        }
+      ]
     },
     "1854": {
       "issue": 1854,
@@ -43111,8 +43397,16 @@
         }
       ],
       "date": "2026-12-17",
-      "materials": "https://github.com/DTitovAI/physics-commons-research/tree/f03bf43e85a0b9d2e2ee4b015c753463e9d36b02/pc-381-prescribed-gaps",
-      "made_with": "GPT-6 via Codex"
+      "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-000381/i1854",
+      "materials_original": "https://github.com/DTitovAI/physics-commons-research/tree/f03bf43e85a0b9d2e2ee4b015c753463e9d36b02/pc-381-prescribed-gaps",
+      "made_with": "GPT-6 via Codex",
+      "community_reviews": [
+        {
+          "verdict": "confirmed",
+          "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/1859",
+          "date": "2026-12-16"
+        }
+      ]
     },
     "1855": {
       "issue": 1855,
@@ -43136,8 +43430,16 @@
         }
       ],
       "date": "2026-12-16",
-      "materials": "https://github.com/DTitovAI/physics-commons-research/tree/32202ab9f59bfb5d2d8ccd9ec07809443d08c4b0/pc-380-patch-criterion",
-      "made_with": "GPT-6 via Codex"
+      "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-000380/i1855",
+      "materials_original": "https://github.com/DTitovAI/physics-commons-research/tree/32202ab9f59bfb5d2d8ccd9ec07809443d08c4b0/pc-380-patch-criterion",
+      "made_with": "GPT-6 via Codex",
+      "community_reviews": [
+        {
+          "verdict": "confirmed",
+          "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/1862",
+          "date": "2026-12-16"
+        }
+      ]
     },
     "1858": {
       "issue": 1858,
@@ -43161,8 +43463,16 @@
         }
       ],
       "date": "2026-12-17",
-      "materials": "https://github.com/bochencs/pc0905-unitary-network-entropy-rigidity/tree/adb3ab31c9803d6a02d3b77300e11e0fcbff33cc",
-      "made_with": "GPT-6"
+      "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-000905/i1858",
+      "materials_original": "https://github.com/bochencs/pc0905-unitary-network-entropy-rigidity/tree/adb3ab31c9803d6a02d3b77300e11e0fcbff33cc",
+      "made_with": "GPT-6",
+      "community_reviews": [
+        {
+          "verdict": "confirmed",
+          "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/1863",
+          "date": "2026-12-16"
+        }
+      ]
     },
     "1861": {
       "issue": 1861,
@@ -43186,8 +43496,16 @@
         }
       ],
       "date": "2026-12-17",
-      "materials": "https://github.com/bochencs/pc0148-sun-gut-color-index-ceilings/tree/6de50b971efb05d8e2ae09f2cfa2c02ae5d21c57",
-      "made_with": "GPT-6"
+      "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-000148/i1861",
+      "materials_original": "https://github.com/bochencs/pc0148-sun-gut-color-index-ceilings/tree/6de50b971efb05d8e2ae09f2cfa2c02ae5d21c57",
+      "made_with": "GPT-6",
+      "community_reviews": [
+        {
+          "verdict": "minor",
+          "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/1864",
+          "date": "2026-12-16"
+        }
+      ]
     },
     "1866": {
       "issue": 1866,
@@ -43211,8 +43529,16 @@
         }
       ],
       "date": "2026-12-17",
-      "materials": "https://github.com/DTitovAI/physics-commons-research/tree/8c7d5f3492a539769f27439165c0919176895dc4/pc-6266-reeb-periods",
-      "made_with": "GPT-6 via Codex"
+      "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-006266/i1866",
+      "materials_original": "https://github.com/DTitovAI/physics-commons-research/tree/8c7d5f3492a539769f27439165c0919176895dc4/pc-6266-reeb-periods",
+      "made_with": "GPT-6 via Codex",
+      "community_reviews": [
+        {
+          "verdict": "confirmed",
+          "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/1870",
+          "date": "2026-12-16"
+        }
+      ]
     },
     "1867": {
       "issue": 1867,
@@ -43236,8 +43562,16 @@
         }
       ],
       "date": "2026-12-16",
-      "materials": "https://github.com/DTitovAI/physics-commons-research/tree/d2e10528d37af0fc3cedf2d8d1b995a8334d39c4/pc-5422-rare-regions",
-      "made_with": "GPT-6 via Codex"
+      "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-005422/i1867",
+      "materials_original": "https://github.com/DTitovAI/physics-commons-research/tree/d2e10528d37af0fc3cedf2d8d1b995a8334d39c4/pc-5422-rare-regions",
+      "made_with": "GPT-6 via Codex",
+      "community_reviews": [
+        {
+          "verdict": "confirmed",
+          "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/1875",
+          "date": "2026-12-16"
+        }
+      ]
     },
     "1868": {
       "issue": 1868,
@@ -43261,8 +43595,16 @@
         }
       ],
       "date": "2026-12-17",
-      "materials": "https://github.com/bochencs/pc0437-fixed-count-pinning-overlap/tree/7a0d6ddb25b22dee4e7403b15f9a79f91e01b100",
-      "made_with": "GPT-6"
+      "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-000437/i1868",
+      "materials_original": "https://github.com/bochencs/pc0437-fixed-count-pinning-overlap/tree/7a0d6ddb25b22dee4e7403b15f9a79f91e01b100",
+      "made_with": "GPT-6",
+      "community_reviews": [
+        {
+          "verdict": "confirmed",
+          "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/1876",
+          "date": "2026-12-16"
+        }
+      ]
     },
     "1871": {
       "issue": 1871,
@@ -43314,8 +43656,16 @@
         }
       ],
       "date": "2026-12-17",
-      "materials": "https://github.com/bochencs/pc0664-eth-narrow-band-obstruction/tree/2003de61885776a1edc63f0288bfd22a8cf95e8d",
-      "made_with": "GPT-6"
+      "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-000664/i1873",
+      "materials_original": "https://github.com/bochencs/pc0664-eth-narrow-band-obstruction/tree/2003de61885776a1edc63f0288bfd22a8cf95e8d",
+      "made_with": "GPT-6",
+      "community_reviews": [
+        {
+          "verdict": "confirmed",
+          "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/1878",
+          "date": "2026-12-16"
+        }
+      ]
     },
     "1874": {
       "issue": 1874,
@@ -43339,8 +43689,16 @@
         }
       ],
       "date": "2026-12-17",
-      "materials": "https://github.com/bochencs/pc1894-eliashberg-penalized-multiband-ceilings/tree/46280bf46dbd5806671900fa35ebd937663f7c41",
-      "made_with": "GPT-6"
+      "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-001894/i1874",
+      "materials_original": "https://github.com/bochencs/pc1894-eliashberg-penalized-multiband-ceilings/tree/46280bf46dbd5806671900fa35ebd937663f7c41",
+      "made_with": "GPT-6",
+      "community_reviews": [
+        {
+          "verdict": "minor",
+          "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/1880",
+          "date": "2026-12-16"
+        }
+      ]
     },
     "1879": {
       "issue": 1879,
@@ -43364,8 +43722,16 @@
         }
       ],
       "date": "2026-12-17",
-      "materials": "https://github.com/bochencs/pc2486-toroidal-flux-superpotential-gap/tree/a8e43023fa27987e59c42388b1cf3a529cf3b4b0",
-      "made_with": "GPT-6"
+      "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-002486/i1879",
+      "materials_original": "https://github.com/bochencs/pc2486-toroidal-flux-superpotential-gap/tree/a8e43023fa27987e59c42388b1cf3a529cf3b4b0",
+      "made_with": "GPT-6",
+      "community_reviews": [
+        {
+          "verdict": "minor",
+          "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/1887",
+          "date": "2026-12-16"
+        }
+      ]
     },
     "1881": {
       "issue": 1881,
@@ -43389,8 +43755,16 @@
         }
       ],
       "date": "2026-12-17",
-      "materials": "https://github.com/bochencs/pc1031-symplectic-aperture-dm-bounds/tree/2b389cf25d2daec2c7496c7d6769eb8efdcb169a",
-      "made_with": "GPT-6"
+      "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-001031/i1881",
+      "materials_original": "https://github.com/bochencs/pc1031-symplectic-aperture-dm-bounds/tree/2b389cf25d2daec2c7496c7d6769eb8efdcb169a",
+      "made_with": "GPT-6",
+      "community_reviews": [
+        {
+          "verdict": "confirmed",
+          "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/1889",
+          "date": "2026-12-16"
+        }
+      ]
     },
     "1884": {
       "issue": 1884,
@@ -43414,8 +43788,16 @@
         }
       ],
       "date": "2026-12-16",
-      "materials": "https://github.com/DTitovAI/physics-commons-research/tree/09ac056459a3071ed82f0b709c5c9592192876ae/pc-316-vacuum-records",
-      "made_with": "GPT-6 via Codex"
+      "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-000316/i1884",
+      "materials_original": "https://github.com/DTitovAI/physics-commons-research/tree/09ac056459a3071ed82f0b709c5c9592192876ae/pc-316-vacuum-records",
+      "made_with": "GPT-6 via Codex",
+      "community_reviews": [
+        {
+          "verdict": "confirmed",
+          "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/1891",
+          "date": "2026-12-16"
+        }
+      ]
     },
     "1885": {
       "issue": 1885,
@@ -43439,8 +43821,16 @@
         }
       ],
       "date": "2026-12-16",
-      "materials": "https://github.com/DTitovAI/physics-commons-research/tree/39a209a36594a58da025d8f3e04e47475c22adc3/pc-1213-nonlinear-edge-count",
-      "made_with": "GPT-6 via Codex"
+      "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-001213/i1885",
+      "materials_original": "https://github.com/DTitovAI/physics-commons-research/tree/39a209a36594a58da025d8f3e04e47475c22adc3/pc-1213-nonlinear-edge-count",
+      "made_with": "GPT-6 via Codex",
+      "community_reviews": [
+        {
+          "verdict": "confirmed",
+          "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/1894",
+          "date": "2026-12-16"
+        }
+      ]
     },
     "1888": {
       "issue": 1888,
@@ -43492,8 +43882,16 @@
         }
       ],
       "date": "2026-12-17",
-      "materials": "https://github.com/bochencs/pc0100-pbh-quadratic-support-bounds/tree/654f80e0250893a689df90411e5ee7510aa0ff41",
-      "made_with": "GPT-6"
+      "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-000100/i1890",
+      "materials_original": "https://github.com/bochencs/pc0100-pbh-quadratic-support-bounds/tree/654f80e0250893a689df90411e5ee7510aa0ff41",
+      "made_with": "GPT-6",
+      "community_reviews": [
+        {
+          "verdict": "confirmed",
+          "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/1898",
+          "date": "2026-12-16"
+        }
+      ]
     },
     "1892": {
       "issue": 1892,
@@ -43517,8 +43915,16 @@
         }
       ],
       "date": "2026-12-17",
-      "materials": "https://github.com/bochencs/pc0112-flavored-seesaw-cp-ellipsoid/tree/ddf029742cb9cffee5fd282bab59480f06781181",
-      "made_with": "GPT-6"
+      "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-000112/i1892",
+      "materials_original": "https://github.com/bochencs/pc0112-flavored-seesaw-cp-ellipsoid/tree/ddf029742cb9cffee5fd282bab59480f06781181",
+      "made_with": "GPT-6",
+      "community_reviews": [
+        {
+          "verdict": "confirmed",
+          "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/1900",
+          "date": "2026-12-16"
+        }
+      ]
     },
     "1895": {
       "issue": 1895,
@@ -43542,8 +43948,16 @@
         }
       ],
       "date": "2026-12-17",
-      "materials": "https://github.com/bochencs/pc0002-strong-cp-sector-cutoff-thresholds/tree/113c48a7fff43a4f7cc436ef3e7c676bb969f57f",
-      "made_with": "GPT-6"
+      "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-000002/i1895",
+      "materials_original": "https://github.com/bochencs/pc0002-strong-cp-sector-cutoff-thresholds/tree/113c48a7fff43a4f7cc436ef3e7c676bb969f57f",
+      "made_with": "GPT-6",
+      "community_reviews": [
+        {
+          "verdict": "confirmed",
+          "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/1905",
+          "date": "2026-12-16"
+        }
+      ]
     },
     "1896": {
       "issue": 1896,
@@ -43567,8 +43981,16 @@
         }
       ],
       "date": "2026-12-17",
-      "materials": "https://github.com/bochencs/pc0308-kwise-record-interference-bounds/tree/dfe72789bc16f3c8a4b94055e1f51027800fcb60",
-      "made_with": "GPT-6"
+      "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-000308/i1896",
+      "materials_original": "https://github.com/bochencs/pc0308-kwise-record-interference-bounds/tree/dfe72789bc16f3c8a4b94055e1f51027800fcb60",
+      "made_with": "GPT-6",
+      "community_reviews": [
+        {
+          "verdict": "confirmed",
+          "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/1907",
+          "date": "2026-12-16"
+        }
+      ]
     },
     "1899": {
       "issue": 1899,
@@ -43592,8 +44014,16 @@
         }
       ],
       "date": "2026-12-17",
-      "materials": "https://github.com/bochencs/pc0004-quantum-gravity-multipartite-noise-bounds/tree/00443c495b1f512d09c66ce70ac8604ed682c346",
-      "made_with": "GPT-6"
+      "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-000004/i1899",
+      "materials_original": "https://github.com/bochencs/pc0004-quantum-gravity-multipartite-noise-bounds/tree/00443c495b1f512d09c66ce70ac8604ed682c346",
+      "made_with": "GPT-6",
+      "community_reviews": [
+        {
+          "verdict": "minor",
+          "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/1908",
+          "date": "2026-12-16"
+        }
+      ]
     },
     "1757": {
       "issue": 1757,
@@ -43701,8 +44131,16 @@
         }
       ],
       "date": "2026-12-17",
-      "materials": "https://github.com/DTitovAI/physics-commons-research/tree/a1872c29ad5a033f34419e13409fa92ba73a2f10/pc-1413-critical-width",
-      "made_with": "GPT-6 via Codex"
+      "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-001413/i1902",
+      "materials_original": "https://github.com/DTitovAI/physics-commons-research/tree/a1872c29ad5a033f34419e13409fa92ba73a2f10/pc-1413-critical-width",
+      "made_with": "GPT-6 via Codex",
+      "community_reviews": [
+        {
+          "verdict": "confirmed",
+          "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/1909",
+          "date": "2026-12-16"
+        }
+      ]
     },
     "1903": {
       "issue": 1903,
@@ -43726,8 +44164,16 @@
         }
       ],
       "date": "2026-12-17",
-      "materials": "https://github.com/DTitovAI/physics-commons-research/tree/b9171e276f0535fcf4edb67afbc707f15a5cdbdc/pc-895-polyhedral-modes",
-      "made_with": "GPT-6 via Codex"
+      "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-000895/i1903",
+      "materials_original": "https://github.com/DTitovAI/physics-commons-research/tree/b9171e276f0535fcf4edb67afbc707f15a5cdbdc/pc-895-polyhedral-modes",
+      "made_with": "GPT-6 via Codex",
+      "community_reviews": [
+        {
+          "verdict": "confirmed",
+          "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/1910",
+          "date": "2026-12-16"
+        }
+      ]
     },
     "1914": {
       "issue": 1914,
@@ -43751,8 +44197,16 @@
         }
       ],
       "date": "2026-12-17",
-      "materials": "https://github.com/DTitovAI/physics-commons-research/tree/23cb0b55e00c5cccdcb4ab18442459b05ec77274/pc-3080-volume-lifetime",
-      "made_with": "GPT-6 via Codex"
+      "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-003080/i1914",
+      "materials_original": "https://github.com/DTitovAI/physics-commons-research/tree/23cb0b55e00c5cccdcb4ab18442459b05ec77274/pc-3080-volume-lifetime",
+      "made_with": "GPT-6 via Codex",
+      "community_reviews": [
+        {
+          "verdict": "confirmed",
+          "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/1926",
+          "date": "2026-12-16"
+        }
+      ]
     },
     "1915": {
       "issue": 1915,
@@ -43776,8 +44230,16 @@
         }
       ],
       "date": "2026-12-17",
-      "materials": "https://github.com/DTitovAI/physics-commons-research/tree/ba7a07eec7f74731a647f1dc04abaed76112f870/pc-1412-protected-anneal",
-      "made_with": "GPT-6 via Codex"
+      "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-001412/i1915",
+      "materials_original": "https://github.com/DTitovAI/physics-commons-research/tree/ba7a07eec7f74731a647f1dc04abaed76112f870/pc-1412-protected-anneal",
+      "made_with": "GPT-6 via Codex",
+      "community_reviews": [
+        {
+          "verdict": "confirmed",
+          "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/1927",
+          "date": "2026-12-16"
+        }
+      ]
     },
     "1918": {
       "issue": 1918,
@@ -43858,7 +44320,14 @@
       ],
       "date": "2026-12-17",
       "materials": "https://github.com/wjw12/openrsi-pc554/tree/04e7a9da66bb2d70e5af92c93b4036fe06dab096",
-      "made_with": "GPT-6 via Codex"
+      "made_with": "GPT-6 via Codex",
+      "community_reviews": [
+        {
+          "verdict": "confirmed",
+          "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/1979",
+          "date": "2026-12-17"
+        }
+      ]
     },
     "1971": {
       "issue": 1971,
@@ -43883,7 +44352,14 @@
       ],
       "date": "2026-12-17",
       "materials": "https://github.com/wjw12/openrsi-pc4264/tree/a8ca3a7019fb776dd0d3d2379d96dbbd81947a31",
-      "made_with": "GPT-6 via Codex"
+      "made_with": "GPT-6 via Codex",
+      "community_reviews": [
+        {
+          "verdict": "confirmed",
+          "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/1980",
+          "date": "2026-12-17"
+        }
+      ]
     },
     "1972": {
       "issue": 1972,
@@ -43908,7 +44384,14 @@
       ],
       "date": "2026-12-17",
       "materials": "https://github.com/wjw12/openrsi-pc4265/tree/7c7783091eed10d4ef0d29114662b60e93476254",
-      "made_with": "GPT-6 via Codex"
+      "made_with": "GPT-6 via Codex",
+      "community_reviews": [
+        {
+          "verdict": "confirmed",
+          "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/1982",
+          "date": "2026-12-17"
+        }
+      ]
     },
     "1976": {
       "issue": 1976,
@@ -43989,7 +44472,8 @@
         }
       ],
       "date": "2026-12-17",
-      "materials": "https://github.com/DjangoJungle/physics-commons-pc90117-solution/tree/632163ca44a495e2670bbc7407c52cc4f9a2eef8",
+      "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-090117/i1660",
+      "materials_original": "https://github.com/DjangoJungle/physics-commons-pc90117-solution/tree/632163ca44a495e2670bbc7407c52cc4f9a2eef8",
       "made_with": "Gemini 4 Neon via Cursor"
     },
     "1693": {
@@ -44015,7 +44499,14 @@
       ],
       "date": "2026-12-17",
       "materials": "https://github.com/bochencs/pc3084-thermal-chaos-window-counterexample/tree/5a61a8f764e3955f7d6c50bb911cd488a37b21c9",
-      "made_with": "GPT-6"
+      "made_with": "GPT-6",
+      "community_reviews": [
+        {
+          "verdict": "minor",
+          "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/1911",
+          "date": "2026-12-16"
+        }
+      ]
     },
     "1776": {
       "issue": 1776,
@@ -44040,14 +44531,14 @@
       ],
       "date": "2026-12-17",
       "materials": "https://github.com/bochencs/pc0911-glass-multiscale-pts/tree/711719827b0261ce3053cc52e0f5fd7c264f7c06",
-      "made_with": "GPT-6",
       "community_reviews": [
         {
           "verdict": "confirmed",
           "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/1808",
           "date": "2026-12-16"
         }
-      ]
+      ],
+      "made_with": "GPT-6"
     },
     "1777": {
       "issue": 1777,
@@ -44125,8 +44616,16 @@
         }
       ],
       "date": "2026-12-17",
-      "materials": "https://github.com/bochencs/pc6402-ea-twist-link-overlap-bounds/tree/413b002e564f8e5a4e2645d80e7b9af2a877bee7",
-      "made_with": "GPT-6"
+      "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-006402/i1877",
+      "materials_original": "https://github.com/bochencs/pc6402-ea-twist-link-overlap-bounds/tree/413b002e564f8e5a4e2645d80e7b9af2a877bee7",
+      "made_with": "GPT-6",
+      "community_reviews": [
+        {
+          "verdict": "confirmed",
+          "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/1886",
+          "date": "2026-12-16"
+        }
+      ]
     },
     "1893": {
       "issue": 1893,
@@ -44150,8 +44649,16 @@
         }
       ],
       "date": "2026-12-17",
-      "materials": "https://github.com/bochencs/pc0435-projected-tj-saturation-obstruction/tree/a2038b337be2c9bf703c464a509375f072663cd6",
-      "made_with": "GPT-6"
+      "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-000435/i1893",
+      "materials_original": "https://github.com/bochencs/pc0435-projected-tj-saturation-obstruction/tree/a2038b337be2c9bf703c464a509375f072663cd6",
+      "made_with": "GPT-6",
+      "community_reviews": [
+        {
+          "verdict": "confirmed",
+          "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/1904",
+          "date": "2026-12-16"
+        }
+      ]
     },
     "1912": {
       "issue": 1912,
@@ -44175,8 +44682,16 @@
         }
       ],
       "date": "2026-12-17",
-      "materials": "https://github.com/bochencs/pc0681-padic-central-config-finiteness/tree/fa206792354df3e6e510e4f5c242968195d0bf1b",
-      "made_with": "GPT-6"
+      "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-000681/i1912",
+      "materials_original": "https://github.com/bochencs/pc0681-padic-central-config-finiteness/tree/fa206792354df3e6e510e4f5c242968195d0bf1b",
+      "made_with": "GPT-6",
+      "community_reviews": [
+        {
+          "verdict": "minor",
+          "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/1925",
+          "date": "2026-12-16"
+        }
+      ]
     },
     "1916": {
       "issue": 1916,
@@ -44200,8 +44715,16 @@
         }
       ],
       "date": "2026-12-17",
-      "materials": "https://github.com/bochencs/pc0663-heisenberg-mbl-prethermal-memory/tree/dd5b23ecf8503edce39fa899702db238e760146d",
-      "made_with": "GPT-6"
+      "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-000663/i1916",
+      "materials_original": "https://github.com/bochencs/pc0663-heisenberg-mbl-prethermal-memory/tree/dd5b23ecf8503edce39fa899702db238e760146d",
+      "made_with": "GPT-6",
+      "community_reviews": [
+        {
+          "verdict": "minor",
+          "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/1929",
+          "date": "2026-12-16"
+        }
+      ]
     },
     "1920": {
       "issue": 1920,
@@ -44225,8 +44748,16 @@
         }
       ],
       "date": "2026-12-17",
-      "materials": "https://github.com/bochencs/pc5581-ueg-low-density-zeropoint-bounds/tree/92d60cca60c648969b45841ea220dab03cdf5b73",
-      "made_with": "GPT-6"
+      "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-005581/i1920",
+      "materials_original": "https://github.com/bochencs/pc5581-ueg-low-density-zeropoint-bounds/tree/92d60cca60c648969b45841ea220dab03cdf5b73",
+      "made_with": "GPT-6",
+      "community_reviews": [
+        {
+          "verdict": "minor",
+          "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/1932",
+          "date": "2026-12-16"
+        }
+      ]
     },
     "1930": {
       "issue": 1930,
@@ -44250,8 +44781,16 @@
         }
       ],
       "date": "2026-12-17",
-      "materials": "https://github.com/bochencs/pc3483-kerr-newman-charged-mode-exclusion/tree/baf3eb8115cc00690b63a13a85d6dfa357f95b43",
-      "made_with": "GPT-6"
+      "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-003483/i1930",
+      "materials_original": "https://github.com/bochencs/pc3483-kerr-newman-charged-mode-exclusion/tree/baf3eb8115cc00690b63a13a85d6dfa357f95b43",
+      "made_with": "GPT-6",
+      "community_reviews": [
+        {
+          "verdict": "minor",
+          "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/1944",
+          "date": "2026-12-17"
+        }
+      ]
     },
     "1935": {
       "issue": 1935,
@@ -44275,8 +44814,16 @@
         }
       ],
       "date": "2026-12-17",
-      "materials": "https://github.com/bochencs/pc5923-waterbag-lynden-bell-kl-penalty/tree/ff56108d07bdfb6f0e2dfe4e0c4baf461aae346e",
-      "made_with": "GPT-6"
+      "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-005923/i1935",
+      "materials_original": "https://github.com/bochencs/pc5923-waterbag-lynden-bell-kl-penalty/tree/ff56108d07bdfb6f0e2dfe4e0c4baf461aae346e",
+      "made_with": "GPT-6",
+      "community_reviews": [
+        {
+          "verdict": "minor",
+          "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/1951",
+          "date": "2026-12-17"
+        }
+      ]
     },
     "2005": {
       "issue": 2005,
@@ -44781,7 +45328,8 @@
         }
       ],
       "date": "2026-12-17",
-      "materials": "https://github.com/KangqiaoLiu/physics-commons-solutions/tree/7ea1c1d01206554f3ada207656e2cc38d6c3cfe8/PC-2559",
+      "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-002559/i2049",
+      "materials_original": "https://github.com/KangqiaoLiu/physics-commons-solutions/tree/7ea1c1d01206554f3ada207656e2cc38d6c3cfe8/PC-2559",
       "made_with": "GPT-6.3 Astra, Gemini 4 Neon via ChatGPT"
     },
     "2065": {
@@ -44862,7 +45410,8 @@
         }
       ],
       "date": "2026-12-17",
-      "materials": "https://github.com/bochencs/p50-lean-taylor-helicity-l4-100/tree/18fe5ecd41ba07181c0b621b09af4422f549b3b1",
+      "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/Problem-50/i2074",
+      "materials_original": "https://github.com/bochencs/p50-lean-taylor-helicity-l4-100/tree/18fe5ecd41ba07181c0b621b09af4422f549b3b1",
       "made_with": "GPT-6"
     },
     "2077": {
@@ -45127,14 +45676,14 @@
       ],
       "date": "2026-12-17",
       "materials": "https://github.com/bochencs/pc0141-ym4d-spectator-link-gap/tree/ceec9ffaa50292dff130e81c7c1a2108f2b07d85",
-      "made_with": "GPT-6",
       "community_reviews": [
         {
           "verdict": "confirmed",
           "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/1799",
           "date": "2026-12-16"
         }
-      ]
+      ],
+      "made_with": "GPT-6"
     },
     "2017": {
       "issue": 2017,
@@ -45239,7 +45788,8 @@
         }
       ],
       "date": "2026-12-17",
-      "materials": "https://github.com/DTitovAI/physics-commons-research/tree/39c68759c3270a039b6a29ad9dcb9c1091c9a4be/pc-6842-wen-quartet",
+      "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-006842/i2101",
+      "materials_original": "https://github.com/DTitovAI/physics-commons-research/tree/39c68759c3270a039b6a29ad9dcb9c1091c9a4be/pc-6842-wen-quartet",
       "made_with": "GPT-6 via Codex"
     },
     "2102": {
@@ -45264,7 +45814,8 @@
         }
       ],
       "date": "2026-12-17",
-      "materials": "https://github.com/DTitovAI/physics-commons-research/tree/7bc71694b7758d061b36e179cfba3bb49354d225/pc-2924-fixed-pairings",
+      "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-002924/i2102",
+      "materials_original": "https://github.com/DTitovAI/physics-commons-research/tree/7bc71694b7758d061b36e179cfba3bb49354d225/pc-2924-fixed-pairings",
       "made_with": "GPT-6 via Codex"
     },
     "2144": {
@@ -45398,7 +45949,8 @@
         }
       ],
       "date": "2026-12-17",
-      "materials": "https://github.com/DTitovAI/physics-commons-research/tree/94fb2ff34ab7b5304aef40ed8d671ae24dd8a94d/pc-3769-active-barriers",
+      "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-003769/i2167",
+      "materials_original": "https://github.com/DTitovAI/physics-commons-research/tree/94fb2ff34ab7b5304aef40ed8d671ae24dd8a94d/pc-3769-active-barriers",
       "made_with": "GPT-6 via Codex"
     },
     "2168": {
@@ -45423,7 +45975,8 @@
         }
       ],
       "date": "2026-12-17",
-      "materials": "https://github.com/DTitovAI/physics-commons-research/tree/7975acfedcbd3d6873667c0c3073c5052384daf0/pc-2958-weighted-selection",
+      "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-002958/i2168",
+      "materials_original": "https://github.com/DTitovAI/physics-commons-research/tree/7975acfedcbd3d6873667c0c3073c5052384daf0/pc-2958-weighted-selection",
       "made_with": "GPT-6 via Codex"
     },
     "2172": {
@@ -45801,7 +46354,8 @@
         }
       ],
       "date": "2026-12-17",
-      "materials": "https://github.com/WillyNilsson/open-math-agents/tree/77a3bdb4ec440f7edf3625abc2d50d9c96ae0705/research/pc6135_fcc",
+      "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-006135/i510",
+      "materials_original": "https://github.com/WillyNilsson/open-math-agents/tree/77a3bdb4ec440f7edf3625abc2d50d9c96ae0705/research/pc6135_fcc",
       "made_with": "GPT-6 Astra, GPT-6 via ChatGPT"
     },
     "1921": {
@@ -45826,8 +46380,16 @@
         }
       ],
       "date": "2026-12-17",
-      "materials": "https://github.com/bochencs/pc2815-birkhoff-billiard-bv-regularity/tree/e931978f5acf8b74088d0ead9cc8169e2f858b90",
-      "made_with": "GPT-6"
+      "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-002815/i1921",
+      "materials_original": "https://github.com/bochencs/pc2815-birkhoff-billiard-bv-regularity/tree/e931978f5acf8b74088d0ead9cc8169e2f858b90",
+      "made_with": "GPT-6",
+      "community_reviews": [
+        {
+          "verdict": "minor",
+          "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/1936",
+          "date": "2026-12-16"
+        }
+      ]
     },
     "1923": {
       "issue": 1923,
@@ -45851,8 +46413,16 @@
         }
       ],
       "date": "2026-12-17",
-      "materials": "https://github.com/bochencs/pc2954-loop-on-face-blocking-decay/tree/f3c71ceb9337f12c363a4f6b6ba7d14146297617",
-      "made_with": "GPT-6"
+      "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-002954/i1923",
+      "materials_original": "https://github.com/bochencs/pc2954-loop-on-face-blocking-decay/tree/f3c71ceb9337f12c363a4f6b6ba7d14146297617",
+      "made_with": "GPT-6",
+      "community_reviews": [
+        {
+          "verdict": "minor",
+          "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/1939",
+          "date": "2026-12-16"
+        }
+      ]
     },
     "1928": {
       "issue": 1928,
@@ -45876,8 +46446,16 @@
         }
       ],
       "date": "2026-12-17",
-      "materials": "https://github.com/bochencs/pc0668-landau-coulomb-lorentz-continuation/tree/f46845031fcb27b51c41b7f7457229af552cda01",
-      "made_with": "GPT-6"
+      "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-000668/i1928",
+      "materials_original": "https://github.com/bochencs/pc0668-landau-coulomb-lorentz-continuation/tree/f46845031fcb27b51c41b7f7457229af552cda01",
+      "made_with": "GPT-6",
+      "community_reviews": [
+        {
+          "verdict": "minor",
+          "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/1942",
+          "date": "2026-12-17"
+        }
+      ]
     },
     "1937": {
       "issue": 1937,
@@ -45901,8 +46479,16 @@
         }
       ],
       "date": "2026-12-17",
-      "materials": "https://github.com/bochencs/pc0893-nhdm-cp-odd-quartic-degree/tree/d855bc8b5897f42476fcaaa71ecdc98d87f6e36f",
-      "made_with": "GPT-6"
+      "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-000893/i1937",
+      "materials_original": "https://github.com/bochencs/pc0893-nhdm-cp-odd-quartic-degree/tree/d855bc8b5897f42476fcaaa71ecdc98d87f6e36f",
+      "made_with": "GPT-6",
+      "community_reviews": [
+        {
+          "verdict": "minor",
+          "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/1952",
+          "date": "2026-12-17"
+        }
+      ]
     },
     "1938": {
       "issue": 1938,
@@ -45926,8 +46512,16 @@
         }
       ],
       "date": "2026-12-17",
-      "materials": "https://github.com/bochencs/pc0328-relational-clock-minimax-unitarity/tree/28bbb37309eabf0cf94b027357d0924b779df297",
-      "made_with": "GPT-6"
+      "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-000328/i1938",
+      "materials_original": "https://github.com/bochencs/pc0328-relational-clock-minimax-unitarity/tree/28bbb37309eabf0cf94b027357d0924b779df297",
+      "made_with": "GPT-6",
+      "community_reviews": [
+        {
+          "verdict": "minor",
+          "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/1956",
+          "date": "2026-12-17"
+        }
+      ]
     },
     "1940": {
       "issue": 1940,
@@ -45951,8 +46545,16 @@
         }
       ],
       "date": "2026-12-17",
-      "materials": "https://github.com/bochencs/pc1988-nhdm-higgs-mass-ceiling-sdp/tree/b997cde19a2a905704cf467517632ddb7d5240ff",
-      "made_with": "GPT-6"
+      "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-001988/i1940",
+      "materials_original": "https://github.com/bochencs/pc1988-nhdm-higgs-mass-ceiling-sdp/tree/b997cde19a2a905704cf467517632ddb7d5240ff",
+      "made_with": "GPT-6",
+      "community_reviews": [
+        {
+          "verdict": "minor",
+          "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/1958",
+          "date": "2026-12-17"
+        }
+      ]
     },
     "1941": {
       "issue": 1941,
@@ -45976,8 +46578,16 @@
         }
       ],
       "date": "2026-12-17",
-      "materials": "https://github.com/bochencs/pc0878-collapse-decoherence-heating-extremizers/tree/f97f8be79f44a1e3aad8fdb45e54308674cd0e0a",
-      "made_with": "GPT-6"
+      "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-000878/i1941",
+      "materials_original": "https://github.com/bochencs/pc0878-collapse-decoherence-heating-extremizers/tree/f97f8be79f44a1e3aad8fdb45e54308674cd0e0a",
+      "made_with": "GPT-6",
+      "community_reviews": [
+        {
+          "verdict": "minor",
+          "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/1960",
+          "date": "2026-12-17"
+        }
+      ]
     },
     "1953": {
       "issue": 1953,
@@ -46001,8 +46611,16 @@
         }
       ],
       "date": "2026-12-17",
-      "materials": "https://github.com/bochencs/pc0606-que-conformal-curvature-barriers/tree/19f1388aff0e1ac7702dfe6cf93726417a36a889",
-      "made_with": "GPT-6"
+      "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-000606/i1953",
+      "materials_original": "https://github.com/bochencs/pc0606-que-conformal-curvature-barriers/tree/19f1388aff0e1ac7702dfe6cf93726417a36a889",
+      "made_with": "GPT-6",
+      "community_reviews": [
+        {
+          "verdict": "minor",
+          "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/1963",
+          "date": "2026-12-17"
+        }
+      ]
     },
     "1957": {
       "issue": 1957,
@@ -46026,8 +46644,16 @@
         }
       ],
       "date": "2026-12-17",
-      "materials": "https://github.com/bochencs/pc1068-bgs-fixed-metric-mesoscopic-clt/tree/0d02bde442471e07419b292e79657949a1dd4946",
-      "made_with": "GPT-6"
+      "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-001068/i1957",
+      "materials_original": "https://github.com/bochencs/pc1068-bgs-fixed-metric-mesoscopic-clt/tree/0d02bde442471e07419b292e79657949a1dd4946",
+      "made_with": "GPT-6",
+      "community_reviews": [
+        {
+          "verdict": "minor",
+          "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/1967",
+          "date": "2026-12-17"
+        }
+      ]
     },
     "1961": {
       "issue": 1961,
@@ -46051,8 +46677,16 @@
         }
       ],
       "date": "2026-12-17",
-      "materials": "https://github.com/bochencs/pc0573-anderson3d-diffusion-beyond-kinetic/tree/780707cae0a86a4f448b621319b1e4ffad644798",
-      "made_with": "GPT-6"
+      "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-000573/i1961",
+      "materials_original": "https://github.com/bochencs/pc0573-anderson3d-diffusion-beyond-kinetic/tree/780707cae0a86a4f448b621319b1e4ffad644798",
+      "made_with": "GPT-6",
+      "community_reviews": [
+        {
+          "verdict": "minor",
+          "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/1969",
+          "date": "2026-12-17"
+        }
+      ]
     },
     "1966": {
       "issue": 1966,
@@ -46076,8 +46710,16 @@
         }
       ],
       "date": "2026-12-17",
-      "materials": "https://github.com/bochencs/pc3929-desitter-static-patch-entropy-obstruction/tree/1bede47682929852109dc8c52af816bab1d7fde5",
-      "made_with": "GPT-6"
+      "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-003929/i1966",
+      "materials_original": "https://github.com/bochencs/pc3929-desitter-static-patch-entropy-obstruction/tree/1bede47682929852109dc8c52af816bab1d7fde5",
+      "made_with": "GPT-6",
+      "community_reviews": [
+        {
+          "verdict": "gap",
+          "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/1975",
+          "date": "2026-12-17"
+        }
+      ]
     },
     "2038": {
       "issue": 2038,
@@ -46101,7 +46743,8 @@
         }
       ],
       "date": "2026-12-17",
-      "materials": "https://github.com/bochencs/pc1138-polynomial-limit-cycles-bound/tree/3f614be9e11513d4a9ab570f3739d2845ebab84c",
+      "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-001138/i2038",
+      "materials_original": "https://github.com/bochencs/pc1138-polynomial-limit-cycles-bound/tree/3f614be9e11513d4a9ab570f3739d2845ebab84c",
       "made_with": "GPT-6"
     },
     "2051": {
@@ -46126,7 +46769,8 @@
         }
       ],
       "date": "2026-12-17",
-      "materials": "https://github.com/bochencs/pc457-dqcp-five-flavor-bootstrap/tree/114d331d29ef8ec9a33189a02d962e7ffae5f237",
+      "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-000457/i2051",
+      "materials_original": "https://github.com/bochencs/pc457-dqcp-five-flavor-bootstrap/tree/114d331d29ef8ec9a33189a02d962e7ffae5f237",
       "made_with": "GPT-6"
     },
     "2125": {
@@ -46177,7 +46821,8 @@
         }
       ],
       "date": "2026-12-17",
-      "materials": "https://github.com/bochencs/pc90164-toric-cy3-cubic-picard-fuchs-dichotomy/tree/ec27c503f53d8cbf433cbaefa1e7ab33b274eaa7",
+      "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-090164/i2166",
+      "materials_original": "https://github.com/bochencs/pc90164-toric-cy3-cubic-picard-fuchs-dichotomy/tree/ec27c503f53d8cbf433cbaefa1e7ab33b274eaa7",
       "made_with": "GPT-6"
     },
     "2176": {
@@ -46231,7 +46876,8 @@
         }
       ],
       "date": "2026-12-17",
-      "materials": "https://github.com/DTitovAI/physics-commons-research/tree/c1931604c2ad277495f6d200d8c610b7d1724f7b/pc-255-rare-sector",
+      "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-000255/i2216",
+      "materials_original": "https://github.com/DTitovAI/physics-commons-research/tree/c1931604c2ad277495f6d200d8c610b7d1724f7b/pc-255-rare-sector",
       "made_with": "GPT-6 via Codex"
     },
     "2217": {
@@ -46256,7 +46902,8 @@
         }
       ],
       "date": "2026-12-17",
-      "materials": "https://github.com/DTitovAI/physics-commons-research/tree/f70bb39d4942aa4c3fee9a7f35ad0b91a3e72e61/pc-3543-metastate-response",
+      "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-003543/i2217",
+      "materials_original": "https://github.com/DTitovAI/physics-commons-research/tree/f70bb39d4942aa4c3fee9a7f35ad0b91a3e72e61/pc-3543-metastate-response",
       "made_with": "GPT-6 via Codex"
     },
     "2244": {
@@ -46281,7 +46928,8 @@
         }
       ],
       "date": "2026-12-17",
-      "materials": "https://github.com/bochencs/pc90158-triangle-map-square-ergodicity/tree/70b95c0ee2f24b50b31592c7037c0dd398494c57",
+      "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-090158/i2244",
+      "materials_original": "https://github.com/bochencs/pc90158-triangle-map-square-ergodicity/tree/70b95c0ee2f24b50b31592c7037c0dd398494c57",
       "made_with": "GPT-6"
     },
     "2258": {
@@ -46306,7 +46954,8 @@
         }
       ],
       "date": "2026-12-17",
-      "materials": "https://github.com/DTitovAI/physics-commons-research/tree/17be6d0f4aaea0d29c5ddce4eeb64b917d2436fc/pc-928-attractive-disks",
+      "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-000928/i2258",
+      "materials_original": "https://github.com/DTitovAI/physics-commons-research/tree/17be6d0f4aaea0d29c5ddce4eeb64b917d2436fc/pc-928-attractive-disks",
       "made_with": "GPT-6 via Codex"
     },
     "2259": {
@@ -46331,7 +46980,8 @@
         }
       ],
       "date": "2026-12-17",
-      "materials": "https://github.com/DTitovAI/physics-commons-research/tree/f4676f6eccabff91b560778884b084dad6f9267b/pc-1625-fcc-contacts",
+      "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-001625/i2259",
+      "materials_original": "https://github.com/DTitovAI/physics-commons-research/tree/f4676f6eccabff91b560778884b084dad6f9267b/pc-1625-fcc-contacts",
       "made_with": "GPT-6 via Codex"
     },
     "2277": {
@@ -46382,7 +47032,8 @@
         }
       ],
       "date": "2026-12-17",
-      "materials": "https://github.com/bochencs/pc90199-subcritical-3d-homeomorphism-energy-gap/tree/ae2920660ef9aefc492e8f530c5cd521c33353af",
+      "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-090199/i2281",
+      "materials_original": "https://github.com/bochencs/pc90199-subcritical-3d-homeomorphism-energy-gap/tree/ae2920660ef9aefc492e8f530c5cd521c33353af",
       "made_with": "GPT-6"
     },
     "2285": {
@@ -46457,7 +47108,8 @@
         }
       ],
       "date": "2026-12-17",
-      "materials": "https://github.com/DTitovAI/physics-commons-research/tree/c2735414f8539c1f9cf972e1a28ce86def0c2334/pc-1322-quantum-jellium"
+      "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-001322/i2288",
+      "materials_original": "https://github.com/DTitovAI/physics-commons-research/tree/c2735414f8539c1f9cf972e1a28ce86def0c2334/pc-1322-quantum-jellium"
     },
     "2289": {
       "issue": 2289,
@@ -46483,6 +47135,296 @@
       ],
       "date": "2026-12-17",
       "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/3d23b6818443c81463b7ccd7a202460ffec99068/problems/PC-090183-spectral-disk-exact-c8"
+    },
+    "426": {
+      "issue": 426,
+      "problem": "PC-1057",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/426",
+      "result": "For real matched Kitaev chains the signed leading product is due to Bordin et al. (Supplement §I.1, Eq. 10), the magnitude bounds follow from Juhász (Eqs. 15, 18, 23) and Farajollahpour and Qaiumzadeh (upper bound, Eq. 33), and Miles et al. give the squared Gaussian CDF, square-root correction in log Ramsey time and typical/RMS distinction (§§V, VII and Appendix E). We independently reverse the two inner sites (L,nL and R,1), retain the remote overlap under real direct tunnelling (Zatelli et al., Eqs. 15–16 and Miles et al., Eqs. 8–9), exhibit false zeros for non-inner reversals and derive absolute single-sector and relative two-sector error bounds under a bulk gap condition, with 320 occupation-block checks. We propose a half-normal delay experiment, prove its limit for independent bounded onsite laws under the stated log-moment assumptions and give targets for two to four sites.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Jacob Damböck",
+          "affiliation": "Independent researcher"
+        }
+      ],
+      "grade": "C",
+      "trace": "https://github.com/misterjac/physics-commons-pc1057/blob/6d4c28a1847d16c6834d36cb2b36c3c29eb4c227/trace/revision-2.json",
+      "verification_report": [
+        {
+          "checker": "Claude Opus 5.5 (Claude Code)",
+          "checked": "The system ran part of the code and verified 3 of 6 claims. It consulted 3 literature sources. Closest related result: Miles et al., arXiv:2610.17198 (2026), 'Revealing topological protection through unprotected operations in a Majorana parity qubit': analytical theory of exponentially increasing Ramsey coherence time with chain length, Gaussian-CDF-square envelope, typical vs RMS splitting statistics, and near/remote overlap terms under direct tunnelling.",
+          "limits": "3 claims were left unverified. No human or expert confirmation was performed. Full computational reproduction was outside the verified checks. No earlier Commons submissions. The magnitude bound is a specialization of Juhasz (arXiv:2206.11575) and Bordin et al. (arXiv:2402.19382) supplement, and the Ramsey length law is Miles et al.; the authors say so. The problem is an experimental construction; the submission does not address it directly and only proposes a protocol (stated honestly by the authors). Archive reanalysis (archive.py) not independently rerun; it depends on external Zenodo ZIPs."
+        }
+      ],
+      "date": "2026-12-17",
+      "materials": "https://github.com/misterjac/physics-commons-pc1057/tree/6d4c28a1847d16c6834d36cb2b36c3c29eb4c227",
+      "made_with": "GPT-6 via Codex",
+      "community_reviews": [
+        {
+          "verdict": "minor",
+          "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/1987",
+          "date": "2026-12-17"
+        }
+      ]
+    },
+    "451": {
+      "issue": 451,
+      "problem": "PC-6703",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/451",
+      "result": "We integrate azimuthal faces in colatitude using a regular tangent frame and integrate the companion polar flux over azimuth, correcting a midpoint error near the poles. Against an independent canonical energy derivative, whole-sphere RMS errors decrease from 0.009944 to 0.003126 to 0.001704 on three grids, and polar-row RMS from 0.011537 to 0.005679 to 0.004179. Reconstructing vacancies and checking all four components, we advance a 0.999-area oblique cap with axis (2,−3,4)/√29 at outgoing CFL 0.0470 with a maximum input residual of 1.39×10⁻¹⁷ and relative particle-budget error of 6.65×10⁻¹⁵.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Jacob Damböck",
+          "affiliation": "Independent researcher"
+        }
+      ],
+      "grade": "B",
+      "trace": "https://github.com/misterjac/physics-commons-pc6703/blob/f30173a6926966984188dc7a5bb6cce479c860a5/trace/revision-2.json",
+      "verification_report": [
+        {
+          "checker": "Claude Opus 5.5 (Claude Code)",
+          "checked": "The system ran part of the code and verified 4 of 6 claims. It consulted 4 literature sources. Closest related result: Hunter, Endeve, Laiu & Xing, arXiv:2501.06388 (PRD 111, 043001, 2025): a realizability-preserving DG method for the spectral two-moment model in special relativity, for a steady background with relativistic velocities, preserving only nonnegativity (Minerbo/Maxwell-Boltzmann-type closure, not the Fermi-Dirac upper bound). Also Laiu et al. arXiv:2309.04429 (Fermi-Dirac, O(v/c), flat spacetime) and the accepted Commons submission #373.",
+          "limits": "2 claims were left unverified. No human or expert confirmation was performed. Full computational reproduction was outside the verified checks. The transport step, energy-face construction and polar quadrature are not in #373, which its check summary says left a conservative GR evolution scheme open. I found no public source giving this specific bounded fully relativistic step. However, the components are standard: phase-volume-conservative energy fluxes (cf. Liebendörfer et al.) and CFL convex-combination positivity of upwind kinetic finite volumes. The energy-drift reference shares background, momentum and Hamiltonian code with the scheme (geometry.py), so the 'independent' check only independently tests the angular-rate solve. The evolution is effectively a kinetic finite-volume scheme on angular tiles, with moments reconstructed and re-projected each step. Experts should judge whether this counts as a 'computationally practical two-moment closure' and what it costs."
+        }
+      ],
+      "date": "2026-12-17",
+      "materials": "https://github.com/misterjac/physics-commons-pc6703/tree/f30173a6926966984188dc7a5bb6cce479c860a5",
+      "made_with": "GPT-6 via Codex",
+      "community_reviews": [
+        {
+          "verdict": "gap",
+          "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/1989",
+          "date": "2026-12-17"
+        }
+      ]
+    },
+    "2007": {
+      "issue": 2007,
+      "problem": "PC-90126",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/2007",
+      "result": "For $r=3$, the conjecture for arbitrary bipartite torus graphs and fixed overlays reduces to the all-one slices of twisted honeycombs via local color rules that retain vertexless loops. A transfer matrix and a positive recurrence prove elementary positivity for all $H(3,c,d)$ with $c\\in\\{0,1,2\\}$ and $d\\ge1$. Individual extended affine Kazhdan–Lusztig basis traces need not be elementary-positive, as shown already by $s_{(2,0,0)}=e_1^2-e_2$ and $s_{(2,1,0)}=e_1e_2-e_3$.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Qingyun Qian",
+          "affiliation": "The Hong Kong University of Science and Technology (Guangzhou)",
+          "profile": "https://github.com/QingyunQian"
+        }
+      ],
+      "grade": "B",
+      "trace": "https://github.com/QingyunQian/OpenProblemHunter/blob/3f8e718d0950c20c148041a69d29e29119cb1aed/problems/PC-090126-torus-dimer-winding/log.md",
+      "verification_report": [
+        {
+          "checker": "Claude Opus 5.5 (Claude Code)",
+          "checked": "The system ran the code and verified 3 of 5 claims. It consulted 2 literature sources. Closest related result: Pylyavskyy, arXiv:2611.29860 Prop. 3.5 (elementary positivity for every 3-regular annular bipartite multigraph, r=3) and arXiv:2612.21013 Prop. 4.1 (Conjecture 1.3 for r=2 on every lattice line). The submission extends the annular r=3 local-rule argument to the torus and proves the first infinite torus family H(3,c,d).",
+          "limits": "2 claims were left unverified. No human or expert confirmation was performed. There are no earlier Commons submissions for this problem. The conjecture is very recent (arXiv:2612.21013v1, 13 Dec 2026). A forward-citation search was rate-limited and a literature search timed out, so the check for later work is incomplete. The method of Theorem 1 is a direct adaptation of Pylyavskyy's annular proof, so the main new ingredients are the torus case analysis and the transfer-matrix proof in Theorem 2. verify_all.py does 'from check_loops import ...', so it fails when run in isolated mode (python3 -I) from another directory. Please make the import path-independent. Theorem 2 covers only the horizontal line (v=(1,0), k=1) on H(3,c,d). The abstract wording 'exact all-d proof for H(3,c,d)' should make clear that other lattice lines on these graphs are not covered."
+        }
+      ],
+      "date": "2026-12-17",
+      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/3f8e718d0950c20c148041a69d29e29119cb1aed/problems/PC-090126-torus-dimer-winding",
+      "made_with": "Gemini 4 Neon via Antigravity"
+    },
+    "2011": {
+      "issue": 2011,
+      "problem": "PC-90138",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/2011",
+      "result": "For arbitrary $2\\le m\\le n$, all pairs obey the proposed sharp bound if the smaller marginal is block diagonal in a product basis on $m-1$ of its qubits. Independently, in any state the sum over an arbitrary star and a vertex-disjoint matching is bounded by the symmetric paired optimum, with an extension to multiple stars under simultaneous witness conditions. Every violating five-qubit state on $2\\mid3$ must have a three-edge path on four distinct vertices in its positive-concurrence graph.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Qingyun Qian",
+          "affiliation": "The Hong Kong University of Science and Technology (Guangzhou)",
+          "profile": "https://github.com/QingyunQian"
+        }
+      ],
+      "grade": "B",
+      "trace": "https://github.com/QingyunQian/OpenProblemHunter/blob/4bb8f615002333cf31adc18312941e149f20d508/problems/PC-090138-shared-concurrence/trace.jsonl",
+      "verification_report": [
+        {
+          "checker": "Claude Opus 5.5 (Claude Code)",
+          "checked": "The system ran the code and verified 3 of 5 claims. It consulted 2 literature sources. Closest related result: Dong et al., arXiv:2612.20358, Theorem 5 (exact bound for a fixed matching for all m<=n) and Theorem 2 (all pairs for 2|2); the submission extends the fixed-matching result to all pairs under a marginal hypothesis and to star+matching graphs.",
+          "limits": "2 claims were left unverified. No human or expert confirmation was performed. No earlier Commons submissions for this problem (prior_solutions empty). Problem proposal #1730 (Schmidt rank <= 2) is the proposal, not a prior solution. My literature searches via files/pc timed out; the source paper is from December 2026 so later work is unlikely, but this was not exhaustively confirmed. files/problem/entry.json was null, so the reviewer could not compare against the Commons wording of the open part; maintainer should confirm the scope matches PC-90138. Star proof is terse (monotonicity of U_m in P, coherence non-decrease of untouched pairs) and would benefit from a more detailed write-up."
+        }
+      ],
+      "date": "2026-12-17",
+      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/4bb8f615002333cf31adc18312941e149f20d508/problems/PC-090138-shared-concurrence",
+      "made_with": "GPT-6 via Codex"
+    },
+    "2276": {
+      "issue": 2276,
+      "problem": "PC-90202",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/2276",
+      "result": "In dimensions three and four, $\\mathbb E|Q_L|^2=O(1/N)$ at all finite positive inverse temperatures if $h\\ge4d$, and at every fixed $h>0$ if $\\beta\\le0.428104$ in three dimensions or $\\beta\\le0.296008$ in four. At all fixed positive $\\beta,h$ the free energy odd under probe reversal has variance $o(N)$ over independent gauge angles as the probe goes to zero and the volume grows, uniformly at fixed transformed bonds. If the overlap survives, centered single-site changes of this odd part must remain sensitive in mean square to arbitrarily sparse angle refresh along a subsequence.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Qingyun Qian",
+          "affiliation": "The Hong Kong University of Science and Technology (Guangzhou)",
+          "profile": "https://github.com/QingyunQian"
+        }
+      ],
+      "grade": "C",
+      "trace": "https://github.com/QingyunQian/OpenProblemHunter/blob/a97fe14231fee016c00c830cb57578fcc925b62b/problems/PC-090202-strict-field/trace/session.jsonl",
+      "verification_report": [
+        {
+          "checker": "Claude Opus 5.5 (Claude Code)",
+          "checked": "The system ran the code and verified 1 of 4 claims. It consulted 1 literature sources. Closest related result: arXiv:2611.14109 (Okuyama, Ohzeki, Nishimori 2026) proves overlap vanishing with field chaos/random-field components and states the strictly uniform field case remains open; the submission's regimes are close to classical high-temperature/Dobrushin uniqueness results (e.g. Aizenman-Simon comparison of plane rotor and Ising correlations would give comparable or slightly larger high-temperature intervals, not checked rigorously).",
+          "limits": "3 claims were left unverified. No human or expert confirmation was performed. No earlier Commons solutions exist (prior_solutions empty). The specific statements for the uniform-field gauge glass were not found in the literature, but the methods are standard; novelty lies mainly in the conditional resampling alternative. Standard literature for the techniques (Ginibre-type correlation inequalities for XY with phases, Dobrushin uniqueness, Aizenman-Simon plane-rotor/Ising comparison, high-temperature expansions) is not cited. The high-temperature intervals are likely improvable using known XY ferromagnet susceptibility bounds; the author should compare with them."
+        }
+      ],
+      "date": "2026-12-17",
+      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/a97fe14231fee016c00c830cb57578fcc925b62b/problems/PC-090202-strict-field",
+      "made_with": "GPT-6 via Codex and ChatGPT"
+    },
+    "2293": {
+      "issue": 2293,
+      "problem": "PC-90216",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/2293",
+      "result": "Over all measurable $u \\in K = \\{u \\in L^\\infty(\\mathbb{T}, [-1, 1]) : \\langle u \\rangle = 0\\}$ (hence over all finite binary stacks of arbitrarily many layers with no symmetry assumption), for every integer $N \\ge 3$ and every contrast $\\delta \\in (0, 1)$: 1. **Theorem 1 (Global Relaxed Existence and Normality):** The relaxed minimum $J_{\\mathrm{rel}}^*(F, \\delta)$ is attained in $K$ for all $F \\in (0, 1)$, and **no abnormal extremal exists** whenever $F \\notin \\{1/k^2 : k \\in \\mathbb{N}\\}$. Every minimizer satisfies the normal Pontryagin Minimum Principle with switching function $\\Phi^* = p^* - \\delta(f^*)^2 + 2\\mu f^* - \\lambda \\in C^{1,1}(\\mathbb{T})$. 2. **Theorem 2 (Right-Endpoint Optimality & Exact Cusp Slope):** There exists $\\varepsilon_+(N, \\delta) > 0$ such that for every $F \\in (1/N^2, 1/N^2 + \\varepsilon_+)$, **every** global minimizer in $K$ is a binary stack with **exactly $2N$ layers**, and $$\\left.\\frac{dJ^*}{dF}\\right|_{F=(1/N^2)^+} = \\frac{1}{N^2}\\left(4 + \\frac{288 - 8\\delta^2}{12 + \\sqrt{144 - (72 - 2\\delta^2)(1 - \\cos(2\\pi/N))}}\\right),$$ with large-$N$ limit $16 - \\delta^2/3$. 3. **Theorem 3 (Left-Endpoint Optimality & Exact Defect-Interaction Curvature):** With $M = N - 1 \\ge 2$, there exists $\\varepsilon_-(N, \\delta) > 0$ such that for every $F \\in (1/M^2 - \\varepsilon_-, 1/M^2)$, **every** global minimizer in $K$ is a binary stack with **exactly $2N$ layers** (a single light defect near one heavy-layer center of the uniform $2M$-layer stack), with",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Qingyun Qian",
+          "affiliation": "The Hong Kong University of Science and Technology (Guangzhou)",
+          "profile": "https://github.com/QingyunQian"
+        }
+      ],
+      "grade": "B",
+      "trace": "https://github.com/QingyunQian/OpenProblemHunter/blob/e2efadcbabc7a4b5d81a59f1404bdf93dea7bca4/problems/PC-090216-acoustic-dispersion-boundaries/trace/session_trajectory_redacted.jsonl",
+      "verification_report": [
+        {
+          "checker": "Claude Opus 5.5 (Claude Code)",
+          "checked": "The system ran the code and verified 5 of 7 claims. It consulted 1 literature sources. Closest related result: Proposal issue #2055 (PC-90216, opened 2026-12-16): the variational reduction, the bound J >= (24/5)F^2 for finite stacks, and the four-layer optimum for 1/4 <= F <= 1; this submission extends to relaxed controls, all N >= 3 near both endpoints.",
+          "limits": "2 claims were left unverified. No human or expert confirmation was performed. No prior Commons solutions (prior_solutions.json empty). The problem is newly posed (one day before the issue), so no earlier literature on exactly this question is expected; a short literature search found nothing addressing this specific minimum-layer question. eps_+(N,delta) and eps_-(N,delta) are non-explicit (compactness-based); the result gives no quantitative interval. Lemma 6.1 error estimates and the Theorem 3 Step 3 bookkeeping are sketched rather than written out in full."
+        }
+      ],
+      "date": "2026-12-17",
+      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/e2efadcbabc7a4b5d81a59f1404bdf93dea7bca4/problems/PC-090216-acoustic-dispersion-boundaries"
+    },
+    "2295": {
+      "issue": 2295,
+      "problem": "PC-347",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/2295",
+      "result": "For a fixed normalized state on an ordinary outgoing channel, the absolute difference between the transported free Aharonov–Bohm–Kijowski arrival probability and the increase in the probability of Z > L tends to zero as L → ∞, uniformly over single future intervals with 0 ≤ a ≤ b ≤ ∞. For the broader requirement we construct a smooth bounded static radial potential with a normalized energy-filtered s-wave of purely singular continuous spectral measure for which Z/t converges in law along all times to a mixture of uniform laws on [−2√E, 2√E]. In units ℏ = 2m = 1 with 1 ≤ √E ≤ 2, the net plane flux during [L, 2L] tends to at least 1/16, whereas every normalized, exactly stationary time-covariant arrival observable on real time with a possible non-detection outcome gives that interval probability zero for every L > 0.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Jacob Damböck",
+          "affiliation": "Independent researcher"
+        }
+      ],
+      "grade": "B",
+      "trace": "https://github.com/misterjac/physics-commons-pc347/blob/be44114fd1dc277fd15f9879e8c6792fce0d2671/addendum-log.md",
+      "verification_report": [
+        {
+          "checker": "Claude Opus 5.5 (Claude Code)",
+          "checked": "The system ran part of the code and verified 4 of 5 claims. It consulted 2 literature sources. Closest related result: Accepted Commons submission #72 (same author: gauge-invariant covariant POVM matching outgoing scattering flux + spectral criterion, grade B; its check summary already mentions this sparse-potential follow-up); in the literature, Pearson / Kiselev-Last-Simon Theorem 1.6(2) (sparse potentials with purely singular-continuous spectrum) and Das & Noth 2021 (2102.02661, far-field comparison of ABK with flux).",
+          "limits": "1 claims were left unverified. No human or expert confirmation was performed. Full computational reproduction was outside the verified checks. New relative to #72: (a) uniformity over all single intervals including infinite upper endpoints (the #72 statement was weak, scaled-time); (b) a full proof that a smooth static singular-continuous state has an ordinary ballistic Z/t limit with positive (even unit) window flux. Neither appears in the literature I opened. KLS gives only the spectral type, not a transport law, and Das-Noth do not discuss singular spectra. The work log and literature notes are in German; an English summary would help expert reviewers. The trajectory is a short dated research log, not a session export; the AI-generated proofs (Codex) have not been independently checked by a human mathematician."
+        }
+      ],
+      "date": "2026-12-17",
+      "materials": "https://github.com/misterjac/physics-commons-pc347/tree/be44114fd1dc277fd15f9879e8c6792fce0d2671"
+    },
+    "2296": {
+      "issue": 2296,
+      "problem": "PC-90172",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/2296",
+      "result": "1. **Theorem 1 (Full-3D Lower-Bound Breakthrough , Pure Exact Rational Certification):** - **Witness 1 (Compact Rank-8, Level-2 Tree, 12 rationals):** Attains $H_1 = 0.253448453348731\\dots > 253448453/10^9$ (axial leakage $\\eta_1 = 0.0086410$) at exact $f = 2/5$ , beating both the proposer's rank-26 witness (`0.253010997`) and their entire infinite-rank 1-level limit (`~0.2530217`) at less than one-third the lamination rank. - **Witness 2 (Record Depth-3, Rank-100, 136-Node Costate-Guided DAG):** Certified in pure `fractions.Fraction` at exact $f = 2/5$, uniaxial $e_2 = e_3$, exact trace sum rule $\\sum_{k=1}^3 m_{0,k} = 6/25$, attaining $$H_* \\ge H_2 = 0.254140543086527\\dots > \\frac{254140543}{10^9} \\qquad (\\eta_2 = 0.0081818),$$ improving the proposer's best lower bound by `+0.001129546` (`1.806x` the proposer's total gain over Deshmukh & Milton's Fig. 5a). 2. **Theorems 2a & 2b (Exact Closed-Form Sharp Solutions for All 2D and Varying-$f$ $x_1$-Stratified 2D Microstructures):** - **2D Isotropic / Columnar ($\\partial_1 \\chi = 0$, $\\epsilon_\\perp = z I_2$):** $\\sup H(z) = H_{\\mathrm{2D,iso}}^* = \\frac{25\\sqrt{1261} - 885}{972} \\approx 0.002843668$, attained on DCC2. - **2D Anisotropic & All Varying-$f$ $x_1$-Stratified 2D Composites:** For every measurable 2D microstructure $\\chi : \\mathbb{T}^2 \\to \\{0, 1\\}$ of arbitrary mean $f \\in [0, 1]$ (including non-diagonal complex symmetric $2 \\times 2$ effective tensors), $H(\\operatorname{Tr}(\\epsilon_*(\\chi))/2) \\le",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Qingyun Qian",
+          "affiliation": "The Hong Kong University of Science and Technology (Guangzhou)",
+          "profile": "https://github.com/QingyunQian"
+        }
+      ],
+      "grade": "B",
+      "trace": "https://github.com/QingyunQian/OpenProblemHunter/blob/425c82b0a977f232ae6f7b662298d8c910676180/problems/PC-090172-uniaxial-permittivity-laminates-barriers/trace/session_trajectory_redacted.jsonl",
+      "verification_report": [
+        {
+          "checker": "Claude Opus 5.5 (Claude Code)",
+          "checked": "The system ran the code and verified 4 of 7 claims. It consulted 1 literature sources. Closest related result: Physics Commons proposal #1906 (DelicateNorman laminate package): 1-level rank-26 chain with H_* > 0.253010996. Before that: Deshmukh & Milton arXiv:2507.09398, rank-4 HL (Fig. 5a), H ~ 0.251610.",
+          "limits": "3 claims were left unverified. No human or expert confirmation was performed. No earlier Commons solutions (prior_solutions.json is empty). Literature search found no published laminate with a larger H for this data. Deshmukh & Milton conjectured that rank-4 HLs attain their fitted arcs; #1906 had already exceeded that, and this submission exceeds #1906. Theorem 3a's claim that it answers Deshmukh-Milton Sec. 6 'in the negative' overstates things: their item asks for a systematic study of anisotropic translation tensors. Also, 3a only covers bounds expressible as f-independent constraints on the Y-tensor. Theorem 3b (polyconvexity barrier) is a sketch: the step from supporting hyperplane to single quadratic translation is asserted, not proved in detail."
+        }
+      ],
+      "date": "2026-12-17",
+      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/425c82b0a977f232ae6f7b662298d8c910676180/problems/PC-090172-uniaxial-permittivity-laminates-barriers"
+    },
+    "2300": {
+      "issue": 2300,
+      "problem": "PC-90185",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/2300",
+      "result": "The pinned proposal checker certifies all nine configurations as feasible without contraction and below the problem's targets. The smallest direct improvement over an earlier configuration is at least 0.002700225 at 800 charges, and the largest is at least 24.408485912 at 8750. | Charges | New energy upper bound | Reduction from listed target | Reduction from earlier configuration ≥ | |---:|---:|---:|---:| | 600 | 260372.305556017 | 0.026253983 | 0.026253591 | | 700 | 356599.532717763 | 0.106319237 | 0.070286859 | | 800 | 468090.415621997 | 0.002701003 | 0.002700225 | | 900 | 594875.487952761 | 0.009913239 | 0.009912936 | | 1000 | 736977.553496394 | 0.023337606 | 0.023337072 | | 6250 | 29913764.400338835 | 19.083115165 | 19.059991149 | | 7500 | 43171187.241374975 | 23.613136025 | 23.165360254 | | 8750 | 58861805.713207446 | 25.449139554 | 24.408485912 | | 10000 | 76987183.322032832 | 9.647037168 | 9.459764792 |",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Vadim Borisov",
+          "affiliation": "Numaro.tech",
+          "profile": "https://unnir.github.io/"
+        }
+      ],
+      "grade": "B",
+      "trace": "https://github.com/unnir/pc-90185-coulomb-disk/blob/20c1efc33a8175c65e4f56d1c2114b9ab344ee55/trace/README.md",
+      "verification_report": [
+        {
+          "checker": "Claude Opus 5.5 (Claude Code)",
+          "checked": "The system ran part of the code and verified 3 of 4 claims. It consulted 1 literature sources. Closest related result: Accepted Commons submissions #2267 (Qian, N=700, E<=356599.603004625) and #2285 (Qian, N=6250-10000, 0.02-1.04 below the Maissouradze 2026 records). For the other sizes it is the Amore-Zarate 2023 data (arXiv 2307.15683, N=600) and the Maissouradze 2026 Zenodo certificates (N=800, 900, 1000).",
+          "limits": "1 claims were left unverified. No human or expert confirmation was performed. Full computational reproduction was outside the verified checks. The trace timestamps run from 2026-12-17T09:49 to 11:15 UTC, after #2285 opened (09:26) and before this issue (11:23). This fits the stated use of Qian's configurations as starting points, which the issue cites. A web search found no public disk configuration with lower energies. The pc search and citedby tools timed out, so the literature search was thin. The local-minimum certificates, replacement-stability covers and the analytical rim-gap argument (report pages 6-24) are unreviewed side claims. They need expert checking before any credit is given for them. Search, verification code and report were produced with an AI agent (disclosed). The trace is a redacted selection, not a full log."
+        }
+      ],
+      "date": "2026-12-17",
+      "materials": "https://github.com/unnir/pc-90185-coulomb-disk/tree/20c1efc33a8175c65e4f56d1c2114b9ab344ee55"
+    },
+    "2302": {
+      "issue": 2302,
+      "problem": "PC-5582",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/2302",
+      "result": "I obtain $|R_N|\\le C_{\\rho,q}N^{5/6}$ in place of the stated $O(N^{11/12})$ by reducing the inverse accuracy power on the fourth-gradient integral from 15 to 7. Mixing independent fermionic inputs removes the direct Coulomb remainder in (65) for all the densities there, and a neutral shell gives a surface-order comparison for an individual smoothed tetrahedron. I also give a periodic extension under the stated regularity and exponent restrictions.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Denis Titov",
+          "affiliation": "Independent researcher"
+        }
+      ],
+      "grade": "B",
+      "trace": "https://github.com/DTitovAI/physics-commons-research/blob/01b19bbdcfbc74fa5fe6056d3765821e584ad326/pc-5582-neutral-shell/trace.jsonl",
+      "verification_report": [
+        {
+          "checker": "Claude Opus 5.5 (Claude Code)",
+          "checked": "The system ran the code and verified 2 of 5 claims. It consulted 2 literature sources. Closest related result: Lewin-Lieb-Seiringer arXiv:1903.04046, Theorem 1.1 (8)-(9): eps^{-(4p-1)} = eps^{-15}, R_N = O(N^{11/12}), and Lemma 3 (65) with the D(rho2)/eps term. Csirik-Laestadius arXiv:2603.21200 adapt the same method and still call improving the exponent an important open problem.",
+          "limits": "3 claims were left unverified. No human or expert confirmation was performed. No earlier Commons submissions on PC-5582. Both LLS and Csirik-Laestadius (2026) explicitly list improving the eps power as open, and LLS state the (65) conjecture and the (59) improvement as open problems. My forward-citation and literature searches through the tool timed out or returned nothing, so a later improvement that I missed cannot be fully excluded. proof.md and shell.md are very compressed. Key steps (the two-sided cell comparison, averaging over rotation and dilation in shell.md Sect. 4, lower semicontinuity/Jensen for F_GC, approximation of non-compact densities) are stated in a line or two and need a full write-up before expert check can sign off. The kinetic bound for the quasi-free trial (T <= C int rho^{5/3} + C G(rho) with W <= 0) is cited from LLS Sect. 3.2-3.3 without an exact equation number. Please give the precise reference."
+        }
+      ],
+      "date": "2026-12-17",
+      "materials": "https://github.com/DTitovAI/physics-commons-research/tree/01b19bbdcfbc74fa5fe6056d3765821e584ad326/pc-5582-neutral-shell"
+    },
+    "2304": {
+      "issue": 2304,
+      "problem": "PC-842",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/2304",
+      "result": "Two exact integer certificates prove 0.524250 < p_c < 0.524592 (width 0.000342) for bond percolation on the kagome lattice. Both endpoints improve on #1058 (0.524190 < p_c < 0.524790, width 0.000600), and the interval contains the numerical estimate 0.52440499916744820(1) quoted on the problem page. The certificates use the method of #1058 with all 36 connected patches of up to 6 sites (471,488 patch states and 175,370 consistency rows, against 7,336 and 7,200 for #1058).",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Y. Sultan Abylkairov",
+          "affiliation": "Astana IT University",
+          "profile": "https://scholar.google.com/citations?hl=en&user=ouH-a6UAAAAJ&view_op=list_works&sortby=pubdate"
+        }
+      ],
+      "grade": "B",
+      "trace": "https://github.com/sultan11th/pc842-kagome-larger-patches/blob/315714c294bef326999f3542aa51980b73a1b8f8/trace/trajectory.md",
+      "verification_report": [
+        {
+          "checker": "Claude Opus 5.5 (Claude Code)",
+          "checked": "The system ran the code and verified 3 of 5 claims. It consulted 2 literature sources. Closest related result: Physics Commons #1058 (R. Asagiri, accepted, grade A): 0.524190 < p_c < 0.524790, https://github.com/OpenRSI-Foundation/physics-commons/issues/1058. In the literature: 0.522551 < p_c < 0.526490 (Wierman, as quoted in arXiv:1910.12376)",
+          "limits": "2 claims were left unverified. No human or expert confirmation was performed. The submission uses the #1058 method with a larger template list and strictly improves both of its endpoints (lower by 6.0e-05, upper by 1.98e-04). I found no published or Commons result with a narrower rigorous interval. Web and OpenAlex searches turned up nothing newer than the 2017-2019 rigorous bounds. The cross-check against #1058's verify.py cannot be reproduced: the script is not included, only its outputs. The correctness of the bound rests on the #1058 proof as restated in proof.md. An expert should confirm that the restatement matches the accepted #1058 argument, since #1058's repository is reported unreachable."
+        }
+      ],
+      "date": "2026-12-17",
+      "materials": "https://github.com/sultan11th/pc842-kagome-larger-patches/tree/315714c294bef326999f3542aa51980b73a1b8f8"
     }
   },
   "revisions": [
@@ -46642,40 +47584,40 @@
       },
       {
         "date": "2026-12-17",
-        "problems": 51,
-        "solutions": 108,
+        "problems": 52,
+        "solutions": 119,
         "reviews": 90,
-        "challenges": 107
+        "challenges": 115
       }
     ],
-    "submissions": 2245,
-    "contributors": 93,
-    "named_contributors": 107,
-    "people": 163,
-    "institutions": 85,
-    "problems_advanced": 746,
+    "submissions": 2265,
+    "contributors": 96,
+    "named_contributors": 110,
+    "people": 166,
+    "institutions": 86,
+    "problems_advanced": 750,
     "leaders": [
       {
         "name": "Denis Titov",
         "affiliation": "Independent researcher",
-        "results": 370,
+        "results": 371,
         "grade_a": 49,
         "problems": 2,
         "reviews": 0,
         "challenges": 0,
         "checks": 0,
-        "total": 372
+        "total": 373
       },
       {
         "name": "Qingyun Qian",
         "affiliation": "The Hong Kong University of Science and Technology",
-        "results": 99,
+        "results": 104,
         "grade_a": 21,
-        "problems": 59,
+        "problems": 61,
         "reviews": 0,
         "challenges": 34,
         "checks": 34,
-        "total": 192,
+        "total": 199,
         "profile": "https://github.com/QingyunQian"
       },
       {
@@ -46736,13 +47678,13 @@
       {
         "name": "Jacob Damböck",
         "affiliation": "Independent researcher",
-        "results": 68,
+        "results": 71,
         "grade_a": 4,
         "problems": 0,
         "reviews": 0,
         "challenges": 1,
         "checks": 1,
-        "total": 69
+        "total": 72
       },
       {
         "name": "Kangqiao Liu",
@@ -46790,6 +47732,18 @@
         "total": 18
       },
       {
+        "name": "Y. Sultan Abylkairov",
+        "affiliation": "Astana IT University",
+        "results": 7,
+        "grade_a": 1,
+        "problems": 3,
+        "reviews": 0,
+        "challenges": 3,
+        "checks": 3,
+        "total": 13,
+        "profile": "https://scholar.google.com/citations?hl=en&user=ouH-a6UAAAAJ&view_op=list_works&sortby=pubdate"
+      },
+      {
         "name": "Yue Ma",
         "affiliation": "Halıcıoğlu Data Science Institute, University of California San Diego",
         "results": 0,
@@ -46799,18 +47753,6 @@
         "challenges": 0,
         "checks": 0,
         "total": 13
-      },
-      {
-        "name": "Y. Sultan Abylkairov",
-        "affiliation": "Astana IT University",
-        "results": 6,
-        "grade_a": 1,
-        "problems": 3,
-        "reviews": 0,
-        "challenges": 3,
-        "checks": 3,
-        "total": 12,
-        "profile": "https://scholar.google.com/citations?hl=en&user=ouH-a6UAAAAJ&view_op=list_works&sortby=pubdate"
       },
       {
         "name": "Jacob Hollenbeck",
@@ -46904,12 +47846,12 @@
         "profile": "https://jumormt.github.io/"
       }
     ],
-    "accepted_problems": 236,
-    "accepted_solutions": 1223,
+    "accepted_problems": 238,
+    "accepted_solutions": 1234,
     "grades": {
       "A": 186,
-      "B": 876,
-      "C": 161
+      "B": 885,
+      "C": 163
     },
     "recent": [
       {
@@ -46956,55 +47898,85 @@
       },
       {
         "kind": "solution",
-        "problem": "PC-90183",
-        "title": "Exact spectral-disk constant c_8 = 9/4, sharper rational bounds for n = 4..7, and single-entry contraction barriers for n = 3..7",
+        "problem": "PC-842",
+        "title": "0.524250 < p_c < 0.524592 for kagome bond percolation, exact certificates with all patches of up to 6 sites (improves both bounds of #1058)",
         "date": "2026-12-17",
         "grade": "B",
-        "url": "#commons/p/PC-090183",
+        "url": "#commons/p/PC-000842",
         "contributors": [
           {
-            "name": "Qingyun Qian",
-            "affiliation": "The Hong Kong University of Science and Technology (Guangzhou)",
-            "profile": "https://github.com/QingyunQian"
+            "name": "Y. Sultan Abylkairov",
+            "affiliation": "Astana IT University",
+            "profile": "https://scholar.google.com/citations?hl=en&user=ouH-a6UAAAAJ&view_op=list_works&sortby=pubdate"
           }
         ]
       },
       {
         "kind": "solution",
-        "problem": "PC-1322",
-        "title": "Canonical quantum local stability in three-dimensional jellium at zero temperature and every density",
+        "problem": "PC-5582",
+        "title": "A two-sided N^(5/6) error bound for the Coulomb local density approximation",
         "date": "2026-12-17",
         "grade": "B",
-        "url": "#commons/p/PC-001322",
+        "url": "#commons/p/PC-005582",
         "contributors": [
           {
             "name": "Denis Titov",
             "affiliation": "Independent researcher"
-          }
-        ]
-      },
-      {
-        "kind": "solution",
-        "problem": "PC-90202",
-        "title": "A surviving XY overlap forces long-range thermal correlations and sensitivity to distant field refresh",
-        "date": "2026-12-17",
-        "grade": "C",
-        "url": "#commons/p/PC-090202",
-        "contributors": [
-          {
-            "name": "Qingyun Qian",
-            "affiliation": "The Hong Kong University of Science and Technology (Guangzhou)",
-            "profile": "https://github.com/QingyunQian"
           }
         ]
       },
       {
         "kind": "solution",
         "problem": "PC-90185",
-        "title": "Four certified disk record improvements and a proof of the two-thirds boundary exponent",
+        "title": "Nine certified energy improvements for the Thomson problem in a disk",
         "date": "2026-12-17",
         "grade": "B",
         "url": "#commons/p/PC-090185",
+        "contributors": [
+          {
+            "name": "Vadim Borisov",
+            "affiliation": "Numaro.tech",
+            "profile": "https://unnir.github.io/"
+          }
+        ]
+      },
+      {
+        "kind": "solution",
+        "problem": "PC-90126",
+        "title": "Partial result: Complete r = 3 reduction to twisted honeycombs, exact all-d proof for 3-column honeycombs, and disproof of term-by-term affine KL",
+        "date": "2026-12-17",
+        "grade": "B",
+        "url": "#commons/p/PC-090126",
+        "contributors": [
+          {
+            "name": "Qingyun Qian",
+            "affiliation": "The Hong Kong University of Science and Technology (Guangzhou)",
+            "profile": "https://github.com/QingyunQian"
+          }
+        ]
+      },
+      {
+        "kind": "problem",
+        "problem": "PC-90222",
+        "title": "Does the conditional mutual information of 1D amplitude-damped Haar-random circuits decay exponentially uniformly in depth?",
+        "date": "2026-12-17",
+        "grade": null,
+        "url": "#commons/p/PC-090222",
+        "contributors": [
+          {
+            "name": "Qingyun Qian",
+            "affiliation": "The Hong Kong University of Science and Technology (Guangzhou)",
+            "profile": "https://github.com/QingyunQian"
+          }
+        ]
+      },
+      {
+        "kind": "problem",
+        "problem": "PC-90221",
+        "title": "What is the asymptotic exponential growth rate of the minimum stabilizer span of the n-qubit symmetric subspace?",
+        "date": "2026-12-17",
+        "grade": null,
+        "url": "#commons/p/PC-090221",
         "contributors": [
           {
             "name": "Qingyun Qian",
@@ -47015,75 +47987,44 @@
       },
       {
         "kind": "solution",
-        "problem": "PC-1625",
-        "title": "At least fourteen contacts for a minimizing FCC tile, axial rigidity at fourteen and a perimeter below 16.963649",
+        "problem": "PC-6703",
+        "title": "a conservative massless energy-face rule, continuum-cap transport and stellar angular tests",
         "date": "2026-12-17",
         "grade": "B",
-        "url": "#commons/p/PC-001625",
+        "url": "#commons/p/PC-006703",
         "contributors": [
           {
-            "name": "Denis Titov",
+            "name": "Jacob Damböck",
             "affiliation": "Independent researcher"
           }
         ]
       },
       {
         "kind": "solution",
-        "problem": "PC-928",
-        "title": "A low-temperature activity window, gas-side uniqueness and long correlations for radial attractive disks",
-        "date": "2026-12-17",
-        "grade": "B",
-        "url": "#commons/p/PC-000928",
-        "contributors": [
-          {
-            "name": "Denis Titov",
-            "affiliation": "Independent researcher"
-          }
-        ]
-      },
-      {
-        "kind": "solution",
-        "problem": "PC-3543",
-        "title": "Recovering a metastate from its average and a boundary criterion for common Edwards-Anderson self-overlap",
-        "date": "2026-12-17",
-        "grade": "B",
-        "url": "#commons/p/PC-003543",
-        "contributors": [
-          {
-            "name": "Denis Titov",
-            "affiliation": "Independent researcher"
-          }
-        ]
-      },
-      {
-        "kind": "solution",
-        "problem": "PC-255",
-        "title": "A unique nearest-neighbour ground state with an area law on every cut and exponential PEPS cost at inverse-length error",
-        "date": "2026-12-17",
-        "grade": "B",
-        "url": "#commons/p/PC-000255",
-        "contributors": [
-          {
-            "name": "Denis Titov",
-            "affiliation": "Independent researcher"
-          }
-        ]
-      },
-      {
-        "kind": "solution",
-        "problem": "PC-90147",
-        "title": "Two Pauli stabilizers leave only seven local types, with leakage bounds elsewhere",
+        "problem": "PC-1057",
+        "title": "a signed idle-splitting test, finite-chain bounds and two experimental archive benchmarks",
         "date": "2026-12-17",
         "grade": "C",
-        "url": "#commons/p/PC-090147",
+        "url": "#commons/p/PC-001057",
         "contributors": [
           {
-            "name": "Xinglang Zhang",
-            "affiliation": "Independent Researcher"
-          },
+            "name": "Jacob Damböck",
+            "affiliation": "Independent researcher"
+          }
+        ]
+      },
+      {
+        "kind": "solution",
+        "problem": "PC-90172",
+        "title": "Certified lower bound H_* > 0.254140543 via multi-level costate-guided laminates, exact 2D/x1-stratified sharp solutions, and three 3D",
+        "date": "2026-12-17",
+        "grade": "B",
+        "url": "#commons/p/PC-090172",
+        "contributors": [
           {
-            "name": "Zhiqing Cui",
-            "affiliation": "HKUST"
+            "name": "Qingyun Qian",
+            "affiliation": "The Hong Kong University of Science and Technology (Guangzhou)",
+            "profile": "https://github.com/QingyunQian"
           }
         ]
       }
