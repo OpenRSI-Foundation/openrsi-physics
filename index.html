@@ -1258,7 +1258,7 @@ function typeset() {   // KaTeX auto-render after every route render (only insid
 const paras = src => String(src || "").split(/\n\n+/).map(p => `<p>${md(p)}</p>`).join("");
 
 async function load() {
-  const get = async f => { const r = await fetch(f); if (!r.ok) throw new Error(f + " " + r.status); return r.json(); };
+  const get = async f => { const r = await fetch(f, { cache: "no-cache" }); if (!r.ok) throw new Error(f + " " + r.status); return r.json(); };
   /* 2026-12-01 rv (user): first paint. site/tasks/glance (about 1.1 MB) come first and the homepage renders from them;
      runs.json (1.7 MB) and tokens.json load afterwards (in parallel from the start when the first page needs them).
      go() shows "Loading" and waits for S.runsP on every route except the homepage and the Terms page. */
@@ -2791,7 +2791,7 @@ function commonsCommunityEntries(p) {
 /* End Physics Commons community contributions */
 function cnLoad() {
   if (S.cf !== undefined || S.cfP) return;
-  S.cfP = fetch("data/commons_founding.json").then(r => { if (!r.ok) throw new Error("data/commons_founding.json " + r.status); return r.json(); })
+  S.cfP = fetch("data/commons_founding.json", { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error("data/commons_founding.json " + r.status); return r.json(); })
     .then(j => { S.cf = j; }, e => { console.warn(e); S.cf = null; })
     .then(() => { S.cAll = S.cTree = null; const h = location.hash.slice(1); if (h === "commons" || h.startsWith("commons/") || h.startsWith("task-")) go(); });
 }
@@ -3927,7 +3927,7 @@ function viewSponsors() {
    from data/site.json, so they always match the leaderboard. Routes: #blog, #blog/<slug>. */
 function blogLoad() {
   if (S.blog !== undefined || S.blogP) return;
-  S.blogP = fetch("data/blog/index.json").then(r => { if (!r.ok) throw new Error("data/blog/index.json " + r.status); return r.json(); })
+  S.blogP = fetch("data/blog/index.json", { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error("data/blog/index.json " + r.status); return r.json(); })
     .then(j => { S.blog = j; }, e => { console.warn(e); S.blog = null; })
     .then(() => { const h = location.hash.slice(1); if (h === "blog" || h.startsWith("blog/")) go(); });
 }
