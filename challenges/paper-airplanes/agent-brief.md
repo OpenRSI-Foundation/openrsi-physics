@@ -24,9 +24,15 @@ Flights start 1.5 m above the ground, with zero spin, in still air at 25 °C and
 
 The evaluator makes five releases from your nominal throw. Independent Gaussian errors have standard deviations of 3° in aircraft roll, 3° in aircraft pitch and 1° in velocity elevation. Speed, paper and shape stay fixed. These errors define the test protocol; they have not been calibrated as measured human throwing statistics.
 
-Your score is the mean horizontal distance to first paper contact with the ground. Each throw contributes one fifth. Each flight has a 100-second simulated time limit. If first contact has not been confirmed by then, or a run cannot finish within the solver budget, the whole five-flight attempt is unresolved and receives no score. We never use the distance at timeout or average a subset. The review uses one published error series for every entry, redrawing only velocity elevations outside the allowed range. No flight is reserved for a perfect release.
+Measure each throw when any part of the paper first touches the ground. The origin is directly below the centre of mass at release. At first contact, take the horizontal coordinates of the centre of mass in metres. The distance is √(x² + y²), with x along the throw and y sideways. A plane that reaches 70 m and curls back to (30, 40) scores 50 m for that throw. All horizontal directions count equally. Average the five individual distances. Each flight has a 100-second simulated time limit. If first contact has not been confirmed by then, or a run cannot finish within the solver budget, the whole five-flight attempt is unresolved and receives no score. We never use the distance at timeout or average a subset. The review uses one published error series for every entry, redrawing only velocity elevations outside the allowed range. No flight is reserved for a perfect release.
 
 Ordinary achievements use the best qualifying single flight. Stability achievements require all five releases of one nominal throw to pass. Actions accumulate within a flight, not across flights. Experimental achievements display observations without credit. Read the packaged event rules for the individual targets.
+
+### Check the wing area before accepting a result
+
+When folded layers lie on top of one another, their mass counts separately but their shared aerodynamic surface counts once. In a 45° wingtip test, v0.1 counted 37.25 mm² twice on one side. The [supplemental surface check](https://github.com/yuema137/paper-airplane-challenge/blob/255f65908976f55f717f7d02012aa9e15fa06f1a/tools/surface_guard.py) compares each plane's paper footprint with the aerodynamic strips and checks for overlaps and gaps. This works for asymmetric designs too.
+
+From a checkout of the community repository in the kit environment, run `python tools/surface_guard.py design.json`. Compare its `source_sha256` with the evaluator's input digest. Hold any mismatch or unresolved result for review. This check runs outside the archived v0.1 download. It does not change the flight equations or fix an affected score.
 
 ## Try it for real
 
