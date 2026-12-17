@@ -1214,7 +1214,7 @@ const $app = document.getElementById("app");
     if (typeof go === "function") try { go(); } catch (e) {}   // figures read the theme colours when drawn
   });
 })();
-const EARLY_ROUTE = () => { const h = (location.hash || "#home").slice(1); return h === "home" || h === "" ? "home" : h === "terms" ? "terms" : ""; };   // routes that render without runs.json
+const EARLY_ROUTE = () => { const h = (location.hash || "#home").slice(1); return h === "home" || h === "" ? "home" : h === "terms" ? "terms" : /^commons(\/|$)/.test(h) ? "commons" : ""; };   // routes that render without runs.json
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const fmt1 = x => x == null ? "–" : Number(x).toFixed(1);
 const msCount = x => x == null ? "–" : (Number.isInteger(x) ? String(x) : x.toFixed(1));   // 2026-11-28: run-averaged counts
@@ -1267,9 +1267,9 @@ async function load() {
   const pLater = early ? null : later();
   [S.site, S.tasks, S.glance] = await Promise.all([get("data/site.json"), get("data/tasks.json"), opt("data/glance.json")]);
   S.glance = S.glance || {};
-  S.runsP = (pLater || new Promise(r => setTimeout(r, 0)).then(later)).then(([r, t]) => { S.runs = r; S.tokens = t; });
+  S.runsP = (pLater || new Promise(r => setTimeout(r, 0)).then(later)).then(([r, t]) => { S.runs = r; S.tokens = t; cnSolved(); });
   S.runsP.catch(e => { if (!S.runs && !EARLY_ROUTE()) $app.innerHTML = `<p class="err">Could not load the data files (${esc(e.message)}). The page needs data/runs.json next to it.</p>`; });
-  setTimeout(() => FIG_IDS.forEach(id => loadFig(id)), 0);   // prefetch hand-drawn figures so later pages render them directly
+  if (!EARLY_ROUTE()) setTimeout(() => FIG_IDS.forEach(id => loadFig(id)), 0);   // prefetch hand-drawn figures so later pages render them directly
   const lab = !S.site.public && S.site.label ? S.site.label : "";   // only the private build's data carries a label
   if (lab) document.getElementById("snap").textContent = lab + " · " + S.site.generated.slice(0, 10);   // public build: no date label (release page)
   if (lab) { const fl = document.getElementById("foot-label"); if (fl) fl.textContent = " · " + lab.toLowerCase(); }
@@ -2540,7 +2540,7 @@ const isCommonsTask = t => t.set === "frontier" || !Object.values(t.models).some
 function commonsRows() {
   const E = S.site.discovery.entries;
   return S.tasks.filter(isCommonsTask).map(t => {
-    const ents = Object.values(t.models), runs = ents.flatMap(e => e.runs).map(r => S.runs[r]).filter(Boolean);
+    const ents = Object.values(t.models), runs = ents.flatMap(e => e.runs).map(r => (S.runs || {})[r]).filter(Boolean);
     const solved = runs.some(r => r.milestone === "L4" || (r.points != null && r.points >= 100));
     const de = E.filter(e => e.new && e.tasks.includes(t.id));
     const b = bestOf(t);
@@ -2558,7 +2558,7 @@ function solvedRows(all) {
     .sort((x, y) => (y.status === "solved by AI") - (x.status === "solved by AI") || "ABC".indexOf((x.de[0] || {}).grade || "C") - "ABC".indexOf((y.de[0] || {}).grade || "C") || (x.t.no || 0) - (y.t.no || 0));
 }
 function bestRunOf(t) {
-  const rs = Object.values(t.models).flatMap(e => e.runs).map(r => S.runs[r]).filter(r => r && r.status === "finished");
+  const rs = Object.values(t.models).flatMap(e => e.runs).map(r => (S.runs || {})[r]).filter(r => r && r.status === "finished");
   return rs.sort(runSort)[0];
 }
 function solvedCard({ t, status, de }) {
@@ -2714,39 +2714,36 @@ function solutionReviewCredits(s) {
 }
 function viewNeedsSolutionReview(field) {
   cnLoad();
-  const cf = S.cf;
+  S.cnReviewP = S.cnReviewP || cnGet("review.json").then(j => { S.cnReview = j; }, e => { console.warn(e); S.cnReview = null; })
+    .then(() => { if (location.hash.startsWith("#commons/needs-review")) go(); });
+  const cf = S.cf, list = S.cnReview;
   const back = '<a class="small" href="#commons">← Physics Commons</a>';
   const header = `${back}<h1>Needs review</h1>`;
-  if (!cf) return `<section class="view">${header}<p>${cf === undefined ? "Loading…" : "The problem list is unavailable."}</p></section>`;
-  const vacancies = [], seen = new Set();
-  function add(problem, key, title, href) {
-    for (const solution of problem.community_solutions || []) {
-      if (seen.has(solution.url)) continue;
-      seen.add(solution.url);
-      if (!solution.community_reviews?.length) vacancies.push({ solution, field: key, title, href });
-    }
+  if (!cf || !list) return `<section class="view">${header}<p>${cf === undefined || list === undefined ? "Loading…" : "The problem list is unavailable."}</p></section>`;
+  const vacancies = [], seen = new Set(), tasksByNo = new Map(S.tasks.map(t => [t.no, t]));
+  for (const solution of list) {
+    if (seen.has(solution.url)) continue;
+    seen.add(solution.url);
+    const p = cf.byId.get(solution.to), task = /^Problem /.test(solution.to) ? tasksByNo.get(Number(solution.to.slice(8))) : null;
+    vacancies.push(p ? { solution, field: p.field, title: p.title, href: "#commons/p/" + p.id }
+      : solution.to ? { solution, field: cf.bench_map[task?.id]?.[0] || "other", title: task?.short || task?.title || solution.to, href: task ? "#task-" + task.id : "#commons" }
+      : { solution, field: "other", title: solution.problem, href: solution.url });
   }
-  cf.problems.forEach(p => add(p, p.field, p.title, "#commons/p/" + p.id));
-  const tasksByNo = new Map(S.tasks.map(t => [t.no, t]));
-  for (const [label, p] of Object.entries(cf.community_own || {})) {
-    const task = tasksByNo.get(Number(label.replace("Problem ", "")));
-    add(p, cf.bench_map[task?.id]?.[0] || "other", task?.short || task?.title || label, task ? "#task-" + task.id : "#commons");
-  }
-  (cf.community_solutions || []).forEach(solution =>
-    add({ community_solutions: [solution] }, "other", solution.problem, solution.url));
   const fields = cf.fields.filter(f => vacancies.some(v => v.field === f.key));
   if (vacancies.some(v => v.field === "other")) fields.push({ key: "other", name: "Other fields" });
   const selected = fields.some(f => f.key === field) ? field : "";
   const rows = vacancies.filter(v => !selected || v.field === selected).sort((a, b) =>
     (b.solution.date || "").localeCompare(a.solution.date || "") || b.solution.issue - a.solution.issue);
+  if (S.cnReviewOf !== selected) { S.cnReviewOf = selected; S.cnReviewN = 60; }
+  const shown = rows.slice(0, S.cnReviewN), rest = rows.length - shown.length;
   return `<section class="view cnd">${header}
     <label>Field <select id="solution-review-field"><option value="">All fields</option>
       ${fields.map(f => `<option value="${esc(f.key)}"${f.key === selected ? " selected" : ""}>${esc(f.name)}</option>`).join("")}</select></label>
-    <div class="ca-grid">${rows.map(({ solution: s, title, href }) => `<article class="scard">
+    <div class="ca-grid">${shown.map(({ solution: s, title, href }) => `<article class="scard">
       <h2 class="sc-t"><a href="${esc(href)}">${esc(title)}</a></h2>
       <p class="small"><a href="${esc(s.url)}">Submission #${esc(s.issue)}</a>${s.date ? ` · <time datetime="${esc(s.date)}">${esc(s.date)}</time>` : ""}</p>
       <div class="cta"><a class="btn" href="${esc(solutionReviewURL(s))}">Review this solution</a></div>
-    </article>`).join("")}</div>${rows.length ? "" : "<p>No solutions need review in this field.</p>"}</section>`;
+    </article>`).join("")}</div>${rest ? `<button type="button" class="cn-more" onclick="S.cnReviewN += 60; keepScroll()">Show ${Math.min(60, rest)} more of ${rest}</button>` : ""}${rows.length ? "" : "<p>No solutions need review in this field.</p>"}</section>`;
 }
 function commonsPartialScope(p) {
   /* 12-14: accepted community results are part of what is settled; later solvers start from them */
@@ -2790,10 +2787,49 @@ function commonsCommunityEntries(p) {
 }
 /* End Physics Commons community contributions */
 function cnLoad() {
+  if (location.hash.startsWith("#task-")) cnOwnLoad();
   if (S.cf !== undefined || S.cfP) return;
-  S.cfP = fetch("data/commons_founding.json", { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error("data/commons_founding.json " + r.status); return r.json(); })
-    .then(j => { S.cf = j; }, e => { console.warn(e); S.cf = null; })
-    .then(() => { S.cAll = S.cTree = null; const h = location.hash.slice(1); if (h === "commons" || h.startsWith("commons/") || h.startsWith("task-")) go(); });
+  S.cfP = cnGet("index.json").then(j => { S.cf = cnExpand(j); if (S.cnOwn) S.cf.community_own = S.cnOwn; }, e => { console.warn(e); S.cf = null; })
+    .then(() => { S.cAll = S.cTree = null; const h = location.hash.slice(1); if (h === "commons" || h.startsWith("commons/") || h.startsWith("task-")) go(); if (S.cf) cnTextLoad(); });
+}
+/* 2026-12-17: the catalogue arrives in parts (commons/intake/split_catalog.py): index.json draws the map and the list,
+   text.json adds the one-line summaries and tags, p/<n>.json holds the full problems, own.json the community entries of
+   our own problems, review.json the solutions without a community review. */
+const cnGet = f => fetch("data/commons/" + f, { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error(f + " " + r.status); return r.json(); });
+function cnExpand(d) {
+  const at = Object.fromEntries(d.cols.map((c, i) => [c, i])), val = (r, c) => r[at[c]] || null, word = (r, c) => r[at[c]] ? d.values[c][r[at[c]] - 1] : null;
+  d.byId = new Map();
+  d.problems = d.rows.map(r => {
+    const no = r[0], p = { no, id: "PC-" + String(no).padStart(6, "0"), title: val(r, "title") || "", summary: val(r, "summary") || "", tags: [],
+      field: word(r, "field"), sub: word(r, "sub"), status: word(r, "status"), community_status: word(r, "community_status"), year: val(r, "year"), tier: word(r, "tier"),
+      verification: word(r, "verification"), checker_status: word(r, "checker_status"), status_note: val(r, "status_note"), redirect_to: val(r, "redirect_to"),
+      relations: val(r, "relations") || undefined, n: val(r, "n_solutions") || 0 };
+    d.byId.set(p.id, p); return p;
+  });
+  d.community_own = d.own; delete d.rows; delete d.own; return d;
+}
+function cnTextLoad() {
+  return S.cnTextP = S.cnTextP || cnGet("text.json").then(j => {
+    S.cf.problems.forEach(p => { const x = j[p.no]; if (x) { p.summary = p.summary || x[0]; if (!p.full) p.tags = x[1]; } });
+    S.cAll = S.cTree = null;
+    if (document.getElementById("cn-list") && S.cnRowsF) { const n = S.cnN; cnList(0); if (n > S.cnN) { const a = S.cnN; S.cnN = n; cnList(a); } }
+  }).catch(e => { S.cnTextP = null; console.warn(e); });
+}
+function cnOwnLoad() {
+  S.cnOwnP = S.cnOwnP || cnGet("own.json").then(j => { S.cnOwn = j; if (S.cf) S.cf.community_own = j; if (location.hash.startsWith("#task-")) keepScroll(); })
+    .catch(e => { S.cnOwnP = null; console.warn(e); });
+}
+function cnFull(p) {   // true when the full problem is here; otherwise load its file and draw the page again
+  if (p.full) return true;
+  const n = Math.floor(p.no / S.cf.shard), L = S.cnShard = S.cnShard || {};
+  L[n] = L[n] || cnGet(`p/${n}.json`).then(j => { Object.entries(j).forEach(([id, x]) => { const q = S.cf.byId.get(id); if (q) Object.assign(q, x, { full: true }); }); })
+    .catch(e => { delete L[n]; console.warn(e); p.failed = true; })
+    .then(() => { if (location.hash.startsWith("#commons/p/")) go(); });
+  return false;
+}
+function cnSolved() {   // the run line of the "How they were solved" cards needs runs.json, which arrives after the page
+  const el = document.getElementById("cn-solved"); if (!el) return;
+  el.innerHTML = solvedRows(commonsRows()).map(solvedCard).join(""); typeset(); if (location.hash.startsWith("#solved")) document.getElementById("solved").scrollIntoView();
 }
 function cnRows() {
   if (S.cAll) return S.cAll;
@@ -2997,7 +3033,7 @@ function cnFiltered() {
   const rows = cnRows().filter(r => (!sel.f || r.field === sel.f) && (!sel.s || r.sub === sel.s) && (!F.st || r.st === F.st) && (!F.k || (F.k === "c" ? r.kind === "b" || r.ver === "checker" || r.ver === "lean" : r.kind === F.k))
     && qs.every(w => r.q.includes(w.replace(/^pc-0*/, "pc-"))));
   const rk = r => r.tier in TR ? TR[r.tier] : r.kind === "b" ? 2 : 3;
-  const nc = r => (r.p?.community_solutions || S.cf?.community_own?.[`Problem ${r.num}`]?.community_solutions || []).length;   /* 12-12 */
+  const nc = r => r.p ? r.p.n : S.cf?.community_own?.[`Problem ${r.num}`]?.n ?? (S.cf?.community_own?.[`Problem ${r.num}`]?.community_solutions || []).length;   /* 12-12 */
   if (F.so === "act") return rows.sort((a, b) => nc(b) - nc(a) || rk(a) - rk(b) || a.no - b.no);
   if (F.so === "new") return rows.sort((a, b) => (nc(a) > 0) - (nc(b) > 0) || rk(a) - rk(b) || a.no - b.no);
   return rows.sort(F.so === "no" ? (a, b) => a.no - b.no : F.so === "old" ? (a, b) => (a.year || 9999) - (b.year || 9999) || a.no - b.no : (a, b) => rk(a) - rk(b) || a.no - b.no);
@@ -3200,7 +3236,7 @@ function viewCommons() {
     <div class="home-sec" id="solved">
       <div class="lb-head"><h2>How they were solved</h2><span class="small muted">${SV.length} problems solved or partly solved by our agents</span></div>
       <p class="small muted" style="margin:0">Problems our own agents solved or partly solved, with the run and how far it has been checked.</p>
-      <div class="solved">${SV.map(solvedCard).join("")}</div>
+      <div class="solved" id="cn-solved">${SV.map(solvedCard).join("")}</div>
     </div>
     <details class="cn-info small"><summary>Badges, AI trajectories and challenges</summary><ul>
       <li><b>AI-checked</b>: two independent AI checks found no serious issue. <b>Checker-accepted</b>: the problem's checking program accepted it. <b>Machine-verified</b>: Lean or an exact verifier checked it. <b>Expert-reviewed</b>: an expert confirmed it.</li>
@@ -3231,8 +3267,10 @@ function viewCommonsProblem(id) {
   const back = `<a class="small" href="#commons">← Physics Commons</a>`;
   if (S.cf === undefined) return `<section class="view">${back}<p class="muted">Loading…</p></section>`;
   const m = /^PC-0*(\d+)$/i.exec(String(id).trim()); if (m) id = "PC-" + m[1].padStart(6, "0");   // accept PC-254 and PC-000254
-  const cf = S.cf || { problems: [], redirects: {} }, rid = (cf.redirects || {})[id] || id, p = cf.problems.find(x => x.id === rid);
+  const cf = S.cf || { problems: [], redirects: {} }, rid = (cf.redirects || {})[id] || id, p = cf.byId?.get(rid);
   if (!p) return `<section class="view">${back}<p class="muted">No problem ${esc(id)} in the Physics Commons.</p></section>`;
+  if (!p.full && p.failed) { p.failed = false; return `<section class="view">${back}<h1>${mx(p.title)}</h1><p class="muted">This problem could not be loaded. Reload the page to try again.</p></section>`; }
+  if (!cnFull(p)) return `<section class="view ddetail cnd"><div>${back}<h1 style="margin-top:8px"><span class="did">PC-${p.no}</span> ${mx(p.title)}</h1></div><p class="muted">Loading…</p></section>`;
   const T = cnTree(), f = T.FK[p.field], s = f && f.subs.find(x => x.slug === p.sub), r = cnRows().find(x => x.id === p.id);
   const ev = CN_EV[p.evidence] || ["", ""], yrs = p.year ? discYear() - p.year : null;
   const grandChallenge = GC?.entries[p.id];
@@ -4202,7 +4240,7 @@ window.addEventListener("hashchange", go);
 window.addEventListener("hashchange", () => { try { const sc = window._statcounter; if (sc && typeof sc.record_pageview === "function") sc.record_pageview(); } catch (e) {} });
 window.addEventListener("load", typeset);   // KaTeX scripts are deferred: typeset again once they are in
 // first paint: hero, three cards and logo rows before any data file arrives (homepage only)
-if (EARLY_ROUTE() && EARLY_ROUTE() !== "terms") { try { $app.innerHTML = `<section class="view home hp">${homeTop(null)}</section>`; } catch (e) { console.warn(e); } }
+if (EARLY_ROUTE() === "home") { try { $app.innerHTML = `<section class="view home hp">${homeTop(null)}</section>`; } catch (e) { console.warn(e); } }
 load().then(go).catch(e => { $app.innerHTML = `<p class="err">Could not load the data files (${esc(e.message)}). The page needs data/site.json, data/tasks.json and data/runs.json next to it.</p>`; });
 })();
 </script>
