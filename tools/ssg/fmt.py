@@ -105,4 +105,4 @@ def plain(s, limit=None):
 
 def no_em_dash(html):
     """Public text has no em dash (site policy); written as a comma, as feedback.clean_public does."""
-    return re.sub(r"\s*—\s*", ", ", html)
+    return re.sub("\\s*\u2014\\s*", ", ", html)

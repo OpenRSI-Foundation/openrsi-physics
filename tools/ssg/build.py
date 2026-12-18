@@ -34,7 +34,8 @@ from fmt import enc, esc, fmt1, md, mx, no_em_dash, paras, plain  # noqa: E402
 SITE_URL = "https://openrsi.foundation/openrsi-physics/"   # the one public base URL (canonical, sitemap, Open Graph)
 HERE = Path(__file__).resolve().parent
 KINDS = ("discoveries", "blog", "tasks", "commons")
-SITEMAP_MAX = 45000                                            # URLs per sitemap file (protocol limit 50,000)
+SITEMAP_MAX = 45000
+FIELD_PAGE = 200            # problems per field directory page (about 60-90 KB a page)                                            # URLs per sitemap file (protocol limit 50,000)
 ROUTER_START, ROUTER_END = "<!--SSG-ROUTER-->", "<!--/SSG-ROUTER-->"
 DOI_COMMONS = "https://doi.org/10.5281/zenodo.25305117"
 COMMONS_NEW = "https://github.com/OpenRSI-Foundation/physics-commons/issues/new?template="
@@ -163,7 +164,8 @@ class Data:
         self.rows = {}
         for r in ix["rows"]:
             p = {"no": r[0], "id": pc_id(r[0]), "title": val(r, "title") or "", "field": word(r, "field"), "sub": word(r, "sub"),
-                 "status": word(r, "status"), "community_status": word(r, "community_status"), "relations": val(r, "relations")}
+                 "status": word(r, "status"), "community_status": word(r, "community_status"), "relations": val(r, "relations"),
+                 "year": val(r, "year"), "tier": word(r, "tier"), "summary": val(r, "summary")}
             self.rows[p["id"]] = p
         self.cdir = cdir
         self.shards = {}
@@ -175,6 +177,18 @@ class Data:
         for p in self.rows.values():
             for rel in p["relations"] or []:
                 self.reverse.setdefault(rel["id"], []).append((p["id"], rel["type"]))
+
+    def directory(self):
+        """Field directory pages: field key -> list of pages, each a list of (subfield slug or None, [problem ids]).
+        Problems are ordered by the field's subfield order, then by number; FIELD_PAGE ids per page."""
+        out = {}
+        for f in self.cf["fields"]:
+            order = {x["slug"]: i for i, x in enumerate(f.get("subs") or [])}
+            ids = sorted((i for i in self.commons_ids if self.rows[i]["field"] == f["key"]),
+                         key=lambda i: (order.get(self.rows[i]["sub"], len(order)), int(i[3:])))
+            if ids:
+                out[f["key"]] = [ids[k:k + FIELD_PAGE] for k in range(0, len(ids), FIELD_PAGE)]
+        return out
 
     def problem(self, pid):
         n = int(pid[3:]) // self.cf["shard"]
@@ -230,6 +244,16 @@ class Renderer:
             self.static["commons"] = "commons/"
             for pid in D.commons_ids:
                 self.static["commons/p/" + pid] = f"commons/p/{pid}/"
+            self.dirs = D.directory()
+            for fk, pages in self.dirs.items():
+                self.static["commons/f/" + fk] = f"commons/fields/{fk}/"
+                for n, ids in enumerate(pages, 1):         # a subfield link goes to the page where the subfield starts
+                    for sub in dict.fromkeys(D.rows[i]["sub"] for i in ids):
+                        self.static.setdefault(f"commons/f/{fk}/s/{sub}", self.dir_path(fk, n) + f"#s-{sub}")
+
+    @staticmethod
+    def dir_path(fk, n):
+        return f"commons/fields/{fk}/" + (f"{n}/" if n > 1 else "")
 
     # ---- links ----
     def link(self, route):
@@ -488,24 +512,25 @@ class Renderer:
         """A crawlable entry to Physics Commons: its purpose, counts, fields, grand challenges and the problems with their own page."""
         D = self.d
         n = D.cf["count"]
-        fields = "".join(f'<li><a href="{self.link("commons/f/" + f["key"])}">{esc(f["name"])}</a></li>' for f in D.cf["fields"])
+        cnt = {fk: sum(len(x) for x in pg) for fk, pg in self.dirs.items()}
+        fields = "".join(f'<li><a href="{self.link("commons/f/" + f["key"])}">{esc(f["name"])}</a>{opt(cnt.get(f["key"]), " " + span("small muted", str(cnt.get(f["key"]))))}</li>'
+                         for f in D.cf["fields"])
         gc = ""
         if D.gc:
             gc = "".join(f'<section class="gc-group"><h3>{esc(g["title"])}</h3><ul>' + "".join(
                 f'<li><a href="{self.link("commons/p/" + k)}">{esc(gc_label(k))}</a> {esc(D.gc["entries"][k]["title"])}</li>' for k in g["ids"]) + "</ul></section>"
                 for g in D.gc["groups"])
             gc = f'<div class="home-sec"><div class="lb-head"><h2>Grand challenges</h2></div>{gc}<p><a href="{self.link("commons/grand-challenges")}">Research trees of the grand challenges</a></p></div>'
-        # every problem page is in the sitemap; the landing lists the sample, or with the full catalogue its landmarks and grand
-        # challenges (field and subfield catalogue pages with pagination are phase 2)
-        listed = D.commons_ids if len(D.commons_ids) <= 300 else [i for i in D.commons_ids if D.problem(i).get("tier") in ("landmark", "grand_challenge")][:300]
+        # the field directory pages list every problem page; a small sample build also lists its pages here
+        listed = D.commons_ids if len(D.commons_ids) <= 100 else []
         items = "".join(f'<li><a href="{self.link("commons/p/" + i)}"><span class="did">PC-{int(i[3:])}</span> {mx(D.rows[i]["title"])}</a></li>' for i in listed)
         body = f"""<section class="view cn-land">
     <div><div class="eyebrow">OpenRSI-Physics · Physics Commons</div><h1 style="margin-top:6px">{n:,} open physics problems. Point your agent at one.</h1>
       <p class="prose">Physics Commons is an open collection of unsolved problems in physics for people and AI agents. Propose or solve a problem listed here. Once independent checks find no serious issue, it is listed with your name. Discoveries belong to the solvers, and contributors become co-authors on our flagship paper.</p></div>
     <div class="cta"><a class="btn" href="{self.app('commons')}">Browse and search all problems</a> <a class="btn" href="{self.link('commons/needs-review')}">Needs review</a></div>
-    <div class="home-sec"><div class="lb-head"><h2>Fields</h2></div><ul class="ssg-cols">{fields}</ul></div>
+    <div class="home-sec"><div class="lb-head"><h2>Fields</h2></div><p class="small muted">Every problem, by field and subfield.</p><ul class="ssg-cols">{fields}</ul></div>
     {gc}
-    <div class="home-sec"><div class="lb-head"><h2>{"Problem pages" if len(listed) == len(D.commons_ids) else "Landmark problems and grand challenges"}</h2></div><ul class="ssg-list" data-verbatim>{items}</ul></div>
+    {opt(items, '<div class="home-sec"><div class="lb-head"><h2>Problem pages</h2></div><ul class="ssg-list" data-verbatim>' + items + "</ul></div>")}
     {self.agent_cards([["Submit a problem", "", "submit a new open problem to Physics Commons", COMMONS_NEW + "submit-problem.yml"], ["Solve a problem", "", "pick and solve a Physics Commons problem", COMMONS_NEW + "submit-solution.yml"]])}
     <p class="small muted">Cite Physics Commons with its DOI, <a href="{DOI_COMMONS}">{DOI_COMMONS[16:]}</a>. For a single problem or result, also give its number, for example "Physics Commons, problem PC-1134", with the link to its page.</p>
   </section>"""
@@ -516,6 +541,69 @@ class Renderer:
                               "license": "https://creativecommons.org/licenses/by/4.0/", "creator": {"@type": "Organization", "name": "OpenRSI Foundation"}}}]
         return dict(title="Physics Commons: open problems in physics | OpenRSI-Physics", description=desc, body=body, jsonld=ld, cur="commons",
                     app=self.app("commons"), og_type="website")
+
+    def status_badge(self, row):
+        """cnStatus: the community status, else the literature status."""
+        st = "partial" if row.get("status") == "partially_resolved" else (row["status"] if row.get("status") in CN_ST else "open")
+        return f'<span class="cst {CN_ST[st][1]}">{esc(row.get("community_status") or CN_ST[st][0])}</span>'
+
+    def commons_field(self, fk, n):
+        """A field directory page: the problems of one field (page n of the field), grouped by subfield, each linked to its page."""
+        D = self.d
+        f = D.fields[fk]
+        pages = self.dirs[fk]
+        total = sum(len(x) for x in pages)
+        subs = {x["slug"]: x["name"] for x in f.get("subs") or []}
+        html, cur = "", object()
+        for i in pages[n - 1]:
+            r = D.rows[i]
+            if r["sub"] != cur:
+                if html:
+                    html += "</ul>"
+                cur = r["sub"]
+                html += f'<h2 class="dh2" id="s-{esc(cur)}">{esc(subs.get(cur) or "Other")}</h2><ul class="ssg-dir" data-verbatim>'
+            meta = ("open since " + str(r["year"])) if r.get("year") else ""
+            html += (f'<li><a href="{self.link("commons/p/" + i)}"><span class="did">PC-{int(i[3:])}</span> {mx(r["title"])}</a> {self.status_badge(r)}'
+                     + opt(meta, " " + span("small muted", esc(meta))) + opt(r.get("summary"), "<br>" + span("small muted", mx(r.get("summary")))) + "</li>")
+        html += "</ul>"
+        first = (n - 1) * FIELD_PAGE + 1
+
+        def pl(k):
+            return self.root + self.dir_path(fk, k)
+        nav = ""
+        if len(pages) > 1:
+            nav = ('<nav class="ssg-pages" aria-label="Pages">' + " ".join(
+                (f'<b aria-current="page">{k}</b>' if k == n else A(pl(k), str(k))) for k in range(1, len(pages) + 1))
+                + (" " + A(pl(n + 1), "Next page") if n < len(pages) else "") + "</nav>")
+        subnav = ""
+        if n == 1 and len(subs) > 1:
+            subnav = ('<p class="small">' + " · ".join(A(self.link(f"commons/f/{fk}/s/{sl}"), esc(nm)) for sl, nm in subs.items()
+                                                       if f"commons/f/{fk}/s/{sl}" in self.static) + "</p>")
+        rng = (f"problems {first:,} to {first + len(pages[n - 1]) - 1:,} of {total:,}, page {n} of {len(pages)}" if len(pages) > 1
+               else f"{total:,} problems")
+        body = f"""<section class="view">
+    <div><a class="small" href="{self.link('commons')}">← Physics Commons</a>
+      <h1 style="margin-top:8px">{esc(f["name"])}</h1>
+      <p class="muted">Open problems in this field on Physics Commons: {rng}. Each links to its page with the statement, sources and community results.</p></div>
+    {subnav}{nav}
+    {html}
+    {nav}
+  </section>"""
+        rel = self.dir_path(fk, n)
+        url = SITE_URL + rel
+        name = f["name"] + (f", page {n}" if n > 1 else "")
+        desc = plain(f"{total:,} open problems in {f['name']} on Physics Commons, by subfield, with their literature status and community results"
+                     + (f" (page {n} of {len(pages)})" if len(pages) > 1 else "") + ".", 158)
+        head = ""
+        if n > 1:
+            head += f'<link rel="prev" href="{SITE_URL + self.dir_path(fk, n - 1)}">'
+        if n < len(pages):
+            head += f'<link rel="next" href="{SITE_URL + self.dir_path(fk, n + 1)}">'
+        ld = [{"@context": "https://schema.org", "@type": "CollectionPage", "url": url, "name": f"{name} | Physics Commons", "description": desc,
+               "isPartOf": {"@type": "Dataset", "name": "Physics Commons", "url": SITE_URL + "commons/", "identifier": DOI_COMMONS}},
+              self.breadcrumbs([("OpenRSI-Physics", SITE_URL), ("Physics Commons", SITE_URL + "commons/"), (name, url)])]
+        return dict(title=f"{name}: open problems | Physics Commons", description=desc, body=body, jsonld=ld, cur="commons",
+                    app=self.app("commons/f/" + fk), og_type="website", extra_head=head)
 
     # ---- Discoveries: viewDiscDetail, viewDiscovery ----
     def vs_badge(self, st, note=None):
@@ -807,6 +895,28 @@ class Renderer:
                 + f'<div class="scroll"><table class="rctab"><thead><tr><th>Reviewer</th><th>Request</th><th>Action</th><th>What changed</th></tr></thead><tbody>{rows}</tbody></table></div>'
                 '<p class="small muted" style="margin:8px 0 0">Changes to the record line or the checker are applied by re-scoring the existing runs; no agent run is repeated.</p></div></div>')
 
+    def results_table(self, t):
+        """viewTask: "Results by model" panel and trial runs (data/tasks.json models: best level, mean score over runs, run list)."""
+        D = self.d
+        def ms_chip(m, fill=False):
+            return f'<span class="ms ms-{esc(m)}{" fill" if fill else ""}">{esc(m)}</span>' if m else ""
+        rows = ""
+        for m in D.site.get("models") or []:
+            e = (t.get("models") or {}).get(m["key"])
+            if not e:
+                continue
+            best = (ms_chip(e["best_milestone"], True) + (' <span class="muted small" title="This run counts toward the separate reproduction total">reproduces known result</span>' if e.get("best_repro") else "")
+                    if e.get("best_milestone") else ms_chip("running"))
+            rows += (f'<tr><td class="mname"><a href="{self.link("model-" + m["key"])}">{esc(m["name"])}</a></td><td>{best}</td>'
+                     f'<td class="r num">{"–" if e.get("mean_points") is None else fmt1(e["mean_points"])}</td>'
+                     f'<td class="r num">{e.get("n")}</td><td><div class="chips">{"".join(self.run_chip(r) for r in e.get("runs") or [])}</div></td></tr>')
+        pilots = [rid for rid, r in D.runs.items() if r.get("pilot") and r.get("task") == t["id"]]
+        mark = "▸ marks runs with a log in the gated dataset" if D.site.get("trajectory_repo") else "▸ marks runs whose full step-by-step log is on this site"
+        return (f'<div class="panel"><div class="panel-h"><h2>Results by model</h2><span class="small muted">{mark}</span></div>'
+                f'<div class="scroll"><table><thead><tr><th>Model</th><th>Best level</th><th class="r">Average score</th><th class="r">Runs</th><th>Run list</th></tr></thead>'
+                f'<tbody>{rows or "<tr><td colspan=" + chr(34) + "5" + chr(34) + " class=" + chr(34) + "muted" + chr(34) + ">No runs yet.</td></tr>"}</tbody></table></div></div>'
+                + (f'<div class="panel"><div class="panel-h"><h3>Trial runs outside the leaderboard, mentioned under Discoveries</h3></div><div class="panel-b chips">{"".join(self.run_chip(r) for r in pilots)}</div></div>' if pilots else ""))
+
     def task(self, tid):
         D, t = self.d, self.d.task[tid]
         own = D.own.get(f"Problem {t['no']}") if t.get("no") else None
@@ -863,7 +973,7 @@ class Renderer:
     {self.review_changes(t)}
     {self.source_audit(t)}
     {self.checker_update(t)}
-    <p class="note">The results of every model on this problem, with the run logs, are in the <a href="{self.app('task-' + t['id'])}">interactive problem page</a> and on the <a href="{self.link('leaderboard')}">leaderboard</a>.</p>
+    {self.results_table(t)}
     <p class="small muted" data-benchmark-canary>{esc(D.site.get('canary'))}</p>
   </section>"""
             section, sec_url = "OpenPhysics-Bench problems", SITE_URL + "tasks/"
@@ -1029,7 +1139,7 @@ def old_lastmods(site):
     return out
 
 
-def build(site_dir, out_dir=None, only=None, commons="sample", today=None, router=True, quiet=False):
+def build(site_dir, out_dir=None, only=None, commons="all", today=None, router=True, quiet=False):
     """Write the static pages. out_dir defaults to site_dir (in place). Returns a stats dict."""
     t0 = time.time()
     site = Path(site_dir)
@@ -1042,10 +1152,14 @@ def build(site_dir, out_dir=None, only=None, commons="sample", today=None, route
     js = (HERE / "templates/ssg.js").read_text()
     css = "/* Taken from the <style> block of index.html by tools/ssg/build.py; edit index.html, not this file. */\n" + D.css.strip() + \
         "\n.ssg-app{margin-top:28px}.ssg-list{padding-left:1.2em;display:grid;gap:4px}.ssg-cols{columns:3 14em;padding-left:1.2em}" \
+        "\n.ssg-dir{padding-left:1.2em;display:grid;gap:8px}.ssg-dir .did{font-weight:600;margin-right:4px}.ssg-pages{margin:12px 0;display:flex;gap:10px;flex-wrap:wrap}" \
         "\n.ssg-list .did{font-weight:600;margin-right:4px}\n"
     stats = {"written": 0, "unchanged": 0, "pages": 0, "bytes": 0, "by_kind": {}}
 
+    made = set()
+
     def put(rel, text):
+        made.add(rel)
         p = out / rel
         b = text.encode()
         if p.exists() and p.read_bytes() == b:
@@ -1112,6 +1226,9 @@ def build(site_dir, out_dir=None, only=None, commons="sample", today=None, route
     if "commons" in kinds:
         t1 = time.time()
         emit("commons/", "commons", "main", R.commons_landing)
+        for fk, pages in R.dirs.items():
+            for n in range(1, len(pages) + 1):
+                emit(R.dir_path(fk, n), "commons", "commons", lambda fk=fk, n=n: R.commons_field(fk, n))
         for pid in D.commons_ids:
             emit(f"commons/p/{pid}/", "commons", "commons", lambda pid=pid: R.commons_problem(pid))
         # retired ids (data/commons/index.json "redirects") whose target has a page: a small page that forwards to it
@@ -1128,6 +1245,25 @@ def build(site_dir, out_dir=None, only=None, commons="sample", today=None, route
                 put(rel + "index.html", html)
                 stats["redirect_pages"] = stats.get("redirect_pages", 0) + 1
         t_kind["commons"] = time.time() - t1
+
+    # pages of items that left the data (a problem retired into a redirect, a field renamed): remove them. Only directories
+    # this build owns completely; the Commons ones only with the full catalogue
+    pruned = []
+    roots = [k for k in ("discoveries", "blog", "tasks") if k in kinds]
+    if "commons" in kinds and commons == "all":
+        roots += ["commons"]
+    for k in roots:
+        for f in sorted((out / k).rglob("index.html")) if (out / k).is_dir() else []:
+            rel = f.relative_to(out).as_posix()
+            if rel not in made:
+                f.unlink()
+                pruned.append(rel)
+                d = f.parent
+                while d != out / k and d.is_dir() and not any(d.iterdir()):
+                    d.rmdir()
+                    d = d.parent
+    stats["pruned"] = pruned[:50]
+    stats["n_pruned"] = len(pruned)
 
     # sitemap index + robots.txt + 404
     main_urls = [(SITE_URL, today if not prev.get(SITE_URL) else prev[SITE_URL])]
@@ -1158,8 +1294,11 @@ def build(site_dir, out_dir=None, only=None, commons="sample", today=None, route
     R.root = "/openrsi-physics/"     # 404.html is served for any missing path, so its links are absolute
     put("404.html", no_em_dash(tmpl.substitute(
         title="Page not found | OpenRSI-Physics", description="This page does not exist.", robots="noindex, follow", canonical=SITE_URL,
-        og_type="website", og_title="Page not found", site_url=SITE_URL, extra_head="", root=R.root, css_v=css_v, js_v=js_v,
+        og_type="website", og_title="Page not found", site_url=SITE_URL, root=R.root, css_v=css_v, js_v=js_v,
         jsonld=jdump({"@context": "https://schema.org", "@type": "WebPage", "name": "Page not found"}),
+        extra_head="<script>/* a Commons problem without its own page (not in the catalogue): show the interactive view of it */"
+                   "(function(){var m=/\\/commons\\/p\\/(PC-\\d{1,6})\\/?$/i.exec(location.pathname);"
+                   "if(m)location.replace('/openrsi-physics/?app#commons/p/'+m[1].toUpperCase());})();</script>",
         cur_bench="", cur_discoveries="", cur_commons="", cur_blog="",
         body='<section class="view"><h1>Not found</h1><p>This page does not exist. <a href="/openrsi-physics/">Back to the home page</a>, '
              '<a href="/openrsi-physics/commons/">Physics Commons</a> or <a href="/openrsi-physics/discoveries/">Discoveries</a>.</p></section>',
@@ -1198,7 +1337,8 @@ ROUTER_JS = r"""<script>/* Legacy links (#commons/p/PC-141, #D17, #task-<id>, #b
 def router_table(R, D, kinds):
     t = {"v": 1}
     if "commons" in kinds:
-        t["commons"] = "*" if len(D.commons_ids) == len(D.rows) else list(D.commons_ids)
+        # "*": every catalogue id has a page; an unknown id lands on 404.html, which sends it back to the interactive view
+        t["commons"] = "*" if set(D.commons_ids) >= set(D.rows) - set(D.redirects) else list(D.commons_ids)
         t["redirects"] = {k: v for k, v in D.redirects.items() if v in D.commons_ids}
     if "tasks" in kinds:
         t["tasks"] = [x["id"] for x in D.tasks]
@@ -1231,7 +1371,7 @@ def main():
     ap.add_argument("site", help="site directory (index.html and data/)")
     ap.add_argument("--out", help="output directory (default: the site directory itself)")
     ap.add_argument("--only", help="comma list of " + ",".join(KINDS))
-    ap.add_argument("--commons", default="sample", help="sample (phase 1), all, or a comma list of PC ids")
+    ap.add_argument("--commons", default="all", help="all (default), sample (a small test set), or a comma list of PC ids")
     ap.add_argument("--no-router", action="store_true", help="leave index.html unchanged")
     ap.add_argument("--today", help="lastmod date for changed pages (default: today)")
     a = ap.parse_args()
