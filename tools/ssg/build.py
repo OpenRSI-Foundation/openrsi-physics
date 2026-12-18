@@ -80,6 +80,14 @@ REFL = {"Literature": "Published result", "Internal (not a published record)": "
         "Mixed literature and internal": "Partly published, partly our own computation", "Task-defined": "Set by the problem itself"}
 RED_TEAM_NOTE = ("If the details would reveal a hidden answer or test, open the challenge with only the problem number and the challenge type, "
                  "and say that the details are sensitive; the team will arrange a private channel.")
+# 2026-12-18: AI estimates of difficulty and importance (same wording as index.html)
+CN_DIF = {1: "Approachable", 2: "Research project", 3: "Hard", 4: "Very hard"}
+CN_DIFX = {1: "a clearly scoped instance or computation where real progress is possible in days to weeks with known methods", 2: "a well-posed question that likely needs several months of focused work and some new idea",
+           3: "experts have worked on it for years, or it needs a genuinely new method", 4: "one of the famous hard problems of its field"}
+CN_IMP = {1: "Specialist", 2: "Notable", 3: "Major", 4: "Central"}
+CN_IMPX = {1: "a full answer matters mainly to a small community", 2: "a full answer would be a significant result in its subfield",
+           3: "a full answer would change how a subfield works or settle a widely discussed question", 4: "a full answer would be recognised across physics"}
+CN_RATEX = "AI estimate from the problem statement and the literature the model knows. It is a guide for choosing problems and may be revised."
 
 
 def pc_id(no):
@@ -437,6 +445,8 @@ class Renderer:
               ["Open since", (f'{p["year"]}' + (f' <span class="muted">({yrs} year{"" if yrs == 1 else "s"})</span>' if yrs and yrs > 0 else "")) if p.get("year") else ""],
               ["Kind", ('<span class="ctier land">Landmark</span>' if p.get("tier") == "landmark" else esc(CN_TIER[p["tier"]])) if p.get("tier") in CN_TIER else ""],
               ["Type", esc(CN_TYPE.get(p.get("type"), ""))],
+              ["Importance", f'<span title="{esc(CN_IMPX[p["importance"]] + ". " + CN_RATEX)}">{CN_IMP[p["importance"]]} <span class="muted small">(AI estimate)</span></span>' if p.get("importance") in CN_IMP else ""],
+              ["Difficulty", f'<span title="{esc(CN_DIFX[p["difficulty"]] + ". " + CN_RATEX)}">{CN_DIF[p["difficulty"]]} <span class="muted small">(AI estimate)</span></span>' if p.get("difficulty") in CN_DIF else ""],
               ["Evidence", f'<a href="{gch}">Literature and research tree</a>' if gce else "See sources below" if p.get("status_note")
                else f'<span title="{esc(p.get("evidence"))}">{esc(ev[0])}</span>'],
               ["Last checked", esc(p.get("checked") or "")],
@@ -465,6 +475,10 @@ class Renderer:
                    + "<p><b>Evidence that it is open.</b> " + esc(ev[1]) + opt(p.get("checked"), " Last checked " + esc(p.get("checked")) + ".") + "</p>")
         if p.get("tier") in CN_TIER:
             evb += f'<p><b>{esc(CN_TIER[p["tier"]])}:</b> {esc(CN_TIERX[p["tier"]])}.</p>'
+        if p.get("importance_why"):
+            evb += f'<p><b>Why it matters.</b> {esc(p["importance_why"])} <span class="muted small">(AI estimate)</span></p>'
+        if p.get("entry_point"):
+            evb += f'<p><b>A possible first step.</b> {esc(p["entry_point"])} <span class="muted small">(AI suggestion)</span></p>'
         back = self.link("commons/f/" + f["key"] + ("/s/" + s["slug"] if sub_ok else "")) if f else self.link("commons")
         crumb = f' · {esc(f["name"])}{" › " + esc(s["name"]) if sub_ok else ""}' if f else ""
         statement = "".join(f"<p>{mx(x)}</p>" for x in re.split(r"\n\n+", str(p.get("statement") or "")))
