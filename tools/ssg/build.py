@@ -50,9 +50,8 @@ CN_STX = {"open": "Open: no solution is known.",
           "partial": "Open, with partial progress: special cases or weaker versions have been settled, the full problem has not.",
           "disputed": "Disputed: published claims or evidence conflict, and the question is not settled.",
           "solved": "Solved: a recent paper reports a solution (see the sources)."}
-CN_TIER = {"landmark": "Tier 1 · Landmark", "grand_challenge": "Tier 2 · Grand challenge", "research_frontier": "Tier 3 · Research frontier", "open_problem": "Tier 4 · Open problem"}
-CN_TIERX = {"landmark": "the top tier and the hardest: one of the famous open problems of physics, harder and better known than a grand challenge", "grand_challenge": "the second tier: a major, field-defining problem",
-            "research_frontier": "the third tier: a specific, active research problem", "open_problem": "the fourth tier: a well-founded open question"}
+CN_TIER = {"landmark": "Landmark", "grand_challenge": "Grand challenge"}   # 12-18 (user): only the two named groups are shown
+CN_TIERX = {"landmark": "the top tier and the hardest: one of the famous open problems of physics, harder and better known than a grand challenge", "grand_challenge": "the second-highest group: a major, field-defining problem"}
 CN_EV = {"E3": ["Literature-confirmed open", "A paper from the last ten years states that the problem is still open."],
          "E2": ["Provisionally open", "Later work reports progress on it or restates it, and our literature search found no solution."],
          "E1": ["Provisionally open", "It is posed in the cited source and our literature search found no solution, but no later work confirms that it is still open."],
@@ -443,7 +442,7 @@ class Renderer:
               ["Subfield", f'<a href="{self.link("commons/f/" + f["key"] + "/s/" + s["slug"])}">{esc(s["name"])}</a>' if sub_ok else ""],
               ["Status", status_html],
               ["Open since", (f'{p["year"]}' + (f' <span class="muted">({yrs} year{"" if yrs == 1 else "s"})</span>' if yrs and yrs > 0 else "")) if p.get("year") else ""],
-              ["Tier", (f'<span title="{esc(CN_TIERX[p["tier"]])}">' + ('<span class="ctier land">Tier 1 · Landmark</span> <span class="muted small">(top tier, hardest)</span>' if p.get("tier") == "landmark" else esc(CN_TIER[p["tier"]]) + ' <span class="muted small">(of 4)</span>') + '</span>') if p.get("tier") in CN_TIER else ""],
+              ["Group", (f'<span title="{esc(CN_TIERX[p["tier"]])}">' + ('<span class="ctier land">Landmark</span> <span class="muted small">(top tier, hardest)</span>' if p.get("tier") == "landmark" else 'Grand challenge <span class="muted small">(second-highest group)</span>') + '</span>') if p.get("tier") in CN_TIER else ""],
               ["Type", esc(CN_TYPE.get(p.get("type"), ""))],
               ["Importance", f'<span title="{esc(CN_IMPX[p["importance"]] + ". " + CN_RATEX)}">{CN_IMP[p["importance"]]} <span class="muted small">(AI estimate)</span></span>' if p.get("importance") in CN_IMP else ""],
               ["Difficulty", f'<span title="{esc(CN_DIFX[p["difficulty"]] + ". " + CN_RATEX)}">{CN_DIF[p["difficulty"]]} <span class="muted small">(AI estimate)</span></span>' if p.get("difficulty") in CN_DIF else ""],
