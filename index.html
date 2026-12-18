@@ -2822,7 +2822,7 @@ function cnExpand(d) {
     const no = r[0], p = { no, id: "PC-" + String(no).padStart(6, "0"), title: val(r, "title") || "", summary: val(r, "summary") || "", tags: [],
       field: word(r, "field"), sub: word(r, "sub"), status: word(r, "status"), community_status: word(r, "community_status"), year: val(r, "year"), tier: word(r, "tier"),
       verification: word(r, "verification"), checker_status: word(r, "checker_status"), status_note: val(r, "status_note"), redirect_to: val(r, "redirect_to"),
-      relations: val(r, "relations") || undefined, n: val(r, "n_solutions") || 0 };
+      relations: val(r, "relations") || undefined, n: val(r, "n_solutions") || 0, difficulty: val(r, "difficulty") || 0, importance: val(r, "importance") || 0 };
     d.byId.set(p.id, p); return p;
   });
   d.community_own = d.own; delete d.rows; delete d.own; return d;
@@ -2865,7 +2865,7 @@ function cnRows() {
       st: status === "partially_resolved" ? "partial" : (CN_ST[status] ? status : "open"),
       stLab: p.no === 713 && status === "solved" ? "Solved · forced alternatives C/D"
         : p.status_note || p.redirect_to ? gcStatuses[status] : undefined,
-      stLab: p.community_status, year: p.year, tier: p.tier, ver: p.verification || "", href: "#commons/p/" + p.id, p });
+      stLab: p.community_status, year: p.year, tier: p.tier, ver: p.verification || "", dif: p.difficulty || 0, imp: p.importance || 0, href: "#commons/p/" + p.id, p });
   });
   S.cAll = rows; return rows;
 }
@@ -3047,14 +3047,23 @@ function cnIndex() {
     `<li><a href="${sel.s === s.slug ? cnHash(f.key) : cnHash(f.key, s.slug)}"${sel.s === s.slug ? ` aria-current="true"` : ""}>${sw(f.group, cnSP(f, j) + 10)}<span>${esc(s.name)}</span><b class="num">${s.n}</b></a></li>`).join("")}</ul>`;
 }
 /* 12-18: filter by how long a problem has been open (years since first posed) */
+/* 2026-12-18 (user): AI estimates of difficulty and importance for every catalogue problem, so visitors can find problems that are both important and within reach. */
+const CN_DIF = { 1: "Approachable", 2: "Research project", 3: "Hard", 4: "Very hard" };
+const CN_DIFX = { 1: "a clearly scoped instance or computation where real progress is possible in days to weeks with known methods", 2: "a well-posed question that likely needs several months of focused work and some new idea",
+  3: "experts have worked on it for years, or it needs a genuinely new method", 4: "one of the famous hard problems of its field" };
+const CN_IMP = { 1: "Specialist", 2: "Notable", 3: "Major", 4: "Central" };
+const CN_IMPX = { 1: "a full answer matters mainly to a small community", 2: "a full answer would be a significant result in its subfield",
+  3: "a full answer would change how a subfield works or settle a widely discussed question", 4: "a full answer would be recognised across physics" };
+const CN_RATEX = "AI estimate from the problem statement and the literature the model knows. It is a guide for choosing problems and may be revised.";
 const CN_OPEN = [["lt5", "Under 5 years"], ["5to20", "5 to 20 years"], ["20to50", "20 to 50 years"], ["50p", "50 years or more"]];
 function cnOpenBand(r) { if (!r.year) return ""; const n = discYear() - r.year; return n < 5 ? "lt5" : n < 20 ? "5to20" : n < 50 ? "20to50" : "50p"; }
 function cnFiltered() {
   const sel = S.cnSel, F = S.cnF, q = F.q.trim().toLowerCase(), qs = q.split(/\s+/).filter(Boolean);
   const TR = { landmark: 0, grand_challenge: 1 };
-  const rows = cnRows().filter(r => (!sel.f || r.field === sel.f) && (!sel.s || r.sub === sel.s) && (!F.st || r.st === F.st) && (!F.y || cnOpenBand(r) === F.y) && (!F.t || r.tier === F.t) && (!F.k || (F.k === "c" ? r.kind === "b" || r.ver === "checker" || r.ver === "lean" : r.kind === F.k))
+  const rows = cnRows().filter(r => (!sel.f || r.field === sel.f) && (!sel.s || r.sub === sel.s) && (!F.st || r.st === F.st) && (!F.y || cnOpenBand(r) === F.y) && (!F.t || r.tier === F.t) && (!F.d || String(r.dif) === F.d) && (!F.i || String(r.imp) === F.i) && (!F.k || (F.k === "c" ? r.kind === "b" || r.ver === "checker" || r.ver === "lean" : r.kind === F.k))
     && qs.every(w => r.q.includes(w.replace(/^pc-0*/, "pc-"))));
   const rk = r => r.tier in TR ? TR[r.tier] : r.kind === "b" ? 2 : 3;
+  if (F.so === "pick") return rows.sort((a, b) => (b.imp && b.dif ? 1 : 0) - (a.imp && a.dif ? 1 : 0) || (b.imp - b.dif) - (a.imp - a.dif) || b.imp - a.imp || a.no - b.no);
   const nc = r => r.p ? r.p.n : S.cf?.community_own?.[`Problem ${r.num}`]?.n ?? (S.cf?.community_own?.[`Problem ${r.num}`]?.community_solutions || []).length;   /* 12-12 */
   if (F.so === "act") return rows.sort((a, b) => nc(b) - nc(a) || rk(a) - rk(b) || a.no - b.no);
   if (F.so === "new") return rows.sort((a, b) => (nc(a) > 0) - (nc(b) > 0) || rk(a) - rk(b) || a.no - b.no);
@@ -3074,7 +3083,7 @@ function cnRow(r) {
   const meta = [r.fname, r.sname && r.sname !== "Other" ? r.sname : ""].filter(Boolean).join(" · ");
   return `<a class="crow" href="${r.href}"><span class="cid${r.kind === "b" ? " b" : ""}">${esc(r.num)}</span>
     <span class="cres"><span class="ct">${mx(r.title)}</span><span class="cs">${mx(r.sum)}</span>
-      ${r.id === "PC-000713" && r.p?.status_note ? `<span class="cs">${esc(r.p.status_note)}</span>` : ""}<span class="cm">${esc(meta)}${r.year ? `<span> · open since ${r.year}</span>` : ""}</span></span>
+      ${r.id === "PC-000713" && r.p?.status_note ? `<span class="cs">${esc(r.p.status_note)}</span>` : ""}<span class="cm">${esc(meta)}${r.year ? `<span> · open since ${r.year}</span>` : ""}${r.imp ? `<span title="${esc(CN_RATEX)}"> · importance: ${CN_IMP[r.imp]}</span>` : ""}${r.dif ? `<span title="${esc(CN_RATEX)}"> · difficulty: ${CN_DIF[r.dif]}</span>` : ""}</span></span>
     <span class="cbg">${cnBadges(r)}${cnStatus(r)}</span></a>`;
 }
 function cnList(more) {
@@ -3085,7 +3094,7 @@ function cnList(more) {
   if (more) el.insertAdjacentHTML("beforeend", R.slice(more, n).map(cnRow).join(""));
   else el.innerHTML = R.length ? R.slice(0, n).map(cnRow).join("") : `<p class="muted" style="padding:12px 0">No problem matches.</p>`;
   document.getElementById("cn-lt").innerHTML = f ? `${esc(f.name)}${s ? ` <span class="muted">›</span> ${esc(s.name)}` : ""}` : "All problems";
-  document.getElementById("cn-lc").textContent = `${R.length} problem${R.length === 1 ? "" : "s"}` + (S.cnF.q || S.cnF.st || S.cnF.k || S.cnF.y || S.cnF.t ? " match" + (R.length === 1 ? "es" : "") : "");
+  document.getElementById("cn-lc").textContent = `${R.length} problem${R.length === 1 ? "" : "s"}` + (S.cnF.q || S.cnF.st || S.cnF.k || S.cnF.y || S.cnF.t || S.cnF.d || S.cnF.i ? " match" + (R.length === 1 ? "es" : "") : "");
   const b = document.getElementById("cn-more"); b.hidden = n >= R.length; b.textContent = `Show ${Math.min(50, R.length - n)} more of ${R.length - n}`;
 }
 function cnRoute(h, animate) {
@@ -3132,7 +3141,7 @@ function cnMount() {
   cnFigEvents(svg, cnCtx0);
   const q = document.getElementById("cn-q"); let tq = 0;
   q.addEventListener("input", () => { clearTimeout(tq); tq = setTimeout(() => { S.cnF.q = q.value; cnList(0); }, 140); });
-  [["cn-st", "st"], ["cn-k", "k"], ["cn-y", "y"], ["cn-t", "t"], ["cn-so", "so"]].forEach(([id, k]) => { const el = document.getElementById(id); el.onchange = () => { S.cnF[k] = el.value; cnList(0); }; });
+  [["cn-st", "st"], ["cn-k", "k"], ["cn-y", "y"], ["cn-t", "t"], ["cn-d", "d"], ["cn-i", "i"], ["cn-so", "so"]].forEach(([id, k]) => { const el = document.getElementById(id); el.onchange = () => { S.cnF[k] = el.value; cnList(0); }; });
   document.getElementById("cn-more").onclick = () => { const a = S.cnN; S.cnN += 50; cnList(a); };
 }
 const gcPayload = document.getElementById("grand-challenges-data");
@@ -3183,7 +3192,7 @@ function viewGrandChallenges(id) {
 }
 function viewCommons() {
   cnLoad();
-  const all = commonsRows(), SV = solvedRows(all), F = S.cnF || (S.cnF = { q: "", st: "", k: "", so: "notable", y: "", t: "" });
+  const all = commonsRows(), SV = solvedRows(all), F = S.cnF || (S.cnF = { q: "", st: "", k: "", so: "notable", y: "", t: "", d: "", i: "" });
   const ready = S.cf !== undefined;
   const rows = ready ? cnRows() : [], T = ready ? cnTree() : null;
   const cnt = s => rows.filter(r => r.st === s).length;
@@ -3252,7 +3261,9 @@ function viewCommons() {
         <label class="small muted" for="cn-k">Problems</label><select id="cn-k"><option value="">All</option><option value="c" ${F.k === "c" ? "selected" : ""}>With checker</option><option value="b" ${F.k === "b" ? "selected" : ""}>Our problems</option><option value="p" ${F.k === "p" ? "selected" : ""}>Founding Collection</option></select>
         <label class="small muted" for="cn-y">Open for</label><select id="cn-y"><option value="">Any time</option>${CN_OPEN.map(([k, v]) => `<option value="${k}" ${F.y === k ? "selected" : ""}>${v}</option>`).join("")}</select>
         <label class="small muted" for="cn-t">Scope</label><select id="cn-t"><option value="">All</option>${Object.entries(CN_TIER).map(([k, v]) => `<option value="${k}" ${F.t === k ? "selected" : ""}>${v}</option>`).join("")}</select>
-        <label class="small muted" for="cn-so">Order</label><select id="cn-so"><option value="notable">Landmarks first</option><option value="no" ${F.so === "no" ? "selected" : ""}>Number</option><option value="old" ${F.so === "old" ? "selected" : ""}>Open longest</option><option value="act" ${F.so === "act" ? "selected" : ""}>Most community results</option><option value="new" ${F.so === "new" ? "selected" : ""}>Untouched first</option></select>
+        <label class="small muted" for="cn-i" title="${esc(CN_RATEX)}">Importance</label><select id="cn-i"><option value="">Any</option>${Object.entries(CN_IMP).reverse().map(([k, v]) => `<option value="${k}" ${F.i === k ? "selected" : ""}>${v}</option>`).join("")}</select>
+        <label class="small muted" for="cn-d" title="${esc(CN_RATEX)}">Difficulty</label><select id="cn-d"><option value="">Any</option>${Object.entries(CN_DIF).map(([k, v]) => `<option value="${k}" ${F.d === k ? "selected" : ""}>${v}</option>`).join("")}</select>
+        <label class="small muted" for="cn-so">Order</label><select id="cn-so"><option value="notable">Landmarks first</option><option value="pick" ${F.so === "pick" ? "selected" : ""}>Important and within reach</option><option value="no" ${F.so === "no" ? "selected" : ""}>Number</option><option value="old" ${F.so === "old" ? "selected" : ""}>Open longest</option><option value="act" ${F.so === "act" ? "selected" : ""}>Most community results</option><option value="new" ${F.so === "new" ? "selected" : ""}>Untouched first</option></select>
       </div>
       <div class="ctab" id="cn-list"></div>
       <button type="button" class="cn-more" id="cn-more" hidden>Show more</button>
@@ -3302,6 +3313,8 @@ function viewCommonsProblem(id) {
     ["Status", cnStatus(r)], ["Open since", p.year ? `${p.year}${yrs > 0 ? ` <span class="muted">(${yrs} year${yrs === 1 ? "" : "s"})</span>` : ""}` : ""],
     ["Kind", CN_TIER[p.tier] ? `${p.tier === "landmark" ? `<span class="ctier land">Landmark</span>` : esc(CN_TIER[p.tier])}` : ""],
     ["Type", esc(CN_TYPE[p.type] || "")],
+    ["Importance", CN_IMP[p.importance] ? `<span title="${esc(CN_IMPX[p.importance] + ". " + CN_RATEX)}">${CN_IMP[p.importance]} <span class="muted small">(AI estimate)</span></span>` : ""],
+    ["Difficulty", CN_DIF[p.difficulty] ? `<span title="${esc(CN_DIFX[p.difficulty] + ". " + CN_RATEX)}">${CN_DIF[p.difficulty]} <span class="muted small">(AI estimate)</span></span>` : ""],
     ["Evidence", grandChallenge ? `<a href="${gcHref(p.id)}">Literature and research tree</a>` : p.status_note ? "See sources below" : `<span title="${esc(p.evidence)}">${esc(ev[0])}</span>`],
     ["Last checked", esc(p.checked || "")],
     ["Checker scope", p.checker_scope ? esc(p.checker_scope) : ""],
@@ -3322,7 +3335,7 @@ function viewCommonsProblem(id) {
     <div class="dkv">${kv}</div>
     <div class="cnd-b">
       <div><h2 class="dh2">Problem</h2><div class="prose">${String(p.statement).split(/\n\n+/).map(x => `<p>${mx(x)}</p>`).join("")}</div></div>
-      <div class="cnd-ev">${p.status_note ? `<p><b>Status.</b> ${esc(p.status_note)}</p>${grandChallenge?.status_refs ? gcRefs(grandChallenge.status_refs) : ""}` : `<p><b>Status.</b> ${esc(CN_STX[r.st] || "")}${p.community_solutions?.length ? ` Community results accepted since it was listed: ${p.community_solutions.length} (see below).` : ""}</p><p><b>Evidence that it is open.</b> ${esc(ev[1])}${p.checked ? ` Last checked ${esc(p.checked)}.` : ""}</p>`}${CN_TIER[p.tier] ? `<p><b>${esc(CN_TIER[p.tier])}:</b> ${esc(CN_TIERX[p.tier])}.</p>` : ""}</div>
+      <div class="cnd-ev">${p.status_note ? `<p><b>Status.</b> ${esc(p.status_note)}</p>${grandChallenge?.status_refs ? gcRefs(grandChallenge.status_refs) : ""}` : `<p><b>Status.</b> ${esc(CN_STX[r.st] || "")}${p.community_solutions?.length ? ` Community results accepted since it was listed: ${p.community_solutions.length} (see below).` : ""}</p><p><b>Evidence that it is open.</b> ${esc(ev[1])}${p.checked ? ` Last checked ${esc(p.checked)}.` : ""}</p>`}${CN_TIER[p.tier] ? `<p><b>${esc(CN_TIER[p.tier])}:</b> ${esc(CN_TIERX[p.tier])}.</p>` : ""}${p.importance_why ? `<p><b>Why it matters.</b> ${esc(p.importance_why)} <span class="muted small">(AI estimate)</span></p>` : ""}${p.entry_point ? `<p><b>A possible first step.</b> ${esc(p.entry_point)} <span class="muted small">(AI suggestion)</span></p>` : ""}</div>
       ${cnRelationList(cf, p)}
       ${commonsPartialScope(p)}
       ${p.proposers?.length ? `<p>Proposed by ${commonsCommunityCredits(p.proposers)}.</p>` : ""}
