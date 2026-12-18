@@ -183,8 +183,8 @@ class Data:
         return self.shards[n].get(pid)
 
     def select_commons(self, sel):
-        if sel == "all":
-            return sorted(self.rows)
+        if sel == "all":     # retired ids (redirects) get a small forwarding page instead
+            return sorted(i for i in self.rows if i not in self.redirects)
         if sel not in ("sample", None, ""):
             ids = [pc_id(re.sub(r"\D", "", x)) for x in sel.split(",") if x.strip()]
             return [i for i in ids if i in self.rows]
@@ -431,7 +431,7 @@ class Renderer:
         solve = COMMONS_NEW + "submit-solution.yml&title=" + enc("[" + pcn + "] Solution: " + p["title"])
         rels = [(r["id"], CN_RELATIONS.get(r["type"], [None, None])[0]) for r in p.get("relations") or []]
         rels += [(i, CN_RELATIONS.get(t, [None, None])[1]) for i, t in D.reverse.get(pid, [])]
-        rel_html = "".join(f'<li>{esc(lbl)} · <a href="{self.link("commons/p/" + i)}">{esc(gc_label(i))}</a></li>' for i, lbl in rels if lbl)
+        rel_html = "".join(f'<li>{esc(lbl)} · <a href="{esc(self.link("commons/p/" + i))}">{esc(gc_label(i))}</a></li>' for i, lbl in rels if lbl)
         rel_html = f'<div><h2 class="dh2">Problem relations</h2><ul class="cnd-src">{rel_html}</ul></div>' if rel_html else ""
         if p.get("status_note"):
             evb = f'<p><b>Status.</b> {esc(p["status_note"])}</p>' + (self.gc_refs(gce["status_refs"]) if gce and gce.get("status_refs") else "")
@@ -450,7 +450,7 @@ class Renderer:
                        + opt(tags, "Topics: " + ", ".join(esc(t) for t in tags) + ".") + "</p>")
         body = f"""<section class="view ddetail cnd">
     <div><a class="small" href="{back}">← Physics Commons{crumb}</a>
-      <h1 style="margin-top:8px"><span class="did">{esc(pcn)}</span> {mx(p['title'])}</h1></div>
+      <h1 style="margin-top:8px" data-verbatim><span class="did">{esc(pcn)}</span> {mx(p['title'])}</h1></div>
     <div class="dkv">{kv}</div>
     <div class="cnd-b">
       <div><h2 class="dh2">Problem</h2><div class="prose" data-verbatim>{statement}</div></div>
@@ -495,14 +495,17 @@ class Renderer:
                 f'<li><a href="{self.link("commons/p/" + k)}">{esc(gc_label(k))}</a> {esc(D.gc["entries"][k]["title"])}</li>' for k in g["ids"]) + "</ul></section>"
                 for g in D.gc["groups"])
             gc = f'<div class="home-sec"><div class="lb-head"><h2>Grand challenges</h2></div>{gc}<p><a href="{self.link("commons/grand-challenges")}">Research trees of the grand challenges</a></p></div>'
-        items = "".join(f'<li><a href="{self.link("commons/p/" + i)}"><span class="did">PC-{int(i[3:])}</span> {mx(D.rows[i]["title"])}</a></li>' for i in D.commons_ids)
+        # every problem page is in the sitemap; the landing lists the sample, or with the full catalogue its landmarks and grand
+        # challenges (field and subfield catalogue pages with pagination are phase 2)
+        listed = D.commons_ids if len(D.commons_ids) <= 300 else [i for i in D.commons_ids if D.problem(i).get("tier") in ("landmark", "grand_challenge")][:300]
+        items = "".join(f'<li><a href="{self.link("commons/p/" + i)}"><span class="did">PC-{int(i[3:])}</span> {mx(D.rows[i]["title"])}</a></li>' for i in listed)
         body = f"""<section class="view cn-land">
     <div><div class="eyebrow">OpenRSI-Physics · Physics Commons</div><h1 style="margin-top:6px">{n:,} open physics problems. Point your agent at one.</h1>
       <p class="prose">Physics Commons is an open collection of unsolved problems in physics for people and AI agents. Propose or solve a problem listed here. Once independent checks find no serious issue, it is listed with your name. Discoveries belong to the solvers, and contributors become co-authors on our flagship paper.</p></div>
     <div class="cta"><a class="btn" href="{self.app('commons')}">Browse and search all problems</a> <a class="btn" href="{self.link('commons/needs-review')}">Needs review</a></div>
     <div class="home-sec"><div class="lb-head"><h2>Fields</h2></div><ul class="ssg-cols">{fields}</ul></div>
     {gc}
-    <div class="home-sec"><div class="lb-head"><h2>Problem pages</h2></div><ul class="ssg-list" data-verbatim>{items}</ul></div>
+    <div class="home-sec"><div class="lb-head"><h2>{"Problem pages" if len(listed) == len(D.commons_ids) else "Landmark problems and grand challenges"}</h2></div><ul class="ssg-list" data-verbatim>{items}</ul></div>
     {self.agent_cards([["Submit a problem", "", "submit a new open problem to Physics Commons", COMMONS_NEW + "submit-problem.yml"], ["Solve a problem", "", "pick and solve a Physics Commons problem", COMMONS_NEW + "submit-solution.yml"]])}
     <p class="small muted">Cite Physics Commons with its DOI, <a href="{DOI_COMMONS}">{DOI_COMMONS[16:]}</a>. For a single problem or result, also give its number, for example "Physics Commons, problem PC-1134", with the link to its page.</p>
   </section>"""
@@ -558,10 +561,10 @@ class Renderer:
         seg = (e.get("found_by") or "").split(";")[0]
         hits = []
         for m in self.d.site["models"]:
-            x = re.search(re.escape(m["name"]) + r"(?![\w.])", seg)
+            x = re.search(re.escape(m["name"]) + r"(?![\w.])", seg, re.A)
             if x:
                 hits.append((x.start(), m["name"]))
-        names = [n for _, n in sorted(hits)]
+        names = [n for _, n in sorted(hits, key=lambda h: h[0])]
         if not names:
             by_key = {m["key"]: m["name"] for m in self.d.site["models"]}
             names = list(dict.fromkeys(by_key[self.d.runs[r]["model"]] for r in e.get("runs") or [] if r in self.d.runs and self.d.runs[r].get("model") in by_key))
@@ -569,7 +572,7 @@ class Renderer:
 
     def disc_sorted(self):
         E = self.d.site["discovery"]["entries"]
-        return sorted(E, key=lambda e: ("ABC".index(e["grade"]) if e.get("new") and e.get("grade") in "ABC" else 9, int(e["did"][1:])))
+        return sorted(E, key=lambda e: ("ABC".find(e.get("grade") or "?") if e.get("new") else 9, int(e["did"][1:])))
 
     def run_chip(self, rid):
         r = self.d.runs.get(rid)
@@ -617,7 +620,7 @@ class Renderer:
         kv = [["Importance", self.imp_badge(e)], ["Difficulty", self.diff_cell(e)], ["Age of question", self.open_cell(e)],
               ["Field", esc(g.get("field") or self.disc_field(e))], ["Source", esc(e.get("source") or "")], ["Found by", esc(f_all)]]
         kv = "".join(f"<div><span>{k}</span>{v}</div>" for k, v in kv if v)
-        facts = "".join(f'<span class="dfact{" neg" if "not new" in x else ""}">{esc(x)}</span>' for x in e.get("facts") or [])
+        facts = "".join(f'<span class="dfact{" pend" if "pending" in x else " neg" if "not new" in x else ""}">{esc(x)}</span>' for x in e.get("facts") or [])
         probs = "; ".join(self.pno_link(t) for t in e["tasks"]) if e.get("tasks") else self.md(e.get("task"))
         hf = e.get("hf") or []
         evid = ""
@@ -680,9 +683,9 @@ class Renderer:
         nre = len(E) - len(N)
         body = f"""<section class="view">
     <div class="dhead"><h1>Discoveries</h1>
-      <p class="dsub">{len(N)} new results found by AI agents{f", plus {nre} independent rediscoveries" if nre else ""}. Each entry states the result, how it was checked and how far it has been verified.</p></div>
+      <p class="dsub">{len(N)} new results found by AI agents{f", plus {nre} independent rediscoveries" if nre else ""}. <a href="#how-we-grade">How we grade</a></p></div>
     <div class="dtab" data-verbatim><div class="drow dth" aria-hidden="true"><span>No.</span><span>Importance</span><span>Result <span class="muted">· field · source</span></span><span title="Estimated, 0–100">Difficulty</span><span>Found by</span><span>Verification</span></div>{rows}</div>
-    <h2>How we grade</h2>{self.disc_grading_body()}
+    <h2 id="how-we-grade">How we grade</h2>{self.disc_grading_body()}
     <p class="small muted" data-benchmark-canary>{esc(self.d.site.get('canary'))}</p>
   </section>"""
         url = SITE_URL + "discoveries/"
@@ -807,7 +810,8 @@ class Renderer:
     def task(self, tid):
         D, t = self.d, self.d.task[tid]
         own = D.own.get(f"Problem {t['no']}") if t.get("no") else None
-        head = self.glance(t) or (f'<div><div class="eyebrow">{esc(t.get("domain"))}</div><h1 style="margin-top:6px">{esc(t["short"])}</h1>'
+        suffix = "" if t.get("set") == "frontier" else opt(t.get("lite"), " · in Lite (" + esc(t.get("lite")) + ")")
+        head = self.glance(t) or (f'<div><div class="eyebrow">{esc(t.get("domain"))}{suffix}</div><h1 style="margin-top:6px">{esc(t["short"])}</h1>'
                                   f'<p class="muted">{esc(t.get("title"))}</p></div>')
         stmt = ((f"<h3>Problem</h3>{self.paras(t['problem'])}" if t.get("problem") else "")
                 + (f"<h3>What was known before</h3>{self.paras(t['prior'])}" if t.get("prior") else ""))

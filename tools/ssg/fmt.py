@@ -40,7 +40,7 @@ def mx1(t):
 
 def mx(t):
     """function mx: GitHub math $`x`$ normalized, math kept verbatim for KaTeX, then **bold** and `code`"""
-    src = re.sub(r"\$`([^`\n]+)`\$", lambda m: "$" + m.group(1) + "$", "" if t is None else str(t))
+    src = re.sub(r"\$`([^`\n]+)`\$", lambda m: "$" + m.group(1) + "$", str(t or ""))
     parts, last = [], 0
     for m in MATH_RX.finditer(src):
         parts += [(src[last:m.start()], 0), (m.group(0), 1)]

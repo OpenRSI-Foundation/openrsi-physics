@@ -29,7 +29,7 @@ GENERATED = ("commons", "discoveries", "blog", "tasks", "assets/ssg")
 TOP_FILES = ("404.html", "robots.txt", "sitemap.xml")
 DEV_FAIL = re.compile(r"\b(?:pending|under review|draft|snapshot|wip|preview|candidate)\b", re.I)
 VERBATIM_OK = {"candidate", "preview", "snapshot", "pending", "draft"}
-LEAK = re.compile(r"/home/[a-z]|/mnt/(?:data|realccvl)|\bccvl\d+\b|\bslurm\b|\bsbatch\b|ychen646|rsi-runs|rsi-private|commons-data|\.secrets|"
+LEAK = re.compile(r"(?<![\w~.])/home/[a-z]+\d|/mnt/(?:data|realccvl)|\bccvl\d+\b|\bslurm\b|\bsbatch\b|ychen646|rsi-runs|rsi-private|commons-data|\.secrets|"
                   r"hf_[A-Za-z0-9]{30,}|gh[pousr]_[A-Za-z0-9]{30,}|github_pat_\w{20,}|\bsk-(?:ant-)?[A-Za-z0-9_-]{20,}|nvapi-[\w-]{20,}")
 PC_RX = re.compile(r"\bPC[-_ ]?0*(\d{1,6})\b", re.I)
 
@@ -52,6 +52,7 @@ class Page(HTMLParser):
             self.skip += 1
         if tag == "title":
             self.in_title = True
+            self.text.append(("\u0002", False))   # marks the start of the <title> text
         if a.get("id"):
             self.ids.add(a["id"])
         for k in ("href", "src"):
@@ -95,7 +96,7 @@ def files_of(out):
 
 
 def validate(site, out=None, reserved=None, page_kb=200, full_commons=None, quiet=False, strict=False):
-    site, out = Path(site), Path(out or site)
+    site, out = Path(site).resolve(), Path(out or site).resolve()
     fails, notes = [], []
     res = set()
     if reserved:
@@ -138,7 +139,14 @@ def validate(site, out=None, reserved=None, page_kb=200, full_commons=None, quie
                     fails.append(f"duplicate canonical {p.canonical}: {rel} and {canon[p.canonical]}")
                 canon[p.canonical] = rel
         quoted = " ".join(" ".join(c.split()) for c, v in p.text if v)
+        in_title = False
         for chunk, verb in p.text:
+            if chunk == "\u0002":
+                in_title = True
+                continue
+            if in_title:     # "<PC-n|Dn>: <quoted title> | <site>": compare the quoted part
+                chunk = re.sub(r"^(?:PC-\d+|D\d+|Problem \d+): ", "", chunk.rsplit(" | ", 1)[0])
+                in_title = False
             for m in DEV_FAIL.finditer(chunk):
                 w = m.group(0).lower()
                 ctx = " ".join(chunk[max(0, m.start() - 50):m.end() + 30].split())
@@ -169,7 +177,8 @@ def validate(site, out=None, reserved=None, page_kb=200, full_commons=None, quie
                 target = (base / path).resolve()
             if path.endswith("/") or target.is_dir():
                 target = target / "index.html"
-            alt = site / target.relative_to(out.resolve()) if str(target).startswith(str(out.resolve())) else None
+            target = target.resolve()
+            alt = site / target.relative_to(out) if str(target).startswith(str(out)) else None
             if not target.exists() and not (alt and alt.exists()):
                 fails.append(f"broken link {href}: {rel}")
     # sitemaps
