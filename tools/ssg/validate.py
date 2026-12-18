@@ -4,7 +4,7 @@
   python3 tools/ssg/validate.py <site dir> [--out DIR] [--reserved FILE] [--page-kb 200] [--full-commons N]
 
 Fails on:
-  - a reserved Physics Commons id (--reserved: JSON {"ids": ["PC-000940", ...]}) in any form (PC-940, PC-000940, PC 940, PC-940 in URLs)
+  - a reserved Physics Commons id (--reserved: JSON {"ids": ["PC-001234", ...]}) in any form (PC-1234, PC-001234, PC 1234, in URLs)
   - development-status words in page text: pending, under review, draft, snapshot, wip, preview, candidate. Text quoted
     from the data files (elements marked data-verbatim: problem statements, results, sources, review notes) may use
     "candidate", "preview", "snapshot", "pending" and "draft" in their ordinary sense; those are listed as warnings
@@ -17,6 +17,8 @@ Fails on:
 It also reports the output size and extrapolates it to the full Commons catalogue.
 """
 import argparse
+import functools
+import posixpath
 import json
 import re
 import sys
@@ -29,7 +31,8 @@ GENERATED = ("commons", "discoveries", "blog", "tasks", "assets/ssg")
 TOP_FILES = ("404.html", "robots.txt", "sitemap.xml")
 DEV_FAIL = re.compile(r"\b(?:pending|under review|draft|snapshot|wip|preview|candidate)\b", re.I)
 VERBATIM_OK = {"candidate", "preview", "snapshot", "pending", "draft"}
-LEAK = re.compile(r"(?<![\w~.])/home/[a-z]+\d|/mnt/(?:data|realccvl)|\bccvl\d+\b|\bslurm\b|\bsbatch\b|ychen646|rsi-runs|rsi-private|commons-data|\.secrets|"
+# generic secrets and local paths; site-specific names (hosts, accounts, directories) come from --private-patterns
+LEAK = re.compile(r"(?<![\w~.])/home/[a-z]+\d|(?<![\w.])/mnt/[a-z]|\.secrets/|\bslurm\b|\bsbatch\b|"
                   r"hf_[A-Za-z0-9]{30,}|gh[pousr]_[A-Za-z0-9]{30,}|github_pat_\w{20,}|\bsk-(?:ant-)?[A-Za-z0-9_-]{20,}|nvapi-[\w-]{20,}")
 PC_RX = re.compile(r"\bPC[-_ ]?0*(\d{1,6})\b", re.I)
 
@@ -95,7 +98,7 @@ def files_of(out):
     yield from out.glob("sitemap-*.xml")
 
 
-def validate(site, out=None, reserved=None, page_kb=200, full_commons=None, quiet=False, strict=False):
+def validate(site, out=None, reserved=None, page_kb=200, full_commons=None, quiet=False, strict=False, changed=None, private=None):
     site, out = Path(site).resolve(), Path(out or site).resolve()
     fails, notes = [], []
     res = set()
@@ -104,20 +107,41 @@ def validate(site, out=None, reserved=None, page_kb=200, full_commons=None, quie
     else:
         notes.append("no --reserved file given: the reserved-id check did not run")
     canon, sizes, n_pages, verb_hits = {}, {}, 0, {}
+    leak = [LEAK]
+    if private:      # one regular expression per line, kept outside the public repository
+        pats = [x.strip() for x in Path(private).read_text().splitlines() if x.strip() and not x.startswith("#")]
+        leak.append(re.compile("|".join(f"(?:{x})" for x in pats)))
+    else:
+        notes.append("no --private-patterns file given: only the generic private-string check ran")
+
+    @functools.lru_cache(maxsize=None)
+    def isdir(r):
+        return (out / r).is_dir() or (site / r).is_dir()
+
+    @functools.lru_cache(maxsize=None)
+    def exists(r):            # a page of this output, or a file of the site (index.html, data, figures)
+        return (out / r).is_file() or (site / r).is_file()
     index_html = (site / "index.html").read_text() if (site / "index.html").exists() else ""
     for f in files_of(out):
         rel = f.relative_to(out).as_posix()
         raw = f.read_bytes()
         text = raw.decode("utf-8", "replace")
         sizes[rel] = len(raw)
-        if "—" in text:
+        if "\u2014" in text:
             fails.append(f"em dash: {rel} ({text.count(chr(0x2014))}x)")
         for m in PC_RX.finditer(text):
             if int(m.group(1)) in res:
                 fails.append(f"reserved id {m.group(0)}: {rel}")
-        for m in LEAK.finditer(text):
-            fails.append(f"private string {m.group(0)!r}: {rel}")
+        for rx in leak:
+            for m in rx.finditer(text):
+                fails.append(f"private string {m.group(0)!r}: {rel}")
         if not rel.endswith(".html"):
+            continue
+        if changed is not None and rel not in changed:
+            # --changed: an unchanged page passed the full check when it was written; it still gets the text checks above
+            if rel.endswith("/index.html") and b'name="robots" content="noindex' not in raw[:4000]:
+                n_pages += 1
+                canon[SITE_URL + rel[:-len("index.html")]] = rel
             continue
         p = Page()
         p.feed(text)
@@ -166,20 +190,20 @@ def validate(site, out=None, reserved=None, page_kb=200, full_commons=None, quie
                 if u.fragment and u.fragment not in p.ids:
                     fails.append(f"broken anchor #{u.fragment}: {rel}")
                 continue
-            base = f.parent if not rel == "404.html" else out
             path = unquote(u.path)
             if path.startswith("/openrsi-physics/"):
-                target = out / path[len("/openrsi-physics/"):]
+                trel = posixpath.normpath(path[len("/openrsi-physics/"):] or ".")
             elif path.startswith("/"):
                 fails.append(f"root-relative link outside the site base {href}: {rel}")
                 continue
             else:
-                target = (base / path).resolve()
-            if path.endswith("/") or target.is_dir():
-                target = target / "index.html"
-            target = target.resolve()
-            alt = site / target.relative_to(out) if str(target).startswith(str(out)) else None
-            if not target.exists() and not (alt and alt.exists()):
+                trel = posixpath.normpath(posixpath.join(posixpath.dirname(rel), path))
+            if trel.startswith(".."):
+                fails.append(f"link outside the site {href}: {rel}")
+                continue
+            if path.endswith("/") or trel == "." or isdir(trel):
+                trel = posixpath.normpath(trel + "/index.html")
+            if not exists(trel):
                 fails.append(f"broken link {href}: {rel}")
     # sitemaps
     sm = out / "sitemap.xml"
@@ -236,11 +260,18 @@ def main():
     ap.add_argument("site")
     ap.add_argument("--out")
     ap.add_argument("--reserved", help="JSON file with the reserved ids (kept outside the public repository)")
+    ap.add_argument("--private-patterns", help="file with extra private strings to refuse (regular expressions, one per line)")
     ap.add_argument("--page-kb", type=int, default=200)
     ap.add_argument("--strict", action="store_true", help="fail also on the listed words inside quoted data text")
+    ap.add_argument("--changed", help="file listing the output files (relative paths) that changed; only these get the HTML "
+                    "checks (links, title, canonical, dev words), every file still gets the id, em dash and private-string checks")
     ap.add_argument("--full-commons", default="5424,10000,16000", help="catalogue sizes for the size extrapolation")
     a = ap.parse_args()
-    r = validate(a.site, a.out, a.reserved, a.page_kb, [int(x) for x in a.full_commons.split(",")], strict=a.strict)
+    changed = None
+    if a.changed:
+        changed = {x.strip() for x in Path(a.changed).read_text().splitlines() if x.strip()}
+    r = validate(a.site, a.out, a.reserved, a.page_kb, [int(x) for x in a.full_commons.split(",")], strict=a.strict, changed=changed,
+                 private=a.private_patterns)
     sys.exit(0 if r["ok"] else 1)
 
 
