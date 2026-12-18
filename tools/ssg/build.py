@@ -50,9 +50,9 @@ CN_STX = {"open": "Open: no solution is known.",
           "partial": "Open, with partial progress: special cases or weaker versions have been settled, the full problem has not.",
           "disputed": "Disputed: published claims or evidence conflict, and the question is not settled.",
           "solved": "Solved: a recent paper reports a solution (see the sources)."}
-CN_TIER = {"landmark": "Landmark", "grand_challenge": "Grand challenge", "research_frontier": "Research frontier", "open_problem": "Open problem"}
-CN_TIERX = {"landmark": "one of the famous open problems of physics", "grand_challenge": "a major, field-defining problem",
-            "research_frontier": "a specific, active research problem", "open_problem": "a well-founded open question"}
+CN_TIER = {"landmark": "Tier 1 · Landmark", "grand_challenge": "Tier 2 · Grand challenge", "research_frontier": "Tier 3 · Research frontier", "open_problem": "Tier 4 · Open problem"}
+CN_TIERX = {"landmark": "the top tier and the hardest: one of the famous open problems of physics, harder and better known than a grand challenge", "grand_challenge": "the second tier: a major, field-defining problem",
+            "research_frontier": "the third tier: a specific, active research problem", "open_problem": "the fourth tier: a well-founded open question"}
 CN_EV = {"E3": ["Literature-confirmed open", "A paper from the last ten years states that the problem is still open."],
          "E2": ["Provisionally open", "Later work reports progress on it or restates it, and our literature search found no solution."],
          "E1": ["Provisionally open", "It is posed in the cited source and our literature search found no solution, but no later work confirms that it is still open."],
@@ -81,9 +81,9 @@ REFL = {"Literature": "Published result", "Internal (not a published record)": "
 RED_TEAM_NOTE = ("If the details would reveal a hidden answer or test, open the challenge with only the problem number and the challenge type, "
                  "and say that the details are sensitive; the team will arrange a private channel.")
 # 2026-12-18: AI estimates of difficulty and importance (same wording as index.html)
-CN_DIF = {1: "Approachable", 2: "Research project", 3: "Hard", 4: "Very hard"}
+CN_DIF = {1: "Accessible", 2: "Moderate", 3: "Hard", 4: "Very hard"}
 CN_DIFX = {1: "a clearly scoped instance or computation where real progress is possible in days to weeks with known methods", 2: "a well-posed question that likely needs several months of focused work and some new idea",
-           3: "experts have worked on it for years, or it needs a genuinely new method", 4: "one of the famous hard problems of its field"}
+           3: "experts have worked on it for years, or it needs a genuinely new method", 4: "beyond current methods: a solution would need a major conceptual advance"}
 CN_IMP = {1: "Specialist", 2: "Notable", 3: "Major", 4: "Central"}
 CN_IMPX = {1: "a full answer matters mainly to a small community", 2: "a full answer would be a significant result in its subfield",
            3: "a full answer would change how a subfield works or settle a widely discussed question", 4: "a full answer would be recognised across physics"}
@@ -443,7 +443,7 @@ class Renderer:
               ["Subfield", f'<a href="{self.link("commons/f/" + f["key"] + "/s/" + s["slug"])}">{esc(s["name"])}</a>' if sub_ok else ""],
               ["Status", status_html],
               ["Open since", (f'{p["year"]}' + (f' <span class="muted">({yrs} year{"" if yrs == 1 else "s"})</span>' if yrs and yrs > 0 else "")) if p.get("year") else ""],
-              ["Kind", ('<span class="ctier land">Landmark</span>' if p.get("tier") == "landmark" else esc(CN_TIER[p["tier"]])) if p.get("tier") in CN_TIER else ""],
+              ["Tier", (f'<span title="{esc(CN_TIERX[p["tier"]])}">' + ('<span class="ctier land">Tier 1 · Landmark</span> <span class="muted small">(top tier, hardest)</span>' if p.get("tier") == "landmark" else esc(CN_TIER[p["tier"]]) + ' <span class="muted small">(of 4)</span>') + '</span>') if p.get("tier") in CN_TIER else ""],
               ["Type", esc(CN_TYPE.get(p.get("type"), ""))],
               ["Importance", f'<span title="{esc(CN_IMPX[p["importance"]] + ". " + CN_RATEX)}">{CN_IMP[p["importance"]]} <span class="muted small">(AI estimate)</span></span>' if p.get("importance") in CN_IMP else ""],
               ["Difficulty", f'<span title="{esc(CN_DIFX[p["difficulty"]] + ". " + CN_RATEX)}">{CN_DIF[p["difficulty"]]} <span class="muted small">(AI estimate)</span></span>' if p.get("difficulty") in CN_DIF else ""],
