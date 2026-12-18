@@ -3027,10 +3027,13 @@ function cnIndex() {
     <ul class="cn-subs"><li><a href="${cnHash(f.key)}"${sel.s ? "" : ` aria-current="true"`}><span>All subfields</span><b class="num">${f.n}</b></a></li>${f.subs.map((s, j) =>
     `<li><a href="${sel.s === s.slug ? cnHash(f.key) : cnHash(f.key, s.slug)}"${sel.s === s.slug ? ` aria-current="true"` : ""}>${sw(f.group, cnSP(f, j) + 10)}<span>${esc(s.name)}</span><b class="num">${s.n}</b></a></li>`).join("")}</ul>`;
 }
+/* 12-18: filter by how long a problem has been open (years since first posed) */
+const CN_OPEN = [["lt5", "Under 5 years"], ["5to20", "5 to 20 years"], ["20to50", "20 to 50 years"], ["50p", "50 years or more"]];
+function cnOpenBand(r) { if (!r.year) return ""; const n = discYear() - r.year; return n < 5 ? "lt5" : n < 20 ? "5to20" : n < 50 ? "20to50" : "50p"; }
 function cnFiltered() {
   const sel = S.cnSel, F = S.cnF, q = F.q.trim().toLowerCase(), qs = q.split(/\s+/).filter(Boolean);
   const TR = { landmark: 0, grand_challenge: 1 };
-  const rows = cnRows().filter(r => (!sel.f || r.field === sel.f) && (!sel.s || r.sub === sel.s) && (!F.st || r.st === F.st) && (!F.k || (F.k === "c" ? r.kind === "b" || r.ver === "checker" || r.ver === "lean" : r.kind === F.k))
+  const rows = cnRows().filter(r => (!sel.f || r.field === sel.f) && (!sel.s || r.sub === sel.s) && (!F.st || r.st === F.st) && (!F.y || cnOpenBand(r) === F.y) && (!F.t || r.tier === F.t) && (!F.k || (F.k === "c" ? r.kind === "b" || r.ver === "checker" || r.ver === "lean" : r.kind === F.k))
     && qs.every(w => r.q.includes(w.replace(/^pc-0*/, "pc-"))));
   const rk = r => r.tier in TR ? TR[r.tier] : r.kind === "b" ? 2 : 3;
   const nc = r => r.p ? r.p.n : S.cf?.community_own?.[`Problem ${r.num}`]?.n ?? (S.cf?.community_own?.[`Problem ${r.num}`]?.community_solutions || []).length;   /* 12-12 */
@@ -3063,7 +3066,7 @@ function cnList(more) {
   if (more) el.insertAdjacentHTML("beforeend", R.slice(more, n).map(cnRow).join(""));
   else el.innerHTML = R.length ? R.slice(0, n).map(cnRow).join("") : `<p class="muted" style="padding:12px 0">No problem matches.</p>`;
   document.getElementById("cn-lt").innerHTML = f ? `${esc(f.name)}${s ? ` <span class="muted">›</span> ${esc(s.name)}` : ""}` : "All problems";
-  document.getElementById("cn-lc").textContent = `${R.length} problem${R.length === 1 ? "" : "s"}` + (S.cnF.q || S.cnF.st || S.cnF.k ? " match" + (R.length === 1 ? "es" : "") : "");
+  document.getElementById("cn-lc").textContent = `${R.length} problem${R.length === 1 ? "" : "s"}` + (S.cnF.q || S.cnF.st || S.cnF.k || S.cnF.y || S.cnF.t ? " match" + (R.length === 1 ? "es" : "") : "");
   const b = document.getElementById("cn-more"); b.hidden = n >= R.length; b.textContent = `Show ${Math.min(50, R.length - n)} more of ${R.length - n}`;
 }
 function cnRoute(h, animate) {
@@ -3110,7 +3113,7 @@ function cnMount() {
   cnFigEvents(svg, cnCtx0);
   const q = document.getElementById("cn-q"); let tq = 0;
   q.addEventListener("input", () => { clearTimeout(tq); tq = setTimeout(() => { S.cnF.q = q.value; cnList(0); }, 140); });
-  [["cn-st", "st"], ["cn-k", "k"], ["cn-so", "so"]].forEach(([id, k]) => { const el = document.getElementById(id); el.onchange = () => { S.cnF[k] = el.value; cnList(0); }; });
+  [["cn-st", "st"], ["cn-k", "k"], ["cn-y", "y"], ["cn-t", "t"], ["cn-so", "so"]].forEach(([id, k]) => { const el = document.getElementById(id); el.onchange = () => { S.cnF[k] = el.value; cnList(0); }; });
   document.getElementById("cn-more").onclick = () => { const a = S.cnN; S.cnN += 50; cnList(a); };
 }
 const gcPayload = document.getElementById("grand-challenges-data");
@@ -3161,7 +3164,7 @@ function viewGrandChallenges(id) {
 }
 function viewCommons() {
   cnLoad();
-  const all = commonsRows(), SV = solvedRows(all), F = S.cnF || (S.cnF = { q: "", st: "", k: "", so: "notable" });
+  const all = commonsRows(), SV = solvedRows(all), F = S.cnF || (S.cnF = { q: "", st: "", k: "", so: "notable", y: "", t: "" });
   const ready = S.cf !== undefined;
   const rows = ready ? cnRows() : [], T = ready ? cnTree() : null;
   const cnt = s => rows.filter(r => r.st === s).length;
@@ -3228,6 +3231,8 @@ function viewCommons() {
         <input type="search" id="cn-q" placeholder="Search title, topic or number" value="${esc(F.q)}" aria-label="Search problems">
         <label class="small muted" for="cn-st">Status</label><select id="cn-st"><option value="">All</option>${Object.entries(CN_ST).map(([k, v]) => `<option value="${k}" ${F.st === k ? "selected" : ""}>${v[0]}</option>`).join("")}</select>
         <label class="small muted" for="cn-k">Problems</label><select id="cn-k"><option value="">All</option><option value="c" ${F.k === "c" ? "selected" : ""}>With checker</option><option value="b" ${F.k === "b" ? "selected" : ""}>Our problems</option><option value="p" ${F.k === "p" ? "selected" : ""}>Founding Collection</option></select>
+        <label class="small muted" for="cn-y">Open for</label><select id="cn-y"><option value="">Any time</option>${CN_OPEN.map(([k, v]) => `<option value="${k}" ${F.y === k ? "selected" : ""}>${v}</option>`).join("")}</select>
+        <label class="small muted" for="cn-t">Scope</label><select id="cn-t"><option value="">All</option>${Object.entries(CN_TIER).map(([k, v]) => `<option value="${k}" ${F.t === k ? "selected" : ""}>${v}</option>`).join("")}</select>
         <label class="small muted" for="cn-so">Order</label><select id="cn-so"><option value="notable">Landmarks first</option><option value="no" ${F.so === "no" ? "selected" : ""}>Number</option><option value="old" ${F.so === "old" ? "selected" : ""}>Open longest</option><option value="act" ${F.so === "act" ? "selected" : ""}>Most community results</option><option value="new" ${F.so === "new" ? "selected" : ""}>Untouched first</option></select>
       </div>
       <div class="ctab" id="cn-list"></div>
