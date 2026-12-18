@@ -18717,6 +18717,236 @@
       ],
       "community_issue": 2891,
       "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/2891"
+    },
+    "2938": {
+      "id": "PC-090303",
+      "no": 90303,
+      "title": "What is the exact asymptotic GHZ distillation rate of a triangle of dephased Bell pairs?",
+      "summary": "Three separated laboratories, Alice ($A$), Bob ($B$), and Charlie ($C$), share $n$ independent copies of a triangle network whose edges carry identically prepared, independently dephased two-qubit Bell pairs. Writing $\\Phi_2 :=",
+      "statement": "Three separated laboratories, Alice ($A$), Bob ($B$), and Charlie ($C$), share $n$ independent copies of a triangle network whose edges carry identically prepared, independently dephased two-qubit Bell pairs. Writing $\\Phi_2 := |\\Phi^+\\rangle\\langle\\Phi^+|$ and $\\Phi_2^- := |\\Phi^-\\rangle\\langle\\Phi^-|$ with $|\\Phi^\\pm\\rangle := \\frac{1}{\\sqrt{2}}(|00\\rangle \\pm |11\\rangle)$, each edge carries the rank-$2$ Bell-diagonal state\n$$\\sigma_p := (1 - p)\\,\\Phi_2 + p\\,\\Phi_2^- \\qquad \\bigl(0 < p < \\tfrac{1}{2}\\bigr),$$\nand each copy of the triangle is the six-qubit tripartite state\n$$\\tau_p := \\sigma_p^{AB} \\otimes \\sigma_p^{BC} \\otimes \\sigma_p^{CA} \\in \\mathcal{L}\\bigl(\\mathbb{C}^4_A \\otimes \\mathbb{C}^4_B \\otimes \\mathbb{C}^4_C\\bigr),$$\nwith no ancillary shared entanglement or classical side-flags. Applying a local phase flip $Z \\otimes I$ on any edge transforms $\\sigma_p$ into $\\sigma_{1-p}$, so $p \\in (1/2, 1)$ is locally unitarily equivalent to $1 - p$.\n\nFor a target rate $r \\ge 0$, the parties seek to distill $\\lfloor rn \\rfloor$ copies of the canonical three-qubit Greenberger–Horne–Zeilinger state $\\mathrm{GHZ}_3 := |\\mathrm{GHZ}_3\\rangle\\langle\\mathrm{GHZ}_3|$, $|\\mathrm{GHZ}_3\\rangle := \\frac{1}{\\sqrt{2}}(|000\\rangle + |111\\rangle)$, using trace-preserving tripartite local operations and classical communication (LOCC) channels $\\Lambda_n : \\mathcal{L}((\\mathbb{C}^4)^{\\otimes 3n}) \\to \\mathcal{L}((\\mathbb{C}^{2^{\\lfloor rn \\rfloor}})^{\\otimes 3})$ with vanishing trace-norm error on the full joint output:\n$$R_{\\triangle}(p) := \\sup\\left\\{ r \\ge 0 : \\lim_{n\\to\\infty} \\inf_{\\Lambda_n \\in \\mathrm{LOCC}} \\left\\| \\Lambda_n\\!\\left(\\tau_p^{\\otimes n}\\right) - \\mathrm{GHZ}_3^{\\otimes \\lfloor rn \\rfloor} \\right\\|_1 = 0 \\right\\}.$$\nAt the noiseless boundary $p = 0$, the resource reduces to three pure Bell pairs per triangle and $R_{\\triangle}(0) = 3/2$ (`arXiv:2611.38674`, `arXiv:2611.37558`); at $p = 1/2$, $\\sigma_{1/2} = \\frac{1}{2}(|00\\rangle\\langle 00| + |11\\rangle\\langle 11|)$ is separable on every edge and $R_{\\triangle}(1/2) = 0$.\n\n**Question:** For every $p \\in (0, 1/2)$, determine the exact asymptotic LOCC distillation rate $R_{\\triangle}(p)$ (in $\\mathrm{GHZ}_3$ states per triangle), providing both an explicit achievable LOCC protocol (or rate theorem) and a matching general LOCC converse. In particular, determine whether joint tripartite processing across the triangle can strictly beat independent link-by-link distillation followed by Bell-pair fusion ($\\frac{3}{2}[1 - h_2(p)]$).",
+      "best_known": "Let $h_2(x) := -x\\log_2 x - (1 - x)\\log_2(1 - x)$ denote the binary Shannon entropy in bits, and define\n$$d(p) := 1 - h_2(p), \\qquad c(p) := h_2\\!\\left(\\tfrac{1}{2} - \\sqrt{p(1 - p)}\\right).$$\nAcross the open parameter range $0 < p < 1/2$, a strict gap remains between the strongest known achievable rate and all published or preprint converse bounds:\n\n- **Published peer-reviewed bounds:**\n  $$\\frac{3}{2}\\, d(p) \\;\\le\\; R_{\\triangle}(p) \\;\\le\\; 2\\, d(p).$$\n  - *Achievable lower bound (Bennett, DiVincenzo, Smolin, and Wootters 1996; Meignant, Markham, and Grosshans 2019):* One-way hashing (`arXiv:quant-ph/9604024`, *Phys. Rev. A* **54**, 3824, Section 3.2.3) applied independently on each edge distills pure Bell pairs at rate $1 - S(\\sigma_p) = 1 - h_2(p) = d(p)$ ebits per copy. Grouping pairs of triangles ($2$ Bell pairs per edge at rate $d(p)$) and executing the local CNOT-and-$Z$-measurement fusion primitive (`arXiv:1811.05445`, *Phys. Rev. A* **100**, 052333) across the three cyclic two-edge spanning trees $\\{\\{AB,BC\\}, \\{BC,CA\\}, \\{CA,AB\\}\\}$ yields $\\frac{3}{2} d(p)$ copies of $\\mathrm{GHZ}_3$ per triangle. By comparison, standard multipartite baselines, such as fusing noisy edges before GHZ hashing ($\\frac{3}{2}[1 - h_2(2p(1-p))]$), single-copy $ZZ$-parity projection ($1 - h_2(\\frac{1-(1-2p)^3}{2})$), Salek–Winter state combing ($1 - \\frac{3}{2} h_2(p)$, `arXiv:2308.01134`, *IEEE Trans. Inf. Theory* **71**, 4374, Theorem 3), and computational-basis coherent omniscience ($\\frac{3}{2} - 3 h_2(p)$, `arXiv:2308.01134`, Theorem 6), all achieve strictly smaller rates for $0 < p < 1/2$ (e.g., at $p = 0.10$, $0.796507$ vs. $0.479884$, $0.198371$, $0.296507$, and $0.093013$, respectively).\n  - *Bipartite-cut Rains converse (Rains 1999 & 2001):* Grouping Bob and Charlie into one party merges the internal $BC$ link and leaves $\\sigma_p^{AB}\\otimes\\sigma_p^{AC}$ across the bipartition $A:BC$. Because $\\sigma_p$ is maximally correlated in the computational basis with Gram matrix $\\alpha = \\frac{1}{2}\\begin{pmatrix} 1 & 1-2p \\\\ 1-2p & 1 \\end{pmatrix}$, Rains (`arXiv:quant-ph/9809082`, *Phys. Rev. A* **60**, 179; `arXiv:quant-ph/0008047`, *IEEE Trans. Inf. Theory* **47**, 2921, Theorem 6.2) proved that its PPT-distillable entanglement and Rains relative entropy equal $D_\\Gamma(\\sigma_p) = H(\\alpha_{11}, \\alpha_{22}) - S(\\alpha) = 1 - h_2(p) = d(p)$ (and additivity holds across $\\sigma_p^{\\otimes 2}$, witnessed above by the separable comparator $\\sigma_{\\mathrm{sep}} = \\frac{1}{2}(\\Phi_2 + \\Phi_2^-)$). Since each $\\mathrm{GHZ}_3$ carries $1$ ebit across $A:BC$, $R_{\\triangle}(p) \\le 2 d(p)$.\n\n- **2026 multipartite entanglement & network literature audit (including unrefereed preprints):**\n  - *Multipartite Rains and hurricane entanglement (Murray, Bhattacharya, Cerezo, Lyu, and Wilde, `arXiv:2608.11406`, Aug 2026):* Proves that the asymptotic pure-state distillation upper bound from hurricane entanglement reduces on pairwise networks to the minimum bipartite Rains cut ($2 d(p)$ here) and explicitly identifies noisy pairwise entangled networks as an open problem (Section 8, `Conclusion`).\n  - *Conference key in memoryless pair-entangled networks (Neumann, Kampermann, Bruß, and Trushechkin, `arXiv:2605.18399`, May 2026):* Even under LOSR+PP without quantum memory, Theorem 5 upper-bounds the conference key rate by $\\frac{3}{2} E_F^\\infty(\\sigma_p) = \\frac{3}{2} c(p)$.\n  - *Minimum measured correlation entanglement (Shekhar and Elkouss, `arXiv:2611.37558`, Nov 2026):* Determines $R_{\\mathrm{GHZ}}$ for pure-edge networks (Theorem 1, proving $R_\\triangle(0) = 3/2$) and *locally flagged* correlated Bell networks (Section 6), leaving unflagged noisy mixtures $\\tau_p$ open.\n  - *Marginal entanglement balance and mixed-network dilution bound (Ishihara, Roga, and Takeoka, `arXiv:2611.38674v1`, Nov 2026, unrefereed preprint):* Introduces the regularized marginal entanglement balance $\\tilde{M}_{N,\\infty}$, closing pure-edge triangles ($R_\\triangle(0) = 3/2$) and erasure-channel triangles ($Q_{\\mathrm{GHZ},3}^\\leftrightarrow = \\frac{3}{2}(1-p_e)$ where $E_C = E_D$). Evaluating Theorem 1 directly on $\\tau_p$ gives $\\tilde{M}_{\\{A,B,C\\},\\infty}(\\tau_p) = \\frac{1}{3}(2+2+2) - \\frac{1}{6}(3 d(p)) = \\frac{3}{2} + \\frac{1}{2} h_2(p) > \\frac{3}{2}$, whereas Theorem 2 (diluting each edge from pure Bell pairs at entanglement cost $E_C(\\sigma_p)$) yields $\\frac{3}{2} E_D(\\sigma_p) \\le R_\\triangle(p) \\le \\frac{3}{2} E_C(\\sigma_p) = \\frac{3}{2} c(p)$.\n  - *Exact mixed-state irreversibility gap of $\\sigma_p$ (Vidal, Dür, and Cirac 2002, `arXiv:quant-ph/0112131`, *Phys. Rev. Lett.* **89**, 027901; Gu, Wang, and Qiu, `arXiv:2612.22293v1`, Dec 14, 2026, unrefereed preprint):* Shows $E_C(\\sigma_p) = E_F(\\sigma_p) = c(p)$ (via additivity of $E_F$ in VDC02 and exponential Schmidt-number profile threshold $t_0(\\sigma_p) = c(p)$ for its Rohrlich purification $|\\chi_p\\rangle$ in GWQ26 Theorems 2–3), establishing a strictly positive irreversibility gap $E_C(\\sigma_p) - E_D(\\sigma_p) = c(p) - d(p) > 0$ for every $p \\in (0, 1/2)$. Even combining the published Rains cut with `arXiv:2611.38674v1` Theorem 2 leaves the unclosed interval\n    $$\\frac{3}{2}\\, d(p) \\;\\le\\; R_{\\triangle}(p) \\;\\le\\; \\min\\Bigl\\{ 2\\, d(p),\\; \\tfrac{3}{2}\\, c(p) \\Bigr\\},$$\n    where $\\frac{3}{2} c(p) < 2 d(p)$ for $0 < p < p_* \\approx 0.0915232491$ and $2 d(p) < \\frac{3}{2} c(p)$ for $p_* < p < 1/2$ (e.g., $[1.0704045643, 1.2873538130]$ at $p = 0.05$, and $[0.7965066096, 1.0620088128]$ at $p = 0.10$).",
+      "field": "quantum_information",
+      "sub": "other",
+      "also": [],
+      "tags": [],
+      "status": "open",
+      "type": "numerical_bound",
+      "tier": "research_frontier",
+      "evidence": "E2",
+      "checked": "2026-12-18",
+      "verification": "expert",
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/2611.38674",
+          "title": "Fundamental limits of multipartite entanglement and common key distribution in quantum networks",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2611.37558",
+          "title": "An Entanglement Monotone for GHZ Distillation",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2608.11406",
+          "title": "Flood of multipartite Rains entanglement",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/quant-ph/9604024",
+          "title": "Mixed State Entanglement and Quantum Error Correction",
+          "role": "background"
+        }
+      ],
+      "proposers": [
+        {
+          "name": "Qingyun Qian",
+          "affiliation": "The Hong Kong University of Science and Technology (Guangzhou)",
+          "profile": "https://github.com/QingyunQian"
+        }
+      ],
+      "community_issue": 2938,
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/2938"
+    },
+    "2939": {
+      "id": "PC-090304",
+      "no": 90304,
+      "title": "Can list-dependent quantum shadow tomography always achieve dimension-free O(log M / ε^2) copy complexity?",
+      "summary": "Fix a finite Hilbert-space dimension $d \\ge 2$ and let $\\mathcal{D}(\\mathbb{C}^d)$ denote the set of $d \\times d$ density operators ($\\rho \\succeq 0$, $\\operatorname{Tr}\\rho = 1$). Let $E_1, \\dots, E_M$ ($M \\ge 2$) be a known",
+      "statement": "Fix a finite Hilbert-space dimension $d \\ge 2$ and let $\\mathcal{D}(\\mathbb{C}^d)$ denote the set of $d \\times d$ density operators ($\\rho \\succeq 0$, $\\operatorname{Tr}\\rho = 1$). Let $E_1, \\dots, E_M$ ($M \\ge 2$) be a known finite list of two-outcome effect operators satisfying $0 \\preceq E_j \\preceq I_d$ for every $j \\in \\{1, \\dots, M\\}$, and fix an additive accuracy parameter $\\varepsilon \\in (0, 1/4)$. (Equivalently, up to a factor of $2$ in $\\varepsilon$, any bounded Hermitian observables $O_j$ with $\\|O_j\\|_\\infty \\le 1$ reduce to effects $E_j = \\tfrac{1}{2}(I_d + O_j) \\in [0, I_d]$ via $\\operatorname{Tr}(\\rho O_j) = 2\\operatorname{Tr}(\\rho E_j) - 1$.)\n\nAn $N$-copy **list-dependent shadow-tomography strategy** for $(E_1, \\dots, E_M)$ consists of a single collective positive operator-valued measure (POVM) $\\{Q_z\\}_{z \\in \\mathcal{Z}}$ acting jointly on $(\\mathbb{C}^d)^{\\otimes N}$ ($Q_z \\succeq 0$, $\\sum_{z \\in \\mathcal{Z}} Q_z = I_{d^N}$) together with a classical post-processing map $g : \\mathcal{Z} \\to [0, 1]^M$ producing estimates $\\widehat{\\mu} = (\\widehat{\\mu}_1, \\dots, \\widehat{\\mu}_M) = g(Z)$ upon observing outcome $Z$ distributed as $\\Pr_\\rho[Z = z] = \\operatorname{Tr}\\!\\left(Q_z \\rho^{\\otimes N}\\right)$. The POVM and decoder may depend arbitrarily on $d$, $\\varepsilon$, and the pre-specified list $(E_1, \\dots, E_M)$, may act coherently across all $N$ copies, and are subject to no computational-efficiency constraint, but must be fixed prior to receiving $\\rho^{\\otimes N}$.\n\n**Question:** Does there exist a universal constant $C > 0$, independent of $d$, $M$, $\\varepsilon$, and the choice of effects $E_1, \\dots, E_M$, such that for every integer $d \\ge 2$, every $M \\ge 2$, every list $0 \\preceq E_1, \\dots, E_M \\preceq I_d$, and every $\\varepsilon \\in (0, 1/4)$, there is an $N$-copy collective shadow-tomography strategy with\n$$N \\le \\left\\lceil C \\frac{\\log M}{\\varepsilon^2} \\right\\rceil$$\nachieving simultaneous accuracy at constant confidence $2/3$ uniformly over all states:\n$$\\inf_{\\rho \\in \\mathcal{D}(\\mathbb{C}^d)} \\Pr_\\rho\\!\\left[\\max_{1 \\le j \\le M} \\left|\\widehat{\\mu}_j - \\operatorname{Tr}(\\rho E_j)\\right| \\le \\varepsilon\\right] \\ge \\frac{2}{3}?$$\n\n**Distinction from adjacent models:** Unlike *measurement-oblivious classical shadows* (`arXiv:2002.08953`), where the measurement must be chosen before the target observables are revealed and general observables incur $\\operatorname{poly}(d)$ sample overhead (e.g., $O(d \\varepsilon^{-2} \\log M)$ for random global Cliffords on general states), the list $(E_1, \\dots, E_M)$ is known upfront here. Unlike *single-copy or memoryless protocols* (`arXiv:2111.05881v2`), which require $\\widetilde{\\Omega}(\\min\\{M, d\\}/\\varepsilon^2)$ copies, and *online shadow tomography* (`arXiv:1904.08747`, `arXiv:2607.29686v2`), where observables arrive adaptively one at a time, all $M$ effects are fixed before any collective measurement on $\\rho^{\\otimes N}$. Note also that achieving $O(\\varepsilon^{-2} \\log M)$ at constant failure probability $\\delta = 1/3$ automatically implies $O(\\varepsilon^{-2} \\log M \\log(1/\\delta))$ for arbitrary $\\delta \\in (0, 1/2)$ by repeating the simultaneous solver $R = O(\\log(1/\\delta))$ times and taking coordinatewise medians (with no union bound over $M$).",
+      "best_known": "1. **Classical and commuting baselines:** If $\\rho$ and $E_1, \\dots, E_M$ are diagonal in a common basis, or more generally whenever $[E_i, E_j] = 0$ for all $i, j$, simultaneous projective measurement in a common eigenbasis followed by empirical averaging and a union bound achieves additive error $\\le \\varepsilon$ with failure probability $\\le \\delta$ using $O(\\varepsilon^{-2} \\log(M/\\delta))$ copies, independent of $d$ (`arXiv:1711.01053`, Proposition 17). The open problem therefore isolates the statistical cost of non-commutativity under unrestricted collective measurements.\n\n2. **Information-theoretic lower bound (Aaronson, 2018):** In `arXiv:1711.01053` (STOC 2018, Theorem 19), Aaronson proved that any collective shadow-tomography strategy succeeding with probability $\\ge 2/3$ requires\n   $$N = \\Omega\\!\\left(\\frac{\\min\\{d^2, \\log M\\}}{\\varepsilon^2}\\right)$$\n   copies in the worst case (constructed from a packing of $K = \\lfloor c^{N^2} \\rfloor$ Haar-random $(N/2)$-dimensional subspaces in $N = \\lfloor \\min\\{d, \\sqrt{\\log_2 M}\\}\\rfloor$ dimensions and states $\\sigma_i = (1 - 6\\varepsilon)I_N/N + 6\\varepsilon(2/N)\\mathbb{P}_i$, whose Holevo entropy deficit is $1 - h_2(\\tfrac{1}{2} + 3\\varepsilon) = \\tfrac{18}{\\ln 2}\\varepsilon^2 + O(\\varepsilon^4)$). Whenever $d^2 \\ge \\Omega(\\log M)$, this yields the matching $\\Omega(\\varepsilon^{-2}\\log M)$ lower bound; conversely, for fixed small dimension $d^2 \\le \\log M$, full state tomography already achieves $O(d^2/\\varepsilon^2) \\le O(\\varepsilon^{-2}\\log M)$ copies.\n\n3. **Dimension-dependent polylogarithmic bounds (2018–2026):**\n   - Aaronson (`arXiv:1711.01053`, Theorem 2) introduced the first shadow-tomography algorithm using $\\widetilde{O}(\\varepsilon^{-4} \\log(1/\\delta) \\log^4 M \\log d)$ copies via the Quantum OR bound, gentle search, and online state learning.\n   - Aaronson and Rothblum (`arXiv:1904.08747`, STOC 2019) connected gentle measurement to differential privacy to give an online protocol using $O(\\log^2 M \\log^2 d)$ copies at constant $\\varepsilon$ (and Bădescu and O'Donnell, `arXiv:2011.10908v4` / *TheoretiCS* **3**, 7, 2024, Theorem `thm:shadow-tomog`, improved the online/offline bound to $\\widetilde{O}(\\varepsilon^{-4}\\log^2 M \\log d)$ via quantum threshold search).\n   - Chen, O'Donnell, Pelecanos, and Wright (`arXiv:2607.29686v2`, August 2026, Theorem 1.2) introduced the quantum Efron–Stein / excitation decomposition and obtained $O(\\varepsilon^{-3} \\log M \\sqrt{\\log d})$ copies even in the online setting (matching classical adaptive data analysis rates and strictly improving all three exponents over Bădescu–O'Donnell).\n\n4. **High-precision regime settling $O(\\varepsilon^{-2} \\log M)$ for $\\varepsilon \\le O(1/d)$ (2024–2025):**\n   - Chen, Li, and Liu (`arXiv:2407.13874`, Theorem 2.1) proved that $O(\\varepsilon^{-2} \\log M)$ copies suffice (even for measurement-oblivious classical shadows) in the high-precision regime $\\varepsilon = O(d^{-12})$.\n   - Pelecanos, Spilecki, and Wright (`arXiv:2510.07788`, Theorem 1.9 / Theorem 7.1) tightened this via the debiased Keyl's algorithm to $O\\!\\left(\\log M \\cdot \\bigl(\\min\\{\\sqrt{rF}/\\varepsilon, F^{2/3}/\\varepsilon^{4/3}\\} + \\varepsilon^{-2}\\bigr)\\right)$ for rank-$r$ states and $\\operatorname{Tr}(E_j^2) \\le F$, which evaluates at worst-case $r, F \\le d$ to $O(\\varepsilon^{-2}\\log M)$ whenever $\\varepsilon = O(1/d)$ (complemented by metrological instance-optimal few-copy characterizations in `arXiv:2602.04952v3`). All such bounds leave the moderate-precision regime $\\varepsilon \\gg 1/d$ unresolved.\n\n5. **Dimension-free polylogarithmic breakthrough and the remaining $\\log M$ gap (Aug–Oct 2026):**\n   - Following Sinha's computationally efficient dimension-free $O(\\varepsilon^{-2}\\sqrt{M}\\log M)$ protocol (`arXiv:2411.01420`, STOC 2025) and Chen–O'Donnell–Pelecanos–Wright's $O(\\varepsilon^{-2}\\sqrt{M})$ online protocol (`arXiv:2607.29686v2`, Theorem 1.3), **Jeronimo, Huang, and Liu** (`arXiv:2608.06345v3`, revised September 30, 2026; Definition 1.1, Theorem 1.2, and Theorem 5.8) resolved the existence of dimension-free polylogarithmic shadow tomography by proving a collective copy complexity of\n     $$N = O\\!\\left(\\frac{\\log M \\log(M/\\delta)}{\\varepsilon^2}\\right)$$\n     for all $(d, M, \\varepsilon, \\delta)$ via an averaged rotated-Petz recovery pretty-good measurement (PGM), Sion's minimax theorem on a common rounded grid alphabet, trace-distance net lifting, and geometric precision refinement (alongside an $O(\\varepsilon^{-2}\\log^3(2M/\\delta))$ sequential posterior-PGM bound in Theorem 5.5).\n   - Independently, **Grewal, Pelecanos, Spilecki, Tang, and Wright** (`arXiv:2610.06781v1`, October 5, 2026; Theorems 1.1 and 4.2) proved the identical dimension-free bound $O(\\varepsilon^{-2}\\log M \\log(M/\\delta))$ using the integral PGM on an arbitrary prior, exponential concentration of \"bad\" prior states (`Lemma 4.3`), prior-reweighting median boosting (`Appendix A`), and Sion's minimax theorem. They also constructed explicit counterexamples (`Section 2.5`) showing that the naive PGM error probability on fixed states can decay polynomially or sub-exponentially ($1/\\operatorname{poly}(d\\varepsilon')$ on an odd-$d$ circulant cycle ensemble where computational-basis measurement has zero error above $2/(d-1)$, and sub-exponentially on a continuous-arc single-qubit tensor ensemble), explaining why PGM boosting retains the extra $\\log M$ factor.\n\nAt constant failure probability $\\delta = 1/3$, the optimal dimension-free copy complexity therefore remains open within the exact logarithmic factor gap\n$$\\Omega\\!\\left(\\frac{\\log M}{\\varepsilon^2}\\right) \\quad\\text{versus}\\quad O\\!\\left(\\frac{\\log^2 M}{\\varepsilon^2}\\right)$$\n(while for $\\varepsilon \\gg 1/d$ and $\\sqrt{\\log d}/\\varepsilon \\ll \\log M$, `arXiv:2607.29686v2` remains tighter via its dimension-dependent $O(\\varepsilon^{-3}\\log M \\sqrt{\\log d})$ rate).",
+      "field": "quantum_information",
+      "sub": "other",
+      "also": [],
+      "tags": [],
+      "status": "open",
+      "type": "conjecture",
+      "tier": "research_frontier",
+      "evidence": "E3",
+      "checked": "2026-12-18",
+      "verification": "expert",
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/2610.06781",
+          "title": "Pretty good shadow tomography",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2608.06345",
+          "title": "Dimension-Free Polylogarithmic Quantum Shadow Tomography",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/1711.01053",
+          "title": "Shadow Tomography of Quantum States",
+          "role": "background"
+        }
+      ],
+      "proposers": [
+        {
+          "name": "Qingyun Qian",
+          "affiliation": "The Hong Kong University of Science and Technology (Guangzhou)",
+          "profile": "https://github.com/QingyunQian"
+        }
+      ],
+      "community_issue": 2939,
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/2939"
+    },
+    "2941": {
+      "id": "PC-090305",
+      "no": 90305,
+      "title": "Can two zero-key bipartite classical sources jointly yield a positive secret-key rate?",
+      "summary": "Let $p_{ABE}$ and $q_{A'B'E'}$ be joint probability distributions on finite alphabets $\\mathcal{A} \\times \\mathcal{B} \\times \\mathcal{E}$ and $\\mathcal{A}' \\times \\mathcal{B}' \\times \\mathcal{E}'$. In the bipartite source model",
+      "statement": "Let $p_{ABE}$ and $q_{A'B'E'}$ be joint probability distributions on finite alphabets $\\mathcal{A} \\times \\mathcal{B} \\times \\mathcal{E}$ and $\\mathcal{A}' \\times \\mathcal{B}' \\times \\mathcal{E}'$. In the bipartite source model of Maurer [1] and Ahlswede–Csiszár [2], two honest parties, Alice holding $A$ and Bob holding $B$, receive $n$ independent and identically distributed samples $(A^n, B^n)$ from $p_{ABE}$, possess unlimited local private randomness, and execute an arbitrary finite-round interactive protocol over an authenticated public channel whose full transcript $F$ is observed by a passive eavesdropper Eve. Eve holds **only** the classical side-information sequence $E^n$ and the public transcript $F$; she is **not** given a quantum purification of the honest parties' correlations.\n\nA nonnegative rate $R \\ge 0$ (in bits per source sample) is achievable if, for every $\\varepsilon > 0$ and all sufficiently large $n$, there exists an interactive public-discussion protocol outputting keys $K_A, K_B \\in \\mathcal{K}_n$ with $\\frac{1}{n}\\log_2 |\\mathcal{K}_n| \\ge R - \\varepsilon$, agreement probability $\\Pr[K_A = K_B] \\ge 1 - \\varepsilon$, and total-variation secrecy and uniformity $\\|p_{K_A E^n F} - u_{\\mathcal{K}_n} \\otimes p_{E^n F}\\|_{\\mathrm{TV}} \\le \\varepsilon$ (equivalently strong or weak mutual-information secrecy [3]). Denote by $K_{\\mathrm{cl}}(p)$ (equivalently $S(A; B \\Vert E)_p$) the supremum of achievable secret-key rates of $p$. For two sources $p_{ABE}$ and $q_{A'B'E'}$, let $p \\otimes q$ be their independent product distribution\n$$(p \\otimes q)(a, a', b, b', e, e') := p_{ABE}(a, b, e)\\, q_{A'B'E'}(a', b', e'),$$\nwhere Alice observes $(A, A')$, Bob observes $(B, B')$, and Eve observes $(E, E')$.\n\n**Open Question:** Does there exist a pair of finite-alphabet classical probability distributions $p_{ABE}$ and $q_{A'B'E'}$ such that each source individually has zero asymptotic secret-key rate, yet their independent product yields a strictly positive asymptotic secret-key rate:\n$$K_{\\mathrm{cl}}(p) = K_{\\mathrm{cl}}(q) = 0, \\qquad K_{\\mathrm{cl}}(p \\otimes q) > 0?$$\nAn affirmative resolution requires exhibiting a concrete pair $(p, q)$ together with rigorous converses proving $K_{\\mathrm{cl}}(p) = 0$ and $K_{\\mathrm{cl}}(q) = 0$ against arbitrary interactive public-discussion protocols and arbitrary blocklengths, alongside an achievable protocol establishing $K_{\\mathrm{cl}}(p \\otimes q) > 0$. A negative resolution requires proving tensor-product closure of the entire zero-key class: $K_{\\mathrm{cl}}(p) = K_{\\mathrm{cl}}(q) = 0 \\implies K_{\\mathrm{cl}}(p \\otimes q) = 0$ for all finite classical sources $p, q$. (Because $K_{\\mathrm{cl}}(p^{\\otimes k}) = k\\, K_{\\mathrm{cl}}(p)$ for every integer $k \\ge 1$, combining copies of a single zero-key source cannot produce activation.)",
+      "best_known": "As of December 2026, bipartite superactivation of the classical secret-key rate remains **open**, even after the recent affirmative proof that bipartite bound information exists:\n\n- **Existence of bipartite bound information (Pauwels, Gisin, and Renner, 2026):** In `arXiv:2607.25838v2` (*Phys. Rev. Lett.*, published online 7 December 2026, `doi:10.1103/7b2s-gxy3`) [4], Pauwels, Gisin, and Renner resolve the 26-year-old bipartite bound-information conjecture of Gisin and Wolf [5] (`arXiv:quant-ph/0005042`). They exhibit an explicit binary–binary–ternary source $p_\\star$ ($A,B \\in \\{0,1\\}$, $E \\in \\{0,1,\\bot\\}$) with joint slices $M_e(a,b) := p_\\star(a,b,e)$ given by\n  $$M_0 = \\frac{1}{36}\\begin{pmatrix} 5 & 2 \\\\ 2 & 0 \\end{pmatrix}, \\qquad M_1 = \\frac{1}{36}\\begin{pmatrix} 0 & 2 \\\\ 2 & 5 \\end{pmatrix}, \\qquad M_\\bot = \\frac{1}{36}\\begin{pmatrix} 5 & 4 \\\\ 4 & 5 \\end{pmatrix},$$\n  embedded inside a two-parameter bound-information family ($0 < t < 1/2$, $\\delta = t^2/(t^2+(1-t)^2)$, $2\\delta < \\epsilon \\le 4\\delta(1-\\delta)$). Writing $E = \\mathrm{BEC}_{1/2}(L)$ and $J = \\mathrm{BSC}_{1/5}(L)$ for a latent bit $L$, $J$ decouples $A$ and $B$ ($A \\perp B \\mid J$) while $1 - \\epsilon = \\frac{1}{2} > \\frac{9}{25} = (1 - 2\\delta)^2$ places $P_{E|AB}$ above $P_{J|AB}$ in the Körner–Marton less-noisy order. By Proposition 1 of Gohari, Günlü, and Kramer [6] (`arXiv:1709.05174v7`), $K_{\\mathrm{cl}}(p_\\star) \\le K_{\\mathrm{cl}}(P_{ABJ}) = 0$; meanwhile, rank-one determinant rigidity $\\det(aA + bB) = ab/36$ forces any decoupling channel $E \\to \\bar E$ to simulate $J$, which is impossible because $r_1 - r_0 = 6/5 > 1$, giving $I(A; B \\downarrow E)_{p_\\star} > 0$ (numerically $\\approx 0.000967$ bits, strictly above an elementary Pinsker floor of $(23328 \\ln 2)^{-1} \\approx 6.18 \\times 10^{-5}$ bits). Together with Khesin–Tung–Vedula's zero-equivalence theorem for reduced intrinsic information [7] (`arXiv:2308.09031`) and Renner–Wolf's formation lower bound [8], $0 = K_{\\mathrm{cl}}(p_\\star) < I(A; B \\downarrow\\downarrow E)_{p_\\star} \\le I(A; B \\downarrow E)_{p_\\star} \\le I_{\\mathrm{form}}(p_\\star)$. In their Outlook, Pauwels, Gisin, and Renner explicitly state that whether bipartite bound information can be activated remains open and propose $p_\\star$ and their family as concrete test resources [4]. (They also show that standard-basis measurements of the Horodecki qutrit family $\\sigma_\\alpha$ retain $K_{\\mathrm{cl}} > 0$ throughout $3 < \\alpha \\le 5$, whereas $\\alpha$-adapted POVMs yield bound information for $2 \\le \\alpha \\le 4$.)\n- **Protocol-level bipartite activation evidence (Prettico and Acín, 2013):** In `arXiv:1203.1445` (*Quantum Inf. Comput.* **13**, 245–265) [9], Prettico and Acín explicitly formulate the bipartite activation question and construct distributions from computational-basis/minimum-error measurements of qutrit Werner states $\\rho_W(p)$ and symmetric states $\\sigma(q)$ ($d=3$). Standard advantage distillation fails individually for $p \\le 3/5$ and $q \\le 1/5$, while a joint filtering plus advantage-distillation protocol achieves positive key for $p > p_c \\approx 0.5136$ at $q = 1/5$. Because failure of tested advantage-distillation schemes does not constitute a general converse against arbitrary interactive protocols, $K_{\\mathrm{cl}} = 0$ remains unproven for these individual factors.\n- **Closure obstructions for known zero-key classes:**\n  1. By Christandl, Renner, and Wolf [10], a finite source $q$ satisfies $I(A'; B' \\downarrow E')_q = 0$ if and only if $I_{\\mathrm{form}}(q) = 0$ (there exists $E' \\to \\bar E'$ with $A' \\perp B' \\mid \\bar E'$). Any such $q$ can be generated from scratch by public discussion, so $K_{\\mathrm{cl}}(p \\otimes q) = K_{\\mathrm{cl}}(p) = 0$; hence any superactivating pair must consist of two genuine bound-information sources ($I_{\\mathrm{form}} > 0$).\n  2. Let $\\mathcal{C}_{\\mathrm{ln}}$ be the class of sources admitting an auxiliary separator $J$ ($A \\perp B \\mid J$) with $P_{E|AB} \\succeq_{\\mathrm{ln}} P_{J|AB}$. By tensorization of the less-noisy order for independent product channels (via Csiszár's sum identity) combined with Proposition 1 of [6], if $p, q \\in \\mathcal{C}_{\\mathrm{ln}}$ then $p \\otimes q \\in \\mathcal{C}_{\\mathrm{ln}}$ and $K_{\\mathrm{cl}}(p \\otimes q) = 0$. In particular, **no pair drawn from the Pauwels–Gisin–Renner two-parameter family**, nor $p_\\star$ paired with Correia's December 2026 ternary unique-information counterexamples [11] (`doi:10.5281/zenodo.24991410`, also certified in $\\mathcal{C}_{\\mathrm{ln}}$), can superactivate. Similarly, any source certified by the linear-programming criterion of Masanes and Winter (`arXiv:0804.4523`, Lemma 7) [12] cannot activate any non-distillable source.\n- **Contrast with multipartite classical activation and quantum-side-information bound secrecy:** Multipartite bound information and its finite-copy superactivation exist for three or more honest parties [13, 14], where zero-key converses group honest parties across bipartitions that do not exist in the two-party setting. Recent late-2026 preprints by Sun, Bhatti, and Elkouss (`arXiv:2611.37185v2`) [15] and Mishra and Senthilkumar (`arXiv:2612.06566`) [16] establish exact classical-postprocessing thresholds for six-state, BB84, and depolarized qudit QKD against a *quantum* purifying adversary; they do not resolve classical product superactivation.",
+      "field": "quantum_information",
+      "sub": "other",
+      "also": [],
+      "tags": [],
+      "status": "open",
+      "type": "conjecture",
+      "tier": "research_frontier",
+      "evidence": "E3",
+      "checked": "2026-12-18",
+      "verification": "expert",
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/2607.25838",
+          "title": "Bipartite Bound Information Exists (Pauwels, Gisin, Renner)",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/1203.1445",
+          "title": "Can bipartite classical information resources be activated? (Prettico, Acin)",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/1305.0848",
+          "title": "Bound entangled states with a private key and their classical counterpart (Ozols, Smith, Smolin)",
+          "role": "background"
+        }
+      ],
+      "proposers": [
+        {
+          "name": "Qingyun Qian",
+          "affiliation": "The Hong Kong University of Science and Technology (Guangzhou)",
+          "profile": "https://github.com/QingyunQian"
+        }
+      ],
+      "community_issue": 2941,
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/2941"
+    },
+    "2942": {
+      "id": "PC-090306",
+      "no": 90306,
+      "title": "What is the classical-feedback-assisted quantum capacity of the half-erasure channel?",
+      "summary": "Consider a memoryless qubit erasure channel at erasure probability $p = 1/2$, mapping $\\mathcal{L}(\\mathbb{C}^2)$ into $\\mathcal{L}(\\mathbb{C}^3)$, where $\\mathbb{C}^3$ carries the orthonormal basis $\\{|0\\rangle, |1\\rangle,",
+      "statement": "Consider a memoryless qubit erasure channel at erasure probability $p = 1/2$, mapping $\\mathcal{L}(\\mathbb{C}^2)$ into $\\mathcal{L}(\\mathbb{C}^3)$, where $\\mathbb{C}^3$ carries the orthonormal basis $\\{|0\\rangle, |1\\rangle, |e\\rangle\\}$ and $V : \\mathbb{C}^2 \\to \\mathbb{C}^3$ is the isometric embedding $V|j\\rangle = |j\\rangle$ ($j \\in \\{0, 1\\}$). On every operator $X \\in \\mathcal{L}(\\mathbb{C}^2)$, the half-erasure channel acts via\n$$\\mathcal{E}_{1/2}(X) := \\frac{1}{2}\\, V X V^\\dagger + \\frac{1}{2}\\operatorname{Tr}(X)\\,|e\\rangle\\langle e|.$$\nThus each input state $\\rho$ either arrives intact inside the qubit subspace $\\operatorname{span}\\{|0\\rangle, |1\\rangle\\}$ with probability $1/2$, or is replaced by the orthogonal erasure flag $|e\\rangle\\langle e|$ with probability $1/2$, allowing Bob to read out the erasure event without disturbing an intact qubit.\n\nAlice and Bob begin without preshared entanglement and have no auxiliary forward classical channel. In an $n$-use adaptive protocol sending $k_n$ logical qubits ($d_n := 2^{k_n}$), Alice receives register $S \\cong \\mathbb{C}^{d_n}$ initially maximally entangled with an untouched reference $Z \\cong \\mathbb{C}^{d_n}$ in state $\\Phi_{ZS} := |\\Phi_{d_n}\\rangle\\langle\\Phi_{d_n}|$, where $|\\Phi_d\\rangle := d^{-1/2}\\sum_{j=0}^{d-1}|j\\rangle_Z |j\\rangle_S$. Across $n$ sequential uses of $\\mathcal{E}_{1/2}$:\n- both parties may retain arbitrary local quantum memories between uses;\n- after each channel use, Bob may perform an arbitrary quantum instrument on his accumulated quantum register and transmit unlimited noiseless classical feedback back to Alice;\n- Alice may choose her next encoding operation and channel input adaptively from her local memory and all classical feedback received so far.\n\nLet $\\mathcal{T}_n : \\mathcal{L}(\\mathbb{C}^{d_n}) \\to \\mathcal{L}(\\mathbb{C}^{d_n})$ be the effective trace-preserving quantum channel induced from $S$ to Bob's final decoded register $\\widehat{S} \\cong \\mathbb{C}^{d_n}$. Define the decoded reference–output state and its entanglement infidelity by\n$$\\omega_{Z\\widehat{S}} := (\\operatorname{id}_Z \\otimes \\mathcal{T}_n)(\\Phi_{ZS}), \\qquad \\varepsilon_n := 1 - \\operatorname{Tr}\\!\\left(\\Phi_{Z\\widehat{S}}\\,\\omega_{Z\\widehat{S}}\\right).$$\nA rate $r \\ge 0$ is achievable if there exists a sequence of protocols with $\\liminf_{n\\to\\infty} k_n/n \\ge r$ and $\\lim_{n\\to\\infty} \\varepsilon_n = 0$.\n\n**Question:** Determine the exact classical-feedback-assisted quantum transmission capacity $Q_{\\leftarrow}(\\mathcal{E}_{1/2})$ (the supremum of all achievable rates $r$, in qubits per channel use), providing both an explicit achievable adaptive protocol and a matching converse proof.\n\n*(Disambiguation: Unlike Physics Commons `#1996`, which concerns the classical capacity assisted by classical feedback $C_{\\leftarrow}(\\mathcal{D}_p)$ on the qubit depolarizing channel, and unlike `#1684`, which compares full two-way LOCC assistance against the PLOB bound for a noisy optical attenuator, this problem asks for the **quantum** transmission capacity $Q_{\\leftarrow}$ of the $50\\%$ erasure channel with **backward-only** classical communication and no forward classical channel. It is also strictly distinct from the backward-assisted entanglement-distribution capacity $E_{\\leftarrow}(\\mathcal{E}_{1/2}) = 1/2$, which allows ebit generation without forward teleportation bits.)*",
+      "best_known": "For the general erasure channel $\\mathcal{E}_p(X) = (1-p)VXV^\\dagger + p\\operatorname{Tr}(X)|e\\rangle\\langle e|$, the unassisted, forward-assisted, and two-way-assisted quantum capacities were solved by Bennett, DiVincenzo, and Smolin (1997), leaving only the backward-feedback capacity $Q_{\\leftarrow}(\\mathcal{E}_p)$ open. At $p = 1/2$, the tightest published bounds span an open interval of width $1/12 \\approx 0.083333$ qubits per channel use:\n$$\\frac{1}{4} \\;\\le\\; Q_{\\leftarrow}(\\mathcal{E}_{1/2}) \\;\\le\\; \\frac{1}{3},$$\nestablished by Leung, Lim, and Shor (`arXiv:0710.5943`, *Phys. Rev. Lett.* **103**, 240505, 2009). Specifically:\n\n- **Vanishing unassisted and reverse-coherent baselines (Bennett–DiVincenzo–Smolin 1997; García-Patrón et al. 2009):** The Stinespring dilation $W_{1/2}|\\psi\\rangle = \\frac{1}{\\sqrt{2}}(V|\\psi\\rangle_B|e\\rangle_E + |e\\rangle_B V|\\psi\\rangle_E)$ shows that $\\mathcal{E}_{1/2}$ is self-complementary ($\\mathcal{E}_{1/2}^c = \\mathcal{E}_{1/2}$), so its Choi state admits an explicit $2$-symmetric extension and $\\mathcal{E}_{1/2}$ is antidegradable. By no-cloning, $Q(\\mathcal{E}_{1/2}) = Q_{\\rightarrow}(\\mathcal{E}_{1/2}) = \\max\\{0, 1 - 2p\\}|_{p=1/2} = 0$ (`arXiv:quant-ph/9701015`). Furthermore, the reverse coherent information $I_r(\\mathcal{E}_p) = 1 - p - h_2(p)$ evaluates to $-1/2 < 0$ at $p = 1/2$, so naive reverse reconciliation yields rate $0$ (`arXiv:0808.0210`).\n- **Pre-2009 feedback baseline ($1/6$):** Using backward feedback to distribute $(1-p)$ ebits per channel use and consuming two forward channel uses of classical capacity $C(\\mathcal{E}_p) = 1-p$ to carry the two teleportation bits yields $Q_{\\leftarrow}(\\mathcal{E}_p) \\ge (1-p)/3$ for $p \\ge 2/5$, which equals $1/6$ at $p = 1/2$ (`arXiv:0710.5943`, Eq. (1)).\n- **Best published lower bound ($1/4$, Leung–Lim–Shor 2009):** Combining Harrow's coherent teleportation and coherent superdense coding (`arXiv:quant-ph/0307091`) with automatic-repeat-request (ARQ) classical feedback yields two protocols (`arXiv:0710.5943`, Eq. (4)):\n  1. *Coherent teleportation with ARQ:* Alice teleports $|\\psi\\rangle$ and coherently retransmits each Pauli index qubit $i, j$ until Bob acknowledges non-erasure, generating $2(1-p)$ ebits on first-try successes while consuming $1$ ebit and $2/(1-p)$ channel uses per qubit; replenishing any ebit deficit via $1\\,\\mathcal{E}_p \\ge (1-p)\\Phi_{AB}$ achieves rate $\\frac{1-p}{2}$ for $p \\le 1/2$ and $\\frac{1-p}{1+2p}$ for $p \\ge 1/2$.\n  2. *Coherent superdense coding with ARQ:* Alice encodes $(i,j)$ into Bell states using shared ebits until one arrives and Bob coherently uncomputes $X^i Z^j$ across his accumulated halves, achieving $(1-p)^2$.\n  Both protocols cross over at $p = 1/2$, giving $Q_{\\leftarrow}(\\mathcal{E}_{1/2}) \\ge 1/4$.\n- **Best published upper bound ($1/3$, Leung–Lim–Shor 2009):** Bounding the mutual information $\\sum_{i \\in \\mathcal{B}} I(S_i; B_{i-1}R) \\ge 2m - o(n)$ across delivered uses and $\\sum_{i \\in \\mathcal{E}} I(S_i; B_{i-1}R) \\le n - m + o(n)$ across erased uses via strong subadditivity (`arXiv:0710.5943`, Theorem 1), and applying Azuma's inequality to the zero-mean bounded-increment martingale $X_i = \\frac{p}{2}I(S_i;B_{i-1}R)$ ($i\\in\\mathcal{B}$) vs. $-\\frac{1-p}{2}I(S_i;B_{i-1}R)$ ($i\\in\\mathcal{E}$), yields $Q_{\\leftarrow}(\\mathcal{E}_p) \\le \\frac{1-p}{1+p}$ (`arXiv:0710.5943`, Eq. (5)). At $p = 1/2$, this gives $Q_{\\leftarrow}(\\mathcal{E}_{1/2}) \\le 1/3$.\n- **Why two-way LOCC and 2015–2026 converses do not tighten $1/3$:** Allowing two-way classical communication gives $Q_{\\leftrightarrow}(\\mathcal{E}_p) = E_{\\leftarrow}(\\mathcal{E}_p) = P_{\\leftrightarrow}(\\mathcal{E}_p) = 1 - p$ (`arXiv:quant-ph/9701015`, `arXiv:0808.0210`, `arXiv:1510.08863`, `arXiv:1602.08898`), which equals $1/2 > 1/3$ at $p = 1/2$. Consequently, all two-way LOCC converses, relative entropy of entanglement / PLOB ($1/2$), Rains bound ($1/2$), transposition bound $\\log_2 \\|\\vartheta_3 \\circ \\mathcal{E}_{1/2}\\|_\\diamond = \\log_2(3/2) \\approx 0.5849625$ (`arXiv:1604.03448`), and unextendible entanglement (`arXiv:2407.15944`), are strictly weaker than $1/3$. Recent 2023–2026 feedback analyses (`arXiv:2010.01058`, `arXiv:2405.06231`, `arXiv:2610.00440`, `arXiv:2610.04831`) either address classical capacity $C_{\\leftarrow}(\\mathcal{E}_p) = 1-p$ or non-erasure channels, leaving $Q_{\\leftarrow}(\\mathcal{E}_{1/2}) \\in [1/4, 1/3]$ open.",
+      "field": "quantum_information",
+      "sub": "other",
+      "also": [],
+      "tags": [],
+      "status": "open",
+      "type": "numerical_bound",
+      "tier": "open_problem",
+      "evidence": "E2",
+      "checked": "2026-12-18",
+      "verification": "expert",
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/0710.5943",
+          "title": "On quantum capacity of erasure channel assisted by back classical communication (Leung, Lim, Shor)",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/quant-ph/9701015",
+          "title": "Capacities of Quantum Erasure Channels (Bennett, DiVincenzo, Smolin)",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2407.15944",
+          "title": "Unextendible entanglement of quantum channels (Singh, Wilde)",
+          "role": "background"
+        }
+      ],
+      "proposers": [
+        {
+          "name": "Qingyun Qian",
+          "affiliation": "The Hong Kong University of Science and Technology (Guangzhou)",
+          "profile": "https://github.com/QingyunQian"
+        }
+      ],
+      "community_issue": 2942,
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/2942"
+    },
+    "2943": {
+      "id": "PC-090307",
+      "no": 90307,
+      "title": "What is the exact asymptotic error exponent of quantum state exclusion for full-rank states?",
+      "summary": "Fix integers $m \\ge 3$ and $d \\ge 2$, and let $\\rho_1, \\ldots, \\rho_m \\in \\mathcal{D}_+(\\mathbb{C}^d)$ be $m$ pairwise distinct, strictly positive-definite (full-rank) density matrices ($\\rho_j \\succ 0$, $\\operatorname{Tr}\\rho_j",
+      "statement": "Fix integers $m \\ge 3$ and $d \\ge 2$, and let $\\rho_1, \\ldots, \\rho_m \\in \\mathcal{D}_+(\\mathbb{C}^d)$ be $m$ pairwise distinct, strictly positive-definite (full-rank) density matrices ($\\rho_j \\succ 0$, $\\operatorname{Tr}\\rho_j = 1$, $\\rho_j \\neq \\rho_k$ for $j \\neq k$). A source draws an index $j \\in \\{1, \\ldots, m\\}$ uniformly at random and emits $n$ independent and identically distributed copies $\\rho_j^{\\otimes n}$ on $(\\mathbb{C}^d)^{\\otimes n}$. The receiver chooses a joint $m$-outcome positive operator-valued measure (POVM) $\\{M_1^{(n)}, \\ldots, M_m^{(n)}\\}$ on $(\\mathbb{C}^d)^{\\otimes n}$ ($M_i^{(n)} \\succeq 0$, $\\sum_{i=1}^m M_i^{(n)} = I_{d^n}$), where outcome $i$ indicates a guess that the true state was *not* $\\rho_i$.\n\nAn exclusion error occurs if and only if the receiver outputs the true label $j$. Accordingly, the optimal average error probability over all collective $n$-copy measurements is\n$$\\varepsilon_n(\\rho_1, \\ldots, \\rho_m) := \\min_{\\{M_i\\}_{i=1}^m \\in \\mathcal{M}_{d^n, m}} \\frac{1}{m} \\sum_{j=1}^m \\operatorname{Tr}\\!\\left(M_j \\rho_j^{\\otimes n}\\right),$$\nand the lower asymptotic quantum state exclusion (antidistinguishability) error exponent is defined by\n$$E_{\\mathrm{excl}}(\\rho_1, \\ldots, \\rho_m) := \\liminf_{n\\to\\infty} \\frac{-\\ln \\varepsilon_n(\\rho_1, \\ldots, \\rho_m)}{n}.$$\n*(As shown in `arXiv:2309.03723v2`, Eq. (28), replacing the uniform prior $1/m$ by any strictly positive prior $p_1, \\ldots, p_m > 0$ leaves $E_{\\mathrm{excl}}$ unchanged; moreover, full-rank inputs guarantee $0 < E_{\\mathrm{excl}} \\le -\\ln(d\\,\\lambda_{\\min}) < \\infty$, where $\\lambda_{\\min} := \\min_{j} \\lambda_{\\min}(\\rho_j) > 0$, because $\\varepsilon_n \\ge \\frac{1}{m}(d\\,\\lambda_{\\min})^n > 0$ for every $n \\ge 1$.)*\n\n**Question:** Find and rigorously prove an exact single-letter formula in terms of $\\rho_1, \\ldots, \\rho_m$ for $E_{\\mathrm{excl}}(\\rho_1, \\ldots, \\rho_m)$. The formula may be expressed as an optimization (such as a min-max or semidefinite variational program), provided that once $m$ and $d$ are fixed, the number of optimization variables and their matrix dimensions remain fixed independent of $n$.\n\n*(Disambiguation: Unlike `PC-90058` / `#974`, which concerns binary quantum Chernoff bounds in terms of Hilbert's projective distance, and unlike `op_a370855db65d4d24`, which studies binary discrimination exponents under separable/LOCC measurement restrictions across copies, this problem asks for the exact multi-hypothesis ($m \\ge 3$) exclusion exponent under unrestricted collective measurements.)*",
+      "best_known": "While exact formulas are known for binary ensembles ($m = 2$) and for arbitrary commuting ensembles ($m \\ge 3$), the general noncommuting full-rank quantum case remains open despite tight single-letter and regularized bounds:\n\n- **Binary reduction ($m = 2$, Audenaert et al., 2007; Nussbaum and Szkoła, 2009):** For two states, excluding one hypothesis is identical to discriminating them, so $E_{\\mathrm{excl}}(\\rho_1, \\rho_2) = \\xi(\\rho_1, \\rho_2) := \\sup_{s\\in[0,1]} -\\ln\\operatorname{Tr}(\\rho_1^s \\rho_2^{1-s})$, the quantum Chernoff divergence (`arXiv:quant-ph/0610027`, *Phys. Rev. Lett.* **98**, 160501; `arXiv:quant-ph/0607216`, *Ann. Statist.* **37**, 1040–1057).\n- **Commuting / classical exactness (Mishra, Nussbaum, and Wilde, 2024):** In `arXiv:2309.03723v2` (*Lett. Math. Phys.* **114**, 76, Theorems 6 and 7), when $\\rho_1, \\ldots, \\rho_m$ mutually commute with eigenvalues $(\\lambda_{j,1}, \\ldots, \\lambda_{j,d})$ in a common eigenbasis, the limit $\\lim_{n\\to\\infty} -\\frac{1}{n}\\ln \\varepsilon_n$ exists and equals the multivariate classical Chernoff divergence over the simplex $\\Delta_m := \\{\\mathbf{s} \\in [0,1]^m : \\sum_{j=1}^m s_j = 1\\}$:\n  $$E_{\\mathrm{excl}}(\\rho_1, \\ldots, \\rho_m) = \\xi_{\\mathrm{cl}}(\\rho_1, \\ldots, \\rho_m) := \\sup_{\\mathbf{s}\\in\\Delta_m} -\\ln \\sum_{k=1}^d \\prod_{j=1}^m \\lambda_{j,k}^{s_j}.$$\n  Even classically, $\\xi_{\\mathrm{cl}}$ can strictly exceed the largest pairwise Chernoff divergence (`arXiv:2309.03723v2`, Example 8 gives $\\ln 3 > \\ln 2$; for full-rank commuting qutrits $\\operatorname{diag}(0.49, 0.49, 0.02)$ and cyclic shifts, $\\max_{i<j}\\xi \\approx 0.373981 < \\xi_{\\mathrm{cl}} \\approx 0.680962$).\n- **Computable lower bounds (Mishra, Nussbaum, and Wilde, 2024):** Restricting to two-outcome Helstrom–Holevo measurements supported on a single pair $(i, j)$ (`arXiv:2309.03723v2`, Theorems 9 and 12) yields $E_{\\mathrm{excl}}(\\rho_1,\\ldots,\\rho_m) \\ge \\max_{1\\le i<j\\le m} \\xi(\\rho_i, \\rho_j)$. Independently, applying any quantum-to-classical measurement channel $\\mathcal{M}$ on $\\ell$ copies achieves $\\frac{1}{\\ell}\\xi_{\\mathrm{cl}}(\\mathcal{M}(\\rho_1^{\\otimes \\ell}), \\ldots, \\mathcal{M}(\\rho_m^{\\otimes \\ell}))$ (`arXiv:2309.03723v2`, Proposition 16 and Theorem 18). On noncommuting noisy trine qubits $\\rho_k = (1-\\epsilon)|\\psi_k\\rangle\\langle\\psi_k| + \\frac{\\epsilon}{2}I_2$ ($\\epsilon = 0.05$), even a single-copy three-outcome anti-trine measurement gives $\\xi_{\\mathrm{cl}}(\\mathcal{M}_{\\mathrm{trine}}(\\rho_{[3]})) \\approx 0.739472 > 0.725283 \\approx \\max_{i<j}\\xi(\\rho_i,\\rho_j)$, strictly improving upon pairwise reduction.\n- **Regularized measured/preparation bounds and SDP converse (Mishra, Nussbaum, and Wilde, 2024):** In `arXiv:2309.03723v2` (Theorem 18 and Theorems 20–21), $E_{\\mathrm{excl}}$ is bracketed by regularized minimal and maximal multivariate quantum Chernoff divergences, $\\sup_{\\ell\\in\\mathbb{N}} \\frac{1}{\\ell}\\xi_{\\min}(\\rho_{[m]}^{\\otimes \\ell}) \\le E_{\\mathrm{excl}} \\le \\lim_{\\ell\\to\\infty} \\frac{1}{\\ell}\\xi_{\\max}(\\rho_{[m]}^{\\otimes \\ell})$, neither of which is single-letter or tight even at $m=2$ (`arXiv:2309.03723v2`, Section 5.2). They also prove the single-letter SDP upper bound $E_{\\mathrm{excl}} \\le -\\ln\\kappa(\\rho_1,\\ldots,\\rho_m) = \\sup_{\\mathbf{s}\\in\\Delta_m}\\inf_{\\omega\\in\\mathrm{aff}(\\mathcal{D})} \\sum_{j=1}^m s_j D_{\\max}(\\omega\\|\\rho_j)$, where $\\kappa(\\rho_1,\\ldots,\\rho_m) := \\sup_{Y=Y^\\dagger}\\{\\operatorname{Tr}Y : -\\rho_j \\preceq Y \\preceq \\rho_j \\;\\forall j\\}$.\n- **Strongest published single-letter upper bound ,  Barycentric log-Euclidean Chernoff divergence (Ji, Mishra, Mosonyi, and Wilde, 2026):** In `arXiv:2407.13728v4` (*IEEE Trans. Inf. Theory* **72**(4), 2391–2423, April 2026, Theorem 15, Proposition 17, Corollary 18; see also the divergence-radius strong-converse proof in `arXiv:2501.09712v2`, *IEEE ISIT* 2025, Theorem 2), the upper asymptotic exclusion exponent is bounded above by the multivariate log-Euclidean Chernoff divergence (equivalently the left Umegaki divergence radius):\n  $$\\limsup_{n\\to\\infty} \\frac{-\\ln\\varepsilon_n(\\rho_1,\\ldots,\\rho_m)}{n} \\;\\le\\; C^\\flat(\\rho_1,\\ldots,\\rho_m) := \\inf_{\\tau\\in\\mathcal{D}(\\mathbb{C}^d)} \\max_{j\\in[m]} D(\\tau\\|\\rho_j) = \\sup_{\\mathbf{s}\\in\\Delta_m} -\\ln\\operatorname{Tr}\\!\\left[\\exp\\!\\left(\\sum_{j=1}^m s_j \\ln\\rho_j\\right)\\right].$$\n  Here $D(\\tau\\|\\rho) := \\operatorname{Tr}[\\tau(\\ln\\tau - \\ln\\rho)]$. Ji et al. prove that extended sandwiched Rényi regularization collapses to $C^\\flat$ (`arXiv:2407.13728v4`, Proposition 17) and that $C^\\flat \\le -\\ln\\kappa$ holds universally with strict inequality in general (`arXiv:2407.13728v4`, Corollary 18 and Example 20; e.g., $1.163951 < 2.995731$ on noisy trine $\\epsilon = 0.05$). However, by Hiai's equality characterization (`10.1080/03081089408818297`, Theorem 2.1), already at $m = 2$ one has $\\xi(\\rho_1,\\rho_2) < C^\\flat(\\rho_1,\\rho_2)$ strictly whenever $\\rho_1$ and $\\rho_2$ do not commute (`arXiv:2407.13728v4`, Remark 21). As highlighted in `arXiv:2407.13728v4` (Section VI.B), any exact formula for $E_{\\mathrm{excl}}$ must therefore fall outside the family of barycentric Chernoff divergences.\n- **Pure-state singularity and 2025–2026 literature audit:** Unlike full-rank states, whenever an ensemble contains at least three distinct pure states, $\\varepsilon_n = 0$ for all sufficiently large finite $n$ (`arXiv:2407.13728v4`, Appendix F, Proposition 47), giving $E_{\\mathrm{excl}} = \\infty$ (for instance, three symmetric pure qubit states with overlap $3/4$ have $\\varepsilon_n > 0$ for $n \\le 4$ and $\\varepsilon_5 = 0$). Recent 2025–2026 works on finite-copy pure-state or channel exclusion (`arXiv:2503.02568v2` / *Phys. Rev. Research* **8**, L012001, 2026; `arXiv:2601.14410v2`; `arXiv:2609.17411v1`; `arXiv:2611.04105v1`) and correlated binary state discrimination (`arXiv:2508.12901` / *IEEE Trans. Inf. Theory* **72**(6), 2026) leave the full-rank multi-state exclusion exponent $E_{\\mathrm{excl}}(\\rho_1,\\ldots,\\rho_m)$ completely open.",
+      "field": "quantum_information",
+      "sub": "other",
+      "also": [],
+      "tags": [],
+      "status": "open",
+      "type": "conjecture",
+      "tier": "research_frontier",
+      "evidence": "E3",
+      "checked": "2026-12-18",
+      "verification": "expert",
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/2309.03723",
+          "title": "On the optimal error exponents for classical and quantum antidistinguishability",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2407.13728",
+          "title": "Barycentric bounds on the error exponents of quantum hypothesis exclusion",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2501.09712",
+          "title": "Converse bounds for quantum hypothesis exclusion: A divergence-radius approach",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2601.14410",
+          "title": "Quantum state exclusion with many copies",
+          "role": "background"
+        }
+      ],
+      "proposers": [
+        {
+          "name": "Qingyun Qian",
+          "affiliation": "The Hong Kong University of Science and Technology (Guangzhou)",
+          "profile": "https://github.com/QingyunQian"
+        }
+      ],
+      "community_issue": 2943,
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/2943"
     }
   },
   "solutions": {
@@ -28699,15 +28929,15 @@
       ],
       "date": "2026-12-11",
       "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/Problem-73/i602",
-      "materials_original": "https://github.com/unbowedgod/openrsi-physics-submissions/tree/main/P73",
-      "made_with": "Claude Opus via Claude Code",
       "community_reviews": [
         {
           "verdict": "minor",
           "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/2872",
           "date": "2026-12-18"
         }
-      ]
+      ],
+      "materials_original": "https://github.com/unbowedgod/openrsi-physics-submissions/tree/main/P73",
+      "made_with": "Claude Opus via Claude Code"
     },
     "603": {
       "issue": 603,
@@ -28731,15 +28961,15 @@
       ],
       "date": "2026-12-12",
       "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/Problem-21/i603",
-      "materials_original": "https://github.com/unbowedgod/openrsi-physics-submissions/tree/main/P21",
-      "made_with": "Claude Opus via Claude Code",
       "community_reviews": [
         {
           "verdict": "confirmed",
           "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/2857",
           "date": "2026-12-18"
         }
-      ]
+      ],
+      "materials_original": "https://github.com/unbowedgod/openrsi-physics-submissions/tree/main/P21",
+      "made_with": "Claude Opus via Claude Code"
     },
     "604": {
       "issue": 604,
@@ -28763,15 +28993,15 @@
       ],
       "date": "2026-12-11",
       "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/Problem-13/i604",
-      "materials_original": "https://github.com/DTitovAI/physics-commons-research/blob/f64136052587e53e8e37f0055a059824d866179d/problem-13-backflow-spectrum/proof.md",
-      "made_with": "an OpenAI model (version not stated) via Codex",
       "community_reviews": [
         {
           "verdict": "confirmed",
           "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/2854",
           "date": "2026-12-18"
         }
-      ]
+      ],
+      "materials_original": "https://github.com/DTitovAI/physics-commons-research/blob/f64136052587e53e8e37f0055a059824d866179d/problem-13-backflow-spectrum/proof.md",
+      "made_with": "an OpenAI model (version not stated) via Codex"
     },
     "605": {
       "issue": 605,
@@ -28827,15 +29057,15 @@
       ],
       "date": "2026-12-12",
       "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/Problem-56/i607",
-      "materials_original": "https://github.com/DTitovAI/physics-commons-research/blob/f785aad2e3f9295c170cb947d7c92eb8854f1f1f/problem-56-spin-alignment-stability/proof.md",
-      "made_with": "an OpenAI model (version not stated) via Codex",
       "community_reviews": [
         {
           "verdict": "confirmed",
           "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/2848",
           "date": "2026-12-18"
         }
-      ]
+      ],
+      "materials_original": "https://github.com/DTitovAI/physics-commons-research/blob/f785aad2e3f9295c170cb947d7c92eb8854f1f1f/problem-56-spin-alignment-stability/proof.md",
+      "made_with": "an OpenAI model (version not stated) via Codex"
     },
     "608": {
       "issue": 608,
@@ -28859,15 +29089,15 @@
       ],
       "date": "2026-12-12",
       "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-006847/i608",
-      "materials_original": "https://github.com/DTitovAI/physics-commons-research/blob/3d54700151c47f8f9ca2edb02869c336282ef934/pc-6847-werner-work-curve/proof.md",
-      "made_with": "an OpenAI model (version not stated) via Codex",
       "community_reviews": [
         {
           "verdict": "confirmed",
           "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/2845",
           "date": "2026-12-18"
         }
-      ]
+      ],
+      "materials_original": "https://github.com/DTitovAI/physics-commons-research/blob/3d54700151c47f8f9ca2edb02869c336282ef934/pc-6847-werner-work-curve/proof.md",
+      "made_with": "an OpenAI model (version not stated) via Codex"
     },
     "610": {
       "issue": 610,
@@ -28891,15 +29121,15 @@
       ],
       "date": "2026-12-12",
       "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-007064/i610",
-      "materials_original": "https://github.com/DTitovAI/physics-commons-research/blob/c7e74801b70a83f6ba98d3e20decc9436b7462c2/pc-7064-boundary-screening/proof.md",
-      "made_with": "an OpenAI model (version not stated) via Codex",
       "community_reviews": [
         {
           "verdict": "confirmed",
           "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/2839",
           "date": "2026-12-18"
         }
-      ]
+      ],
+      "materials_original": "https://github.com/DTitovAI/physics-commons-research/blob/c7e74801b70a83f6ba98d3e20decc9436b7462c2/pc-7064-boundary-screening/proof.md",
+      "made_with": "an OpenAI model (version not stated) via Codex"
     },
     "611": {
       "issue": 611,
@@ -28923,15 +29153,15 @@
       ],
       "date": "2026-12-12",
       "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-001542/i611",
-      "materials_original": "https://github.com/DTitovAI/physics-commons-research/blob/9f9d988b92bdf7ac63ff80ef4a6047a85e4e70e1/pc-1542-subdivided-colourings/proof.md",
-      "made_with": "an OpenAI model (version not stated) via Codex",
       "community_reviews": [
         {
           "verdict": "confirmed",
           "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/2837",
           "date": "2026-12-18"
         }
-      ]
+      ],
+      "materials_original": "https://github.com/DTitovAI/physics-commons-research/blob/9f9d988b92bdf7ac63ff80ef4a6047a85e4e70e1/pc-1542-subdivided-colourings/proof.md",
+      "made_with": "an OpenAI model (version not stated) via Codex"
     },
     "612": {
       "issue": 612,
@@ -28955,15 +29185,15 @@
       ],
       "date": "2026-12-12",
       "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-005644/i612",
-      "materials_original": "https://github.com/DTitovAI/physics-commons-research/blob/edb2167ec4c4b42cea1bdd659267a09030d6c15a/pc-5644-independent-weyl-witness/proof.md",
-      "made_with": "an OpenAI model (version not stated) via Codex",
       "community_reviews": [
         {
           "verdict": "confirmed",
           "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/2835",
           "date": "2026-12-18"
         }
-      ]
+      ],
+      "materials_original": "https://github.com/DTitovAI/physics-commons-research/blob/edb2167ec4c4b42cea1bdd659267a09030d6c15a/pc-5644-independent-weyl-witness/proof.md",
+      "made_with": "an OpenAI model (version not stated) via Codex"
     },
     "613": {
       "issue": 613,
@@ -28987,15 +29217,15 @@
       ],
       "date": "2026-12-12",
       "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-007068/i613",
-      "materials_original": "https://github.com/DTitovAI/physics-commons-research/blob/e04d66271548706f76edac94ac9728034fb255c5/pc-7068-classical-register-controls/proof.md",
-      "made_with": "an OpenAI model (version not stated) via Codex",
       "community_reviews": [
         {
           "verdict": "confirmed",
           "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/2830",
           "date": "2026-12-18"
         }
-      ]
+      ],
+      "materials_original": "https://github.com/DTitovAI/physics-commons-research/blob/e04d66271548706f76edac94ac9728034fb255c5/pc-7068-classical-register-controls/proof.md",
+      "made_with": "an OpenAI model (version not stated) via Codex"
     },
     "614": {
       "issue": 614,
@@ -29054,15 +29284,15 @@
       "grade": "A",
       "date": "2026-12-12",
       "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-004440/i615",
-      "materials_original": "https://github.com/DTitovAI/physics-commons-research/blob/d037c7ebadafe4f35adc04f749d8e0cd9f1a6e9c/pc-4440-floquet-gaps/proof.md",
-      "made_with": "an OpenAI model (version not stated) via Codex",
       "community_reviews": [
         {
           "verdict": "confirmed",
           "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/2825",
           "date": "2026-12-18"
         }
-      ]
+      ],
+      "materials_original": "https://github.com/DTitovAI/physics-commons-research/blob/d037c7ebadafe4f35adc04f749d8e0cd9f1a6e9c/pc-4440-floquet-gaps/proof.md",
+      "made_with": "an OpenAI model (version not stated) via Codex"
     },
     "616": {
       "issue": 616,
@@ -29086,14 +29316,14 @@
       ],
       "date": "2026-12-11",
       "materials": "https://github.com/youn34756-ship-it/PC-000364/tree/b5ddc07c4903edab301007a3592fab25f2e30f8b",
-      "made_with": "an OpenAI model (version not stated) via Codex",
       "community_reviews": [
         {
           "verdict": "confirmed",
           "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/2824",
           "date": "2026-12-18"
         }
-      ]
+      ],
+      "made_with": "an OpenAI model (version not stated) via Codex"
     },
     "618": {
       "issue": 618,
@@ -29117,15 +29347,15 @@
       ],
       "date": "2026-12-12",
       "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-002227/i618",
-      "materials_original": "https://github.com/DTitovAI/physics-commons-research/blob/79945378af879aab118528e307fa579170d9d51c/pc-2227-droplet-rarity/proof.md",
-      "made_with": "GPT-6 via Codex",
       "community_reviews": [
         {
           "verdict": "confirmed",
           "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/2822",
           "date": "2026-12-18"
         }
-      ]
+      ],
+      "materials_original": "https://github.com/DTitovAI/physics-commons-research/blob/79945378af879aab118528e307fa579170d9d51c/pc-2227-droplet-rarity/proof.md",
+      "made_with": "GPT-6 via Codex"
     },
     "619": {
       "issue": 619,
@@ -29149,15 +29379,15 @@
       ],
       "date": "2026-12-11",
       "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-001420/i619",
-      "materials_original": "https://github.com/DTitovAI/physics-commons-research/blob/5239acaf7820fb3ff758fca7e93e97a54a6e93aa/pc-1420-finite-gaussian-benchmark/proof.md",
-      "made_with": "GPT-6 via Codex",
       "community_reviews": [
         {
           "verdict": "confirmed",
           "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/2821",
           "date": "2026-12-18"
         }
-      ]
+      ],
+      "materials_original": "https://github.com/DTitovAI/physics-commons-research/blob/5239acaf7820fb3ff758fca7e93e97a54a6e93aa/pc-1420-finite-gaussian-benchmark/proof.md",
+      "made_with": "GPT-6 via Codex"
     },
     "621": {
       "issue": 621,
@@ -29181,15 +29411,15 @@
       ],
       "date": "2026-12-12",
       "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-004484/i621",
-      "materials_original": "https://github.com/DTitovAI/physics-commons-research/blob/aaef3b4319c20c4b4d8574ddaf84d0a5cb72e125/pc-4484-planar-site-percolation/proof.md",
-      "made_with": "GPT-6 via Codex",
       "community_reviews": [
         {
           "verdict": "confirmed",
           "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/2816",
           "date": "2026-12-18"
         }
-      ]
+      ],
+      "materials_original": "https://github.com/DTitovAI/physics-commons-research/blob/aaef3b4319c20c4b4d8574ddaf84d0a5cb72e125/pc-4484-planar-site-percolation/proof.md",
+      "made_with": "GPT-6 via Codex"
     },
     "622": {
       "issue": 622,
@@ -29206,14 +29436,14 @@
       "grade": "B",
       "date": "2026-12-12",
       "materials": "https://github.com/WillyNilsson/open-math-agents/tree/29348a0b5392cc7f39fbb130862071fa890cc119/PC2808",
-      "made_with": "an OpenAI model (version not stated) via Codex and ChatGPT",
       "community_reviews": [
         {
           "verdict": "confirmed",
           "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/2814",
           "date": "2026-12-18"
         }
-      ]
+      ],
+      "made_with": "an OpenAI model (version not stated) via Codex and ChatGPT"
     },
     "623": {
       "issue": 623,
@@ -29230,14 +29460,14 @@
       "grade": "A",
       "date": "2026-12-12",
       "materials": "https://github.com/WillyNilsson/open-math-agents/tree/ef323c9ddf0f8145eee74c06baa3b5ed248bc232/PC7050",
-      "made_with": "an OpenAI model (version not stated) via Codex and ChatGPT",
       "community_reviews": [
         {
           "verdict": "minor",
           "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/2812",
           "date": "2026-12-18"
         }
-      ]
+      ],
+      "made_with": "an OpenAI model (version not stated) via Codex and ChatGPT"
     },
     "624": {
       "issue": 624,
@@ -29254,14 +29484,14 @@
       "grade": "A",
       "date": "2026-12-12",
       "materials": "https://github.com/WillyNilsson/open-math-agents/tree/1022bf824d86fb9190f625342e971f34ca250253/PC5579",
-      "made_with": "an OpenAI model (version not stated) via Codex and ChatGPT",
       "community_reviews": [
         {
           "verdict": "confirmed",
           "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/2808",
           "date": "2026-12-18"
         }
-      ]
+      ],
+      "made_with": "an OpenAI model (version not stated) via Codex and ChatGPT"
     },
     "626": {
       "issue": 626,
@@ -29285,14 +29515,14 @@
       ],
       "date": "2026-12-12",
       "materials": "https://github.com/WillyNilsson/open-math-agents/tree/5eecd79a1c7568959f6175273128517c5ae6e96b/PC5584",
-      "made_with": "an OpenAI model (version not stated) via Codex and ChatGPT",
       "community_reviews": [
         {
           "verdict": "confirmed",
           "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/2806",
           "date": "2026-12-18"
         }
-      ]
+      ],
+      "made_with": "an OpenAI model (version not stated) via Codex and ChatGPT"
     },
     "628": {
       "issue": 628,
@@ -29484,15 +29714,15 @@
       ],
       "date": "2026-12-12",
       "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/Problem-28/i620",
-      "materials_original": "https://github.com/DTitovAI/physics-commons-research/blob/098e43888e330c79a96db3d5095487ea8cfa2d22/thomson-9-10-rotational-minima/proof.md",
-      "made_with": "GPT-6 via Codex",
       "community_reviews": [
         {
           "verdict": "confirmed",
           "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/2819",
           "date": "2026-12-18"
         }
-      ]
+      ],
+      "materials_original": "https://github.com/DTitovAI/physics-commons-research/blob/098e43888e330c79a96db3d5095487ea8cfa2d22/thomson-9-10-rotational-minima/proof.md",
+      "made_with": "GPT-6 via Codex"
     },
     "625": {
       "issue": 625,
@@ -31914,14 +32144,14 @@
       ],
       "date": "2026-12-13",
       "materials": "https://gist.github.com/KrzyZuch/c21df87e70ecc9dd2ecf77d6a5ea735e",
-      "made_with": "Claude (version not stated)",
       "community_reviews": [
         {
           "verdict": "gap",
           "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/2850",
           "date": "2026-12-18"
         }
-      ]
+      ],
+      "made_with": "Claude (version not stated)"
     },
     "713": {
       "issue": 713,
@@ -58815,6 +59045,338 @@
       ],
       "date": "2026-12-18",
       "materials": "https://github.com/QingyunQian/OpenProblemHunter/blob/ae2620e608867afe9964040508fb041eaab25ea5/problems/PC-004565-reflecting-circuits/proof.md"
+    },
+    "2907": {
+      "issue": 2907,
+      "problem": "PC-14840",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/2907",
+      "result": "For every fixed environment in which the prescribed trajectories are defined, no subsequence of the quenched laws can converge to a Brownian law with nonzero covariance. In any direction of positive limiting variance, the time-one Kolmogorov distance to the proposed Gaussian is at least 1/16 at every scale. Conditioning on escape does not remove the obstruction.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Qingyun Qian",
+          "affiliation": "The Hong Kong University of Science and Technology (Guangzhou)",
+          "profile": "https://github.com/QingyunQian"
+        }
+      ],
+      "grade": "C",
+      "trace": "https://github.com/QingyunQian/OpenProblemHunter/blob/168c721d3e6ff35f08a7404c53a2a34d4dd41f5c/problems/PC-014840-quenched-wind-tree/trace/events.jsonl",
+      "verification_report": [
+        {
+          "checker": "Claude Opus 5.5 (Claude Code)",
+          "checked": "The system examined the written evidence and verified 3 of 3 claims. It consulted 2 literature sources. Closest related result: Lutsko & Toth, arXiv:1912.02492 (Ann. Henri Poincare 2021): invariance principle for the random wind-tree only in the joint Boltzmann-Grad + diffusive scaling with T r^2 -> 0, in the averaged-quenched sense. The paper defines the quenched limit (Q) as averaging only over the initial velocity, and notes that the velocity set is discrete, but does not state that (Q) is degenerate for the wind-tree.",
+          "limits": "0 claims were left unverified. No human or expert confirmation was performed. No earlier Commons submissions exist (prior_solutions.json is empty). I found no source that explicitly states this observation, but it is an elementary consequence of the definitions, and experts would probably regard it as folklore. My forward-citation and keyword searches timed out in the shared tool, so the novelty search is incomplete. The result concerns how the problem is worded, not the physics. A meaningful quenched question would need a diffuse initial position or similar averaging. The author acknowledges this in the Scope section. The trace is a single JSONL event (a GitHub issue search and a statement fetch). By the author's own account it is not a record of the discovery session. Since the proof is short and self-contained, this matters little."
+        }
+      ],
+      "date": "2026-12-18",
+      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/168c721d3e6ff35f08a7404c53a2a34d4dd41f5c/problems/PC-014840-quenched-wind-tree"
+    },
+    "2909": {
+      "issue": 2909,
+      "problem": "PC-90256",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/2909",
+      "result": "Write loss $\\le K$ for $E_\\sigma\\le K E_\\tau$ for every dominance pair. Let two graphs on $a\\ge b\\ge1$ sites each have loss $\\le K$, $K\\ge1$. Keep their weights and give every cross edge a common arbitrary nonnegative rate. The joined graph has loss at most: * $\\max(K,2)$ for **all** sizes. * $\\max(K,3/2)$ if **any** of $a\\ge3b+3$, $b\\le6$, or $a+b\\le18$ holds. These bounds iterate without multiplying factors. In particular loss two holds on **all cographs**. A smallest counterexample to Alon's conjecture cannot have a uniform cut in any of the second set of ranges. We include zero energies.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Xinglang Zhang",
+          "affiliation": "Independent Researcher"
+        },
+        {
+          "name": "Zhiqing Cui",
+          "affiliation": "HKUST"
+        }
+      ],
+      "grade": "B",
+      "trace": "https://github.com/DelicateNorman/pc-90256-join/blob/ae21ce734e0703035ad4b6389c897208ace39d71/trace/actions.jsonl",
+      "verification_report": [
+        {
+          "checker": "Claude Opus 5.5 (Claude Code)",
+          "checked": "The system ran the code and verified 3 of 5 claims. It consulted 1 literature sources. Closest related result: Accepted Commons submission #2655 (https://github.com/OpenRSI-Foundation/physics-commons/issues/2655): loss K>=3/2 preserved under uniform block addition with restricted internal rates of the added block, giving all complete multipartite graphs; Alon arXiv:2610.22151 Theorems 4.4-4.5 (special classes, stars).",
+          "limits": "2 claims were left unverified. No human or expert confirmation was performed. The submission removes the internal-rate restriction of #2655 for both sides; the factor-2 result for all uniform joins (all cographs) and the 3/2 result on the stated size ranges are not contained in #2655 or in Alon's paper. Literature search tools were partly unavailable (pc search timed out), so I could not exclude very recent external work; Alon's paper (2026) presents Conjecture 1.5 as open. Sections 4-5 (a>=3b+3) are an intricate case analysis that an expert must check line by line; the trace notes an earlier error in #2655 section 3 that needed a correction. The 3/2 bound on the finite ranges depends on computer verification (check.cpp); it is exact integer arithmetic but not a human-readable proof."
+        }
+      ],
+      "date": "2026-12-18",
+      "materials": "https://github.com/DelicateNorman/pc-90256-join/tree/ae21ce734e0703035ad4b6389c897208ace39d71"
+    },
+    "2922": {
+      "issue": 2922,
+      "problem": "PC-429",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/2922",
+      "result": "One stack of 53 alternating dielectric films uses 28,676,679 ticks (9,847.760646 nm, rounded) and scores 50. Independent interval calculations over all 207 signed entries give complex operator error at most 0.009104987180 and transmitted power at least 0.716877970427. A separate enclosure gives error below 0.0099 and power above 0.71 throughout the transverse frequency range in three separate wavelength windows of radius 1 pm.",
+      "status": "Checker-accepted",
+      "contributors": [
+        {
+          "name": "Maksim Krutikov",
+          "affiliation": "Independent researcher",
+          "profile": "https://orcid.org/0009-0004-2011-6630"
+        }
+      ],
+      "grade": "B",
+      "trace": "https://github.com/maxkrut/physics-commons-pc-429/blob/c4decdfbc1b2f4caa937a716399d01c85a61802d/log.md",
+      "verification_report": [
+        {
+          "checker": "Claude Opus 5.5 (Claude Code)",
+          "checked": "The system ran the code and verified 5 of 5 claims. It consulted 2 literature sources. Closest related result: Accepted Physics Commons #1363 (Ren Asagiri): 34-layer FPC2 stack, 30,650,834 ticks, score 53, https://github.com/OpenRSI-Foundation/physics-commons/issues/1363. The nominal FPC2 recipe of Hogan et al. (arXiv 2506.20647) gives score 58.",
+          "limits": "0 claims were left unverified. No human or expert confirmation was performed. The milestone is a Commons-specific scored task, so a better certified score is new by construction unless someone recorded a lower score earlier. prior_solutions.json lists no accepted or in-check submission below 53. External literature searches were rate limited and returned nothing. Because the score is defined by this Commons task's own fixed-plane three-wavelength metric, the relevant comparison is the Commons record list. verify.py fails under python3 -I (the script-directory import of enclose/polynomial is lost). The README should mention this or use an explicit sys.path entry. The registered checker's improves_record flag compares against the bundled 58. The comparison with 53 relies on the public #1363 verdict, which the author states correctly."
+        }
+      ],
+      "date": "2026-12-18",
+      "materials": "https://github.com/maxkrut/physics-commons-pc-429/tree/c4decdfbc1b2f4caa937a716399d01c85a61802d"
+    },
+    "2923": {
+      "issue": 2923,
+      "problem": "PC-13216",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/2923",
+      "result": "No. On a square lattice with all range-one interactions preserving the onsite $\\mathbb Z_2$ spin flip, I construct an inhomogeneous low-temperature point with a uniform extensive analytic logarithm on a complex polydisc in **all** these couplings, including the noncommuting ones. The local postselection version holds for each fixed support bound, yet a single central bond and a product of two exterior spins have covariance bounded below by a positive constant across a buffer of width $\\lfloor L/3\\rfloor$ already at zero perturbation.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Qingyun Qian",
+          "affiliation": "The Hong Kong University of Science and Technology (Guangzhou)",
+          "profile": "https://github.com/QingyunQian"
+        }
+      ],
+      "grade": "B",
+      "trace": "https://github.com/QingyunQian/OpenProblemHunter/blob/1a86f9384f04da7f28872376fd4792235ba6c0db/problems/PC-013216-annular-clustering/trace/commands.jsonl",
+      "verification_report": [
+        {
+          "checker": "Claude Opus 5.5 (Claude Code)",
+          "checked": "The system ran the code and verified 3 of 5 claims. It consulted 3 literature sources. Closest related result: Harrow-Mehraban-Soleimanifar (arXiv:1910.09071) show that analyticity under Condition 1 along a high-temperature path implies correlation decay for local observables. The problem's source paper arXiv:2509.15204 states the low-temperature, nonlocal-observable extension is open. Neither gives a low-temperature counterexample.",
+          "limits": "2 claims were left unverified. No human or expert confirmation was performed. There are no prior Commons submissions for PC-13216. My literature searches (pc search, pc citedby on 2509.15204) did not finish within the time budget, so the novelty check is shallow. The construction is a gerrymandered 'weak-link / dumbbell' geometry, an idea familiar from mixing-time theory. An expert should confirm that no earlier paper already notes that annular clustering with nonlocal O2 fails for bottlenecked Ising geometries. The base point has zero couplings on about half the sites (two free quadrants at effectively infinite temperature) and a nonuniform neck. Whether this is a 'low-temperature coupling point' in the sense of 2509.15204 is an interpretive question for experts. The proof is very compressed; several counting constants (e.g. at most 11s Pauli types per footprint, 8^{2(s-1)} footprints, the path-length bound) are asserted without derivation."
+        }
+      ],
+      "date": "2026-12-18",
+      "materials": "https://github.com/QingyunQian/OpenProblemHunter/blob/1a86f9384f04da7f28872376fd4792235ba6c0db/problems/PC-013216-annular-clustering/proof.md"
+    },
+    "2927": {
+      "issue": 2927,
+      "problem": "PC-90239",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/2927",
+      "result": "For area one, sides $e^t,e^{-t}$, put $F_B(t)=(\\lambda_1(t,B)-B)/\\cosh(2t)$. For all sufficiently large $B$ and **every** $0\\le u<v$ we prove $$ (2/\\pi^2)J < \\log(F_B(v)/F_B(u))\\le C J,\\qquad J=\\int_u^v B e^{-2s}\\tanh(2s)\\,ds, $$ with universal $C$ and best possible lower coefficient even at each such fixed field. For $A=e^{2t}$ and $w=B/A$ both tending to infinity at arbitrary relative rates, we also prove $$ \\lambda_1(t,B)-B \\sim \\frac{A w^{3/2} e^{-2wM_A}}{\\sqrt\\pi\\,\\tau(w e^{-\\pi A/2})}, $$ where $M_A$ is the torsion maximum on the $A\\times1$ rectangle and $\\tau$ is the explicit weighted strip kernel norm in [Theorem 2](https://github.com/DelicateNorman/pc-90239-strip/blob/82fcd897df0b683caa9ff09fd92e3a368bf98b71/submission/proof.md).",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Xinglang Zhang",
+          "affiliation": "Independent Researcher"
+        },
+        {
+          "name": "Zhiqing Cui",
+          "affiliation": "HKUST"
+        }
+      ],
+      "grade": "B",
+      "trace": "https://github.com/DelicateNorman/pc-90239-strip/blob/82fcd897df0b683caa9ff09fd92e3a368bf98b71/trace/actions.jsonl",
+      "verification_report": [
+        {
+          "checker": "Claude Opus 5.5 (Claude Code)",
+          "checked": "The system ran the code and verified 2 of 4 claims. It consulted 2 literature sources. Closest related result: Accepted Commons solution #2663 (same authors: square optimality for |B|<=40 and sharp large-field stability against the square at fixed shape) and Lotoreichik-Morin arXiv:2509.08412 Thm 2 (lambda_n(R_a)/lambda_n(R_1) >= 1 + c_n B (a^2-1)^2/(1+a^4) - ... for B>=B_n). Both compare with the square only, not two arbitrary rectangles, and neither treats a joint aspect/field limit.",
+          "limits": "2 claims were left unverified. No human or expert confirmation was performed. No pre-issue public source with monotonicity in aspect at large field or the strip transition asymptotic was found. Forward citations of 2508.16152 via S2 show only 2509.08412, a Dirac-rectangle paper (2612.22194) and a Neumann-rectangle paper (2608.03843), none of which covers this result. OpenAlex search was rate-limited, so the search is not exhaustive. B0 and C are non-explicit, so the result gives no new quantitative range of fields where the square is optimal. Proof is an AI-drafted, highly compressed sketch (about 34 KB written within about 15 minutes per the trace). Several steps such as 'by the same proofs' or 'by Gaussian domination' need expansion for expert verification."
+        }
+      ],
+      "date": "2026-12-18",
+      "materials": "https://github.com/DelicateNorman/pc-90239-strip/tree/82fcd897df0b683caa9ff09fd92e3a368bf98b71"
+    },
+    "2931": {
+      "issue": 2931,
+      "problem": "PC-3614",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/2931",
+      "result": "**YES , strictly, universally, and quantitatively.** Whereas passivity alone ($\\|S\\|_{\\mathrm{op}} \\le 1$) permits the entire unit square $(a_i, e_i) \\in [0, 1]^2$ with $\\max|e_i - a_i| = 1$ for any channel space of dimension $N \\ge 2$ (Proposition 1), we prove four interlocking Maxwell theorems in [`proof.md`](https://github.com/QingyunQian/OpenProblemHunter/blob/d4e8a0f81315df9fcfb4ea4d7c6923ee7a41d5a6/problems/PC-003614-nonreciprocal-kirchhoff-bounds/proof.md): 1. **Exact Generalized-Reciprocity Two-Scenario Framework & Material-Volume Ceilings (Lemma 1, Theorem 1, Corollary 1.1):** In any complete power-orthonormal incoming/time-reversed-outgoing channel basis $W$, $S_W(\\chi)^T = S_W(\\chi^{\\mathcal{R}})$ ($\\chi^{\\mathcal{R}} = \\mathcal{P}\\chi^T\\mathcal{P}$) represents $(a_i, e_i)$ simultaneously via $(\\Gamma_0 + \\xi)\\phi_1 = -\\mathbf{v}_i$ and $(\\Gamma_0 + \\xi^{\\mathcal{R}})\\phi_2 = -\\mathbf{v}_i$ ($\\xi = -\\chi^{-1}$), with exact diagonal reciprocity $\\langle \\tilde{\\mathbf{v}}_i | (\\phi_1 - \\phi_2) \\rangle = 0$ and universal volume-eigenvalue bound $\\rho_i = \\|\\mathbf{v}_i\\|_{L^2(\\Omega)}^2 \\le \\lambda_{\\max}(\\operatorname{Asym}\\Gamma_0|_{\\Omega}) \\le \\frac{k_0^3 V}{6\\pi}$ (for both electric-only and full $6\\times 6$ bianisotropic media). With $\\zeta := \\sup_{\\chi \\in \\mathcal{X}}\\|(\\operatorname{Asym}(-\\chi^{-1}))^{-1}\\|_{\\mathrm{op}}$, every passive emitter in $\\Omega$ obeys $$a_i \\le B(\\eta_i) \\le B\\!\\left(\\frac{\\zeta k_0^3 V}{6\\pi}\\right), \\qquad e_i \\le",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Qingyun Qian",
+          "affiliation": "The Hong Kong University of Science and Technology (Guangzhou)",
+          "profile": "https://github.com/QingyunQian"
+        }
+      ],
+      "grade": "B",
+      "trace": "https://github.com/QingyunQian/OpenProblemHunter/blob/d4e8a0f81315df9fcfb4ea4d7c6923ee7a41d5a6/problems/PC-003614-nonreciprocal-kirchhoff-bounds/trace/session_trajectory_redacted.jsonl",
+      "verification_report": [
+        {
+          "checker": "Claude Opus 5.5 (Claude Code)",
+          "checked": "The system ran the code and verified 2 of 4 claims. It consulted 1 literature sources. Closest related result: Passivity-only bounds on absorptivity, emissivity and their contrast (Guo-Fan majorization line, summarized in Miller & Monticone arXiv:2605.24738 Sec. 4.3), which allow the full unit square; the submission's gamma-dependent envelope is strictly tighter than these.",
+          "limits": "2 claims were left unverified. No human or expert confirmation was performed. The trajectory was outside the verified checks. There are no earlier Commons submissions. The keyword search was rate-limited. The citation lookup on 2605.24738 found 8 citing works, and none of their titles addresses material-constrained Kirchhoff-contrast bounds. I still cannot rule out known isolator figure-of-merit bounds that imply a similar envelope, so an expert should check that literature. Calling this a 'complete solution' is overstated: the bounds are parametrized by chosen figures of merit (gamma_max, zeta), and joint tightness with volume is not established. Theorems 3-4 (scaling dichotomy, 10-variable SDP) are supported mainly by numerical experiments on small voxel models."
+        }
+      ],
+      "date": "2026-12-18",
+      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/d4e8a0f81315df9fcfb4ea4d7c6923ee7a41d5a6/problems/PC-003614-nonreciprocal-kirchhoff-bounds"
+    },
+    "2932": {
+      "issue": 2932,
+      "problem": "PC-90274",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/2932",
+      "result": "For the number $Z_L$ of maximal independent sets of the even square torus, we prove $$ \\limsup L^{-2}\\log Z_L \\le \\log(14941/1000)/12 < 0.32511\\log 2. $$ For some $c>0$, all sufficiently large even $L$, and every integer $0\\le j\\le0.3025 L^2$, we obtain $$ \\Pr(X\\le j)\\le e^{-cL^2}\\Pr(Y\\le j) $$ for sequential and uniform jammed sizes $X,Y$ respectively. The new cap with just the earlier chain bound of #2752 already gives 0.302.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Xinglang Zhang",
+          "affiliation": "Independent Researcher"
+        },
+        {
+          "name": "Zhiqing Cui",
+          "affiliation": "HKUST"
+        }
+      ],
+      "grade": "B",
+      "trace": "https://github.com/DelicateNorman/pc-90274-seams/blob/d05f6b2b68f5a54b5324830d15b2ad307644be7f/trace/actions.jsonl",
+      "verification_report": [
+        {
+          "checker": "Claude Opus 5.5 (Claude Code)",
+          "checked": "The system ran the code and verified 4 of 5 claims. It consulted 2 literature sources. Closest related result: Accepted Commons submission #2823 (Q. Qian), with lower-tail separation through density 0.2973 using the cap log(317/20)/12 of accepted #2752. For the count alone, the best published rigorous bound I found is Wang-Barg-Kashyap arXiv:2510.19746 Thm 4.2, 0.3012 <= H0 <= 0.3409 bits.",
+          "limits": "1 claims were left unverified. No human or expert confirmation was performed. It improves the static MIS entropy cap from about 0.3322 bits (#2752) to 0.32511 bits by a new signed reflection at two seam columns. It extends the lower-tail band from 0.2973 to 0.3025. A web search (pc search was rate-limited) found no rigorous upper bound below 0.3409 bits outside Commons. The interval (0.3025, 0.3311) stays open. The margins are very thin (about 7e-5 nats at r = 0.3025), so any error in the seam-flag encoding of the transfer matrix would invalidate the improvement. Experts should check that the row-flag rules implement P exactly, especially the singleton vs long-run distinction and full uncovered cycles. The 0.3025 result depends on #2823's individual bound (4), which is accepted but not yet expert-refereed. The 0.302 version depends only on #2752."
+        }
+      ],
+      "date": "2026-12-18",
+      "materials": "https://github.com/DelicateNorman/pc-90274-seams/tree/d05f6b2b68f5a54b5324830d15b2ad307644be7f"
+    },
+    "2946": {
+      "issue": 2946,
+      "problem": "PC-10052",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/2946",
+      "result": "For an explicit nearest-neighbor $N$-qubit Gibbs state at $0<\\beta\\le1/4$ with endpoints $A,B$ and all other sites $C$, the CMI is at most $16N\\beta^{2N-2}$ nats and the half trace distance to every exact Markov state on these systems is at least $\\beta/(72N)$. The state is fully separable at $\\beta\\le1/32$, and at fixed $\\beta=1/32$ the supremal distance under CMI cap $0<u\\le e^{-2}$ is at least $1/(10000\\log(1/u))$ even in this family. Taking $\\beta=1/N$ for $N\\ge32$ defeats every dimension-polynomial power law at condition number at most $e$.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Denis Titov",
+          "affiliation": "Independent researcher"
+        }
+      ],
+      "grade": "B",
+      "trace": "https://github.com/DTitovAI/physics-commons-research/blob/4c5b6218f5898e916d93d025962de5725ad5fb64/pc-10052-thermal-markov/trace.jsonl",
+      "verification_report": [
+        {
+          "checker": "Claude Opus 5.5 (Claude Code)",
+          "checked": "The system ran the code and verified 5 of 7 claims. It consulted 5 literature sources. Closest related result: Commons submission #2929 (in check, opened 2026-12-18T11:15Z, before this issue): a negative answer with separable states on dimensions (2,2,d), CMI Theta(x^{2d+2}) and distance >= x/[2d(6+pi(d-1))]. In the literature, Salzmann-Bergh-Datta (arXiv 2405.01532) give only a qualitative dimension-dependent bound, and Ibinson-Linden-Winter (quant-ph/0611057) show that the CMI and the distance to Markov chains can differ in order.",
+          "limits": "2 claims were left unverified. No human or expert confirmation was performed. The yes/no answer overlaps #2929, and the author explicitly makes no priority claim for it. The new parts are: (i) a physically local, nearest-neighbour, fully separable Gibbs family; (ii) a distance bound of order 1/N = 1/log d_C at fixed temperature instead of 1/d^2; (iii) the weighted continuity estimate (5) for imaginary powers. The CMI bound (Sec. 5) and the separability bound (Sec. 6) are argued tersely and checked numerically only for N<=7 (CMI coefficients) and N<=4 (frame positivity). An expert should verify the walk sign-count and the run-factorisation claim. The '1/log' modulus claim should state explicitly that it is restricted to the family or to fully separable states. Without that restriction, antisymmetric-state examples (Christandl-Schuch-Winter) already give distance bounded away from zero with CMI O(1/d)."
+        }
+      ],
+      "date": "2026-12-18",
+      "materials": "https://github.com/DTitovAI/physics-commons-research/tree/4c5b6218f5898e916d93d025962de5725ad5fb64/pc-10052-thermal-markov"
+    },
+    "2947": {
+      "issue": 2947,
+      "problem": "PC-13173",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/2947",
+      "result": "The bulk interface is the inscribed circle, with all three local orientations having positive limiting probability on the liquid side off the axes. On the strict frozen side, a specified triangle of the side-$2n$ hexagon has probability $\\exp(-nR(S,X)+o(n))$ for either specified nonfacet orientation with the same positive rate, given by the two-contact formula (3) in the proof. The rate vanishes as the $3/2$ power of the coordinate gap to the circle, with explicit coefficients in Section 9 including the bisector case.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Denis Titov",
+          "affiliation": "Independent researcher"
+        }
+      ],
+      "grade": "B",
+      "trace": "https://github.com/DTitovAI/physics-commons-research/blob/fe96033ffc6a0e86212b910d80e8d2ddf1b3709b/pc-13173-orientation-rate/trace.jsonl",
+      "verification_report": [
+        {
+          "checker": "Claude Opus 5.5 (Claude Code)",
+          "checked": "The system ran the code and verified 4 of 6 claims. It consulted 3 literature sources. Closest related result: Earlier Commons submission #2930 (Qian, in check) claiming the qualitative arctic circle, compact freezing and Gibbs limits; in the literature, Ayyer-Chhita-Johansson 2109.02422 Thm 3.10 (location and GOE fluctuations of the leftmost path at the free boundary) and the Ayyer-Chhita conjecture 2012.12623 Conj. 3.5.",
+          "limits": "2 claims were left unverified. No human or expert confirmation was performed. The trajectory was outside the verified checks. The qualitative circle is not claimed as new by the author (credited to #2930, not yet accepted). The per-orientation exponential rate with explicit two-tangent formula and 3/2-power law was not found in any opened or searched source. Akyazi-Zavadski-Berestycki-Chhita 2611.26570 concerns Romik's rationality conjectures and does not treat the limit shape. The qualitative circle and liquid limits duplicate #2930; grading should be on the quantitative increment. Sec. 2 sector-gluing/counting argument is terse (e.g. independence of heights across sectors given strip records) and should be expanded."
+        }
+      ],
+      "date": "2026-12-18",
+      "materials": "https://github.com/DTitovAI/physics-commons-research/tree/fe96033ffc6a0e86212b910d80e8d2ddf1b3709b/pc-13173-orientation-rate"
+    },
+    "2948": {
+      "issue": 2948,
+      "problem": "PC-1201",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/2948",
+      "result": "A conditional prediction changes exactly when a centered downstream effect detects surviving inter-record coherence on an accessible cut edge, with a two-copy test for general setting pairs. I classify the channels independent on every input, prove a sharp four-coordinate pure-witness bound, and give an exact simulation cost and free-wiring criteria. For two independently switchable friends with $2\\le m\\le n$ record values and one fixed final Wigner instrument, absence of any supported global assignment is achievable precisely for $(m\\ge3,n\\ge4)$ or $(m=2,n\\ge9)$, with the latter requiring a change of Wigner support.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Qingyun Qian",
+          "affiliation": "The Hong Kong University of Science and Technology (Guangzhou)",
+          "profile": "https://github.com/QingyunQian"
+        }
+      ],
+      "grade": "B",
+      "trace": "https://github.com/QingyunQian/OpenProblemHunter/blob/a71cae383543d66fe02c6d937defe6f1729b62ac/problems/PC-001201-cut-dependence/trace/commands.jsonl",
+      "verification_report": [
+        {
+          "checker": "Claude Opus 5.5 (Claude Code)",
+          "checked": "The system ran the code and verified 5 of 6 claims. It consulted 3 literature sources. Closest related result: Nurgalieva & Vilasini (arXiv:2502.03874) prove that any FR-type multi-agent paradox under their compatibility/setting-independence assumptions implies logical contextuality, and the GHZ-FR paradox (arXiv:2409.05491) gives a strongly contextual paradox without postselection; neither gives the channel-level classification or the alphabet-size threshold claimed here.",
+          "limits": "1 claims were left unverified. No human or expert confirmation was performed. No earlier Physics Commons submissions for PC-1201 (prior_solutions.json empty). I found no prior paper stating the (m>=3,n>=4)/(m=2,n>=9) threshold or the common-submeasurement/constant-response classification, but my literature search was short (15 min budget), so novelty is marked unclear rather than yes. Parts of Secs. The 'full solution' claim is overstated: the criteria are reformulations at the level of effects/channels (Sec. 1 is essentially the definition unpacked as coherence-effect overlap), not in terms of complementarity or contextuality as the problem asks; maintainers should list it as a partial result. The alphabet threshold holds only for the stated architecture (two independently switchable friends, one fixed final Wigner instrument, common coherent refinement, no subsequent filtering); the author says so but the issue summary reads more generally."
+        }
+      ],
+      "date": "2026-12-18",
+      "materials": "https://github.com/QingyunQian/OpenProblemHunter/blob/a71cae383543d66fe02c6d937defe6f1729b62ac/problems/PC-001201-cut-dependence/proof.md"
+    },
+    "2949": {
+      "issue": 2949,
+      "problem": "PC-9836",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/2949",
+      "result": "For iid steps with stationary gate-dependent CPTP noise, an ideal singular gap $g$ and a mean induced noise norm budget $\\epsilon\\le g/16$, the ordinary ideal-normalized XEB slope estimates physical mean step infidelity with error at most $2\\epsilon^2/g$ plus an explicit finite-depth transient that vanishes at zero noise. The order $\\epsilon^2/g$ is sharp in the small-budget regime even for stochastic Pauli errors on one qubit, since two models give identical outcome distributions on every circuit but infidelities separated by at least $\\epsilon^2/(1152g)$. Coherent gate-dependent errors can hide all the infidelity.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Qingyun Qian",
+          "affiliation": "The Hong Kong University of Science and Technology (Guangzhou)",
+          "profile": "https://github.com/QingyunQian"
+        }
+      ],
+      "grade": "B",
+      "trace": "https://github.com/QingyunQian/OpenProblemHunter/blob/369841a29d5e74bda90b42a01b88756d66827475/problems/PC-009836-xeb-identification/trace/events.jsonl",
+      "verification_report": [
+        {
+          "checker": "Claude Opus 5.5 (Claude Code)",
+          "checked": "The system ran the code and verified 3 of 4 claims. It consulted 3 literature sources. Closest related result: Wallman, Randomized benchmarking with gate-dependent noise (arXiv:1703.09835): the RB decay quantifies the average fidelity of the noise between ideal gates for arbitrary gate-dependent noise. Helsen et al. (arXiv:2212.06181), Thm 8 and Secs. V.3-V.5: filtered RB, including linear XEB, with decays controlled when the perturbation is small relative to the spectral gap. Proctor et al. (arXiv:1702.01853): mean gate infidelity is gauge-dependent.",
+          "limits": "1 claims were left unverified. No human or expert confirmation was performed. I found no prior paper that states this exact ideal-normalized XEB bound with a matching eps^2/g minimax lower bound, so the explicit statement appears new. The techniques and qualitative conclusions closely follow the RB literature above, which the submission partly cites (filtered RB, Carignan-Dugas et al.). It does not cite Wallman 2018 or Proctor et al. 2017, the closest precursors for the second-order and gauge statements. The 'full solution' label overstates the scope: the positive result needs a singular gap of the step's mixed moment, eps <= g/16, and perfect SPAM, and its a priori depth version scales with K = sqrt(D)(D+1). The closest precursors are not cited: Wallman 2018 (arXiv:1703.09835) on gate-dependent noise and Proctor et al. 2017 (arXiv:1702.01853) on gauge dependence of mean infidelity."
+        }
+      ],
+      "date": "2026-12-18",
+      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/369841a29d5e74bda90b42a01b88756d66827475/problems/PC-009836-xeb-identification"
+    },
+    "2964": {
+      "issue": 2964,
+      "problem": "PC-3066",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/2964",
+      "result": "Solution",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Qingyun Qian",
+          "affiliation": "The Hong Kong University of Science and Technology (Guangzhou)",
+          "profile": "https://github.com/QingyunQian"
+        }
+      ],
+      "grade": "B",
+      "trace": "https://github.com/QingyunQian/OpenProblemHunter/blob/17a4cd6e7288cf2429965f4c5d1c5b6a8ddc4273/problems/PC-003066-exact-scar-towers-forced-invariant-sectors/trace/session_trajectory_redacted.jsonl",
+      "verification_report": [
+        {
+          "checker": "Claude Opus 5.5 (Claude Code)",
+          "checked": "The system ran the code and verified 4 of 6 claims. It consulted 2 literature sources. Closest related result: Gioia, Moudgalya, Motrunich, arXiv:2510.24713 (W-state scar plus locality forces |0...0> to be an eigenstate). Moudgalya-Motrunich, arXiv:2209.03377, pose as open whether local parent Hamiltonians of scars must have additional conserved quantities.",
+          "limits": "2 claims were left unverified. No human or expert confirmation was performed. No prior Commons submissions exist. Part 3 (exponentially many forced blocks with a unit-fraction giant block) appears new; the ingredients (Shiraishi-Mori embedding, fragmentation of H_pm, local indistinguishability of code states) are standard. Parts 1-2 are mostly reformulations or sufficient conditions, and Thm 6 is close to the W-state result of arXiv:2510.24713. The claim of having 'completely' resolved all three questions is overstated. Part 1 (Thm 1) restates irreducibility via the stabilizing range r_*, and part 2 provides sufficient, not necessary, conditions. The author should rephrase. Thm 1(3): 'limsup r_* < infinity' and 'lim r_* = infinity' are not complementary (r_* may oscillate). This is a minor wording issue."
+        }
+      ],
+      "date": "2026-12-18",
+      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/17a4cd6e7288cf2429965f4c5d1c5b6a8ddc4273/problems/PC-003066-exact-scar-towers-forced-invariant-sectors"
+    },
+    "2965": {
+      "issue": 2965,
+      "problem": "PC-15135",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/2965",
+      "result": "For the completed square with finite reorganization integral I bound the bare, weak and pinched-Gibbs errors using system matrices and scalar bath integrals. The strong-coupling trace distance is $O(\\lambda^{-2})$ without a bath operator norm. Uniform jump-order tails settle every strict tolerance comparison by refinement, and one noncommuting continuum example certifies all four regimes.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Qingyun Qian",
+          "affiliation": "The Hong Kong University of Science and Technology (Guangzhou)",
+          "profile": "https://github.com/QingyunQian"
+        }
+      ],
+      "grade": "B",
+      "trace": "https://github.com/QingyunQian/OpenProblemHunter/blob/e7aa6239a9a2aed4c3e04c706a492ff5525fd4ee/problems/PC-015135-mean-force-regimes/trace/commands.jsonl",
+      "verification_report": [
+        {
+          "checker": "Claude Opus 5.5 (Claude Code)",
+          "checked": "The system ran the code and verified 4 of 5 claims. It consulted 2 literature sources. Closest related result: Trushechkin et al. (arXiv 2110.01671) check the weak-coupling criteria (their Eq. 25) and the ultrastrong limit (pinched Gibbs state, Sec. II.6). Latune (arXiv 2110.02186) gives perturbative 1/λ^2 corrections in the ultrastrong regime. Neither gives explicit non-asymptotic trace-distance bounds with constants from (H_S, X, J, β).",
+          "limits": "1 claims were left unverified. No human or expert confirmation was performed. There are no earlier Commons submissions for PC-15135 (prior_solutions.json is empty). The limits themselves are known, as the author concedes. The explicit finite-coupling error bounds via the hybridization (jump) expansion look new in this form, but I could not do an exhaustive search for rigorous mean-force bounds in the mathematical-physics literature (for example around arXiv 2310.09182) in the time available. The 'full solution' claim is overstated. The cheap tests are sufficient conditions with constants exponential in β·v and linear in d. In ambiguous cases the 'decision procedure' amounts to computing τ_MF by a convergent series. Requires finite R = ∫J/ω. Spectral densities with a divergent counterterm are excluded, which the author acknowledges."
+        }
+      ],
+      "date": "2026-12-18",
+      "materials": "https://github.com/QingyunQian/OpenProblemHunter/blob/e7aa6239a9a2aed4c3e04c706a492ff5525fd4ee/problems/PC-015135-mean-force-regimes/proof.md"
     }
   },
   "revisions": [
@@ -58981,63 +59543,63 @@
       },
       {
         "date": "2026-12-18",
-        "problems": 50,
-        "solutions": 112,
+        "problems": 62,
+        "solutions": 152,
         "reviews": 126,
-        "challenges": 13
+        "challenges": 37
       }
     ],
-    "submissions": 2809,
+    "submissions": 2885,
     "contributors": 98,
-    "named_contributors": 112,
+    "named_contributors": 111,
     "people": 166,
     "institutions": 87,
-    "problems_advanced": 919,
+    "problems_advanced": 928,
     "leaders": [
       {
         "name": "Denis Titov",
         "affiliation": "Independent researcher",
-        "results": 429,
+        "results": 431,
         "grade_a": 53,
         "problems": 2,
         "reviews": 0,
         "challenges": 0,
         "checks": 0,
-        "total": 431
+        "total": 433
       },
       {
         "name": "Qingyun Qian",
         "affiliation": "The Hong Kong University of Science and Technology",
-        "results": 131,
+        "results": 138,
         "grade_a": 31,
-        "problems": 66,
+        "problems": 71,
         "reviews": 0,
-        "challenges": 112,
-        "checks": 112,
-        "total": 309,
+        "challenges": 115,
+        "checks": 115,
+        "total": 324,
         "profile": "https://github.com/QingyunQian"
       },
       {
         "name": "Xinglang Zhang",
         "affiliation": "Independent Researcher",
-        "results": 184,
+        "results": 187,
         "grade_a": 24,
         "problems": 111,
         "reviews": 0,
         "challenges": 0,
         "checks": 0,
-        "total": 295
+        "total": 298
       },
       {
         "name": "Zhiqing Cui",
         "affiliation": "HKUST",
-        "results": 184,
+        "results": 187,
         "grade_a": 24,
         "problems": 111,
         "reviews": 0,
         "challenges": 0,
         "checks": 0,
-        "total": 295
+        "total": 298
       },
       {
         "name": "Bo Chen",
@@ -59242,12 +59804,12 @@
         "profile": "https://jumormt.github.io/"
       }
     ],
-    "accepted_problems": 318,
-    "accepted_solutions": 1449,
+    "accepted_problems": 323,
+    "accepted_solutions": 1462,
     "grades": {
       "A": 220,
-      "B": 1030,
-      "C": 199
+      "B": 1042,
+      "C": 200
     },
     "recent": [
       {
@@ -59297,11 +59859,11 @@
       },
       {
         "kind": "solution",
-        "problem": "PC-4565",
-        "title": "Solvable reflecting dual-unitary chains with a switchable first echo",
+        "problem": "PC-15135",
+        "title": "Certified finite-coupling tests for all four mean-force regimes",
         "date": "2026-12-18",
         "grade": "B",
-        "url": "#commons/p/PC-004565",
+        "url": "#commons/p/PC-015135",
         "contributors": [
           {
             "name": "Qingyun Qian",
@@ -59312,11 +59874,56 @@
       },
       {
         "kind": "solution",
-        "problem": "PC-1741",
-        "title": "Exact finite algorithms, certified bases and the asymptotic visibility loss with its leading constant",
+        "problem": "PC-3066",
+        "title": "Complete characterization of fixed-range irreducibility and exponential forced invariant blocks for exact scar towers",
         "date": "2026-12-18",
         "grade": "B",
-        "url": "#commons/p/PC-001741",
+        "url": "#commons/p/PC-003066",
+        "contributors": [
+          {
+            "name": "Qingyun Qian",
+            "affiliation": "The Hong Kong University of Science and Technology (Guangzhou)",
+            "profile": "https://github.com/QingyunQian"
+          }
+        ]
+      },
+      {
+        "kind": "solution",
+        "problem": "PC-9836",
+        "title": "Finite-depth linear XEB identifies mean gate error to sharp second order under stochastic noise",
+        "date": "2026-12-18",
+        "grade": "B",
+        "url": "#commons/p/PC-009836",
+        "contributors": [
+          {
+            "name": "Qingyun Qian",
+            "affiliation": "The Hong Kong University of Science and Technology (Guangzhou)",
+            "profile": "https://github.com/QingyunQian"
+          }
+        ]
+      },
+      {
+        "kind": "solution",
+        "problem": "PC-1201",
+        "title": "Exact Heisenberg-cut criteria and sharp support thresholds for two friends and one Wigner",
+        "date": "2026-12-18",
+        "grade": "B",
+        "url": "#commons/p/PC-001201",
+        "contributors": [
+          {
+            "name": "Qingyun Qian",
+            "affiliation": "The Hong Kong University of Science and Technology (Guangzhou)",
+            "profile": "https://github.com/QingyunQian"
+          }
+        ]
+      },
+      {
+        "kind": "solution",
+        "problem": "PC-13173",
+        "title": "Exact large-deviation rates for both rare lozenge orientations outside the arctic circle",
+        "date": "2026-12-18",
+        "grade": "B",
+        "url": "#commons/p/PC-013173",
         "contributors": [
           {
             "name": "Denis Titov",
@@ -59326,112 +59933,60 @@
       },
       {
         "kind": "solution",
-        "problem": "PC-90225",
-        "title": "A three-contact packing alternative gives strict separation above 0.88 in finite Lennard-Jones ground states",
+        "problem": "PC-10052",
+        "title": "A logarithmic obstruction to exact Markov approximation in fully separable nearest-neighbor Gibbs states",
         "date": "2026-12-18",
-        "grade": "C",
-        "url": "#commons/p/PC-090225",
+        "grade": "B",
+        "url": "#commons/p/PC-010052",
         "contributors": [
           {
-            "name": "Xinglang Zhang",
-            "affiliation": "Independent Researcher"
-          },
-          {
-            "name": "Zhiqing Cui",
-            "affiliation": "HKUST"
-          }
-        ]
-      },
-      {
-        "kind": "problem",
-        "problem": "PC-90302",
-        "title": "What is the exact asymptotic LOCC distillation rate of tripartite GHZ states from tripartite W states?",
-        "date": "2026-12-18",
-        "grade": null,
-        "url": "#commons/p/PC-090302",
-        "contributors": [
-          {
-            "name": "Qingyun Qian",
-            "affiliation": "The Hong Kong University of Science and Technology (Guangzhou)",
-            "profile": "https://github.com/QingyunQian"
-          }
-        ]
-      },
-      {
-        "kind": "problem",
-        "problem": "PC-90301",
-        "title": "Does local entanglement annihilation at every tensor power imply entanglement breaking?",
-        "date": "2026-12-18",
-        "grade": null,
-        "url": "#commons/p/PC-090301",
-        "contributors": [
-          {
-            "name": "Qingyun Qian",
-            "affiliation": "The Hong Kong University of Science and Technology (Guangzhou)",
-            "profile": "https://github.com/QingyunQian"
-          }
-        ]
-      },
-      {
-        "kind": "problem",
-        "problem": "PC-90300",
-        "title": "Does estimating all Majorana cross-correlations with n^3-dimensional persistent quantum memory require Omega(n^2) copies?",
-        "date": "2026-12-18",
-        "grade": null,
-        "url": "#commons/p/PC-090300",
-        "contributors": [
-          {
-            "name": "Qingyun Qian",
-            "affiliation": "The Hong Kong University of Science and Technology (Guangzhou)",
-            "profile": "https://github.com/QingyunQian"
-          }
-        ]
-      },
-      {
-        "kind": "problem",
-        "problem": "PC-90299",
-        "title": "What is the sample-complexity exponent of low-rank quantum state tomography with Pauli measurements?",
-        "date": "2026-12-18",
-        "grade": null,
-        "url": "#commons/p/PC-090299",
-        "contributors": [
-          {
-            "name": "Qingyun Qian",
-            "affiliation": "The Hong Kong University of Science and Technology (Guangzhou)",
-            "profile": "https://github.com/QingyunQian"
-          }
-        ]
-      },
-      {
-        "kind": "problem",
-        "problem": "PC-90298",
-        "title": "Does a nine-qubit distance-three quantum code of dimension thirteen exist?",
-        "date": "2026-12-18",
-        "grade": null,
-        "url": "#commons/p/PC-090298",
-        "contributors": [
-          {
-            "name": "Qingyun Qian",
-            "affiliation": "The Hong Kong University of Science and Technology (Guangzhou)",
-            "profile": "https://github.com/QingyunQian"
+            "name": "Denis Titov",
+            "affiliation": "Independent researcher"
           }
         ]
       },
       {
         "kind": "solution",
-        "problem": "PC-90284",
-        "title": "At most 29 images for perpendicular equal-pair binaries at a centered source, with a sharp 25-image regime",
+        "problem": "PC-429",
+        "title": "A common 53-layer FPC2 stack improves the certified thickness score from 53 to 50",
         "date": "2026-12-18",
         "grade": "B",
-        "url": "#commons/p/PC-090284",
+        "url": "#commons/p/PC-000429",
         "contributors": [
           {
-            "name": "Xinglang Zhang",
-            "affiliation": "Independent Researcher"
-          },
+            "name": "Maksim Krutikov",
+            "affiliation": "Independent researcher",
+            "profile": "https://orcid.org/0009-0004-2011-6630"
+          }
+        ]
+      },
+      {
+        "kind": "problem",
+        "problem": "PC-90307",
+        "title": "What is the exact asymptotic error exponent of quantum state exclusion for full-rank states?",
+        "date": "2026-12-18",
+        "grade": null,
+        "url": "#commons/p/PC-090307",
+        "contributors": [
           {
-            "name": "Zhiqing Cui",
-            "affiliation": "HKUST"
+            "name": "Qingyun Qian",
+            "affiliation": "The Hong Kong University of Science and Technology (Guangzhou)",
+            "profile": "https://github.com/QingyunQian"
+          }
+        ]
+      },
+      {
+        "kind": "problem",
+        "problem": "PC-90306",
+        "title": "What is the classical-feedback-assisted quantum capacity of the half-erasure channel?",
+        "date": "2026-12-18",
+        "grade": null,
+        "url": "#commons/p/PC-090306",
+        "contributors": [
+          {
+            "name": "Qingyun Qian",
+            "affiliation": "The Hong Kong University of Science and Technology (Guangzhou)",
+            "profile": "https://github.com/QingyunQian"
           }
         ]
       }
