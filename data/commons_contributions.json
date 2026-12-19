@@ -23052,6 +23052,258 @@
       ],
       "community_issue": 3409,
       "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3409"
+    },
+    "1443": {
+      "id": "PC-090399",
+      "no": 90399,
+      "title": "[Newly posed problem] Continuum-certified slice-selective broadband and B1+-robust universal SU(2) spin-control pulses",
+      "summary": "Consider a spin-1/2 ensemble driven by a hardware-feasible piecewise-constant complex RF control pulse $\\Omega(t) = \\Omega_x(t) + i\\,\\Omega_y(t)$ of total duration $T > 0$, discretized on $N$ uniform time slices ($16 \\le N \\le",
+      "statement": "Consider a spin-1/2 ensemble driven by a hardware-feasible piecewise-constant complex RF control pulse $\\Omega(t) = \\Omega_x(t) + i\\,\\Omega_y(t)$ of total duration $T > 0$, discretized on $N$ uniform time slices ($16 \\le N \\le 512$, step $\\Delta t = T/N$). In normalized units ($\\Omega_{\\max} = 1$, duration in units of $1/\\Omega_{\\max}$, detuning $\\Delta$ in units of $\\Omega_{\\max}$), the rotating-frame $\\mathrm{SU}(2)$ propagator evolves as\n\n```math\n\\frac{dU}{dt} = -\\frac{i}{2}\\Bigl[\\lambda\\,\\Omega_x(t)\\,\\sigma_x + \\lambda\\,\\Omega_y(t)\\,\\sigma_y + \\Delta\\,\\sigma_z\\Bigr]\\,U(t), \\qquad U(0) = I_2,\n```\n\nwhere $\\Delta$ is the spatial/frequency resonance offset and $\\lambda$ is the relative transmit-field ($B_1^+$) scale factor. Write $U = q_0 I_2 - i(q_1 \\sigma_x + q_2 \\sigma_y + q_3 \\sigma_z)$ with the unit quaternion $q = (q_0, q_1, q_2, q_3)$. For the targets $U_{\\text{target}} \\in \\{e^{-i(\\pi/4)\\sigma_x},\\, e^{-i(\\pi/2)\\sigma_x}\\}$ (`rx90` and `rx180`) define the in-slice passband gate fidelity\n\n```math\nF_{\\text{gate}} = \\tfrac{1}{2}\\left|\\operatorname{Tr}\\!\\left(U_{\\text{target}}^\\dagger U\\right)\\right| = |\\langle q_{\\text{target}}, q\\rangle|,\n```\n\nand the out-of-slice stopband longitudinal preservation fidelity\n\n```math\nF_z = |U_{00}| = \\sqrt{q_0^2 + q_3^2}.\n```\n\n$F_z \\ge 0.995$ bounds the out-of-slice transverse excitation by $|M_{xy}| = 2F_z\\sqrt{1 - F_z^2} \\le 0.199$.\n\nA pulse is admissible for a target if it satisfies all five requirements simultaneously:\n\n1. **Peak amplitude:** $|\\Omega_k| = \\sqrt{\\Omega_{x,k}^2 + \\Omega_{y,k}^2} \\le 1$ for all $k = 0, \\dots, N-1$.\n2. **Slew-rate limit:** $|\\Omega_{k+1} - \\Omega_k|/\\Delta t \\le 10$ for all $k$. At every $N$ used below this limit does not bind (it can only bind for $N > 5T$).\n3. **Zero end slices:** $\\Omega_0 = \\Omega_{N-1} = 0$.\n4. **Continuum in-slice gate guarantee:** $\\inf F_{\\text{gate}} \\ge 0.997$ over the whole closed box $\\mathcal{B}_{\\text{pass}} = [-0.55, +0.55] \\times [0.85, 1.15]$ in $(\\Delta, \\lambda)$.\n5. **Continuum dual outer-stopband guarantee:** $\\inf F_z \\ge 0.995$ over both closed boxes $\\mathcal{B}_{\\text{stop}}^- = [-3.20, -1.30] \\times [0.85, 1.15]$ and $\\mathcal{B}_{\\text{stop}}^+ = [+1.30, +3.20] \\times [0.85, 1.15]$.\n\n**Open question.** Let $E(\\Omega) = \\sum_{k=0}^{N-1} |\\Omega_k|^2\\,\\Delta t$ denote the normalized RF energy (SAR cost). Duration $T$ and energy $E$ trade off over admissible pulses, so I pose the certified $(T, E)$ Pareto-frontier problem: improve on the reference frontier listed under \"Best known result\".\n\nA valid answer is an explicit piecewise-constant waveform (`rx90` and/or `rx180`, JSON `{\"target\": ..., \"T\": ..., \"ox\": [...], \"oy\": [...]}`) that `checker.py` certifies as admissible and that improves at least one reference point of the same target. A certified $(T', E')$ improves a reference point $(T, E)$ if\n\n- $T' \\le T$ and $E' \\le E - 0.1$, or\n- $T' \\le T - 0.5$ and $E' \\le E$.\n\nThe margins ($0.1$ in $E$, $0.5$ in $T$) are part of `spec.json`. They exist because shrinking $T$ of a reference waveform by a few tenths of a percent, with the same $\\Omega_x, \\Omega_y$ samples, lowers both $T$ and $E$ slightly and still certifies for some reference waveforms; the margins rule out such trivial rescalings.\n\n*Scope.* This issue has a single machine-checkable criterion, the one above. Lower bounds on the achievable $E$ or $T$ are not part of it. For context only, as noted in the check by @Schuture: the zero end slices raise the elementary area and Cauchy–Schwarz bounds by a factor $N/(N-2) \\ge 256/255$, slew-rate ramps raise the duration floors further, and the detuning Lipschitz constant $L_\\Delta = T/2$ already gives $T \\ge 3.7154$ for `rx180`. I removed the lower-bound question from this issue and would pose a non-trivial lower-bound problem separately.",
+      "best_known": "All points below are hardware-admissible and continuum-certified by `checker.py` (rigorous in exact arithmetic, evaluated in IEEE-754 float64 with a $10^{-10}$ safety allowance; no interval arithmetic). They are the nondominated points I found with symmetric-parametrization, energy-regularized gradient descent. The public repository is https://github.com/JiachenTu/physics-commons-su2-slice-selective at tag `v1.1`, commit `42238be85a8a09bf992f4ee2364ffdc8175ff077`, with `spec.json` SHA-256 `472a5bc1dbdc98d1386d832924014405bfd09b2b40809dee2649280efd4a1015`. `python checker.py --spec spec.json --frontier frontier/frontier_summary.json` re-certifies every point.\n\nThe last two columns are the smallest values found at the evaluated branch-and-bound cell centers. They are upper bounds on the true infima, so they are not certified minima; the certified guarantees are $\\inf F_{\\text{gate}} \\ge 0.997$ and $\\inf F_z \\ge 0.995$.\n\n**`rx90` reference frontier:**\n\n| $T$ | $E$ | $N$ | min sampled $F_{\\text{gate}}$ | min sampled $F_z$ |\n|---|---|---|---|---|\n| 30 | 17.3168 | 128 | 0.9972878 | 0.9952436 |\n| 31 | 15.8879 | 128 | 0.9972726 | 0.9953822 |\n| 38 | 15.1785 | 160 | 0.9972931 | 0.9952858 |\n| 44 | 13.2827 | 160 | 0.9973901 | 0.9950219 |\n\n**`rx180` reference frontier:**\n\n| $T$ | $E$ | $N$ | min sampled $F_{\\text{gate}}$ | min sampled $F_z$ |\n|---|---|---|---|---|\n| 34 | 16.1353 | 160 | 0.9972020 | 0.9952342 |\n| 36 | 15.7559 | 160 | 0.9972892 | 0.9951023 |\n| 40 | 15.6389 | 160 | 0.9972893 | 0.9953584 |\n| 42 | 12.6196 | 160 | 0.9970123 | 0.9950343 |\n\nEvery point in the earlier version of this issue (`rx90`: $(32, 22.37)$, $(36, 18.36)$; `rx180`: $(38, 21.86)$, $(40, 19.08)$, $(44, 16.99)$) is strictly dominated by a point above, so those points are withdrawn. Local gradient-based solvers give no global optimality guarantee on this nonconvex three-box minimax problem, so the true frontier lies on or below these points and I expect further improvements to be possible.",
+      "field": "quantum_physics",
+      "sub": "other",
+      "also": [],
+      "tags": [],
+      "status": "open",
+      "type": "construction",
+      "tier": "open_problem",
+      "evidence": "N",
+      "checked": "2026-12-19",
+      "verification": "expert",
+      "sources": [
+        {
+          "url": "https://doi.org/10.1109/42.75611",
+          "title": "Parameter relations for the Shinnar-Le Roux selective excitation pulse design algorithm",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/1111.6647",
+          "title": "Broadband 180 degree universal rotation pulses for NMR spectroscopy designed by optimal control",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/1508.00442",
+          "title": "Training Schrödinger's cat: quantum optimal control",
+          "role": "background"
+        },
+        {
+          "url": "https://doi.org/10.1016/j.jmr.2004.11.004",
+          "title": "Optimal control of coupled spin dynamics: design of NMR pulse sequences by gradient ascent algorithms",
+          "role": "background"
+        },
+        {
+          "url": "https://doi.org/10.1016/j.jmr.2004.06.017",
+          "title": "Exploring the limits of broadband excitation and inversion pulses",
+          "role": "background"
+        },
+        {
+          "url": "https://doi.org/10.1006/jmra.1994.1159",
+          "title": "Broadband, Narrowband, and Passband Composite Pulses for Use in Advanced NMR Experiments",
+          "role": "background"
+        }
+      ],
+      "proposers": [
+        {
+          "name": "Jiachen Tu",
+          "affiliation": "Department of Electrical and Computer Engineering, University of Illinois Urbana-Champaign",
+          "profile": "https://github.com/JiachenTu"
+        }
+      ],
+      "community_issue": 1443,
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/1443"
+    },
+    "3415": {
+      "id": "PC-090396",
+      "no": 90396,
+      "title": "[Newly posed problem] How fast does spectral information decay in a finite-band Planck temperature sweep?",
+      "summary": "Take two identical thermal emitters at a common temperature $T$ in a bath at $T_0>0$. Compare their combined outgoing net power at two separations. The direct exchange between the bodies cancels in the sum. In an ideal linear",
+      "statement": "Take two identical thermal emitters at a common temperature $T$ in a bath at $T_0>0$. Compare their combined outgoing net power at two separations. The direct exchange between the bodies cancels in the sum. In an ideal linear model let the signed, temperature-independent change of the combined spectral emission factor be $f(x)$, restricted to a known passband. Use dimensionless variables\n\n$$\n x=\\frac{\\hbar\\omega}{2\\pi k_B T_0},\\qquad t=\\frac{T}{T_0}.\n$$\n\nWith a known global factor removed, the temperature sweep is the compact operator\n\n$$\n P_a:L^2([a,1],dx)\\longrightarrow L^2([1,6/5],dt),\n$$\n\n$$\n (P_a f)(t)=\\int_a^1 x^3\\left(\n       \\frac{1}{\\exp(2\\pi x/t)-1}-\\frac{1}{\\exp(2\\pi x)-1}\n                     \\right)f(x)\\,dx .\n$$\n\nUse unweighted Lebesgue measures and the whole continuum of temperatures. Take **$a=1/10$**. This is an ideal benchmark for spectral sensitivity, without a restriction to a particular material or a particular detector noise model.\n\nLet $\\sigma_n$ be the singular values of $P_{1/10}$, in decreasing order with multiplicity, starting at $n=1$. Use natural logarithms.\n\n**Does the following limit exist? If so determine it, and otherwise prove nonconvergence.**\n\n$$\n                   \\lim_{n\\to\\infty}\\frac1n\\log\\frac{\\sigma_1}{\\sigma_n}.\n$$\n\nWe ask for the exponential rate, not necessarily convergence of individual consecutive ratios.",
+      "best_known": "We obtain the following bounds for check, writing $r_n=n^{-1}\\log(\\sigma_1/\\sigma_n)$:\n\n$$\n 4.56975 < G_0\\le\\liminf r_n\\le\\limsup r_n\\le G_0/\\theta <4.94618.\n$$\n\nThe map is injective. We get the exact rate $G_0=4.569751597910536\\ldots$ for the comparison band starting at **zero**, and $\\theta=0.923896822800676\\ldots$ is a harmonic measure for continuation through the missing frequencies. Keeping just the first pole pair in the reduced problem with the actual cutoff gives $4.588190678618689\\ldots$. We do not know if this is the full rate.\n\nFor the continuous positive-cutoff operator, the number of singular values strictly above $\\epsilon\\sigma_1$ is:\n\n| Relative threshold | Count |\n| ---: | ---: |\n| $10^{-4}$ | 3 |\n| $10^{-8}$ | 5 |\n| $10^{-12}$ | 7 |\n\nThere are even complementary zero-one spectra on the band, each with at most five switches, whose difference $h$ satisfies $0<\\|P_{1/10}h\\|/(\\sigma_1\\|h\\|)<3.30\\times10^{-10}$. This follows by Hobby–Rice and the sixth singular value, not by assuming that a specific material has these spectra.",
+      "field": "mathematical_physics",
+      "sub": "other",
+      "also": [],
+      "tags": [],
+      "status": "open",
+      "type": "numerical_bound",
+      "tier": "open_problem",
+      "evidence": "N",
+      "checked": "2026-12-19",
+      "verification": "expert",
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/2607.15622",
+          "title": "Near-field Dressing of Thermal Emission",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/1911.11882",
+          "title": "Bounding Zolotarev numbers using Faber rational functions",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/1402.0216",
+          "title": "Singular value decomposition of a finite Hilbert transform defined on several intervals and the interior problem of tomography",
+          "role": "background"
+        },
+        {
+          "url": "https://doi.org/10.1088/0266-5611/28/10/105006",
+          "title": "Finite Hilbert transform with incomplete data: null-space and singular values",
+          "role": "background"
+        }
+      ],
+      "proposers": [
+        {
+          "name": "Xinglang Zhang",
+          "affiliation": "Independent Researcher"
+        },
+        {
+          "name": "Zhiqing Cui",
+          "affiliation": "HKUST"
+        }
+      ],
+      "community_issue": 3415,
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3415"
+    },
+    "3419": {
+      "id": "PC-090397",
+      "no": 90397,
+      "title": "[Newly posed problem] Does one turn maximize crack-tip shielding by the old path in an annulus with screw mismatch?",
+      "summary": "Consider a traction-free annulus $1<r<e^3$ with unit shear modulus and a unit screw mismatch around the bore. Energies are per unit axial length. Use log radius $x=\\log r$ and angle $y$ modulo $2\\pi$. An edge crack runs inward",
+      "statement": "Consider a traction-free annulus $1<r<e^3$ with unit shear modulus and a unit screw mismatch around the bore. Energies are per unit axial length. Use log radius $x=\\log r$ and angle $y$ modulo $2\\pi$. An edge crack runs inward from the exterior along\n\n$$\n              y=p(x),\\qquad \\delta\\le x\\le3,\\quad 0<\\delta<1.\n$$\n\nAdmissible histories are all real Lipschitz functions on $[0,3]$ satisfying\n\n$$\n        p=0\\ \\text{on }[0,1],\\qquad p(3)=0,\\qquad |p'|\\le1\\ \\text{a.e.}\n$$\n\nThus the mouth is fixed, the inclination is at most 45 degrees from radial, and the entire final segment, not just the current tip and tangent, is fixed. The earlier shapes are prescribed. No growth law is imposed on their formation.\n\nFor precision use the following equivalent scalar definition. On the cylinder $(0,3)\\times(\\mathbb R/2\\pi\\mathbb Z)$ let $C_\\delta(p)$ be the minimum of\n\n$$\n                     \\int |\\nabla u|^2\\,dx\\,dy\n$$\n\nover real $H^1$ functions with trace one at $x=0$, zero at $x=3$ and zero along the graph for $x\\ge\\delta$. This auxiliary potential is the harmonic conjugate, up to normalization, of the antiplane displacement. Define stored energy and release per unit further radial extension by\n\n$$\n         E_\\delta(p)=\\frac1{2C_\\delta(p)},\\qquad\n         G_\\delta(p)=e^{-\\delta}\\,\\partial_\\delta E_\\delta(p).\n$$\n\nUse the leading relative reduction due to the old path:\n\n$$\n     B(p)=\\lim_{\\delta\\downarrow0}\\log(1/\\delta)\n                        \\left(1-\\frac{G_\\delta(p)}{G_\\delta(0)}\\right).\n$$\n\nLet $P(x)=\\min(x-1,3-x)$ on $[1,3]$, zero elsewhere. **Is $B(p)\\le B(P)$ for every admissible history?** A single rigorously verified violation suffices for no. The question concerns the full slope bound, not just infinitesimal turns.",
+      "best_known": "We obtain the following for check. The derivative and limit exist. With $D(p)=\\lim_{\\delta\\downarrow0}(C_\\delta(p)-C_\\delta(0))$,\n\n$$\n B(p)=\\frac{\\pi}{2}D(p),\\qquad 0\\le D(p)<0.1735.\n$$\n\nThe maximum exists. In the small-turn limit, uniformly over the whole class,\n\n$$\n D(a p)=a^2 Q(p)+O(a^4),\\qquad Q(p)\\le Q(P)\n$$\n\nwith equality in the quadratic comparison **only** at $p=P$ and $p=-P$. We get $0.09563<Q(P)<0.09579$.\n\nFor three equal-length histories, the signs below are slopes on equal subdivisions of $[1,3]$:\n\n| History | Slopes | Full $D$ enclosure |\n| --- | --- | --- |\n| Single turn | + − | (0.09062, 0.09100) |\n| Two excursions | + − + − | (0.05091, 0.05161) |\n| Late reversal | + + + − − − − + | (0.07462, 0.07511) |\n\nThus the old shape has a measurable effect in the model. The two smaller values do not exclude a better competitor.",
+      "field": "mathematical_physics",
+      "sub": "other",
+      "also": [],
+      "tags": [],
+      "status": "open",
+      "type": "conjecture",
+      "tier": "open_problem",
+      "evidence": "N",
+      "checked": "2026-12-19",
+      "verification": "expert",
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/2502.16508",
+          "title": "Curved crack paths are predicted by elastic-charges",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/1501.01815",
+          "title": "A shape-topological control problem for nonlinear crack - defect interaction: the anti-plane variational model",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2205.08107",
+          "title": "Conformal capacity of hedgehogs",
+          "role": "background"
+        }
+      ],
+      "proposers": [
+        {
+          "name": "Xinglang Zhang",
+          "affiliation": "Independent Researcher"
+        },
+        {
+          "name": "Zhiqing Cui",
+          "affiliation": "HKUST"
+        }
+      ],
+      "community_issue": 3419,
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3419"
+    },
+    "3432": {
+      "id": "PC-090400",
+      "no": 90400,
+      "title": "[Newly posed problem] Is the curvature of jamming probabilities on a two-row ladder smallest at length five?",
+      "summary": "On the $2\\times n$ square ladder with open ends, the sites are $(i,j)$, $1\\le i\\le 2$, $1\\le j\\le n$, with edges at Manhattan distance one. Inspect all $2n$ sites in a uniform random permutation. Occupy each inspected site",
+      "statement": "On the $2\\times n$ square ladder with open ends, the sites are $(i,j)$, $1\\le i\\le 2$, $1\\le j\\le n$, with edges at Manhattan distance one. Inspect all $2n$ sites in a uniform random permutation. Occupy each inspected site permanently if none of its neighbors is already occupied. A terminal pattern is a maximal independent set: no two particles share an edge and every vacant site has an occupied neighbor.\n\nLet $p_{n,h}$ be the probability of exactly $h$ empty **columns** at the end, hence $n-h$ particles. There are\n$$\nd_{n,h}=2\\binom{n-h-1}{h},\\qquad 0\\le h\\le m_n=\\lfloor(n-1)/2\\rfloor,\n$$\nlabelled terminal patterns at this count. Indeed, both ends are occupied, empty columns are isolated, and the particle rows alternate when empty columns are skipped.\n\nPut $a_{n,h}=p_{n,h}/d_{n,h}$, the average kinetic probability per pattern in the layer. Individual patterns within a layer need not be equally likely. Is it true that for every integer $n\\ge5$ and $1\\le h<m_n$,\n$$\n\\left(\\frac{a_{n,h-1}a_{n,h+1}}{a_{n,h}^{\\,2}}\\right)^{n}\n\\ \\ge\\ \\left(\\frac{2335725}{2226064}\\right)^5,\n$$\n**with equality only at $(n,h)=(5,1)$**?\n\nThe logarithm on the left is the scaled curvature $K_{n,h}$ of the log probabilities per pattern. The scale $n$ converts a second difference at density spacing $1/n$ into the curvature of a log probability per column. The right side comes from the shortest ladder with three possible counts. Its three layer averages are $1483/6300$, $373/4725$ and $1/36$ in order of increasing $h$.",
+      "best_known": "Chern, Hwang and Tsai [1] derive generating functions and fluctuation results for the dynamic count and discuss the uniform static count. Došlić et al. [2] compare kinetic densities and the static complexity on blockade ladders. Higuita-Diaz et al. [3] ask for stochastic dominance on finite open ladders, for which He [4] gives a proof. We found no sharp adjacent-triple comparison for the actual kinetic probabilities.\n\nOur attached results for check:\n\n* Every single step satisfies $a_{n,h-1}/a_{n,h}>16/9$ for $1\\le h\\le m_n$, and this constant is sharp over all lengths.\n* Exact arithmetic verifies the proposed inequality and equality condition through $n=320$ (25,122 triples).\n* Uniformly in the admissible layer, $K_{n,h}=\\mathcal K(h/n)+O(1/n)$ with $\\mathcal K>2/5$ throughout the closed density interval. This includes layers a bounded number of steps from the extremes. Since $K_{5,1}\\simeq0.24044$, it proves the claim for all sufficiently large lengths, **without a usable starting length**. The range between 320 and the unquantified threshold is open.",
+      "field": "statistical",
+      "sub": "other",
+      "also": [],
+      "tags": [],
+      "status": "open",
+      "type": "conjecture",
+      "tier": "open_problem",
+      "evidence": "N",
+      "checked": "2026-12-19",
+      "verification": "expert",
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/2611.14718",
+          "title": "Random Sequential Adsorption versus the Uniform Ensemble of Jammed Configurations: Stochastic Dominance on Graphs",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/1406.0614",
+          "title": "Random unfriendly seating arrangement in a dining table",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2312.02747",
+          "title": "A model of random sequential adsorption on a ladder graph",
+          "role": "background"
+        }
+      ],
+      "proposers": [
+        {
+          "name": "Xinglang Zhang",
+          "affiliation": "Independent Researcher"
+        },
+        {
+          "name": "Zhiqing Cui",
+          "affiliation": "HKUST"
+        }
+      ],
+      "community_issue": 3432,
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3432"
+    },
+    "3438": {
+      "id": "PC-090398",
+      "no": 90398,
+      "title": "[Newly posed problem] Can two broadened strain spectra recover a cubic-site response tensor with error exponent 1/9?",
+      "summary": "Consider one transition of one defect species in a cubic crystal. Model its linear shift under a prescribed uniaxial **strain** by a real symmetric $3\\times3$ tensor $P$. Work after removal of the common isotropic shift, with",
+      "statement": "Consider one transition of one defect species in a cubic crystal. Model its linear shift under a prescribed uniaxial **strain** by a real symmetric $3\\times3$ tensor $P$. Work after removal of the common isotropic shift, with $\\operatorname{tr}P=0$ and $\\|P\\|_F\\le1$ in units of the known line half-width. The strain amplitude is absorbed into the tensor.\n\nLet $G$ be the 24 signed permutation matrices with determinant $+1$. Assume equally populated cubic orientations and equal line strengths. For each of just two axes $a=(1,1,1)$ and $(1,3,6)$, define\n$$\n s_{a,g}(P)=\\frac{a^TgPg^Ta}{a^Ta},\\qquad\n L_a(P;z)=\\frac1{24}\\sum_{g\\in G}\\frac{1}{1+(z-s_{a,g}(P))^2}.\n$$\nHere $z$ is detuning in half-widths. Centers may coincide and retain their multiplicities. The observations are the two total profiles on $[-2,2]$. No center labels, line matching or minimum separation are supplied.\n\nFor any two admissible tensors put\n$$\n d(P,Q)=\\min_{g\\in G}\\|P-gQg^T\\|_F,\\qquad\n E(P,Q)=\\max_a\\sup_{|z|\\le2}|L_a(P;z)-L_a(Q;z)|.\n$$\n\n**Is there a finite constant $C$ such that $d(P,Q)^9\\le C E(P,Q)$ for every such pair?** The proposed inverse error exponent $1/9$ would be sharp. The target is the response tensor modulo cubic symmetry, not the microscopic identity of the defect.",
+      "best_known": "Radkevich et al. [1] model strain splitting for thorium-229 in calcium fluoride. Low-symmetry stress spectroscopy including the [136] cut has been studied in silicon [2]; prescribing strain here avoids assuming that uniaxial stress and strain are equivalent. Balan and Tsoukanis [3] give stability for injective sorted orbit measurements before broadening. We found no sharp uniform exponent for these two overlapping profiles.\n\nWe submit the following partial results for check.\n\n* The two profiles determine the tensor orbit, and $d^{24}\\le C_{24}E$. On $\\max(\\|P\\|_F,\\|Q\\|_F)\\ge\\eta>0$ we get $d^8\\le C_\\eta E$.\n* There are fixed inequivalent tensors $A,B$ with $d(hA,hB)$ proportional to $h$ but $E(hA,hB)$ of order $h^9$ as $h\\downarrow0$. Their first profiles coincide, and in the second scan their center moments agree through eight but differ at nine. Thus no uniform exponent above $1/9$ works.",
+      "field": "mathematical_physics",
+      "sub": "other",
+      "also": [],
+      "tags": [],
+      "status": "open",
+      "type": "conjecture",
+      "tier": "open_problem",
+      "evidence": "N",
+      "checked": "2026-12-19",
+      "verification": "expert",
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/1712.10163",
+          "title": "Estimation under group actions: recovering orbits from invariants",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2308.11784",
+          "title": "G-Invariant Representations using Coorbits: Bi-Lipschitz Properties",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.18905",
+          "title": "229Th Nuclear Transition in CaF2: Inhomogeneous Broadening, Linear Quadrupole Stark Effect and Site Symmetry Identification",
+          "role": "background"
+        }
+      ],
+      "proposers": [
+        {
+          "name": "Xinglang Zhang",
+          "affiliation": "Independent Researcher"
+        },
+        {
+          "name": "Zhiqing Cui",
+          "affiliation": "HKUST"
+        }
+      ],
+      "community_issue": 3438,
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3438"
     }
   },
   "solutions": {
@@ -62966,7 +63218,6 @@
       ],
       "date": "2026-12-18",
       "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/168c721d3e6ff35f08a7404c53a2a34d4dd41f5c/problems/PC-014840-quenched-wind-tree",
-      "made_with": "an OpenAI model (version not stated) via Codex and ChatGPT",
       "community_reviews": [
         {
           "verdict": "confirmed",
@@ -62975,7 +63226,8 @@
           "reviewer": "Denis Titov",
           "affiliation": "Independent researcher"
         }
-      ]
+      ],
+      "made_with": "an OpenAI model (version not stated) via Codex and ChatGPT"
     },
     "2909": {
       "issue": 2909,
@@ -63056,7 +63308,6 @@
       ],
       "date": "2026-12-18",
       "materials": "https://github.com/QingyunQian/OpenProblemHunter/blob/1a86f9384f04da7f28872376fd4792235ba6c0db/problems/PC-013216-annular-clustering/proof.md",
-      "made_with": "GPT-6 via Codex and ChatGPT",
       "community_reviews": [
         {
           "verdict": "confirmed",
@@ -63065,7 +63316,8 @@
           "reviewer": "Denis Titov",
           "affiliation": "Independent researcher"
         }
-      ]
+      ],
+      "made_with": "GPT-6 via Codex and ChatGPT"
     },
     "2927": {
       "issue": 2927,
@@ -63225,7 +63477,6 @@
       ],
       "date": "2026-12-18",
       "materials": "https://github.com/QingyunQian/OpenProblemHunter/blob/a71cae383543d66fe02c6d937defe6f1729b62ac/problems/PC-001201-cut-dependence/proof.md",
-      "made_with": "GPT-6 via Codex and ChatGPT",
       "community_reviews": [
         {
           "verdict": "confirmed",
@@ -63234,7 +63485,8 @@
           "reviewer": "Denis Titov",
           "affiliation": "Independent researcher"
         }
-      ]
+      ],
+      "made_with": "GPT-6 via Codex and ChatGPT"
     },
     "2949": {
       "issue": 2949,
@@ -63737,7 +63989,6 @@
       ],
       "date": "2026-12-18",
       "materials": "https://github.com/QingyunQian/OpenProblemHunter/blob/7b6fda680b6384f00b54133d0d4be5adcec1ea76/problems/PC-011833-four-phase-wigner/proof.md",
-      "made_with": "GPT-6 via Codex and ChatGPT",
       "community_reviews": [
         {
           "verdict": "confirmed",
@@ -63746,7 +63997,8 @@
           "reviewer": "Denis Titov",
           "affiliation": "Independent researcher"
         }
-      ]
+      ],
+      "made_with": "GPT-6 via Codex and ChatGPT"
     },
     "2998": {
       "issue": 2998,
@@ -63772,7 +64024,6 @@
       ],
       "date": "2026-12-18",
       "materials": "https://github.com/QingyunQian/OpenProblemHunter/blob/38441e23eb83370b49d44b536fe3e2057b69af86/problems/PC-002182-event-time-region/proof.md",
-      "made_with": "GPT-6 via Codex and ChatGPT",
       "community_reviews": [
         {
           "verdict": "confirmed",
@@ -63781,7 +64032,8 @@
           "reviewer": "Denis Titov",
           "affiliation": "Independent researcher"
         }
-      ]
+      ],
+      "made_with": "GPT-6 via Codex and ChatGPT"
     },
     "3003": {
       "issue": 3003,
@@ -65173,7 +65425,6 @@
       ],
       "date": "2026-12-18",
       "materials": "https://github.com/QingyunQian/OpenProblemHunter/blob/e7b793a22d3cfd47fefdd2999ce9f327ac8cd040/problems/PC-011729-all-time-lindblad/proof.md",
-      "made_with": "GPT-6 via Codex and ChatGPT",
       "community_reviews": [
         {
           "verdict": "confirmed",
@@ -65182,7 +65433,8 @@
           "reviewer": "Denis Titov",
           "affiliation": "Independent researcher"
         }
-      ]
+      ],
+      "made_with": "GPT-6 via Codex and ChatGPT"
     },
     "3055": {
       "issue": 3055,
@@ -65208,7 +65460,6 @@
       ],
       "date": "2026-12-18",
       "materials": "https://github.com/QingyunQian/OpenProblemHunter/blob/4514a611ea6b85d5b6f52cf2128f0bbb54a556f9/problems/PC-001822-negative-control-audit/proof.md",
-      "made_with": "GPT-6 via Codex and ChatGPT",
       "community_reviews": [
         {
           "verdict": "confirmed",
@@ -65217,7 +65468,8 @@
           "reviewer": "Denis Titov",
           "affiliation": "Independent researcher"
         }
-      ]
+      ],
+      "made_with": "GPT-6 via Codex and ChatGPT"
     },
     "3056": {
       "issue": 3056,
@@ -69122,14 +69374,14 @@
       ],
       "date": "2026-12-19",
       "materials": "https://github.com/DTitovAI/physics-commons-research/tree/a86fc1560e32d1207e3878221bb78d1d00bcbfed/pc-90342-loss-boundary",
-      "made_with": "GPT-6 via Codex",
       "community_reviews": [
         {
           "verdict": "confirmed",
           "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3345",
           "date": "2026-12-19"
         }
-      ]
+      ],
+      "made_with": "GPT-6 via Codex"
     },
     "3330": {
       "issue": 3330,
@@ -69270,14 +69522,14 @@
       ],
       "date": "2026-12-19",
       "materials": "https://github.com/DTitovAI/physics-commons-research/tree/5d566ad7c9a5b008004d6ff80de6e2c255c1179d/pc-90309-fixed-sections",
-      "made_with": "GPT-6 via Codex",
       "community_reviews": [
         {
           "verdict": "confirmed",
           "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3411",
           "date": "2026-12-19"
         }
-      ]
+      ],
+      "made_with": "GPT-6 via Codex"
     },
     "3358": {
       "issue": 3358,
@@ -69302,7 +69554,14 @@
       ],
       "date": "2026-12-19",
       "materials": "https://github.com/DTitovAI/physics-commons-research/tree/553449711e2917b72badb955137924c086a28e48/pc-90311-weak-coupling",
-      "made_with": "GPT-6 via Codex"
+      "made_with": "GPT-6 via Codex",
+      "community_reviews": [
+        {
+          "verdict": "confirmed",
+          "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3417",
+          "date": "2026-12-19"
+        }
+      ]
     },
     "3359": {
       "issue": 3359,
@@ -69385,14 +69644,14 @@
       ],
       "date": "2026-12-19",
       "materials": "https://github.com/DTitovAI/physics-commons-research/tree/16b30cd8de91f36d473bdd70203eb854c0a9487e/pc-10037-steady-bands",
-      "made_with": "GPT-6 via Codex",
       "community_reviews": [
         {
           "verdict": "confirmed",
           "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3382",
           "date": "2026-12-19"
         }
-      ]
+      ],
+      "made_with": "GPT-6 via Codex"
     },
     "3366": {
       "issue": 3366,
@@ -69649,14 +69908,14 @@
       ],
       "date": "2026-12-19",
       "materials": "https://github.com/DTitovAI/physics-commons-research/tree/3311f34f8785ae3cdac3e340f0b96c2b780a08f0/pc-90344-rank-two-modulus",
-      "made_with": "GPT-6 via Codex",
       "community_reviews": [
         {
           "verdict": "confirmed",
           "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3347",
           "date": "2026-12-19"
         }
-      ]
+      ],
+      "made_with": "GPT-6 via Codex"
     },
     "3349": {
       "issue": 3349,
@@ -70034,6 +70293,787 @@
       "date": "2026-12-19",
       "materials": "https://github.com/DelicateNorman/pc-90367-quakes/tree/82dbac85c3650ba52610f4f71e9895ced74ffe35",
       "made_with": "GPT-6.3 Astra via Codex"
+    },
+    "3405": {
+      "issue": 3405,
+      "problem": "PC-90358",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3405",
+      "result": "Yes: take $k=K(\\theta,d,g)>1$ given by the convergent two-phase recurrence (3)–(4) of the attached proof, independently of drive and composition. For every fixed parameter choice in the problem the trace norm of the difference between the stationary density matrix and the diagonal canonical state $\\pi_{N,m,K}$ is $O(N^{-1/2})$ uniformly in $m$. This implies the requested total variation convergence for the full configuration law.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Xinglang Zhang",
+          "affiliation": "Independent Researcher"
+        },
+        {
+          "name": "Zhiqing Cui",
+          "affiliation": "HKUST"
+        }
+      ],
+      "grade": "A",
+      "trace": "https://github.com/DelicateNorman/pc-90358-column/blob/08cb93ed1b7e24a2b578690b462d345dc6ada111/trace/actions.jsonl",
+      "verification_report": [
+        {
+          "checker": "Claude Opus 5.5 (Claude Code)",
+          "checked": "The system ran the code and verified 3 of 5 claims. It consulted 2 literature sources. Closest related result: Trewhela arXiv:2606.20921 (exact Boltzmann steady state only in the fully dephased limit, numerics otherwise) and the authors' own proposal note in #3319 (necessary coefficient, coherence bound, zero-drive derivative); the diffusive gap input is Labbe-Lacoin arXiv:1805.12213.",
+          "limits": "2 claims were left unverified. No human or expert confirmation was performed. No earlier Physics Commons solution for PC-90358. The problem was posed days before by the same authors; I found no independent work proving a canonical-tilt stationary law for the partially dephased automaton. Citation search on Trewhela's preprint timed out; literature search only surfaced the preprint itself. Caveat: both pc search attempts failed (HTTP 429 / timeout), so no independent literature sweep was completed. The 12-page proof was produced by an AI agent in about 11 minutes (trace 05:32-05:42 UTC); several steps are compressed to a few sentences and should be expanded (especially §5 series comparison and §7 norm equivalences). The authors are also the proposers of the problem (#3319); an independent expert should confirm the problem statement matches the result proved (entry.json unavailable to this pre-check)."
+        }
+      ],
+      "date": "2026-12-19",
+      "materials": "https://github.com/DelicateNorman/pc-90358-column/tree/08cb93ed1b7e24a2b578690b462d345dc6ada111",
+      "made_with": "GPT-6.3 Astra via Codex"
+    },
+    "3407": {
+      "issue": 3407,
+      "problem": "PC-90360",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3407",
+      "result": "No: for $N=31558664627678479963689093710764477813701358984464$ there is a strictly convex real analytic noncircular cross-section floating in equilibrium at every orientation with shorter waterline arc exactly $1/N$ of the perimeter. The construction uses rotational order $k=45138252394037694230557669754410228396241873147242$ and one fixed material-to-liquid density ratio $\\rho=|K_0|/|K|$ specified by the integrals in §6, with $(\\pi/N)^3/60<\\rho<(\\pi/N)^3$. Both the constant displaced area and the centroid condition are proved for all directions.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Xinglang Zhang",
+          "affiliation": "Independent Researcher"
+        },
+        {
+          "name": "Zhiqing Cui",
+          "affiliation": "HKUST"
+        }
+      ],
+      "grade": "A",
+      "trace": "https://github.com/DelicateNorman/pc-90360-waterline/blob/7ffc5c0184d8e1d58b0d644586706997ee5d5a7a/trace/actions.jsonl",
+      "verification_report": [
+        {
+          "checker": "Claude Opus 5.5 (Claude Code)",
+          "checked": "The system ran part of the code and verified 5 of 7 claims. It consulted 4 literature sources. Closest related result: Wegner (physics/0701241) built noncircular floating bodies from elastica-type curves at implicitly determined densities, with infinitesimal resonance tan(n delta u) = n tan(delta u) (also Tabachnikov math/0405445, condition n tan(pi rho)=tan(n pi rho)). Rigidity for a reciprocal perimetral density 1/N is proved only for N=3,4,5,6 (Bracho-Montejano-Oliveros; Asipchuk-Kosmakov-Zatitskii 2604.10330) and for N=8 under central symmetry (2607.08338).",
+          "limits": "2 claims were left unverified. No human or expert confirmation was performed. Full computational reproduction was outside the verified checks. The question 'larger N' is posed as open in 2604.10330 Sec. 4 (April 2026), and the July 2026 paper 2607.08338 still treats 1/8 as a rigidity problem, so no counterexample at any 1/N was known then. The construction is a finite-amplitude Wegner-type (pressure-elastica) curve whose detuning is tuned, through a continued-fraction choice of k/N, so that the perimetral density hits 1/N exactly. The relation to Wegner's existing elastica families (physics/0701241, 1909.12596) should be stated more explicitly: is the novelty only the exact hit of a reciprocal integer? The remainder constants (20 mu^2 in (8), 10000/k^4 in Sec. 8) are justified tersely; a line-by-line derivation would help referees, although the margins are enormous."
+        }
+      ],
+      "date": "2026-12-19",
+      "materials": "https://github.com/DelicateNorman/pc-90360-waterline/tree/7ffc5c0184d8e1d58b0d644586706997ee5d5a7a",
+      "made_with": "GPT-6.3 Astra via Codex"
+    },
+    "3412": {
+      "issue": 3412,
+      "problem": "PC-13546",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3412",
+      "result": "For fixed inverse temperature, weight and degree bounds, I obtain simultaneous coefficient error at most ε with failure probability at most δ from O(ε⁻² log(2n/δ)) independent copies. Total gate and classical processing cost is O(n ε⁻² log(2n/δ) polylog(2n/ε)). A compactness argument controls both distinct interactions and vanishing perturbations. A stopped commutator expansion puts the small factor for distant terms into the scalar sampled in a measurement.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Denis Titov",
+          "affiliation": "Independent researcher"
+        }
+      ],
+      "grade": "A",
+      "trace": "https://github.com/DTitovAI/physics-commons-research/blob/9f193f39e43d5191cf8f4f8f00d55798d4caf164/pc-13546-thermal-couplings/trace.jsonl",
+      "verification_report": [
+        {
+          "checker": "Claude Opus 5.5 (Claude Code)",
+          "checked": "The system ran the code and verified 2 of 6 claims. It consulted 3 literature sources. Closest related result: Yang, arXiv:2611.01520, Theorem 1.1 (target eps^-2 log(n/delta) scaling but only for finite-range Hamiltonians on D-dimensional lattices); for bounded-degree/expander graphs, Chen-Anshu-Nguyen arXiv:2504.02706 (Theorems I.1-I.2) with a poor eps and beta dependence caused by searching over Hamiltonians in balls that are large on expanders.",
+          "limits": "4 claims were left unverified. No human or expert confirmation was performed. No earlier Physics Commons submissions for PC-13546 (prior_solutions.json empty). Forward-citation search of 2504.02706 (to Dec 2026) and a keyword search found no paper claiming the eps^-2 log n scaling on bounded-degree expanders; 2612.02620 concerns instance-dependent lower bounds, not this. Novelty judged 'yes' conditional on correctness; a literature search cannot rule out unpublished work. Proof is extremely compressed (about 14 kB proof + 13 kB supplement for a claimed full solution of a research-frontier problem); several standard-but-nontrivial infinite-volume facts (existence of dynamics, KMS-type identities on rooted limits, uniform derivative tails at a->0) are asserted in one or two sentences. Constants from the compactness argument are not computed; the effective search is described but not implemented, so no concrete bound in beta, k, d is available."
+        }
+      ],
+      "date": "2026-12-19",
+      "materials": "https://github.com/DTitovAI/physics-commons-research/tree/9f193f39e43d5191cf8f4f8f00d55798d4caf164/pc-13546-thermal-couplings",
+      "made_with": "GPT-6 via Codex"
+    },
+    "3413": {
+      "issue": 3413,
+      "problem": "PC-90349",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3413",
+      "result": "Define H(r) by equations (1)–(2) of the proof on the real line, using profiles of unit entropy budget and signed unit-variation measures with Fourier transform zero on (−r,r), in cycles per unit distance. The proposed limit is the supremum of the positive r with H(r) > b − 2τ log 2, with empty supremum zero. The zero set is the closed ray starting at 2τ log 2 + sup H(r) over r > 0. The matching bounds include arbitrary unused modes. As explicit checks, D(−14) ≥ 1/16 and D(b) = 0 for b ≥ 3.51.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Denis Titov",
+          "affiliation": "Independent researcher"
+        }
+      ],
+      "grade": "B",
+      "trace": "https://github.com/DTitovAI/physics-commons-research/blob/471a6fb9d97452a182472ed5fc9fd4138693da39/pc-90349-ripple-limit/trace.jsonl",
+      "verification_report": [
+        {
+          "checker": "Claude Opus 5.5 (Claude Code)",
+          "checked": "The system ran the code and verified 3 of 7 claims. It consulted 2 literature sources. Closest related result: Accepted Physics Commons submission #3370 (https://github.com/OpenRSI-Foundation/physics-commons/issues/3370): D_N equals the scaled exact-cancellation bandwidth loss up to O((log N)^2/N), with trim stability and monotonicity in b, but existence and value of the limit are left open.",
+          "limits": "4 claims were left unverified. No human or expert confirmation was performed. The problem was posed on 2026-12-19, so no external prior literature on this exact statistic is expected. #3370 (opened 02:32Z, before this issue at 06:20Z) explicitly leaves the limit open, and this submission claims to close it with a variational characterization. The literature searches through pc search and citedby returned nothing in time. The proof files are very compressed. Several steps (atomicity of finite-score witnesses, upper semicontinuity, parity rounding repair, two-scale entropy construction) are only sketched and need fuller write-ups for expert verification. The trace shows the full proof drafted in about 20 minutes by an AI agent (OpenAI Codex), with file contents for some entries given as metadata only. The trace records file writes and test runs but not the mathematical derivation."
+        }
+      ],
+      "date": "2026-12-19",
+      "materials": "https://github.com/DTitovAI/physics-commons-research/tree/471a6fb9d97452a182472ed5fc9fd4138693da39/pc-90349-ripple-limit",
+      "made_with": "GPT-6 via Codex"
+    },
+    "3414": {
+      "issue": 3414,
+      "problem": "PC-90368",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3414",
+      "result": "Yes: for every expanding configuration of the question with compactness $C$ and slope $S$, there exists an expanding configuration of $\\rho(p)=1+p$ with compactness exactly $C$ and $S_*\\ge S$. A determinant bound and a directional derivative inequality allow comparison in the projected $(m/r,4\\pi r^2p)$ plane; the high-pressure limit excludes escape of the comparison branch, and the construction reaches a true first pressure zero. The proof includes $Y(R)=0$ and needs neither a global shooting inverse nor a numerical assumption.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Xinglang Zhang",
+          "affiliation": "Independent Researcher"
+        },
+        {
+          "name": "Zhiqing Cui",
+          "affiliation": "HKUST"
+        }
+      ],
+      "grade": "A",
+      "trace": "https://github.com/DelicateNorman/pc-90368-stellar/blob/ee3432a255f1090ff8e7c8fdb42bce98121fe5e4/trace/actions.jsonl",
+      "verification_report": [
+        {
+          "checker": "Claude Opus 5.5 (Claude Code)",
+          "checked": "The system ran the code and verified 2 of 4 claims. It consulted 3 literature sources. Closest related result: Rezzolla & Ecker, arXiv:2510.12870 (maximum compactness conjectured at maximum mass, C_max ~ 1/3) and Koranda-Stergioulas-Friedman, astro-ph/9608179 (causality-limited extremal stars from a maximally stiff core). Neither compares the mass-radius slope at fixed compactness. The authors' own proposal #3300 proved only the near-zero comparison and an upper envelope.",
+          "limits": "2 claims were left unverified. No human or expert confirmation was performed. prior_solutions.json is empty. The submission extends the authors' own proposal #3300 (the problem proposal, not an accepted solution) from a near-centre/envelope result to a full statement. I found no public pre-issue source containing this comparison theorem. Literature search was brief because of the 15-minute budget. Proof was generated in about 12 minutes with an AI agent (per issue and trace); several steps are one-line assertions (e.g. smooth dependence near the centre, uniform continuation at moving endpoints, divided-difference limits). The problem is self-posed by the same authors one day earlier (#3300); the problem's entry.json was null in this unit, so the exact official statement could not be compared against the proof's Section 1 hypotheses (C^2 EOS, rho(0)=1, k >= 1, expanding)."
+        }
+      ],
+      "date": "2026-12-19",
+      "materials": "https://github.com/DelicateNorman/pc-90368-stellar/tree/ee3432a255f1090ff8e7c8fdb42bce98121fe5e4",
+      "made_with": "GPT-6.3 Astra via Codex"
+    },
+    "3416": {
+      "issue": 3416,
+      "problem": "PC-90309",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3416",
+      "result": "For **every** $1<a<e$ and $m>0$, set $b=ae,\\ d=a^2,\\ p=m,\\ q=n$ in the problem's coordinates: the values $n>0$ giving 31 regular images form at most **three open intervals**. The cubic and quartic tests each give at most **two** intervals when taken separately. All three bounds are attained at Titov's $(a,e,m)=(5/2,5,431/5)$.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Xinglang Zhang",
+          "affiliation": "Independent Researcher"
+        },
+        {
+          "name": "Zhiqing Cui",
+          "affiliation": "HKUST"
+        }
+      ],
+      "grade": "B",
+      "trace": "https://github.com/DelicateNorman/lens-three-intervals/blob/d499a3795595879b7e5c22e852d3784c784bd8b3/log.md",
+      "verification_report": [
+        {
+          "checker": "Claude Opus 5.5 (Claude Code)",
+          "checked": "The system ran the code and verified 2 of 4 claims. It consulted 2 literature sources. Closest related result: Denis Titov, accepted Physics Commons #3357 (proof.md at 5d566ad): at most four connected components of the n-set for fixed a,e,m, with a three-interval example at (5/2,5,431/5); and the authors' own check #3411 giving three for a>=2.",
+          "limits": "2 claims were left unverified. No human or expert confirmation was performed. Only one earlier Commons submission (#3357, accepted, grade B) exists; it states an upper bound of four. Literature search found no published bound on this specific fixed-locus section count; the Zenodo source (Jung) concerns the ordering atlas and 31-image certification, not section counts. The result builds directly on #3357 and the authors' own #3411 check (which is a check comment, not an accepted submission). Reliance on Titov's reduction (§§2-3, length lemma) and on the authors' own unpublished check #3411 for the converse and strict chamber; an expert should confirm those inputs apply without the discriminant condition used in #3411. Work log shows the whole derivation took about 13 minutes of AI-driven work (06:20-06:33 UTC) before the issue was opened at 06:35; the trace is a selection of 61 redacted excerpts, not a full transcript."
+        }
+      ],
+      "date": "2026-12-19",
+      "materials": "https://github.com/DelicateNorman/lens-three-intervals/tree/d499a3795595879b7e5c22e852d3784c784bd8b3",
+      "made_with": "GPT-6.3 Astra via Codex"
+    },
+    "3418": {
+      "issue": 3418,
+      "problem": "PC-90369",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3418",
+      "result": "In the shape plane defined by $(x+iy)/(a+ib)=(1+X-iY)/2$, every fixed irreducible cubic $D$ over the rationals satisfies $a\\ll_D b^3$, and every fixed geometrically integral curve of positive geometric genus in any degree satisfies $a\\ll_{D,\\epsilon} b^{1+\\epsilon}$ for every $\\epsilon>0$. On rational parameters in a fixed generically admissible family, quartic divergence is equivalent to an accessible real zero of the reduced meridional form, with nonzero zonal form and parameter degree $r=1$ or $2$, whose multiplicity $m$ satisfies $4rm>3d$ for the reduced common degree $d$ (see (12)). Thus if unboundedness occurs on any fixed algebraic curve over the rationals it admits a polynomial Pell-orbit witness, with no asserted upper bound on the polynomial degrees.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Xinglang Zhang",
+          "affiliation": "Independent Researcher"
+        },
+        {
+          "name": "Zhiqing Cui",
+          "affiliation": "HKUST"
+        }
+      ],
+      "grade": "B",
+      "trace": "https://github.com/DelicateNorman/pc-90369-cubics/blob/b86fd24d6c3f36e591c81742093e64665835cb04/trace/actions.jsonl",
+      "verification_report": [
+        {
+          "checker": "Claude Opus 5.5 (Claude Code)",
+          "checked": "The system ran the code and verified 2 of 4 claims. It consulted 3 literature sources. Closest related result: The authors' own proposal note (#3311, proof.md at 42df087) proves the quartic bound on fixed lines and conics and gives a sufficient orbit test. Kopp (arXiv:1605.04637) Conjecture 1.5 states a < sqrt(3) b^4. Wu-Peng (Zenodo, cited in the issue) show the coefficient fails and that power four is sharp via a Pell family.",
+          "limits": "2 claims were left unverified. No human or expert confirmation was performed. No prior Physics Commons solutions exist (prior_solutions.json is empty). #3311 is the authors' problem proposal, not a solution issue, so it is not listed in builds_on. Forward citations of Kopp show only parametrisation and search papers and image-encryption applications; none bounds a/b^k on fixed curves. The positive-genus part is a fairly direct application of known Diophantine approximation results (Faltings / McKinnon-Roth). files/problem/entry.json is null and the problem appears to originate from the same authors' proposal #3311. The maintainer should confirm that PC-90369 is an accepted problem and that its open part matches. The work was produced in about 20 minutes with OpenAI Codex. The trace has 68 selected, redacted events, not a full transcript. The log records several sign and case errors found and fixed during the session, including a missed base pair (0,+-i) and a missed (13,5) case. That warrants a careful expert read of the case analysis."
+        }
+      ],
+      "date": "2026-12-19",
+      "materials": "https://github.com/DelicateNorman/pc-90369-cubics/tree/b86fd24d6c3f36e591c81742093e64665835cb04",
+      "made_with": "GPT-6.3 Astra via Codex"
+    },
+    "3420": {
+      "issue": 3420,
+      "problem": "PC-13547",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3420",
+      "result": "I obtain maximum coefficient error at most ε, no spurious nonzero terms and success probability at least 1−δ from O(ε⁻² log(2n/δ)) independent Gibbs copies, with polynomial total processing for fixed locality, degree and inverse temperature. The copy order is necessary already for independent fields in the small-error regime. The proof uses a finite local game, a uniform thermal resolution lemma, and a random schedule for estimating a common baseline on arbitrary labels.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Denis Titov",
+          "affiliation": "Independent researcher"
+        }
+      ],
+      "grade": "B",
+      "trace": "https://github.com/DTitovAI/physics-commons-research/blob/1fcd91335344c8e7983a90efe5d00e17245acda4/pc-13547-unknown-support/trace.jsonl",
+      "verification_report": [
+        {
+          "checker": "Claude Opus 5.5 (Claude Code)",
+          "checked": "The system ran the code and verified 1 of 5 claims. It consulted 5 literature sources. Closest related result: Bergamaschi, arXiv:2610.01074, Thm 1.4/5.1 with Remark 1.5: structure learning at any fixed beta with copies optimal in n and near-optimal in eta, but only for polynomial-growth interaction graphs. Liston, Zenodo 23579855 v1.0, Thm 1.1: poly(n,1/eps) copies and time for unknown bounded-degree support without a growth assumption, total-error metric (status disputed in the catalog).",
+          "limits": "4 claims were left unverified. No human or expert confirmation was performed. The claimed logarithmic copy dependence on n without a growth assumption is not in any source I opened or found. Liston is polynomial with huge exponents. Bergamaschi explicitly needs polynomial growth. Chen-Anshu-Nguyen (2504.02706) have log(n) copies only for known-structure D-dimensional lattices. The baseline-plus-local-perturbation splitting used to keep copies logarithmic is already in Bergamaschi (arXiv:2610.01074, Sec. 1.3). The manuscript presents it as specific to the present treatment and should credit it. The issue text says only that Bergamaschi 'treats polynomial growth'. It should say that Bergamaschi already gets optimal copy complexity in n for that case, so the increment is removing the growth assumption."
+        }
+      ],
+      "date": "2026-12-19",
+      "materials": "https://github.com/DTitovAI/physics-commons-research/tree/1fcd91335344c8e7983a90efe5d00e17245acda4/pc-13547-unknown-support"
+    },
+    "3422": {
+      "issue": 3422,
+      "problem": "PC-90311",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3422",
+      "result": "For every fixed choice of retained admissible parameters, **with no ring exclusion**, the number of regular images is at most 155 for all sufficiently small positive $\\epsilon_2$, and at most 159 in the corresponding $\\epsilon_3$ limit. If the limiting binary pair has a ring (in the latter case, at any real target supplied by the last binary), the respective upper bounds improve to **107 and 151**. The first general bound 155 is sharp by #3358; no sharpness claim for the others.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Xinglang Zhang",
+          "affiliation": "Independent Researcher"
+        },
+        {
+          "name": "Zhiqing Cui",
+          "affiliation": "HKUST"
+        }
+      ],
+      "grade": "B",
+      "trace": "https://github.com/DelicateNorman/lens-ring-splitting/blob/5167833b20971ea522250dd2faec41db9e7f1b03/log.md",
+      "verification_report": [
+        {
+          "checker": "Claude Opus 5.5 (Claude Code)",
+          "checked": "The system ran part of the code and verified 4 of 6 claims. It consulted 1 literature sources. Closest related result: Accepted Commons submission #3358 (Titov): bounds 155 (eps2->0) and 159 (eps3->0) uniformly on compact sets avoiding the binary ring, ring classification, and a fixed-data example attaining 155 (https://github.com/OpenRSI-Foundation/physics-commons/issues/3358). Background: Keeton-Lundberg-Perry arXiv:2302.11735 state the general multiplane maximum problem as open.",
+          "limits": "2 claims were left unverified. No human or expert confirmation was performed. Full computational reproduction was outside the verified checks. The increment over #3358 is the treatment of the excluded nonisolated ring configurations at fixed data, closing the 155 statement in the eps2 regime for all fixed data and the 159 bound for eps3. The submitters' own earlier #2879/#3417 posed the problem and reviewed #3358 numerically; neither contains these upper bounds. Literature searches found no external treatment of these weak-coupling ring splits. local.py depends on python-flint; listing the dependency in a requirements file would help reproduction. Work was done in about 20 minutes with an AI assistant within hours of #3358; the proof is dense and several steps (boundary-loss counts at infinity, pullback composition-series bound, nonreal-target exclusion of rings) are stated briefly and deserve expert checking."
+        }
+      ],
+      "date": "2026-12-19",
+      "materials": "https://github.com/DelicateNorman/lens-ring-splitting/tree/5167833b20971ea522250dd2faec41db9e7f1b03"
+    },
+    "3423": {
+      "issue": 3423,
+      "problem": "PC-5142",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3423",
+      "result": "In any set of at least four mutually unbiased bases of $\\mathbb{C}^{10}$, the pairs whose transition cross ratios either all have odd order or all lie in $\\mu_{4\\cdot 101^e}$ (more generally $\\mu_{4\\cdot 101^e m}$ with all prime divisors of $m$ exceeding an unspecified absolute bound $L$) form a matching: no two such pairs share a basis. Even allowing independent rephasing of the two transitions (nine relative phases), all 966,483 double-coset alignments (916,451 quaternary, 48,368 mixed, 1,664 fifth-root) yield only the quaternary triple (36 third bases for 1-based Aalto matrix 3, 1 for Aalto matrix 9 , corresponding to KTZ 2025 0-based matrices 2 and 9 under row convention) and the two fifth-root product triples (2 for class 11), each certified strongly unextendible in characteristic zero (`1256/1256` and `535/535` modulo 101). Independently, for $(I, H_3/\\sqrt{10})$, two exact four-column frames of monomial images of $H_3/\\sqrt{10}$ exist, but neither admits any fifth orthogonal complex vector unbiased to both bases (`441/441` mod 101; drop-one control `729/784`); the two-parameter family $D(u,v)$ preserves those four columns and yields non-Butson exclusions outside the affine Fourier families. ($D(u,v)$ likely lies inside the known $D_{10}^{(3)}$ family of LSÖ; only the nonextension exclusion is claimed as new.)",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Huai-Ming Yu",
+          "affiliation": "Independent researcher",
+          "profile": "https://github.com/hmyuuu"
+        },
+        {
+          "name": "Qingyun Qian",
+          "affiliation": "The Hong Kong University of Science and Technology (Guangzhou)",
+          "profile": "https://github.com/QingyunQian"
+        }
+      ],
+      "grade": "B",
+      "trace": "https://github.com/hmyuuu/OP/blob/56caa6bf2e77430b526abd3ea5bdbc4e574a92f5/problems/PC-005142-mub-d10-nonfourier-obstructions/trace/trace.jsonl",
+      "verification_report": [
+        {
+          "checker": "Claude Opus 5.5 (Claude Code)",
+          "checked": "The system ran the code and verified 5 of 7 claims. It consulted 3 literature sources. Closest related result: Best & Kharaghani, arXiv:1209.4315, Theorem 3: for odd n there are at most two mutually unbiased quaternary complex Hadamard matrices of order 2n (simultaneous normalization); and Yang-Liu-Li-Deng, arXiv:2611.21188, Theorems A-B: every MU product triple in C^2(x)C^5 and every triple containing the standard-Fourier pair is strongly unextendible.",
+          "limits": "2 claims were left unverified. No human or expert confirmation was performed. No earlier Physics Commons submissions for PC-5142 (prior_solutions.json empty). The simultaneous-normalization quaternary triple and its counts are already in Best-Kharaghani and in the Kharaghani-Tayfeh-Rezaie-Zaitsev 2025 preprint (the authors disclaim priority for these). New content: independent rephasing of the two incident transitions, odd orders, 4*101^e orders, strong (single-vector) unextendibility, and the four-column obstruction. The order class mu_{4*101^e} (and 4*101^e m with non-explicit L) is an artefact of reducing modulo a prime above 101; the natural statement for all even Butson orders (e.g. BH(10,6), BH(10,8)) is not covered, and this should be stated prominently. §8 gives no explicit L, so that extension is not checkable."
+        }
+      ],
+      "date": "2026-12-19",
+      "materials": "https://github.com/hmyuuu/OP/tree/56caa6bf2e77430b526abd3ea5bdbc4e574a92f5/problems/PC-005142-mub-d10-nonfourier-obstructions"
+    },
+    "3424": {
+      "issue": 3424,
+      "problem": "PC-11614",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3424",
+      "result": "Outside the zero set of a nonzero rational-coefficient polynomial of degree at most $2^{50}$ (hence for Haar almost every phase choice and all algebraically independent phases), no two rays unbiased to both $I$ and $H(D)$, or both $I$ and $H(D)^T$, are mutually unbiased, so the maximum number of pairwise MUBs containing the pair is exactly 3 and each common ray lies in a unique third basis. The same generic nonextension holds within all 46 diagonal-equality partitions of class size at most 3 (certified by Varchenko's arrangement bound of 42,180 / 42,000 / 41,220 / 41,820 / 41,660 / 40,880 complex roots, 242,866,492 exact integer overlap checks, and Chevalley constructibility, with at most $2^{47}$ algebraic exceptions on each `(3, 2)` curve). Near $D = I$, the unit-phase locus admitting two mutually unbiased common rays has real Hausdorff dimension exactly 3, showing that excluding every such pair cannot settle the existential question for all $D$ (which, along with partition `(4, 1)`, remains open).",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Huai-Ming Yu",
+          "affiliation": "Independent researcher",
+          "profile": "https://github.com/hmyuuu"
+        },
+        {
+          "name": "Qingyun Qian",
+          "affiliation": "The Hong Kong University of Science and Technology (Guangzhou)",
+          "profile": "https://github.com/QingyunQian"
+        }
+      ],
+      "grade": "B",
+      "trace": "https://github.com/hmyuuu/OP/blob/8897a9f05e1ff762c65ea7eadb1381b50cee9e48/problems/PC-011614-affine-fourier-d10-mub/trace/trace.jsonl",
+      "verification_report": [
+        {
+          "checker": "Claude Opus 5.5 (Claude Code)",
+          "checked": "The system ran part of the code and verified 2 of 5 claims. It consulted 1 literature sources. Closest related result: Yang, Liu, Li, Deng, arXiv:2611.21188 (2026), Theorem B and Sec. 4: no complete MUB set contains (I,F10), and by compactness some (non-explicit) open neighbourhood of (I,F10) admits no four MUBs; they pose the affine-family extension as open. Also a Diderot preprint (OA:231ef5d0, 2026-12-13, linked by the submitter) gives a local, explicit-neighbourhood exclusion near D=I.",
+          "limits": "3 claims were left unverified. No human or expert confirmation was performed. Full computational reproduction was outside the verified checks. No earlier Physics Commons submissions for PC-11614 (prior_solutions.json is empty). arXiv:2611.21188 (Sec. 4) explicitly leaves the affine/other Hadamard pairs open and only gives a non-explicit neighbourhood of (I,F10). The submitter-linked Diderot preprint covers only a neighbourhood of D=I. My forward-citation and literature searches timed out, so a later or concurrent generic result cannot be fully excluded. Verifier requires Python >= 3.12 (math.sumprod); worth noting in the README or providing a fallback. The trace covers only ~33 minutes (23:22-23:55 UTC on 2026-12-18) and is sanitized; the derivation of the 2.2 MB embedded certificate data is not reproducible from the materials, only its verification."
+        }
+      ],
+      "date": "2026-12-19",
+      "materials": "https://github.com/hmyuuu/OP/tree/8897a9f05e1ff762c65ea7eadb1381b50cee9e48/problems/PC-011614-affine-fourier-d10-mub"
+    },
+    "3425": {
+      "issue": 3425,
+      "problem": "PC-11814",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3425",
+      "result": "Splitting each six-level site into a bit and a trit sharing a common qutrit seed with bit-controlled qutrit Pauli displacements, under the characteristic-3 coefficient condition of §1 (covering uniform bit probabilities with arbitrary root-of-unity phases and allowing branch interference), both additive control (arbitrary seed) and stabilizer-seed constructions (arbitrary nonlinear Pauli controls) attain at most `56/70` good four-sets at $n = 8$ and `200/252` good five-sets at $n = 10$, with no $\\mathrm{AME}(n, 6)$ at any even $n \\ge 8$. The explicit $n = 8$ witness achieves total defect $\\Delta_6 = 41 < 58$ (the sharp minimum for qubit–qutrit products under arbitrary site-local unitaries). For arbitrary complex coefficients at $n = 8$, additive control forces at least four defects $\\ge 1/1343$ (flat-modulus nonlinear: $\\ge 1/1088$), and additive control fails at $n = 13, 17, 21$, and all odd $n \\ge 25$. In the stabilizer-seed family no odd-length $\\mathrm{AME}(n, 6)$ exists for $n \\ge 11$ (using Danielsen §VI at $n = 11$ and exhaustive nonexistence of stabilizer $\\mathrm{AME}(15, 3)$ across 90,339 normalized lifts, plus its five-stabilizer Lie-algebra strengthening in §7.4). Independently, every **unrestricted** eight-qutrit pure state has at most `66/70` maximally mixed four-sets, closing `66 ≤ Q ≤ 68` in Gupta et al. Eq. (41).",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Huai-Ming Yu",
+          "affiliation": "Independent researcher",
+          "profile": "https://github.com/hmyuuu"
+        },
+        {
+          "name": "Qingyun Qian",
+          "affiliation": "The Hong Kong University of Science and Technology (Guangzhou)",
+          "profile": "https://github.com/QingyunQian"
+        }
+      ],
+      "grade": "B",
+      "trace": "https://github.com/hmyuuu/OP/blob/b3b4d45bc7c3d895af950b3406263c6126065c66/problems/PC-011814-ame-n6-coupled-obstruction/trace/trace.jsonl",
+      "verification_report": [
+        {
+          "checker": "Claude Opus 5.5 (Claude Code)",
+          "checked": "The system ran the code and verified 3 of 6 claims. It consulted 5 literature sources. Closest related result: Gupta et al., arXiv:2612.03319 (Eq. 41): 66<=Q_ex^(3)(8)<=68, with 68 for non-stabilizer states left open. Dahbi, arXiv:2605.05167 (Prop. 3): stabilizer optimum 66. Huber et al., arXiv:1708.06298: AME(8,3) does not exist. Pandya, arXiv:2612.00509 (§III.A): single-branch obstruction in composite dimension, AME(15,3) listed as open.",
+          "limits": "3 claims were left unverified. No human or expert confirmation was performed. No earlier Commons submissions exist for PC-11814. The upper bound 66 for unrestricted states extends Dahbi's stabilizer-only optimum and closes Gupta et al.'s interval. Gupta et al. is only 17 days old, so an independent simultaneous result cannot be ruled out, but I found none. The coupled-family obstructions generalize Pandya's single-branch condition to allow interference between branches. AME(15,3) is flagged open in Pandya. The six-level results apply only to restricted families (common qutrit seed, Pauli control, characteristic-3 coefficient hypothesis). The summary should not be read as excluding unrestricted AME(8,6). The author says so clearly. The eight-qutrit 66/70 and stabilizer AME(15,3) results concern d=3, not the six-level question of PC-11814. They are better credited as side results, possibly to related Commons entries."
+        }
+      ],
+      "date": "2026-12-19",
+      "materials": "https://github.com/hmyuuu/OP/tree/b3b4d45bc7c3d895af950b3406263c6126065c66/problems/PC-011814-ame-n6-coupled-obstruction"
+    },
+    "3426": {
+      "issue": 3426,
+      "problem": "PC-5143",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3426",
+      "result": "Up to scalar phases and character multiplication (after normalizing $w_0 = 1$), there are exactly 576 five-MUB quintuples $\\lbrace I, A(w_0), A(w_1), A(w_2), A(w_3) \\rbrace$ obtained from twelfth-root diagonal phasings of $F_6 \\otimes F_2$ (every triangle representative uses sixth roots only). Using an exact degree-4 linearization (466 coordinates, 528 autocorrelation equations, 4,398 homogeneous quadratics) with six matched-pair norm-sum constraints $\\vert x_u \\vert^2 + \\vert x_v \\vert^2 = 2$, modular rank bounds modulo $p = 31$ ($\\zeta \\mapsto 6$) and $p = 7$ ($\\zeta \\mapsto 3$) prove that the symmetric-square complex kernel has dimension at most 18 for both orbit representatives (A and B), which is exhausted by 18 explicit solutions over $\\mathbb{Z}[\\zeta]$ having $T_{ss} = 0$, contradicting $T_{ss} = 1$. Hence **no single complex unit vector in $\\mathbb{C}^{12}$** is unbiased to any of the 576 quintuples or to any unitary rotation $U = \\bigoplus_{\\ell=1}^6 U_\\ell$ acting independently within their six matched row pairs (where unitaries fixing $(1,1)$ preserve mutual unbiasedness, strictly containing `arXiv:2609.40311` §I.A, Eq. (S.1.3)). A redundant 434-term integer identity over $\\mathbb{Z}[\\zeta]$ (`obstruction12.json`, 167-bit scale $N$) certifies the published $\\theta$-family directly without modular inference. Bounds $5 \\le N(12) \\le 13$ are unchanged.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Huai-Ming Yu",
+          "affiliation": "Independent researcher",
+          "profile": "https://github.com/hmyuuu"
+        },
+        {
+          "name": "Qingyun Qian",
+          "affiliation": "The Hong Kong University of Science and Technology (Guangzhou)",
+          "profile": "https://github.com/QingyunQian"
+        }
+      ],
+      "grade": "B",
+      "trace": "https://github.com/hmyuuu/OP/blob/00bbaf352f8dd3e92864d89735ebba88601bf126/problems/PC-005143-mub-d12-nonextension/trace/trace.jsonl",
+      "verification_report": [
+        {
+          "checker": "Claude Opus 5.5 (Claude Code)",
+          "checked": "The system ran the code and verified 6 of 6 claims. It consulted 2 literature sources. Closest related result: Cárdenes Wuttig & Tindall, arXiv:2609.40311 (2026): construction of 5 MUBs in d=12 from phased F6⊗F2 and the one-parameter theta-family (S.1.3), with no statement on extendibility. The analogous d=6 strong-unextendibility results (e.g. the Heisenberg-Weyl triple noted in arXiv:1508.05892) are for a different dimension.",
+          "limits": "0 claims were left unverified. No human or expert confirmation was performed. No earlier Physics Commons submissions for PC-5143 (prior_solutions.json is empty). arXiv:2609.40311 does not claim that its 5 MUBs cannot be extended. Hegde & Mandayam (1508.05892) define strong unextendibility and give prime-squared and d=6 examples, not d=12. Forward citations of 2609.40311 (Semantic Scholar fallback) returned only arXiv:2611.06917, which concerns d=6. The keyword search did not complete, so the sweep is limited. The trace covers only the 17-minute Codex session that began under PC-259. The cross-model audit and repackaging sessions, including the claimed 576/576 direct check at p=1e9+9, are described in log.md but not traced or packaged as code. The orbit reduction from 576 to two representatives uses an equivalence group (affine row permutations, conjugation, re-anchoring, character quotients). The packaged rank certificate covers only representatives A and B, so the claim for all 576 relies on that reduction (verified by the code via exact set equality) or on the unpackaged audit."
+        }
+      ],
+      "date": "2026-12-19",
+      "materials": "https://github.com/hmyuuu/OP/tree/00bbaf352f8dd3e92864d89735ebba88601bf126/problems/PC-005143-mub-d12-nonextension"
+    },
+    "3427": {
+      "issue": 3427,
+      "problem": "PC-11817",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3427",
+      "result": "We prove analytically (zero computation) that the global cyclic Weyl–Heisenberg family $`\\mathcal{B}_{p^2}`$ is strongly unextendible for **every** prime $p$, via a $p$-adic valuation bound on flat length $p$ Fourier transforms over $k[T]/(T^p)$ contradicting $v(\\zeta - 1) < v(h)$ for odd $p$ (and reality for $p = 2$). Using characteristic-2 valuations and an exhaustive finite-field support certificate across 199,051 representative blocks (at $q = 17$: 860 nullity-1 blocks plus $6 \\times 257$ directions from the 6 nullity-2 blocks = 2,402 directions), we also prove strong unextendibility for $d = 2q$, $q \\in \\lbrace 3, 5, 7, 11, 13, 17, 19 \\rbrace$ (new for $d = 22, 26, 34, 38$). Finally, an explicit length-31 indicator vector over $\\mathbb{F}_{2^5}$ gives weights $(12, 10)$ (maximum $12 < 15$, and third weight $28 < 29$ for slopes $l \\in \\lbrace 1, 2, 4, 8, 16 \\rbrace$), breaking the auxiliary support lemma before $d = 62$ while leaving the general composite $d$ question open.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Huai-Ming Yu",
+          "affiliation": "Independent researcher",
+          "profile": "https://github.com/hmyuuu"
+        },
+        {
+          "name": "Qingyun Qian",
+          "affiliation": "The Hong Kong University of Science and Technology (Guangzhou)",
+          "profile": "https://github.com/QingyunQian"
+        }
+      ],
+      "grade": "B",
+      "trace": "https://github.com/hmyuuu/OP/blob/ece0b923af60d4e549d4e59c96146a5e656d3033/problems/PC-011817-weyl-heisenberg-unextendibility/trace/trace.jsonl",
+      "verification_report": [
+        {
+          "checker": "Claude Opus 5.5 (Claude Code)",
+          "checked": "The system ran the code and verified 3 of 4 claims. It consulted 2 literature sources. Closest related result: Grassl, McNulty, Mista, Paterek, arXiv:1611.08962 (PRA 95, 012118, Sec. V): computer verification of strong unextendibility of the eigenbases of Z_d, X_d, X_dZ_d for the even composite dimensions in their Table 1 (d<=16); McNulty-Weigert check arXiv:2410.23997 still lists the general question as open.",
+          "limits": "1 claims were left unverified. No human or expert confirmation was performed. There are no earlier Commons submissions for this problem. The PC entry's settled cases are d=6, 10 and 15 only. My literature search (pc search; the pc citedby query on 1611.08962 timed out) turned up no general proof for prime squares and no results for d=22-38. The prime-square families of Hegde-Mandayam and Szanto are different sets of bases, and the author's claim that they are inequivalent was not checked. The Section 2.2 qubit-lattice argument is dense and relies on the computational support lemma. It needs a more detailed write-up, or an expert check of how Eq. (2) implies non-existence. The Eq. (1) monomial-reversal computation in Lemma 1.1 could be spelled out more explicitly, or given a small symbolic check for p=3,5."
+        }
+      ],
+      "date": "2026-12-19",
+      "materials": "https://github.com/hmyuuu/OP/tree/ece0b923af60d4e549d4e59c96146a5e656d3033/problems/PC-011817-weyl-heisenberg-unextendibility"
+    },
+    "3428": {
+      "issue": 3428,
+      "problem": "PC-90329",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3428",
+      "result": "For every `((11, K, 3))_2` code with $K \\ge 33$ (without purity, additivity, or CWS assumptions), every Pauli check has weight $\\ge 5$ ($A_3 + A_4 \\le 742/747 < 1$, $A_2 \\le 51/19 < 3$), there are at most two independent Pauli checks (requiring stabilizer dimension $\\ge 512$ and CWS affine dimension $\\ge 9$), and the code contains no nine distinct Pauli translates of a common 4D stabilizer code. A parity argument proves $K_{\\mathrm{CWS}} \\le 40$ for all CWS codes (pure or impure, standard form or not), while an explicit rank-32 witness (six checks including $I^{\\otimes 7}X^{\\otimes 4}$ and eight 4D translates) shows the $K = 32$ threshold is sharp. The same shadow identity recovers $K \\le 42$ and $K_{\\mathrm{pure}} \\le 41$ analytically; unrestricted existence of `((11, 33, 3))_2` remains open.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Huai-Ming Yu",
+          "affiliation": "Independent researcher",
+          "profile": "https://github.com/hmyuuu"
+        },
+        {
+          "name": "Qingyun Qian",
+          "affiliation": "The Hong Kong University of Science and Technology (Guangzhou)",
+          "profile": "https://github.com/QingyunQian"
+        }
+      ],
+      "grade": "B",
+      "trace": "https://github.com/hmyuuu/OP/blob/3204e31a0b66e22e3e03ccfc223b1921777b2476/problems/PC-090329-eleven-qubit-d3-exclusions/trace/trace.jsonl",
+      "verification_report": [
+        {
+          "checker": "Claude Opus 5.5 (Claude Code)",
+          "checked": "The system ran the code and verified 5 of 7 claims. It consulted 1 literature sources. Closest related result: Angles Munne and Huber, arXiv:2603.19901 (rational SDP certificates: K<=42 unrestricted, K<=41 pure for n=11,d=3); also the heuristic (non-exhaustive) CWS search of Rigby-Olivier-Jarvis arXiv:1907.04537 finding no K>=33.",
+          "limits": "2 claims were left unverified. No human or expert confirmation was performed. No prior Commons submissions (prior_solutions.json empty). The submission does not improve the unrestricted K<=42 bound; it adds structural exclusions and a rigorous K_CWS<=40. My literature search was limited (Semantic Scholar rate-limited / timed out), so novelty rests on the opened SDP paper plus my own knowledge; I know of no published rigorous CWS bound for n=11 below 41. Operator-theoretic Sec. 2 (four commuting errors, five orthogonal images, syndrome counting, the h=1 rank-one case) is dense and only partly machine-checked; needs an expert reading. The trace covers only the 26-minute Codex derivation session; the cross-model audit described in the issue notes is not in the trace (only summarized in log.md)."
+        }
+      ],
+      "date": "2026-12-19",
+      "materials": "https://github.com/hmyuuu/OP/tree/3204e31a0b66e22e3e03ccfc223b1921777b2476/problems/PC-090329-eleven-qubit-d3-exclusions"
+    },
+    "3429": {
+      "issue": 3429,
+      "problem": "PC-10474",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3429",
+      "result": "For every $d \\ge 2$ and every $4 \\le k \\le 7$, the bounded-degree unitary-group positive-definite bound satisfies $`B_{\\le k}(d) = d + 1`$ (while for $0 \\le k \\le 3$ the feasible set is empty), and for $d \\ge 6$ the orbit measure $`\\mu_{[H]}`$ of every complex Hadamard matrix $H$ is a feasible zero-slack dual certificate through degree $7$. At $d = 6$, exact integer Bareiss Schur elimination on the 131-dimensional space $`E_4^M`$ certifies $`T_{F_6} \\succeq -\\frac{1}{6} I`$ (`rank = 59`, `nullity = 72`), proving $`B_{\\le 8}(6) = B_{\\le 9}(6) = 7`$ and giving the exact characteristic polynomial of the normalized operator (next eigenvalue $`(-19 - \\sqrt{2281})/720 > -1/6`$). Exact Eisenstein traces separate $F_6$ from Tao's $M \\times M$-inequivalent matrix $S_6$ at weights $8$ and $10$, while the unrestricted infimum $B(d)$ remains open.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Huai-Ming Yu",
+          "affiliation": "Independent researcher",
+          "profile": "https://github.com/hmyuuu"
+        },
+        {
+          "name": "Qingyun Qian",
+          "affiliation": "The Hong Kong University of Science and Technology (Guangzhou)",
+          "profile": "https://github.com/QingyunQian"
+        }
+      ],
+      "grade": "B",
+      "trace": "https://github.com/hmyuuu/OP/tree/cef121afb893238476f590cadcf22771b23424e4/problems/PC-010474-unitary-pd-mub-bound/trace",
+      "verification_report": [
+        {
+          "checker": "Claude Opus 5.5 (Claude Code)",
+          "checked": "The system ran the code and verified 4 of 4 claims. It consulted 1 literature sources. Closest related result: Bandeira-Doppelbauer-Kunisky arXiv:2202.13259 Theorem 1.10: B_{<=6}(6)=7, proved by computer for k=d=6 only, with Conjecture 1.11 (B(d)=d+1) open.",
+          "limits": "0 claims were left unverified. No human or expert confirmation was performed. No earlier Commons submissions (prior_solutions.json empty). BDK state the computation was done only for k=6, d=6 and becomes intractable for larger values; the submission's all-d degree<=7 theorem and degree<=9 d=6 certificate go beyond it. My citedby/search over later work did not finish within the time budget, so later overlap (beyond the author's own check of 2606.13903 and 2611.19809) is not independently excluded. Lemma A2's general-d Pieri branching argument is given in prose; the verifier checks it only for d=6,7,8 (a short general proof or symbolic check would help). Theorem B certificate is only as reliable as the author's Gram-matrix construction; an independent reimplementation (e.g. BDK's SageMath code at k=8) would strengthen it."
+        }
+      ],
+      "date": "2026-12-19",
+      "materials": "https://github.com/hmyuuu/OP/tree/cef121afb893238476f590cadcf22771b23424e4/problems/PC-010474-unitary-pd-mub-bound"
+    },
+    "3430": {
+      "issue": 3430,
+      "problem": "PC-11709",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3430",
+      "result": "For any odd prime $d$ and any completely positive generalized Pauli channel with a full-rank best axis ($`-\\frac{1}{d-1} < \\lambda < 1`$), nonnegativity of the explicit discrete-Fourier Hessian $Q(\\varphi)$ is necessary for $`C(\\Lambda) = \\max_a R_a`$, and for $d = 3$ its smallest eigenvalue has the closed form $`\\sigma_3(\\lambda; \\mu)`$ (explaining the published $d = 3$ and $d = 5$ benchmark failures locally). Pure-stdlib rational interval arithmetic certifies both a Choi-rank-9 unstable channel $(19/50, 7/20, -6/25, -1/4)$ with an entire $`\\|\\delta\\lambda\\|_\\infty < 10^{-7}`$ ball beating every axis by $> 0.00235335$ bits, and a Choi-rank-9 channel $(33/100, 81/250, -7/100, -19/100)$ with strictly positive curvature $`\\sigma_3 > 0.001308`$ beaten by a finite superposition by $> 0.0007101$ bits (disproving sufficiency of $Q \\succ 0$ across every finite copy number via Ruskai–Yard Theorem 2). Exact $C(\\Lambda)$ on generic unstable spectra and a full all-use characterization remain open.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Huai-Ming Yu",
+          "affiliation": "Independent researcher",
+          "profile": "https://github.com/hmyuuu"
+        },
+        {
+          "name": "Qingyun Qian",
+          "affiliation": "The Hong Kong University of Science and Technology (Guangzhou)",
+          "profile": "https://github.com/QingyunQian"
+        }
+      ],
+      "grade": "C",
+      "trace": "https://github.com/hmyuuu/OP/tree/1b5b846d03d181325bd18d5444204485fabdf161/problems/PC-011709-pauli-channel-capacity/trace",
+      "verification_report": [
+        {
+          "checker": "Claude Opus 5.5 (Claude Code)",
+          "checked": "The system ran the code and verified 5 of 6 claims. It consulted 2 literature sources. Closest related result: The PC-11709 problem statement itself gives full-rank counterexamples (d=3, lambda=(-0.18,0.36,0.33,-0.24), and d=5) to the Nathanson-Ruskai axis conjecture. Ruskai-Yard (arXiv:2111.11385) give the general local-additivity and Hessian-splitting framework, and Siudzinska (arXiv:1908.03917) gives the exact capacity on same-sign spectra.",
+          "limits": "1 claims were left unverified. No human or expert confirmation was performed. There are no prior Commons submissions. Literature searches through files/pc were slow or timed out, so the search was limited. I found no public explicit closed-form qutrit axis-Hessian formula, and no example with a locally stable best axis that is still beaten. Novelty is plausible but was not exhaustively checked. Theorem 3 is presented as an advance 'outside known families', but the problem statement's own d=3 example is already strictly CP, Choi rank 9 and outside those families. The added value is mainly a rational certificate. The Ruskai-Yard tensor-power remark in Theorem 4 is trivial in this direction (|psi>^{xn} obviously beats |0>^{xn}), and it says nothing about C(Lambda) beyond the single-copy bound."
+        }
+      ],
+      "date": "2026-12-19",
+      "materials": "https://github.com/hmyuuu/OP/tree/1b5b846d03d181325bd18d5444204485fabdf161/problems/PC-011709-pauli-channel-capacity"
+    },
+    "3431": {
+      "issue": 3431,
+      "problem": "PC-10097",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3431",
+      "result": "We prove analytically that $M(2) = M(3) = M(4) = 1$ (including a direct stress-matrix and strict Jensen proof for $N = 4$), and certify in rigorous Arb ball arithmetic (`python-flint`, 96-bit / 160-bit precision) $153$ pairwise-disjoint strict, nondegenerate, isolated local minima modulo $`O(3) \\times S_N`$ across $64$ sizes $`N \\in \\{3, \\dots, 64, 80, 100\\}`$ (including $M(16) \\ge 2$, $M(46) \\ge 5$, $M(55), M(58), M(61), M(64), M(80) \\ge 6$, and $M(100) \\ge 23$). Every printed Gershgorin floor of $`Q^T \\mathbf{H} Q`$ is directed-rounded downward and verified in Arb, exact energies and rigid alignments hold in 160-bit Arb for the regular tetrahedron, octahedron, and icosahedron, and all six strict controls (`ctrl-0`–`ctrl-5`) pass. Exact $M(N)$ for $N \\ge 5$, exponential growth, and the asymptotic growth rate remain open.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Huai-Ming Yu",
+          "affiliation": "Independent researcher",
+          "profile": "https://github.com/hmyuuu"
+        },
+        {
+          "name": "Qingyun Qian",
+          "affiliation": "The Hong Kong University of Science and Technology (Guangzhou)",
+          "profile": "https://github.com/QingyunQian"
+        }
+      ],
+      "grade": "C",
+      "trace": "https://github.com/hmyuuu/OP/tree/e79c0c3cd07a8d20ac2229a33a64bc59085cdaeb/problems/PC-010097-thomson-local-minima/trace",
+      "verification_report": [
+        {
+          "checker": "Claude Opus 5.5 (Claude Code)",
+          "checked": "The system ran the code and verified 4 of 4 claims. It consulted 1 literature sources. Closest related result: Amore, Figueroa, Diaz, Lopez, Vincent, arXiv:2506.08398 (2025): numerical (non-rigorous) enumeration of local minima up to N=150 with exponential growth fit, far larger counts than the certified bounds here; Erber-Hockney 1995 numerical counts (e.g. 52 at N=100 incl. mirror pairs).",
+          "limits": "0 claims were left unverified. No human or expert confirmation was performed. No earlier Commons submissions exist for PC-10097 (prior_solutions.json is empty). In my limited search I found no earlier rigorous (interval-arithmetic) certification of multiple Thomson local minima at fixed N, but the search was short. The configurations themselves are known numerically. M(2), M(3), M(4)=1 are classical folklore, but I did not locate a written proof of M(4)=1. verification_output.txt is described as byte-identical across runs, but on this machine the ctrl-3 diagnostic printed max|u|=7.54e-14 instead of 7.51e-14, so the output is platform-dependent (harmless). The trace does not include the final packaging step that applied the fixes and generated the final verifier/output (the authors say so themselves), so the final verify_all.py is not covered by the trace."
+        }
+      ],
+      "date": "2026-12-19",
+      "materials": "https://github.com/hmyuuu/OP/tree/e79c0c3cd07a8d20ac2229a33a64bc59085cdaeb/problems/PC-010097-thomson-local-minima"
+    },
+    "3433": {
+      "issue": 3433,
+      "problem": "PC-90390",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3433",
+      "result": "Yes: one admissible continuous vorticity gives $c L_n\\le |P_n|^{1/n}\\le C L_n$ at $(1/2,1/4)$ for all sufficiently large $n$, with $c>0$; even the liminf of the requested ratio is positive. The same estimates hold simultaneously on a compact set of Hausdorff dimension at least $1/1024$ containing the label, with zero integral of the vorticity and its support in an arbitrarily small prescribed neighborhood. More generally, replace $L_n$ by $1+\\sum_{j=1}^n\\Omega(e^{-j})$ for divergent sums with the modulus hypotheses on [page 1](https://github.com/DelicateNorman/euler-every-order/blob/2c5261018e19a2938a0ff54c327031ea18e2f0c5/result.md).",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Xinglang Zhang",
+          "affiliation": "Independent Researcher"
+        },
+        {
+          "name": "Zhiqing Cui",
+          "affiliation": "HKUST"
+        }
+      ],
+      "grade": "B",
+      "trace": "https://github.com/DelicateNorman/euler-every-order/blob/2c5261018e19a2938a0ff54c327031ea18e2f0c5/log.md",
+      "verification_report": [
+        {
+          "checker": "Claude Opus 5.5 (Claude Code)",
+          "checked": "The system ran the code and verified 4 of 6 claims. It consulted 2 literature sources. Closest related result: Latocca-Zodji, arXiv:2612.23978 v1, Theorem 1.12: for every point of T^2, a G_delta-dense set of continuous (or bounded) mean-zero vorticities gives zero analyticity radius (limsup of |P_n|^{1/n} infinite), with no sharp rate and no every-order lower bound; and the authors' own pre-numbering #3390 comment (sparse-order limsup at countably many labels).",
+          "limits": "2 claims were left unverified. No human or expert confirmation was performed. Problem was newly posed (by these authors) shortly before the submission; prior_solutions.json is empty. Literature search via files/pc timed out, so novelty was judged only from the sources opened and the problem's recency; a sharp every-order result for this specific question is unlikely to predate the question, but this was not confirmed by search. files/problem/entry.json is null in the check package; the maintainer should confirm that the theorem's normalization (S_n vs the problem's L_n, Dirichlet disk, label (1/2,1/4), norm ||.||_Omega) matches the official PC-90390 statement exactly. The numerical scripts concern a different datum (f=x/3) and finitely many orders; they should not be cited as evidence for the infinite-order theorem (the authors say so)."
+        }
+      ],
+      "date": "2026-12-19",
+      "materials": "https://github.com/DelicateNorman/euler-every-order/tree/2c5261018e19a2938a0ff54c327031ea18e2f0c5"
+    },
+    "3434": {
+      "issue": 3434,
+      "problem": "PC-9950",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3434",
+      "result": "For each finite order I construct infinitely many independent real nonsinglet double distributions with zero forward limit and no separate D-term whose complex CFF vanishes through that order for all skewnesses in (0,1) throughout the fixed-order scale interval. The construction uses compact distributions for hard-kernel moments and matches the cofactor index shift to derivatives in the second coordinate. Arbitrarily high prescribed finite smoothness and zero complete input GPD slices at any prescribed finite list of skewnesses are possible.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Denis Titov",
+          "affiliation": "Independent researcher"
+        }
+      ],
+      "grade": "A",
+      "trace": "https://github.com/DTitovAI/physics-commons-research/blob/16a43867a2b35ca097f86412fe1cbed9d4034490/pc-9950-continuum-shadows/trace.jsonl",
+      "verification_report": [
+        {
+          "checker": "Claude Opus 5.5 (Claude Code)",
+          "checked": "The system ran the code and verified 5 of 6 claims. It consulted 2 literature sources. Closest related result: Bertone, Dutrieux, Mezrag, Moutarde, Sznajder, arXiv:2104.03836 (PRD 103, 114019): explicit polynomial NLO shadow DDs with vanishing forward limit, surviving NLO evolution, with only the expectation that this persists at any finite order.",
+          "limits": "1 claims were left unverified. No human or expert confirmation was performed. No Commons prior solutions for PC-9950. Forward-citation and keyword searches did not reveal an all-finite-order existence proof before the issue date (2026-12-19). The author's own PC-5925 work is cited as a methodological ancestor (adjoint-derivative idea), not as a prior solution of this problem. The all-order dispersion representation of the partonic coefficient functions (with tempered discontinuity and finitely many subtractions) is an assumption grounded in Diehl-Ivanov's discussion rather than a proven QCD property; the result should be stated as conditional on it. The construction is non-explicit (no concrete shadow for, e.g., NNLO kernels of arXiv:2207.06818); an explicit NNLO numerical illustration would strengthen it."
+        }
+      ],
+      "date": "2026-12-19",
+      "materials": "https://github.com/DTitovAI/physics-commons-research/tree/16a43867a2b35ca097f86412fe1cbed9d4034490/pc-9950-continuum-shadows"
+    },
+    "3435": {
+      "issue": 3435,
+      "problem": "PC-90374",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3435",
+      "result": "I prove that if the sum of all absolute sorted angular discrepancies goes to zero, the physical refractive indices converge uniformly to one another. Two moving rotation differences reduce the unlabeled observations to finite matchings with controlled endpoint errors. A bounded-gap resonance argument identifies the slopes, and a higher-precision tail comparison then recovers the entire analytic correction.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Denis Titov",
+          "affiliation": "Independent researcher"
+        }
+      ],
+      "grade": "A",
+      "trace": "https://github.com/DTitovAI/physics-commons-research/blob/08da3af63c1c1b43f64bc9db3ddf6025fcda6e1d/pc-90374-rainbow-recovery/trace.jsonl",
+      "verification_report": [
+        {
+          "checker": "Claude Opus 5.5 (Claude Code)",
+          "checked": "The system ran the code and verified 4 of 6 claims. It consulted 2 literature sources. Closest related result: Zhang and Cui's partial results in proposal issue 3362 (https://github.com/OpenRSI-Foundation/physics-commons/issues/3362): uniform recovery for a single fixed known common rational rotation with any vanishing tolerance, and an O(log N/N) sorted-list obstruction ruling out tolerance N^{-beta}, beta<1.",
+          "limits": "2 claims were left unverified. No human or expert confirmation was performed. The problem was newly posed on 2026-12-19 (proposal states searches through that date found no earlier statement). No prior Commons solutions. The submission cites the proposal and the author's PC-90375 work (#3421) for a truncation idea. Literature search via pc search was rate-limited (HTTP 429); given the newly posed, highly specific formulation, a prior published solution is very unlikely. files/problem/entry.json was null; the statement was taken from proposal issue 3362. optics.md compresses the uniform O(p^-3) remainder and the Cauchy-bound constants (0.002, 0.007, 0.03) into a few lines; a fuller derivation of uniformity over the admissible class would help."
+        }
+      ],
+      "date": "2026-12-19",
+      "materials": "https://github.com/DTitovAI/physics-commons-research/tree/08da3af63c1c1b43f64bc9db3ddf6025fcda6e1d/pc-90374-rainbow-recovery"
+    },
+    "3437": {
+      "issue": 3437,
+      "problem": "PC-90373",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3437",
+      "result": "We obtain $0.01019203<\\eta_*\\le0.010292$ with exact rational width $0.00009997<10^{-4}$. The lower certificate uses the exact intersection coordinates $(x_0,x_1,y_0,y_1,c)=(0.388,1,0.35514571686,0.79640288338,0.99922602162)$, algebraically stationary fractions and three strictly positive reduced Hessian minors. For the upper bound the parallel and zero-tip-coordinate cases are excluded analytically, and two outward-rounded interval subdivisions exclude all remaining eligible configurations above the stated threshold.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Xinglang Zhang",
+          "affiliation": "Independent Researcher"
+        },
+        {
+          "name": "Zhiqing Cui",
+          "affiliation": "HKUST"
+        }
+      ],
+      "grade": "A",
+      "trace": "https://github.com/DelicateNorman/pc-90373-balance/blob/ef8ba590ac760fe7b5a5dd9069c9c8df9745b56d/trace/actions.jsonl",
+      "verification_report": [
+        {
+          "checker": "Claude Opus 5.5 (Claude Code)",
+          "checked": "The system ran the code and verified 3 of 5 claims. It consulted 2 literature sources. Closest related result: The proposers' own partial bounds 0.01013 < eta* <= 1/4, stated in the problem issue #3353 (https://github.com/OpenRSI-Foundation/physics-commons/issues/3353). Morey (arXiv:2307.01935, Ch. 5) studies two-dumbbell relative equilibria and their stability but only for particular families (e.g. pairwise equal masses), not optimising over tip ratios.",
+          "limits": "2 claims were left unverified. No human or expert confirmation was performed. The problem was newly posed on 2026-12-19 by the same authors (#3353), and the solution issue was opened the same day (07:26 UTC). No earlier Physics Commons solutions exist (prior_solutions empty). Literature searches found no work on this optimisation. #3353 is a problem proposal, not a solution submission, so builds_on is left empty. The submission improves the proposal's bounds and cites it. The problem entry.json was empty in the intake package. The statement had to be taken from issue #3353. The whole derivation and the code were produced in about 31 minutes of AI-assisted work (trace 06:52 to 07:23 UTC). The speed itself is not an error, but it makes careful expert audit of the analytic reductions more important."
+        }
+      ],
+      "date": "2026-12-19",
+      "materials": "https://github.com/DelicateNorman/pc-90373-balance/tree/ef8ba590ac760fe7b5a5dd9069c9c8df9745b56d"
+    },
+    "3439": {
+      "issue": 3439,
+      "problem": "PC-90375",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3439",
+      "result": "With $\\sigma=16G/\\pi$ and $G$ Catalan's constant, $\\limsup_{m\\to\\infty} e^{\\sigma m^2}D_-(m)<7.27$ via real even inputs satisfying $\\widehat f=f$, for the full range of large real thresholds. If $m^2-N\\to D$ finite, the scaled cost of Titov's degree-$N$ pulse converges to the [explicit integral](https://github.com/DelicateNorman/homodyne-reserve/blob/ac89d778dddbe208f2c706a953a959471ba5371d/limit.md) when $D>3/2$ and diverges when $D\\le3/2$. At the same reserve above this threshold, adding its Fourier transform and renormalizing cuts the limiting cost by more than half.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Xinglang Zhang",
+          "affiliation": "Independent Researcher"
+        },
+        {
+          "name": "Zhiqing Cui",
+          "affiliation": "HKUST"
+        }
+      ],
+      "grade": "B",
+      "trace": "https://github.com/DelicateNorman/homodyne-reserve/blob/ac89d778dddbe208f2c706a953a959471ba5371d/log.md",
+      "verification_report": [
+        {
+          "checker": "Claude Opus 5.5 (Claude Code)",
+          "checked": "The system ran the code and verified 3 of 5 claims. It consulted 2 literature sources. Closest related result: Titov, Physics Commons #3421 (in check): a filtered, hard-clipped cosine-product pulse with D_-(m) <= C e^{-sigma m^2} for an unspecified constant C. Also Zhang-Cui's earlier comment on #3369, which gives the sharp exponent sigma=16G/pi with an O(log m) loss.",
+          "limits": "2 claims were left unverified. No human or expert confirmation was performed. No accepted earlier Commons submission exists. Relative to #3421, this adds an explicit limiting constant (<7.27), half-integer degrees, Fourier balancing, coherent superposition across degrees, and the D=3/2 reserve threshold for Titov's single pulse. Literature searches found nothing on this specific constant. The arXiv sources cited (Kuznetsov-Kwasnicki and others) concern related finite Fourier products, not this bound. The constant depends on Titov's #3421 filter estimates, which are themselves still in check. The submission re-derives some of them (pp. 2-7), but an expert should confirm these are self-contained. No explicit starting threshold m0 is given; the bound is asymptotic only (the authors state this)."
+        }
+      ],
+      "date": "2026-12-19",
+      "materials": "https://github.com/DelicateNorman/homodyne-reserve/tree/ac89d778dddbe208f2c706a953a959471ba5371d"
+    },
+    "3442": {
+      "issue": 3442,
+      "problem": "PC-90374",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3442",
+      "result": "Uniform recovery for maximum sorted angular error at most $\\tau_N\\ge0$ holds **if and only if** $N\\tau_N\\to0$. For every $C>0$, with $M=\\lceil\\max(30000,36000/C)\\rceil$, we construct admissible pairs for all $N^2\\ge M^5$ at distance at most $C/N$ in the data but separated at the center by a positive constant depending only on $C$. If at least one unfolded rotation number converges to an irrational along a subsequence, bounded $N$ times the sorted maximum error already forces uniform recovery there.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Xinglang Zhang",
+          "affiliation": "Independent Researcher"
+        },
+        {
+          "name": "Zhiqing Cui",
+          "affiliation": "HKUST"
+        }
+      ],
+      "grade": "B",
+      "trace": "https://github.com/DelicateNorman/pc-90374-endpoint/blob/dc064cdf1fabd5493f883d4b302f7540952a361d/trace/actions.jsonl",
+      "verification_report": [
+        {
+          "checker": "Claude Opus 5.5 (Claude Code)",
+          "checked": "The system ran the code and verified 2 of 4 claims. It consulted 3 literature sources. Closest related result: Titov, PC #3435 (in check): uniform recovery when total sorted error -> 0, hence for max error o(1/N). It states explicitly that it makes no decision at maximum error C/N. Also #3362 (proposal): O(log N/N) obstruction with fixed profiles.",
+          "limits": "2 claims were left unverified. No human or expert confirmation was performed. This is a newly posed Commons problem (#3362, Dec 2026), so outside literature is not expected to contain the result. The only earlier submission, #3435, leaves C/N open (quoted). The new increment is the sharp C/N counterexample, which improves the proposal's log N/N obstruction to C/N for any C, plus the irrational-limit positive result at C/N. The counterexample's separation constant is extremely small (about 3^{-D}4^{-D} with D>=60000). This is mathematically fine but physically vacuous, as the authors acknowledge. The 'iff' theorem relies on #3435, which is still in check. If #3435 fails, only necessity and the irrational case remain."
+        }
+      ],
+      "date": "2026-12-19",
+      "materials": "https://github.com/DelicateNorman/pc-90374-endpoint/tree/dc064cdf1fabd5493f883d4b302f7540952a361d"
+    },
+    "3445": {
+      "issue": 3445,
+      "problem": "PC-90386",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3445",
+      "result": "I obtain 0.67545 ≤ V₁/₂ < 0.67814 and a restricted interval [0.67545, 0.67627) for nondecreasing densities in the specified coordinate. When only the two extreme halves may be retained, the corresponding continuum optimum is between 0.67804 and 0.67814.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Denis Titov",
+          "affiliation": "Independent researcher"
+        }
+      ],
+      "grade": "B",
+      "trace": "https://github.com/DTitovAI/physics-commons-research/blob/aaa0d7a4bc07f4f1f3d1784c9c9dc475ad151407/pc-90386-robust-rheometry/trace.jsonl",
+      "verification_report": [
+        {
+          "checker": "Claude Opus 5.5 (Claude Code)",
+          "checked": "The system ran the code and verified 3 of 5 claims. It consulted 3 literature sources. Closest related result: Zhang and Cui's proposal #3379 and its pinned reduction paper (DelicateNorman/maxwell-shift-resolution proof.md): 0.64000 <= V_1/2 < 0.67814. This submission raises the lower bound to 0.67545.",
+          "limits": "2 claims were left unverified. No human or expert confirmation was performed. The problem was newly posed on 2026-12-19 (#3379), and prior_solutions.json lists no earlier Commons submissions. The cited arXiv papers (2101.02775, 1907.13325) are background on Stieltjes and analytic-continuation reconstruction and do not contain this game. My literature search found nothing on this specific adversarial half-loss design exponent, which is unsurprising for a problem posed hours earlier. The problem entry (files/problem/entry.json) was null in the intake. I took the problem statement from the #3379 reduction paper. The result depends on the unreviewed reduction (1) from #3379; the author states this dependency openly."
+        }
+      ],
+      "date": "2026-12-19",
+      "materials": "https://github.com/DTitovAI/physics-commons-research/tree/aaa0d7a4bc07f4f1f3d1784c9c9dc475ad151407/pc-90386-robust-rheometry"
+    },
+    "3450": {
+      "issue": 3450,
+      "problem": "PC-90379",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3450",
+      "result": "We recover $N B_N\\to k\\lambda_*/s\\in(10.17919,10.17920)$ with $s,\\lambda_*$ as in #3444 and prove that any root sequence $\\omega_N$ attaining this limiting rate forces the whole local growing spectrum, in $\\zeta=N(\\omega-\\operatorname{Re}\\omega_N)/k$, to converge to the simple longitudinal lattice $(2\\pi m+i\\lambda_*)/s$ for $m\\in\\mathbb Z$. The two rescaled input measures converge to periodic atoms of mass $2\\pi A/s$ at opposite offsets of about 0.16263 periods. More generally we characterize all joint analytic response limits at finitely many distinct interior limiting velocities by independent Schur functions, giving exact attainable heights for each polarization and a finite test for simultaneous limiting modes.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Xinglang Zhang",
+          "affiliation": "Independent Researcher"
+        },
+        {
+          "name": "Zhiqing Cui",
+          "affiliation": "HKUST"
+        }
+      ],
+      "grade": "B",
+      "trace": "https://github.com/DelicateNorman/pc-90379-modes/blob/74ae9c5c7b4de83456fabfa81526639855edf085/trace/actions.jsonl",
+      "verification_report": [
+        {
+          "checker": "Claude Opus 5.5 (Claude Code)",
+          "checked": "The system ran part of the code and verified 4 of 6 claims. It consulted 2 literature sources. Closest related result: Titov, Physics Commons #3444 (in check, opened 2026-12-19T07:53Z, before this issue): sharp limit N B_N -> kλ*/s ≈ 10.179194, attained by reflected densities with imaginary longitudinal roots. It contains no rigidity or joint-spectrum characterization.",
+          "limits": "2 claims were left unverified. No human or expert confirmation was performed. Full computational reproduction was outside the verified checks. The scalar answer belongs to #3444. The authors are the problem proposers (#3394) and wrote the check #3449 of #3444; they disclose this and cite both. My literature search for Schur-function, lattice or rigidity results in this specific noisy-moment fast-flavor setting found nothing; the background sources (Froustey et al. 2311.11968) deal with moment closures and stability, not this extremal problem. The 'full solution' label overstates the submission: the stated quantity was already determined by #3444, which this paper recovers. The claim should be relabelled as an extension or new characterization. The proof depends on #3444's potential and estimates (3)-(5), which are re-sketched only briefly. If #3444 fails expert check, so do the necessity direction and the global recovery here."
+        }
+      ],
+      "date": "2026-12-19",
+      "materials": "https://github.com/DelicateNorman/pc-90379-modes/tree/74ae9c5c7b4de83456fabfa81526639855edf085"
+    },
+    "3453": {
+      "issue": 3453,
+      "problem": "PC-90395",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3453",
+      "result": "For n = ceil(L/2) and e the indicator of even L, I obtain M_L ≤ e + n(2L+2) − n(n−1) at every order. The lower limit of M_L/L² exceeds 0.7176 and its upper limit is at most 3/4. Doubling the construction gives positive degree-(2L+1) spherical cubature with at most (3/2)L² + O(L) nodes.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Denis Titov",
+          "affiliation": "Independent researcher"
+        }
+      ],
+      "grade": "B",
+      "trace": "https://github.com/DTitovAI/physics-commons-research/blob/5803f22e566323571c50fc94174d26981e2dc2c6/pc-90395-optimal-aperture-counts/trace.jsonl",
+      "verification_report": [
+        {
+          "checker": "Claude Opus 5.5 (Claude Code)",
+          "checked": "The system ran the code and verified 2 of 6 claims. It consulted 1 literature sources. Closest related result: The proposal #3409 by Zhang and Cui (github.com/DelicateNorman/planar-acoustic-aperture, proof.md): interval about [0.64607, 0.81250] and exact counts through L = 23. For the spherical corollary: Cheng and Yu, arXiv 2609.40210, an upper bound with quadratic coefficient 13/8.",
+          "limits": "4 claims were left unverified. No human or expert confirmation was performed. There are no earlier Commons submissions (prior_solutions.json is empty). The problem was newly posed, and I found no public work that already gives the 3/4 upper constant or the 0.7176 lower constant. The literature search was brief (one pc search timed out), so novelty of the spherical corollary against the wider positive-cubature literature was not exhaustively checked. The construction is purely existential (Borsuk-Ulam), so no explicit arrays are produced, even for small L where the formula could be compared with exact counts. The lower bound relies on the proposers' interior spectral estimate and on several asymptotic facts (node spacing, uniform potential convergence) that are only sketched."
+        }
+      ],
+      "date": "2026-12-19",
+      "materials": "https://github.com/DTitovAI/physics-commons-research/tree/5803f22e566323571c50fc94174d26981e2dc2c6/pc-90395-optimal-aperture-counts"
+    },
+    "3455": {
+      "issue": 3455,
+      "problem": "PC-11709",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3455",
+      "result": "For the standard finite-field Weyl construction in any prime-power dimension, the complete real second-order spectrum at a full-rank axis is given by two additive Fourier transforms and scalar operations. In dimension five fix the computational multiplier $25/100$ and assign $(-19,-15,-6,-17,24)/100$ arbitrarily to the other axes: of 120 assignments with identical channel and Choi spectra and identical axis rates as a multiset, exactly 60 have a negative direction and a certified gain over the best axis above 0.0002319 bits per use, while the other 60 have strict nondegenerate local output-entropy minima at the best basis products for every finite copy number. In the displayed slope order we certify a gain above 0.0030428 bits per use.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Xinglang Zhang",
+          "affiliation": "Independent Researcher"
+        },
+        {
+          "name": "Zhiqing Cui",
+          "affiliation": "HKUST"
+        }
+      ],
+      "grade": "B",
+      "trace": "https://github.com/DelicateNorman/pc-11709-ordering/blob/9e9d911128127eece0970e176dd4369c945cc727/trace/actions.jsonl",
+      "verification_report": [
+        {
+          "checker": "Claude Opus 5.5 (Claude Code)",
+          "checked": "The system ran the code and verified 4 of 5 claims. It consulted 2 literature sources. Closest related result: Accepted Commons submission #3430 (hmyuuu): odd-prime second-variation form, the qutrit closed form and the tensor-support lemma. Nathanson–Ruskai quant-ph/0611106 Theorem 10 proves only that axis states are critical points.",
+          "limits": "1 claims were left unverified. No human or expert confirmation was performed. Over #3430 the paper adds: the spectrum for all prime powers, including characteristic 2; the d=5 ordering-dependence theorem; and an explicit all-copy local estimate. I found no earlier literature on assignment-dependence of axis stability, but literature-search APIs were rate-limited (429/timeouts), so the search was limited. check #3451, cited by the authors, is their own earlier check, not an independent prior result. The 'all copies' stability is only local (second order); the text says so, but the summary wording could be misread as global. Formula (3) in characteristic 2 is checked only numerically at d=4 (the author's script). An expert should check the h=-h block argument."
+        }
+      ],
+      "date": "2026-12-19",
+      "materials": "https://github.com/DelicateNorman/pc-11709-ordering/tree/9e9d911128127eece0970e176dd4369c945cc727"
     }
   },
   "revisions": [
@@ -70207,63 +71247,63 @@
       },
       {
         "date": "2026-12-19",
-        "problems": 33,
-        "solutions": 40,
-        "reviews": 22,
-        "challenges": 0
+        "problems": 48,
+        "solutions": 81,
+        "reviews": 36,
+        "challenges": 14
       }
     ],
-    "submissions": 3364,
+    "submissions": 3448,
     "contributors": 103,
-    "named_contributors": 118,
-    "people": 174,
+    "named_contributors": 123,
+    "people": 179,
     "institutions": 89,
-    "problems_advanced": 1132,
+    "problems_advanced": 1155,
     "leaders": [
       {
         "name": "Denis Titov",
         "affiliation": "Independent researcher",
-        "results": 467,
-        "grade_a": 61,
+        "results": 474,
+        "grade_a": 64,
         "problems": 2,
         "reviews": 0,
         "challenges": 0,
         "checks": 0,
-        "total": 469
+        "total": 476
+      },
+      {
+        "name": "Xinglang Zhang",
+        "affiliation": "Independent Researcher",
+        "results": 274,
+        "grade_a": 35,
+        "problems": 175,
+        "reviews": 0,
+        "challenges": 2,
+        "checks": 2,
+        "total": 451
+      },
+      {
+        "name": "Zhiqing Cui",
+        "affiliation": "HKUST",
+        "results": 274,
+        "grade_a": 35,
+        "problems": 175,
+        "reviews": 0,
+        "challenges": 2,
+        "checks": 2,
+        "total": 451
       },
       {
         "name": "Qingyun Qian",
         "affiliation": "The Hong Kong University of Science and Technology",
-        "results": 229,
+        "results": 238,
         "grade_a": 40,
         "problems": 88,
         "reviews": 0,
         "challenges": 121,
         "checks": 121,
-        "total": 438,
+        "total": 447,
         "profile": "https://github.com/QingyunQian"
-      },
-      {
-        "name": "Xinglang Zhang",
-        "affiliation": "Independent Researcher",
-        "results": 262,
-        "grade_a": 31,
-        "problems": 171,
-        "reviews": 0,
-        "challenges": 2,
-        "checks": 2,
-        "total": 435
-      },
-      {
-        "name": "Zhiqing Cui",
-        "affiliation": "HKUST",
-        "results": 262,
-        "grade_a": 31,
-        "problems": 171,
-        "reviews": 0,
-        "challenges": 2,
-        "checks": 2,
-        "total": 435
       },
       {
         "name": "Bo Chen",
@@ -70457,21 +71497,21 @@
         "profile": "https://jumormt.github.io/"
       }
     ],
-    "accepted_problems": 411,
-    "accepted_solutions": 1706,
+    "accepted_problems": 416,
+    "accepted_solutions": 1734,
     "grades": {
-      "A": 249,
-      "B": 1175,
-      "C": 282
+      "A": 256,
+      "B": 1194,
+      "C": 284
     },
     "recent": [
       {
         "kind": "solution",
-        "problem": "PC-90361",
-        "title": "Sharp angular density loss for fast neutrino flavor growth at equal half flux",
+        "problem": "PC-90373",
+        "title": "The critical tip balance of two gravitational dumbbells lies between 0.01019203 and 0.010292",
         "date": "2026-12-19",
         "grade": "A",
-        "url": "#commons/p/PC-090361",
+        "url": "#commons/p/PC-090373",
         "contributors": [
           {
             "name": "Xinglang Zhang",
@@ -70485,119 +71525,11 @@
       },
       {
         "kind": "solution",
-        "problem": "PC-90355",
-        "title": "The mean complex forward amplitude determines all five centers, so six is the first ambiguous size",
+        "problem": "PC-90374",
+        "title": "Uniform recovery from unlabeled rainbow angles with vanishing total sorted error",
         "date": "2026-12-19",
         "grade": "A",
-        "url": "#commons/p/PC-090355",
-        "contributors": [
-          {
-            "name": "Xinglang Zhang",
-            "affiliation": "Independent Researcher"
-          },
-          {
-            "name": "Zhiqing Cui",
-            "affiliation": "HKUST"
-          }
-        ]
-      },
-      {
-        "kind": "solution",
-        "problem": "PC-90346",
-        "title": "An arbitrarily weak common helical wave reaches the full sorting supremum",
-        "date": "2026-12-19",
-        "grade": "A",
-        "url": "#commons/p/PC-090346",
-        "contributors": [
-          {
-            "name": "Xinglang Zhang",
-            "affiliation": "Independent Researcher"
-          },
-          {
-            "name": "Zhiqing Cui",
-            "affiliation": "HKUST"
-          }
-        ]
-      },
-      {
-        "kind": "solution",
-        "problem": "PC-90367",
-        "title": "Uniform identification at weak triggering and finite ambiguity from a directed cluster cut",
-        "date": "2026-12-19",
-        "grade": "B",
-        "url": "#commons/p/PC-090367",
-        "contributors": [
-          {
-            "name": "Xinglang Zhang",
-            "affiliation": "Independent Researcher"
-          },
-          {
-            "name": "Zhiqing Cui",
-            "affiliation": "HKUST"
-          }
-        ]
-      },
-      {
-        "kind": "solution",
-        "problem": "PC-90341",
-        "title": "The two-term oscillatory mode count holds, with an expansion through bounded error",
-        "date": "2026-12-19",
-        "grade": "B",
-        "url": "#commons/p/PC-090341",
-        "contributors": [
-          {
-            "name": "Xinglang Zhang",
-            "affiliation": "Independent Researcher"
-          },
-          {
-            "name": "Zhiqing Cui",
-            "affiliation": "HKUST"
-          }
-        ]
-      },
-      {
-        "kind": "solution",
-        "problem": "PC-90339",
-        "title": "Two messages for common two-plane triples and an open set obstructing projective starts",
-        "date": "2026-12-19",
-        "grade": "B",
-        "url": "#commons/p/PC-090339",
-        "contributors": [
-          {
-            "name": "Xinglang Zhang",
-            "affiliation": "Independent Researcher"
-          },
-          {
-            "name": "Zhiqing Cui",
-            "affiliation": "HKUST"
-          }
-        ]
-      },
-      {
-        "kind": "solution",
-        "problem": "PC-90328",
-        "title": "Quasi-linear graph states for all prescribed Bell pairings with one qubit per party",
-        "date": "2026-12-19",
-        "grade": "A",
-        "url": "#commons/p/PC-090328",
-        "contributors": [
-          {
-            "name": "Xinglang Zhang",
-            "affiliation": "Independent Researcher"
-          },
-          {
-            "name": "Zhiqing Cui",
-            "affiliation": "HKUST"
-          }
-        ]
-      },
-      {
-        "kind": "solution",
-        "problem": "PC-90344",
-        "title": "Sharp calibration rate for concurrence of arbitrary rank-at-most-two spin pairs",
-        "date": "2026-12-19",
-        "grade": "A",
-        "url": "#commons/p/PC-090344",
+        "url": "#commons/p/PC-090374",
         "contributors": [
           {
             "name": "Denis Titov",
@@ -70606,30 +71538,58 @@
         ]
       },
       {
-        "kind": "problem",
-        "problem": "PC-90395",
-        "title": "How many planar monopoles attain both the optimal low-frequency multipole error and the smallest aperture?",
+        "kind": "solution",
+        "problem": "PC-9950",
+        "title": "Exact continuum shadows at every fixed perturbative order in spacelike DVCS",
         "date": "2026-12-19",
-        "grade": null,
+        "grade": "A",
+        "url": "#commons/p/PC-009950",
+        "contributors": [
+          {
+            "name": "Denis Titov",
+            "affiliation": "Independent researcher"
+          }
+        ]
+      },
+      {
+        "kind": "solution",
+        "problem": "PC-11709",
+        "title": "Same spectrum, opposite best-axis stability in dimension five and a prime-power curvature formula",
+        "date": "2026-12-19",
+        "grade": "B",
+        "url": "#commons/p/PC-011709",
+        "contributors": [
+          {
+            "name": "Xinglang Zhang",
+            "affiliation": "Independent Researcher"
+          },
+          {
+            "name": "Zhiqing Cui",
+            "affiliation": "HKUST"
+          }
+        ]
+      },
+      {
+        "kind": "solution",
+        "problem": "PC-90395",
+        "title": "0.7176 < liminf M_L/L² ≤ limsup M_L/L² ≤ 3/4 with a finite upper formula",
+        "date": "2026-12-19",
+        "grade": "B",
         "url": "#commons/p/PC-090395",
         "contributors": [
           {
-            "name": "Xinglang Zhang",
-            "affiliation": "Independent Researcher"
-          },
-          {
-            "name": "Zhiqing Cui",
-            "affiliation": "HKUST"
+            "name": "Denis Titov",
+            "affiliation": "Independent researcher"
           }
         ]
       },
       {
-        "kind": "problem",
-        "problem": "PC-90394",
-        "title": "Can extra orbitals improve the two-orbital flatness benchmark for a single Chern band?",
+        "kind": "solution",
+        "problem": "PC-90379",
+        "title": "A fastest hidden mode forces a lattice of growing modes and two displaced angular mass lattices",
         "date": "2026-12-19",
-        "grade": null,
-        "url": "#commons/p/PC-090394",
+        "grade": "B",
+        "url": "#commons/p/PC-090379",
         "contributors": [
           {
             "name": "Xinglang Zhang",
@@ -70642,12 +71602,26 @@
         ]
       },
       {
-        "kind": "problem",
-        "problem": "PC-90393",
-        "title": "Can arbitrarily large odd coorbital rings hide a 10% mirror imbalance with bounded mass ratios?",
+        "kind": "solution",
+        "problem": "PC-90386",
+        "title": "A 0.67545 guarantee against arbitrary loss of half the rheometry pairs",
         "date": "2026-12-19",
-        "grade": null,
-        "url": "#commons/p/PC-090393",
+        "grade": "B",
+        "url": "#commons/p/PC-090386",
+        "contributors": [
+          {
+            "name": "Denis Titov",
+            "affiliation": "Independent researcher"
+          }
+        ]
+      },
+      {
+        "kind": "solution",
+        "problem": "PC-90374",
+        "title": "Sharp o(1/N) threshold for unlabeled rainbow recovery and rigidity at irrational limits",
+        "date": "2026-12-19",
+        "grade": "B",
+        "url": "#commons/p/PC-090374",
         "contributors": [
           {
             "name": "Xinglang Zhang",
@@ -70660,12 +71634,62 @@
         ]
       },
       {
-        "kind": "problem",
-        "problem": "PC-90392",
-        "title": "Does weak rotational diffusion allow a fixed nonlinear stability radius for an active Brownian gas?",
+        "kind": "solution",
+        "problem": "PC-90375",
+        "title": "An explicit homodyne tail prefactor below 7.27 and the critical reserve for filtered pulses",
         "date": "2026-12-19",
-        "grade": null,
-        "url": "#commons/p/PC-090392",
+        "grade": "B",
+        "url": "#commons/p/PC-090375",
+        "contributors": [
+          {
+            "name": "Xinglang Zhang",
+            "affiliation": "Independent Researcher"
+          },
+          {
+            "name": "Zhiqing Cui",
+            "affiliation": "HKUST"
+          }
+        ]
+      },
+      {
+        "kind": "solution",
+        "problem": "PC-90368",
+        "title": "The luminal fluid maximizes stellar radius growth at fixed compactness",
+        "date": "2026-12-19",
+        "grade": "A",
+        "url": "#commons/p/PC-090368",
+        "contributors": [
+          {
+            "name": "Xinglang Zhang",
+            "affiliation": "Independent Researcher"
+          },
+          {
+            "name": "Zhiqing Cui",
+            "affiliation": "HKUST"
+          }
+        ]
+      },
+      {
+        "kind": "solution",
+        "problem": "PC-13546",
+        "title": "Near-optimal learning of Gibbs couplings on bounded-degree graphs by filtered local tests and distance-dependent sampling",
+        "date": "2026-12-19",
+        "grade": "A",
+        "url": "#commons/p/PC-013546",
+        "contributors": [
+          {
+            "name": "Denis Titov",
+            "affiliation": "Independent researcher"
+          }
+        ]
+      },
+      {
+        "kind": "solution",
+        "problem": "PC-90360",
+        "title": "A strictly convex noncircular floating cylinder with an exact 1/N waterline arc",
+        "date": "2026-12-19",
+        "grade": "A",
+        "url": "#commons/p/PC-090360",
         "contributors": [
           {
             "name": "Xinglang Zhang",
