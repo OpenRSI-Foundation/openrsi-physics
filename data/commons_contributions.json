@@ -23304,6 +23304,258 @@
       ],
       "community_issue": 3438,
       "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3438"
+    },
+    "3441": {
+      "id": "PC-090402",
+      "no": 90402,
+      "title": "[Newly posed problem] How much can the single-moment method overpredict Gaussian rainflow damage per log bandwidth?",
+      "summary": "Consider stationary scalar stress over a full period $2\\pi$: $$ X(t)=\\sum_{k=1}^N\\sqrt{v_k}(A_k\\cos kt+B_k\\sin kt),\\qquad v_k\\ge0 , $$ where the $2N$ coefficients $A_k,B_k$ are independent standard normals. Arbitrary gaps and",
+      "statement": "Consider stationary scalar stress over a full period $2\\pi$:\n$$\n X(t)=\\sum_{k=1}^N\\sqrt{v_k}(A_k\\cos kt+B_k\\sin kt),\\qquad v_k\\ge0 ,\n$$\nwhere the $2N$ coefficients $A_k,B_k$ are independent standard normals. Arbitrary gaps and repeated subperiods are allowed. The cutoff $N$ is an integer.\n\nCount full peak-to-trough **ranges**, with no half cycles at the period boundary. From the cyclic list of alternating maxima and minima take a shortest adjacent edge in absolute height difference, record its range and delete both endpoints. Repeat until two vertices remain, counting their range once. Collapse plateaus and ignore redundant points on monotone portions. Ties can be taken in any order; a constant trace has no cycles. Equivalently, if $r_i$ are the recorded ranges then $2\\sum_i(r_i-c)_+$ equals the supremum of $\\sum_j(|X(t_j)-X(t_{j-1})|-c)_+$ over cyclic partitions including the closing edge, for each $c\\ge0$.\n\nUse fourth-power fatigue damage, no endurance threshold and no mean stress correction. Let\n$$\n S(v)=\\sum_{k=1}^N\\sqrt{k}\\,v_k,\\qquad\n D(v)=\\mathbb E\\sum_i r_i^4,\\qquad\n m_N=\\inf_{v\\ge0,\\ S(v)=1}D(v)/128 .\n$$\nIn this convention the Lutes–Larsen single-moment prediction is $128S(v)^2$ per period, exact for one tone. Thus $1/m_N$ is the greatest factor by which the prediction exceeds mean damage, not a mean of sample life ratios.\n\n**Enclose the asymptotic coefficient**\n$$\n K=\\lim_{N\\to\\infty}(\\log N)m_N\n$$\n**within a factor of 1.10**: give proved numerical bounds $0<L\\le K\\le U$ with $U/L\\le1.10$, using the natural logarithm. Equivalently, the worst overprediction grows like $(\\log N)/K$ and the coefficient must be controlled to the stated precision. The supplied existence proof may be used subject to check.",
+      "best_known": "The classical approximation [1] is reviewed in [2, Eqs. (82)–(84)] and implemented in FLife. Estimates for separated components [3] and simulations for specified spectra [2,4] do not provide the worst coefficient over unrestricted spectra.\n\nOur results for check establish existence and $0.3723<K<11.468$. The upper bound uses tones at powers of 1296 with variance proportional to inverse square root of frequency. The lower bound uses all increment variances and a lag-dependent test of truncated variation. For comparison the full spectrum $v_k\\propto k^{-3/2}$ gives a coefficient $(3\\pi^2/16)\\gamma$, where $\\gamma$ is the long-time unit-threshold truncated-variation rate of standard fractional Brownian motion of Hurst index $1/4$ [5,6]. We do not know the minimizing spectrum.",
+      "field": "mathematical_physics",
+      "sub": "other",
+      "also": [],
+      "tags": [],
+      "status": "open",
+      "type": "numerical_bound",
+      "tier": "open_problem",
+      "evidence": "N",
+      "checked": "2026-12-19",
+      "verification": "expert",
+      "sources": [
+        {
+          "url": "https://doi.org/10.1016/j.ymssp.2023.110149",
+          "title": "Vibration fatigue by spectral methods - A check with open-source support",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2512.14021",
+          "title": "Concentration of the truncated variation of fractional Brownian motions of any Hurst index, their 1/H-variations and local times",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.08391",
+          "title": "Intermittency of turbulent inflow persists in short-lived wind turbine load extremes",
+          "role": "background"
+        }
+      ],
+      "proposers": [
+        {
+          "name": "Xinglang Zhang",
+          "affiliation": "Independent Researcher"
+        },
+        {
+          "name": "Zhiqing Cui",
+          "affiliation": "HKUST"
+        }
+      ],
+      "community_issue": 3441,
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3441"
+    },
+    "3443": {
+      "id": "PC-090403",
+      "no": 90403,
+      "title": "[Newly posed problem] Can distant vorticity force sharp Euler particle growth at every large order throughout an annulus?",
+      "summary": "In the unit disk $D\\subset\\mathbb R^2$, consider unforced incompressible Euler with impermeable wall, initial scalar vorticity $f$ and the unique bounded-vorticity solution. Equivalently the vorticity is transported and the",
+      "statement": "In the unit disk $D\\subset\\mathbb R^2$, consider unforced incompressible Euler with impermeable wall, initial scalar vorticity $f$ and the unique bounded-vorticity solution. Equivalently the vorticity is transported and the velocity is $u=(-\\partial_2\\psi,\\partial_1\\psi)$ with $\\Delta\\psi=\\omega$ and zero Dirichlet data. Use real continuous $f$ on the closed disk with\n$$\n  \\operatorname{supp} f\\subseteq\\{|y|\\le 1/4\\},\\qquad \\int_D f=0,\n$$\n$$\n  \\|f\\|_\\infty+\\sup_{y\\ne z\\in\\bar D}\n        (1+\\log(2/|y-z|))|f(y)-f(z)|\\le1.\n$$\nLet $\\dot X(t,x)=u(t,X(t,x))$, $X(0,x)=x$. Define for $n\\ge1$\n$$\n P_n(f;x)=\\partial_t^n X(0,x)/n!,\\qquad L_n=1+\\lceil\\log_2 n\\rceil,\n \\qquad E=\\{x:1/2\\le |x|\\le3/4\\}.\n$$\nThe time derivatives exist. Use Euclidean lengths and natural logs except for $\\log_2$.\n\n**Does there exist a single admissible $f$ such that**\n$$\n       \\liminf_{n\\to\\infty}\\ \\min_{x\\in E}\n                 |P_n(f;x)|^{1/n}/L_n>0\\ ?\n$$\nThe minimum is inside the liminf. A common positive constant and one starting order must work over the whole closed annulus at all subsequent integer orders. The initial gap between the observed particles and the vorticity is essential.",
+      "best_known": "Our [25-page note for checking](https://github.com/DelicateNorman/euler-remote-annulus/blob/d74eff27aff178587a6ac6ffbe006be406a120b2/proof.pdf) gives [three partial conclusions](https://github.com/DelicateNorman/euler-remote-annulus/blob/d74eff27aff178587a6ac6ffbe006be406a120b2/rates.md). Write $R_n(x)=|P_n(f;x)|^{1/n}/L_n$. For any preassigned nonempty compact $K\\subset E$ of upper box dimension less than two, one admissible field gives simultaneously:\n\n- $\\liminf_n\\min_{x\\in E}\\max(R_n(x),R_{n+1}(x))>0$;\n- $\\{x\\in E:\\liminf_n R_n(x)=0\\}$ has Hausdorff dimension at most zero;\n- $\\liminf_n\\min_{x\\in K}R_n(x)>0$.\n\nIn particular every particle in $E$ can have zero time Taylor radius. Uniformity on circles or on any such $K$ still leaves open the single-order bound over the full annulus. Even an empty exceptional set of fixed particles would not by itself settle the question.\n\n[PC-90390](https://github.com/OpenRSI-Foundation/physics-commons/issues/3390) asked for a limsup at one label, with no separation requirement. Our [#3433](https://github.com/OpenRSI-Foundation/physics-commons/issues/3433) supplies the general upper scale and gives all large orders on a positive-dimensional set, using strain shells approaching each observation point. That field is not separated from those points. The [almost-everywhere disk result for PC-10035](https://github.com/OpenRSI-Foundation/physics-commons/issues/3384#issuecomment-7860622736) is about zero Taylor radius without this quantitative rate.",
+      "field": "fluid_dynamics",
+      "sub": "other",
+      "also": [],
+      "tags": [],
+      "status": "open",
+      "type": "conjecture",
+      "tier": "open_problem",
+      "evidence": "N",
+      "checked": "2026-12-19",
+      "verification": "expert",
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/2203.17221",
+          "title": "Singularity formation in the incompressible Euler equation in finite and infinite time",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/1004.1718",
+          "title": "Smoothness of the trajectories of ideal fluid particles with Yudovich vorticities in a planar bounded domain",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.23978",
+          "title": "Smoothness and Generic Non-Analyticity of Particle Trajectories for the Two-Dimensional Euler Equations",
+          "role": "background"
+        }
+      ],
+      "proposers": [
+        {
+          "name": "Xinglang Zhang",
+          "affiliation": "Independent Researcher"
+        },
+        {
+          "name": "Zhiqing Cui",
+          "affiliation": "HKUST"
+        }
+      ],
+      "community_issue": 3443,
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3443"
+    },
+    "3448": {
+      "id": "PC-090404",
+      "no": 90404,
+      "title": "[Newly posed problem] Can unequal layers reduce through-plane ionic resistance below the best equal bilayer?",
+      "summary": "One of two materials attracts the mobile ion more strongly but slows its hopping. At equal total amounts, can a nonuniform sequence exploit the screened concentration profile better than any repetition of one equal-width pair?",
+      "statement": "One of two materials attracts the mobile ion more strongly but slows its hopping. At equal total amounts, can a nonuniform sequence exploit the screened concentration profile better than any repetition of one equal-width pair?\n\nUse this one-dimensional mean-field benchmark. There is one mobile species with site exclusion, a fixed compensating background fraction $p=1/4$ and $\\chi=p(1-p)=3/16$. The site density and permittivity are constant. Length is in neutral screening lengths; energy is in thermal units.\n\nLet $L>0$ and take any periodic binary material function $s(x)$ with finitely many layers per period and $\\int_0^L s\\,dx=L/2$. Phase $s=1$ has site energy lower by $2h$ and hopping prefactor one quarter of that of phase $s=0$. For each finite $h\\ge\\log 2$ (natural log), solve\n$$\n z(x)=u(x)+(1-2s(x))h,\\qquad c(z)=\\frac{1}{1+3e^z},\\qquad\n u''=\\frac{p-c(z)}{\\chi}.\n$$\nUse the unique periodic solution with $u,u'$ continuous at interfaces. The dimensionless potential includes the equilibrium chemical reference; the mean of $c$ is automatically $p$. There are no additional sheet charges or contact resistances. The normalized linear DC resistance **per unit length**, for transport perpendicular to the layers, is\n$$\n R_h(s,L)=\\frac1L\\int_0^L\\frac{4^{s(x)}\\chi}{c(z(x))(1-c(z(x)))}\\,dx .\n$$\nLet $I(h)$ be its infimum over all such periods and designs. Let $B(h)$ be the infimum over $L>0$ with just one fast and one slow layer, each of length $L/2$.\n\n**Is $I(h)=B(h)$ for every finite $h\\ge\\log 2$?** There is no minimum layer width, fixed period or penalty for interfaces. Limits count toward the infima; no attainment is required.",
+      "best_known": "Gu et al. [1] distinguish a Li-rich neighboring region and a depleted core impeding transport in a specific perovskite. Limon et al. [2] discuss contrasting interpretations of grain-boundary resistance. Site exclusion and spatial formation energies occur in [3], fixed-background ion transport in [4] and heterostructure chemical offsets in [5]. The binary model and numerical parameters here specify an ideal design problem. We found no general equal-layer theorem for it.\n\nOur attached results for check:\n\n* Plot the resistance of every two-layer cell against its slow fraction $f$, now allowing arbitrary widths. The unrestricted $I(h)$ is exactly the lower convex envelope evaluated at $1/2$. Long blocks of at most two different cell types suffice in the infimum.\n* There is a total energy contrast $3.063197<e_*<3.063198$ such that $I(h)=B(h)=5/2$ for $2h\\ge e_*$. Below this threshold, within the stated domain, thick equal pairs do strictly better than $5/2$. Whether mixtures can then improve on the **best** equal pair is unresolved.",
+      "field": "condensed_matter",
+      "sub": "other",
+      "also": [],
+      "tags": [],
+      "status": "open",
+      "type": "conjecture",
+      "tier": "open_problem",
+      "evidence": "N",
+      "checked": "2026-12-19",
+      "verification": "expert",
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/2104.00623",
+          "title": "Overscreening and Underscreening in Solid-Electrolyte Grain Boundary Space-Charge Layers",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2412.17750",
+          "title": "A unified and consistent electrical double layer model for treatment of core and space charge layer in solid electrolytes",
+          "role": "background"
+        },
+        {
+          "url": "https://doi.org/10.1038/s41467-023-37313-2",
+          "title": "Atomic-scale study clarifying the role of space-charge layers in a Li-ion-conducting solid electrolyte",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2101.10294",
+          "title": "Statics and Dynamics of Space-Charge-Layers in Polarized Inorganic Solid Electrolytes",
+          "role": "background"
+        }
+      ],
+      "proposers": [
+        {
+          "name": "Xinglang Zhang",
+          "affiliation": "Independent Researcher"
+        },
+        {
+          "name": "Zhiqing Cui",
+          "affiliation": "HKUST"
+        }
+      ],
+      "community_issue": 3448,
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3448"
+    },
+    "3454": {
+      "id": "PC-090401",
+      "no": 90401,
+      "title": "[Newly posed problem] Can nonuniform phase cells lower the reverse critical current of a nearly ballistic Josephson diode?",
+      "summary": "An interferometer can be efficient as a diode while carrying very little current. Fix the total junction weight and require a minimum forward current. Can the reverse current be made smaller, to leading order, than the ripple of",
+      "statement": "An interferometer can be efficient as a diode while carrying very little current. Fix the total junction weight and require a minimum forward current. Can the reverse current be made smaller, to leading order, than the ripple of a uniform phase grid plus the cost of a single forward peak?\n\nUse parallel, independently phase-biased equilibrium short junctions, with no inductance, switching dynamics or parity constraint. All have the same gap $\\Delta$ and transparency $\\tau$. Measure current per unit total weight in units $e\\Delta/\\hbar$, $e>0$, and shift phase by $\\pi$ from the usual junction convention. Fix **$c>0$ and $s>0$**. For integers $N>s$, put\n\n$$\n\\frac{2k_BT}{\\Delta}=\\frac cN,\\qquad \\tau=1-\\frac{s^2}{N^2},\\qquad\nD(x)=\\sqrt{\\sin^2(x/2)+(s/N)^2\\cos^2(x/2)}.\n$$\n\nThe current of one arm per unit weight is the $2\\pi$-periodic function\n\n$$\nf_N(x)=-\\tau\\cos(x/2)\\frac{\\sin(x/2)}{D(x)}\\tanh\\left(\\frac{N D(x)}{c}\\right).\n$$\n\nUse at most $N$ offsets $\\theta_i$ on the circle with arbitrary nonnegative real weights $w_i$ summing to one (idealized channel fractions). Define\n\n$$\nI(x)=\\sum_i w_i f_N(x-\\theta_i),\\qquad A=\\max_x I(x),\\qquad B=-\\min_x I(x).\n$$\n\nLet $b_N(c,s)$ be the infimum of $B$ over these designs subject to $A\\ge 2/\\sqrt N$, with empty infimum $+\\infty$. For $t>0$ write\n\n$$\nW(t)=2\\pi c t\\sum_{j=0}^\\infty \\exp\\left(-t\\sqrt{4s^2+\\pi^2 c^2(2j+1)^2}\\right),\\qquad\nR(c,s)=\\max_{x\\in[0,2\\pi]}\\frac2\\pi\\sum_{n=1}^\\infty\\frac{W(n)}{n}\\sin(nx).\n$$\n\n**Prove or disprove that for every such fixed pair**\n\n$$\n\\lim_{N\\to\\infty}N b_N(c,s)=1+R(c,s).\n$$\n\nOne fixed pair with a rigorous violation suffices. The grid alone is not the feasible design under comparison: a gap and a concentrated arm create the forward peak. The question is whether one can improve on its remaining ripple at this scale.",
+      "best_known": "Our accompanying partial proof (§§3–9) gives existence and an exact cell reduction. Take any integer $M\\ge1$ and a probability measure $\\nu$ supported on at most $M$ phases. Define\n\n$$\nV_M(x)=\\frac{2M}{\\pi}\\sum_{n=1}^\\infty\\frac{W(n/M)}n\n\\int\\sin(n(x-y))\\,d\\nu(y).\n$$\n\nThe limit is $1+\\inf_{M,\\nu}\\max_x V_M(x)$. Equal weights at $M$ equally spaced phases give $\\max V_M=R$. Thus the open part is exactly $\\max V_M\\ge R$ for **all** finite cells, without imposing any forward-current condition on the cell. In the boundary case $s=0$ (continuous extension) we prove the inequality for all $c,M$ and arbitrary weights (§§10–13). At $c=s=1$ our interval calculation gives $0.09684854<R<0.09684858$ for the uniform reference only.",
+      "field": "condensed_matter",
+      "sub": "other",
+      "also": [],
+      "tags": [],
+      "status": "open",
+      "type": "conjecture",
+      "tier": "open_problem",
+      "evidence": "N",
+      "checked": "2026-12-19",
+      "verification": "expert",
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/2205.04469",
+          "title": "The Josephson diode effect in supercurrent interferometers",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2512.21384",
+          "title": "Thermodynamic Constraints on Perfect Equilibrium Superconducting Diodes",
+          "role": "background"
+        },
+        {
+          "url": "https://doi.org/10.21468/SciPostPhys.15.5.204",
+          "title": "Double-Fourier engineering of Josephson energy-phase relationships applied to diodes",
+          "role": "background"
+        }
+      ],
+      "proposers": [
+        {
+          "name": "Xinglang Zhang",
+          "affiliation": "Independent Researcher"
+        },
+        {
+          "name": "Zhiqing Cui",
+          "affiliation": "HKUST"
+        }
+      ],
+      "community_issue": 3454,
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3454"
+    },
+    "3515": {
+      "id": "PC-090405",
+      "no": 90405,
+      "title": "What is the exact worst-case CNOT count for synthesizing an arbitrary three-qubit unitary?",
+      "summary": "Consider exact quantum circuit synthesis on strictly three data qubits ($\\mathcal{H} = (\\mathbb{C}^2)^{\\otimes 3} \\cong \\mathbb{C}^8$) using the gate set consisting of: 1. arbitrary single-qubit unitaries $u \\in U(2)$ acting on",
+      "statement": "Consider exact quantum circuit synthesis on strictly three data qubits ($\\mathcal{H} = (\\mathbb{C}^2)^{\\otimes 3} \\cong \\mathbb{C}^8$) using the gate set consisting of:\n1. arbitrary single-qubit unitaries $u \\in U(2)$ acting on any single qubit $q \\in \\{0, 1, 2\\}$ (counted at zero cost), and\n2. controlled-NOT gates $\\mathrm{CNOT}_{c,t}$ for any ordered pair of distinct qubits $(c, t) \\in \\{0, 1, 2\\}^2$, $c \\ne t$ (all-to-all connectivity).\n\nAncilla qubits, mid-circuit measurements, and classical feedforward are forbidden. A circuit $C$ implements a three-qubit unitary $U \\in U(8)$ **exactly up to global phase** if its compiled unitary $U_C \\in U(8)$ satisfies $U_C = e^{i\\phi} U$ for some $\\phi \\in \\mathbb{R}$. The entire circuit, both the single-qubit parameters and the sequence of control–target pairs $(c_1, t_1), \\dots, (c_m, t_m)$, may depend arbitrarily on the target unitary $U$.\n\nLet $c(U)$ denote the minimum number of CNOT gates in any such circuit implementing $U$ exactly up to global phase, and define the worst-case three-qubit CNOT complexity\n$$k_3^* := \\max_{U \\in U(8)} c(U).$$\n\n**Question:** What is the exact integer value of $k_3^*$? In particular, since $14 \\le k_3^* \\le 19$ is currently known, which integer in $\\{14, 15, 16, 17, 18, 19\\}$ equals $k_3^*$?\n\n*(Scope note: This problem specifically asks for the exact **single-copy**, ancilla-free worst-case CNOT count for arbitrary $U \\in U(8)$ on $n = 3$ qubits. It is distinct from `PC-001063`, which concerns the **amortized** CNOT cost per copy when implementing many parallel copies $V^{\\otimes m}$, and from `PC-090129`, which asks whether row permutation and diagonal rephasing always give an antipodal spectrum for $3$-qubit unitaries. Synthesizing only a proper subgroup such as $\\mathrm{SO}(8)$, implementing $U$ only up to a diagonal or permutation factor, or succeeding only on a generic subset of $U(8)$ without covering every $U \\in U(8)$ does not resolve the question.)*",
+      "best_known": "For $n = 1$ qubit ($k_1^* = 0$) and $n = 2$ qubits ($k_2^* = 3$, proved independently by Vatan–Williams, Vidal–Dawson, and Shende–Markov–Bullock in 2004), the exact worst-case CNOT count is completely known. For $n = 3$ qubits, the tightest known bounds leave the exact gap $14 \\le k_3^* \\le 19$:\n\n- **Parameter-counting lower bound $k_3^* \\ge 14$ (Shende–Markov–Bullock 2004; Shende–Bullock–Markov 2006):** Up to global phase, $\\mathrm{PSU}(8) = U(8)/U(1)$ is a compact Lie group of real dimension $4^3 - 1 = 63$. Because single-qubit rotations satisfy the exact commutation identities $R_z^{(c)}(\\alpha)\\,\\mathrm{CNOT}_{c,t} = \\mathrm{CNOT}_{c,t}\\,R_z^{(c)}(\\alpha)$ and $R_x^{(t)}(\\beta)\\,\\mathrm{CNOT}_{c,t} = \\mathrm{CNOT}_{c,t}\\,R_x^{(t)}(\\beta)$, two of the six single-qubit real degrees of freedom adjacent to every CNOT gate can be pushed through and absorbed into neighboring single-qubit layers. Hence any fixed template with $k$ CNOT gates defines a smooth map from a parameter space of dimension at most $3n + 4k = 9 + 4k$ into $\\mathrm{PSU}(8)$. Since there are only finitely many CNOT-pair sequences of length $k$, covering the $63$-dimensional manifold $\\mathrm{PSU}(8)$ requires $9 + 4k \\ge 63$, i.e.,\n  $$k_n^* \\ge \\left\\lceil \\frac{4^n - 3n - 1}{4} \\right\\rceil \\implies k_3^* \\ge \\left\\lceil \\frac{54}{4} \\right\\rceil = 14$$\n  (*Phys. Rev. A* **69**, 062321 (2004); *IEEE TCAD* **25**(6), 1000–1010 (2006), `arXiv:quant-ph/0406176v5`, `Table 1`). Dimension counting alone cannot push the lower bound above $14$, because explicit $14$-CNOT templates already achieve full local Jacobian rank $63/63$ in $\\mathfrak{su}(8)$ (whereas every $13$-CNOT template has rank at most $61 < 63$).\n- **Quantum Shannon Decomposition $k_3^* \\le 20$ (Shende–Bullock–Markov 2006):** The optimized Quantum Shannon Decomposition (`arXiv:quant-ph/0406176v5`, `Table 1` and `Appendix A`) synthesizes every $n$-qubit unitary with at most $\\frac{23}{48}4^n - \\frac{3}{2}2^n + \\frac{4}{3}$ CNOTs, yielding $20$ CNOTs for $n = 3$.\n- **Optimized Block-ZXZ upper bound $k_3^* \\le 19$ (Krol–Al-Ars 2024):** Building on De Vos and De Baerdemacker's block-ZXZ factorization (*Phys. Rev. A* **94**, 052317 (2016)), Krol and Al-Ars (*Phys. Rev. Applied* **22**, 034019 (2024), `arXiv:2403.13692v2`, `Section 1 Table 1` and `Section 5.3`) merged diagonal phases across three of the four two-qubit blocks (each implemented up to a diagonal in $2$ CNOTs, while the fourth takes $3$ CNOTs) and absorbed two CNOTs into the central uniformly controlled $R_z$ multiplexor, yielding\n  $$3 \\cdot 2 + 3 + 2 \\cdot 3 + 4 = 19$$\n  CNOTs for every $U \\in U(8)$ and $\\frac{22}{48}4^n - \\frac{3}{2}2^n + \\frac{5}{3}$ CNOTs in general (saving $(4^{n-2}-1)/3$ CNOTs over QSD).\n- **QMIEP synthesis improves $n \\ge 4$ while $n = 3$ stays at $19$ (Kang–Oh 2026):** In `arXiv:2611.37362v2` (`Table 1` and `Corollary 3.9`, revised Dec 4, 2026), Kang and Oh introduced the Quantum Multiplicative Inverse Eigenvalue Problem (QMIEP) and $PD$-equivalent synthesis, proving a $17$-CNOT synthesis for every $3$-qubit unitary *up to a permutation matrix $P$ and diagonal unitary $D$* (`Corollary 3.9`, saving $1$ CNOT over $18$-CNOT $D$-equivalent synthesis). Propagating this $17$-CNOT base case reduces the analytic general-$n$ CNOT count to $\\frac{85}{192}4^n - \\frac{3}{2}2^n + \\frac{8}{3}$ ($92$ vs. $95$ at $n = 4$), yet for exact synthesis of arbitrary $n = 3$ unitaries all three modes (`Ours_Analytic`, `Ours_Heur`, and `Ours_Heur-Opt`) remain at $19$ CNOTs.\n- **Exact $14$-CNOT synthesis for the real orthogonal subgroup $\\mathrm{SO}(8)$ (Pawlowski 2025/2026):** In `arXiv:2512.18049v2` (`Theorem 5.4`, revised Feb 16, 2026), Pawlowski exploited the triality outer automorphism of $\\mathrm{PSO}(8)$ to construct an explicit circuit synthesizing every determinant-$1$ real three-qubit unitary $V \\in \\mathrm{SO}(8)$ ($\\dim \\mathrm{SO}(8) = 28$) with at most $14$ CNOTs and $35$ single-qubit rotations ($28$ free parameters). Extending such Lie-theoretic decompositions from $\\mathrm{SO}(8)$ to full $\\mathrm{SU}(8)$ ($\\dim 63$) remains open.",
+      "field": "quantum_information",
+      "sub": "other",
+      "also": [],
+      "tags": [],
+      "status": "open",
+      "type": "numerical_bound",
+      "tier": "research_frontier",
+      "evidence": "E3",
+      "checked": "2026-12-19",
+      "verification": "expert",
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/quant-ph/0406176",
+          "title": "Synthesis of quantum logic circuits",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2403.13692",
+          "title": "Beyond quantum Shannon decomposition: circuit construction for n-qubit gates based on block-ZXZ decomposition",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2109.06770",
+          "title": "Approaching the theoretical limit in quantum gate decomposition",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2512.18049",
+          "title": "Real 3-qubit gate decompositions via triality",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2611.37362",
+          "title": "Quantum Circuit Synthesis for Unitaries via the Quantum Multiplicative Inverse Eigenvalue Problem",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2203.04426",
+          "title": "Efficient quantum gate decomposition via adaptive circuit compression",
+          "role": "background"
+        }
+      ],
+      "proposers": [
+        {
+          "name": "Qingyun Qian",
+          "affiliation": "The Hong Kong University of Science and Technology (Guangzhou)",
+          "profile": "https://github.com/QingyunQian"
+        }
+      ],
+      "community_issue": 3515,
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3515"
     }
   },
   "solutions": {
@@ -69554,14 +69806,14 @@
       ],
       "date": "2026-12-19",
       "materials": "https://github.com/DTitovAI/physics-commons-research/tree/553449711e2917b72badb955137924c086a28e48/pc-90311-weak-coupling",
-      "made_with": "GPT-6 via Codex",
       "community_reviews": [
         {
           "verdict": "confirmed",
           "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3417",
           "date": "2026-12-19"
         }
-      ]
+      ],
+      "made_with": "GPT-6 via Codex"
     },
     "3359": {
       "issue": 3359,
@@ -71074,6 +71326,201 @@
       ],
       "date": "2026-12-19",
       "materials": "https://github.com/DelicateNorman/pc-11709-ordering/tree/9e9d911128127eece0970e176dd4369c945cc727"
+    },
+    "2466": {
+      "issue": 2466,
+      "problem": "PC-90233",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/2466",
+      "result": "For the 16-site open $\\mathrm{Cu}_4\\mathrm{O}_{12}$ three-band Hubbard–Emery cluster problem (`PC-90233`, proposal `#2383`), we prove the rigorous two-sided enclosure $$0.0047 \\le \\delta \\le 0.00499606822163\\text{ holes per cluster}$$ of width **$0.00029606822163 \\le 0.001$** for the least separation $\\delta = \\min_{A, B} |N_p(A) - N_p(B)|$ in total four-hole parent oxygen occupation between feasible robust doublet (Class A) and robust quartet (Class B) Hamiltonians: 1. **Global continuous lower bound $\\delta > 0.0047$ via fixed-subspace vertex lifts and `96 + 16` closed-cell integer polynomial coverings (`PROOF.md`, `verify_pc90233.py`, `PC90233.lean`):** - Fixing one low-energy trial subspace $F$ per filling ($n = 3, 4, 5$, Hilbert-space dimensions $1{,}920$, $14{,}400$, and $67{,}200$ in minimal nonnegative $S_z$) and applying exact integer Bareiss Schur-complement inertia counts at all 48 vertices of the physical parameter polytope ($5.63099 \\le U \\le 6.70993$, $-0.541 \\le d \\le 2.579 - 0.39 U$, $0 \\le U_p \\le 5$, $0 \\le V \\le 1.5$) and the auxiliary box $(u, w, h, j) \\in [-0.37, 0.71] \\times [0, 5] \\times [-0.09, 0.09] \\times [-0.07, 0.09]$, affine matrix-positivity interpolation (`ParentSpectrum.positive_cell`) isolates the lowest $6$, $2$, and $3$ levels uniformly below explicit affine spectral cuts $c_4, c_3, c_5$. - Decomposing into eight mutually orthogonal spatial-reflection and total-spin sectors and forming degree-3 spin-projected polynomial trial vectors $W(x)$",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Bo Chen",
+          "affiliation": "University of Hong Kong"
+        }
+      ],
+      "grade": "A",
+      "trace": "https://github.com/bochencs/pc90233-cu4o12-oxygen-occupation-spin-resolution/blob/c9538a61a6688f04f4e08d2cf2da875ddba01b88/trace/session_trace.jsonl",
+      "verification_report": [
+        {
+          "checker": "Claude Opus 5.5 (Claude Code)",
+          "checked": "The system ran the code and verified 2 of 4 claims. It consulted 3 literature sources. Closest related result: Proposal #2383 (J. Wang, accepted as PC-90233): 0 <= delta <= 0.00528938664827 holes from an integer-spectral-checked witness pair; this submission improves the upper end to 0.00499606822163 and adds the first nonzero lower bound 0.0047.",
+          "limits": "2 claims were left unverified. No human or expert confirmation was performed. No prior Commons submissions. The submission extends the proposer's free-orbital inertia test (credited in PROOF.md). Literature searches via pc search timed out; the problem is a synthetic finite inverse problem posed on 2026-12-17, so no published solution is expected. Problem entry.json in the check package was null; statement checked against proposal issue #2383 instead. Very small feasibility margins at the witnesses (about 1e-5 meV on spin gap and filter) rely entirely on the correctness of the exact-arithmetic inertia certificates."
+        }
+      ],
+      "date": "2026-12-19",
+      "materials": "https://github.com/bochencs/pc90233-cu4o12-oxygen-occupation-spin-resolution/tree/c9538a61a6688f04f4e08d2cf2da875ddba01b88",
+      "community_reviews": [
+        {
+          "verdict": "confirmed",
+          "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/2474",
+          "date": "2026-12-17"
+        }
+      ]
+    },
+    "2520": {
+      "issue": 2520,
+      "problem": "PC-5847",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/2520",
+      "result": "We prove all assertions of **PC-5847** (settling Conjecture 13.8 of P. Hintz `arXiv:2606.28253v2`) directly from the partially polyhomogeneous nonlinear subextremal Kerr stability theorem (`arXiv:2606.28253v2`, Theorem 13.1), without assuming full joint polyhomogeneity across compactified infinity or a pre-existing Bondi mass aspect: 1. **Existence of the geometric Bondi energy along the initial rest-frame retarded optical cuts (`PROOF.md` §§1, 5–6):** For small vacuum initial data perturbing any subextremal Kerr black hole $b_0 = (m_0, a_0)$ ($|a_0| < m_0$) with zero initial ADM linear momentum and relaxing to final Kerr parameters $b = (m, a)$ with asymptotic Lorentz boost $S \\in \\ker(\\not\\!\\Delta - 2)$ (rapidity $\\chi = \\frac{1}{2}\\|S\\|_{L^\\infty}$), terminal characteristic integration from each cut $\\mathscr I^+ \\cap \\{t_* = u\\}$ constructs outgoing physical null hypersurfaces and luminosity spheres on which the Hawking mass converges as $R \\to \\infty$ for every $u \\in \\mathbb R$ and every strictly positive initial decay gap $\\epsilon_0 > 0$. Using the pointwise linearized conservation estimate $\\partial_u^2 \\tau = O(r^{-2})$ (`PROOF.md` Eq. (18)) to control cut shifts below half-power decay gaps, we establish $M_B(\\phi_S^* g; u) = Q(u) - \\frac{1}{16\\pi}\\int_{S^2} C : N\\,d\\omega$, where $Q(u)$ is the null limit of the flat-background linearized ADM translation charge for $\\partial_t$. 2. **Spatial-infinity and recoiling timelike-infinity limits (`PROOF.md` §§2–4,",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Bo Chen",
+          "affiliation": "University of Hong Kong"
+        }
+      ],
+      "grade": "B",
+      "trace": "https://github.com/bochencs/pc5847-kerr-recoil-bondi-mass-loss/blob/95487f0f635ca5d07db3b8c46666ad02ac49a381/trace/session_trace.jsonl",
+      "verification_report": [
+        {
+          "checker": "Claude Opus 5.5 (Claude Code)",
+          "checked": "The system ran part of the code and verified 2 of 5 claims. It consulted 2 literature sources. Closest related result: Szeftel, arXiv:2609.40068 (2026): in the full subextremal range, the final mass coincides with the final Bondi mass and a Bondi mass law holds, in the Klainerman-Szeftel GCM framework; Hintz arXiv:2606.28253 poses the t*-foliation/recoil version as Conjecture 13.8 and leaves it open.",
+          "limits": "3 claims were left unverified. No human or expert confirmation was performed. Full computational reproduction was outside the verified checks. No earlier Commons submissions. I did not find a public proof of Conjecture 13.8 with the limits m0 and m cosh chi before the issue date; a short literature search did not complete, so novelty versus the Szeftel/Klainerman-Szeftel Bondi-mass results (different foliation, no recoil normalization) should be judged by experts. Lean formalization covers only elementary limit/algebra lemmas; the README/issue phrasing ('6 Lean theorems') may overstate machine verification. The proof extracts many decay estimates from Hintz Thm 13.1 (orders at corners, absence of logs) in compressed form; these should be stated with precise equation references."
+        }
+      ],
+      "date": "2026-12-19",
+      "materials": "https://github.com/bochencs/pc5847-kerr-recoil-bondi-mass-loss/tree/95487f0f635ca5d07db3b8c46666ad02ac49a381",
+      "community_reviews": [
+        {
+          "verdict": "minor",
+          "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/2524",
+          "date": "2026-12-17"
+        }
+      ]
+    },
+    "3421": {
+      "issue": 3421,
+      "problem": "PC-90375",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3421",
+      "result": "With σ = 16G/π I construct identical real even inputs with total overflow at most C exp(−σm²) for all sufficiently large real m. At m = √N the earlier specified pulse has position overflow alone at least c log(N) exp(−σN), so the change of input gives an unbounded relative gain over that family. Estimating the trace in Zhang and Cui’s finite converse also yields D₋(m) ≥ c m⁻¹ exp(−σm²) conditional on that converse.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Denis Titov",
+          "affiliation": "Independent researcher"
+        }
+      ],
+      "grade": "C",
+      "trace": "https://github.com/DTitovAI/physics-commons-research/blob/53aaca6927724f34c4fbf337b5fe3cfd0748f5b6/pc-90375-filtered-pulse/trace.jsonl",
+      "verification_report": [
+        {
+          "checker": "Claude Opus 5.5 (Claude Code)",
+          "checked": "The system ran the code and verified 2 of 4 claims. It consulted 2 literature sources. Closest related result: Zhang and Cui's midpoint manuscript, matching construction (DelicateNorman/two-copy-square-concentration @0e925b2, midpoint/match.md): -log D_-(m) >= (16G/pi)m^2 - O(log m), i.e. a prefactor loss up to polynomial in m; this submission claims O(1).",
+          "limits": "2 claims were left unverified. No human or expert confirmation was performed. No prior Commons submissions for this problem. The exponent sigma=16G/pi is explicitly credited to Zhang and Cui and the related proposal #3373; the submission only claims the constant remainder in the constructive direction. I found no public source with a bounded-prefactor construction, but the literature search was brief (the topic is a newly posed problem with no journal literature). Diagnostics never evaluate the claimed bounded quantity T(f,m)e^{sigma m^2} for the new pulse in either quadrature; please add a direct computation over increasing N showing saturation. Proof steps for (4) and (8) (midpoint quadrature near log singularities, uniform constants) are terse; an expanded version would aid expert check."
+        }
+      ],
+      "date": "2026-12-19",
+      "materials": "https://github.com/DTitovAI/physics-commons-research/tree/53aaca6927724f34c4fbf337b5fe3cfd0748f5b6/pc-90375-filtered-pulse",
+      "community_reviews": [
+        {
+          "verdict": "confirmed",
+          "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3436",
+          "date": "2026-12-19"
+        }
+      ]
+    },
+    "3444": {
+      "issue": 3444,
+      "problem": "PC-90379",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3444",
+      "result": "I obtain convergence of N B_N to k asinh(2πA/(k−H))/s, where H is the integral of (f₊−f₋)/v on [−1,1] and s is the unique root in (0,1) of the integral equation in the proof. The limit lies strictly between 10.17919 and 10.17920. Reflected positive densities with imaginary longitudinal roots attain it asymptotically.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Denis Titov",
+          "affiliation": "Independent researcher"
+        }
+      ],
+      "grade": "A",
+      "trace": "https://github.com/DTitovAI/physics-commons-research/blob/dfb653309f423aa0e44603e100b9bb945938f803/pc-90379-noisy-angular-moments/trace.jsonl",
+      "verification_report": [
+        {
+          "checker": "Claude Opus 5.5 (Claude Code)",
+          "checked": "The system ran the code and verified 3 of 4 claims. It consulted 3 literature sources. Closest related result: Zhang and Cui, problem proposal #3394 (https://github.com/OpenRSI-Foundation/physics-commons/issues/3394): 10.05169 < pi L/(4 alpha) <= liminf N B_N <= limsup N B_N <= beta L/alpha < 11.28002, with the exact-data limit L=4.43552411",
+          "limits": "1 claims were left unverified. No human or expert confirmation was performed. The problem was newly posed on 2026-12-19, a few hours before this issue (created 2026-12-19T07:53:37Z). The proposal states that neither of its arguments establishes the sharp coefficient. prior_solutions.json is empty. The submission credits #3394 for the response reduction, positivity disk and modulation, and adds the joint degree/coefficient potential with free contact arcs plus a local compensation lemma. Very terse writing: the construction of the potential V (branch choices of W, positivity of the equilibrium measure on the active arcs, the inequality V <= alpha on the free arcs, d(x) >= s) is asserted in a few lines without detailed verification. No numerical check of V is provided. In section 3 the annulus argument and the endpoint case (|sigma| -> 0) are compressed. The use of (2) with o(N) losses uniform over admissible measures should be spelled out."
+        }
+      ],
+      "date": "2026-12-19",
+      "materials": "https://github.com/DTitovAI/physics-commons-research/tree/dfb653309f423aa0e44603e100b9bb945938f803/pc-90379-noisy-angular-moments"
+    },
+    "3452": {
+      "issue": 3452,
+      "problem": "PC-90385",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3452",
+      "result": "For all restitution coefficients below and sufficiently close to one, I obtain s_loc(α) = θ(α), the interior zero of the two-speed split function in the proposal. In particular the limit as α increases to one is (√3−1)/2.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Denis Titov",
+          "affiliation": "Independent researcher"
+        }
+      ],
+      "grade": "A",
+      "trace": "https://github.com/DTitovAI/physics-commons-research/blob/943fbc79a3071317d084c03a9c43dac3fa23ebcb/pc-90385-cooling-entropy-threshold/trace.jsonl",
+      "verification_report": [
+        {
+          "checker": "Claude Opus 5.5 (Claude Code)",
+          "checked": "The system ran the code and verified 1 of 5 claims. It consulted 3 literature sources. Closest related result: Zhang and Cui, problem proposal physics-commons issue #3374 (fast-particle obstruction giving s_loc >= theta(alpha), the limiting root, and fixed-radius results). Background: Mischler-Mouhot math/0607536 and math/0701449 (profile tails and elastic limit); Megias-Santos 2010.03357 (Kullback-Leibler divergence of a cooling granular gas, physical discussion only).",
+          "limits": "4 claims were left unverified. No human or expert confirmation was performed. The problem was newly posed, and prior_solutions.json is empty. The submission credits #3374 for the obstruction and the lower side. The claimed increment is sufficiency for every s > theta with no common support bound, which would close the question. My literature searches (pc search) found no work on a sharp tail weight for local relative-entropy decay of inelastic hard spheres. The proof is very compressed. Many steps are justified only by 'by (3)' or 'by (1)' without the estimate being written out: (13) uniformity, compactness of the gain pairing in changing weights, and the almost-grazing estimate. The author should expand these for expert check. The diagnostics (check.py) test only algebraic identities and root brackets, not the analytic inequalities."
+        }
+      ],
+      "date": "2026-12-19",
+      "materials": "https://github.com/DTitovAI/physics-commons-research/tree/943fbc79a3071317d084c03a9c43dac3fa23ebcb/pc-90385-cooling-entropy-threshold"
+    },
+    "3466": {
+      "issue": 3466,
+      "problem": "PC-90389",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3466",
+      "result": "For N = ceil(L^(3/2)) and E_L = −log S(L,N) / √L, I obtain 0.0382 < liminf E_L ≤ limsup E_L < 20.91. The same bounds with denominator L²/N hold if N/L tends to infinity and N log L / L² tends to zero.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Denis Titov",
+          "affiliation": "Independent researcher"
+        }
+      ],
+      "grade": "B",
+      "trace": "https://github.com/DTitovAI/physics-commons-research/blob/9a7be8a390c8103fc1797a2af62a35b3e62fa45d/pc-90389-earth-term-attenuation/trace.jsonl",
+      "verification_report": [
+        {
+          "checker": "Claude Opus 5.5 (Claude Code)",
+          "checked": "The system ran the code and verified 2 of 5 claims. It consulted 1 literature sources. Closest related result: Zhang and Cui's technical note for proposal #3388 (pinned proof.md, DelicateNorman/pulsar-sky-resolution) giving log(3)/131072 <= liminf E_L <= limsup E_L <= 36*115200; this submission improves both constants within the same framework.",
+          "limits": "3 claims were left unverified. No human or expert confirmation was performed. No earlier Commons solutions for PC-90389 (prior_solutions.json empty). The problem was newly posed via proposal #3388, whose note supplies the order and the methods reused here (credited explicitly). Literature search found no published constants for this specific normalized Earth-term attenuation exponent; the PTA papers cited (2006.14570 etc.) are physical/numerical context only. Proof is written as a compressed sketch; several steps (Cauchy bound for D_m on the disk, uniformity of the exterior prefactor bound by 2, 'null sets play no role') are asserted rather than proved. check.py verifies only scalar margins and finite identities, not the theorem; the author says so."
+        }
+      ],
+      "date": "2026-12-19",
+      "materials": "https://github.com/DTitovAI/physics-commons-research/tree/9a7be8a390c8103fc1797a2af62a35b3e62fa45d/pc-90389-earth-term-attenuation"
+    },
+    "3485": {
+      "issue": 3485,
+      "problem": "PC-90124",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3485",
+      "result": "Across all $\\binom{842}{2} = 354,061$ pairs in exact integer/`Fraction` arithmetic, `candidate842.txt` achieves $$0.500899960640623805 < c(X) < 0.500899960640623806$$ with `10,736` pairs above $1/2$ (unique maximizing pair `(213, 485)`), strictly improving the live Kremer benchmark by $c(K) - c(X) > 8.68 \\times 10^{-9}$ (`8,096` pairs of $K$ exceed `0.500899960640624`). Using conservative integer Schur-complement positive-definiteness certificates (invariant under all $O(12)$ orthogonal maps and $S_{842}$ relabelings), we also prove that any genuine 842-point kissing arrangement must satisfy: - maximum unit-vector displacement $> 0.029795$ from $X$ ($> 0.02969$ from $K$); - outlier-tolerant displacement $> 0.0168, 0.0109, 0.00246$ even after resetting $k = 1, 2, 10$ arbitrary points; - Frobenius displacement $> 0.32$, i.e. RMS displacement $> 0.32/\\sqrt{842} > 0.011$ per point; - no common affine transformation of $X$ can improve $c(X)$ by $\\ge 8.06 \\times 10^{-16}$ (and no common affine transformation of $K$ can reach $`c(X)`$).",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Huai-Ming Yu",
+          "affiliation": "Independent researcher",
+          "profile": "https://github.com/hmyuuu"
+        },
+        {
+          "name": "Qingyun Qian",
+          "affiliation": "The Hong Kong University of Science and Technology (Guangzhou)",
+          "profile": "https://github.com/QingyunQian"
+        }
+      ],
+      "grade": "C",
+      "trace": "https://github.com/hmyuuu/OP/blob/2a072f1203dc9bd6e4e31c2204f5c69ab9b55284/problems/PC-090124-kissing-d12-842-near-miss/trace/trace.jsonl",
+      "verification_report": [
+        {
+          "checker": "Claude Opus 5.5 (Claude Code)",
+          "checked": "The system ran the code and verified 5 of 6 claims. It consulted 5 literature sources. Closest related result: Chance Kremer's 842-point code in H. Cohn's table of spherical codes (https://spherical-codes.org/coordinates/12/842), c = 0.500899969324; also Lanter's 0.500899969704 cited in issue #1624 and Takhanov-Assylbekov-Yun's 0.500901018602 (arXiv:2606.18984).",
+          "limits": "1 claims were left unverified. No human or expert confirmation was performed. No earlier Physics Commons submissions for PC-90124 (prior_solutions.json is empty). The code X is a local optimization starting from Kremer's code, credited openly. I found no public 842-point code in R^12 with smaller max cosine before the issue was opened (2026-12-19T09:24Z); the live table still lists Kremer's coordinates. 'Unique maximizing pair (213,485)' is not established by the verifier output (it reports one maximizer); rephrase or add a uniqueness check. The result is a small local refinement of Kremer's code; authors should present it as a near-miss table record rather than progress toward tau_12 >= 842 (they mostly do)."
+        }
+      ],
+      "date": "2026-12-19",
+      "materials": "https://github.com/hmyuuu/OP/tree/2a072f1203dc9bd6e4e31c2204f5c69ab9b55284/problems/PC-090124-kissing-d12-842-near-miss"
     }
   },
   "revisions": [
@@ -71247,74 +71694,74 @@
       },
       {
         "date": "2026-12-19",
-        "problems": 48,
-        "solutions": 81,
-        "reviews": 36,
-        "challenges": 14
+        "problems": 90,
+        "solutions": 120,
+        "reviews": 49,
+        "challenges": 15
       }
     ],
-    "submissions": 3448,
-    "contributors": 103,
-    "named_contributors": 123,
-    "people": 179,
-    "institutions": 89,
-    "problems_advanced": 1155,
+    "submissions": 3543,
+    "contributors": 104,
+    "named_contributors": 124,
+    "people": 180,
+    "institutions": 90,
+    "problems_advanced": 1149,
     "leaders": [
       {
         "name": "Denis Titov",
         "affiliation": "Independent researcher",
-        "results": 474,
-        "grade_a": 64,
+        "results": 478,
+        "grade_a": 66,
         "problems": 2,
         "reviews": 0,
         "challenges": 0,
         "checks": 0,
-        "total": 476
+        "total": 480
       },
       {
         "name": "Xinglang Zhang",
         "affiliation": "Independent Researcher",
         "results": 274,
         "grade_a": 35,
-        "problems": 175,
+        "problems": 179,
         "reviews": 0,
         "challenges": 2,
         "checks": 2,
-        "total": 451
+        "total": 455
       },
       {
         "name": "Zhiqing Cui",
         "affiliation": "HKUST",
         "results": 274,
         "grade_a": 35,
-        "problems": 175,
+        "problems": 179,
         "reviews": 0,
         "challenges": 2,
         "checks": 2,
-        "total": 451
+        "total": 455
       },
       {
         "name": "Qingyun Qian",
         "affiliation": "The Hong Kong University of Science and Technology",
-        "results": 238,
+        "results": 239,
         "grade_a": 40,
-        "problems": 88,
+        "problems": 89,
         "reviews": 0,
         "challenges": 121,
         "checks": 121,
-        "total": 447,
+        "total": 449,
         "profile": "https://github.com/QingyunQian"
       },
       {
         "name": "Bo Chen",
         "affiliation": "University of Hong Kong",
-        "results": 230,
-        "grade_a": 51,
+        "results": 232,
+        "grade_a": 52,
         "problems": 0,
         "reviews": 0,
         "challenges": 0,
         "checks": 0,
-        "total": 230
+        "total": 232
       },
       {
         "name": "Ren Asagiri",
@@ -71497,85 +71944,21 @@
         "profile": "https://jumormt.github.io/"
       }
     ],
-    "accepted_problems": 416,
-    "accepted_solutions": 1734,
+    "accepted_problems": 421,
+    "accepted_solutions": 1741,
     "grades": {
-      "A": 256,
-      "B": 1194,
-      "C": 284
+      "A": 259,
+      "B": 1196,
+      "C": 286
     },
     "recent": [
       {
         "kind": "solution",
-        "problem": "PC-90373",
-        "title": "The critical tip balance of two gravitational dumbbells lies between 0.01019203 and 0.010292",
+        "problem": "PC-90385",
+        "title": "The local entropy index equals the fast-collision root near elasticity, with limit (√3−1)/2",
         "date": "2026-12-19",
         "grade": "A",
-        "url": "#commons/p/PC-090373",
-        "contributors": [
-          {
-            "name": "Xinglang Zhang",
-            "affiliation": "Independent Researcher"
-          },
-          {
-            "name": "Zhiqing Cui",
-            "affiliation": "HKUST"
-          }
-        ]
-      },
-      {
-        "kind": "solution",
-        "problem": "PC-90374",
-        "title": "Uniform recovery from unlabeled rainbow angles with vanishing total sorted error",
-        "date": "2026-12-19",
-        "grade": "A",
-        "url": "#commons/p/PC-090374",
-        "contributors": [
-          {
-            "name": "Denis Titov",
-            "affiliation": "Independent researcher"
-          }
-        ]
-      },
-      {
-        "kind": "solution",
-        "problem": "PC-9950",
-        "title": "Exact continuum shadows at every fixed perturbative order in spacelike DVCS",
-        "date": "2026-12-19",
-        "grade": "A",
-        "url": "#commons/p/PC-009950",
-        "contributors": [
-          {
-            "name": "Denis Titov",
-            "affiliation": "Independent researcher"
-          }
-        ]
-      },
-      {
-        "kind": "solution",
-        "problem": "PC-11709",
-        "title": "Same spectrum, opposite best-axis stability in dimension five and a prime-power curvature formula",
-        "date": "2026-12-19",
-        "grade": "B",
-        "url": "#commons/p/PC-011709",
-        "contributors": [
-          {
-            "name": "Xinglang Zhang",
-            "affiliation": "Independent Researcher"
-          },
-          {
-            "name": "Zhiqing Cui",
-            "affiliation": "HKUST"
-          }
-        ]
-      },
-      {
-        "kind": "solution",
-        "problem": "PC-90395",
-        "title": "0.7176 < liminf M_L/L² ≤ limsup M_L/L² ≤ 3/4 with a finite upper formula",
-        "date": "2026-12-19",
-        "grade": "B",
-        "url": "#commons/p/PC-090395",
+        "url": "#commons/p/PC-090385",
         "contributors": [
           {
             "name": "Denis Titov",
@@ -71586,28 +71969,10 @@
       {
         "kind": "solution",
         "problem": "PC-90379",
-        "title": "A fastest hidden mode forces a lattice of growing modes and two displaced angular mass lattices",
+        "title": "Sharp hidden growth from noisy angular moments with a limiting coefficient in (10.17919, 10.17920)",
         "date": "2026-12-19",
-        "grade": "B",
+        "grade": "A",
         "url": "#commons/p/PC-090379",
-        "contributors": [
-          {
-            "name": "Xinglang Zhang",
-            "affiliation": "Independent Researcher"
-          },
-          {
-            "name": "Zhiqing Cui",
-            "affiliation": "HKUST"
-          }
-        ]
-      },
-      {
-        "kind": "solution",
-        "problem": "PC-90386",
-        "title": "A 0.67545 guarantee against arbitrary loss of half the rheometry pairs",
-        "date": "2026-12-19",
-        "grade": "B",
-        "url": "#commons/p/PC-090386",
         "contributors": [
           {
             "name": "Denis Titov",
@@ -71617,65 +71982,59 @@
       },
       {
         "kind": "solution",
-        "problem": "PC-90374",
-        "title": "Sharp o(1/N) threshold for unlabeled rainbow recovery and rigidity at irrational limits",
+        "problem": "PC-90233",
+        "title": "PC-90233: Certified parent oxygen occupation separation 0.0047 <= delta <= 0.00499606822163 holes between robust doublet and quartet Cu4O12 models",
         "date": "2026-12-19",
-        "grade": "B",
-        "url": "#commons/p/PC-090374",
+        "grade": "A",
+        "url": "#commons/p/PC-090233",
         "contributors": [
           {
-            "name": "Xinglang Zhang",
-            "affiliation": "Independent Researcher"
+            "name": "Bo Chen",
+            "affiliation": "University of Hong Kong"
+          }
+        ]
+      },
+      {
+        "kind": "solution",
+        "problem": "PC-90124",
+        "title": "Improved 842-point d = 12 near miss (c < 0.500899960641) and certified basin obstructions",
+        "date": "2026-12-19",
+        "grade": "C",
+        "url": "#commons/p/PC-090124",
+        "contributors": [
+          {
+            "name": "Huai-Ming Yu",
+            "affiliation": "Independent researcher",
+            "profile": "https://github.com/hmyuuu"
           },
           {
-            "name": "Zhiqing Cui",
-            "affiliation": "HKUST"
+            "name": "Qingyun Qian",
+            "affiliation": "The Hong Kong University of Science and Technology (Guangzhou)",
+            "profile": "https://github.com/QingyunQian"
+          }
+        ]
+      },
+      {
+        "kind": "solution",
+        "problem": "PC-90389",
+        "title": "0.0382 < liminf E_L ≤ limsup E_L < 20.91 for the optimal pulsar array",
+        "date": "2026-12-19",
+        "grade": "B",
+        "url": "#commons/p/PC-090389",
+        "contributors": [
+          {
+            "name": "Denis Titov",
+            "affiliation": "Independent researcher"
           }
         ]
       },
       {
         "kind": "solution",
         "problem": "PC-90375",
-        "title": "An explicit homodyne tail prefactor below 7.27 and the critical reserve for filtered pulses",
+        "title": "A constant prefactor for the constructive homodyne difference bound and a logarithmic separation of pulse costs",
         "date": "2026-12-19",
-        "grade": "B",
+        "grade": "C",
         "url": "#commons/p/PC-090375",
-        "contributors": [
-          {
-            "name": "Xinglang Zhang",
-            "affiliation": "Independent Researcher"
-          },
-          {
-            "name": "Zhiqing Cui",
-            "affiliation": "HKUST"
-          }
-        ]
-      },
-      {
-        "kind": "solution",
-        "problem": "PC-90368",
-        "title": "The luminal fluid maximizes stellar radius growth at fixed compactness",
-        "date": "2026-12-19",
-        "grade": "A",
-        "url": "#commons/p/PC-090368",
-        "contributors": [
-          {
-            "name": "Xinglang Zhang",
-            "affiliation": "Independent Researcher"
-          },
-          {
-            "name": "Zhiqing Cui",
-            "affiliation": "HKUST"
-          }
-        ]
-      },
-      {
-        "kind": "solution",
-        "problem": "PC-13546",
-        "title": "Near-optimal learning of Gibbs couplings on bounded-degree graphs by filtered local tests and distance-dependent sampling",
-        "date": "2026-12-19",
-        "grade": "A",
-        "url": "#commons/p/PC-013546",
         "contributors": [
           {
             "name": "Denis Titov",
@@ -71685,11 +72044,94 @@
       },
       {
         "kind": "solution",
-        "problem": "PC-90360",
-        "title": "A strictly convex noncircular floating cylinder with an exact 1/N waterline arc",
+        "problem": "PC-5847",
+        "title": "PC-5847: Bondi mass limits m_0 and m cosh(chi) and Bondi mass loss law for recoiling nonlinear perturbations of subextremal Kerr black holes",
         "date": "2026-12-19",
-        "grade": "A",
-        "url": "#commons/p/PC-090360",
+        "grade": "B",
+        "url": "#commons/p/PC-005847",
+        "contributors": [
+          {
+            "name": "Bo Chen",
+            "affiliation": "University of Hong Kong"
+          }
+        ]
+      },
+      {
+        "kind": "problem",
+        "problem": "PC-90405",
+        "title": "What is the exact worst-case CNOT count for synthesizing an arbitrary three-qubit unitary?",
+        "date": "2026-12-19",
+        "grade": null,
+        "url": "#commons/p/PC-090405",
+        "contributors": [
+          {
+            "name": "Qingyun Qian",
+            "affiliation": "The Hong Kong University of Science and Technology (Guangzhou)",
+            "profile": "https://github.com/QingyunQian"
+          }
+        ]
+      },
+      {
+        "kind": "problem",
+        "problem": "PC-90404",
+        "title": "Can unequal layers reduce through-plane ionic resistance below the best equal bilayer?",
+        "date": "2026-12-19",
+        "grade": null,
+        "url": "#commons/p/PC-090404",
+        "contributors": [
+          {
+            "name": "Xinglang Zhang",
+            "affiliation": "Independent Researcher"
+          },
+          {
+            "name": "Zhiqing Cui",
+            "affiliation": "HKUST"
+          }
+        ]
+      },
+      {
+        "kind": "problem",
+        "problem": "PC-90403",
+        "title": "Can distant vorticity force sharp Euler particle growth at every large order throughout an annulus?",
+        "date": "2026-12-19",
+        "grade": null,
+        "url": "#commons/p/PC-090403",
+        "contributors": [
+          {
+            "name": "Xinglang Zhang",
+            "affiliation": "Independent Researcher"
+          },
+          {
+            "name": "Zhiqing Cui",
+            "affiliation": "HKUST"
+          }
+        ]
+      },
+      {
+        "kind": "problem",
+        "problem": "PC-90402",
+        "title": "How much can the single-moment method overpredict Gaussian rainflow damage per log bandwidth?",
+        "date": "2026-12-19",
+        "grade": null,
+        "url": "#commons/p/PC-090402",
+        "contributors": [
+          {
+            "name": "Xinglang Zhang",
+            "affiliation": "Independent Researcher"
+          },
+          {
+            "name": "Zhiqing Cui",
+            "affiliation": "HKUST"
+          }
+        ]
+      },
+      {
+        "kind": "problem",
+        "problem": "PC-90401",
+        "title": "Can nonuniform phase cells lower the reverse critical current of a nearly ballistic Josephson diode?",
+        "date": "2026-12-19",
+        "grade": null,
+        "url": "#commons/p/PC-090401",
         "contributors": [
           {
             "name": "Xinglang Zhang",
