@@ -398,7 +398,9 @@ class Renderer:
         settled = ((f'<section><h2 class="dh2">Already settled</h2><ul data-verbatim>' + "".join(f"<li>{esc(s.get('text'))}{link(s)}</li>" for s in p["settled"])
                     + "</ul></section>") if p.get("settled") else "")
         if comm:
-            settled += ('<section><h2 class="dh2">Accepted community results</h2><ul>' + "".join(
+            # 12-19 (#3522): open-ended landmark entries list attached results as related, not as progress
+            head = "Related community results" if p.get("id") in {"PC-000002","PC-000004","PC-000005","PC-000100","PC-000107","PC-000109","PC-000112","PC-000308","PC-000435","PC-000911"} else "Accepted community results"
+            settled += (f'<section><h2 class="dh2">{head}</h2><ul>' + "".join(
                 f'<li><span data-verbatim>{esc(brief(s.get("result")))}</span> <a class="small" href="{esc(s.get("url"))}">Submission #{esc(s["issue"])}</a>'
                 + opt(s.get("grade"), " " + span("small muted", "Grade " + esc(s.get("grade")))) + "</li>" for s in comm) + "</ul></section>")
         opn = (f'<section><h2 class="dh2">Still open</h2><p data-verbatim>{esc(p["still_open"])}{link(p.get("still_open_source"))}</p></section>'
