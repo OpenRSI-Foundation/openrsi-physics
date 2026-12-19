@@ -20762,6 +20762,196 @@
       ],
       "community_issue": 3198,
       "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3198"
+    },
+    "1919": {
+      "id": "PC-090348",
+      "no": 90348,
+      "title": "[Newly posed problem] Paper Airplane Challenge",
+      "summary": "Remember folding a paper airplane as a kid and racing your friends to see whose plane would fly the farthest? Maybe you sharpened the nose, bent the wings up a little, or changed the way you threw it. Here you can try all three,",
+      "statement": "Remember folding a paper airplane as a kid and racing your friends to see whose plane would fly the farthest? Maybe you sharpened the nose, bent the wings up a little, or changed the way you threw it. Here you can try all three, starting with one sheet of A4 paper. Choose both the folds and the throw. The objective is to maximize the mean horizontal displacement over ten reproducible ranking releases in the fixed, rigid-aircraft simulation supplied with this problem (evaluator v1.0). All distances are simulation scores until designs have been thrown and measured. A solution must show how to make the aircraft and reproduce the flights.\n\nStart with a single 210 × 297 mm sheet of paper with an areal mass of 80 g/m² and thickness of 110 μm. The uncut sheet weighs 4.9896 g. You may fold it along straight creases and trim it with scissors. Each cut passes through all layers along a plane and discards one side. Keep a single connected piece of the original paper. No glue, tape, ballast or reattachment is allowed. A folded layer contributes to the mass and inertia even when it is hidden inside the nose.\n\nRelease the centre of mass 1.5 m above level ground with zero initial spin. Choose a speed greater than zero and at most 40 m/s. This is the chosen benchmark ceiling, not a claim that every person can throw at that speed. Choose a velocity elevation between −90° and +90° and independently choose the aircraft's orientation. For example, you can throw upwards at 15° with the nose pointing 20° above horizontal. The air is still at 25°C and 101,325 Pa. The aircraft has no propulsion.\n\nUse a fixed horizontal x axis and a vertical z axis pointing upwards, with y pointing left. For elevation θ and speed v the initial velocity is (v cos θ, 0, v sin θ). Choose one nominal throw. The verifier applies reproducible sets of Gaussian errors. Roll and nose pitch each have a standard deviation of 3°. Velocity elevation has a standard deviation of 1°. Speed is unchanged. Only out-of-range elevations are redrawn. The exact draws and rotation order are defined in [protocol.py](https://github.com/yuema137/paper-airplane-challenge/blob/3b1ea312e522d20b06265104881b518edf483f76/kit/protocol.py). These settings define the challenge and are not estimates of individual throwing skill.\n\n**Practice and ranking draws.** The evaluator's five public draws (seed `openphysics-paper-airplane/example-01`) are a practice set for quick checks. The score is the mean over 10 ranking draws from a second fixed public seed, `openphysics-paper-airplane/ranking-v1`, the same for every design. Draw *k* (0 to 9) is the same release protocol with seed `openphysics-paper-airplane/ranking-v1/block-⌊k/5⌋` and index *k* mod 5. The challenge is always open, with no rounds, deadlines or hidden draws. Both seeds are public, and tuning a design to the public draws is part of normal play.\n\n**Each flight has a 100-second simulated time limit.** The run ends at the first confirmed contact of any part of the paper with the ground. If the airplane is still airborne at 100 s, contact cannot be confirmed, or the solver exhausts its budget, the entire attempt is unresolved and receives no score. We never use the distance at timeout or average only the completed throws.\n\nFor horizontal displacements of the centre of mass at first contact, the score in metres is\n\n$$D=\\frac{1}{10}\\sum_{k=0}^{9}\\sqrt{(\\Delta x_k)^2+(\\Delta y_k)^2}.$$\n\nA long looping path that ends near the launch point earns little distance. **Ties:** differences below 0.05 m are ties. Two designs are also tied when the paired difference of their distances over the 10 shared ranking draws has a 95% t-interval that contains zero.\n\n**Model range.** The simulator treats folded paper as thin rigid wings. v1.0 adds blunt-edge pressure drag on exposed edges using the real stack thickness (110 µm per layer), and flat-plate skin friction for flow along the span where two or more layers overlap. Single-sheet regions get no spanwise skin friction, as in v0.1; this is a disclosed omission described in the model notes. Shapes outside the thin-wing model's range are ineligible, as decided by the [shape check](https://github.com/yuema137/paper-airplane-challenge/blob/3b1ea312e522d20b06265104881b518edf483f76/tools/shape_guard.py): hull surface below 207.9 cm², equivalent width below 35 mm or below 0.18 × length, or a round section. This catches thick narrow stacks, compact packets, balls and tubes. A design that the shape check flags does not count as an answer; there is no manual override. Flat sheets, V folds and a sheet folded once lengthwise pass. The evaluator also reports the fraction of flight time with a body angle of attack above 20° or mostly spanwise flow. This diagnostic is advisory only: it never changes eligibility or a score.\n\nCan you find an eligible design and throw whose ranking score exceeds **77.888 m**, the best result of a documented optimization over the V-Wing and Basic Dart families (see Best known result)? Results are compared with the tie rule above, so a new record must beat 77.888 m by more than 0.05 m and the paired interval against that design must exclude zero. A claim of global optimality would also require an upper bound over all admissible designs and releases.\n\nPublish complete illustrated instructions for the exact folds, layers, cuts and dimensions so anyone can try the plane in real life. Credit sources and identify what changed. The folding sequence defines a model. List its adjustable parameters and numbered settings. Each exact setting gets its own design file and score. Whether an answer counts follows only from this statement and the published code: the design file replays and passes fold verification, all ten ranking flights reach confirmed first contact and pass `check_trials.py`, and `tools/shape_guard.py` reports `eligible` for the same design hash. Originality and the quality of the instructions do not affect eligibility.",
+      "best_known": "**77.888 m** (10-draw ranking mean, evaluator v1.0), from a documented optimization by the Physics Commons maintainers on 2026-12-18 ([report, designs and scripts](https://gist.github.com/Schuture/c0d42abecb21d8449e9fd6088159f61f)). Their short search over ordinary V-Wing and Basic Dart folds and throws ran 171 attempts (103 eligible, about 3.4 CPU-hours). The best design is an eligible V-Wing on the prior joint fold vector, thrown at 40 m/s with 25.680° velocity elevation and 31.609° nose-up; it ties their earlier joint V-Wing (77.86 m) under the paired rule. The best eligible Basic Dart reaches 60.489 m (their prior joint dart, eligible under the v1.0.1 shape check); the best from the new search is 54.666 m. All confirmed ranking flights in that search spent no time outside the advisory validity range and never gained mechanical energy. The optimum is unknown.\n\nFor reference, all 15 reference settings across nine designs were rescored with evaluator v1.0. v0.1 scores are not comparable with v1.0 scores. The best reference setting is **V-Wing 35°/35° at 57.07 m** on the 10 ranking draws, tied under the tie rule with V-Wing 25°/25° at 55.78 m (best in v0.1: V-Wing 25°/25° at 58.9993 m on the five practice draws). All examples below use 40 m/s. Distances are simulation scores in metres, rounded for display.\n\n| Aircraft | Throw / nose | v0.1 practice mean | v1.0 practice mean | v1.0 ranking mean (10 draws) |\n|---|---|---:|---:|---:|\n| [V-Wing](https://github.com/yuema137/paper-airplane-challenge/blob/3b1ea312e522d20b06265104881b518edf483f76/docs/inputs/v-35.json) | 35° / 35° | 56.5302 | 61.9954 | 57.0745 |\n| [V-Wing](https://github.com/yuema137/paper-airplane-challenge/blob/3b1ea312e522d20b06265104881b518edf483f76/docs/inputs/v-25.json) | 25° / 25° | 58.9993 | 56.0950 | 55.7841 |\n| [Basic Dart](https://github.com/yuema137/paper-airplane-challenge/blob/3b1ea312e522d20b06265104881b518edf483f76/docs/inputs/basic-30.json) | 30° / 30° | 38.5976 | 35.8313 | 35.5322 |\n| [Rapier +5°](https://github.com/yuema137/paper-airplane-challenge/blob/3b1ea312e522d20b06265104881b518edf483f76/docs/inputs/rapier-5deg.json) | 30° / 30° | 38.6012 | 34.4471 | 33.8065 |\n\nThe individual distances for every draw are in [results.json](https://github.com/yuema137/paper-airplane-challenge/blob/3b1ea312e522d20b06265104881b518edf483f76/docs/results.json).",
+      "field": "fluid_dynamics",
+      "sub": "other",
+      "also": [],
+      "tags": [],
+      "status": "open",
+      "type": "construction",
+      "tier": "open_problem",
+      "evidence": "N",
+      "checked": "2026-12-19",
+      "verification": "expert",
+      "sources": [
+        {
+          "url": "https://gist.github.com/Schuture/c0d42abecb21d8449e9fd6088159f61f",
+          "title": "Physics Commons audit of paper-airplane-challenge v1.0 (6205e80): report, scripts, designs",
+          "role": "background"
+        },
+        {
+          "url": "https://doi.org/10.1038/s41598-023-31395-0",
+          "title": "Robotic automation and unsupervised cluster assisted modeling for solving the forward and reverse design problem of paper airplanes",
+          "role": "background"
+        },
+        {
+          "url": "https://doi.org/10.2514/6.2009-3958",
+          "title": "On the Aerodynamics of Paper Airplanes",
+          "role": "background"
+        },
+        {
+          "url": "https://lactea.ufpr.br/wp-content/uploads/2018/08/On_the_Aerodynamics_of_Paper_Airplanes.pdf",
+          "title": "On the Aerodynamics of Paper Airplanes (full text copy)",
+          "role": "background"
+        }
+      ],
+      "proposers": [
+        {
+          "name": "Yue Ma",
+          "affiliation": "Halıcıoğlu Data Science Institute, University of California San Diego"
+        }
+      ],
+      "community_issue": 1919,
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/1919"
+    },
+    "3221": {
+      "id": "PC-090346",
+      "no": 90346,
+      "title": "[Newly posed problem] Can an arbitrarily weak helical drive extract the full rearrangement energy of an annular plasma?",
+      "summary": "Can a weak, externally imposed electrostatic wave recover the energy predicted by independently sorting a continuum of particle populations when the **same** wave must act on all of them? Consider a dimensionless periodic annulus",
+      "statement": "Can a weak, externally imposed electrostatic wave recover the energy predicted by independently sorting a continuum of particle populations when the **same** wave must act on all of them?\n\nConsider a dimensionless periodic annulus with $1\\le R\\le 2$ and angles $\\theta,z$ of period $2\\pi$. Take the magnetic field $\\mathbf B=\\mathbf e_\\theta$, obtained by multiplying a vacuum seed $\\mathbf e_\\theta/R$ by $R$. Use the ideal guiding-center one-form $p\\,d\\theta-R\\,dz$, $p=R v_\\parallel$, at each conserved magnetic moment $\\mu\\ge0$, with Hamiltonian $p^2/(2R^2)+\\mu+\\Phi$. The potential is prescribed, with no self-consistent field term.\n\n**Drive.** Take any finite $T>0$ and\n\n$$\n \\chi=\\theta+z,\\qquad\n \\Phi(R,\\theta,z,t)=\\operatorname{Re}(A(R,t)e^{i\\chi}),\\qquad\n A\\in C_c^\\infty((1,2)\\times(0,T);\\mathbb C).\n$$\n\nUse both quadratures of this one harmonic. The envelope cannot depend on particle labels. The combination $P=p+R$ is conserved. The reduced cylinder at each $P$ has uniform probability area $dR\\,d\\chi/(2\\pi)$ and equations\n\n$$\n E_P(R)=\\tfrac12(P/R-1)^2,\\qquad\n \\dot R=\\partial_\\chi\\Phi,\\qquad\n \\dot\\chi=-\\partial_R(E_P+\\Phi).\n$$\n\n**Initial population.** Define $x_+=\\max(x,0)$ and\n\n$$\n a(R)=\\left(\\tfrac32-\\tfrac{1}{2R^2}\\right)^{1/3},\\qquad\n G_P(R)=\\frac{3465}{2048}\n \\left(1-\\frac{(P/R-1)^2}{4a(R)^2}\\right)_+^4 .\n$$\n\nThis is the initial density against $dP\\,dR\\,d\\chi/(2\\pi)$, after integrating out $\\mu$ and the uniform ignorable angle. Its support lies within $-3\\le P\\le7$. The dynamics are independent of $\\mu$. The attached note gives an explicit stationary realization with $p_\\parallel=a^3$ and $p_\\perp=2-a^3$.\n\n**Work.** Write $R_T$ for the final radius from $(P,R,\\chi)$ and define\n\n$$\n \\mathcal A[A]=\\int_{-3}^{7}dP\\int_1^2 dR\\int_0^{2\\pi}\n   \\frac{d\\chi}{2\\pi}\\, G_P(R)\\,[E_P(R)-E_P(R_T)] .\n$$\n\nThis measures net particle energy removed by the time the potential is switched off. Let $A_\\epsilon$ be the supremum of $\\mathcal A[A]$ over all $T,A$ above with\n\n$$\n                 \\max_{j,k\\ge0,\\ j+k\\le2}\n                 \\sup_{R,t}|\\partial_R^j\\partial_t^k A|\\le\\epsilon .\n$$\n\nNo fixed duration or common wall collar is imposed. For uniform $R$ on $[1,2]$ denote increasing and decreasing quantiles by $\\uparrow$ and $\\downarrow$. Define\n\n$$\n A_*=\\int_{-3}^7\\left[\\int_1^2 E_P G_P\\,dR-\n        \\int_0^1 E_P^\\uparrow(y)G_P^\\downarrow(y)\\,dy\\right]dP.\n$$\n\n**Question.** Prove or disprove\n\n$$\n                         \\lim_{\\epsilon\\downarrow0} A_\\epsilon=A_* .\n$$\n\nThe time horizon can diverge arbitrarily fast as the envelope bound goes to zero. This is a question about a supremum, not exact attainment by a single finite drive.",
+      "best_known": "Bhattacharjee et al. [1, (3), Appendices D and H] give an anisotropic pressure transformation and prove a kinetic ground-state result for globally constant rescalings. They leave kinetic stability with nonconstant rescaling open. Our annulus uses a nonconstant factor and extra constants of motion. We ask a driven work question, distinct from spontaneous stability in their three-dimensional fields.\n\nGardner-type restacking [3–7] bounds energy by allowed rearrangements. Symplectic constraints [8,9], controllability of other mechanical transport equations [10] and parameter separation on Lie groups [11] motivate the reachability test. We found no answer for this common weak drive in the literature searched through 18 December 2026.\n\n**Supporting results for check.** Our note gives\n\n$$\n       0<\\lim_{\\epsilon\\downarrow0} A_\\epsilon\n       \\le \\sup_{\\epsilon>0} A_\\epsilon = A_*,\n       \\qquad 5.3375\\cdot10^{-5}<A_*<5.3558\\cdot10^{-5}.\n$$\n\nEvery finite drive falls strictly short, because it leaves a wall collar radially unchanged. Only $0<P<1/4$ and $1<P<2$ have a positive sorting gap. The kinetic realization, work and benchmark use the same normalization.",
+      "field": "plasma",
+      "sub": "other",
+      "also": [],
+      "tags": [],
+      "status": "open",
+      "type": "conjecture",
+      "tier": "open_problem",
+      "evidence": "N",
+      "checked": "2026-12-18",
+      "verification": "expert",
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/1706.05219",
+          "title": "Available energy and ground states of collisionless plasmas",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2509.24960",
+          "title": "Orbits and attainable Hamiltonian diffeomorphisms of mechanical Liouville equations",
+          "role": "background"
+        }
+      ],
+      "proposers": [
+        {
+          "name": "Xinglang Zhang",
+          "affiliation": "Independent Researcher"
+        },
+        {
+          "name": "Zhiqing Cui",
+          "affiliation": "HKUST"
+        }
+      ],
+      "community_issue": 3221,
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3221"
+    },
+    "3236": {
+      "id": "PC-090347",
+      "no": 90347,
+      "title": "[Newly posed problem] Where does one t–J hole add a free spin's Curie increment, and where does reversing down-spin hopping stop changing it, on 18- and 20-site tori?",
+      "summary": "**At what exchange does one hole in the t–J model add exactly a free spin's Curie increment, at what exchange does reversing the down-spin hopping stop changing that increment, and how do both move with cluster size?** On exact",
+      "statement": "**At what exchange does one hole in the t–J model add exactly a free spin's Curie increment, at what exchange does reversing the down-spin hopping stop changing that increment, and how do both move with cluster size?** On exact clusters of 8, 10 and 16 sites at $\\beta t=5$ the first exchange falls from 0.74 to 0.45. The second is absent on 8 and 10 sites ($K_N$ has no sign change on the grid 0.05–1.50) but appears between 0.5 and 0.6 on 16. We ask for 18 and 20 sites.\n\n**Clusters.** For $N=18$ take the square lattice $\\mathbb Z^2$ modulo the lattice spanned by $(3,3)$ and $(3,-3)$. For $N=20$ use $(4,2)$ and $(-2,4)$. On both, each site has four distinct nearest neighbours, there are $2N$ nearest-neighbour bonds $\\langle ij\\rangle$ counted once, and the bond graph is bipartite.\n\n**Model.**\n$$H=-t\\sum_{\\langle ij\\rangle,\\sigma}\\eta_\\sigma\\big(\\tilde c^\\dagger_{i\\sigma}\\tilde c_{j\\sigma}+\\text{h.c.}\\big)+J\\sum_{\\langle ij\\rangle}\\Big(\\mathbf S_i\\cdot\\mathbf S_j-\\tfrac14 n_in_j\\Big),\\qquad \\tilde c_{i\\sigma}=c_{i\\sigma}(1-n_{i,-\\sigma}),$$\nwith $t=1$ and $\\beta=5$. The physical model has $\\eta_\\uparrow=\\eta_\\downarrow=1$. The modified model has $\\eta_\\uparrow=1$, $\\eta_\\downarrow=-1$ (the down-spin hopping reversed; everything else unchanged). For $h\\in\\{0,1\\}$ let $\\rho_h=e^{-\\beta H}/Z_h$ on the projected Hilbert space with exactly $N-h$ electrons and every value of $M=S^z_{\\rm tot}$, and $C_h=\\operatorname{Tr}\\rho_hM^2$. Define\n$$\\Delta_N(J)=C_1-C_0,\\qquad \\Delta^{\\rm mod}_N(J)=C_1^{\\rm mod}-C_0,\\qquad K_N(J)=\\Delta_N-\\Delta^{\\rm mod}_N .$$\n$C_0$ is the same in both models, since the half-filled sector has no hopping. A spin ½ added independently to the unchanged parent would give exactly $\\Delta=\\tfrac14$. As $\\beta\\to0$, $\\Delta_N\\to-\\tfrac14$.\n\n**Asked, for $N=18$ and for $N=20$:**\n\n1. $\\Delta_N(J)$ on the grid $J=0.30,0.35,\\dots,1.00$ (15 values), each with a stated absolute error at most $10^{-6}$, and the number of sign changes of $\\Delta_N-\\tfrac14$ on that grid.\n2. An interval $[J_-,J_+]\\subset[0.3,1.0]$ of width at most $10^{-4}$, inside a grid step where the values of item 1 change sign, with $\\Delta_N-\\tfrac14$ of opposite signs at the two ends, each sign exceeding its stated error. If item 1 finds no sign change, say so instead.\n\n**Asked, for $N=18$:**\n\n3. $\\Delta^{\\rm mod}_{18}(J)$ on the same grid, each with a stated absolute error at most $10^{-6}$; the number of sign changes of $K_{18}$ on that grid (zero is a valid answer); and, if there is one, an interval of width at most $10^{-4}$ around the first, as in item 2.\n\nThe code used must reproduce our values of $\\Delta_N$ and $\\Delta^{\\rm mod}_N$ for $N=8,10,16$ at $J=0.4$ and $0.5$ (tables below) to $10^{-9}$.\n\n**Partial credit:** either cluster alone, item 1 alone, or items 1 and 3 for $N=18$ (the $K$ count needs both grids). **Further results:** item 3 for $N=20$; a proof that the zero of $\\Delta_N-\\tfrac14$ in $[0.3,1.0]$ is unique; rigorous enclosures (validated eigenvalues with every rounding error counted); $N=26$ (lattice vectors $(5,1)$, $(-1,5)$) by any method with a stated error.",
+      "best_known": "Double-precision full diagonalization (two independent codes in the materials, cross-checked to $10^{-13}$ for both models in the 4×4 sectors with up to three minority spins). $J^*_N$ is the zero of $\\Delta_N-\\tfrac14$; the signs at $J^*_N\\pm10^{-6}$ ($\\pm10^{-7}$ for $N=16$) are opposite.\n\n| $N$ | lattice vectors | $\\Delta(0.3)$ | $\\Delta(0.4)$ | $\\Delta(0.5)$ | $\\Delta(0.6)$ | $J^*_N$ |\n|---:|---|---:|---:|---:|---:|---:|\n| 8 | (2,2), (2,−2) | 1.244873049 | 0.807511398 | 0.483612120 | 0.319954431 | 0.741372947 |\n| 10 | (3,1), (−1,3) | 0.767631994 | 0.477149917 | 0.320409330 | 0.250300843 | 0.600723014 |\n| 16 | (4,0), (0,4) | 0.393896841 | 0.289184270 | 0.224746806 | 0.192479961 | 0.453512932 |\n\n| $N$ | $\\Delta^{\\rm mod}(0.3)$ | $\\Delta^{\\rm mod}(0.4)$ | $\\Delta^{\\rm mod}(0.5)$ | $\\Delta^{\\rm mod}(0.6)$ | $K_N$ on the grid 0.30–1.00 |\n|---:|---:|---:|---:|---:|---|\n| 8 | 0.172997602 | 0.183375123 | 0.192419469 | 0.203979351 | positive, no sign change (minimum 0.0033) |\n| 10 | 0.178569619 | 0.185621332 | 0.187478081 | 0.192619840 | positive, no sign change (minimum 0.0018) |\n| 16 | 0.196879266 | 0.210660273 | 0.207089030 | 0.198882555 | $K(0.5)=+0.0177$, $K(0.6)=-0.0064$: a zero in $(0.5,0.6)$, not located further |\n\nFor $N=8$ and $10$, on the grid $J=0.05,\\dots,1.50$, $\\Delta_N-\\tfrac14$ changes sign once and then approaches zero from below, and $K_N$ stays positive. For $N=16$ only the listed $J$ and $J^*_{16}$ were computed. At $J=0.4$, Veberič, Prelovšek and Evertz report $\\Delta\\langle S_z^2\\rangle\\sim\\tfrac14$ per hole near $T\\approx J/2$ (that is, $\\beta t\\approx5$) from finite-temperature Lanczos on 20 sites and loop Monte Carlo on 6×6 (Fig. 6). They give no crossing exchange or error at this level, and they do not treat the modified model.",
+      "field": "condensed_matter",
+      "sub": "other",
+      "also": [],
+      "tags": [],
+      "status": "open",
+      "type": "computational_prediction",
+      "tier": "open_problem",
+      "evidence": "N",
+      "checked": "2026-12-19",
+      "verification": "expert",
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/cond-mat/0002220",
+          "title": "Thermodynamic and diamagnetic properties of weakly doped antiferromagnets",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/0802.0273",
+          "title": "On the sign structure of doped Mott insulators",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2303.13498",
+          "title": "Sign structure of the t-t'-J model and its physical consequences",
+          "role": "background"
+        }
+      ],
+      "proposers": [
+        {
+          "name": "Jiewen Wang",
+          "affiliation": "Independent researcher"
+        }
+      ],
+      "community_issue": 3236,
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3236"
+    },
+    "3239": {
+      "id": "PC-090349",
+      "no": 90349,
+      "title": "[Newly posed problem] How much magnetic ripple survives bounded current correction in a randomly misaligned solenoid?",
+      "summary": "Once an array of coils is built, the offsets can be measured and the currents retuned. If each power supply has a hard limit, what is the probability law of the **best attainable** magnetic field error as the array gets denser?",
+      "statement": "Once an array of coils is built, the offsets can be measured and the currents retuned. If each power supply has a hard limit, what is the probability law of the **best attainable** magnetic field error as the array gets denser?\n\n**Geometry and controls.** Use a vacuum solenoid of radius one with axial period $2\\pi$, no applied field and a decaying exterior field. There are $N=2M+1$ circular filamentary coils per period, coaxial and normal to the axis. Put their centers at\n\n$$\n z_j=\\frac{2\\pi}{N}(j+t X_j),\\qquad j=0,\\ldots,N-1,\n$$\n\nwhere the $X_j$ are independent and uniform on $[-1,1]$. After observing all positions, choose any real, static currents $w_j/N$ satisfying\n\n$$\n \\sum_j w_j=N,\\qquad |w_j-1|\\le \\tau=1/4 \\quad\\text{for every } j .\n$$\n\nThe only control is current. Positions are known exactly and currents are continuously adjustable in the box.\n\n**Observable.** On the cylinder of radius $1/2$, take the axial RMS of the radial field divided by the mean interior axial field. With $I_1,K_1$ the modified Bessel functions, its optimized value is\n\n$$\n m_n(w)=\\frac1N\\sum_j w_j e^{-in z_j},\\qquad T_n=nK_1(n)I_1(n/2),\n$$\n\n$$\n E_N=\\min_{w\\ \\mathrm{as\\ above}}\n       \\left(2\\sum_{n=1}^\\infty T_n^2 |m_n(w)|^2\\right)^{1/2}.\n$$\n\nIn particular the objective allows residual errors at **every** frequency. The Fourier formula may be used as the definition. The minimum is positive: all nonzero moments cannot vanish for a finite atomic probability measure.\n\n**Question.** Use natural logarithms. For each fixed $b\\in\\mathbb R$, take sufficiently large odd $N$ and set\n\n$$\n \\lambda=\\log N,\\qquad t=\\frac{\\tau}{2\\log\\lambda+b},\\qquad\n D_N(b)=\\frac{\\lambda}{N}\\big(M+2\\log E_N\\big).\n$$\n\nDoes $D_N(b)$ converge in probability to a deterministic finite value $D(b)$ for every fixed $b$? If yes, determine $D(b)$, including its zero set. A limiting variational characterization with proved matching bounds is acceptable. If no, exhibit a fixed $b$ and prove failure of such convergence.\n\nThe reference $e^{-M/2}$ comes from having $2M$ free real current parameters and $T_n\\sim 2^{-1/2}e^{-n/2}$. The perfectly spaced array does better, with error asymptotic to $e^{-N/2}$. For the perturbed array each unit of $D_N$ multiplies the reference by $\\exp(N/(2\\log N))$.",
+      "best_known": "The empirical stellarator tolerance and post-build correction studies [1,2], finite solenoid comparison [7] and tokamak misalignment example [8] motivate this idealized field problem. We do not transfer a fitted law to another equilibrium. In trigonometric quadrature [3,4], Yu and Townsend give alternating shifts that force a negative weight and ask in Section 6.4 how much oversampling guarantees nonnegative weights. Here even positive weights may be inadmissible, and we optimize the residual instead of demanding exactness. The random-jitter result in [5] concerns a first-order Gram error. We found no determination of the limit above in the literature searched through 18 December 2026.\n\n**Supporting results for check.** Our note gives absolute constants $B,c,C>0$ such that, with probability tending to one for each fixed $b$,\n\n$$\n \\begin{aligned}\n -O(\\lambda^2/N)&\\le D_N(b)\\le C e^{-b/2}+o(1),\\\\\n b\\ge B &: \\quad |D_N(b)|=O(\\lambda^2/N),\\\\\n b\\le -B &: \\quad D_N(b)\\ge c e^{-b/2}.\n \\end{aligned}\n$$\n\nThe general upper bound is deterministic over all offsets in the stated range. The two bounds in the positive-loss regime do not give the same coefficient.",
+      "field": "mathematical_physics",
+      "sub": "other",
+      "also": [],
+      "tags": [],
+      "status": "open",
+      "type": "conjecture",
+      "tier": "open_problem",
+      "evidence": "N",
+      "checked": "2026-12-19",
+      "verification": "expert",
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/2202.04722",
+          "title": "On the stability of unevenly spaced samples for interpolation and quadrature",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/1612.04018",
+          "title": "Trigonometric Interpolation and Quadrature in Perturbed Points",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2203.10164",
+          "title": "Stochastic and a posteriori optimization to mitigate coil manufacturing errors in stellarator design",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.20126",
+          "title": "The ability to build vacuum stellarators is predetermined",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2611.02379",
+          "title": "Alias Geometry and Density Compensation in Perturbed Fourier Sampling",
+          "role": "background"
+        }
+      ],
+      "proposers": [
+        {
+          "name": "Xinglang Zhang",
+          "affiliation": "Independent Researcher"
+        },
+        {
+          "name": "Zhiqing Cui",
+          "affiliation": "HKUST"
+        }
+      ],
+      "community_issue": 3239,
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3239"
     }
   },
   "solutions": {
@@ -64564,6 +64754,650 @@
       "date": "2026-12-18",
       "materials": "https://github.com/QingyunQian/OpenProblemHunter/blob/b1e23a42c22c9e643a6401577eece72f8b752f0e/problems/PC-001375-rainbow-endpoint/proof.md",
       "made_with": "GPT-6 via Codex and ChatGPT"
+    },
+    "2441": {
+      "issue": 2441,
+      "problem": "PC-2457",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/2441",
+      "result": "In geometric units $G = c = 1$ with unit particle rest mass and $G_{ab} = 8\\pi T_{ab}$, we construct smooth, asymptotically flat, stationary, genuinely nonspherical axisymmetric four-dimensional solutions of the coupled Einstein–Vlasov system containing a regular rotating central black hole ($\\Omega_H = \\epsilon > 0$) and a nonzero compactly supported exterior distribution of massive collisionless particles whose trace-adjusted stationary Komar mass fraction strictly exceeds the $10\\%$ strong-backreaction benchmark: 1. **Scale-separated multi-torus Killing construction and rotating Weyl–Lewis–Papapetrou fixed point (`PROOF.md` §§1–5):** Writing the stationary axisymmetric metric as $ds^2 = -N^2 dt^2 + X(d\\phi - W dt)^2 + e^{2q}(dy^2 + d\\theta^2)$ on $(0, \\infty)_y \\times (0, \\pi)_\\theta$ around the Schwarzschild neck $y = 0$ ($N = N_0 e^u$, $\\sqrt{X} = R_0 \\sin\\theta\\, e^{b - u}$, $q = \\log R_0 - u + s$), we introduce $k$ disjoint compactly supported axisymmetric particle populations at separated radial scales $R_i = \\epsilon^{-1} A^{i-1}$ ($A > 2000$) built from the Killing integrals $E = -p_t$ and $L = p_\\phi$ of the same metric $(N, X, W)$ that their stress-energy tensor sources together with a spatial annulus selector isolating the trapped component (matching `PROOF.md` Eq. (9), where the $(E, L)$ bump vanishes identically across the spatial cutoff transitions so the Vlasov transport derivative vanishes), with fixed total Euclidean normalization $\\sum_{i=1}^k a_i = k\\mu",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Bo Chen (GitHub: @bochencs)",
+          "affiliation": ""
+        }
+      ],
+      "grade": "B",
+      "trace": "https://github.com/bochencs/pc2457-axisymmetric-einstein-vlasov-kerr-tori/blob/1d5d9f3959615bfc1848959bc2ade19a5576a08d/trace/session_trace.jsonl",
+      "verification_report": [
+        {
+          "checker": "Claude Opus 5.5 (Claude Code)",
+          "checked": "The system ran part of the code and verified 4 of 6 claims. It consulted 4 literature sources. Closest related result: Jabiri, arXiv:2202.10245 (2022): stationary axisymmetric Einstein-Vlasov solutions bifurcating from Kerr, but only for sufficiently small matter amplitude (described in the check arXiv:2310.00776 as the black-hole case). Test-field Vlasov tori on Kerr/Schwarzschild without self-gravity (arXiv:2209.05327) and spherical multi-shells around Schwarzschild (Andreasson, arXiv:2102.08170) are also nearby.",
+          "limits": "2 claims were left unverified. No human or expert confirmation was performed. Full computational reproduction was outside the verified checks. No earlier Physics Commons submissions. Web and cache searches found no rigorous axisymmetric black-hole-plus-Vlasov construction with a matter fraction of order 10%. Andreasson's separated multi-shell idea in spherical symmetry is credited by the author as motivation. The trajectory file has only redacted event summaries (command text mostly redacted). It shows a roughly one-hour AI session ending before the issue was opened, but it cannot show how the proof was derived. The Lean file (10 theorems) formalises only scalar inequalities and the limit arithmetic, not the PDE argument. The claims of 'formal verification' should be read in that light."
+        }
+      ],
+      "date": "2026-12-19",
+      "materials": "https://github.com/bochencs/pc2457-axisymmetric-einstein-vlasov-kerr-tori/tree/1d5d9f3959615bfc1848959bc2ade19a5576a08d",
+      "community_reviews": [
+        {
+          "verdict": "minor",
+          "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/2444",
+          "date": "2026-12-17"
+        }
+      ]
+    },
+    "2487": {
+      "issue": 2487,
+      "problem": "PC-90237",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/2487",
+      "result": "We prove the affirmative answer to **PC-90237** (proposal `#2396`) for **every** integer $n \\ge 2$: 1. **Generic full Lie rank $m - 1 = n(n+3)/2 - 1$, unique quadratic first integral, and local sphere reachability (`PROOF.md` §§1–5):** In the dense resistor network with $n \\ge 2$ free nodes, $m = 2n + \\binom{n}{2}$ positive conductances $g = (a_1, \\dots, a_n, b_1, \\dots, b_n, (c_{ij})_{1 \\le i < j \\le n})$, and Euclidean readout voltage gradients $X = \\nabla_g x_1$ and $Y = \\nabla_g x_2$ (`[U, V] = DV\\,U - DU\\,V`), the values of $X, Y$ and their iterated Lie brackets span the entire $(m - 1)$-dimensional tangent space $g^\\perp$ of the conserved norm sphere $M(g) = \\frac{1}{2}\\|g\\|_2^2$ outside a proper algebraic subset of $(0, \\infty)^m$. Consequently, near every generic positive state, every smooth common first integral of $X$ and $Y$ is locally a function of $M(g)$ alone, and piecewise-constant controls $\\dot g = u_1 X(g) + u_2 Y(g)$ ($|u_i| \\le 1$) reach an open neighborhood on the constant-norm sphere. 2. **Uniform weak-edge Schur scaling and exact cancellation via length-$\\ge 2$ brackets (`PROOF.md` §§1–2):** At $n = 2$ ($m = 5$), $[5q, 5U, 5V, 25W, 125J]$ at $q_* = (3, 4, 2, 1, 0)/5$ has determinant $-19350 \\neq 0$, persisting to positive $c_{12} > 0$. For $h = n - 2 \\ge 1$, scaling all $r = m - 5 = 4h + \\binom{h}{2}$ conductances incident to hidden nodes by $\\epsilon > 0$ yields chart-rescaled analytic fields $G_i = (\\epsilon\\nabla_q \\xi_i(q) + O(\\epsilon^2),\\,",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Bo Chen (GitHub: @bochencs)",
+          "affiliation": ""
+        }
+      ],
+      "grade": "B",
+      "trace": "https://github.com/bochencs/pc90237-dense-resistor-network-lie-rank/blob/49082e58d4734f88de8902a73c4bde0b839b5460/trace/session_trace.jsonl",
+      "verification_report": [
+        {
+          "checker": "Claude Opus 5.5 (Claude Code)",
+          "checked": "The system ran the code and verified 4 of 6 claims. It consulted 2 literature sources. Closest related result: Proposal #2396 (Zhang and Cui) finite-size rank checks and weak-edge lower bounds for PC-90237, plus the conservation law for equilibrium propagation / coupled learning (McGinnis, Kline, Mori, arXiv:2606.15444) that identifies the conserved parameter 'mass'; neither proves generic full rank for all n.",
+          "limits": "2 claims were left unverified. No human or expert confirmation was performed. No earlier Commons submissions. Literature search found no proof of uniqueness of the norm as the only local first integral for this two-readout dense network; Dangol arXiv:2608.20426 studies conservation capacity of local learning rules but was only fetched, not read in detail. Novelty is relative to a newly posed problem with small literature. files/problem/entry.json is null in the intake package, so the problem statement was reconstructed from the issue and PROOF.md; maintainer should confirm the network model (terminals at 1 and 0, Euclidean gradients, bracket convention) matches proposal #2396. Lean formalization covers only auxiliary algebraic lemmas, not the theorem; README wording could be read as more."
+        }
+      ],
+      "date": "2026-12-19",
+      "materials": "https://github.com/bochencs/pc90237-dense-resistor-network-lie-rank/tree/49082e58d4734f88de8902a73c4bde0b839b5460"
+    },
+    "2495": {
+      "issue": 2495,
+      "problem": "PC-1681",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/2495",
+      "result": "We answer the existence question of **PC-1681** in the **affirmative** by constructing explicit, completely regular, globally hyperbolic static vacuum black-hole exteriors for every spacetime dimension $D \\ge 7$ and every pair of coprime integers $(p, q)$ with $p > 1$ whose connected event horizon has spatial sections $L(p, q) \\times T^{D-5}$ and whose asymptotic end approaches $\\mathbb R^{1,4} \\times T^{D-5}$: 1. **Seven-dimensional generalized Weyl vacuum family and horizon-separated cyclic translation quotient (`PROOF.md` §§1–6, `PC1681.lean`):** Starting from the explicit seven-dimensional generalized Weyl Ricci-flat covering metric with ordered rod endpoints $a_1 < a_2 < a_3 < a_4$ (`z < a_1` collapsing $\\phi$, `(a_1, a_2)` collapsing $x$, `(a_2, a_3)` the Killing horizon rod, `(a_3, a_4)` collapsing $y$, and `z > a_4` collapsing $\\psi$; cf. Elvang–Harmark–Obers `arXiv:hep-th/0407050` Fig. 19 and Khuri–Rainone `arXiv:2212.06762`), we normalize the rod periods $(\\xi, \\eta, \\phi, \\psi) \\in (\\mathbb R/\\mathbb Z)^4$ with $\\xi = x/(2\\pi\\sqrt{2(a_2 - a_1)})$ and $\\eta = y/(2\\pi\\sqrt{2(a_4 - a_3)})$ and refine the spatial lattice by the index-$p$ generator $((1, q, 0, 0)/p, e_2, e_3, e_4)$ (applying the cyclic-cover topological mechanism of Rainone 2022 exclusively to the two Kaluza–Klein bubble circles $(\\xi, \\eta)$ while leaving the two asymptotic $\\mathbb R^4$ rotations $(\\phi, \\psi)$ untouched). For the concrete equal-rod choice $D = 7$, $(a_1, a_2, a_3, a_4) = (0, 1, 2,",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Bo Chen (GitHub: @bochencs)",
+          "affiliation": ""
+        }
+      ],
+      "grade": "B",
+      "trace": "https://github.com/bochencs/pc1681-toroidal-vacuum-black-lens/blob/b784cbee4f48a063e225fab83711eb3f5a11023d/trace/session_trace.jsonl",
+      "verification_report": [
+        {
+          "checker": "Claude Opus 5.5 (Claude Code)",
+          "checked": "The system ran part of the code and verified 3 of 4 claims. It consulted 2 literature sources. Closest related result: Khuri-Rainone arXiv:2212.06762 (Thm 1, Thm 3, Cor 4): regular static vacuum KK-asymptotic solutions with S^3 x T^{n+k-2} horizons, and L(p,q) horizons only for 5D solutions with Kaluza-Klein matter obtained by torus reduction. Elvang-Harmark-Obers hep-th/0407050 gives the bubble-black-hole covering sequence.",
+          "limits": "1 claims were left unverified. No human or expert confirmation was performed. Full computational reproduction was outside the verified checks. The trajectory was outside the verified checks. The submission is a free finite cyclic quotient of a known vacuum covering solution, a short step from 2212.06762 and hep-th/0407050. I did not find it stated in the sources I opened or in a web search. Rainone's 2022 PhD thesis (Corollary 2.59, cited by the author) was not opened and may already contain it; an expert should check. There are no earlier Commons submissions. The global hyperbolicity and event-horizon arguments (sections 5 and 7) are only sketched; an expert should check them. The Lean formalization covers only lattice/determinant arithmetic, not the geometry; I did not build it."
+        }
+      ],
+      "date": "2026-12-19",
+      "materials": "https://github.com/bochencs/pc1681-toroidal-vacuum-black-lens/tree/b784cbee4f48a063e225fab83711eb3f5a11023d",
+      "community_reviews": [
+        {
+          "verdict": "confirmed",
+          "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/2506",
+          "date": "2026-12-17"
+        }
+      ]
+    },
+    "2512": {
+      "issue": 2512,
+      "problem": "PC-1150",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/2512",
+      "result": "We answer **PC-1150** in the **negative** for the unrestricted regularity range $r > 1$ stated in the problem (refuting Dolgopyat's Conjecture 1 at $r = 3/2$, i.e. $C^{3/2} = C^{1, 1/2}$, while leaving the $r \\ge 2$ case separate): 1. **Counterexample on a closed three-manifold at $r = 3/2$ (`PROOF.md` §§1–7):** On the closed smooth three-manifold $M$ obtained as the mapping torus of an explicit smooth diffeomorphism of $S^2$, there exists a nonempty open set $\\mathcal U$ of fixed-point-free $C^{1, 1/2}$ Axiom A vector fields (whose nonwandering set consists of an attracting periodic orbit, a repelling periodic orbit, and an isolated transitive saddle full two-shift horseshoe basic set) containing a **$C^{1, 1/2}$-dense** subset of vector fields for which the saddle basic set fails even weak mixing , and in particular fails exponential decay of correlations at Hölder exponent $\\alpha = 1$ , for the Gibbs equilibrium measure of the zero potential. The same conclusion holds both in the full $C^{1, 1/2}(M)$ Banach norm and in the relative topology on the $C^{1, 1/2}$-closure of $C^\\infty$ vector fields (§7). 2. **Trajectory-integral Hölder gain without density of smooth fields (`PROOF.md` §§2–3, `PC1150.lean`):** Because smooth fields are not dense in the full Hölder space $C^{1, 1/2}$, we perturb an arbitrary $X \\in \\mathcal U$ directly by a multi-scale $C^{1, 1}$-in-phase velocity series of arbitrarily small full $C^{1, 1/2}(M)$ norm. Conditional total-variation bounds and",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Bo Chen (GitHub: @bochencs)",
+          "affiliation": ""
+        }
+      ],
+      "grade": "B",
+      "trace": "https://github.com/bochencs/pc1150-axiom-a-flow-correlation-decay-disproof/blob/0d03bf7a2b4feeed6789762f1b3fe61752155f79/trace/session_trace.jsonl",
+      "verification_report": [
+        {
+          "checker": "Claude Opus 5.5 (Claude Code)",
+          "checked": "The system ran part of the code and verified 1 of 6 claims. It consulted 1 literature sources. Closest related result: Field-Melbourne-Torok (Ann. Math. 2007): open dense rapid mixing in C^r for r >= 2. Araujo-Butterley-Varandas (arXiv:1402.6654): C^1-open sets of C^3 Axiom A flows with exponentially mixing attractors. Dolgopyat (2000): prevalence of rapid mixing. None treats 1 < r < 2 or constructs dense non-mixing.",
+          "limits": "5 claims were left unverified. No human or expert confirmation was performed. Full computational reproduction was outside the verified checks. There are no earlier Commons submissions. My literature search tool timed out, so I could not complete a search for earlier low-regularity density results on non-mixing. The problem sources still list the problem as open (status partially_resolved). Novelty is plausible but not confirmed. The trajectory covers only about 17 minutes (2026-12-17 20:18-20:35 UTC) and mainly shows file writing over a remote session. It does not show how the analytic argument in PROOF.md was derived. The title and abstract wording ('refuting Dolgopyat's Conjecture 1') should say explicitly that the refutation holds only at r = 3/2 and that r >= 2 remains open."
+        }
+      ],
+      "date": "2026-12-19",
+      "materials": "https://github.com/bochencs/pc1150-axiom-a-flow-correlation-decay-disproof/tree/0d03bf7a2b4feeed6789762f1b3fe61752155f79",
+      "community_reviews": [
+        {
+          "verdict": "minor",
+          "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/2519",
+          "date": "2026-12-17"
+        }
+      ]
+    },
+    "2543": {
+      "issue": 2543,
+      "problem": "PC-5846",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/2543",
+      "result": "We answer **PC-5846** in the **negative** for the four-face conjunction with Kerr-face lower bound $\\min\\Re E_K \\ge 3$ applied to the spacetime metric $g = g_{\\mathrm{ref}} + h$ produced by the generalized wave-map gauge construction of P. Hintz (`arXiv:2606.28253v2`, §13.1, Theorem 13.1, Eq. (13.4), gauge parameter list (12.14), and Proposition 5.25, as explicitly named in §13.3 Conjecture 13.7): 1. **Admissible fractional power-log vacuum constraint data on positive-mass Schwarzschild (`PROOF.md` §1):** Taking the subextremal background $b_0 = (m_0, 0)$ ($m_0 > 0, a_0 = 0$) with $O(3)$-invariant radial cutoffs and background gauge forms, pulling back the exact Schwarzschild spatial slice along an arbitrarily small degree-two axial tangential vector field of Cartesian amplitude $O(a r^{-1/2})$ yields smooth exact vacuum constraint data $(\\gamma, k)$ with full power-log expansions at spatial infinity indexed by $E_0 = \\{(3n/2 + j, 0) : n \\ge 1,\\ j \\ge 0\\}$ ($\\min\\Re E_0 = 3/2 > 1$, closed under pairwise addition) and arbitrarily small Theorem 13.1 norms. 2. **Nonzero corner transport across $I^0 \\to \\mathscr I^+ \\to \\iota^+$ (`PROOF.md` §§1–3, `PC5846.lean`):** Because the Theorem 13.1 gauge-modification list (12.14) eliminates pure-gauge parameters in $h_{\\mathrm{tot}}(\\vec p)$ only up to real time exponent $2$ (its sole axial quadrupole parameter being $V_2^{(-1),(2,0)}$ at exponent $2$, while $(2 + \\epsilon_K, 4 + \\epsilon_K]$ modes are placed inside",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Bo Chen (GitHub: @bochencs)",
+          "affiliation": ""
+        }
+      ],
+      "grade": "B",
+      "trace": "https://github.com/bochencs/pc5846-kerr-polyhomogeneity-gauge-obstruction/blob/fa4dc51ed45f3cf591d44a59f08cc7f68396727c/trace/session_trace.jsonl",
+      "verification_report": [
+        {
+          "checker": "Claude Opus 5.5 (Claude Code)",
+          "checked": "The system ran part of the code and verified 2 of 6 claims. It consulted 2 literature sources. Closest related result: Hintz, arXiv:2606.28253v2, Theorem 13.5 (sketched): t_*^{-3} decay at K+ with index ((3,0),3+eps_K) after further gauge modifications removing pure-gauge terms of order <= 3, together with the remark under Conjecture 13.7 that the order-3 K+ decay is taken from Theorem 13.5. This implicitly signals that the Theorem 13.1 gauge alone may not give order 3.",
+          "limits": "4 claims were left unverified. No human or expert confirmation was performed. Full computational reproduction was outside the verified checks. There are no earlier Commons submissions. A citation search of 2606.28253 and a keyword search turned up no paper with an explicit counterexample in the Theorem 13.1 gauge. The phenomenon (slowly decaying gauge waves giving slower K+ decay unless gauge-modified) is close to what Hintz's §13.2 anticipates, so the novelty is mainly in making it explicit for fractional data. The Lean formalization covers only finite algebraic and ODE lemmas; the main analytic steps (§§2-4) are not formalized or numerically tested. The README wording ('complete proof', '5 theorems') overstates what is machine-checked. The answer depends on reading the problem in the Theorem 13.1 gauge. Maintainers should decide whether PC-5846 intends that gauge or the §13.2/Theorem 13.5 gauge from which the order-3 bound is taken. The problem statement may need clarification either way."
+        }
+      ],
+      "date": "2026-12-19",
+      "materials": "https://github.com/bochencs/pc5846-kerr-polyhomogeneity-gauge-obstruction/tree/fa4dc51ed45f3cf591d44a59f08cc7f68396727c",
+      "community_reviews": [
+        {
+          "verdict": "minor",
+          "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/2552",
+          "date": "2026-12-17"
+        }
+      ]
+    },
+    "2776": {
+      "issue": 2776,
+      "problem": "PC-3954",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/2776",
+      "result": "We resolve **PC-3954** under the published problem's explicit negative-alternative specification (\"A no-go result should specify the class of evolutions for which these requirements are incompatible\") by establishing a **class-specific no-go theorem** for regular four-dimensional canonical classical–quantum (CQ) ADM gravity coupled to source-free quantum Maxwell matter. **Explicit class & boundaries:** The theorem covers four-dimensional classical ADM geometry coupled to quantum Maxwell fields under any kinematic positive (in particular, completely positive) linear trace-preserving channel with canonical spatial translations, conditional first-moment Hamiltonian and momentum constraints on physical states, finite constituent moment rates on the balanced preparations of §2, and localized initial mean gravitational drifts on the two physical families under comparison. No locality assumption on spatial noise, no particular master equation, and no exact finite-$\\hbar$ Ehrenfest law are assumed. Explicit nontrivial channels confirm the kinematic class itself is non-vacuous. *Class-specificity:* This result excludes regular canonical CQ evolutions obeying these explicit conditional first-moment constraint and domain hypotheses; it leaves open other hybrid formulations outside this class (such as weaker geometry-averaged constraints, covariant path-integral formulations without these conditional first-moment rules, or physical-state rules restricting support to a joint quantum",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Bo Chen (GitHub: @bochencs)",
+          "affiliation": ""
+        }
+      ],
+      "grade": "B",
+      "trace": "https://github.com/bochencs/pc3954-cq-gravity-conditional-constraint-nogo/blob/49a0835b863d4676427c5611d4d5e5e0513b1210/trace/session_trace.jsonl",
+      "verification_report": [
+        {
+          "checker": "Claude Opus 5.5 (Claude Code)",
+          "checked": "The system ran the code and verified 5 of 7 claims. It consulted 3 literature sources. Closest related result: Oppenheim, arXiv:2011.15112 (JHEP 2022): hybrid momentum/Hamiltonian constraints derived for CQ gravity whose algebra does not close without additional constraints for the discrete class; earlier Commons submission #1505 (in check) gives a different class-specific no-go based on exact ADM support propagation.",
+          "limits": "2 claims were left unverified. No human or expert confirmation was performed. I found no prior statement of this specific crossed-mixture obstruction for conditional first-moment constraints, but my literature searches (pc search/citedby) timed out, so novelty is not established. Issue #1505 (in check, not accepted) concerns exact support of ADM residuals with algebraic source records, a different class; this submission does not build on it and does not overlap in method. Claim labeled 'full solution'/'whole problem' overstates scope; it is a class-specific no-go and should be presented as partial. Complete positivity is not actually used (only positivity with trivial spectator); the title of the problem concerns CP, so wording should be adjusted."
+        }
+      ],
+      "date": "2026-12-19",
+      "materials": "https://github.com/bochencs/pc3954-cq-gravity-conditional-constraint-nogo/tree/49a0835b863d4676427c5611d4d5e5e0513b1210"
+    },
+    "2834": {
+      "issue": 2834,
+      "problem": "PC-10067",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/2834",
+      "result": "For $3\\le m\\le n$ and $N=mn$, a choice of column phases and a shifted determinant give a four-polynomial formula for failure, with blocks of $N^2-1$ and $2m-1$ variables. Equations (2)–(8) prescribe trace tables and a prefix decoder. The number of coefficient positions and their degrees in the spectrum are each at most $N^{O(mN^2)}$. On this same formula the Basu–Pollack–Roy theorem bounds expanded polynomial occurrences by $N^{O(mN^3)}$ and degrees by $N^{O(mN^2)}$. The representations differ, so these upper bounds establish no speedup. Equation (9) gives linear spectral cuts with an additive error of order $h^{-2}$ for fixed dimensions.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Denis Titov",
+          "affiliation": "Independent researcher"
+        }
+      ],
+      "grade": "C",
+      "trace": "https://github.com/DTitovAI/physics-commons-research/blob/f69633487d7f8b5ba3b5e4835842246def1e12d6/pc-10067-spectral-signs/trace.jsonl",
+      "verification_report": [
+        {
+          "checker": "Claude Opus 5.5 (Claude Code)",
+          "checked": "The system ran the code and verified 5 of 7 claims. It consulted 3 literature sources. Closest related result: Ahiable, Kothakonda and Winter, arXiv:2608.03390 (2026), show ASEP_{m,n} is semialgebraic for all m,n>=3, so a quantifier-free spectral description already exists in principle (via Tarski–Seidenberg / Basu–Pollack–Roy QE). Tran, arXiv:2611.01492, certifies absolute separability on a linear inner APPT polytope.",
+          "limits": "2 claims were left unverified. No human or expert confirmation was performed. There are no earlier Commons submissions for PC-10067. The specific construction (reduced four-polynomial witness formula, trace tables (3)–(7), AGHP-based prefix decoder (8)) appears new as an artefact. However, it is an application of known QE machinery to a set already known to be semialgebraic, with no proven improvement in bounds. Proof §6 bounds intermediate degrees only as 'polynomial in N,L'; explicit exponents should be in the proof (comparison.md partly does this). The Laurent-coefficient decoder for the inner tables is claimed uniform in the parameters Z; a short lemma should state why 'sufficiently small e' can be taken after specialising Z with no common rate needed."
+        }
+      ],
+      "date": "2026-12-19",
+      "materials": "https://github.com/DTitovAI/physics-commons-research/tree/f69633487d7f8b5ba3b5e4835842246def1e12d6/pc-10067-spectral-signs",
+      "made_with": "GPT-6 via Codex"
+    },
+    "2844": {
+      "issue": 2844,
+      "problem": "PC-47",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/2844",
+      "result": "We resolve **PC-47** via its **explicit instability** alternative: in the spherical equations of both the $D \\ge 5$ infinite-tower quasi-topological gravities and the four-dimensional non-polynomial quasi-topological gravities (in their defining regular spherical limit), arbitrarily small smooth positive counterstreaming null-dust perturbations of collapsing bouncing thin shells and dust stars develop **unbounded Kretschmann scalar curvature** at regular interior points approaching the limiting inner horizon, ruling out these regular black holes as stable end states of collapse under any perturbation class containing these data. 1. **Coupled Two-Stream Double-Null Evolution (`PROOF.md` §§1–3, `PC0047.lean`):** Formulates the exact coupled two-stream spherical quasi-topological field equations without dividing by the horizon function $F$ (nor by singular rational denominators in 4D), proves exact constraint propagation (`Counterstream.mass_constraint`, `Counterstream.radius_constraint`), and establishes local smooth existence, uniqueness, and continuation on compact characteristic rectangles. 2. **Arbitrarily Small Collapse Perturbations (`PROOF.md` §4):** Matches explicit bouncing timelike-shell and homogeneous dust-star collapse exteriors across a smooth vacuum collar to arbitrarily small smooth compactly supported outgoing and integrable power-law ingoing null-dust fluxes (including both perturbations on a fixed collapse slice and an initially untrapped dust-star slice",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Bo Chen (GitHub: @bochencs)",
+          "affiliation": ""
+        }
+      ],
+      "grade": "B",
+      "trace": "https://github.com/bochencs/pc0047-quasitopological-regular-black-hole-instability/blob/20870cbe4160a0826a229aaec39d9e1a7888a1b0/trace/session_trace.jsonl",
+      "verification_report": [
+        {
+          "checker": "Claude Opus 5.5 (Claude Code)",
+          "checked": "The system ran part of the code and verified 2 of 5 claims. It consulted 4 literature sources. Closest related result: Di Filippo, Kubiznak & Srinivasan, arXiv:2604.27980 (PRD 114, 044061, 2026): no null thin shells exist in the QT regular BHs they analyse, so the usual mass-inflation derivation fails and the problem is stated as still open. Borissova, arXiv:2611.04618 (Nov 2026), gets model-dependent late-time divergences from a generalised Ori model for QT-inspired metrics, not from the QT field equations with continuous cross-flow.",
+          "limits": "3 claims were left unverified. No human or expert confirmation was performed. Full computational reproduction was outside the verified checks. There are no earlier Commons submissions for PC-47. I found no public paper that derives curvature blow-up for smooth two-stream fluxes in the exact QT spherical equations. The forthcoming four-author work cited in 2611.04618 may overlap, and its public date should be checked. My search was limited by time (the pc search call was rate-limited (HTTP 429)), so the novelty finding should be confirmed by experts. The Lean file only formalises algebraic cancellations and exponential inequalities. Existence, continuation and the bootstrap (§§3-5) are prose-only, although the README and issue headline the Lean theorems prominently. The 4D case uses only the regular spherical limit of the non-polynomial theories (2509.19016v2 §II). Its relevance to the full 4D theory, and its well-posedness there, is not shown (the author acknowledges this)."
+        }
+      ],
+      "date": "2026-12-19",
+      "materials": "https://github.com/bochencs/pc0047-quasitopological-regular-black-hole-instability/tree/20870cbe4160a0826a229aaec39d9e1a7888a1b0"
+    },
+    "2852": {
+      "issue": 2852,
+      "problem": "PC-14092",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/2852",
+      "result": "We resolve **PC-14092** via its explicitly posed broad-class negative alternative for arbitrary $N \\ge 2$ component Bose–Einstein condensates in $d \\ge 1$ dimensions with local number-conserving one- and two-body interactions and arbitrary coherent couplings (in the ideal dispersionless hydrodynamic limit, excluding entrainment and density-gradient quantum pressure): 1. **Arbitrary-Flow Fourth-Order Trace Rigidity (`PROOF.md` §§1–2, `PC14092.lean`):** For positive densities $n_i$, positive-definite inverse mass tensors $A_i$, and positive-definite effective density Hessian $H = G + W_{nn}$, requiring the full eikonal Fresnel polynomial $F(\\omega, k) = \\det(T^2 - S)$ to be an $N$-th power of a single Lorentzian quadratic form forces a fourth-order companion trace, a sum of nonnegative squares, to vanish (without assuming distinct characteristic speeds or diagonalizability). Consequently: (i) all background velocities coincide ($u_i = u$), (ii) all off-diagonal effective density stiffnesses vanish ($H_{ij} = 0$ for $i \\ne j$), and (iii) all density-weighted stiffness tensors agree ($H_{ii} n_i A_i = C$). 2. **Open-Density Obstruction & Tuning Codimension (`PROOF.md` §3):** With arbitrary local number-conserving one- and two-body terms (including complex one-body, pair, and density-assisted conversions), exact mono-metricity fails on every open set of densities even when couplings are tuned. At a fixed background the admissible bare contact matrices have codimension $N(N+1)/2 -",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Bo Chen (GitHub: @bochencs)",
+          "affiliation": ""
+        }
+      ],
+      "grade": "B",
+      "trace": "https://github.com/bochencs/pc14092-analogue-gravity-monometricity-rigidity/blob/ff4f9c89b4739556f6a4a91c47ecf8374a25ca18/trace/session_trace.jsonl",
+      "verification_report": [
+        {
+          "checker": "Claude Opus 5.5 (Claude Code)",
+          "checked": "The system ran the code and verified 7 of 7 claims. It consulted 3 literature sources. Closest related result: Visser & Weinfurtner, gr-qc/0506029 (and Liberati-Visser-Weinfurtner gr-qc/0510125): for two Rabi-coupled BEC components mono-metricity needs two tuned algebraic conditions; the N-component case is only remarked on (decoupled N-component systems give N-metric models).",
+          "limits": "0 claims were left unverified. No human or expert confirmation was performed. No earlier Commons submissions exist. I found no prior general-N rigidity/obstruction theorem of this form in the opened sources; spinor BEC work (2506.13297) shows bi-/tri-metricity in specific phases only. Literature search was brief (time-limited), so novelty should be confirmed by an expert. Mono-metricity is defined as the full Fresnel polynomial being Q^N; for N>=3 the theorem does not exclude a subset of two inequivalent branches sharing a cone while other branches differ, which the problem's first alternative phrasing ('at least two branches share exactly one cone') could allow. The author should state this explicitly or extend the argument. The class is the dispersionless hydrodynamic truncation (quantum pressure and entrainment dropped); this is standard in the cited works but should be flagged as a scope restriction in any write-up."
+        }
+      ],
+      "date": "2026-12-19",
+      "materials": "https://github.com/bochencs/pc14092-analogue-gravity-monometricity-rigidity/tree/ff4f9c89b4739556f6a4a91c47ecf8374a25ca18"
+    },
+    "2855": {
+      "issue": 2855,
+      "problem": "PC-14694",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/2855",
+      "result": "We answer **PC-14694** affirmatively by constructing an explicit family of genuinely interacting, Liouville- and quantum-integrable many-body Hamiltonians with a growing number of dynamical pairs ($2 \\le n \\le t^{1/4}$, real phase-space dimension $2n+2 \\to \\infty$ as $\\hbar \\to 0$), a full-dimensional positive nonstationary coherent-state mixture, and a bounded scattering observable whose normalized squared commutator exhibits exact saddle-dominated exponential growth: $$\\hbar^{-2}\\langle [A(t), B]^\\dagger [A(t), B] \\rangle = (D + o(1))\\, e^t \\prod_{j=1}^n (t d_j)^{-1}, \\qquad D > 0, \\quad \\tfrac{1}{4} \\le d_j \\le \\tfrac{1}{2},$$ uniformly over $2 \\le n \\le t^{1/4}$ and $\\sqrt{\\log(1/\\hbar)} \\le t \\le \\frac{1}{100}\\log(1/\\hbar)$. 1. **Genuine Many-Body Interaction & Integrability (`PROOF.md` §§1, 4):** Every oscillator action alters the barrier-crossing rate $\\lambda(J)$ of the scattering coordinate while the scattering energy alters every oscillator frequency $\\Omega_j(E, J)$, with strictly positive-definite frequency Jacobian $G$ and physical site-to-site excitation exchange. Nearby periodic orbits have action-dependent Floquet rates $\\lambda(\\rho e_k) < 1$, ruling out even a local smooth time-preserving decoupling into a free barrier and independent oscillators. 2. **Two-Sided Quantum Asymptotics & Rare Saddle-Residence Dominance (`PROOF.md` §§2–3, `PC14694.lean`):** An explicit subset of preparation centers of probability $\\exp(-t + o(t))$ that stays near the equilibrium",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Bo Chen (GitHub: @bochencs)",
+          "affiliation": ""
+        }
+      ],
+      "grade": "B",
+      "trace": "https://github.com/bochencs/pc14694-saddle-dominated-scrambling-integrable-manybody/blob/95f5894c9daad611fcd194ad8d56275683e2cc7b/trace/session_trace.jsonl",
+      "verification_report": [
+        {
+          "checker": "Claude Opus 5.5 (Claude Code)",
+          "checked": "The system ran part of the code and verified 6 of 7 claims. It consulted 3 literature sources. Closest related result: Wiggins, arXiv:2604.12369 (2026): a local transition-state normal form that is integrable and depends on the saddle and bath actions, with a semiclassical trace formula for scrambling. Global integrability and a many-body family are explicitly beyond it. Other close results: 1-DOF and few-body saddle scrambling in Xu-Scaffidi-Cao arXiv:1912.11063 (LMG) and Rozenbaum-Bunimovich-Galitski arXiv:1902.05466.",
+          "limits": "1 claims were left unverified. No human or expert confirmation was performed. Full computational reproduction was outside the verified checks. No earlier Commons submissions exist. Structurally, the construction is the Wiggins-type form H = lambda(J)E + bath terms made exact and global with a linearizable sech^2 barrier, plus a rigorous ensemble average. One pc search returned results (2304.07319, 2303.14839, other 2025-26 OTOC papers), none of which preempts the result. The citedby search and a second query timed out, so an expert should confirm novelty. Calling the system a 'genuinely interacting' many-body system is debatable. The oscillator chain is quadratic (free) in physical coordinates; the nonlinear coupling acts only through nonlocal normal-mode actions; and the OTOC reduces exactly to an average of a 1-DOF saddle OTOC over rates lambda(J). The author should state this reduction plainly. The number of degrees of freedom grows only as n <= (log 1/h)^{1/4}."
+        }
+      ],
+      "date": "2026-12-19",
+      "materials": "https://github.com/bochencs/pc14694-saddle-dominated-scrambling-integrable-manybody/tree/95f5894c9daad611fcd194ad8d56275683e2cc7b"
+    },
+    "2878": {
+      "issue": 2878,
+      "problem": "PC-15614",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/2878",
+      "result": "We answer **PC-15614** (Ashtekar–Krishnan 2025 Open Issue 12 / Bengtsson–Senovilla core program) **negatively** by constructing an explicit smooth ($C^\\infty$), axisymmetric, asymptotically flat, globally hyperbolic dynamical black-hole spacetime obeying the null energy condition ($R_{ab}k^a k^b \\ge 0$ for every null vector $k^a$) in which **no** Bengtsson–Senovilla core of the connected future-trapped region $T$ has a smooth quasi-local horizon as its boundary, ruling out any general selection rule (via the stability operator or otherwise): 1. **Axisymmetric NEC-Satisfying Dynamical Three-Center Merger (`PROOF.md` §§1–3):** Early static-time barriers confine early trapped surfaces to three disjoint balls, while subsequent infall and conformal contraction place all three early trapped regions inside **one connected component** $T$ of the future-trapped region (with smooth matching across all collars and the rotation axis, global hyperbolicity, and nonnegative null Ricci curvature in all null directions). 2. **Three-Ends Compact-Leaf Foliation Contradiction (`PROOF.md` §§4–5, `PC15614.lean`):** Core minimality and the Bengtsson–Senovilla excision-access condition force any smooth boundary of a core into $\\overline{T}$, and a topological separation argument forces a **single connected component** of that boundary to intersect all three disjoint past balls arbitrarily far back in time, giving that connected 3-manifold at least **three distinct past ends**. However, compact-leaf",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Bo Chen (GitHub: @bochencs)",
+          "affiliation": ""
+        }
+      ],
+      "grade": "B",
+      "trace": "https://github.com/bochencs/pc15614-trapped-region-core-foliation-obstruction/blob/2c7ec12e42ca78075c84ab2fa8c2829093879148/trace/session_trace.jsonl",
+      "verification_report": [
+        {
+          "checker": "Claude Opus 5.5 (Claude Code)",
+          "checked": "The system ran part of the code and verified 4 of 6 claims. It consulted 2 literature sources. Closest related result: Bengtsson & Senovilla, arXiv:1009.0225 (PRD 83, 044012, 2011): in spherical symmetry there is a unique spherical core and its boundary is the unique spherical QLH. Ashtekar & Krishnan arXiv:2502.11825 sec. VII Open Issue 12 lists the nonspherical extension as open.",
+          "limits": "2 claims were left unverified. No human or expert confirmation was performed. Full computational reproduction was outside the verified checks. Literature search was very limited: the one pc search call hit a rate limit (HTTP 429). No prior counterexample is known to me; AK 2025 still lists the question as open and there are no earlier Commons submissions. A maintainer should run a fuller search. Scope: the counterexample depends on three trapped regions that extend to the infinite past (no regular untrapped past). Whether this answers the intended collapse version of OI-12 needs expert judgement; for collapse from regular data the question stays open. Lean files formalize only elementary auxiliary lemmas; README wording ('formalizing core lemmas') may overstate formal coverage."
+        }
+      ],
+      "date": "2026-12-19",
+      "materials": "https://github.com/bochencs/pc15614-trapped-region-core-foliation-obstruction/tree/2c7ec12e42ca78075c84ab2fa8c2829093879148"
+    },
+    "2882": {
+      "issue": 2882,
+      "problem": "PC-11052",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/2882",
+      "result": "We answer **PC-11052** **negatively**: under the posted exterior no-separating-horizon rule (requiring that no immersed two-sphere of zero mean curvature lie entirely in the replacement exterior and separate the boundary from infinity), the Bartnik mass of a smooth strictly mean-convex ($H > 0$) embedded two-sphere enclosing the horizon in the time-symmetric Schwarzschild slice of mass $m > 0$ need **not** equal $m$. In fact, for **every** $m > 0$ and **every** prescribed $0 < \\epsilon < 1$ (e.g., $\\epsilon = 1/2$), we construct a smooth strictly mean-convex sphere $\\Sigma$ enclosing the horizon together with an admissible smooth asymptotically flat replacement exterior $(M_{\\mathrm{ext}}, g)$ of ADM mass $\\mu < \\epsilon m$: 1. **Exact Schwarzschild Collar & $R_g \\ge 0$ Two-Transition Exterior (`PROOF.md` §§1–6, `PC11052.lean`):** A thin smooth mean-convex protrusion of $\\Sigma$ reaches beyond a neck into an outer region foliated by strictly mean-convex spheres. Two explicit smooth metric transitions maintain $R_g \\ge 0$ ($R_g \\in L^1$), smooth polar/axis regularity, and an exact Schwarzschild collar reproducing $(\\gamma, H)$ identically along $\\Sigma$, while lowering the asymptotic ADM mass below $\\epsilon m$. 2. **Unobstructed Ray & Exclusion of Separating Minimal Immersions (`PROOF.md` §7):** On the ambient levels $s \\ge s_*$ (strictly outside the neck), $H_{\\{s=\\mathrm{const}\\}} > 0$ everywhere. For any closed minimal immersion $i : S^2 \\to M_{\\mathrm{ext}}$, the maximum",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Bo Chen (GitHub: @bochencs)",
+          "affiliation": ""
+        }
+      ],
+      "grade": "B",
+      "trace": "https://github.com/bochencs/pc11052-schwarzschild-bartnik-mass-exterior-no-horizon/blob/0c61c1243798d3aaa396349573ea01ea52c70c9e/trace/session_trace.jsonl",
+      "verification_report": [
+        {
+          "checker": "Claude Opus 5.5 (Claude Code)",
+          "checked": "The system ran part of the code and verified 3 of 5 claims. It consulted 3 literature sources. Closest related result: Anderson, 'Recent progress and problems on the Bartnik quasi-local mass' (arXiv:1903.03822), which records that m_B = m for Schwarzschild domains enclosing the horizon is known only for the outward-minimizing version and unknown for the no-horizon versions; Jauregui (arXiv:1806.08348, Thm 16) proves only m_out >= m_surround.",
+          "limits": "2 claims were left unverified. No human or expert confirmation was performed. Full computational reproduction was outside the verified checks. No earlier Commons submissions exist. In the sources opened, the surrounding-horizon definition is discussed (Anderson-Jauregui 1611.08755 Sec. 2; Jauregui 1806.08348 (iv)) and Bartnik's 'hide behind a small neck' examples are recalled, but none constructs a Schwarzschild sphere with surround-admissible exterior of mass < m. The literature search was brief (15-minute budget), so a folklore or recent preprint cannot be excluded. The Lean formalization covers only local algebraic identities and a derivative lemma, not the global construction; README/issue wording could overstate its role. Explicit parameter values (Y, L, s_*, S, the u-intervals) are not given numerically; a concrete numeric instance (e.g. m=1, epsilon=1/2) would make the R_G>=0 and mass claims easier to audit."
+        }
+      ],
+      "date": "2026-12-19",
+      "materials": "https://github.com/bochencs/pc11052-schwarzschild-bartnik-mass-exterior-no-horizon/tree/0c61c1243798d3aaa396349573ea01ea52c70c9e"
+    },
+    "2899": {
+      "issue": 2899,
+      "problem": "PC-15610",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/2899",
+      "result": "We give an affirmative resolution of **PC-15610** (*Are dynamical-horizon shape multipoles symmetry charges?*, Ashtekar–Krishnan Open Issue 9), constructing a covariant metric Einstein–Hilbert gravitational phase space with the spacelike dynamical horizon segment $H$ as inner boundary and a field-independent family of phase-space symmetries whose integrable Hamiltonian surface charges on every marginal cut $S$ yield either the dimensionless shape multipoles $I_{\\ell,m}[S]$ (for weight $w = 1$) or the mass-weighted multipoles $M_H[S]\\,I_{\\ell,m}[S]$ (for weight $w = M_H[S]$), together with explicit inter-cut Hamiltonian flux laws. Every physical spacetime with a smooth spacelike dynamical horizon and transported spherical-harmonic marking in the premise is realized on an adapted abstract collar by imposing a curvature-dependent boundary condition on the transverse line $D = \\mathrm{span}(T)$, where $T = \\tau + (4\\pi G) w \\mathcal{R} r$ remains smoothly transverse across all values of $a = (4\\pi G) w \\mathcal{R}$ (including $a = \\pm 1$ and zeros of the intrinsic cut scalar curvature $\\mathcal{R}$). Horizon-fixing normal-plane dilations $\\xi_f = -s\\chi f \\partial_s$ (with first normal derivative $d\\xi_f = -f\\,T \\otimes \\nu$) preserve the induced cut metric, the transported marking, and the transverse-line boundary condition while pairing non-trivially with the metric Einstein–Hilbert presymplectic current to produce the exact cut Hamiltonian $H_f[S] = w[S] I_f[S] = \\frac{1}{4}",
+      "status": "AI-checked",
+      "contributors": [],
+      "grade": "C",
+      "verification_report": [
+        {
+          "checker": "Claude Opus 5.5 (Claude Code)",
+          "checked": "The system ran part of the code and verified 3 of 5 claims. It consulted 3 literature sources. Closest related result: Donnelly–Freidel (arXiv:1601.04744): surface boosts form a local SL(2,R) whose Hamiltonian charges are the conformal components of the normal metric. The submission's charge is one such component, fixed by a boundary condition to equal (4πG w) R. Ashtekar–Krishnan (arXiv:2502.11825) pose OI-9 as open.",
+          "limits": "2 claims were left unverified. No human or expert confirmation was performed. Full computational reproduction was outside the verified checks. I found no earlier work that realizes DHS shape multipoles as charges, and there are no prior Commons submissions. The mechanism is a direct application of known corner-symmetry charges with a tailored boundary condition. Whether experts regard the result as new content or as an observation that the literal question is trivially affirmative is unclear. The literature searches via pc search/citedby timed out, so coverage is limited. The construction is by fiat: the boundary condition inserts the curvature density, and any other scalar density could be realized the same way (acknowledged in PROOF.md). The author should state this up front in the summary rather than claim an 'affirmative resolution'. The symmetries are horizon-fixing diffeomorphisms acting only on the transverse first-derivative (edge-mode) data, unlike BMS supertranslations. The phase space does not quotient by these diffeomorphisms, which is a choice experts may dispute."
+        }
+      ],
+      "date": "2026-12-19",
+      "materials": "https://github.com/bochencs/pc15610-dynamical-horizon-multipoles-charges/tree/a792b1af472368085889bb6d2ce046feea1e6296"
+    },
+    "2906": {
+      "issue": 2906,
+      "problem": "PC-13379",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/2906",
+      "result": "We give an affirmative resolution of **PC-13379** (*Thermal lifetime of three classical winding bits in the 3D toric code with fields*), proving an **exponentially growing** simultaneous storage lifetime for all eight 3-bit classical winding messages at fixed low positive temperature and strictly positive fields $h_x, h_z > 0$. For the perturbed periodic cubic-lattice 3D toric code $H = -\\sum_v A_v - \\sum_p B_p - h_x \\sum_e X_e - h_z \\sum_e Z_e$, fix any finite inverse temperature $\\beta = 1/T \\ge 5$ and any positive fields $h_x, h_z > 0$ obeying $D^2 2^D (\\exp(2\\beta \\max(h_x,h_z) e^{12\\beta}) - 1) \\le 10^{-12}$ ($D = 64$, volume-independent). We specify a primitive, exponentially localized thermal Markovian generator $\\mathcal{L}$ built from frequency-filtered single-edge $X_e, Z_e$ couplings at fixed rate $\\gamma > 0$ plus an explicit Hermitian coherent correction, preserving the full perturbed Gibbs state $\\rho \\propto e^{-\\beta H}$ and obeying exact bath KMS detailed balance. Using thermal sector encodings $\\sigma_b = P_b \\rho P_b / \\operatorname{Tr}(P_b \\rho)$ ($b \\in \\mathbb{F}_2^3$) and a single projective winding-parity readout $\\{P_b\\}$ (returning the standard winding parities on the unperturbed code space), our central fixed-electric-syndrome signed polymer deletion comparison bounds long magnetic contours while keeping the star-defect configuration fixed, bypassing the obstruction of locally erasing isolated point defects. Combined with volume-uniform exponential",
+      "status": "AI-checked",
+      "contributors": [],
+      "grade": "B",
+      "verification_report": [
+        {
+          "checker": "Claude Opus 5.5 (Claude Code)",
+          "checked": "The system ran part of the code and verified 4 of 7 claims. It consulted 5 literature sources. Closest related result: Yin, Li, Khemani, Rakovszky, 'Provably stable quantum thermal phases of matter' (arXiv:2612.17294, 10 Dec 2026), which proves perturbative thermal stability and long-lived bottlenecks for codes such as the 4D toric code but explicitly excludes the 3D toric code. Next closest: Xun-Cao-Watanabe arXiv:2610.27939 (classical magnetic-sector gauge model, channel stability, no unit star term, no lifetime).",
+          "limits": "3 claims were left unverified. No human or expert confirmation was performed. Full computational reproduction was outside the verified checks. The problem source arXiv:2607.00134 states that a three-bit memory at nonzero fields 'requires ... a separate analysis of their storage lifetime'. 2612.17294 (8 days before the issue) leaves the 3D toric code open. No earlier Commons submissions. My web/pc search was partly rate-limited (HTTP 429), so a very recent preprint could have been missed. The supplied trace (590 events, about 33 minutes) appears to be a multi-problem audit/check session that reads an already-existing PROOF.md. It does not document how the proof was derived, so provenance is only partly documented. AI_TRAJECTORY.md and the end of the trace claim an internal 'independent' check verdict 'APPROVE_GRADE_A'. That self-check carries no weight and was disregarded."
+        }
+      ],
+      "date": "2026-12-19",
+      "materials": "https://github.com/bochencs/pc13379-3d-toric-code-winding-lifetime/tree/8ff5322ae75235ad16a7471bbe95c0231da46c92"
+    },
+    "3106": {
+      "issue": 3106,
+      "problem": "PC-626",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3106",
+      "result": "**Partial result.** The normalized block-sum map on infinite-volume laws (normalized by block second moment, with self-similar fields as fixed points) is the classical probabilistic renormalization group (Jona-Lasinio, `cond-mat/0009219`, Sec. V and Eq. (34)), which predates Simon's 1984 problem BS8A. Accordingly, this submission does **not** claim to resolve BS8A in full. What is added here is: (1) isolating the explicit GHS-derived spin-symmetric sub-Gaussian compact invariant envelope $K$ containing the zero-field critical cubic Ising state; (2) deriving the compatible finite-order Banach-space differential hierarchy $DF_j$ on bounded moment arrays without closure approximation; and (3) showing explicitly that on the full domain $K$, the common-mode perturbation $X(t) = (X + \\sqrt{t}Z)/\\sqrt{1+t}$ satisfies $R X(t) = X(m^2 t/q)$ and destabilizes **every** nonconstant fixed law (including iid Gaussian, factor $m = b^d > 1$), so stability relative to $K$ **cannot** distinguish critical from trivial fixed laws. Passing to the $R$-invariant correlation-decaying subdomain $K_0 = \\{\\mu \\in K : \\lim_{|i|\\to\\infty} \\mathbb{E}_\\mu[X_0 X_i] = 0\\}$ excludes the common mode, retains the critical cubic Ising state (zero spontaneous magnetization at $T_c$ in $d \\ge 2$), and on $K_{\\ell^1} \\subset K_0$ yields exact nearest-neighbor contraction factor $1/b < 1$ at the iid Gaussian fixed point (`check.py`, exact `Fraction` arithmetic for $b\\in\\{2,3\\}, d\\in\\{1,2,3\\}$). Because $K_0$ is not",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Qingyun Qian",
+          "affiliation": "The Hong Kong University of Science and Technology (Guangzhou)",
+          "profile": "https://github.com/QingyunQian"
+        }
+      ],
+      "grade": "C",
+      "trace": "https://github.com/QingyunQian/OpenProblemHunter/blob/4334b50792a24373280140e56f22a4c91243eea2/problems/PC-000626-normalized-block-flow/trace/commands.jsonl",
+      "verification_report": [
+        {
+          "checker": "Claude Opus 5.5 (Claude Code)",
+          "checked": "The system ran the code and verified 5 of 5 claims. It consulted 2 literature sources. Closest related result: Sinai's linearization of the probabilistic RG at Gaussian self-similar fixed points (Hermite-polynomial eigenvectors, H_2 always unstable), as reviewed in Jona-Lasinio, cond-mat/0009219, Sec. V Eq. (44); together with Newman's CLT for ferromagnetic fields with summable correlations (cited there as [29]/[28]) which gives full (not just linear) attraction to the Gaussian law on the summable-correlation domain.",
+          "limits": "0 claims were left unverified. No human or expert confirmation was performed. No prior Commons submissions. The framework and the stability/instability structure at the Gaussian fixed point are classical; the GHS-to-sub-Gaussian bound is a standard consequence of GHS (Newman's Gaussian correlation inequalities, 1975, not opened here). The explicit packaging as a compact invariant set containing the 3D critical state may not appear verbatim in the literature, but I could not verify this in the time available. No explicit comparison with Sinai's linearization (Hermite eigenvectors) or Newman's CLT/Gaussian correlation inequalities; the author should cite these and state precisely what is new relative to them. check.py part 2 for b=3 checks the recursion against an identical formula (tautological); only b=2 pair counts are enumerated."
+        }
+      ],
+      "date": "2026-12-19",
+      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/4334b50792a24373280140e56f22a4c91243eea2/problems/PC-000626-normalized-block-flow",
+      "made_with": "GPT-6 via Codex and ChatGPT"
+    },
+    "3110": {
+      "issue": 3110,
+      "problem": "PC-9918",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3110",
+      "result": "**Partial result** (revision 1, `check.py` verified remotely with 0 errors): relabeled from full solution to partial result, stating upfront that the finite-observation brackets require drift records at the target joint forcing `u_*` spanning the search interval (including near/beyond the unstable repeller), known Lipschitz constants `(L_x, L_u)`, and a known drift-bias bound `e` (or a known global quadratic normal form), while the exact rate-tracking condition covers only the scalar quadratic fold. Also connects the fold scaling to Gamot & Van Dooren (`arXiv:2606.13921`) and explains why in-basin climate records alone cannot reliably constrain distance `D` or barrier `H`.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Qingyun Qian",
+          "affiliation": "The Hong Kong University of Science and Technology (Guangzhou)",
+          "profile": "https://github.com/QingyunQian"
+        }
+      ],
+      "grade": "C",
+      "trace": "https://github.com/QingyunQian/OpenProblemHunter/blob/1a5091b92a8e44ac81cc11d8a3039a2b7ee21f89/problems/PC-009918-forced-resilience/trace/commands.jsonl",
+      "verification_report": [
+        {
+          "checker": "Claude Opus 5.5 (Claude Code)",
+          "checked": "The system ran the code and verified 6 of 6 claims. It consulted 2 literature sources. Closest related result: Gamot & Van Dooren, arXiv:2606.13921 (2026): normal-form scaling laws relating recovery rate, basin width and potential barrier near fold, transcritical and pitchfork bifurcations, extended to general models up to a scaling factor; per the problem entry it also revisits a joint-forcing yeast example.",
+          "limits": "0 claims were left unverified. No human or expert confirmation was performed. No earlier Commons submissions exist (prior_solutions.json is empty). The fold relations, the decoupling of engineering and ecological resilience, and local non-identifiability of the basin edge are known or elementary, mainly from arXiv:2606.13921, which the submission cites. Its Fig. 1 discusses high curvature combined with a small basin. check.py tests only an exact noiseless quadratic with a hand-chosen radius E; the stochastic bracket (sub-Gaussian innovations, stopping rule, joint forcing neighbourhood g) is never exercised numerically. Several statements are terse to the point of ambiguity (e.g. 'for strict negative instantaneous derivatives'; how the predeclared windows and grid interact with data-dependent bracket selection)."
+        }
+      ],
+      "date": "2026-12-19",
+      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/1a5091b92a8e44ac81cc11d8a3039a2b7ee21f89/problems/PC-009918-forced-resilience",
+      "made_with": "GPT-6 via Codex and ChatGPT"
+    },
+    "3111": {
+      "issue": 3111,
+      "problem": "PC-1404",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3111",
+      "result": "**Partial result** (revision 1, `check.py` verified remotely with 0 errors: `checked transitions 2048`): relabeled from full solution to partial result and explicitly clarified that (i) the `(log L)/4` recovery window uses only the un-updated Poisson-clock probability `exp(-t)` and therefore holds identically at infinite temperature (`beta = 0`) and decoupled mediator (`J = g = 0`), withdrawing any claim that this bound captures transmitted fluctuations or temperature; and (ii) restricting `X` and `Z` errors to horizontal edges decomposes the toric code into independent 1D ring repetition codes with no 2D anyon dynamics.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Qingyun Qian",
+          "affiliation": "The Hong Kong University of Science and Technology (Guangzhou)",
+          "profile": "https://github.com/QingyunQian"
+        }
+      ],
+      "grade": "C",
+      "trace": "https://github.com/QingyunQian/OpenProblemHunter/blob/1a5091b92a8e44ac81cc11d8a3039a2b7ee21f89/problems/PC-001404-thermal-ladder/trace/commands.jsonl",
+      "verification_report": [
+        {
+          "checker": "Claude Opus 5.5 (Claude Code)",
+          "checked": "The system ran the code and verified 4 of 6 claims. It consulted 2 literature sources. Closest related result: Landon-Cardinal, Yoshida, Poulin, Preskill, 'Perturbative instability of quantum memory based on effective long-range interactions' (arXiv:1501.04112, PRA 2015). It critiques mediator/long-range-interaction memory proposals and their instability to local perturbations. The problem itself is posed in Brown et al., RMP 88, 045005 (arXiv:1411.6643, Sec. VI.4).",
+          "limits": "1 claims were left unverified. No human or expert confirmation was performed. There are no earlier Commons submissions. This specific ladder model is probably new as a construction. Its recovery bound, however, is the elementary logarithmic window of majority decoding for a repetition code, valid even at infinite temperature. I found no independent pre-issue source stating this exact model, so reject-not-new is not justified. The content that matters for the problem, the effect of transmitted correlations, is absent. check.py checks only one 4-rung parameter point and no lifetime claim. Adding a small Monte Carlo of the ladder that compares beta, J, g settings with the beta = 0 baseline would make the scope clear. The trajectory (trace/commands.jsonl) has only 4 entries: an archive search and two runs of check.py. It records nothing of the derivation, which the README says was assisted by OpenAI Codex."
+        }
+      ],
+      "date": "2026-12-19",
+      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/1a5091b92a8e44ac81cc11d8a3039a2b7ee21f89/problems/PC-001404-thermal-ladder",
+      "made_with": "GPT-6 via Codex and ChatGPT"
+    },
+    "3112": {
+      "issue": 3112,
+      "problem": "PC-2474",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3112",
+      "result": "**Partial result** (revision 1, `check.py` verified remotely with 0 errors: exact `24` coefficient limit and `on-shell scalar/longitudinal cancellation: EXACT (3/3 conserved sources)`): relabeled to partial result and expanded `proof.md` with the explicit line-by-line harmonic-gauge Gupta–Bleuler derivation of the exact on-shell cancellation of scalar/trace and longitudinal components for conserved sources, explicitly citing Fragkos, Kopp & Pikovski (`arXiv:2206.00558`, Sec. IV).",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Qingyun Qian",
+          "affiliation": "The Hong Kong University of Science and Technology (Guangzhou)",
+          "profile": "https://github.com/QingyunQian"
+        }
+      ],
+      "grade": "C",
+      "trace": "https://github.com/QingyunQian/OpenProblemHunter/blob/1a5091b92a8e44ac81cc11d8a3039a2b7ee21f89/problems/PC-002474-recoiling-interferometers/trace/commands.jsonl",
+      "verification_report": [
+        {
+          "checker": "Claude Opus 5.5 (Claude Code)",
+          "checked": "The system ran the code and verified 3 of 5 claims. It consulted 3 literature sources. Closest related result: Fragkos, Kopp & Pikovski, arXiv:2206.00558 (AVS Quantum Sci. 4, 045601, 2022), Sec. IV: Lorentz-gauge and Poisson-gauge weak-field quantization give the same GIE result, and spin-2 gravitons do not contribute. Also Danielson, Satishchandran & Wald, arXiv:2112.10798 (Newtonian field vs gravitons).",
+          "limits": "2 claims were left unverified. No human or expert confirmation was performed. There are no earlier Commons submissions. The general conclusion is known (2206.00558, which the author cites). The explicit recoil-carriage apparatus and the D^-5 quadrupole law are new as far as I could check in the time available, but they are elementary. I did not find a prior paper with this exact apparatus. Cite Danielson-Satishchandran-Wald (arXiv:2112.10798) and other gauge-invariant GIE analyses. The trace does not show the current check.py output (cancellation line missing); update the trace, or explain that the runs predate revision 1."
+        }
+      ],
+      "date": "2026-12-19",
+      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/1a5091b92a8e44ac81cc11d8a3039a2b7ee21f89/problems/PC-002474-recoiling-interferometers",
+      "made_with": "GPT-6 via Codex and ChatGPT"
+    },
+    "3195": {
+      "issue": 3195,
+      "problem": "PC-5561",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3195",
+      "result": "The upper bound 1 is attained locally and holds for arbitrary quantum measurements, while nonsignaling boxes give 4/3 and −1/3. The negative value and a deterministic zero exclude any equivalent clique after affine normalization. A small mixture violates this facet while satisfying every single-copy local orthogonality inequality.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Denis Titov",
+          "affiliation": "Independent researcher"
+        }
+      ],
+      "grade": "A",
+      "trace": "https://github.com/DTitovAI/physics-commons-research/blob/977e6514a59986d9d60ff3953bf4906520b822eb/pc-5561-nested-bell/trace.jsonl",
+      "verification_report": [
+        {
+          "checker": "Claude Opus 5.5 (Claude Code)",
+          "checked": "The system ran the code and verified 5 of 6 claims. It consulted 3 literature sources. Closest related result: Sainz et al., arXiv:1311.6699 (PRA 89, 032117), which notes that all then-known tight multipartite Bell inequalities without quantum violation (GYNI, UPB-based of Augusiak et al. arXiv:1112.3238) are LO inequalities and states the conjecture; Fritz et al. arXiv:1210.3018 introduced LO inequalities. No known counterexample found.",
+          "limits": "1 claims were left unverified. No human or expert confirmation was performed. Searches (pc search, pc citedby on 1311.6699, the submitter's cited Yang and Qian arXiv:2612.25647) did not reveal a prior counterexample. Yang and Qian study two-valued scores and facet generation but, in the parts I grepped, do not address LO cliques. Novelty judgement limited by a 15-minute search. The result concerns single-copy (LO1) clique representations, matching the card; the original Sainz et al. phrasing 'LO inequality' could be read to include inequalities derived from LO^k on multiple copies, which is not excluded. Maintainers should confirm the card's interpretation. The general odd-n induction is checked computationally only at n=5 (author and me) and n=7 (me); the Section 3 proof is terse."
+        }
+      ],
+      "date": "2026-12-19",
+      "materials": "https://github.com/DTitovAI/physics-commons-research/tree/977e6514a59986d9d60ff3953bf4906520b822eb/pc-5561-nested-bell",
+      "made_with": "GPT-6 via Codex"
+    },
+    "3202": {
+      "issue": 3202,
+      "problem": "PC-90295",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3202",
+      "result": "For a decoupled reference, let $a,b$ be the standard deviations of self-information in bits of the spectra of $\\psi_B,\\psi_A$ respectively. We prove $q_n^\\varepsilon=c_*\\sqrt n+o(\\sqrt n)$ with $c_*=0$ for $a\\ge b$ and $c_*=b\\Phi^{-1}(1-\\varepsilon^2/2)$ for $a=0<b$. For $0<a<b$, take the least $c\\ge0$ with $H(c)\\ge\\sqrt{1-\\varepsilon^2}$, where the scalar Gaussian formula (1) has $H(0)=\\sqrt{2ab/(a^2+b^2)}$; the converse allows arbitrary entanglement in the discarded systems.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Xinglang Zhang",
+          "affiliation": "Independent Researcher"
+        },
+        {
+          "name": "Zhiqing Cui",
+          "affiliation": "HKUST"
+        }
+      ],
+      "grade": "B",
+      "trace": "https://github.com/DelicateNorman/pc-90295/blob/403eb5d6515233b73cc9349870cd336b22887f5d/trace/actions.jsonl",
+      "verification_report": [
+        {
+          "checker": "Claude Opus 5.5 (Claude Code)",
+          "checked": "The system ran the code and verified 3 of 6 claims. It consulted 1 literature sources. Closest related result: Datta-Hsieh-Oppenheim second-order upper bound for state redistribution (arXiv:1409.4352, Thm 3) and Coudron-Harrow constant-factor bounds on the communication cost of state conversion with EPR pairs (LIPIcs CCC 2019.20, Thms 3-4); Hayden-Winter / Harrow-Lo show Theta(sqrt n) communication for dilution without the exact constant.",
+          "limits": "3 claims were left unverified. No human or expert confirmation was performed. No earlier Commons submissions (prior_solutions.json empty); the issue cites proposal #2868 as the problem source. I know of no published exact second-order constant for Bell-pair-assisted one-message pure-state conversion with error eps, but my literature search was blocked by API rate limits (HTTP 429), so novelty is 'unclear' rather than 'yes'. files/problem/entry.json was null for this check, so the problem's exact conventions could not be checked against the issue's paraphrase. The trace is a curated summary (the authors say paths and other activity were omitted) covering about 9 minutes, with drafts appearing fully formed; it does not show the derivation being done."
+        }
+      ],
+      "date": "2026-12-18",
+      "materials": "https://github.com/DelicateNorman/pc-90295/tree/403eb5d6515233b73cc9349870cd336b22887f5d",
+      "made_with": "GPT-6.3 Astra via Codex"
+    },
+    "3207": {
+      "issue": 3207,
+      "problem": "PC-5553",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3207",
+      "result": "For $0<\\theta<\\pi/4$ set $K=1+\\lceil\\log_2(1/\\sin(2\\theta))\\rceil$. A shared list coupled across heights gives at most $107K-1$ parallel PR calls or $214\\lceil\\log_2 K\\rceil+106$ adaptive calls, with no communication or postselection. For a fixed local branch of weight $\\cos(2\\theta)$ with nested Bob minus events along the specified meridian, the residual has a matching lower bound in order as $\\theta$ tends to zero. For $0<\\tan\\theta\\le1/1024$, exactly one PR box suffices and is necessary on the menu consisting, up to outcome swaps, of the pole and all angles $\\alpha$ with $8\\tan\\theta\\le\\tan(\\alpha/2)\\le1$, with every azimuth.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Denis Titov",
+          "affiliation": "Independent researcher"
+        }
+      ],
+      "grade": "B",
+      "trace": "https://github.com/DTitovAI/physics-commons-research/blob/a69d2b7b33fa560292399a42a8e23aa48c8ac05d/pc-5553-ordered-caps/trace.jsonl",
+      "verification_report": [
+        {
+          "checker": "Claude Opus 5.5 (Claude Code)",
+          "checked": "The system ran the code and verified 5 of 6 claims. It consulted 1 literature sources. Closest related result: Tang, Wang and Bai, arXiv 2610.32319, Theorem 1: at most 4*ceil(sqrt2 pi cot^2 theta)^2 <= 128 cot^4 theta parallel PR boxes suffice for all projective measurements on the Schmidt state.",
+          "limits": "1 claims were left unverified. No human or expert confirmation was performed. No prior Commons submissions. Within my time budget, forward-citation and search attempts found no logarithmic or log-log bound and no nested-branch converse. Uses #2347/#1902 only as methodological inspiration. Literature search tools were rate-limited or timed out, so novelty rests mainly on the problem entry (checked 2026-12-05), which still lists the uniform/two-box question as open with 2610.32319 as the latest progress. The converse covers only nested local branches with fixed local weight cos 2theta. It says nothing about unrestricted protocols, as the author acknowledges. The continuum inequalities in Sec. 1.3 (G >= eta g on the caps) and Sec. 3.3-3.4 (marginal budgets) are checked only on finite grids. A careful expert read is needed."
+        }
+      ],
+      "date": "2026-12-18",
+      "materials": "https://github.com/DTitovAI/physics-commons-research/tree/a69d2b7b33fa560292399a42a8e23aa48c8ac05d/pc-5553-ordered-caps",
+      "made_with": "GPT-6 via Codex"
+    },
+    "3211": {
+      "issue": 3211,
+      "problem": "PC-90315",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3211",
+      "result": "Every finite product of the single-mode factors with $\\tau>0$, $y\\ge\\max(1,\\tau)$ and any square CP-PPT Gaussian helpers satisfies $I_c(V+D)\\le I_c(V)\\le0$ for every Gaussian input covariance $V$ and real $D\\succeq0$. The Gaussian supremum is exactly zero at each block length, and every mixed Gaussian input has strictly negative coherent information if all linear parts are invertible. Equations (8) and (10) give an entropy-deficit constraint on non-Gaussian witnesses and on the branch average of a general encoder.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Xinglang Zhang",
+          "affiliation": "Independent Researcher"
+        },
+        {
+          "name": "Zhiqing Cui",
+          "affiliation": "HKUST"
+        }
+      ],
+      "grade": "B",
+      "trace": "https://github.com/DelicateNorman/pc-90315/blob/16935333a41218df608cb99daef9df43e4f47972/trace/actions.jsonl",
+      "verification_report": [
+        {
+          "checker": "Claude Opus 5.5 (Claude Code)",
+          "checked": "The system ran the code and verified 4 of 6 claims. It consulted 3 literature sources. Closest related result: Mele et al., arXiv:2607.27449 (Gaussian inputs with arbitrarily many modes give zero rate for single thermal channels beyond the thermal threshold, no helpers) and Lim et al., arXiv:1901.03147 (restricted search, conjecture that single-mode Gaussian amplifiers cannot be activated with two-mode PPT helpers).",
+          "limits": "2 claims were left unverified. No human or expert confirmation was performed. No earlier Commons submissions for PC-90315 (prior_solutions.json is empty); #2893 is the problem proposal, not a solution. Literature search was short (15-minute budget; forward-citation query timed out), so an expert should confirm no recent paper proves Gaussian-input no-activation with PPT helpers. The singular-helper continuity argument and the operational bound (10) are only sketched; an expert should check them. Proof is AI-assisted (Codex) and was produced in about 13 minutes per the log and trace; expert check of each step (notably eqs. (6)-(7) and the dilation construction) is still needed."
+        }
+      ],
+      "date": "2026-12-18",
+      "materials": "https://github.com/DelicateNorman/pc-90315/tree/16935333a41218df608cb99daef9df43e4f47972",
+      "made_with": "GPT-6.3 Astra via Codex"
+    },
+    "3224": {
+      "issue": 3224,
+      "problem": "PC-90320",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3224",
+      "result": "For every $1/\\sqrt8<\\xi=\\sigma^2\\le1/e$, one finite-energy single-mode input has $I_c>-\\log_2(e\\xi)$, even with arbitrarily small trace distance to a same-energy thermal state if the energy may grow. The two signs of a sinusoidal displacement modulation have identical coherent information; a complementary measurement interfering two finite-width bands beats an upper bound on the receiver's label information. Throughout $9/25\\le\\xi\\le1/e$, Eq. (7) certifies a gain greater than $5\\cdot10^{-64}$ bits at $10^{70}$ mean photons, a sign certificate rather than a practical performance claim.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Xinglang Zhang",
+          "affiliation": "Independent Researcher"
+        },
+        {
+          "name": "Zhiqing Cui",
+          "affiliation": "HKUST"
+        }
+      ],
+      "grade": "B",
+      "trace": "https://github.com/DelicateNorman/pc-90320/blob/72eb34be5ad18010385d019628be79eeb6110588/trace/actions.jsonl",
+      "verification_report": [
+        {
+          "checker": "Claude Opus 5.5 (Claude Code)",
+          "checked": "The system ran the code and verified 5 of 6 claims. It consulted 3 literature sources. Closest related result: Mele et al., arXiv 2607.27449: non-Gaussian Fock-comb inputs give positive rates only for 1/e <= xi < 1/2 (e.g. 0.00309 bits at xi=0.37), which transfers to strict improvement only in a thin sliver below 1/e. Lin, arXiv 2612.04887, has certified rates at sigma^2 = 0.368 > 1/e. Pirandola, arXiv 2612.25094, Cor. 2(c), proves Q = L(xi) exactly at low noise, up to xi = (sqrt7-1)/12.",
+          "limits": "1 claims were left unverified. No human or expert confirmation was performed. There are no earlier Commons submissions (prior_solutions.json is empty). Searches turned up no result showing Q > L(xi) at, e.g., xi=0.36. The result is consistent with Pirandola's exact-capacity region, which ends at xi ~ 0.137, below 1/sqrt8 ~ 0.354. The search was limited to about 15 minutes. Automated literature search failed (rate limit / timeout), so novelty rests on the three opened papers and the submission's own source list. The certified gain (>5e-64 bits at 1e70 photons) is a sign certificate only; the authors state this openly. The thermal-state formula (6) is cited to Holevo-Werner Eqs. (5.48)-(5.50); I did not check the formula itself against that source, only its algebra and its limits."
+        }
+      ],
+      "date": "2026-12-19",
+      "materials": "https://github.com/DelicateNorman/pc-90320/tree/72eb34be5ad18010385d019628be79eeb6110588",
+      "made_with": "GPT-6.3 Astra via Codex"
+    },
+    "3235": {
+      "issue": 3235,
+      "problem": "PC-8025",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3235",
+      "result": "For $k=\\lceil\\log_2(2t)\\rceil$ the singular gap for qubits is at least $1/(4(25/9)^{k-2}+(800/9)t)$ using Dong and Fan, Corollary 6.8. An alternative bound uses Baer and Haah. A uniform positive bound at each fixed order holds also for every fixed local dimension. The main step uses the second moment of the full circuit on equivariant square roots of reduced states and compares their local pairing probabilities with a stopped prefix.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Denis Titov",
+          "affiliation": "Independent researcher"
+        }
+      ],
+      "grade": "A",
+      "trace": "https://github.com/DTitovAI/physics-commons-research/blob/9a3885a66a460aa58551b3aaed1b7bc98266b263/pc-8025-connected-words/trace.jsonl",
+      "verification_report": [
+        {
+          "checker": "Claude Opus 5.5 (Claude Code)",
+          "checked": "The system ran the code and verified 6 of 6 claims. It consulted 4 literature sources. Closest related result: Yada et al. (arXiv:2504.07390) Prop. 2 gives a uniform gap only for complete architectures, plus an N-dependent bound (min Delta_bw)^h for incomplete layers. Baer-Haah (arXiv:2607.20919) and Dong-Fan (arXiv:2609.40164) give uniform two-layer brickwork chain gaps. Belkin et al. (arXiv:2310.19783) Conjecture 1 is stronger and remains open.",
+          "limits": "0 claims were left unverified. No human or expert confirmation was performed. No prior Commons submissions exist. I found no public work establishing an N-independent gap for arbitrary connected incomplete blocks; my literature search was brief. Dong-Fan is a recent 2026 preprint and treats only brickwork chains. The explicit qubit constant relies on the recent preprint by Dong and Fan (arXiv:2609.40164), which has not been refereed. The Baer-Haah fallback and the qualitative statement avoid this dependence. The constant is not uniform in t. The issue states this correctly, but the maintainer summary should state the fixed-t scope."
+        }
+      ],
+      "date": "2026-12-19",
+      "materials": "https://github.com/DTitovAI/physics-commons-research/tree/9a3885a66a460aa58551b3aaed1b7bc98266b263/pc-8025-connected-words",
+      "made_with": "GPT-6 via Codex"
+    },
+    "3237": {
+      "issue": 3237,
+      "problem": "PC-90176",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3237",
+      "result": "I obtain existence for $f/d\\le11/5$ in general and remove the friction restriction under rotations. For general data a line decomposition of the odd pairing and the sign of tangential work perpendicular to the limiting slip give a strict defect estimate with factor $999/1000$. Under rotations the only possible mixed concentration is at the origin. Localized elastic work excludes a pressure-energy atom there. The counterexample in Section 7 concerns one inequality only.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Denis Titov",
+          "affiliation": "Independent researcher"
+        }
+      ],
+      "grade": "B",
+      "trace": "https://github.com/DTitovAI/physics-commons-research/blob/1acd9eabb077168c4e90e03ea2d882a1129e4fa9/pc-90176-directional-work/trace.jsonl",
+      "verification_report": [
+        {
+          "checker": "Claude Opus 5.5 (Claude Code)",
+          "checked": "The system ran the code and verified 4 of 6 claims. It consulted 2 literature sources. Closest related result: PC-90176 proposal (issue 1955, Zhang and Cui): f < sqrt(3) d in general and f < 2S d (~2.188 d) under rotations. In the literature, Eck-Jarusek-type small-friction 3D existence, described as still best known in Ballard-Iurlano arXiv:2303.16298 (2D arbitrary-friction results there).",
+          "limits": "2 claims were left unverified. No human or expert confirmation was performed. No earlier Commons solutions exist for PC-90176 (prior_solutions.json is empty). The submission builds on and cites the proposal's materials (compliance formula, energy description, radial average). In my limited search I found no published 3D arbitrary-friction or axisymmetric existence result. Some literature searches timed out, so novelty against the classical axisymmetric-contact literature is not exhaustively checked. The proof is very condensed. Several limit arguments (Section 4 defect localization, the L^1(p) representation, compact remainders at the disk rim) are stated in one or two sentences and need expansion for expert check. The trace is a selected record covering about 30 minutes (17:51-18:21 UTC) of AI-assisted work (OpenAI Codex). Exploratory steps are summarized, not fully logged."
+        }
+      ],
+      "date": "2026-12-19",
+      "materials": "https://github.com/DTitovAI/physics-commons-research/tree/1acd9eabb077168c4e90e03ea2d882a1129e4fa9/pc-90176-directional-work",
+      "made_with": "GPT-6 via Codex"
     }
   },
   "revisions": [
@@ -64614,7 +65448,7 @@
   },
   "activity": {
     "since": "2026-12-02",
-    "updated": "2026-12-18",
+    "updated": "2026-12-19",
     "days": [
       {
         "date": "2026-12-02",
@@ -64730,63 +65564,70 @@
       },
       {
         "date": "2026-12-18",
-        "problems": 106,
-        "solutions": 444,
-        "reviews": 139,
+        "problems": 109,
+        "solutions": 446,
+        "reviews": 144,
         "challenges": 46
+      },
+      {
+        "date": "2026-12-19",
+        "problems": 3,
+        "solutions": 5,
+        "reviews": 17,
+        "challenges": 0
       }
     ],
-    "submissions": 3259,
+    "submissions": 3294,
     "contributors": 103,
     "named_contributors": 119,
     "people": 175,
     "institutions": 89,
-    "problems_advanced": 1044,
+    "problems_advanced": 1068,
     "leaders": [
       {
         "name": "Denis Titov",
         "affiliation": "Independent researcher",
-        "results": 450,
-        "grade_a": 57,
+        "results": 455,
+        "grade_a": 59,
         "problems": 2,
         "reviews": 0,
         "challenges": 0,
         "checks": 0,
-        "total": 452
+        "total": 457
       },
       {
         "name": "Qingyun Qian",
         "affiliation": "The Hong Kong University of Science and Technology",
-        "results": 222,
+        "results": 226,
         "grade_a": 40,
         "problems": 88,
         "reviews": 0,
         "challenges": 121,
         "checks": 121,
-        "total": 431,
+        "total": 435,
         "profile": "https://github.com/QingyunQian"
       },
       {
         "name": "Xinglang Zhang",
         "affiliation": "Independent Researcher",
-        "results": 214,
+        "results": 217,
         "grade_a": 25,
-        "problems": 128,
+        "problems": 130,
         "reviews": 0,
         "challenges": 2,
         "checks": 2,
-        "total": 344
+        "total": 349
       },
       {
         "name": "Zhiqing Cui",
         "affiliation": "HKUST",
-        "results": 214,
+        "results": 217,
         "grade_a": 25,
-        "problems": 128,
+        "problems": 130,
         "reviews": 0,
         "challenges": 2,
         "checks": 2,
-        "total": 344
+        "total": 349
       },
       {
         "name": "Bo Chen",
@@ -64916,11 +65757,11 @@
         "affiliation": "Halıcıoğlu Data Science Institute, University of California San Diego",
         "results": 0,
         "grade_a": 0,
-        "problems": 14,
+        "problems": 15,
         "reviews": 0,
         "challenges": 0,
         "checks": 0,
-        "total": 14
+        "total": 15
       },
       {
         "name": "Jacob Hollenbeck",
@@ -64980,14 +65821,42 @@
         "profile": "https://jumormt.github.io/"
       }
     ],
-    "accepted_problems": 361,
-    "accepted_solutions": 1596,
+    "accepted_problems": 365,
+    "accepted_solutions": 1621,
     "grades": {
-      "A": 235,
-      "B": 1096,
-      "C": 265
+      "A": 237,
+      "B": 1113,
+      "C": 271
     },
     "recent": [
+      {
+        "kind": "solution",
+        "problem": "PC-8025",
+        "title": "A size-independent singular gap for every connected Haar block at fixed moment order",
+        "date": "2026-12-19",
+        "grade": "A",
+        "url": "#commons/p/PC-008025",
+        "contributors": [
+          {
+            "name": "Denis Titov",
+            "affiliation": "Independent researcher"
+          }
+        ]
+      },
+      {
+        "kind": "solution",
+        "problem": "PC-5561",
+        "title": "A five-party Bell facet with no quantum violation outside local orthogonality",
+        "date": "2026-12-19",
+        "grade": "A",
+        "url": "#commons/p/PC-005561",
+        "contributors": [
+          {
+            "name": "Denis Titov",
+            "affiliation": "Independent researcher"
+          }
+        ]
+      },
       {
         "kind": "solution",
         "problem": "PC-11163",
@@ -65004,25 +65873,11 @@
       },
       {
         "kind": "solution",
-        "problem": "PC-8720",
-        "title": "Sharp quantum detector efficiency at every fixed pair of setting counts",
-        "date": "2026-12-18",
-        "grade": "A",
-        "url": "#commons/p/PC-008720",
-        "contributors": [
-          {
-            "name": "Denis Titov",
-            "affiliation": "Independent researcher"
-          }
-        ]
-      },
-      {
-        "kind": "solution",
-        "problem": "PC-10557",
-        "title": "Unconditional low-temperature stability of thermal long-range entanglement in the 3D fermionic toric code",
-        "date": "2026-12-18",
-        "grade": "A",
-        "url": "#commons/p/PC-010557",
+        "problem": "PC-2474",
+        "title": "Two conserved recoiling splitters, a fifth-power phase law and a constrained readout",
+        "date": "2026-12-19",
+        "grade": "C",
+        "url": "#commons/p/PC-002474",
         "contributors": [
           {
             "name": "Qingyun Qian",
@@ -65033,145 +65888,106 @@
       },
       {
         "kind": "solution",
-        "problem": "PC-1375",
-        "title": "A free endpoint excludes finite-range frustration-free parents for the complete rainbow scar span",
-        "date": "2026-12-18",
+        "problem": "PC-1404",
+        "title": "A thermal spin mediator with transmitted errors and a logarithmic quantum recovery window",
+        "date": "2026-12-19",
+        "grade": "C",
+        "url": "#commons/p/PC-001404",
+        "contributors": [
+          {
+            "name": "Qingyun Qian",
+            "affiliation": "The Hong Kong University of Science and Technology (Guangzhou)",
+            "profile": "https://github.com/QingyunQian"
+          }
+        ]
+      },
+      {
+        "kind": "solution",
+        "problem": "PC-9918",
+        "title": "Simultaneous distance and barrier warnings with correlated drivers and an abstention test",
+        "date": "2026-12-19",
+        "grade": "C",
+        "url": "#commons/p/PC-009918",
+        "contributors": [
+          {
+            "name": "Qingyun Qian",
+            "affiliation": "The Hong Kong University of Science and Technology (Guangzhou)",
+            "profile": "https://github.com/QingyunQian"
+          }
+        ]
+      },
+      {
+        "kind": "solution",
+        "problem": "PC-626",
+        "title": "Partial result: GHS compact envelope, compatible Banach Jacobians, and correlation-decaying subdomain for the normalized block flow",
+        "date": "2026-12-19",
+        "grade": "C",
+        "url": "#commons/p/PC-000626",
+        "contributors": [
+          {
+            "name": "Qingyun Qian",
+            "affiliation": "The Hong Kong University of Science and Technology (Guangzhou)",
+            "profile": "https://github.com/QingyunQian"
+          }
+        ]
+      },
+      {
+        "kind": "solution",
+        "problem": "PC-13379",
+        "title": "PC-13379: Exponential thermal lifetime of three classical winding bits in the 3D toric code with fields",
+        "date": "2026-12-19",
         "grade": "B",
-        "url": "#commons/p/PC-001375",
-        "contributors": [
-          {
-            "name": "Qingyun Qian",
-            "affiliation": "The Hong Kong University of Science and Technology (Guangzhou)",
-            "profile": "https://github.com/QingyunQian"
-          }
-        ]
+        "url": "#commons/p/PC-013379",
+        "contributors": []
       },
       {
         "kind": "solution",
-        "problem": "PC-90293",
-        "title": "A regularization by separately concave polynomial majorants for quantum state exchange",
-        "date": "2026-12-18",
+        "problem": "PC-15610",
+        "title": "PC-15610: Dynamical-horizon shape multipoles as Einstein-Hilbert symmetry charges",
+        "date": "2026-12-19",
+        "grade": "C",
+        "url": "#commons/p/PC-015610",
+        "contributors": []
+      },
+      {
+        "kind": "solution",
+        "problem": "PC-11052",
+        "title": "PC-11052: Counterexample to Schwarzschild Bartnik mass equality under the exterior no-horizon rule",
+        "date": "2026-12-19",
         "grade": "B",
-        "url": "#commons/p/PC-090293",
+        "url": "#commons/p/PC-011052",
         "contributors": [
           {
-            "name": "Xinglang Zhang",
-            "affiliation": "Independent Researcher"
-          },
-          {
-            "name": "Zhiqing Cui",
-            "affiliation": "HKUST"
+            "name": "Bo Chen (GitHub: @bochencs)",
+            "affiliation": ""
           }
         ]
       },
       {
         "kind": "solution",
-        "problem": "PC-90319",
-        "title": "At least 35 CNOTs for the Golay logical zero at every depth with arbitrary local gates",
-        "date": "2026-12-18",
+        "problem": "PC-15614",
+        "title": "PC-15614: Topological obstruction to selecting a smooth quasi-local horizon through a trapped-region core",
+        "date": "2026-12-19",
         "grade": "B",
-        "url": "#commons/p/PC-090319",
+        "url": "#commons/p/PC-015614",
         "contributors": [
           {
-            "name": "Xinglang Zhang",
-            "affiliation": "Independent Researcher"
-          },
-          {
-            "name": "Zhiqing Cui",
-            "affiliation": "HKUST"
+            "name": "Bo Chen (GitHub: @bochencs)",
+            "affiliation": ""
           }
         ]
       },
       {
         "kind": "solution",
-        "problem": "PC-90300",
-        "title": "Sharp sample tradeoff for rotated fermionic Gaussian supports even when every extension is visible",
-        "date": "2026-12-18",
-        "grade": "C",
-        "url": "#commons/p/PC-090300",
+        "problem": "PC-14694",
+        "title": "PC-14694: Saddle-dominated quantum scrambling in an interacting integrable many-body family",
+        "date": "2026-12-19",
+        "grade": "B",
+        "url": "#commons/p/PC-014694",
         "contributors": [
           {
-            "name": "Xinglang Zhang",
-            "affiliation": "Independent Researcher"
-          },
-          {
-            "name": "Zhiqing Cui",
-            "affiliation": "HKUST"
-          }
-        ]
-      },
-      {
-        "kind": "solution",
-        "problem": "PC-4095",
-        "title": "Partial result: Model-level KMS-calibrated polarization beating-map separation and conditional persistence analysis of FMO 2DES coherences",
-        "date": "2026-12-18",
-        "grade": "C",
-        "url": "#commons/p/PC-004095",
-        "contributors": [
-          {
-            "name": "Qingyun Qian",
-            "affiliation": "The Hong Kong University of Science and Technology (Guangzhou)",
-            "profile": "https://github.com/QingyunQian"
-          }
-        ]
-      },
-      {
-        "kind": "solution",
-        "problem": "PC-14389",
-        "title": "Partial result: Ideal zero-stray-capacitance staggered circuit model, stray-Cg finite-N criterion, and overdamped threshold",
-        "date": "2026-12-18",
-        "grade": "C",
-        "url": "#commons/p/PC-014389",
-        "contributors": [
-          {
-            "name": "Qingyun Qian",
-            "affiliation": "The Hong Kong University of Science and Technology (Guangzhou)",
-            "profile": "https://github.com/QingyunQian"
-          }
-        ]
-      },
-      {
-        "kind": "solution",
-        "problem": "PC-14482",
-        "title": "Partial result: Conditional spectator obstruction and assumed-calibration shape-derivative criterion",
-        "date": "2026-12-18",
-        "grade": "C",
-        "url": "#commons/p/PC-014482",
-        "contributors": [
-          {
-            "name": "Qingyun Qian",
-            "affiliation": "The Hong Kong University of Science and Technology (Guangzhou)",
-            "profile": "https://github.com/QingyunQian"
-          }
-        ]
-      },
-      {
-        "kind": "solution",
-        "problem": "PC-4280",
-        "title": "Partial result: Dynamical equilibration to the mean-force Gibbs state in interacting fermionic open systems in narrow-band and high-temperature",
-        "date": "2026-12-18",
-        "grade": "C",
-        "url": "#commons/p/PC-004280",
-        "contributors": [
-          {
-            "name": "Qingyun Qian",
-            "affiliation": "The Hong Kong University of Science and Technology (Guangzhou)",
-            "profile": "https://github.com/QingyunQian"
-          }
-        ]
-      },
-      {
-        "kind": "solution",
-        "problem": "PC-4757",
-        "title": "Partial result: Zero-point, thermal, and electromagnetic vacuum-fluctuation free-energy shifts under collective vibrational strong coupling",
-        "date": "2026-12-18",
-        "grade": "C",
-        "url": "#commons/p/PC-004757",
-        "contributors": [
-          {
-            "name": "Qingyun Qian",
-            "affiliation": "The Hong Kong University of Science and Technology (Guangzhou)",
-            "profile": "https://github.com/QingyunQian"
+            "name": "Bo Chen (GitHub: @bochencs)",
+            "affiliation": ""
           }
         ]
       }
