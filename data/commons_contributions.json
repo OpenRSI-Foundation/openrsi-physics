@@ -31236,6 +31236,198 @@
       ],
       "community_issue": 3764,
       "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3764"
+    },
+    "3393": {
+      "id": "PC-090510",
+      "no": 90510,
+      "title": "Top tagging under a simulation shift: train on JetNet labels, score on JetClass (data track)",
+      "summary": "This is a data analysis track task, prepared with the data task template of #2619 (`docs/data-track/task-template.md`). It follows the transfer setup of RINO (Hao, Kansal, Sun, Spiropulu, Gandrakota, Ngadiuba, Duarte,",
+      "statement": "This is a data analysis track task, prepared with the data task template of #2619 (`docs/data-track/task-template.md`). It follows the transfer setup of RINO (Hao, Kansal, Sun, Spiropulu, Gandrakota, Ngadiuba, Duarte, arXiv:2509.07486; follow-up arXiv:2610.15919). The data are released simulated datasets, used as released; no events are generated.\n\nJet taggers are trained on simulation but applied to data that the simulation describes only approximately. This task uses two independently produced public simulations as a stand-in:\n\n- **Training labels:** labelled top-quark and QCD jets from JetNet (about 1 TeV jets, at most 30 constituents) are the only labelled training data.\n- **Score:** top-vs-QCD accuracy on the JetClass test set: 4,000,000 jets, class-balanced, TTBar and ZJetsToNuNu test files, 500–1000 GeV jets with up to about 180 constituents. The model must never see these labels.\n- **Unlabelled pool:** unlabelled JetClass QCD jets from the official training and validation splits may be used for self-supervised pretraining, domain adaptation, or calibrating the working point. They play the role that QCD-dominated collision data would play. A threshold must be fixed from JetNet and this pool only, before the test set is seen, and declared in the manifest.\n- **Metrics (co-primary):** accuracy at the declared working point, as in RINO, and ROC AUC on the same jets. AUC is threshold-free, so working-point calibration cannot change it. **A record needs a significant gain in both** (see below), so a calibration-only gain cannot set one.\n\nThe pool is an idealized, pure-background control sample defined by generator truth. A real QCD-enriched control region contains some signal and has its own systematic uncertainties, so calibration gains here are optimistic compared with a real analysis.",
+      "best_known": "| Result | Accuracy | AUC | Source |\n|---|---|---|---|\n| **Scoring line**, our internal pilot (see below) | **0.8853 ± 0.0007** | 0.9593 ± 0.0004 | this task |\n| Simple reference (see below) | 0.8666 ± 0.0003 | 0.9593 ± 0.0004 | this task |\n| RINO, MLP head (10 seeds; schedule tuned on this JetClass accuracy; 0.839 ± 0.005 untuned) | 0.847 ± 0.003 | not printed | arXiv:2610.15919v1, Table 1 |\n| RINO, earlier versions | 0.748–0.812 | ,  | arXiv:2509.07486v3, Table 1 |\n| Supervised training from scratch | 0.551–0.629 | ,  | arXiv:2509.07486v3, Table 1 |\n| Supervised baseline (newer paper) | 0.786 ± 0.023 | ,  | arXiv:2610.15919v1 |\n\n- **Simple reference:** a gradient-boosted tree on jet mass, τ21 and τ32 computed from the 30 leading constituents, trained on JetNet labels only. It already exceeds the best published accuracy.\n- **Scoring line:** the same model with its threshold calibrated on 200k unlabelled pool QCD jets. Its gain over the simple reference is calibration only, since the AUC is unchanged.\n- **Ineligible upper references** (they use JetClass labels): 0.911 to 0.936, arXiv:2610.15919.\n- Freeze date: 2026-12-18.",
+      "field": "high_energy",
+      "sub": "other",
+      "also": [],
+      "tags": [],
+      "status": "open",
+      "type": "construction",
+      "tier": "open_problem",
+      "evidence": "N",
+      "checked": "2026-12-20",
+      "verification": "expert",
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/2610.15919",
+          "title": "RINO: Renormalization Group Distillation with No Labels",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2509.07486",
+          "title": "RINO: Renormalization Group Invariance with No Labels",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2106.11535",
+          "title": "Particle Cloud Generation with Message Passing Generative Adversarial Networks",
+          "role": "background"
+        },
+        {
+          "url": "https://doi.org/10.5281/zenodo.6975118",
+          "title": "JetNet",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2202.03772",
+          "title": "Particle Transformer for Jet Tagging",
+          "role": "background"
+        },
+        {
+          "url": "https://doi.org/10.5281/zenodo.6619768",
+          "title": "JetClass: A Large-Scale Dataset for Deep Learning in Jet Physics",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2611.15274",
+          "title": "Benchmarking Machine-Learning Top Taggers from JetClass to a Full-Simulation Z' to top-antitop Search: Transfer, Extrapolation, Sensitivity and Inference Cost",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2610.36121",
+          "title": "SuperJEPA: Pretraining with a Supervision-Augmented Joint-Embedding Predictive Architecture for High Energy Physics",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2606.14813",
+          "title": "JetParticle-JEPA: An Efficient Self-Supervised Representation Learning method for Jet Tagging in High-Energy Physics",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2601.11719",
+          "title": "jBOT: Semantic Jet Representation Clustering Emerges from Self-Distillation",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2609.17738",
+          "title": "Similarity Pairing with Energy Mover's Distance for Self-Supervised Pre-Training at the LHC",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2512.04149",
+          "title": "Enhancing next token prediction based pre-training for jet foundation models",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.13825",
+          "title": "Jet Charge Classifiers",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2408.09343",
+          "title": "Large-Scale Pretraining and Finetuning for Efficient Jet Classification in Particle Physics",
+          "role": "background"
+        },
+        {
+          "url": "https://doi.org/10.1088/2632-2153/ade51b",
+          "title": "Evidential deep learning for uncertainty quantification and out-of-distribution detection in jet identification using deep neural networks",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2611.36663",
+          "title": "Borrowed Models & Synthetic Pre-Training: Efficient Alternatives to Domain-Specific Foundation Models",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2503.01452",
+          "title": "Reweighting and Analysing Event Generator Systematics by Neural Networks on High-Level Features",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2608.18190",
+          "title": "Safe Domain Adaptation for Physics: Overcoming Nuisances, Label Shifts, and Simulation Priors",
+          "role": "background"
+        },
+        {
+          "url": "https://indico.cern.ch/event/1526677/contributions/6530920/attachments/3118797/5535332/ML4Jets%202025%20RINO.pdf",
+          "title": "Representation Learning of Jets with Physics-Informed Self-Distillations",
+          "role": "background"
+        }
+      ],
+      "proposers": [
+        {
+          "name": "Yue Ma",
+          "affiliation": "Halıcıoğlu Data Science Institute, University of California San Diego"
+        }
+      ],
+      "community_issue": 3393,
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3393"
+    },
+    "3775": {
+      "id": "PC-090509",
+      "no": 90509,
+      "title": "Do finite-band far fields determine every real Schwartz potential in 3D?",
+      "summary": "Illuminate a medium with plane waves from every direction and record both amplitude and phase in every outgoing direction. Can two distinct, rapidly decaying potentials give identical measurements throughout a finite band? Fix",
+      "statement": "Illuminate a medium with plane waves from every direction and record both amplitude and phase in every outgoing direction. Can two distinct, rapidly decaying potentials give identical measurements throughout a finite band?\n\nFix arbitrary $`0<k_-<K<\\infty`$. The unknown $V$ is a real, wavenumber-independent function on $\\mathbb R^3$ in the Schwartz class. This means $V$ is smooth and $(1+|x|)^m|\\partial^\\alpha V(x)|$ is bounded for every nonnegative integer $m$ and multi-index $\\alpha$. The potential may extend to infinity.\n\nLet $S^2$ be the unit sphere. For each $k\\in[k_-,K]$ and incident direction $d\\in S^2$, take the outgoing solution\n\n```math\n(-\\Delta+V-k^2)u_V=0,\\qquad u_V(x,k,d)=e^{ikd\\cdot x}+u_V^s(x,k,d).\n```\n\nAt $x=r\\theta$, impose $`r(\\partial_r-ik)u_V^s(r\\theta,k,d)\\to0`$ uniformly in $\\theta\\in S^2$ as $r\\to\\infty$. Define the complex far field by\n\n```math\nu_V^s(r\\theta,k,d)=\\frac{e^{ikr}}r A_V(k,\\theta,d)+O(r^{-2}).\n```\n\n**Prove or disprove injectivity.** For arbitrary such $`V_1,V_2`$, does the following equality imply $`V_1=V_2`$ everywhere in $\\mathbb R^3$?\n\n```math\nA_{V_1}(k,\\theta,d)=A_{V_2}(k,\\theta,d)\n\\quad\\forall (k,\\theta,d)\\in[k_-,K]\\times S^2\\times S^2.\n```",
+      "best_known": "Let $`q=V_1-V_2`$ and $`\\widehat q(\\xi)=\\int_{\\mathbb R^3} e^{-ix\\cdot\\xi}q(x)\\,dx`$. Equal exact data force $\\widehat q(\\xi)=0$ for $`|\\xi|<2K`$ by [Novikov and Henkin (1987), Corollary 2.5a](https://doi.org/10.1070/RM1987v042n03ABEH001419), applied at interior energies approaching $K^2$.\n\n[Qiu, Xu and Zhao (10 October 2026), §5, p. 12](https://arxiv.org/pdf/2610.14978#page=12) obtain uniqueness if the difference also satisfies\n\n```math\n\\sum_{j=1}^{\\infty}\\left\\|\\,|x|^{2j}q\\,\\right\\|_{L^2(\\mathbb R^3)}^{-1/(2j)}=\\infty .\n```\n\nA zero norm already forces $q=0$. Otherwise the condition lets one apply [Bhowmik, Pusti and Ray, Theorem 1.3 with p=2](https://arxiv.org/pdf/2103.07667#page=3) to $\\widehat q$. Schwartz decay guarantees finite moments but need not give this divergence. For example, a nonzero smooth, real, even Fourier profile supported in $`3K<|\\xi|<4K`$ has a real Schwartz inverse transform and a gap around zero. The theorem rules out divergence for that example. Qiu, Xu and Zhao explicitly leave the unrestricted implication open.",
+      "field": "mathematical_physics",
+      "sub": "other",
+      "also": [],
+      "tags": [],
+      "status": "open",
+      "type": "conjecture",
+      "tier": "research_frontier",
+      "evidence": "E3",
+      "checked": "2026-12-20",
+      "verification": "expert",
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/2610.14978",
+          "title": "Uniqueness and stability for inverse potential scattering with multiple wavenumbers",
+          "role": "background"
+        },
+        {
+          "url": "https://www.mathnet.ru/php/getFT.phtml?jrnid=rm&option_lang=eng&paperid=2537&what=fullteng",
+          "title": "The d-bar-equation in the multidimensional inverse scattering problem",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2103.07667",
+          "title": "A theorem of Chernoff on quasi-analytic functions for Riemannian symmetric spaces",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/solv-int/9410003",
+          "title": "Transparent Potentials at Fixed Energy in Dimension Two. Fixed-Energy Dispersion Relations for the Fast Decaying Potentials",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/math/0307253",
+          "title": "Fixed energy inverse problem for exponentially decreasing potentials",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2610.39142",
+          "title": "A Paley-Wiener-Type Theorem with Applications to Inverse Medium Scattering for the Schrödinger Equation",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/1012.5526",
+          "title": "Exponential instability in the inverse scattering problem on the energy interval",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/1809.01893",
+          "title": "Stability estimate in the inverse scattering for a single quantum particle in an external short-range potential",
+          "role": "background"
+        }
+      ],
+      "proposers": [
+        {
+          "name": "Huai-Ming Yu",
+          "affiliation": "Independent researcher",
+          "profile": "https://github.com/hmyuuu"
+        }
+      ],
+      "community_issue": 3775,
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3775"
     }
   },
   "solutions": {
@@ -87048,14 +87240,14 @@
       ],
       "date": "2026-12-20",
       "materials": "https://github.com/hmyuuu/OP/tree/main/problems/PC-005702-long-range-spin-glass-bounds",
-      "made_with": "GPT-6.3 Astra via Codex",
       "community_reviews": [
         {
           "verdict": "minor",
           "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3725",
           "date": "2026-12-19"
         }
-      ]
+      ],
+      "made_with": "GPT-6.3 Astra via Codex"
     },
     "3735": {
       "issue": 3735,
@@ -87190,6 +87382,174 @@
       ],
       "date": "2026-12-20",
       "materials": "https://github.com/bochencs/pc10035-simultaneous-all-label-euler-nonanalyticity-v2/tree/6b3b2ba9c43d4bf661136bedec3e4d0d4f6a395a",
+      "made_with": "GPT-6 via Codex"
+    },
+    "3769": {
+      "issue": 3769,
+      "problem": "PC-2222",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3769",
+      "result": "1. **Sharp localized-activity failure in capillarity:** Proves that an arbitrary arrangement of favorable sites inside a sufficiently small disk ($b^2 \\le 59/75$ for neutral background and contrast $4/5$) lowers the reversible barrier without changing $\\theta$, cap shape, or critical volume (e.g., $b^2 = 1/4$: $f(\\theta) = 1/2$ vs. barrier `7/20`, or `17/40` at half-area active; pinned $`c^* = -3/5`$: $f(\\theta) = 112/125$ vs. `64/125`), verified across 3,420 exact test cases. 2. **Finely patterned surfaces:** Derives an explicit accuracy bound (`0.49366 < F < 0.50054` in the dense-cell check) when small cells share the same average ice preference. 3. **Hydroxylated kaolinite (001) reanalysis (`arXiv:1611.06266`):** Independent geometric reconstructions disagree sharply (`f = 0.3370` from height + image gap and `0.3070` from Fig. 1b side spans vs. `0.6413` from height + 225-molecule bulk volume; common-angle lower bound `> 0.56083` exceeds the equal-prefactor FFS box upper end `0.5282`), and mean asphericity $\\alpha \\ge 0.388$ cannot be produced by any mixture of uniformly filled spherical caps (non-cap fraction $\\ge 0.184$).",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Huai-Ming Yu",
+          "affiliation": "Independent researcher",
+          "profile": "https://github.com/hmyuuu"
+        },
+        {
+          "name": "Qingyun Qian",
+          "affiliation": "The Hong Kong University of Science and Technology (Guangzhou)",
+          "profile": "https://github.com/QingyunQian"
+        }
+      ],
+      "grade": "B",
+      "trace": "https://github.com/hmyuuu/OP/tree/main/problems/PC-002222-heterogeneous-ice-nucleation-capillarity/trace",
+      "verification_report": [
+        {
+          "checker": "GPT-6.2 Sol (Codex CLI)",
+          "checked": "The system ran the code and verified 6 of 7 claims. It consulted 16 literature sources. Closest related result: The closest mechanism is Valencia and Lipowsky, Nucleation through a Double Barrier on a Chemically Patterned Substrate (Langmuir 2004, doi:10.1021/la0354741, full text https://www.mpikg.mpg.de/rl/P/archive/169.pdf), Eq. (9) and Secs. 2.2–2.4, which already establish the outer spherical-cap branch's constant patch-energy deficit and the competing/pinned barriers for a circular domain.",
+          "limits": "1 claims were left unverified. No human or expert confirmation was performed. No earlier Commons entries are listed in prior_solutions.json. The 2004 paper is dated Published on Web 01/30/2004 in the opened paper, well before issue creation 2026-12-19T14:04:13Z, and both authors' proof.md and this check recognize the circular-domain precedent. The 2007 paper also predates the issue, with a published DOI and author-hosted full text. Add Caffarelli and Mellet (2007), doi:10.1090/conm/446/08631, especially Theorem 2 and Sec. 5.3, to the related-work discussion and explain the incremental contribution of the explicit nonperiodic-cell bound. The circular-domain literature is already acknowledged in proof.md. State in the issue summary that the 3,420 exact comparisons are circular-disk branch checks. The general arrangement theorem depends on the analytic proof."
+        }
+      ],
+      "date": "2026-12-20",
+      "materials": "https://github.com/hmyuuu/OP/tree/main/problems/PC-002222-heterogeneous-ice-nucleation-capillarity",
+      "made_with": "GPT-6.3 Astra via Codex"
+    },
+    "3770": {
+      "issue": 3770,
+      "problem": "PC-90409",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3770",
+      "result": "The unrestricted limit is $\\sqrt{5/(2\\pi)}$. A flux identity for two meromorphic fields accounts locally for poles in cells with small fields. At leading optimality at least $(1/2-o(1))n$ stations have both adjacent gaps tending to $3\\pi$ and $|a_j|\\le L^{-1/4+o(1)}$. This gives no ordering of finite layouts.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Denis Titov",
+          "affiliation": "Independent researcher"
+        }
+      ],
+      "grade": "A",
+      "trace": "https://github.com/DTitovAI/physics-commons-research/blob/2ba30cb5c79e7af9fd57bcb66e11b98a89d0c649/pc-90409-wave-capture/trace.jsonl",
+      "verification_report": [
+        {
+          "checker": "GPT-6.2 Sol (Codex CLI)",
+          "checked": "The system ran the code and verified 6 of 6 claims. It consulted 11 literature sources. Closest related result: Zhang and Cui's accepted problem proposal #3651 (https://github.com/OpenRSI-Foundation/physics-commons/issues/3651) and its pinned proof note, §§2, 5, 9–10, 14 and 16 (https://github.com/DelicateNorman/wave-array-spacing/blob/8a64d7cf625616ed4334ad1ab836986d1aac8a6a/proof.md), give sqrt(5/(2π))≤liminf≤limsup≤sqrt(3/π) for M_n/sqrt(L log L), with the matching upper bound under a fixed finite dense/sparse macroscopic partition.",
+          "limits": "0 claims were left unverified. No human or expert confirmation was performed. The intake lists zero prior solutions. #3651 is the original partial result and is explicitly credited in the submission. Its public issue opened at 2026-12-19T12:07:34Z, before #3770 at 14:04:26Z. An independent search also revealed #3793, now labeled accepted, which claims the same main equality via a different argument and special generalized gaps. Its public issue metadata gives 2026-12-19T14:41:21Z, 36 minutes 55 seconds after #3770. Intake record issue: files/problem/entry.json contains JSON null. I recovered the statement and previous bounds from the accepted original proposal #3651. The public catalogue fragment fetch returned a page stub. The AI trace is a selected technical record and its omitted explorations and access metadata limit independent provenance verification. The submitted proof and diagnostics are available at the pinned revision."
+        }
+      ],
+      "date": "2026-12-20",
+      "materials": "https://github.com/DTitovAI/physics-commons-research/tree/2ba30cb5c79e7af9fd57bcb66e11b98a89d0c649/pc-90409-wave-capture",
+      "made_with": "GPT-6 via Codex"
+    },
+    "3772": {
+      "issue": 3772,
+      "problem": "PC-90408",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3772",
+      "result": "I give a graph-state criterion for isolation or exact deformation, a 40-real-parameter patch up to finite identifications at $(6,6)$ and explicit commuting phase families at $(7,4),(7,5)$. At $(7,3)$ the stabilizer sector has 240 labeled LU classes. Each has infidelity at least $1/456$ to any distinct AME class after optimal LU alignment. Nonstabilizer families elsewhere are not excluded.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Denis Titov",
+          "affiliation": "Independent researcher"
+        }
+      ],
+      "grade": "B",
+      "trace": "https://github.com/DTitovAI/physics-commons-research/blob/08e8f805c3fb17a383b803d144dda9425c73aa02/pc-90408-ame-orbits/trace.jsonl",
+      "verification_report": [
+        {
+          "checker": "GPT-6.2 Sol (Codex CLI)",
+          "checked": "The system ran the code and verified 7 of 7 claims. It consulted 12 literature sources. Closest related result: The closest code result is Danielsen 0801.3773 (Table 3, Sec. 7, two seven-qutrit stabilizer code classes modulo permutations and local symplectic maps), and the closest deformation/rigidity result is Pandya 2612.00509v1 (Sec. V, eight essential phase directions at AME(7,6) and 211 full-space isolated AME(9,6) classes even allowing permutations).",
+          "limits": "0 claims were left unverified. No human or expert confirmation was performed. No earlier solutions for this PC are listed in prior_solutions.json. The original survey 2508.04777 Sec. XI T5 and the QIQCOP problem record frame the full quotient. Ramadas-Lakshminarayan Table 1 lists lower bounds one at (6,6),(7,4),(7,5), while it already lists infinity at (6,4),(6,5) and both lengths at d=7. Shi et al. 2608.01011 proved existence for all seven-party d>=3, including the same coupled binary/odd construction. Pandya Sec. Ask for a sharper related-work paragraph identifying Pandya 2612.00509 Sec. V's pre-existing eight essential (7,6) branch phases and its full-space transverse-slice rigidity argument, and citing the standard even-parent code reduction in 1907.07733 for the (9,3) argument. Miller's cited six-qutrit working notes could be located in web search, but files/pc fetch failed for both host spellings. A dated archival reference would help verify the credited prior result."
+        }
+      ],
+      "date": "2026-12-20",
+      "materials": "https://github.com/DTitovAI/physics-commons-research/tree/08e8f805c3fb17a383b803d144dda9425c73aa02/pc-90408-ame-orbits",
+      "made_with": "GPT-6 via Codex"
+    },
+    "3774": {
+      "issue": 3774,
+      "problem": "PC-2607",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3774",
+      "result": "1. **2D sub-crossover matched-time SWAP bound (`arXiv:2409.13369v2`, Fig. 2):** Across the four measured 2D SWAP points below $`T^*_S = 0.036`$ ($T = 0.035$ to $0.025$), interpolation-free bracketing gives $R_D \\le 25/184$ and $`R_m = m_S / m_M \\le 5/8 = 62.5\\%`$ at matched relaxation times with `0.05`-decade error allowance (`<= 0.88667` at `0.10` decades). Within SWAP, the `+6.68%` OLS slope increase is erased by a `0.01844`-decade perturbation. 2. **Sharp necessary condition for same-temperature catch-up:** With a fixed MC reference time of `100` steps, for SWAP to match ordinary MC's slope on $[0.025, 0.035]$, ordinary MC would have to lose **$`> 22.6\\%`$** of its effective activation energy between $0.112$ and $0.025$ (`> 22.2%` from the $0.120$ anchor); without losing activation energy, $`D_S / D_M \\le 0.2078`$. 3. **Hard spheres & added directional constraints (`arXiv:2308.00196v4`):** Quantifies 3D hard-sphere SWAP steepening (`+64–78%` internal, sign-sensitive vs. MC) and confirms reduced normalized fragility when forbidding one translation direction per particle in 2D and 3D (including a 4-marker monotone 3D bound requiring no interpolation).",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Huai-Ming Yu",
+          "affiliation": "Independent researcher",
+          "profile": "https://github.com/hmyuuu"
+        },
+        {
+          "name": "Qingyun Qian",
+          "affiliation": "The Hong Kong University of Science and Technology (Guangzhou)",
+          "profile": "https://github.com/QingyunQian"
+        }
+      ],
+      "grade": "B",
+      "trace": "https://github.com/hmyuuu/OP/tree/main/problems/PC-002607-swap-mc-fragility-bounds/trace",
+      "verification_report": [
+        {
+          "checker": "GPT-6.2 Sol (Codex CLI)",
+          "checked": "The system ran the code and verified 6 of 7 claims. It consulted 14 literature sources. Closest related result: Compared with Shiraishi and Berthier's near-Arrhenius 2D SWAP curve with fitted crossover T=0.036 (arXiv:2409.13369v2, §III.2 and Fig. 2), and the closest independently found like-model MC/SWAP curves in Nishikawa et al. (arXiv:2501.09932v1, 2025, Fig. 4), the explicit monotone finite-window fragility bounds and sharp activation-retention threshold appear new. Nishikawa et al.",
+          "limits": "1 claims were left unverified. No human or expert confirmation was performed. The provided prior_solutions.json is empty. The submitted papers supply the plotted data and already discuss the qualitative trends, so those features are not novel. I found no independent pre-opening publication of the 5/8 bound, the quantified 22.6% necessary drop or the four-marker normalized constraint bound. Independent comparisons include Ozawa et al. State the 5/8 result as an endpoint-to-endpoint finite secant over the full cold window, with the coldest-pair upper bound 1.08 visible in any summary. A derivative or every subinterval is outside this bound. T*=0.036 is an empirical mode-coupling fit with modest fit quality in §III.2 of 2409.13369v2. Its identification with the physical onset of crumbling metastability is provisional."
+        }
+      ],
+      "date": "2026-12-20",
+      "materials": "https://github.com/hmyuuu/OP/tree/main/problems/PC-002607-swap-mc-fragility-bounds",
+      "made_with": "GPT-6.3 Astra via Codex"
+    },
+    "3782": {
+      "issue": 3782,
+      "problem": "PC-5459",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3782",
+      "result": "1. **Low-temperature spreading lower bound ($\\ge e^{2\\beta J}$ rms radius):** With $`\\lambda = t/J > 0`$, $s = J\\tau$, $b = \\beta J$, and frustrated-bond probability $\\rho \\asymp e^{-2b}$, proves $c s^2 \\le M(s) \\le 8\\lambda^2 s^2$ ($S_0 \\le s \\le a/\\rho$) and $`\\frac{1}{L}\\int_u^{u+L} M(s)\\,ds \\ge c\\min\\{L^2, \\rho^{-2}\\}`$ for all $`u \\ge 0, L > 0`$, giving $`\\liminf_{L\\to\\infty}\\inf_{u\\ge 0}\\frac{1}{L}\\int_u^{u+L} M(s)\\,ds \\ge c'(\\lambda) e^{4b}`$. 2. **Uniform small-hopping Trugman regime:** For sufficiently small $`\\lambda > 0`$ and $w = \\lambda^6 s$, absolute constants $`C_0, c_0, a_0 > 0`$ yield $M(s) \\ge c_0 w^2$ ($`C_0 \\le w \\le a_0/\\rho`$) and time-averaged $M(s) \\ge c_0 \\rho^{-2}$ on windows $L \\ge 2a_0/(\\lambda^6\\rho)$ without losing a $\\lambda^6$ factor in distance. 3. **Bounded-energy escape paths & spectral criterion:** Constructs an explicit 240-hop spin-repairing word yielding almost-sure bounded-energy escape paths via concatenated six-hop diagonal loops at every finite temperature, proves existence of $\\lim_{s\\to\\infty} M(s)/s^2$, and gives a fixed- $T$ spectral criterion for boundedness.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Huai-Ming Yu",
+          "affiliation": "Independent researcher",
+          "profile": "https://github.com/hmyuuu"
+        },
+        {
+          "name": "Qingyun Qian",
+          "affiliation": "The Hong Kong University of Science and Technology (Guangzhou)",
+          "profile": "https://github.com/QingyunQian"
+        }
+      ],
+      "grade": "B",
+      "trace": "https://github.com/hmyuuu/OP/tree/main/problems/PC-005459-tjz-hole-spreading-bounds/trace",
+      "verification_report": [
+        {
+          "checker": "GPT-6.2 Sol (Codex CLI)",
+          "checked": "The system ran the code and verified 7 of 7 claims. It consulted 8 literature sources. Closest related result: Yang, Anand and Nielsen (2025, arXiv:2507.16042, §VI and Fig. 10) numerically estimated growing magnetic-energy fluctuations along locally greedy six-hop-loop paths on a 201-by-201 square lattice and discussed both finite-but-large localization lengths and possible diffusion below the transition; the submission gives a quantitative lower bound for the full annealed dynamics and a different, constructive path with bounded energy.",
+          "limits": "0 claims were left unverified. No human or expert confirmation was performed. There are no earlier Commons solutions in the supplied record. In the literature I checked, the full finite-temperature annealed lower bound, the uniform Trugman-scale comparison and the global repair-path construction appear new. Restore the explicit hypothesis 0<rho<=a_0/(2 C_0) for the uniform small-hopping time-average assertion in proof.md (4); the issue and README abbreviate it. State that the fixed-lambda constants are existence bounds and the useful ballistic regime is at sufficiently low temperature. Cite Nielsen 2404.11608 Appendix C when discussing the exp(2 beta J) scale, distinguishing the ferromagnetic, one-dimensional-motion calculation. Cite Bobrow, Stubis and Li 10.1103/PhysRevB.98.180101 for the known one-hole permutation connectivity in §§2.1 and 7. The proof already acknowledges Trugman's mechanism and Berciu–Fehske for the dispersion."
+        }
+      ],
+      "date": "2026-12-20",
+      "materials": "https://github.com/hmyuuu/OP/tree/main/problems/PC-005459-tjz-hole-spreading-bounds",
+      "made_with": "GPT-6.3 Astra via Codex"
+    },
+    "3784": {
+      "issue": 3784,
+      "problem": "PC-3056",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3784",
+      "result": "Complete controlled-model characterization across 3D thermodynamic-limit slip systems, nonlocal interacting elastic fields with feedback, and continuum particle dynamics, plus counterfactual veto observable",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Bo Chen",
+          "affiliation": "University of Hong Kong"
+        }
+      ],
+      "grade": "B",
+      "trace": "https://github.com/bochencs/pc3056-facilitation-shear-barrier-thermodynamic/blob/0f8cd19b6fca1b80b850398d1b26e1ca86b37624/AI_TRAJECTORY.md",
+      "verification_report": [
+        {
+          "checker": "GPT-6.2 Sol (Codex CLI)",
+          "checked": "The system ran the code and verified 8 of 8 claims. It consulted 11 literature sources. Closest related result: This appears to be a new controlled-model increment over the closest accepted result, Titov's #605 (https://github.com/OpenRSI-Foundation/physics-commons/issues/605), which proves B to B+min(J ceil(log2(L+1)), Delta) at fixed finite L with the same equilibrium joint labeled flip-rate law and veto fraction; #448 (https://github.com/OpenRSI-Foundation/physics-commons/issues/448) already proves B+2J to B+3J in six zones.",
+          "limits": "0 claims were left unverified. No human or expert confirmation was performed. Both accepted issue pages were opened and their finite scope agrees with the intake summaries; #2029 (Dec 17) further computes the slow prefactor and a distinct half-time scale for #605. Here the slow shear carries nearly all its variance, enabling every fixed fractional crossing in the thermodynamic order of limits. The author explicitly credits all three. PROOF.md sections 4-7 refer to a soft-sphere example and a simulation/protocol described elsewhere. Supply a complete potential, box and proposal-density specification in the pinned text (the strict geometric witness requires positive repulsion below the cutoff and positive proposal density near the stated marks), and identify the status of separate numerical experiments. State explicitly in the issue that equal mean rates refers to corresponding move types at a common epsilon across r. The exact lag-mean/autocorrelation reconstruction refers to the autonomous bit and BULK.md sign-probe case; ELASTIC.md section 5 restricts the exact response to unit feedback, with the signed threshold contrast in that setting."
+        }
+      ],
+      "date": "2026-12-20",
+      "materials": "https://github.com/bochencs/pc3056-facilitation-shear-barrier-thermodynamic/tree/0f8cd19b6fca1b80b850398d1b26e1ca86b37624",
       "made_with": "GPT-6 via Codex"
     }
   },
@@ -87371,41 +87731,41 @@
       },
       {
         "date": "2026-12-20",
-        "problems": 51,
-        "solutions": 244,
+        "problems": 54,
+        "solutions": 258,
         "reviews": 0,
         "challenges": 7
       }
     ],
-    "submissions": 4348,
+    "submissions": 4365,
     "contributors": 110,
     "named_contributors": 128,
     "people": 184,
     "institutions": 91,
-    "problems_advanced": 1368,
+    "problems_advanced": 1372,
     "leaders": [
       {
         "name": "Qingyun Qian",
         "affiliation": "The Hong Kong University of Science and Technology",
-        "results": 404,
+        "results": 407,
         "grade_a": 55,
         "problems": 152,
         "reviews": 0,
         "challenges": 184,
         "checks": 184,
-        "total": 740,
+        "total": 743,
         "profile": "https://github.com/QingyunQian"
       },
       {
         "name": "Denis Titov",
         "affiliation": "Independent researcher",
-        "results": 503,
-        "grade_a": 72,
+        "results": 505,
+        "grade_a": 73,
         "problems": 2,
         "reviews": 0,
         "challenges": 0,
         "checks": 0,
-        "total": 505
+        "total": 507
       },
       {
         "name": "Xinglang Zhang",
@@ -87432,24 +87792,24 @@
       {
         "name": "Bo Chen",
         "affiliation": "University of Hong Kong",
-        "results": 283,
+        "results": 284,
         "grade_a": 85,
         "problems": 0,
         "reviews": 0,
         "challenges": 0,
         "checks": 0,
-        "total": 283
+        "total": 284
       },
       {
         "name": "Huai-Ming Yu",
         "affiliation": "Independent researcher",
-        "results": 103,
+        "results": 106,
         "grade_a": 14,
-        "problems": 10,
+        "problems": 11,
         "reviews": 0,
         "challenges": 24,
         "checks": 24,
-        "total": 137,
+        "total": 141,
         "profile": "https://github.com/hmyuuu"
       },
       {
@@ -87524,11 +87884,11 @@
         "affiliation": "Halıcıoğlu Data Science Institute, University of California San Diego",
         "results": 0,
         "grade_a": 0,
-        "problems": 25,
+        "problems": 26,
         "reviews": 0,
         "challenges": 1,
         "checks": 1,
-        "total": 26
+        "total": 27
       },
       {
         "name": "Y. Sultan Abylkairov",
@@ -87611,14 +87971,28 @@
         "profile": "https://jumormt.github.io/"
       }
     ],
-    "accepted_problems": 524,
-    "accepted_solutions": 2031,
+    "accepted_problems": 526,
+    "accepted_solutions": 2037,
     "grades": {
-      "A": 316,
-      "B": 1317,
+      "A": 317,
+      "B": 1322,
       "C": 398
     },
     "recent": [
+      {
+        "kind": "solution",
+        "problem": "PC-90409",
+        "title": "Sharp wave capture for arbitrary bounded gaps and a necessary spacing law at optimality",
+        "date": "2026-12-20",
+        "grade": "A",
+        "url": "#commons/p/PC-090409",
+        "contributors": [
+          {
+            "name": "Denis Titov",
+            "affiliation": "Independent researcher"
+          }
+        ]
+      },
       {
         "kind": "solution",
         "problem": "PC-4370",
@@ -87649,19 +88023,118 @@
       },
       {
         "kind": "solution",
-        "problem": "PC-90068",
-        "title": "Exact distance 34 in both sectors of the [[1068,362]] Okada–Kasai code",
+        "problem": "PC-3056",
+        "title": "Single-slip intensity invariance, 3D thermodynamic shear barriers with nonlocal elastic feedback, and counterfactual veto separation",
         "date": "2026-12-20",
-        "grade": "A",
-        "url": "#commons/p/PC-090068",
+        "grade": "B",
+        "url": "#commons/p/PC-003056",
         "contributors": [
           {
-            "name": "Xinglang Zhang",
-            "affiliation": "Independent Researcher"
+            "name": "Bo Chen",
+            "affiliation": "University of Hong Kong"
+          }
+        ]
+      },
+      {
+        "kind": "solution",
+        "problem": "PC-5459",
+        "title": "Low-temperature spreading lower bound and bounded-energy escape paths in the 2D Ising t-Jz model",
+        "date": "2026-12-20",
+        "grade": "B",
+        "url": "#commons/p/PC-005459",
+        "contributors": [
+          {
+            "name": "Huai-Ming Yu",
+            "affiliation": "Independent researcher",
+            "profile": "https://github.com/hmyuuu"
           },
           {
-            "name": "Zhiqing Cui",
-            "affiliation": "HKUST"
+            "name": "Qingyun Qian",
+            "affiliation": "The Hong Kong University of Science and Technology (Guangzhou)",
+            "profile": "https://github.com/QingyunQian"
+          }
+        ]
+      },
+      {
+        "kind": "problem",
+        "problem": "PC-90510",
+        "title": "Top tagging under a simulation shift: train on JetNet labels, score on JetClass (data track)",
+        "date": "2026-12-20",
+        "grade": null,
+        "url": "#commons/p/PC-090510",
+        "contributors": [
+          {
+            "name": "Yue Ma",
+            "affiliation": "Halıcıoğlu Data Science Institute, University of California San Diego"
+          }
+        ]
+      },
+      {
+        "kind": "solution",
+        "problem": "PC-2607",
+        "title": "Interpolation-free fragility bounds for SWAP and kinetically constrained glass dynamics",
+        "date": "2026-12-20",
+        "grade": "B",
+        "url": "#commons/p/PC-002607",
+        "contributors": [
+          {
+            "name": "Huai-Ming Yu",
+            "affiliation": "Independent researcher",
+            "profile": "https://github.com/hmyuuu"
+          },
+          {
+            "name": "Qingyun Qian",
+            "affiliation": "The Hong Kong University of Science and Technology (Guangzhou)",
+            "profile": "https://github.com/QingyunQian"
+          }
+        ]
+      },
+      {
+        "kind": "problem",
+        "problem": "PC-90509",
+        "title": "Do finite-band far fields determine every real Schwartz potential in 3D?",
+        "date": "2026-12-20",
+        "grade": null,
+        "url": "#commons/p/PC-090509",
+        "contributors": [
+          {
+            "name": "Huai-Ming Yu",
+            "affiliation": "Independent researcher",
+            "profile": "https://github.com/hmyuuu"
+          }
+        ]
+      },
+      {
+        "kind": "solution",
+        "problem": "PC-90408",
+        "title": "240 isolated labeled seven-qutrit AME classes and continuous families for six and seven parties at all local sizes above three",
+        "date": "2026-12-20",
+        "grade": "B",
+        "url": "#commons/p/PC-090408",
+        "contributors": [
+          {
+            "name": "Denis Titov",
+            "affiliation": "Independent researcher"
+          }
+        ]
+      },
+      {
+        "kind": "solution",
+        "problem": "PC-2222",
+        "title": "Capillarity failure conditions for localized active sites and reanalysis of kaolinite ice nucleation",
+        "date": "2026-12-20",
+        "grade": "B",
+        "url": "#commons/p/PC-002222",
+        "contributors": [
+          {
+            "name": "Huai-Ming Yu",
+            "affiliation": "Independent researcher",
+            "profile": "https://github.com/hmyuuu"
+          },
+          {
+            "name": "Qingyun Qian",
+            "affiliation": "The Hong Kong University of Science and Technology (Guangzhou)",
+            "profile": "https://github.com/QingyunQian"
           }
         ]
       },
@@ -87686,118 +88159,6 @@
         "date": "2026-12-20",
         "grade": "B",
         "url": "#commons/p/PC-006110",
-        "contributors": [
-          {
-            "name": "Huai-Ming Yu",
-            "affiliation": "Independent researcher",
-            "profile": "https://github.com/hmyuuu"
-          },
-          {
-            "name": "Qingyun Qian",
-            "affiliation": "The Hong Kong University of Science and Technology (Guangzhou)",
-            "profile": "https://github.com/QingyunQian"
-          }
-        ]
-      },
-      {
-        "kind": "problem",
-        "problem": "PC-90508",
-        "title": "Does the dilute 3D Bose gas with three-body interaction obey Brooks's second-order thermodynamic energy expansion?",
-        "date": "2026-12-20",
-        "grade": null,
-        "url": "#commons/p/PC-090508",
-        "contributors": [
-          {
-            "name": "Qingyun Qian",
-            "affiliation": "The Hong Kong University of Science and Technology (Guangzhou)",
-            "profile": "https://github.com/QingyunQian"
-          }
-        ]
-      },
-      {
-        "kind": "problem",
-        "problem": "PC-90507",
-        "title": "Can one more step along a square-lattice axis increase bond connectivity?",
-        "date": "2026-12-20",
-        "grade": null,
-        "url": "#commons/p/PC-090507",
-        "contributors": [
-          {
-            "name": "Huai-Ming Yu",
-            "affiliation": "Independent researcher",
-            "profile": "https://github.com/hmyuuu"
-          }
-        ]
-      },
-      {
-        "kind": "problem",
-        "problem": "PC-90506",
-        "title": "Must every minimizer of the p-frame energy on the sphere have finite support for non-even p > 2?",
-        "date": "2026-12-20",
-        "grade": null,
-        "url": "#commons/p/PC-090506",
-        "contributors": [
-          {
-            "name": "Qingyun Qian",
-            "affiliation": "The Hong Kong University of Science and Technology (Guangzhou)",
-            "profile": "https://github.com/QingyunQian"
-          }
-        ]
-      },
-      {
-        "kind": "problem",
-        "problem": "PC-90505",
-        "title": "Does power-law Riesz energy ever exhibit dimension reduction outside the single-sphere regime?",
-        "date": "2026-12-20",
-        "grade": null,
-        "url": "#commons/p/PC-090505",
-        "contributors": [
-          {
-            "name": "Qingyun Qian",
-            "affiliation": "The Hong Kong University of Science and Technology (Guangzhou)",
-            "profile": "https://github.com/QingyunQian"
-          }
-        ]
-      },
-      {
-        "kind": "solution",
-        "problem": "PC-6138",
-        "title": "Macroscopic density convergence, round aggregates, and sharp density transitions for fixed pair potentials in any dimension",
-        "date": "2026-12-20",
-        "grade": "B",
-        "url": "#commons/p/PC-006138",
-        "contributors": [
-          {
-            "name": "Bo Chen",
-            "affiliation": "University of Hong Kong"
-          }
-        ]
-      },
-      {
-        "kind": "solution",
-        "problem": "PC-5702",
-        "title": "high-field exclusion down to 5.83 and boundary stabilization by signed disagreement paths",
-        "date": "2026-12-20",
-        "grade": "B",
-        "url": "#commons/p/PC-005702",
-        "contributors": [
-          {
-            "name": "Xinglang Zhang",
-            "affiliation": "Independent Researcher"
-          },
-          {
-            "name": "Zhiqing Cui",
-            "affiliation": "HKUST"
-          }
-        ]
-      },
-      {
-        "kind": "solution",
-        "problem": "PC-5702",
-        "title": "Rigorous upper bound rho_lc <= 2 and high-field exclusion for 1D long-range regular spin glasses",
-        "date": "2026-12-20",
-        "grade": "B",
-        "url": "#commons/p/PC-005702",
         "contributors": [
           {
             "name": "Huai-Ming Yu",
