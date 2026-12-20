@@ -488,7 +488,8 @@ class Renderer:
                        + opt(also, "Also relevant to: " + ", ".join(A(self.link("commons/f/" + x["key"]), esc(x["name"])) for x in also) + ". ")
                        + opt(tags, "Topics: " + ", ".join(esc(t) for t in tags) + ".") + "</p>")
         body = f"""<section class="view ddetail cnd">
-    <div><a class="small" href="{back}">← Physics Commons{crumb}</a>
+    <div><div class="cn-toprow"><a class="small" href="{back}">← Physics Commons{crumb}</a>
+      <button type="button" class="ym-share" data-share>Copy share link</button></div>
       <h1 style="margin-top:8px" data-verbatim><span class="did">{esc(pcn)}</span> {mx(p['title'])}</h1></div>
     <div class="dkv">{kv}</div>
     <div class="cnd-b">

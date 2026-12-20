@@ -922,6 +922,7 @@ svg.hfig { width: 100%; height: auto; display: block; align-self: center; overfl
 .ap-line { flex: 1 1 auto; min-width: 0; font: 500 clamp(0.95rem, 1.6vw, 1.15rem)/1.45 var(--f-mono); color: var(--ink); overflow-wrap: anywhere; user-select: all }
 .ap-copy { flex: none; font: 600 var(--s-sm)/1 var(--f-sans); padding: 11px 16px; border: 0; border-radius: 2px; background: var(--accent); color: var(--paper); cursor: pointer; white-space: nowrap }
 .ap-copy:hover { filter: brightness(1.12) } .ap-copy.ok { background: var(--ok) }
+.cn-toprow { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap }
 .ap-note a.nw { white-space: nowrap }
 .ap-note { margin: 0; font: 400 var(--s-sm)/1.5 var(--f-sans); color: var(--muted) }
 /* 2026-12-01 terms: Contributor Terms page (#terms), same measure and type as the Method page */
@@ -3430,7 +3431,8 @@ function viewCommonsProblem(id) {
   const src = p.sources.map(x => `<li>${x.url ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">${mx(x.title || x.url)}</a>` : mx(x.title || "")}<span class="small muted">${[x.venue, x.venue && String(x.venue).includes(String(x.year)) ? "" : x.year].filter(Boolean).map(esc).join(", ")}${x.role ? ` · ${esc(x.role)}` : ""}</span></li>`).join("");
   const pcn = "PC-" + p.no, solve = `${COMMONS_NEW}submit-solution.yml&title=${encodeURIComponent(`[${pcn}] Solution: ${p.title}`)}`;
   return `<section class="view ddetail cnd">
-    <div><a class="small" href="${f ? cnHash(f.key, s && s.slug !== "other" ? s.slug : "") : "#commons"}">← Physics Commons${f ? ` · ${esc(f.name)}${s && s.slug !== "other" ? " › " + esc(s.name) : ""}` : ""}</a>
+    <div><div class="cn-toprow"><a class="small" href="${f ? cnHash(f.key, s && s.slug !== "other" ? s.slug : "") : "#commons"}">← Physics Commons${f ? ` · ${esc(f.name)}${s && s.slug !== "other" ? " › " + esc(s.name) : ""}` : ""}</a>
+      <button type="button" class="ym-share" data-ym-copy="https://openrsi.foundation/openrsi-physics/commons/p/PC-${String(p.no).padStart(6, "0")}/" data-ym-ok="Link copied">Copy share link</button></div>
       <h1 style="margin-top:8px"><span class="did">${esc(pcn)}</span> ${mx(p.title)}</h1>
       ${id !== rid ? `<p class="small muted">${esc(gcLabel(id))} redirects to ${esc(pcn)}.</p>` : ""}</div>
     <div class="dkv">${kv}</div>

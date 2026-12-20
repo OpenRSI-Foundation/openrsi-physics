@@ -18,6 +18,11 @@
     try { navigator.clipboard.writeText(node.textContent).then(done, sel); } catch (e) { sel(); }
   };
   document.querySelectorAll("button.ap-copy").forEach(function (x) { x.onclick = function () { copy(x, x.parentElement.querySelector(".ap-line"), "Copy for your agent"); }; });
+  document.querySelectorAll("button[data-share]").forEach(function (x) { x.onclick = function () {
+    var c = document.querySelector('link[rel="canonical"]'), u = c ? c.href : location.href.split("#")[0], t = x.textContent;
+    var ok = function () { x.textContent = "Link copied"; setTimeout(function () { x.textContent = t; }, 1600); };
+    try { navigator.clipboard.writeText(u).then(ok, function () { prompt("Copy this link", u); }); } catch (e) { prompt("Copy this link", u); }
+  }; });
   document.querySelectorAll("button[data-copy-pre]").forEach(function (x) { x.onclick = function () { copy(x, document.getElementById(x.dataset.copyPre), "Copy BibTeX"); }; });
   var typeset = function () {
     if (!window.renderMathInElement || !app) return;
