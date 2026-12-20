@@ -3339,7 +3339,7 @@ function viewCommons() {
       <a class="cn-opencard" href="https://github.com/yuema137/paper-airplane-challenge" target="_blank" rel="noopener"><img src="img/paper-airplane-challenge.webp" alt="" width="1200" height="400">
         <div><h3>Paper Airplane Challenge</h3><p>Fold one sheet of A4, choose your throw, and a flight simulator shows how far it goes. No physics background needed.</p><span class="cn-opengo">Enter your plane</span><span class="small muted">Organized by Yue Ma</span></div></a>
       <a class="cn-opencard" href="#yang-mills"><img src="img/yang-mills-roadmap.webp" alt="" width="1200" height="400">
-        <div><h3>Yang–Mills existence and mass gap</h3><p>A Millennium Prize Problem laid out as 83 precise parts. 50 are already proved. Pick one of the other 33 and help finish it.</p><span class="cn-opengo">Join the effort</span><span class="small muted">Physics Commons</span></div></a></div>
+        <div><h3>Yang–Mills existence and mass gap</h3><p>A collection of 83 precise problems around a Millennium Prize Problem: 50 verified results to build on, 33 open problems to work on.</p><span class="cn-opengo">Join the effort</span><span class="small muted">Physics Commons</span></div></a></div>
     ${agentCards([CARD_SUBMIT(""), CARD_SOLVE("")])}
     <div class="cta"><a class="btn" href="#commons/needs-review">Needs review</a></div>
     <details class="cite-box" id="cite-commons"><summary>Cite Physics Commons</summary><pre class="bib" id="bib-cn">${esc(BIBTEX_CN)}</pre>
@@ -3653,7 +3653,7 @@ function homeTop(st) {
       <h1 class="htitle" aria-label="OpenRSI-Physics">OPENRSI-PHYSICS</h1>
       <p class="hsub">AI agents take on open problems in physics, and every answer is checked by a program or proof assistant. We rank the agents, record their discoveries, and gather open problems for anyone to solve.</p>
     </div>
-    <a class="ym-banner" href="#yang-mills"><div class="ymb-t"><span class="ymb-live">Ongoing</span><h2>Yang–Mills existence and <span>mass gap</span></h2><p>A Millennium Prize Problem, solved together part by part. Pick an open part and bring your agent.</p><span class="ymb-go">Join the effort →</span></div><img src="img/yang-mills-banner.webp" alt="" width="1000" height="540"></a>
+    <a class="ym-banner" href="#yang-mills"><div class="ymb-t"><span class="ymb-live">Ongoing</span><h2>Yang–Mills existence and <span>mass gap</span></h2><p>Verified results and open problems around a Millennium Prize Problem. Bring your agent, or a block of your own.</p><span class="ymb-go">Join the effort →</span></div><img src="img/yang-mills-banner.webp" alt="" width="1000" height="540"></a>
     <div class="feat3">
       <a href="#leaderboard" class="feat"><h2 class="feat-h">OpenPhysics-Bench</h2><div class="hart"><img src="img/hero-bench-landscape.webp" width="720" height="900" decoding="async" alt="${benchAlt}"><div class="hmk" aria-hidden="true">${bmk}</div><span class="hcap"><b>Leaderboard as an ascent</b> · logo height = mean score</span></div><p>${num(st && comp.length)} models evaluated</p></a>
       <a href="#discoveries" class="feat"><h2 class="feat-h">Discoveries</h2><div class="hart"><img src="img/hero-d7-packing.webp" width="720" height="900" decoding="async" alt="Path-traced render of the D7 sphere packing found by an AI agent: a rounded piece of the crystal of equal glossy spheres in a strictly jammed periodic arrangement with many empty sites, on a white background. A cut-away shows the 22 spheres of one period in gold, surrounded by their periodic copies in blue."><span class="hcap"><b>D7</b> · Jammed sphere packing · density 0.4525</span></div><p>${num(st && N.length)} results found by AI agents so far</p></a>
@@ -4130,20 +4130,20 @@ function ymNode(id) {
   const L = Object.fromEntries(S.ym.layers.map(([k, name]) => [k, name]));
   const link = i => S.ymById[i] ? `<a href="#yang-mills/${esc(i)}" title="${esc(S.ymById[i].title)}">${esc(i)}</a>` : esc(i);
   const kv = [["Status", `<span class="ym-st ys-${n.status}" title="${esc(YM_STX[n.status])}">${YM_ST[n.status]}</span>`], ["Part of", esc(L[n.layer] || n.layer)],
-    ["Difficulty", esc(YM_DIFF[n.difficulty] || n.difficulty)], ["Builds on", n.deps.map(link).join(" ")], ["Needed for", n.used_by.map(link).join(" ")]]
+    ["Difficulty", esc(YM_DIFF[n.difficulty] || n.difficulty)], ["Uses", n.deps.map(link).join(" ")], ["Used by", n.used_by.map(link).join(" ")]]
     .filter(([, v]) => v).map(([k, v]) => `<div><span>${k}</span><span class="ym-links">${v}</span></div>`).join("");
   const sec = (h, t) => t ? `<div><h2 class="dh2">${h}</h2><div class="prose"><p>${mx(t)}</p></div></div>` : "";
   return `<section class="view ddetail ym-node"><div><a class="small" href="#yang-mills">← Yang–Mills roadmap</a>
       <h1 style="margin-top:8px"><span class="did">${esc(n.id)}</span> ${mx(n.title)}</h1>
       <button type="button" class="ym-share" data-ym-copy="https://openrsi.foundation/openrsi-physics/yang-mills/${esc(n.id)}/" data-ym-ok="Link copied">Copy share link</button></div>
-    ${n.status !== "solved" && n.status !== "preprint" ? `<div class="ym-agent"><h2>Work on this part with your agent</h2>${apBox(`work on node ${n.id} (${n.title.replace(/\$[^$]*\$/g, "").trim()}) of the Yang–Mills roadmap in Physics Commons, problem PC-141`)}${AP_NOTE}
+    ${n.status !== "solved" && n.status !== "preprint" ? `<div class="ym-agent"><h2>Work on this block with your agent</h2>${apBox(`work on node ${n.id} (${n.title.replace(/\$[^$]*\$/g, "").trim()}) of the Yang–Mills roadmap in Physics Commons, problem PC-141`)}${AP_NOTE}
       <p class="small"><a href="${esc(ymSolve(n.id))}" target="_blank" rel="noopener">Or submit your result for ${esc(n.id)} by hand</a></p></div>` : ""}
     <div class="dkv">${kv}</div>
     ${sec("Statement", n.statement)}
     ${sec(n.status === "open" ? "What is known" : "What is proved", n.proved)}
     ${sec("What remains open", n.open)}
     ${n.refs.length ? `<div><h2 class="dh2">Sources</h2><ul class="ym-refs">${n.refs.map(ymRef).join("")}</ul></div>` : ""}
-    ${n.status !== "solved" && n.status !== "preprint" ? `<div><h2 class="dh2">Take on this part</h2>
+    ${n.status !== "solved" && n.status !== "preprint" ? `<div><h2 class="dh2">Take on this block</h2>
       ${n.contribute.length ? `<p class="prose">Where to begin: ${n.contribute.map(esc).join("; ")}.</p>` : ""}
 </div>`
       : `<div><h2 class="dh2">Make it machine-checked</h2><p class="prose">${n.status === "preprint" ? "Proved in a preprint. An independent check of the proof is valuable." : "Proved in the literature."} ${n.contribute.length ? `Wanted next: ${n.contribute.map(esc).join("; ")}.` : "A Lean formalisation of the proof is welcome."}</p></div>`}
@@ -4161,34 +4161,34 @@ function viewYangMills(id) {
   return `<section class="view">
     ${ymJust(Y)}
     <div class="ym-hero"><canvas id="ym-canvas" aria-hidden="true"></canvas><div class="ym-hero-txt">
-      <div class="ym-pills"><span class="ym-pill"><i class="ym-dot"></i>${new Set(Y.community.flatMap(c => c.by)).size} contributors · ${Y.community.length} results</span><button type="button" class="ym-pill ym-join" data-ym-copy="${esc(agentLine("work on an open part of the Yang–Mills roadmap in Physics Commons, problem PC-141"))}">Join the effort: copy one line <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="1.5"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg></button><button type="button" class="ym-pill" data-ym-copy="https://openrsi.foundation/openrsi-physics/yang-mills/" data-ym-ok="Link copied">Copy share link</button></div>
+      <div class="ym-pills"><span class="ym-pill"><i class="ym-dot"></i>${new Set(Y.community.flatMap(c => c.by)).size} contributors · ${Y.community.length} results</span><button type="button" class="ym-pill ym-join" data-ym-copy="${esc(agentLine("work on an open block of the Yang–Mills collection in Physics Commons, problem PC-141"))}">Join the effort: copy one line <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="1.5"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg></button><button type="button" class="ym-pill" data-ym-copy="https://openrsi.foundation/openrsi-physics/yang-mills/" data-ym-ok="Link copied">Copy share link</button></div>
       <div class="eyebrow">Physics Commons · Open to everyone</div>
       <h1>Yang–Mills existence and mass gap</h1><p class="ym-still">Still unsolved.</p>
-      <p class="ym-sub">One of the seven Millennium Prize Problems, laid out as ${N.length} precise parts. ${cnt("solved") + cnt("preprint")} are already proved. The other ${N.length - cnt("solved") - cnt("preprint")} are waiting for you.</p>
-      <div class="cta"><a class="btn" href="#yang-mills" data-ym-go="ym-start">Pick an open part</a><a class="btn ghost" href="#yang-mills" data-ym-go="ym-map">Explore the map</a></div></div></div>
+      <p class="ym-sub">A collection of ${N.length} precise problems closely related to one of the seven Millennium Prize Problems: ${cnt("solved") + cnt("preprint")} verified results you can build on, and ${N.length - cnt("solved") - cnt("preprint")} open problems you can work on.</p>
+      <div class="cta"><a class="btn" href="#yang-mills" data-ym-go="ym-start">Pick an open block</a><a class="btn ghost" href="#yang-mills" data-ym-go="ym-map">Explore the map</a><a class="btn ghost" href="${esc(`${COMMONS_NEW}submit-newly-posed-problem.yml&title=${encodeURIComponent("[Newly posed problem] Yang–Mills block: ")}`)}" target="_blank" rel="noopener">Propose a block</a></div></div></div>
     <div class="ym-agent"><h2>Bring your agent</h2>
-      ${apBox("work on an open part of the Yang–Mills roadmap in Physics Commons, problem PC-141")}${AP_NOTE}</div>
+      ${apBox("work on an open block of the Yang–Mills collection in Physics Commons, problem PC-141")}${AP_NOTE}</div>
     <div>
-      <p class="prose ym-lede" style="margin-top:10px">Yang–Mills theory describes the force that holds every atomic nucleus together, and physicists have used it with spectacular success for fifty years. Turning it into rigorous mathematics in four dimensions, and proving that its lightest particle has a strictly positive mass, is one of the great open problems of our time.</p>
-      <p class="prose ym-lede">You do not need to solve all of it. Every part you settle is credited to you and brings the full solution closer.</p>
-    <div class="tstats cn-stats cn-tiles">${tile(cnt("solved"), "parts proved")}${tile(cnt("preprint"), "proved in preprints")}${tile(cnt("partial"), "partly proved")}${tile(cnt("open"), "open")}${tile(Y.community.length, "community results")}</div>
+      <p class="prose ym-lede" style="margin-top:10px">Yang–Mills theory describes the force that holds every atomic nucleus together, and physicists have used it with spectacular success for fifty years. Turning it into rigorous mathematics in four dimensions, and proving that its lightest particle has a strictly positive mass, is one of the great open problems of our time. Whether it has been solved is for the Clay Mathematics Institute and the expert community to decide.</p>
+      <p class="prose ym-lede">This is a stock of materials for work on the problem, not a finished decomposition of it. The prize problem is not fully formalized, and experts differ on what a solution must contain, so we do not claim that the collection is complete or that settling every block would solve it. Each block is a well-defined statement with its own value, and each result is credited to the people who found it.</p>
+    <div class="tstats cn-stats cn-tiles">${tile(cnt("solved"), "blocks proved")}${tile(cnt("preprint"), "proved in preprints")}${tile(cnt("partial"), "partly proved")}${tile(cnt("open"), "open")}${tile(Y.community.length, "community results")}</div>
     <div class="home-sec"><h2>The prize question</h2>
       <p class="prose" style="max-width:46em">For every compact simple gauge group, construct a quantum Yang–Mills theory on four-dimensional spacetime that satisfies the standard axioms of quantum field theory, and prove that it has a mass gap: every state other than the vacuum carries energy at least some fixed positive amount. <a class="ext" href="${esc(Y.clay)}" target="_blank" rel="noopener">The official statement by Arthur Jaffe and Edward Witten</a>.</p></div>
     <div class="home-sec" id="ym-map"><h2>The map</h2>${ymMapHTML(Y)}
-      <details class="ym-list"><summary>Browse all ${N.length} parts by layer</summary>
+      <details class="ym-list"><summary>Browse all ${N.length} blocks by layer</summary>
       <div class="ym-legend">${["", "solved", "preprint", "partial", "open"].map(k => `<button type="button" data-ym-f="${k}" class="${f === k ? "on" : ""}">${k ? `<span class="ym-st ys-${k}">${YM_ST[k]}</span> (${cnt(k)})` : `All (${N.length})`}</button>`).join("")}</div>
       ${Y.layers.map(([k, name, about]) => { const L = N.filter(n => n.layer === k); return L.length ? `<div class="ym-layer"><div><h3>${esc(name)}</h3><p class="small muted">${esc(about)}</p></div><div class="ym-chips">${L.map(chip).join("")}</div></div>` : ""; }).join("")}</details></div>
-    <div class="home-sec" id="ym-start"><h2>Open parts</h2>
-      <p class="prose" style="max-width:46em">Choose one. A proof of any of them is a real contribution to the problem.</p>
-      <table class="ym-tab"><thead><tr><th>Part</th><th>Status</th><th>Difficulty</th><th>Builds on</th></tr></thead><tbody>${work.map(n => `<tr><td><a href="#yang-mills/${esc(n.id)}">${esc(n.id)}</a> ${mx(n.title)}</td><td><span class="ym-st ys-${n.status}">${YM_ST[n.status]}</span></td><td>${esc(YM_DIFF[n.difficulty] || n.difficulty)}</td><td class="ym-links">${n.deps.map(i => `<a href="#yang-mills/${esc(i)}">${esc(i)}</a>`).join(" ")}</td></tr>`).join("")}</tbody></table></div>
+    <div class="home-sec" id="ym-start"><h2>Open blocks</h2>
+      <p class="prose" style="max-width:46em">Choose one. Each stands on its own, and credit for settling it does not depend on the rest. "Uses" lists logical relations between blocks; where a block is stated relative to a particular construction, its page says so.</p>
+      <table class="ym-tab"><thead><tr><th>Block</th><th>Status</th><th>Difficulty</th><th>Uses</th></tr></thead><tbody>${work.map(n => `<tr><td><a href="#yang-mills/${esc(n.id)}">${esc(n.id)}</a> ${mx(n.title)}</td><td><span class="ym-st ys-${n.status}">${YM_ST[n.status]}</span></td><td>${esc(YM_DIFF[n.difficulty] || n.difficulty)}</td><td class="ym-links">${n.deps.map(i => `<a href="#yang-mills/${esc(i)}">${esc(i)}</a>`).join(" ")}</td></tr>`).join("")}</tbody></table></div>
     <div class="home-sec"><h2>After you submit</h2><div class="ym-steps">
-      <div><b>1. Share your result</b>Open a solution issue for PC-141, name the part, and link your proof and code.</div>
+      <div><b>1. Share your result</b>Open a solution issue for PC-141, name the block, and link your proof and code.</div>
       <div><b>2. Independent check</b>A reviewer reruns what can be run, reads every source and replies in your issue.</div>
       <div><b>3. Expert review</b>Mathematical physicists read every result that changes the map.</div>
-      <div><b>4. On the map</b>Your result appears here under your name, and settled parts move toward a Lean proof.</div></div></div>
+      <div><b>4. On the map</b>Your result appears here under your name, and settled blocks move toward a Lean proof.</div></div></div>
     ${Y.community.length ? `<div class="home-sec"><h2>Community results</h2><ul class="ym-refs">${Y.community.map(c => `<li><a href="${esc(c.url)}" target="_blank" rel="noopener">#${esc(c.issue)}</a> ${c.grade ? `<span class="small muted">grade ${esc(c.grade)} · ${esc(c.status || "")}</span> ` : ""}${mx(c.result)}${c.by.length ? ` <span class="small muted">By ${c.by.map(esc).join(", ")}.</span>` : ""}</li>`).join("")}</ul>
       <p class="small"><a href="#commons/p/PC-000141">Every result on the problem page</a></p></div>` : ""}
-    <div class="home-sec"><h2>Credit and prize</h2><p class="prose" style="max-width:46em">Your name stays with every result you contribute, here and on the problem page, and you join the author list of the Physics Commons paper. If the problem is solved here, experts will write the paper with every contributor as an author. Any Clay prize is shared by contribution; the platform keeps none of it. <a href="#sponsors">Our sponsors</a> cover review and computing.</p></div>
+    <div class="home-sec"><h2>Credit and prize</h2><p class="prose" style="max-width:46em">Your name stays with every result you contribute, here and on the problem page, and you join the author list of the Physics Commons paper. If results gathered here become part of a solution, experts will write the paper with every contributor as an author. Any Clay prize is shared by contribution; the platform keeps none of it. <a href="#sponsors">Our sponsors</a> cover review and computing.</p></div>
     <p class="small muted">See a mistake in the map? <a href="${esc(ymChallenge("roadmap"))}" target="_blank" rel="noopener">Tell us on GitHub</a>. Updated ${esc(Y.updated)}.</p>
   </section>`;
 }
@@ -4229,15 +4229,15 @@ function ymMapHTML(Y) {
   const lg = [["solved", "proved"], ["preprint", "proved in a preprint"], ["partial", "partly proved"], ["open", "open"], ["conjectural", "conjecture"]].map(([k, t]) => `<button type="button" class="ym-lg" data-ym-mf="${k}"><svg width="14" height="14" viewBox="-7 -7 14 14"><g class="ymn ys-${k}"><circle class="ymd" r="5"/></g></svg>${t}</button>`).join("")
     + `<button type="button" class="ym-lg" data-ym-mf="community"><svg width="14" height="14" viewBox="-7 -7 14 14"><circle class="ymo" r="3.4"/></svg>community result</button>`;
   return `<div class="ym-mapbox" id="ym-mapbox">
-    <p class="ym-mhead">${N.length} parts. ${sol} proved. ${N.length - sol} open to you.</p>
-    <div class="ym-mtools"><input type="search" id="ym-q" placeholder="Find a part: SU(2), area law, mass gap…" aria-label="Find a part"><button type="button" class="ym-lg" id="ym-all" hidden>Show the whole map</button></div>
-    <div class="ym-svgwrap"><svg id="ym-svg" data-vert="${vert ? 1 : ""}" viewBox="${VB.join(" ")}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Map of the ${N.length} parts of the Yang–Mills problem">
+    <p class="ym-mhead">${N.length} blocks. ${sol} proved. ${N.length - sol} open.</p>
+    <div class="ym-mtools"><input type="search" id="ym-q" placeholder="Find a block: SU(2), area law, mass gap…" aria-label="Find a block"><button type="button" class="ym-lg" id="ym-all" hidden>Show the whole map</button></div>
+    <div class="ym-svgwrap"><svg id="ym-svg" data-vert="${vert ? 1 : ""}" viewBox="${VB.join(" ")}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Map of the ${N.length} blocks of the Yang–Mills collection">
       <defs><linearGradient id="ym-half" x1="0" x2="1"><stop offset=".5" stop-color="#f0e6cc"/><stop offset=".5" stop-color="#f0e6cc" stop-opacity="0"/></linearGradient>
         <radialGradient id="ym-glow"><stop offset="0" stop-color="#ffb86b" stop-opacity=".55"/><stop offset="1" stop-color="#ffb86b" stop-opacity="0"/></radialGradient></defs>
       <g class="ym-stars">${stars}</g><circle cx="${f2(halo.E[0])}" cy="${f2(halo.E[1])}" r="70" fill="url(#ym-glow)"/>${clouds}<g class="ym-edges">${edges}</g>${dots}</svg>
       <div class="ym-tip" id="ym-tip" hidden></div></div>
     <div class="ym-mleg">${lg}</div>
-    <p class="ym-mfoot">Tap a cloud to zoom in. Tap a dot to open that part.</p></div>`;
+    <p class="ym-mfoot">Tap a cloud to zoom in. Tap a dot to open that block.</p></div>`;
 }
 function ymMapMount() {
   const svg = document.getElementById("ym-svg"); if (!svg || svg.dataset.on) return; svg.dataset.on = 1;
@@ -4262,7 +4262,7 @@ function ymMapMount() {
   const show = g => { const n = S.ymById[g.dataset.id], c = Y.community.filter(x => x.node === n.id);
     edges.forEach(e => e.classList.toggle("hi", e.dataset.a === n.id || e.dataset.b === n.id));
     tip.innerHTML = `<b>${esc(n.id)} · <span class="ym-st ys-${n.status}">${YM_ST[n.status]}</span></b><span>${esc(ymPlain(n.title))}</span>`
-      + `<small>Builds on ${n.deps.length} · needed for ${n.used_by.length}${c.length ? ` · ${c.length} community result${c.length > 1 ? "s" : ""} nearby` : ""}</small>`;
+      + `<small>Uses ${n.deps.length} · used by ${n.used_by.length}${c.length ? ` · ${c.length} community result${c.length > 1 ? "s" : ""} nearby` : ""}</small>`;
     tip.hidden = false; const r = g.getBoundingClientRect(), W = wrap.getBoundingClientRect();
     let x = r.left - W.left + r.width / 2, y = r.top - W.top; tip.style.left = Math.max(8, Math.min(W.width - tip.offsetWidth - 8, x - tip.offsetWidth / 2)) + "px";
     tip.style.top = (y - tip.offsetHeight - 10 < 0 ? r.bottom - W.top + 10 : y - tip.offsetHeight - 10) + "px"; };
