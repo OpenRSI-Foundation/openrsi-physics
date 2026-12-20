@@ -1184,6 +1184,8 @@ header.bar .wrap { gap: 14px } nav.tabs { gap: 2px 14px } .bar-ext { gap: 12px }
 .ym-lede { font-size: var(--s-lg); max-width: 44em }
 .ym-agent { border: 2px solid var(--accent); border-radius: 4px; padding: 14px 16px 6px; margin: 14px 0 18px; background: var(--bg-2, rgba(30,80,160,.04)) }
 .ym-agent h2 { font: 600 var(--s-lg)/1.25 var(--f-sans); margin: 0 0 10px }
+.ym-share { font: 500 var(--s-sm)/1 var(--f-sans); color: var(--accent); background: none; border: 1px solid var(--accent); border-radius: 999px; padding: 6px 12px; cursor: pointer; margin-top: 4px }
+.ym-share:hover { background: var(--accent-tint) }
 .ym-banner { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.15fr); align-items: stretch; margin: 8px 0 40px; text-align: left; border-radius: 10px; overflow: hidden; background: #0b1024; color: #fff; text-decoration: none; box-shadow: 0 6px 28px rgba(10,16,40,.28); transition: transform .15s, box-shadow .15s }
 .ym-banner:hover { transform: translateY(-2px); box-shadow: 0 10px 34px rgba(10,16,40,.38); text-decoration: none }
 .ym-banner .ymb-t { padding: 26px 28px 24px; display: flex; flex-direction: column; justify-content: center; gap: 10px }
@@ -4130,7 +4132,8 @@ function ymNode(id) {
     .filter(([, v]) => v).map(([k, v]) => `<div><span>${k}</span><span class="ym-links">${v}</span></div>`).join("");
   const sec = (h, t) => t ? `<div><h2 class="dh2">${h}</h2><div class="prose"><p>${mx(t)}</p></div></div>` : "";
   return `<section class="view ddetail ym-node"><div><a class="small" href="#yang-mills">← Yang–Mills roadmap</a>
-      <h1 style="margin-top:8px"><span class="did">${esc(n.id)}</span> ${mx(n.title)}</h1></div>
+      <h1 style="margin-top:8px"><span class="did">${esc(n.id)}</span> ${mx(n.title)}</h1>
+      <button type="button" class="ym-share" data-ym-copy="https://openrsi.foundation/openrsi-physics/yang-mills/${esc(n.id)}/" data-ym-ok="Link copied">Copy share link</button></div>
     ${n.status !== "solved" && n.status !== "preprint" ? `<div class="ym-agent"><h2>Work on this part with your agent</h2>${apBox(`work on node ${n.id} (${n.title.replace(/\$[^$]*\$/g, "").trim()}) of the Yang–Mills roadmap in Physics Commons, problem PC-141`)}${AP_NOTE}
       <p class="small"><a href="${esc(ymSolve(n.id))}" target="_blank" rel="noopener">Or submit your result for ${esc(n.id)} by hand</a></p></div>` : ""}
     <div class="dkv">${kv}</div>
@@ -4156,7 +4159,7 @@ function viewYangMills(id) {
   return `<section class="view">
     ${ymJust(Y)}
     <div class="ym-hero"><canvas id="ym-canvas" aria-hidden="true"></canvas><div class="ym-hero-txt">
-      <div class="ym-pills"><span class="ym-pill"><i class="ym-dot"></i>${new Set(Y.community.flatMap(c => c.by)).size} contributors · ${Y.community.length} results</span><button type="button" class="ym-pill ym-join" data-ym-copy="${esc(agentLine("work on an open part of the Yang–Mills roadmap in Physics Commons, problem PC-141"))}">Join the effort: copy one line <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="1.5"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg></button></div>
+      <div class="ym-pills"><span class="ym-pill"><i class="ym-dot"></i>${new Set(Y.community.flatMap(c => c.by)).size} contributors · ${Y.community.length} results</span><button type="button" class="ym-pill ym-join" data-ym-copy="${esc(agentLine("work on an open part of the Yang–Mills roadmap in Physics Commons, problem PC-141"))}">Join the effort: copy one line <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="1.5"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg></button><button type="button" class="ym-pill" data-ym-copy="https://openrsi.foundation/openrsi-physics/yang-mills/" data-ym-ok="Link copied">Copy share link</button></div>
       <div class="eyebrow">Physics Commons · Open to everyone</div>
       <h1>Yang–Mills existence and mass gap</h1><p class="ym-still">Still unsolved.</p>
       <p class="ym-sub">One of the seven Millennium Prize Problems, laid out as ${N.length} precise parts. ${cnt("solved") + cnt("preprint")} are already proved. The other ${N.length - cnt("solved") - cnt("preprint")} are waiting for you.</p>
@@ -4315,7 +4318,7 @@ function ymHeroMount() {
 }
 document.addEventListener("click", e => {
   const b = e.target.closest("[data-ym-f]"); if (b) { S.ymF = b.dataset.ymF; const y = scrollY; go(); scrollTo(0, y); return; }
-  const cp = e.target.closest("[data-ym-copy]"); if (cp) { const t = cp.dataset.ymCopy, lab = cp.innerHTML, ok = () => { cp.textContent = "Copied. Paste it into your agent"; setTimeout(() => { cp.innerHTML = lab; }, 1800); };
+  const cp = e.target.closest("[data-ym-copy]"); if (cp) { const t = cp.dataset.ymCopy, lab = cp.innerHTML, ok = () => { cp.textContent = cp.dataset.ymOk || "Copied. Paste it into your agent"; setTimeout(() => { cp.innerHTML = lab; }, 1800); };
     try { navigator.clipboard.writeText(t).then(ok, () => prompt("Copy this line", t)); } catch (x) { prompt("Copy this line", t); } return; }
   const g = e.target.closest("[data-ym-go]"); if (g) { e.preventDefault(); document.getElementById(g.dataset.ymGo)?.scrollIntoView({ behavior: "smooth" }); }
 });
