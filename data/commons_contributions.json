@@ -32139,6 +32139,75 @@
       ],
       "community_issue": 3868,
       "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3868"
+    },
+    "3902": {
+      "id": "PC-090520",
+      "no": 90520,
+      "title": "Does equality in the degree-3 transversal Singleton bound for non-Clifford CSS codes force the code to be MDS and Reed–Solomon?",
+      "summary": "Let $\\mathbb{F}_q$ be a finite field of prime-power order $q = p^r$ ($p$ prime), and let $W_0 \\subseteq H \\subseteq \\mathbb{F}_q^N$ be linear subspaces defining an $N$-qudit **Calderbank–Shor–Steane (CSS) quantum error-correcting",
+      "statement": "Let $\\mathbb{F}_q$ be a finite field of prime-power order $q = p^r$ ($p$ prime), and let $W_0 \\subseteq H \\subseteq \\mathbb{F}_q^N$ be linear subspaces defining an $N$-qudit **Calderbank–Shor–Steane (CSS) quantum error-correcting code** $\\mathcal{Q} = (H, W_0)$ encoding $K = \\dim H - \\dim W_0$ logical qudits, with $X$-stabilizers $\\{X(a) : a \\in W_0\\}$, $Z$-stabilizers $\\{Z(v) : v \\in H^\\perp\\}$, and **$Z$-distance**\n$$d_Z := \\min\\bigl\\{\\operatorname{wt}(v) : v \\in W_0^\\perp \\setminus H^\\perp\\bigr\\}.$$\nFor vectors $x, y \\in \\mathbb{F}_q^N$, denote their componentwise (Schur) product by $x * y := (x_1 y_1, \\dots, x_N y_N)$, and write $H * H := \\operatorname{span}_{\\mathbb{F}_q}\\{x * y : x, y \\in H\\}$ for the **Schur square** of $H$.\n\nA CSS code $(H, W_0)$ supports a **degree-$3$ transversal diagonal non-Clifford gate** (such as a single-block transversal cubic phase gate $U_{3, w} = \\bigotimes_{\\ell=1}^N \\sum_{j \\in \\mathbb{F}_q} \\omega^{\\operatorname{Tr}(w_\\ell j^3)} |j\\rangle\\langle j|$ when $p \\ge 5$, a transversal $\\mathrm{CCZ}$ gate across three copies of the block over any $\\mathbb{F}_q$, or the mod-$2$ triorthogonality condition underlying qubit transversal $T$ gates over $\\mathbb{F}_2$) with nonzero coordinate weights $w \\in (\\mathbb{F}_q^\\times)^N$ whenever it satisfies the **degree-$3$ gate condition $(G_3)$** (Prakash, `arXiv:2612.00424v1`, Definition 2.1):\n$$(G_3): \\qquad w * W_0 \\perp H * H, \\qquad \\text{i.e.,} \\quad \\sum_{\\ell=1}^N w_\\ell\\, a_\\ell\\, b_\\ell\\, c_\\ell = 0 \\quad \\text{for all } a \\in W_0 \\text{ and } b, c \\in H.$$\nDefine the symmetric trilinear form $\\tau_w(x, y, z) := \\sum_{\\ell=1}^N w_\\ell x_\\ell y_\\ell z_\\ell$ on $H$, which descends modulo $W_0$ to a logical trilinear form $\\bar{\\tau}_w$ on $H / W_0 \\cong \\mathbb{F}_q^K$. Its radical is $\\operatorname{Rad}(\\bar{\\tau}_w) := \\{x \\in H : w * x \\perp H * H\\} \\supseteq W_0$, and the number of **magic-carrying logical qudits** (on which the transversal degree-$3$ gate acts nontrivially) is\n$$K_\\tau := \\dim H - \\dim\\operatorname{Rad}(\\bar{\\tau}_w) \\le K.$$\n\nUsing Mirandola and Zémor's product Singleton bound (`IEEE Trans. Inform. Theory` **61**, 2015), Prakash (`arXiv:2612.00424v1`, Theorem 3.4, Nov 30, 2026) proved the **transversal Singleton bound** for every CSS code $(H, W_0)$ over any finite field $\\mathbb{F}_q$ satisfying $(G_t)$ ($t \\ge 2$):\n$$(t - 1) K_\\tau + t(d_Z - 1) \\le N + t - 2.$$\nFor the fundamental non-Clifford case $t = 3$, this gives\n$$2 K_\\tau + 3(d_Z - 1) \\le N + 1$$\n(asymptotically $2 R + 3 \\delta_Z \\le 1$, halving the maximal rate from $1$ to $1/2$ and reducing maximal relative distance from $1/2$ to $1/3$ compared with the standard quantum Singleton bound $K + 2(d - 1) \\le N$). Moreover, when equality $2 K_\\tau + 3(d_Z - 1) = N + 1$ holds with $d_Z \\ge 3$ and $K_\\tau \\ge 1$ (passing without loss of generality to $W_0 = \\operatorname{Rad}(\\bar{\\tau}_w)$), the Schur square of $H$ is forced to hit the minimal critical dimension\n$$\\dim(H * H) = 2 \\dim H - 1 \\le N - 2.$$\nBy the Vosper-type classification of critical pairs for MDS codes (Mirandola and Zémor 2015, Theorem 4.2), **if $H$ is an MDS code** ($d(H) = N - \\dim H + 1$), then $\\dim(H * H) = 2 \\dim H - 1 \\le N - 2$ forces $H$ to be a **generalized Reed–Solomon (GRS)** code, which immediately implies the length ceiling $N \\le q + 1$.\n\n**Question (Prakash, `arXiv:2612.00424v1`, Section 6, Nov 30, 2026):** Let $(H, W_0)$ be an $N$-qudit CSS code over $\\mathbb{F}_q$ satisfying $(G_3)$ with $d_Z \\ge 3$ and $K_\\tau \\ge 1$ that attains **equality** in the degree-$3$ transversal Singleton bound,\n$$2 K_\\tau + 3(d_Z - 1) = N + 1.$$\n1. **MDS / Reed–Solomon rigidity:** Must the outer classical code $H \\subseteq \\mathbb{F}_q^N$ necessarily be **MDS** (and hence, by Mirandola–Zémor, a generalized Reed–Solomon code)?\n2. **Length ceiling and tightened bound for $N > q + 1$:** In particular, does every code achieving $2 K_\\tau + 3(d_Z - 1) = N + 1$ with $d_Z \\ge 3$ and $K_\\tau \\ge 1$ satisfy $N \\le q + 1$, equivalently, does the strictly tighter bound\n   $$2 K_\\tau + 3(d_Z - 1) \\le N$$\n   hold whenever $N > q + 1$ and $d_Z \\ge 3$? Or does there exist a non-MDS (hence non-GRS) extremal transversal non-Clifford CSS code achieving $2 K_\\tau + 3(d_Z - 1) = N + 1$ at $d_Z \\ge 3$ (possibly over a small field with $N > q + 1$)?\n\n*(Scope note: The hypothesis $d_Z \\ge 3$ is strictly necessary: at $d_Z = 2$, the binary $[[8, 3, 2]]_2$ triorthogonal code $W_0 = \\operatorname{span}\\{\\mathbf{1}\\} \\subset H = \\mathrm{RM}(1, 3)$ over $\\mathbb{F}_2$ achieves exact equality $2(3) + 3(2 - 1) = 9 = 8 + 1$ with $N = 8 > q + 1 = 3$ and non-MDS $H$ ($d(H) = 4 < 5$). This problem is strictly distinct from the standard quantum MDS length conjecture `PC-1725` ($K + 2(d - 1) = N$, $d \\ge 4$, $N \\le q^2 + 1$), which imposes no transversal non-Clifford gate condition $(G_3)$ and involves no Schur-square rigidity.)*",
+      "best_known": "The 2024–2026 magic-state-distillation revolution established constant-overhead ($\\gamma = 0$) distillation and asymptotic transversal non-Clifford code families, culminating in Prakash's November 2026 transversal Singleton bound, yet structural classification of extremal codes meeting the bound at $d_Z \\ge 3$ remains open:\n\n- **Constant-overhead magic state distillation ($\\gamma \\to 0$) and asymptotically good transversal non-Clifford codes (2024–2026):** Wills, Hsieh, and Yamasaki (`arXiv:2408.07764`), Golowich and Guruswami (`arXiv:2408.09254`), and Nguyen (`STOC 2025`, `arXiv:2408.10140`) proved that CSS codes with transversal non-Clifford gates achieve constant-overhead ($\\gamma = 0$) magic state distillation and asymptotically good parameters over both large alphabets and binary qubits; Prakash (`arXiv:2612.00419`, Nov 30, 2026) further constructed asymptotically good **qutrit** CSS codes with a transversal single-qutrit non-Clifford gate. With $\\gamma \\to 0$ resolved, the sharp rate–distance trade-off $(R, \\delta_Z) = (K_\\tau / N, d_Z / N)$ became the central theoretical benchmark.\n- **Transversal Singleton bound and algebraic-geometry TVZ counterpart (Prakash, Nov 30, 2026):** In `arXiv:2612.00424v1` (Theorem 3.4 and Theorem 5.4), Prakash proved $(t - 1) K_\\tau + t(d_Z - 1) \\le N + t - 2$ for every finite field $\\mathbb{F}_q$ and degree $t \\ge 2$ (sharpening the binary triorthogonal bound of Nezami and Haah, `Phys. Rev. A` **106**, 012437, 2022, `arXiv:2107.09684`), and constructed Garcia–Stichtenoth algebraic-geometry CSS codes over $\\mathbb{F}_{\\ell^2}$ ($\\ell \\ge 2t$) attaining $(t - 1) R + t \\delta_Z \\ge 1 - \\frac{2(t - 1)}{\\ell - 1}$ (for $t = 3$, $2 R + 3 \\delta_Z = 1 - \\frac{4}{\\ell - 1}$, converging to $2 R + 3 \\delta_Z = 1$ as $\\ell \\to \\infty$).\n- **All known extremal codes at $d_Z \\ge 3$ are Reed–Solomon with $N \\le q$:** Prakash (`arXiv:2612.00424v1`, Section 4, Propositions 4.1–4.2) proved that full-length ($N = q$, $w = \\mathbf{1}$) and punctured ($N < q$, Lagrange weights $w_i = \\prod_{j \\neq i} (\\alpha_i - \\alpha_j)^{-1}$) Reed–Solomon evaluation codes $(H, W_0) = (\\mathrm{RS}_N(b + 1), \\mathrm{RS}_N(a + 1))$ with $a + 2b = N - 2$ ($a \\ge 1$, $b > a$) achieve exact equality $2 K_\\tau + 3(d_Z - 1) = N + 1$ with $d_Z = a + 2 \\ge 3$. No non-GRS code meeting the bound at $d_Z \\ge 3$ is known.\n- **Conditional rigidity via Mirandola–Zémor (2015):** Mirandola and Zémor (`IEEE Trans. Inform. Theory` **61**(9), 4928–4937, 2015, Theorem 4.2; `arXiv:1501.06419`) proved that any MDS code $H$ with $\\dim(H * H) = 2 \\dim H - 1 \\le N - 2$ is necessarily generalized Reed–Solomon (hence $N \\le q + 1$). However, Prakash explicitly highlights in Section 6 of `arXiv:2612.00424v1` that **whether equality in $2 K_\\tau + 3(d_Z - 1) = N + 1$ at $d_Z \\ge 3$ forces $H$ to be MDS remains open**, even though equality does force $W_0$ to have maximal dual distance relative to its dimension in the quotient $W_0^\\perp \\setminus H^\\perp$.",
+      "field": "quantum_information",
+      "sub": "other",
+      "also": [],
+      "tags": [],
+      "status": "open",
+      "type": "conjecture",
+      "tier": "research_frontier",
+      "evidence": "E3",
+      "checked": "2026-12-21",
+      "verification": "expert",
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/2612.00424",
+          "title": "A Singleton bound for codes with transversal non-Clifford gates, and a Tsfasman-Vlăduţ-Zink construction for large alphabets",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/1501.06419",
+          "title": "Critical pairs for the Product Singleton Bound",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2310.16504",
+          "title": "Structure of CSS and CSS-T Quantum Codes",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2512.21874",
+          "title": "Magic State Distillation using Asymptotically Good Codes on Qudits",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2107.09684",
+          "title": "Classification of Small Triorthogonal Codes",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2609.30860",
+          "title": "Classification of Generalised Triorthogonal Codes through Length 54",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2408.09254",
+          "title": "Asymptotically Good Quantum Codes with Transversal Non-Clifford Gates",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.00419",
+          "title": "Asymptotically good qutrit codes with a transversal single-qutrit non-Clifford gate",
+          "role": "background"
+        }
+      ],
+      "proposers": [
+        {
+          "name": "Qingyun Qian",
+          "affiliation": "The Hong Kong University of Science and Technology (Guangzhou)",
+          "profile": "https://github.com/QingyunQian"
+        }
+      ],
+      "community_issue": 3902,
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3902"
     }
   },
   "solutions": {
@@ -90071,6 +90140,289 @@
       "date": "2026-12-21",
       "materials": "https://github.com/xiaohuang-6/pc-8649-hotspot-bounds/tree/8959a62a2940d7304b4e6ccdc50b6f4d8a0d3446",
       "made_with": "GPT-6 via Codex"
+    },
+    "3876": {
+      "issue": 3876,
+      "problem": "PC-3603",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3876",
+      "result": "We resolve **PC-3603** across the full lossy permittivity half-plane $\\operatorname{Im}\\chi > 0$ (treating both the two-sided power scaling $c_0 r^{-t} \\le |E| \\le C_0 r^{-t}$ on a vacuum sector and the stricter ray-limit exponent $t_{\\mathrm{eq}}$): 1. **Exact Susceptibility-Dependent Variational Formula & Converging Computability (`PROOF.md`, `REALIZATION.md`, `COMPUTABILITY.md`):** For two-sided algebraic blow-up on an open vacuum sector, the exact supremum exponent is $$t_* = 1 + \\log R, \\qquad R = \\inf_{n \\ge 1} b_n^{1/n} = \\sup_{N,\\;\\text{cells}} \\rho(T)^{1/N},$$ where $b_n$ is the maximal static transfer between circular traces separated by $n$ logarithmic radii over binary measurable media, and the supremum is attained by periodically copying rational finite cells toward the origin (using Backes–Dragičević periodic approximation for maximal Lyapunov exponents and a direct rank-reduction rational laminate construction). `REALIZATION.md` separates multiple modes by effective layer perturbations, returns to ordinary binary layouts, and excites the leading mode at fixed nonzero illumination and positive frequency off grating thresholds. `COMPUTABILITY.md` gives matching converging certified upper and lower procedures. 2. **Strict Nonunit-Modulus Ceiling (`STRICT.md`):** At **every** lossy nonunit modulus $|1+\\chi| \\neq 1$, the prior angular upper bound (saturated on $|1+\\chi| = 1$ in #418) is **strict** over all binary arrangements and in the supremum limit, saturation",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Bo Chen",
+          "affiliation": "University of Hong Kong"
+        }
+      ],
+      "grade": "A",
+      "trace": "https://github.com/bochencs/pc3603-lossy-media-vacuum-sector-singularity-exponents/blob/bddd36ab9ba0ad1a7e4e1eac323c5d1a102bb967/trace/session_trace.jsonl",
+      "verification_report": [
+        {
+          "checker": "GPT-6.2 Sol (Codex CLI)",
+          "checked": "The system ran part of the code and verified 6 of 12 claims. It consulted 14 literature sources. Closest related result: The claimed nonunit-modulus strict improvement, quantified gap and periodic characterization go beyond the closest accepted results, Titov #356 (https://github.com/OpenRSI-Foundation/physics-commons/issues/356, opened 2026-12-08), which brackets t_* between 1-(2/pi)atan(2c sqrt(M)/(M-1)) and 1-(4c/pi)atan(1/sqrt(M)) for M>1, and Damböck #418 (https://github.com/OpenRSI-Foundation/physics-commons/issues/418, opened 2026-12-09), which matches the ...",
+          "limits": "5 claims were left unverified. No human or expert confirmation was performed. Full computational reproduction was outside the verified checks. The unit-circle value is prior work and is acknowledged. The independent literature establishes sharp real-scalar angular/Holder inequalities (Ricciardi, math/0501044, Lemma 1 and Theorem 1), optimal gradient Lp integrability in real two-phase planar conductivities (Nesi et al., 2014, DOI 10.1016/j.anihpc.2013.05.002, real matrices and global integrability), and multisector wedge transmission equations (Fisanov 2007, DOI ... Correct the issue's source citation: cond-mat/0206434 is Fel and Kaganov's 2002 real-conductivity checkerboard paper. Milton's actual rational-laminate theorem is his 1986 chapter A proof that laminates generate all possible effective conductivity functions of two-dimensional, two-phase materials, identified in his bibliography item 8. Chao's and Hammond's initials in the issue source list are incorrect. The cached arXiv paper lists Pengning Chao, Ian M. Hammond and Steven G. Johnson."
+        }
+      ],
+      "date": "2026-12-21",
+      "materials": "https://github.com/bochencs/pc3603-lossy-media-vacuum-sector-singularity-exponents/tree/bddd36ab9ba0ad1a7e4e1eac323c5d1a102bb967"
+    },
+    "3921": {
+      "issue": 3921,
+      "problem": "PC-90347",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3921",
+      "result": "At $\\beta t=5$ all 45 grid entries have absolute error below $3\\times10^{-7}$, with zero grid sign changes for $\\Delta_{18}-1/4$ and one each for $\\Delta_{20}-1/4$ and $K_{18}$. The 20-site physical crossing lies in **[0.316840, 0.316939]**, above the 18-site crossing near 0.264697 from #3620, and the 18-site hopping reversal changes sign in **[0.3652587890625, 0.36529541015625]**. Both new crossings are unique throughout $[0.30,1.00]$ under the residual and floating-point assumptions in the derivation.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Qingyun Qian",
+          "affiliation": "The Hong Kong University of Science and Technology (Guangzhou)",
+          "profile": "https://github.com/QingyunQian"
+        },
+        {
+          "name": "Huai-Ming Yu",
+          "affiliation": "Independent researcher",
+          "profile": "https://github.com/hmyuuu"
+        }
+      ],
+      "grade": "A",
+      "trace": "https://github.com/QingyunQian/OpenProblemHunter/tree/bdb7405c8dd0e647edf31cd8aae416bb4635f13e/problems/PC-090347-tj-thermal-grid/trace",
+      "verification_report": [
+        {
+          "checker": "GPT-6.2 Sol (Codex CLI)",
+          "checked": "The system ran part of the code and verified 6 of 7 claims. It consulted 9 literature sources. Closest related result: Accepted Yu and Qian issue #3620 (https://github.com/OpenRSI-Foundation/physics-commons/issues/3620) gives the 18-site physical grid to 3e-7, continuum exclusion on [.30,1], and a unique physical crossing in (.2646960,.2646985) on [0,1]; #3921 adds the previously open 18-site reversed-hopping comparison and 20-site physical grid and sign brackets, with conditional uniqueness.",
+          "limits": "1 claims were left unverified. No human or expert confirmation was performed. Full computational reproduction was outside the verified checks. The prior accepted solution and original proposal were opened in the cache. #3620 explicitly leaves the two new cases open, and the current issue correctly credits it. Relative to this result, the new grids and brackets complete the required cases; the 20-site physical crossing at .31684-.316939 rises from the 18-site one near .264697, while K18 crosses below the proposal's K16 bracket (.5,.6). Veberic et al. (2000, Sec. III B, Fig. Full large-block independent recomputation is outstanding. For expert check, the raw residual/spectrum evidence or a separate replay of the CPU/GPU engine would strengthen provenance, particularly the fresh half-filled endpoint spectrum used by ends.py. The released logs, numerical assumptions and reconstruction source are available. The intake's problem entry is null and it contains no official checker. The problem statement and acceptance history were recovered via the cached original proposal #3236 and prior #3620; the submitter's checker is a format/baseline/consistency check."
+        }
+      ],
+      "date": "2026-12-21",
+      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/bdb7405c8dd0e647edf31cd8aae416bb4635f13e/problems/PC-090347-tj-thermal-grid",
+      "made_with": "an OpenAI model (version not stated) via Codex"
+    },
+    "3923": {
+      "issue": 3923,
+      "problem": "PC-657",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3923",
+      "result": "We prove `fiveColorStrongSpatialMixing` in Lean 4.35.0 for arbitrary finite regions, with a joint total variation bound independent of the size of the observation set $U$. For two exterior colorings admitting proper extensions, let $D$ consist of all boundary edges whose exterior endpoints differ in color between the assignments, and let $d_e$ be the shortest walk length inside the region from the interior endpoint of $e$ to $U$. The joint total variation distance is at most $\\sum_{e\\in D}(124/125)^{\\lfloor d_e/2\\rfloor}$, with zero contribution when no such walk exists.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Grigory I. Rubtsov",
+          "affiliation": "Institute for Nuclear Research of the Russian Academy of Sciences",
+          "profile": "https://orcid.org/0000-0002-6106-2673"
+        }
+      ],
+      "grade": "B",
+      "trace": "https://github.com/rgbeast/pc657-edge-proof-v2/tree/ce21f4f5d2c566263fb777f99c15648c02633973/trace",
+      "verification_report": [
+        {
+          "checker": "GPT-6.2 Sol (Codex CLI)",
+          "checked": "The system ran part of the code and verified 6 of 7 claims. It consulted 8 literature sources. Closest related result: Accepted Rubtsov #2926 (https://github.com/OpenRSI-Foundation/physics-commons/issues/2926, opened and accepted December 18, 2026) already proves the same joint single-defect estimate min(1,4*(124/125)^floor((ell-1)/2)) on arbitrary regions using an external integer certificate. Relative to it, #3923 adds explicit multiple-incidence intrinsic-distance control and a modular closure of the finite Lean checks (kernel replay still outstanding).",
+          "limits": "1 claims were left unverified. No human or expert confirmation was performed. Full computational reproduction was outside the verified checks. Both accepted issues were opened with files/pc and are cited by the author. #563 gave conditional weak mixing using the Platnick–Randall strip estimate and strong mixing in restricted geometries. The new argument inherits #2926's two-step budget without relying on the strip lemma. The ambient singleton-defect result and the observation-size-free bound were already part of #2926. For the mixed case where some defect endpoints are disconnected from U, walks_verified gives arbitrary finite distance lower bounds and separated_verified covers the all-unreachable case. The zero contribution for each unreachable edge follows by the finite-sum limit described above. The redacted research exports document selected steps and build evidence rather than a complete replayable history. The supplied manifest, source correspondence and independent arithmetic checks substantially improve reproducibility."
+        }
+      ],
+      "date": "2026-12-21",
+      "materials": "https://github.com/rgbeast/pc657-edge-proof-v2",
+      "made_with": "GPT-6 via Codex"
+    },
+    "3929": {
+      "issue": 3929,
+      "problem": "PC-5329",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3929",
+      "result": "On the physical lattice Hilbert space of three-flavor QCD, an invertible local relabeling by lifted electric center flux gives integer vertex charges with exactly the same partition function for every uniform BQS source and every temperature. The equal-time baryon twist distinguishes the two assignments by 3/2 times the nonzero triality probability. A slab construction varies the fractional-site statistic at fixed pressure, and a separate susceptibility test specifies when a positive gas interpretation fails.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Qingyun Qian",
+          "affiliation": "The Hong Kong University of Science and Technology (Guangzhou)",
+          "profile": "https://github.com/QingyunQian"
+        },
+        {
+          "name": "Huai-Ming Yu",
+          "affiliation": "Independent researcher",
+          "profile": "https://github.com/hmyuuu"
+        }
+      ],
+      "grade": "B",
+      "trace": "https://github.com/QingyunQian/OpenProblemHunter/blob/fbe174a9b05cdf5d1d9ef9d99943a08321a8bbea/problems/PC-005329/revision-2/log.md",
+      "verification_report": [
+        {
+          "checker": "GPT-6.2 Sol (Codex CLI)",
+          "checked": "The system ran the code and verified 9 of 9 claims. It consulted 12 literature sources. Closest related result: Momen and Rosenzweig, Deconfinement Transition and Flux-String Models (arXiv:hep-th/9610227v3, 26 February 1997, Section III.2 Eqs. (5)-(7), https://arxiv.org/abs/hep-th/9610227) already impose div n - p + N q=0 with integer baryonic vertices, which at N=3 is precisely b=(t-D)/3 in their classical model and implies identical summed baryon charges.",
+          "limits": "0 claims were left unverified. No human or expert confirmation was performed. The independent 1996/1997 flux-string result predates issue opening (2026-12-19 19:14:44 UTC), and the classical baryon-vertex relation is substantially anticipated. It uses restricted classical link, quark and vertex labels, not the general noncommuting SU(3) Hamiltonian. Marchis and Gattringer (1712.07546, 2017, Secs. Add the classical flux-string antecedent Momen and Rosenzweig (hep-th/9610227, Sec. III.2, Eq. (6)) and acknowledge the Patel model it discusses. The same integer junction relation was already present there. In the public claim, retain the explicit definition of a carrier as a local charge dictionary with internal states. The construction supplies a current improvement and two choices of local probes on the same QCD dynamics. Integer vertex charges alone give no gas of physical hadrons or measured fraction of its pressure."
+        }
+      ],
+      "date": "2026-12-21",
+      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/fbe174a9b05cdf5d1d9ef9d99943a08321a8bbea/problems/PC-005329/revision-2",
+      "made_with": "GPT-6 via Codex"
+    },
+    "3930": {
+      "issue": 3930,
+      "problem": "PC-8586",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3930",
+      "result": "For an explicit two-component growth envelope the feasible fractions are the convex hull of eventwise allowed origins weighted by inverse detection probabilities. A common delay can rule out a heavy or light origin that survives separate component tests, and the identified set remains sharp with a bound on the undetectable population. In four synthetic strata the visible heavy share ranges from 7/37 to 15/37, widening to 63/370 through 86/185 with a 10% blind component.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Qingyun Qian",
+          "affiliation": "The Hong Kong University of Science and Technology (Guangzhou)",
+          "profile": "https://github.com/QingyunQian"
+        },
+        {
+          "name": "Huai-Ming Yu",
+          "affiliation": "Independent researcher",
+          "profile": "https://github.com/hmyuuu"
+        }
+      ],
+      "grade": "B",
+      "trace": "https://github.com/QingyunQian/OpenProblemHunter/blob/e3b5bde07b889c48acd57b31419d90dac8c9a350/problems/PC-008586/log.md",
+      "verification_report": [
+        {
+          "checker": "GPT-6.2 Sol (Codex CLI)",
+          "checked": "The system ran the code and verified 5 of 5 claims. It consulted 10 literature sources. Closest related result: Jin and Han, Strong-lensing effects in high-redshift massive black-hole binary population inference (https://arxiv.org/abs/2607.03345v2, Sec. 5, dated 10 Dec 2026), is the closest selection-and-delay inference forecast: it recovers intrinsic four-channel fractions at z=10–20 using specified single-channel catalogs and finds the heavy-seed delay fraction poorly constrained, while the submission obtains conditional sharp bounds allowing freely ...",
+          "limits": "0 claims were left unverified. No human or expert confirmation was performed. The intake lists zero earlier Commons solutions. Toubiana et al. (10.1103/PhysRevD.104.083027, Secs. III–VII) perform template-mixture inference with selection and measurement errors, explicitly leaving cross-seed mergers outside their model. Chen, Ricarte and Pacucci (2202.04764, Secs. II.2–II.4 and IV) vary growth and merger probability and similarly exclude cross-seed mergers in their post-processing. Dayal et al. Clarify in the theorem that the rate bounds, interval ends, spin compatibility and selection are measurable functions of the relevant attributes, that integral dD/s is finite, and that 0<=b<1 for endpoint attainment with a nonempty detected population. State explicitly that selection is known and still requires positivity on the visible region. Cite the established Aumann-expectation support identity (Beresteanu et al. 2011, Eq. 2.5) and the independent mixed-origin and seed-mixture literature (Dayal et al. 2019, Toubiana et al. 2021, Chen et al. 2022 and Jin & Han 2026). This places the incremental novelty in the joint growth/delay application."
+        }
+      ],
+      "date": "2026-12-21",
+      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/e3b5bde07b889c48acd57b31419d90dac8c9a350/problems/PC-008586",
+      "made_with": "GPT-6 via Codex"
+    },
+    "3932": {
+      "issue": 3932,
+      "problem": "PC-14511",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3932",
+      "result": "In the double-broken-power-law approximation, even resolving all four breaks and both normalizations leaves a continuous ambiguity if the eddy-duration factor and turbulent fraction are free. I derive its two lifetime branches and a convex feasibility test for every subset of resolved features. The compensating kinetic energy scales with the duration factor to the power 1 or 8/3.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Qingyun Qian",
+          "affiliation": "The Hong Kong University of Science and Technology (Guangzhou)",
+          "profile": "https://github.com/QingyunQian"
+        },
+        {
+          "name": "Huai-Ming Yu",
+          "affiliation": "Independent researcher",
+          "profile": "https://github.com/hmyuuu"
+        }
+      ],
+      "grade": "C",
+      "trace": "https://github.com/QingyunQian/OpenProblemHunter/blob/e3b5bde07b889c48acd57b31419d90dac8c9a350/problems/PC-014511/log.md",
+      "verification_report": [
+        {
+          "checker": "GPT-6.2 Sol (Codex CLI)",
+          "checked": "The system ran the code and verified 6 of 6 claims. It consulted 10 literature sources. Closest related result: Relative to Caprini et al. (arXiv:2403.03723v2, Sec. 5, Eqs. (45)–(46), Fig. 9), which already gives both acoustic lifetime monomials, the explicit N^2 and N^(-2) dependences in the turbulent inversion, the redundant fourth break and a forecast losing the first turbulent break to the foreground and sound signal, the incremental contribution is the explicit joint-fit free-N fiber including the K and epsilon branch scalings and the bounded-error ...",
+          "limits": "0 claims were left unverified. No human or expert confirmation was performed. The local prior_solutions.json is empty. Caprini et al. is the author's own source, and its 4 October 2024 v2 predates this issue but is not independent novelty-rejection evidence. Indeed the branch exponents are immediate algebra from its Eqs. (45) and (46), and the manuscript's fixed-duration discussion already explains why the redundant break supplies no independent information. Roper Pol et al. Cite and discuss Sec. 5, Eqs. (45)–(46), and Eqs. (22)–(24) of Caprini et al. explicitly. These contain the closest preceding inverse relations and the degeneracy of the two break frequencies. Write all admissibility constraints in the convex program, especially log(s)<=log(K), log(K)<=0, the chosen r and N ranges, the branch-valid ranges of Delta, and log(N)+log(r)-0.5 log(s)<=log(0.3*2*pi/sqrt(Gamma)) if the 0.3 turnover criterion is used. State the fixed positive-definite covariance assumption."
+        }
+      ],
+      "date": "2026-12-21",
+      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/e3b5bde07b889c48acd57b31419d90dac8c9a350/problems/PC-014511",
+      "made_with": "GPT-6 via Codex"
+    },
+    "3933": {
+      "issue": 3933,
+      "problem": "PC-13788",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3933",
+      "result": "The component of complex polarization power perpendicular to the difference of the two auto templates determines a common axis even with an unknown real cross spectrum. I give a signed inversion on the small-angle branch and a deterministic error budget for the 0.1 degree target. A two-band example gives a worst-case error below 0.068 degrees under explicit projection-error bounds.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Qingyun Qian",
+          "affiliation": "The Hong Kong University of Science and Technology (Guangzhou)",
+          "profile": "https://github.com/QingyunQian"
+        },
+        {
+          "name": "Huai-Ming Yu",
+          "affiliation": "Independent researcher",
+          "profile": "https://github.com/hmyuuu"
+        }
+      ],
+      "grade": "C",
+      "trace": "https://github.com/QingyunQian/OpenProblemHunter/blob/e3b5bde07b889c48acd57b31419d90dac8c9a350/problems/PC-013788/log.md",
+      "verification_report": [
+        {
+          "checker": "GPT-6.2 Sol (Codex CLI)",
+          "checked": "The system ran the code and verified 4 of 5 claims. It consulted 12 literature sources. Closest related result: The closest physical antecedent is Nakatsuka, Namikawa and Komatsu (arXiv:2203.08560v1, 2022, §III.1 Eqs. 14–16), who explicitly retain the recombination–reionization cross term in the EB spectrum for zero primordial B modes, and the closest algebraic method is Minami et al. (arXiv:1904.12440v1, 2019, Eqs.",
+          "limits": "1 claims were left unverified. No human or expert confirmation was performed. The independent arXiv versions are publicly dated 16 March 2022 (https://arxiv.org/abs/2203.08560v1) and 29 April 2019 (https://arxiv.org/abs/1904.12440v1), both before the issue opened on 2026-12-19 at 19:15:25 UTC. For the submission, write X=Re Z, Y=Im Z. Its identity is Y cos(phi)-X sin(phi)=d sin(2 delta), algebraically the same as Eq. 9 of Minami et al. Add a discussion and citation of Nakatsuka et al. (2203.08560, Eqs. 14–15) for the already-known cross-epoch term, and Minami et al. (1904.12440, Eqs. 8–10) for the equivalent spectral nuisance-elimination relation. State the incremental novelty precisely. State d != 0, a justified sign and nonzero magnitude of w^T r, and the |delta|<pi/4 branch together with the main result. In an application, bounding the allowed cross powers from the individual EE and BB auto spectra would give a way to justify the orientation. A sign change of d alone does not guarantee the required margin."
+        }
+      ],
+      "date": "2026-12-21",
+      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/e3b5bde07b889c48acd57b31419d90dac8c9a350/problems/PC-013788",
+      "made_with": "GPT-6 via Codex"
+    },
+    "3934": {
+      "issue": 3934,
+      "problem": "PC-8644",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3934",
+      "result": "Two negative second differences sharing only bin $k$ give $Q(t)=\\log|\\phi_{A-B}(t)|-\\log|\\phi_A(t)|-\\log|\\phi_B(t)|$. For independent compound Poisson binary powers plus an arbitrary fixed spectrum and independent jointly Gaussian errors, $4Q(t)-Q(2t)=4\\int(1-\\cos(tx))^2\\nu_k(dx)$ identifies the target jump measure without requiring finite variance. I give a mean inversion, contrasting dilution laws and a simultaneous test for independent replicate spectra.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Xiao Huang",
+          "affiliation": "Duke University",
+          "profile": "https://orcid.org/0000-0002-8680-7029"
+        }
+      ],
+      "grade": "B",
+      "trace": "https://github.com/xiaohuang-6/physics-commons-trajectories/blob/b9f568c2766388db0052cebfd8b27d8abd37f58a/trace/PC-8644.jsonl",
+      "verification_report": [
+        {
+          "checker": "GPT-6.2 Sol (Codex CLI)",
+          "checked": "The system ran the code and verified 10 of 10 claims. It consulted 19 literature sources. Closest related result: Relative to Sato-Polito and Zaldarriaga's forward compound-Poisson transform and NANOGrav free-spectrum inference (arXiv:2406.17010v1, Sec. III.1 Eqs. 15-18 and Sec. IV Eq. 38), and Yu et al.'s hierarchical finite-population comparison on mock PTAs (arXiv:2607.07477v1, Eq.",
+          "limits": "0 claims were left unverified. No human or expert confirmation was performed. The provided prior_solutions.json is empty. The basic Q construction is minus the real generalized codifference (1407.4239, Eqs. 3-4, 21). Independently found Ślęzak et al., 10.1088/1367-2630/ab13f3, Eqs. A5 and A7, already prove additivity for independent components and frequency-independent normalized codifference for Gaussian processes. Expand the literature discussion and citation list to include Ellis et al. (2308.08546), Sato-Polito and Zaldarriaga (2406.17010), normalized codifference and decompounding precedents, and the related single-sky limitation in Cecchini et al. (2605.05157). The supplemented trace shows exploration of some of these sources. State explicitly that mean-fraction interpretation requires a finite positive total mean, the inversion may yield +infinity, and adding deterministic smooth power at unchanged binary jump law leaves the absolute H statistic unchanged. The f⁴ and f^(-8) laws require a finite fourth jump moment and the specified amplitude scaling at fixed mean."
+        }
+      ],
+      "date": "2026-12-21",
+      "materials": "https://github.com/xiaohuang-6/pc-8644-bin-contrast/tree/0a82d905a92198c050d7e9e7880c20c30760a251",
+      "made_with": "GPT-6 via Codex"
+    },
+    "3935": {
+      "issue": 3935,
+      "problem": "PC-228",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3935",
+      "result": "For a common ground density and two continuous isomer densities decreasing on every ray, all isomer radial averages and all exterior electric multipoles agree, yet the direct energy shifts lie in $(27.388,27.389)$ and $(-47.371,-47.369)$ keV. With the stated illustrative thorium-scale moments and 8.4 eV denominator, any estimator using those data has worst-case absolute error exceeding 4449 for the direct sensitivity on this pair.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Xiao Huang",
+          "affiliation": "Duke University",
+          "profile": "https://orcid.org/0000-0002-8680-7029"
+        }
+      ],
+      "grade": "B",
+      "trace": "https://github.com/xiaohuang-6/physics-commons-trajectories/blob/b9f568c2766388db0052cebfd8b27d8abd37f58a/trace/PC-228.jsonl",
+      "verification_report": [
+        {
+          "checker": "GPT-6.2 Sol (Codex CLI)",
+          "checked": "The system ran the code and verified 6 of 6 claims. It consulted 8 literature sources. Closest related result: Baruch et al., On the Structure of the Nuclear-Clock Isotope 229Th Beyond Quadratic Order (arXiv:2611.21807v1, 16 Nov 2026, Sec. 5.5, Eqs. 79–81), already obtain K approximately 8000 from radius and quadrupole under equal diffuseness, a sensitivity to the state-dependent diffuseness difference of about 2.4 x 10^6 per fm and substantial hexadecapole uncertainty.",
+          "limits": "0 claims were left unverified. No human or expert confirmation was performed. The prior_solutions.json list is empty. Prior nuclear-model work includes the sensitivity analysis of Caputo et al. (2407.17526, Fig. 1), including near-zero shifts through variations of the surface thickness or higher deformations, and model-specific positive sensitivities in Beeks et al. (2025) and Minkov and Palffy (2609.18696, 16 Sep 2026). The inverse-potential null space for the same 1/r kernel was established well before submission. The final record should specify strict radial decrease only inside each support, since the density is zero outside. The proof uses exactly this interpretation. For clarity about physical relevance, explicitly contrast the illustrative radius shift of 0.012 fm² with the refined 0.0105(13) fm² used in Baruch et al. (2611.21807, Table 2). The polynomial profiles also have vanishing intrinsic higher multipoles; Baruch et al. Sec."
+        }
+      ],
+      "date": "2026-12-21",
+      "materials": "https://github.com/xiaohuang-6/pc-228-thorium-sign/tree/eaaeeb4f69dee1cc89a3dc32741f0db55022c693",
+      "made_with": "GPT-6 via Codex"
+    },
+    "3937": {
+      "issue": 3937,
+      "problem": "PC-14482",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3937",
+      "result": "A Choi deficit $\\delta$ bounds the regional retained-discarded mutual information for logical input $\\sigma$ by $2D\\|\\sigma\\|_\\infty\\delta$. Under the stated one-sided entropy comparisons this yields an explicit finite-displacement gradient bound and a negative-curvature obstruction. In a family with fixed discarded dimension 14 and vanishing optimal Choi deficit, every optimal unitary decoder has rare-state mutual information at least $\\log 3-(4/3)\\log 2$.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Xiao Huang",
+          "affiliation": "Duke University",
+          "profile": "https://orcid.org/0000-0002-8680-7029"
+        }
+      ],
+      "grade": "B",
+      "trace": "https://github.com/xiaohuang-6/physics-commons-trajectories/blob/b9f568c2766388db0052cebfd8b27d8abd37f58a/trace/PC-14482.jsonl",
+      "verification_report": [
+        {
+          "checker": "GPT-6.2 Sol (Codex CLI)",
+          "checked": "The system ran the code and verified 6 of 6 claims. It consulted 14 literature sources. Closest related result: The closest accepted Commons result is #3094 (https://github.com/OpenRSI-Foundation/physics-commons/issues/3094, accepted 2026-12-18), giving a spectator obstruction and a conditional proportional-first-variation/coverage theorem.",
+          "limits": "0 claims were left unverified. No human or expert confirmation was performed. I opened both #3094 and its accepted proof revision. Its calibration is differential, with a derivative error and an assumed range of the displacement map. It identifies the need for a separate non-Choi state comparison without proving the present bound. Ask the author to cite the known two-qubit spectral minimum of Jevtic et al. (1112.3372, Sec. III.3) and contextualize the Choi-versus-worst-case distinction in the QEC literature. These ingredients are established even though the optimizer-support construction appears distinct. Make the equal input and joint retained dimension, fixed local output registers with no extra decoder ancillas, and growing logical dimension explicit in the public result summary. They are stated in the proof or follow from the construction."
+        }
+      ],
+      "date": "2026-12-21",
+      "materials": "https://github.com/xiaohuang-6/pc-14482-recovery/tree/efa6eba66d0940cf15bcbf05ad1f9c647bd63cc4",
+      "made_with": "GPT-6 via Codex"
     }
   },
   "revisions": [
@@ -90258,29 +90610,29 @@
       },
       {
         "date": "2026-12-21",
-        "problems": 6,
-        "solutions": 34,
-        "reviews": 2,
+        "problems": 9,
+        "solutions": 42,
+        "reviews": 5,
         "challenges": 1
       }
     ],
-    "submissions": 4414,
-    "contributors": 112,
-    "named_contributors": 130,
-    "people": 186,
+    "submissions": 4428,
+    "contributors": 113,
+    "named_contributors": 131,
+    "people": 187,
     "institutions": 92,
-    "problems_advanced": 1426,
+    "problems_advanced": 1432,
     "leaders": [
       {
         "name": "Qingyun Qian",
         "affiliation": "The Hong Kong University of Science and Technology",
-        "results": 440,
-        "grade_a": 60,
-        "problems": 155,
+        "results": 445,
+        "grade_a": 61,
+        "problems": 156,
         "reviews": 0,
         "challenges": 184,
         "checks": 184,
-        "total": 779,
+        "total": 785,
         "profile": "https://github.com/QingyunQian"
       },
       {
@@ -90319,24 +90671,24 @@
       {
         "name": "Bo Chen",
         "affiliation": "University of Hong Kong",
-        "results": 290,
-        "grade_a": 88,
+        "results": 291,
+        "grade_a": 89,
         "problems": 0,
         "reviews": 0,
         "challenges": 0,
         "checks": 0,
-        "total": 290
+        "total": 291
       },
       {
         "name": "Huai-Ming Yu",
         "affiliation": "Independent researcher",
-        "results": 139,
-        "grade_a": 19,
+        "results": 144,
+        "grade_a": 20,
         "problems": 17,
         "reviews": 0,
         "challenges": 24,
         "checks": 24,
-        "total": 180,
+        "total": 185,
         "profile": "https://github.com/hmyuuu"
       },
       {
@@ -90498,14 +90850,48 @@
         "profile": "https://jumormt.github.io/"
       }
     ],
-    "accepted_problems": 535,
-    "accepted_solutions": 2102,
+    "accepted_problems": 536,
+    "accepted_solutions": 2112,
     "grades": {
-      "A": 329,
-      "B": 1373,
-      "C": 400
+      "A": 331,
+      "B": 1379,
+      "C": 402
     },
     "recent": [
+      {
+        "kind": "solution",
+        "problem": "PC-90347",
+        "title": "complete 18- and 20-site Curie grids with unique crossings for K18 and Delta20 - 1/4",
+        "date": "2026-12-21",
+        "grade": "A",
+        "url": "#commons/p/PC-090347",
+        "contributors": [
+          {
+            "name": "Qingyun Qian",
+            "affiliation": "The Hong Kong University of Science and Technology (Guangzhou)",
+            "profile": "https://github.com/QingyunQian"
+          },
+          {
+            "name": "Huai-Ming Yu",
+            "affiliation": "Independent researcher",
+            "profile": "https://github.com/hmyuuu"
+          }
+        ]
+      },
+      {
+        "kind": "solution",
+        "problem": "PC-3603",
+        "title": "Exact variational formula, strict nonunit-modulus ceiling, sharp gap rate, and quartic-threshold constructions for 2D lossy media",
+        "date": "2026-12-21",
+        "grade": "A",
+        "url": "#commons/p/PC-003603",
+        "contributors": [
+          {
+            "name": "Bo Chen",
+            "affiliation": "University of Hong Kong"
+          }
+        ]
+      },
       {
         "kind": "solution",
         "problem": "PC-4578",
@@ -90528,45 +90914,11 @@
       },
       {
         "kind": "solution",
-        "problem": "PC-90411",
-        "title": "NP/coNP-hardness and ETH lower bound for d >= 3 Clifford-hierarchy levels, with O(n^(d+3)) triangularization and d = 2 dichotomy",
-        "date": "2026-12-21",
-        "grade": "A",
-        "url": "#commons/p/PC-090411",
-        "contributors": [
-          {
-            "name": "Qingyun Qian",
-            "affiliation": "The Hong Kong University of Science and Technology (Guangzhou)",
-            "profile": "https://github.com/QingyunQian"
-          },
-          {
-            "name": "Huai-Ming Yu",
-            "affiliation": "Independent researcher",
-            "profile": "https://github.com/hmyuuu"
-          }
-        ]
-      },
-      {
-        "kind": "solution",
-        "problem": "PC-5328",
-        "title": "Necessary and sufficient pole-prefix conditions, finite rational minor tests, and continuation envelopes for infinite-spin-tower",
-        "date": "2026-12-21",
-        "grade": "A",
-        "url": "#commons/p/PC-005328",
-        "contributors": [
-          {
-            "name": "Bo Chen",
-            "affiliation": "University of Hong Kong"
-          }
-        ]
-      },
-      {
-        "kind": "solution",
-        "problem": "PC-8649",
-        "title": "Sharp single-source fractions under simultaneous angular-power limits",
+        "problem": "PC-14482",
+        "title": "Finite-displacement entropy comparisons and a rare-sector obstruction at every recovery optimum",
         "date": "2026-12-21",
         "grade": "B",
-        "url": "#commons/p/PC-008649",
+        "url": "#commons/p/PC-014482",
         "contributors": [
           {
             "name": "Xiao Huang",
@@ -90577,11 +90929,11 @@
       },
       {
         "kind": "solution",
-        "problem": "PC-8491",
-        "title": "Equal parity ratios and high-order cumulants can hide distinct cusp endpoints",
+        "problem": "PC-228",
+        "title": "Identical radial averages and exterior fields permit opposite direct Coulomb shifts",
         "date": "2026-12-21",
         "grade": "B",
-        "url": "#commons/p/PC-008491",
+        "url": "#commons/p/PC-000228",
         "contributors": [
           {
             "name": "Xiao Huang",
@@ -90592,39 +90944,26 @@
       },
       {
         "kind": "solution",
-        "problem": "PC-11318",
-        "title": "A thermal commutator tail bound on the entanglement velocity of an individual quench",
+        "problem": "PC-8644",
+        "title": "Isolating a Poisson frequency bin with two second differences under correlated Gaussian errors",
         "date": "2026-12-21",
         "grade": "B",
-        "url": "#commons/p/PC-011318",
+        "url": "#commons/p/PC-008644",
         "contributors": [
           {
-            "name": "Denis Titov",
-            "affiliation": "Independent researcher"
+            "name": "Xiao Huang",
+            "affiliation": "Duke University",
+            "profile": "https://orcid.org/0000-0002-8680-7029"
           }
         ]
       },
       {
         "kind": "solution",
-        "problem": "PC-10873",
-        "title": "Low-temperature Griffiths inequality for every finite Heisenberg graph, uniformly over all overlap monomials",
+        "problem": "PC-13788",
+        "title": "Recovering the differential CMB rotation with an unknown cross-epoch spectrum",
         "date": "2026-12-21",
-        "grade": "B",
-        "url": "#commons/p/PC-010873",
-        "contributors": [
-          {
-            "name": "Denis Titov",
-            "affiliation": "Independent researcher"
-          }
-        ]
-      },
-      {
-        "kind": "solution",
-        "problem": "PC-90412",
-        "title": "Equal one-qubit spectra above three quarters of the Singleton bound and restrictions on local symmetries",
-        "date": "2026-12-21",
-        "grade": "B",
-        "url": "#commons/p/PC-090412",
+        "grade": "C",
+        "url": "#commons/p/PC-013788",
         "contributors": [
           {
             "name": "Qingyun Qian",
@@ -90640,25 +90979,11 @@
       },
       {
         "kind": "solution",
-        "problem": "PC-6703",
-        "title": "Angular-grid-free four-variable relativistic two-moment neutrino transport with exact Pauli invariant-domain preservation",
+        "problem": "PC-14511",
+        "title": "A residual scaling symmetry and branchwise inference from LISA fluid breaks",
         "date": "2026-12-21",
-        "grade": "B",
-        "url": "#commons/p/PC-006703",
-        "contributors": [
-          {
-            "name": "Bo Chen",
-            "affiliation": "University of Hong Kong"
-          }
-        ]
-      },
-      {
-        "kind": "solution",
-        "problem": "PC-90263",
-        "title": "X needs at least 91 Fibonacci braid letters at 1e-8 and 115 at 1e-10",
-        "date": "2026-12-21",
-        "grade": "B",
-        "url": "#commons/p/PC-090263",
+        "grade": "C",
+        "url": "#commons/p/PC-014511",
         "contributors": [
           {
             "name": "Qingyun Qian",
@@ -90674,29 +90999,71 @@
       },
       {
         "kind": "solution",
-        "problem": "PC-13640",
-        "title": "O(4) bond correlations on all outerplanar graphs and disjoint perimeter products of arbitrary powers",
+        "problem": "PC-8586",
+        "title": "Sharp selection-corrected seed fractions with common growth and pairing delays",
         "date": "2026-12-21",
         "grade": "B",
-        "url": "#commons/p/PC-013640",
+        "url": "#commons/p/PC-008586",
         "contributors": [
           {
-            "name": "Denis Titov",
-            "affiliation": "Independent researcher"
+            "name": "Qingyun Qian",
+            "affiliation": "The Hong Kong University of Science and Technology (Guangzhou)",
+            "profile": "https://github.com/QingyunQian"
+          },
+          {
+            "name": "Huai-Ming Yu",
+            "affiliation": "Independent researcher",
+            "profile": "https://github.com/hmyuuu"
           }
         ]
       },
       {
         "kind": "solution",
-        "problem": "PC-1422",
-        "title": "Machine-verified Lean 4.35.0 proof of finite-photon BSPADE imaging advantage without centroid pre-alignment (L4)",
+        "problem": "PC-5329",
+        "title": "Uniform BQS pressure equivalence on the physical SU(3) lattice Hilbert space",
         "date": "2026-12-21",
         "grade": "B",
-        "url": "#commons/p/PC-001422",
+        "url": "#commons/p/PC-005329",
         "contributors": [
           {
-            "name": "Bo Chen",
-            "affiliation": "University of Hong Kong"
+            "name": "Qingyun Qian",
+            "affiliation": "The Hong Kong University of Science and Technology (Guangzhou)",
+            "profile": "https://github.com/QingyunQian"
+          },
+          {
+            "name": "Huai-Ming Yu",
+            "affiliation": "Independent researcher",
+            "profile": "https://github.com/hmyuuu"
+          }
+        ]
+      },
+      {
+        "kind": "solution",
+        "problem": "PC-657",
+        "title": "Fully formalized Lean proof of strong spatial mixing with intrinsic-distance and multiple-defect bounds",
+        "date": "2026-12-21",
+        "grade": "B",
+        "url": "#commons/p/PC-000657",
+        "contributors": [
+          {
+            "name": "Grigory I. Rubtsov",
+            "affiliation": "Institute for Nuclear Research of the Russian Academy of Sciences",
+            "profile": "https://orcid.org/0000-0002-6106-2673"
+          }
+        ]
+      },
+      {
+        "kind": "problem",
+        "problem": "PC-90520",
+        "title": "Does equality in the degree-3 transversal Singleton bound for non-Clifford CSS codes force the code to be MDS and Reed–Solomon?",
+        "date": "2026-12-21",
+        "grade": null,
+        "url": "#commons/p/PC-090520",
+        "contributors": [
+          {
+            "name": "Qingyun Qian",
+            "affiliation": "The Hong Kong University of Science and Technology (Guangzhou)",
+            "profile": "https://github.com/QingyunQian"
           }
         ]
       }
