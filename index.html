@@ -2870,6 +2870,9 @@ function commonsBib(key, title, people, year, how, url) {
 function commonsCiteBox(label, bib) {
   return `<details class="cite-box"><summary>${label}</summary><pre class="bib">${esc(bib)}</pre></details>`;
 }
+function noteLinks(s) {
+  return esc(s).replace(/https:\/\/[^\s<]+/g, u => { const t = u.replace(/[.,;)]+$/, ""); return `<a href="${t}" target="_blank" rel="noopener">${t}</a>` + u.slice(t.length); });
+}
 function commonsCommunityEntries(p) {
   const rows = (p?.community_solutions || []).map(s => {
     const credit = commonsCommunityCredits(s.contributors);
@@ -2878,7 +2881,7 @@ function commonsCommunityEntries(p) {
       <p><b>${esc(s.status_label || s.status)}</b>${s.grade ? " · Grade " + esc(s.grade) : ""}${s.date ? ` · accepted <time datetime="${esc(s.date)}">${esc(s.date)}</time>` : ""}${credit ? " · " + credit : ""}${s.materials ? ` · <a href="${esc(s.materials)}">Materials</a>` : ""}${s.materials && s.materials_original ? ` (<a href="${esc(s.materials_original)}">original repository</a>)` : ""}${s.trace ? ` · <a href="${esc(s.trace)}">Trace available</a>` : ""}</p>
       <p>${esc(s.result).replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>")}</p>
       ${s.made_with ? `<p class="small muted">Made with ${esc(s.made_with)}</p>` : ""}
-      ${s.note ? `<p class="small muted">${esc(s.note)}</p>` : ""}
+      ${s.note ? `<p class="small muted">${noteLinks(s.note)}</p>` : ""}
       ${solutionReviewCredits(s)}
       ${commonsCiteBox("Cite this result", commonsBib("physicscommons:" + String(s.problem || "").replace(/\s+/g, "") + ":" + s.issue, (p?.title ? "Result on \"" + p.title + "\"" : "Result") + " (Physics Commons " + (s.problem || "") + ", submission #" + s.issue + ")", s.contributors, String(s.date || "2026").slice(0, 4), "Physics Commons", s.url))}
       ${report ? `<details><summary>Verification report</summary>
