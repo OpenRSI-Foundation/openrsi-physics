@@ -442,8 +442,8 @@ svg.fig .fl-w { font-size: 10px; font-weight: 600; fill: var(--paper) } svg.fig 
 .brow { font-family: var(--f-sans) }
 .brow .bk { color: var(--muted); font-size: var(--s-sm); text-align: right }
 .btrack { position: relative; display: block; height: 34px; color: var(--ink) }
-.btrack::after { content: ""; position: absolute; top: -3px; bottom: -3px; left: var(--ref); border-left: 1.5px dashed var(--ink); opacity: .55; z-index: 2 }
-.bars-head .reflab { position: relative } .bars-head .reflab i { position: absolute; left: var(--ref); top: auto; bottom: -7px; height: 2.4em; padding-bottom: 7px; box-sizing: border-box; display: flex; align-items: flex-end; padding-left: 5px; margin-left: -0.75px; border-left: 1.5px dashed color-mix(in srgb, var(--ink) 55%, transparent); font-style: normal; white-space: nowrap }
+.btrack::after { content: ""; position: absolute; top: -3px; bottom: -3px; left: var(--ref); width: 1.5px; background: repeating-linear-gradient(to bottom, var(--ink) 0 4px, transparent 4px 7px); opacity: .55; z-index: 2 }
+.bars-head .reflab { position: relative } .bars-head .reflab i { position: absolute; left: var(--ref); top: auto; bottom: -7px; height: 2.4em; padding-bottom: 7px; box-sizing: border-box; display: flex; align-items: flex-end; padding-left: 5px; margin-left: -0.75px; background: repeating-linear-gradient(to bottom, color-mix(in srgb, var(--ink) 55%, transparent) 0 4px, transparent 4px 7px) left / 1.5px 100% no-repeat; font-style: normal; white-space: nowrap }
 .btrack:hover { text-decoration: none } .btrack:hover .bfill { filter: brightness(.95) }
 .bfill { position: absolute; inset: 0 auto 0 0; background: color-mix(in srgb, var(--vc) 22%, var(--paper)); border-left: 4px solid var(--vc) }
 .blabel { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); white-space: nowrap; font-size: var(--s-sm); z-index: 1 }
@@ -885,8 +885,6 @@ svg.hfig { width: 100%; height: auto; display: block; align-self: center; overfl
 .hflinks { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 4px }
 .hfbtn { display: inline-block; padding: 3px 10px; border: 1px solid var(--accent); border-radius: 4px; font: 600 var(--s-sm)/1.5 var(--f-sans); text-decoration: none }
 .hfbtn:hover { background: var(--accent-tint) }
-.lb-scoring { margin: 6px 0 10px; font-size: var(--s-sm); color: var(--muted); max-width: 70rem }
-.lb-scoring b { color: var(--ink); font-weight: 600 }
 .mq-rev .mq-t { animation-direction: reverse }
 .mq-l svg.co { display: block; width: 28px; height: 28px; flex: none; color: #16191f; filter: grayscale(1) opacity(0.62); transition: filter 0.2s }
 .mq-l li:hover svg.co { filter: none }
@@ -1569,12 +1567,9 @@ function viewLeaderboard() {
       <div class="lb-head"><h2>Leaderboard</h2><div class="lb-tools">
         <div class="seg" role="group" aria-label="View"><button id="lb-table" aria-pressed="${S.lbView !== "pareto"}">Table</button><button id="lb-pareto" aria-pressed="${S.lbView === "pareto"}" title="Score against cost per problem">Pareto</button></div>
         ${dom ? `<span class="lb-chip">Showing: <b>${esc((DSHORT[dom] || [dom])[0])}</b> · ${total} problems <button type="button" data-dom="" title="Show all ${st.n_full} problems">All subfields ✕</button></span>` : `<div class="seg" role="group" aria-label="Task set"><button id="lb-full" aria-pressed="${!lite}" title="All ${st.n_full} problems">All ${st.n_full}</button><button id="lb-lite" aria-pressed="${lite}" title="Lite: a ${st.n_lite}-problem quick version (easier on purpose)">Lite ${st.n_lite}</button></div>`}</div></div>
-      <p class="lead-line">Average points per problem (0–100). <b>Matching the best published result usually gives 20</b>; beating it gives at most 50 at L3; only a strong result (L4) earns full credit.${lite ? ` Lite is a ${st.n_lite}-problem quick version, easier on purpose.` : ""}</p>
-      ${scoringNote()}
-      ${modelOf('opus56')?.evaluation_note ? `<p class="lb-note">${esc(modelOf('opus56').evaluation_note)}</p>` : ''}
       ${S.lbView === "pareto" ? pareto(rows, dom, lite, total) : `<div class="bars" style="--ref:${(100 * 20 / vmax).toFixed(2)}%"><div class="bars-head"><span></span><span class="reflab"><span class="hide-sm" title="The model, and the agent program it works in">Model · agent program</span><i>20&nbsp;=&nbsp;<span class="hide-sm">published&nbsp;</span>record</i></span><span class="r">Score</span><span class="r" title="What one 6-hour run costs at the vendor's public prices">$ / problem</span><span class="r" title="Amount of text the model read and wrote in one run; a token is about ¾ of a word">Tokens / problem</span></div>
       <ol class="barl">${bars}</ol></div>`}
-      <p class="lb-note">Each run: one model working alone on one problem for 6 hours, on 8 CPU cores without a GPU. Cost is what the run would cost at the vendor's public prices. Tokens are the pieces of text the model reads and writes (about ¾ of a word each). <a href="#method">How scores and costs are computed →</a></p>
+      <p class="lb-note">${modelOf('opus56')?.evaluation_note ? `Claude Opus 5.6: ${esc(modelOf('opus56').evaluation_note)} ` : ''}<a href="#method">How scores and costs are computed →</a></p>
     </div>
 
     <div class="home-sec">
@@ -1608,22 +1603,6 @@ function viewLeaderboard() {
     </div>
     <details class="cite-box" id="cite"><summary>Cite OpenPhysics Bench</summary><pre class="bib" id="bib">${esc(BIBTEX)}</pre><button class="copy" id="copy-bib">Copy BibTeX</button></details>
   </section>`;
-}
-/* 2026-12-01 rv (user): what a leaderboard row is and how its score is formed, next to the chart. Runs per problem come from
-   the data (full_runs / full_tasks_done); the run-to-run range from site.evidence.reps. */
-function scoringNote() {
-  const ms = S.site.models.filter(m => m.status === "complete" && m.full_tasks_done);
-  const rpp = m => Math.round(m.full_runs / m.full_tasks_done), grp = {};
-  ms.forEach(m => { (grp[rpp(m)] = grp[rpp(m)] || []).push(m); });
-  const ks = Object.keys(grp).map(Number).sort((a, b) => a - b);
-  const words = ["no", "one", "two", "three", "four", "five"], w = n => words[n] || String(n);
-  const times = k => k === 1 ? "once" : `${w(k)} times`;
-  const runsTxt = ks.map((k, i) => { const t = grp[k].length > 3 ? `${grp[k].length} configurations ran ${times(k)} per problem`
-    : `${grp[k].map(m => esc(m.name)).join(" and ")} ran ${times(k)} per problem`; return i ? t : t[0].toUpperCase() + t.slice(1); }).join("; ");
-  const reps = (S.site.evidence || {}).reps || [];
-  const lo = r => Math.min(...r.rep_means), hi = r => Math.max(...r.rep_means), maxSp = reps.length ? Math.max(...reps.map(r => hi(r) - lo(r))) : null;
-  const repTxt = reps.length ? ` Repeated runs of the same configuration gave averages of ${reps.map(r => `${fmt1(lo(r))} to ${fmt1(hi(r))} (${esc(r.name)})`).join(" and ")}, so scores less than about ${fmt1(Math.ceil(maxSp * 10) / 10)} points apart are within run-to-run variation.` : "";
-  return `<p class="lb-scoring">Each row is one model in one agent program (harness), as listed. <b>Score = points per problem, averaged over that configuration's runs</b>; it is neither a solve rate nor a best-of-n score. ${runsTxt}.${repTxt} <a href="#method">How scores are computed →</a></p>`;
 }
 /* Pareto view (2026-11-23): average score against list-price cost per problem, one point per finished model */
 function pareto(rows, dom, lite, total) {
