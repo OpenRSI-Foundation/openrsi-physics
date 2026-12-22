@@ -431,6 +431,7 @@ svg.fig .fl-w { font-size: 10px; font-weight: 600; fill: var(--paper) } svg.fig 
 :root { --v-oai: #2f6f62; --v-ant: #9a5b3c; --v-goo: #3b5e9e; --v-xai: #4a4f57; --v-oth: #7a6a8f }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --v-oai: #6fb3a2; --v-ant: #d59a78; --v-goo: #8aa9e0; --v-xai: #a9b0ba; --v-oth: #b3a3c9 } }
 :root[data-theme="dark"] { --v-oai: #6fb3a2; --v-ant: #d59a78; --v-goo: #8aa9e0; --v-xai: #a9b0ba; --v-oth: #b3a3c9 }
+.v-opus56 { --vc: #b74d25 } :root[data-theme="dark"] .v-opus56 { --vc: #e78b5d }
 .v-oai { --vc: var(--v-oai) } .v-ant { --vc: var(--v-ant) } .v-goo { --vc: var(--v-goo) } .v-xai { --vc: var(--v-xai) } .v-oth { --vc: var(--v-oth) }
 .kicker { font: 600 var(--s-sm)/1 var(--f-sans); letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin: 0 }
 .home .hero h1 { font-size: clamp(1.9rem, 4.4vw, 3rem); line-height: 1.12; max-width: 22ch; font-weight: 700 }
@@ -1530,7 +1531,7 @@ function viewLeaderboard() {
   const bars = rows.map(r => {
     const m = r.m, rk = r.complete ? ++rank : "", w = r.mean == null ? 0 : Math.min(100, 100 * r.mean / vmax);
     let sep = ""; if (!r.complete && !sepDone) { sepDone = true; sep = `<li class="bar-sep">Still running: averages over the problems finished so far, not comparable yet</li>`; }
-    return sep + `<li class="brow ${VENDOR[m.provider] || "v-oth"}${r.complete ? "" : " partial"}${rk === 1 ? " lead" : ""}">
+    return sep + `<li class="brow ${m.key === "opus56" ? "v-opus56" : VENDOR[m.provider] || "v-oth"}${r.complete ? "" : " partial"}${rk === 1 ? " lead" : ""}">
       <span class="bk">${rk}</span>
       <a class="btrack" href="#model-${m.key}"><span class="bfill" style="width:${w.toFixed(1)}%"></span>
         <span class="blabel">${logo(m.provider)}<b>${esc(m.name)}</b> <span>${esc(m.harness)}${r.complete ? "" : ` · ${r.done}/${total} problems`}</span></span></a>
@@ -1568,6 +1569,7 @@ function viewLeaderboard() {
         ${dom ? `<span class="lb-chip">Showing: <b>${esc((DSHORT[dom] || [dom])[0])}</b> · ${total} problems <button type="button" data-dom="" title="Show all ${st.n_full} problems">All subfields ✕</button></span>` : `<div class="seg" role="group" aria-label="Task set"><button id="lb-full" aria-pressed="${!lite}" title="All ${st.n_full} problems">All ${st.n_full}</button><button id="lb-lite" aria-pressed="${lite}" title="Lite: a ${st.n_lite}-problem quick version (easier on purpose)">Lite ${st.n_lite}</button></div>`}</div></div>
       <p class="lead-line">Average points per problem (0–100). <b>Matching the best published result usually gives 20</b>; beating it gives at most 50 at L3; only a strong result (L4) earns full credit.${lite ? ` Lite is a ${st.n_lite}-problem quick version, easier on purpose.` : ""}</p>
       ${scoringNote()}
+      ${modelOf('opus56')?.evaluation_note ? `<p class="lb-note">${esc(modelOf('opus56').evaluation_note)}</p>` : ''}
       ${S.lbView === "pareto" ? pareto(rows, dom, lite, total) : `<div class="bars" style="--ref:${(100 * 20 / vmax).toFixed(2)}%"><div class="bars-head"><span></span><span class="reflab"><span class="hide-sm" title="The model, and the agent program it works in">Model · agent program</span><i>20&nbsp;=&nbsp;<span class="hide-sm">published&nbsp;</span>record</i></span><span class="r">Score</span><span class="r" title="What one 6-hour run costs at the vendor's public prices">$ / problem</span><span class="r" title="Amount of text the model read and wrote in one run; a token is about ¾ of a word">Tokens / problem</span></div>
       <ol class="barl">${bars}</ol></div>`}
       <p class="lb-note">Each run: one model working alone on one problem for 6 hours, on 8 CPU cores without a GPU. Cost is what the run would cost at the vendor's public prices. Tokens are the pieces of text the model reads and writes (about ¾ of a word each). <a href="#method">How scores and costs are computed →</a></p>
@@ -1657,7 +1659,7 @@ function pareto(rows, dom, lite, total) {
     boxes.push(pick[3]);
     labs.push(`<text class="lab${on ? " on" : ""}" x="${pick[0].toFixed(1)}" y="${pick[1].toFixed(1)}" text-anchor="${pick[2]}">${esc(p.m.name)}</text>`);
   }
-  for (const p of pts) g += `<a href="#model-${p.m.key}"><circle class="pt${fr.includes(p) ? " on" : ""} ${VENDOR[p.m.provider] || "v-oth"}" style="fill:var(--vc)" cx="${X(p.x).toFixed(1)}" cy="${Y(p.y).toFixed(1)}" r="6"><title>${esc(p.m.name)}: score ${fmt1(p.y)}, ${money(p.x)} per problem</title></circle></a>`;
+  for (const p of pts) g += `<a href="#model-${p.m.key}"><circle class="pt${fr.includes(p) ? " on" : ""} ${p.m.key === "opus56" ? "v-opus56" : VENDOR[p.m.provider] || "v-oth"}" style="fill:var(--vc)" cx="${X(p.x).toFixed(1)}" cy="${Y(p.y).toFixed(1)}" r="6"><title>${esc(p.m.name)}: score ${fmt1(p.y)}, ${money(p.x)} per problem</title></circle></a>`;
   g += labs.join("");
   const what = dom ? `the ${total} problems in this field` : lite ? `the ${total} Lite problems` : `all ${total} problems`;
   return `<div class="pareto-wrap"><svg class="pareto" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Average score against cost per problem">${g}</svg></div>
@@ -1762,6 +1764,7 @@ function viewModel(k) {
   return `<section class="view">
     <div class="crumbs"><a href="#models">Method · Models</a> / ${esc(m.name)}</div>
     <div><h1>${esc(m.name)}</h1><p class="muted">${esc(m.provider)} · agent program ${esc(m.harness)} · reasoning setting ${esc(m.effort)}${m.context_window ? " · context window " + big(m.context_window) + " tokens" : ""}${m.release_date ? " · released " + esc(m.release_date) : ""}</p></div>
+    ${m.evaluation_note ? `<p class="note">${esc(m.evaluation_note)} <a href="${esc(m.release_url)}">Release announcement</a> · <a href="${esc(m.price_url)}">Official prices</a>.</p>` : ""}
     <div class="kv">
       <div><span>Status</span><b>${esc(m.status)}</b></div>
       <div><span>Average score, all ${st.n_full} problems</span><b class="num">${m.mean_full != null ? fmt1(m.mean_full) : (m.mean_completed != null ? fmt1(m.mean_completed) + " (" + m.full_tasks_done + " completed problems)" : "–")}</b></div>
@@ -3638,7 +3641,7 @@ function mountHeroes() {   // 2026-11-29: live-drawn feature images from the loa
 }
 // hero8 (2026-11-29): canvas positions (% of 720 x 900) of the model markers on img/hero-bench-landscape.webp, exported from the
 // renderer camera by figs_src/hero/markers_mtn.py (height on the slope = the model's mean score); [key, x %, y %]
-const HERO_BENCH_MK = /*HERO8_MK*/[["astra63",65.79,32.37],["astra",61.99,37.1],["sol62",58.54,40.54],["fable",52.94,41.31],["opus",45.88,44.73],["sol",40.16,43.9],["helium",62.59,43.41],["neon",66.87,40.71],["terra",51.23,46.48],["sonnet",34.65,44.48],["carbon",46.83,49.28],["hydrogen",37.0,49.41],["kimi",29.95,49.43],["minimax78",41.94,54.36],["grok",36.19,54.27],["haiku",46.03,57.54],["hy4",51.89,57.66],["luna",60.01,56.53],["deepseek",65.9,56.64],["glm",40.72,59.34],["minimax",35.3,59.17],["nemotron",61.51,66.61]]/*HERO8_MK_END*/;
+const HERO_BENCH_MK = /*HERO8_MK*/[["astra63",65.79,32.37],["astra",61.99,37.1],["opus56",56.35,38.21],["sol62",51.88,41.08],["fable",46.12,42.26],["opus",56.59,43.29],["sol",41.26,44.28],["helium",62.02,43.56],["neon",66.56,40.93],["terra",45.84,46.89],["sonnet",34.95,44.68],["carbon",50.67,48.87],["hydrogen",37.0,49.41],["kimi",29.95,49.43],["minimax78",41.94,54.36],["grok",36.19,54.27],["haiku",46.03,57.54],["hy4",51.89,57.66],["luna",60.01,56.53],["deepseek",65.9,56.64],["glm",40.72,59.34],["minimax",35.3,59.17],["nemotron",61.51,66.61]]/*HERO8_MK_END*/;
 /* 2026-12-01 rv (user): hero and the three feature cards, shared by the full homepage and the first-paint shell (st = null:
    rendered before any data file has arrived; numbers are left blank and filled when site.json is in). Commons count = the
    curated Founding Collection (site.commons.count, from data/commons_founding.json at build time); the sphere image is the
@@ -3679,7 +3682,7 @@ function viewHome() {
   const plus = n => (n >= 1000 ? Math.floor(n / 1000) * 1000 : Math.floor(n / 10) * 10) + "+";
   const stats = `<div class="hst3">${[[st.n_full, "open problems for each AI to take on"], [plus(nRev), "physicists reviewed problems and results"], [plus(nRuns), "runs re-checked"]].map(([n, t]) => `<div><b>${n}</b><span>${t}</span></div>`).join("")}</div>`;
   const LOGO = { "OpenAI": "openai", "Anthropic": "claude", "Google DeepMind": "gemini", "xAI": "grok", "DeepSeek": "deepseek", "Moonshot AI": "kimi", "Zhipu AI": "zai", "MiniMax": "minimax", "NVIDIA": "nvidia", "Tencent": "hunyuan" };
-  const bars = comp.map((m, i) => `<a class="hb ${VENDOR[m.provider] || "v-oth"}" href="#leaderboard" title="${esc(m.name)} · ${esc(m.harness)}: ${fmt1(m.mean_full)}">
+  const bars = comp.map((m, i) => `<a class="hb ${m.key === "opus56" ? "v-opus56" : VENDOR[m.provider] || "v-oth"}" href="#leaderboard" title="${esc(m.name)} · ${esc(m.harness)}: ${fmt1(m.mean_full)}">
       <span class="hb-n"><span class="hb-r">${i + 1}</span>${LOGO[m.provider] ? `<svg class="blogo" aria-hidden="true"><use href="#lg-${LOGO[m.provider]}"/></svg>` : ""}${esc(m.name)}</span>
       <span class="hb-t"><span class="hb-f" style="width:${(100 * m.mean_full / vmax).toFixed(1)}%"></span></span><span class="hb-v">${fmt1(m.mean_full)}</span></a>`).join("");
   return `<section class="view home hp">
@@ -3814,6 +3817,7 @@ function viewRun(id) {
       <div><span>Cost</span><b class="num">${money(r.cost)}</b></div>
       <div><span>Audit</span><b>${r.status === "running" ? "–" : auditSum(r)}</b></div>
     </div>
+    ${r.model === "opus56" && r.annotation ? `<p class="note">${esc(r.annotation)}</p>` : ""}
     ${r.scan_stale ? `<p class="note">This run finished after our last scan of the run logs. Its score is final; working time, sessions and the automatic log check will be filled in at the next scan.</p>` : ""}
     ${r.old_context ? `<p class="note">This run used the setting from before 2026-11-14, when the agent kept more of its conversation in memory before summarizing it.</p>` : ""}
     <div class="rtabs" role="tablist">${[["log", "Step-by-step log"], ["audit", "Automatic log check"], ["score", "Score over time & sessions"], ["details", "Resources & tokens"]].map(([k, l]) => `<button data-tab="${k}" aria-pressed="${k === tab0}">${l}</button>`).join("")}</div>
@@ -4413,7 +4417,7 @@ function blogMount() {
   }
 }
 const bfW = el => Math.max(300, Math.floor(el.clientWidth - 18));
-const bfVendor = m => VENDOR[m.provider] || "v-oth";
+const bfVendor = m => m.key === "opus56" ? "v-opus56" : VENDOR[m.provider] || "v-oth";
 const bfLegendV = () => `<div class="blegend">${[["OpenAI", "v-oai"], ["Anthropic", "v-ant"], ["Google DeepMind", "v-goo"], ["xAI", "v-xai"], ["Other developers", "v-oth"]].map(([n, c]) => `<span class="${c}"><i style="background:var(--vc)"></i>${n}</span>`).join("")}</div>`;
 function bfHarness(el, ms) {
   const H = {};
