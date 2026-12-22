@@ -37628,6 +37628,432 @@
       ],
       "community_issue": 4201,
       "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/4201"
+    },
+    "3751": {
+      "id": "PC-090583",
+      "no": 90583,
+      "title": "What is the minimum CNOT count of a two-flag fault-tolerant parity-check circuit for weight-w stabilizers?",
+      "summary": "Consider measuring a weight-$w$ Pauli-$Z$ parity check $P = Z^{\\otimes w}$ ($w \\ge 6$) on $w$ data qubits using an ancilla-assisted Clifford circuit with all-to-all connectivity built from: - ancilla resets in $|0\\rangle$ (`RZ`)",
+      "statement": "Consider measuring a weight-$w$ Pauli-$Z$ parity check $P = Z^{\\otimes w}$ ($w \\ge 6$) on $w$ data qubits using an ancilla-assisted Clifford circuit with all-to-all connectivity built from:\n- ancilla resets in $|0\\rangle$ (`RZ`) and $|+\\rangle$ (`RX`),\n- two-qubit CNOT gates (`CX`) between any two distinct live wires,\n- destructive single-qubit $Z$- and $X$-basis ancilla measurements (`MZ`, `MX`; measured ancillas may be reset and reused),\n\nwith no measurements or resets on data qubits, no classically conditioned gates, and no postselection. One designated measurement bit is the **syndrome** $s \\in \\{0, 1\\}$, and all remaining measurement bits are **flags**.\n\nUnder the standard circuit-level depolarizing fault model of Chamberland and Beverland (*Quantum* **2**, 53, 2018; `arXiv:1708.02246`), where each `CX` fault applies one of the $15$ non-identity two-qubit Paulis immediately after the gate, each `RZ` (`RX`) fault applies $X$ ($Z$) after preparation, each `MZ`/`MX` fault flips the readout bit, and idle wires are noiseless, a circuit is a **$t$-flag circuit** for $P = Z^{\\otimes w}$ if:\n1. *(Exact noiseless projective measurement)* With $0$ faults, every flag outputs $0$ deterministically and the circuit implements the exact projective measurement $\\rho \\mapsto \\Pi_s \\rho \\Pi_s$, $\\Pi_s := (I + (-1)^s P)/2$.\n2. *($t$-flag hook-error protection)* For every $v \\in \\{1, \\dots, t\\}$ faults occurring at $v$ distinct operations, whenever all flag bits read $0$, the residual Pauli error $E$ left on the $w$ data qubits satisfies\n   $$\\min\\!\\bigl(\\operatorname{wt}(E),\\; \\operatorname{wt}(E \\cdot P)\\bigr) \\le v,$$\n   where $\\operatorname{wt}(\\cdot)$ counts the number of data qubits acted on non-trivially ($X, Y,$ or $Z$).\n\n**Fixed budget.** Set $t=2$. For each integer $w\\ge6$ stipulate exactly\n$$\nB(w)=w+2\\lceil w/6\\rceil+2\n$$\nCNOTs. This is a constraint defining the problem. No optimality of $B(w)$ over circuits with an unrestricted supply of ancillary wires is assumed or requested.\n\nLet $a_B(w)$ be the least possible peak number of simultaneously live ancillary wires among circuits meeting this exact budget and the two-flag conditions above. Include the syndrome collector, every live flag and any other live ancillary workspace. A reset starts a lifetime on an inactive wire and a destructive measurement ends it. Require all ancillary lifetimes to end. A wire may be reused after its outcome is stored classically. Data-coupled flags are allowed. Set $a_B(w)=+\\infty$ if no circuit meets the budget.\n\nDetermine $a_B(w)$ for general $w$. The first requested finite instance is $a_B(16)$, with exactly 24 CNOTs. Here “two-flag” refers to protection through two faults and does not prescribe the number of flag bits.",
+      "best_known": "For the stipulated budget the data-coupled circuits by lyratng (QArena flagcheck, entries 19 and 20, reproduced with attribution in verify.py) give $a_B(12)\\le4$ at 18 CNOTs and $a_B(16)\\le4$ at 24 CNOTs. The weight-16 schedule records four flag outcomes but reuses a measured wire. Its peak, including the syndrome wire, is four. The companion program checks both schedules, including their exact gate counts and live-wire peaks.\n\nSpiderCat (Theorem 5.4, Proposition 5.4 and Lemma 5.2) studies related cat-state preparation bounds. Forlivesi and Amaro (§III, Fig. 2 and Table 2) already use data-coupled flags, with four flags for 15–16 targets in the two-fault row. Their flag count alone does not determine the peak number of wires for this parity instrument under the stipulated budget. No priority is claimed for data-coupled flags.\n\nFor comparison, in the single-collector interval family every data CNOT targets the collector. Each plus-prepared flag controls two CNOTs into that collector and is then measured in X. At equal data positions the supplied schedules close intervals before opening others. Their obstruction for three consecutive data gates is specific to that family. Examples at other gate counts in the calibration are controls only.",
+      "field": "quantum_information",
+      "sub": "other",
+      "also": [],
+      "tags": [],
+      "status": "open",
+      "type": "numerical_bound",
+      "tier": "research_frontier",
+      "evidence": "N",
+      "checked": "2026-12-22",
+      "verification": "expert",
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/1708.02246",
+          "title": "Flag fault-tolerant error correction with arbitrary distance codes",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2508.14200v2",
+          "title": "Flag at origin: a modular fault-tolerant preparation for CSS codes",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2603.05391",
+          "title": "SpiderCat: Optimal Fault-Tolerant Cat State Preparation",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/1705.02329",
+          "title": "Quantum error correction with only two extra qubits",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/1912.09549",
+          "title": "Flag fault-tolerant error correction for any stabilizer code",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/1803.09758",
+          "title": "Flag fault-tolerant error correction, measurement, and quantum computation for cyclic CSS codes",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/1804.06995",
+          "title": "Fault-tolerant quantum error correction for Steane's seven-qubit color code with few or no extra qubits",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2108.02184",
+          "title": "Fault-tolerant syndrome extraction and cat state preparation with fewer qubits",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2212.10738",
+          "title": "Flag Gadgets based on Classical Codes",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2408.11894",
+          "title": "Automated Synthesis of Fault-Tolerant State Preparation Circuits for Quantum Error Correction Codes",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2607.22498",
+          "title": "Automated Flag-based Fault-Tolerant State Preparation using Integer Linear Programming",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2506.17181",
+          "title": "Fault Tolerance by Construction",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2610.03714",
+          "title": "SpiderCSS: Scalable Fault-Tolerant CSS State Preparation",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2610.09749",
+          "title": "Automated reduction of fault-tolerant circuits",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2611.25107",
+          "title": "Generalizing and Combining Check Constructions: Design-Space Exploration for Fault-Tolerant Quantum State Preparation",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2611.12985",
+          "title": "Parametric Proof-Carrying Compilation for Quantum Error-Correction",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2611.23528",
+          "title": "Singlet flags: using native entanglement to restore the circuit distance of shuttled qLDPC codes in silicon",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2609.20182",
+          "title": "QECirc: A Community-Driven, FAIR Library of Quantum Error Correction Circuits",
+          "role": "background"
+        }
+      ],
+      "proposers": [
+        {
+          "name": "Qingyun Qian",
+          "affiliation": "The Hong Kong University of Science and Technology (Guangzhou)",
+          "profile": "https://github.com/QingyunQian"
+        }
+      ],
+      "community_issue": 3751,
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3751"
+    },
+    "3874": {
+      "id": "PC-090585",
+      "no": 90585,
+      "title": "What is the exact p-logarithmic Sobolev constant (0 < p < 1) and reverse-hypercontractivity threshold of the bosonic quantum Ornstein–Uhlenbeck semigroup?",
+      "summary": "Fix an inverse temperature $\\beta > 0$ and consider a single bosonic mode on $\\mathcal{H} = \\ell^2(\\mathbb{N})$ with annihilation and creation operators $a, a^\\dagger$ satisfying $[a, a^\\dagger] = I$. The canonical GNS-symmetric",
+      "statement": "Fix an inverse temperature $\\beta > 0$ and consider a single bosonic mode on $\\mathcal{H} = \\ell^2(\\mathbb{N})$ with annihilation and creation operators $a, a^\\dagger$ satisfying $[a, a^\\dagger] = I$. The canonical GNS-symmetric **bosonic quantum Ornstein–Uhlenbeck (QOU) semigroup** (the continuous-time thermal attenuator semigroup of quantum optics) is $\\Phi_t = e^{-t\\mathcal{L}_\\beta}$ ($t \\ge 0$), with Schrödinger-picture Lindblad generator\n$$\\mathcal{L}_\\beta(\\rho) := e^{-\\beta/2}\\!\\left(\\frac{1}{2}\\{a a^\\dagger, \\rho\\} - a^\\dagger \\rho a\\right) + e^{\\beta/2}\\!\\left(\\frac{1}{2}\\{a^\\dagger a, \\rho\\} - a \\rho a^\\dagger\\right)$$\nand Heisenberg adjoint $\\Phi_t^* = e^{-t\\mathcal{L}_\\beta^*}$ generated by\n$$\\mathcal{L}_\\beta^*(X) := e^{-\\beta/2}\\!\\left(\\frac{1}{2}\\{a a^\\dagger, X\\} - a X a^\\dagger\\right) + e^{\\beta/2}\\!\\left(\\frac{1}{2}\\{a^\\dagger a, X\\} - a^\\dagger X a\\right).$$\nIts unique faithful invariant state is the bosonic thermal (Gibbs) state\n$$\\sigma_\\beta := (1 - e^{-\\beta}) \\sum_{n=0}^\\infty e^{-\\beta n} |n\\rangle\\langle n|.$$\n\nFor $0<p<1$ put $h=p/(p-1)$. For a faithful density operator $\\rho$ with orthonormal eigenvectors $u_i$ and eigenvalues $r_i>0$, define\n$$\n J_b=\\sum_{i,j} r_i^{1/h} r_j^{1/p}|\\langle u_i,b u_j\\rangle|^2,\\qquad b\\in\\{a,a^\\dagger\\}.\n$$\nThe row index $i$ carries the exponent $1/h$ and the column index $j$ carries $1/p$. This is the spectral interpretation of the jump term $\\operatorname{Tr}(\\rho^{1/h}b\\rho^{1/p}b^\\dagger)$, following the order in Beigi and Rahimi-Keshari, Eq. (34). Use the nonnegative series as the definition, without requiring inverse powers to be bounded. With $N=a^\\dagger a$ write\n$$\n \\mathcal E_p(\\rho)=\\frac{ph}{4}\\left[e^{-\\beta/2}(\\langle N+1\\rangle_\\rho-e^{\\beta/p}J_a)\n +e^{\\beta/2}(\\langle N\\rangle_\\rho-e^{-\\beta/p}J_{a^\\dagger})\\right].\n$$\nRequire finite mean number and both series finite. Finite mean places every positive-eigenvalue eigenvector in both ladder domains. For the quotient require $0<D(\\rho\\Vert\\sigma_\\beta)<\\infty$, with natural logarithms. The equilibrium state is a check of the form only. Determine the sharp constant $\\alpha_p^{(1)}=\\inf_\\rho \\mathcal E_p(\\rho)/D(\\rho\\Vert\\sigma_\\beta)$. For $m$ modes let $\\alpha_p^{(m)}$ denote the analogous infimum for the sum of the forms for the individual ladders on the joint state, with finite total mean, all jump series finite and positive finite relative entropy to $\\sigma_\\beta^{\\otimes m}$. Does $\\alpha_p^{(m)}=\\alpha_p^{(1)}$ hold for every finite $m$?\n\nSeparately define $\\|X\\|_{p,\\sigma}=(\\operatorname{Tr}[(\\sigma^{1/(2p)}X\\sigma^{1/(2p)})^p])^{1/p}$. For $0<p<q<1$ determine the infimum of times t such that $\\|\\Phi_s^* X\\|_{p,\\sigma}\\ge\\|X\\|_{q,\\sigma}$ for every $s\\ge t$ and bounded positive X. Use the normal semigroup on bounded observables, without applying its generator there. Density tests include Gibbs states at every positive inverse temperature other than equilibrium, by summing geometric series. The corresponding formal observable grows without bound for hotter states and has no positive lower bound for colder states. No equality of the two optimization domains is presumed.",
+      "best_known": "**Density comparison.** With $t=1/p$, pair the $(i,j)$ summand for $a$ with the $(j,i)$ summand for $a^\\dagger$. Put $X=e^{-\\beta/2}r_i$ and $Y=e^{\\beta/2}r_j$. The coefficient of $|\\langle u_i,a u_j\\rangle|^2$ after pairing the diagonal terms as well is\n$$\n K_t(X,Y)=\\frac{X^{1-t}Y^t+Y^{1-t}X^t-X-Y}{4t(t-1)}.\n$$\nIndeed the row and column sums of the squared matrix elements give $\\langle u_i,(N+1)u_i\\rangle$ and $\\langle u_j,Nu_j\\rangle$ as quadratic forms. The two cross terms are $e^{-\\beta/2+\\beta t}r_i^{1-t}r_j^t$ and $e^{\\beta/2-\\beta t}r_j^{1-t}r_i^t$.\n\nLet $F(z)=2\\sqrt{XY}\\cosh(\\sqrt z\\log(X/Y))$. Its power series has nonnegative coefficients, so it is increasing in the weak sense and convex on $[0,\\infty)$. Then $4K_t$ is the secant slope between $1/4$ and $(t-1/2)^2$. For $t>1$ this slope is at least that for $t'=1/s$ with any $s>1$, since the latter endpoint is below $1/4$. Thus $K_t\\ge K_{t'}\\ge0$. Summing gives $\\mathcal E_p\\ge\\mathcal E_s$ on the stated one-mode domain. The forward jump sums are finite by weighted AM–GM and finite mean. Apply [Beigi and Rahimi-Keshari, Eq. (34) and Theorem 4](https://arxiv.org/pdf/2311.09572) at $s>1$, then take $s\\downarrow1$ in the forward constant. This proves $\\alpha_p^{(1)}\\ge\\sinh(\\beta/2)/2$.\n\n**Thermal check.** For $\\rho=\\sigma_\\gamma$ write $n_\\gamma=(e^\\gamma-1)^{-1}$. The nonzero annihilation entries have $j=i+1$, giving\n$$\n J_a=(n_\\gamma+1)e^{-\\gamma/p},\\qquad\n J_{a^\\dagger}=n_\\gamma e^{\\gamma/p}.\n$$\nConsequently $\\mathcal E_p(\\sigma_\\beta)=0$ exactly. For $u=\\beta-\\gamma$,\n$$\n \\mathcal E_p(\\sigma_\\gamma)=\n \\frac{ph\\,e^{-\\beta/2}}{4(1-e^{-\\gamma})}\n (1-e^{u/p})(1-e^{u/h}),\\qquad\n D(\\sigma_\\gamma\\Vert\\sigma_\\beta)=\n \\log\\frac{1-e^{-\\gamma}}{1-e^{-\\beta}}+u n_\\gamma .\n$$\nAt $\\beta=1$, $p=1/4$, $\\gamma=0.8$, these give $\\mathcal E_p\\approx0.0126883455603$ and $D\\approx0.0252507103813$, hence a ratio of approximately $0.502494597922$. This is a trial upper bound on the infimum.\n\n**Observable comparison.** For bounded observables the time\n$$t\\ge\\log((1-p)/(1-q))/(2\\sinh(\\beta/2))$$\nsuffices by arXiv:2610.33686 Proposition 5.1 with arXiv:2610.28902 Propositions 4 and 11. The isotropic quadrature decay is $\\sinh(\\beta/2)$, so in the convention of arXiv:2610.06201 Eqs. (54),(59) the complete MLSI constant is $2\\sinh(\\beta/2)=4\\alpha_1$, about 1.04219061 at $\\beta=1$.",
+      "field": "quantum_information",
+      "sub": "other",
+      "also": [],
+      "tags": [],
+      "status": "open",
+      "type": "conjecture",
+      "tier": "research_frontier",
+      "evidence": "E2",
+      "checked": "2026-12-22",
+      "verification": "expert",
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/2311.09572",
+          "title": "A Meta Logarithmic-Sobolev Inequality for Phase-Covariant Gaussian Channels",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2610.28902",
+          "title": "From Qubit Tensorization to Gaussian Optimizers in Bosonic Systems",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2610.33686",
+          "title": "Sharp Logarithmic Sobolev Inequalities for q-Araki-Woods Ornstein-Uhlenbeck Semigroups",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2610.06201",
+          "title": "Entropy Contraction and Hypercontractivity for Gaussian Quantum Markov Semigroups",
+          "role": "background"
+        },
+        {
+          "url": "https://doi.org/10.1007/s00220-020-03750-z",
+          "title": "Quantum Reverse Hypercontractivity: Its Tensorization and Application to Strong Converses",
+          "role": "background"
+        },
+        {
+          "url": "https://doi.org/10.1063/1.4933219",
+          "title": "Quantum reverse hypercontractivity",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2602.16329",
+          "title": "Hypercontractivity for a family of quantum Ornstein-Uhlenbeck semigroups",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2610.00242",
+          "title": "Quantum Reverse Hypercontractivity for KMS-Symmetric Quantum Markov Semigroups",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2610.06764",
+          "title": "Hypercontractivity and entropy decay for infinite-dimensional quantum Gibbs samplers",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2604.14055",
+          "title": "Two-Indexed Schatten Quasi-Norms with Applications to Quantum Information Theory",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.16469",
+          "title": "Quantum sharp Young inequality",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.28990",
+          "title": "The Sharp Quantum Young Inequality for Bosonic Convolution",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2611.33955",
+          "title": "Gaussian Is All You Need: Rényi Optimizers and Optical Channel Simulation",
+          "role": "background"
+        }
+      ],
+      "proposers": [
+        {
+          "name": "Qingyun Qian",
+          "affiliation": "The Hong Kong University of Science and Technology (Guangzhou)",
+          "profile": "https://github.com/QingyunQian"
+        }
+      ],
+      "community_issue": 3874,
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3874"
+    },
+    "3875": {
+      "id": "PC-090586",
+      "no": 90586,
+      "title": "What is the exact maximum violation of the entanglement-assisted quantum Singleton bound beyond linear stabilizer codes and in multi-qudit high-defect regimes?",
+      "summary": "**Fixed parameters.** For integers $q\\ge2,n\\ge1,K>1,1\\le d\\le n$, minimize the nonnegative integer c. Alice holds a K-dimensional input and one half of each of c maximally entangled q-dimensional pairs. She may apply an arbitrary",
+      "statement": "**Fixed parameters.** For integers $q\\ge2,n\\ge1,K>1,1\\le d\\le n$, minimize the nonnegative integer c. Alice holds a K-dimensional input and one half of each of c maximally entangled q-dimensional pairs. She may apply an arbitrary CPTP encoder to n transmitted qudits, discarding a local environment. Bob holds the noiseless other halves. No side communication or extra shared resource is allowed. For every known set of $d-1$ erased transmissions a decoding channel on what remains and Bob's halves must recover the input exactly, including its entanglement with a reference. This is a guaranteed distance. Declare the minimum infinite if infeasible. Put $k=\\log_q K$, $\\sigma=n-k-d+1$, $\\Delta=2(d-1)-n+k-c$. Maximizing the guaranteed-parameter score at fixed input is equivalent to minimizing c.\n\nDetermine the minimum $c_{\\min}(q,n,K,d)$ under these rules.\n\n**Separate linear attainment question.** Fix a prime power $q$ and integers $2\\le k<\\sigma$. Set $K=q^k$. Now restrict to standard $\\mathbb F_q$-linear symplectic stabilizer entanglement-assisted codes with trivial auxiliary encoder output. Allow the length $n$ and pair count $c$ to vary and require **exact** distance $d=n-k+1-\\sigma\\ge1$. For which such triples $(q,k,\\sigma)$ is the Baek–Won–Kim upper bound\n$$\n\\Delta=B_q(k,\\sigma)-2\\sigma\n$$\nattained? Equivalently the required pair count at a proposed result length is $c=n-k-B_q(k,\\sigma)$, by substitution in $\\Delta$. Empty classes give a negative answer. This question is independent of the general channel optimization above.",
+      "best_known": "For $r=n-d+1$, Grassl–Huber–Winter Theorem 6 requires $k\\le r$. For $d-1>n/2$ also $k\\le c$ and $k\\le r(c+2(d-1)-n)/(3(d-1)-n)$, while below or at half erasure the usual $\\Delta\\le0$ applies. Their pure-code Theorem 7 assumes trivial auxiliary encoder output. Lai–Ashikhmin Theorem 6 concerns qubits. We make no unrestricted purity claim.\n\nFor the separate linear question use Baek–Won–Kim, Theorem 5. Let $N_q(\\ell,e)$ be the largest length of a linear $q$-ary classical code of dimension $\\ell$ and Singleton defect at most $e$. For integer $s\\ge0$ define\n$$\n B_q(k,s)=\n \\begin{cases}\n  2s & s<k,\\\\\n  \\max\\{N_q(2k,s-k),\\ 2+B_q(k,s-1)\\} & s\\ge k .\n \\end{cases}\n$$\nThe bound is $\\Delta\\le B_q(k,\\sigma)-2\\sigma$. The recursion uses the boundary $s=k$, but the attainment question concerns only $\\sigma>k\\ge2$. The $k=1$ case is treated in their Corollary 18 and Proposition 19. The recursive bound is specific to the stated linear model.\n\nThe former binary boundary test has been removed in light of the [reviewer's all-length argument](https://github.com/OpenRSI-Foundation/physics-commons/issues/3875#issuecomment-7913944245). There is no remaining request to settle that boundary case.",
+      "field": "quantum_information",
+      "sub": "other",
+      "also": [],
+      "tags": [],
+      "status": "open",
+      "type": "numerical_bound",
+      "tier": "research_frontier",
+      "evidence": "E3",
+      "checked": "2026-12-22",
+      "verification": "expert",
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/2611.32126",
+          "title": "Validity and maximum violation of the entanglement-assisted quantum Singleton bound for linear stabilizer codes",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2010.07902",
+          "title": "Entropic proofs of Singleton bounds for quantum error-correcting codes",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2510.17781",
+          "title": "On the Capacity of Erasure-prone Quantum Storage with Erasure-prone Entanglement Assistance",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2603.08563",
+          "title": "Space-sharing and Singleton Bounds for Entanglement-assisted Classical Coding",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2207.05647",
+          "title": "How Much Entanglement Does a Quantum Code Need?",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2202.02184",
+          "title": "Singleton Bounds for Entanglement-Assisted Classical and Quantum Error Correcting Codes",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2603.03182",
+          "title": "Entanglement-Assisted Codes Outside the Stabilizer Framework",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2610.41183",
+          "title": "Researcher-in-the-Loop Evolutionary Discovery of Entanglement-Assisted Quantum Code Families",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2501.15465",
+          "title": "Geometry of the symplectic group and optimal EAQECC codes",
+          "role": "background"
+        },
+        {
+          "url": "https://doi.org/10.1109/tit.2017.2711601",
+          "title": "Linear programming bounds for entanglement-assisted quantum error-correcting codes by split weight enumerators",
+          "role": "background"
+        },
+        {
+          "url": "https://doi.org/10.1103/physreva.103.l020601",
+          "title": "Entanglement-assisted quantum communication beating the quantum Singleton bound",
+          "role": "background"
+        },
+        {
+          "url": "https://doi.org/10.1109/18.782103",
+          "title": "Nonbinary quantum codes",
+          "role": "background"
+        },
+        {
+          "url": "https://doi.org/10.1126/science.1131563",
+          "title": "Correcting quantum errors with entanglement",
+          "role": "background"
+        },
+        {
+          "url": "https://doi.org/10.1109/tit.2014.2313559",
+          "title": "Catalytic quantum error correction",
+          "role": "background"
+        },
+        {
+          "url": "https://doi.org/10.1109/isit.2008.4595009",
+          "title": "Codeword stabilized quantum codes",
+          "role": "background"
+        },
+        {
+          "url": "https://doi.org/10.4171/jems/316",
+          "title": "On sets of vectors of a finite vector space in which every subset of basis size is a basis",
+          "role": "background"
+        }
+      ],
+      "proposers": [
+        {
+          "name": "Qingyun Qian",
+          "affiliation": "The Hong Kong University of Science and Technology (Guangzhou)",
+          "profile": "https://github.com/QingyunQian"
+        }
+      ],
+      "community_issue": 3875,
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3875"
+    },
+    "4150": {
+      "id": "PC-090584",
+      "no": 90584,
+      "title": "What is the minimum number of synchronous binary Bell settings separating commuting from approximable quantum correlations?",
+      "summary": "In a two-party Bell experiment each party receives a question in $\\{1,\\ldots,5\\}$ and returns one bit. Impose synchrony, meaning that the answers agree with probability one whenever the questions coincide. For general $n$ write",
+      "statement": "In a two-party Bell experiment each party receives a question in $\\{1,\\ldots,5\\}$ and returns one bit. Impose synchrony, meaning that the answers agree with probability one whenever the questions coincide. For general $n$ write $C_{\\rm qc}^s(n,2)$ for the synchronous correlations of commuting projective measurements on a common Hilbert space, possibly infinite dimensional. Let $C_{\\rm qa}^s(n,2)$ be the synchronous part of the closure of finite-dimensional tensor-product correlations.\n\nDecide whether\n$$\nC_{\\rm qa}^s(5,2)=C_{\\rm qc}^s(5,2)\n\\quad\\text{or}\\quad\nC_{\\rm qa}^s(5,2)\\subsetneq C_{\\rm qc}^s(5,2).\n$$\n\nEquivalently [1, Proposition 2.5], for every five projections $P_1,\\ldots,P_5$ in a tracial von Neumann algebra with normalized trace $\\tau$ and every $\\epsilon>0$, do there exist a finite $D$ and projections $Q_1,\\ldots,Q_5$ in $M_D(\\mathbb C)$ such that\n$$\n\\max_{1\\le i,j\\le5}\\left|\\tau(P_iP_j)-D^{-1}\\operatorname{Tr}(Q_iQ_j)\\right|<\\epsilon?\n$$\nThe diagonal terms encode the marginals. Together with the pair traces they determine the full binary table.",
+      "best_known": "Define $n_*=\\min\\{n:C_{\\rm qa}^s(n,2)\\subsetneq C_{\\rm qc}^s(n,2)\\}$. Gao, Yu and Zhi [1, Theorem 1.1] prove equality at four questions and separation at eight. Yu and Zhi [2, Theorem 1.1] improve the separation to six questions. A separating table extends to more questions by duplicating one setting, since any approximation of the larger table restricts to the original one. Hence $5\\le n_*\\le6$. Five is the only undecided case in these results.",
+      "field": "quantum_information",
+      "sub": "other",
+      "also": [],
+      "tags": [],
+      "status": "open",
+      "type": "conjecture",
+      "tier": "research_frontier",
+      "evidence": "E3",
+      "checked": "2026-12-22",
+      "verification": "expert",
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/2612.09484",
+          "title": "Separating Quantum Models in the Synchronous Tsirelson Problem",
+          "role": "background"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/leanhnhe091221-boop/Lean-Formalization-of-the-Separating-Quantum-Models-in-the-Synchronous-Tsirelson-Problem/1c9a85e385fca4faf6050ca9aa20600bf81b09a3/docs/paper_six.pdf",
+          "title": "Six Binary Measurements Separate Synchronous Quantum Models",
+          "role": "background"
+        },
+        {
+          "url": "https://aiproofwatch.com/updates/separating-quantum-models-in-the-synchronous-tsirelson-problem-bb152ca0",
+          "title": "Six binary questions separate synchronous quantum models: assessment",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2308.03345",
+          "title": "On the shape of correlation matrices for unitaries",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/1910.01696",
+          "title": "Two-outcome synchronous correlation sets and Connes' embedding problem",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/1707.01016",
+          "title": "A synchronous game for binary constraint systems",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/1709.05032",
+          "title": "Non-closure of the set of quantum correlations via graphs",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/1806.10242",
+          "title": "Non-closure of quantum correlation matrices and factorizable channels that require infinite dimensional ancilla",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.25533",
+          "title": "Schmidt rank and the attainment of maximal Bell violations",
+          "role": "background"
+        },
+        {
+          "url": "https://doi.org/10.5281/zenodo.25342956",
+          "title": "Four quantum correlation models on one affine slice",
+          "role": "background"
+        },
+        {
+          "url": "https://zenodo.org/api/records/25342956",
+          "title": "Zenodo v1 record for Four quantum correlation models on one affine slice",
+          "role": "background"
+        },
+        {
+          "url": "https://api.datacite.org/dois/10.5281/zenodo.25342956",
+          "title": "Four quantum correlation models on one affine slice (DataCite version metadata)",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2609.18865",
+          "title": "Quantum Behaviors Are Not Semialgebraic",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2610.10248",
+          "title": "An Explicit Counterexample to Tsirelson’s Problem via a Linear System Game",
+          "role": "background"
+        },
+        {
+          "url": "https://openquantumproblems.com/p/N4",
+          "title": "N4 · Minimal separation of quantum correlation models",
+          "role": "background"
+        }
+      ],
+      "proposers": [
+        {
+          "name": "Qingyun Qian",
+          "affiliation": "The Hong Kong University of Science and Technology (Guangzhou)",
+          "profile": "https://github.com/QingyunQian"
+        }
+      ],
+      "community_issue": 4150,
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/4150"
     }
   },
   "solutions": {
@@ -102215,6 +102641,93 @@
       "date": "2026-12-21",
       "materials": "https://github.com/xiaohuang-6/pc-8146-dimer-constant-bounds/tree/90e40b4dbe9f22e22ffaf9d6cd7f1a769cddd9d2",
       "made_with": "Gemini (version not stated) via Antigravity"
+    },
+    "3960": {
+      "issue": 3960,
+      "problem": "PC-2280",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3960",
+      "result": "We withdraw the hypothetical six-of-24 survey and its unvalidated joint error budget. Instead we reanalyze the five early-type galaxies in Nguyen et al. (2018), §3, with later dynamical mass estimates and no X-ray selection. Conditional on the tabulated mass ranges, one to two of the five reach one million solar masses. Neither of the two lower stellar-mass hosts is forced to qualify at that floor. At 130000 solar masses four of five qualify, including one of the two lower-bin hosts. This count holds on the entire floor band (128000, 136000] even after widening all intervals by a factor of 1.25. The lower-bin exclusion of zero disappears if one mass interval may fail, if we allow older model ranges, or if host proxies move between bins. The result is an exact finite-frame sensitivity analysis with arbitrary dark nuclei and stellar X-ray contamination. No population cutoff or simultaneous confidence level is inferred.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Qingyun Qian",
+          "affiliation": "The Hong Kong University of Science and Technology (Guangzhou)",
+          "profile": "https://github.com/QingyunQian"
+        },
+        {
+          "name": "Huai-Ming Yu",
+          "affiliation": "Independent researcher",
+          "profile": "https://github.com/hmyuuu"
+        }
+      ],
+      "grade": "C",
+      "trace": "https://github.com/QingyunQian/OpenProblemHunter/blob/9d2f410791e98a729d5897daf39bc1a0b2148935/problems/PC-002280/log.md",
+      "verification_report": [
+        {
+          "checker": "GPT-6.2 Sol (Codex CLI)",
+          "checked": "The system ran the code and verified 8 of 9 claims. It consulted 14 literature sources. Closest related result: Haidar et al. (2022), §3.2, arXiv:2201.09888 (public v2 14 June 2022), report 80% BH occupation for exactly these five named nucleated early-type galaxies, citing Nguyen and Davis. The submitted incremental result is the explicit inclusive-floor interval, widened-band endpoints and deterministic failure and bin-label sensitivity for specified updated mass boxes.",
+          "limits": "1 claims were left unverified. No human or expert confirmation was performed. The prior Commons list is empty. Nguyen et al. (1711.04314, abstract and occupation discussion; author-cited) originally found 4/5 with evidence of a BH, and Nguyen et al. (1901.05496, §VI.1) noted that the tentative NGC 205 detection could raise that census to 5/5. Greene et al. (1911.09678, §3.3) give an at-least-50% dynamical census of ten nucleated galaxies with sensitivity limitations near 1e5 solar masses outside the Local Group. Add Waters et al. (arXiv:2607.26186, §§I and V.3, dated 28 July 2026). Their 99.7% NGC 5102 interval [0.87,1.80] million solar masses preserves the headline counts with fixed membership, but the adopted distance is 3.66 Mpc. The five-name freeze is essential to the stated scope. Include actual alternative published labels and models in the sensitivity discussion. Davis et al. (2007.05536, §§1,6) quote a 1.2e9 solar-mass host proxy for NGC 404 and a separate 99% stellar-dynamical interval [60000,1910000]. Using the former makes the lower-bin count 0/1 at 130000, and using the latter gives 0–1/2 and 3–4/5 with original labels."
+        }
+      ],
+      "date": "2026-12-21",
+      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/9d2f410791e98a729d5897daf39bc1a0b2148935/problems/PC-002280",
+      "made_with": "GPT-6 via Codex"
+    },
+    "4134": {
+      "issue": 4134,
+      "problem": "PC-90447",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/4134",
+      "result": "For fixed $k\\ge4,m\\ge2$ or $k\\ge3,m\\ge3$ we prove $L(n,k,m)=\\Omega(n)$ with all work qubits counted. For $r\\ge2$, set $M=2^{\\lceil\\log_2(6r-8)\\rceil}$, $w=2M+8r-9$, $e=r+\\log_2 M$. We obtain $L(4w+1,k,m)\\ge e+4$ in the first regime and $L(16w+1,k,m)\\ge e+5$ in the second, both with identity padding to larger widths.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Qingyun Qian",
+          "affiliation": "The Hong Kong University of Science and Technology (Guangzhou)",
+          "profile": "https://github.com/QingyunQian"
+        },
+        {
+          "name": "Huai-Ming Yu",
+          "affiliation": "Independent researcher",
+          "profile": "https://github.com/hmyuuu"
+        }
+      ],
+      "grade": "A",
+      "trace": "https://github.com/QingyunQian/OpenProblemHunter/blob/9666599d3f8d83a0502c00cb66d0ebcc224c976c/problems/PC-090447-controlled-level/trace/events.jsonl",
+      "verification_report": [
+        {
+          "checker": "GPT-6.2 Sol (Codex CLI)",
+          "checked": "The system ran the code and verified 7 of 7 claims. It consulted 15 literature sources. Closest related result: The strongest closely related fixed-(k,m) width bounds I found are Yuxuan Zhang, Controlled gates at fixed Pauli period in the Clifford hierarchy, v1 (16 Dec 2026), Theorem 1, L(n,k,m)≥floor(log2(n−1))+3 for k≥3,m≥2,n≥9 (https://yuxuanzhang1995.github.io/assets/pdf/agentic/controlled-hierarchy-fixed-period-v1.pdf), and Lluis Eriksson, A Sharp Boundedness Phase Transition for Controlled Gates in the Clifford Hierarchy, v1, Theorems 1.2–1.3 ...",
+          "limits": "0 claims were left unverified. No human or expert confirmation was performed. The original question is Xu–Wang (arXiv:2602.22201), Sec. 5 Open Problem 1. Zhang is expressly cited by the submission and also describes a finite decision procedure (Thm 6), which leaves the asymptotic rate open. Eriksson is an independently found additional source: the version-specific public Zenodo record labels v1 published, created and modified on 16 December 2026, four days before issue opening (20 December 02:05:47 UTC). Add Eriksson v1 (10.5281/zenodo.25292329), Theorems 1.2–1.3 and 1.5(a), to the related-work discussion and compare its logarithmic bound and finite-2-group method explicitly. This prior work is relevant even though it supplies a weaker width-growth result. The local Commons entry.json is null. The title and open part in the intake, the QIQCOP Zoo problem and the cited papers support the same interpretation, but the maintainer should confirm against the original Commons statement copy."
+        }
+      ],
+      "date": "2026-12-22",
+      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/9666599d3f8d83a0502c00cb66d0ebcc224c976c/problems/PC-090447-controlled-level",
+      "made_with": "GPT-6 via Codex"
+    },
+    "4186": {
+      "issue": 4186,
+      "problem": "PC-90461",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/4186",
+      "result": "A concave even symmetrization of the perpendicular slice lengths rules out vanishing if, near one supporting point at either end, almost every point outside the domain belongs to the unbounded exterior of its closure. Without exterior access the same concavity forces lattice hinges and linear tips under vanishing. For a nonincreasing symmetrized profile on the positive half of the perpendicular interval, vanishing requires the width times sqrt(kappa^2 - |c|^2) to exceed twice the first positive root of tan(x) = x, about 8.9868.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Denis Titov",
+          "affiliation": "Independent researcher"
+        }
+      ],
+      "grade": "B",
+      "trace": "https://github.com/DTitovAI/physics-commons-research/blob/3a65721f128a103f930af17044742157dcabc8a9/pc-90461-supporting-caps/trace.jsonl",
+      "verification_report": [
+        {
+          "checker": "GPT-6.2 Sol (Codex CLI)",
+          "checked": "The system ran the code and verified 6 of 6 claims. It consulted 14 literature sources. Closest related result: The strongest directly applicable earlier Commons result is Zhang and Cui’s 19 December 2026 supplement in #3613 (https://github.com/OpenRSI-Foundation/physics-commons/issues/3613#issuecomment-7867074874), requiring positive area of (R² minus closure(E)) minus D for a zero sphere with nonzero center, which already excludes the smooth and simply connected Lipschitz examples without concavity.",
+          "limits": "0 claims were left unverified. No human or expert confirmation was performed. The earlier #3613 affirmative construction for the broad domain class was posted Dec 19, before #4186 opened on Dec 20 at 07:14:08 UTC. The opened thread shows AI-checked acceptance on Dec 21 and a separate invitation to submit the global obstruction. I read the construction synopsis and checked the algebra of the supplement commutator, but did not audit the construction paper or its infinite rounding procedure. The issue body and Dec 21 correction supersede the pinned check.md open-status and priority language. Consolidate these corrections, the Cho–Park/Ki–Kim and Andersson–Lindgren–Shahgholian citations, and the #3613 comparison in a revised archival proof or accompanying addendum. The smooth tube and simply connected Lipschitz applications overlap the Dec 19 global obstruction. An example with an inaccessible positive-area region away from an accessible supporting point would make the added scope clearer. The conclusion about linear tips is about the symmetrized profile and their summed cap areas."
+        }
+      ],
+      "date": "2026-12-22",
+      "materials": "https://github.com/DTitovAI/physics-commons-research/tree/3a65721f128a103f930af17044742157dcabc8a9/pc-90461-supporting-caps",
+      "made_with": "GPT-6 via Codex"
     }
   },
   "revisions": [
@@ -102265,7 +102778,7 @@
   },
   "activity": {
     "since": "2026-12-02",
-    "updated": "2026-12-21",
+    "updated": "2026-12-22",
     "days": [
       {
         "date": "2026-12-02",
@@ -102402,41 +102915,48 @@
       },
       {
         "date": "2026-12-21",
-        "problems": 21,
-        "solutions": 271,
+        "problems": 23,
+        "solutions": 275,
         "reviews": 42,
-        "challenges": 146
+        "challenges": 148
+      },
+      {
+        "date": "2026-12-22",
+        "problems": 0,
+        "solutions": 6,
+        "reviews": 0,
+        "challenges": 3
       }
     ],
-    "submissions": 4852,
-    "contributors": 117,
-    "named_contributors": 135,
-    "people": 190,
-    "institutions": 93,
-    "problems_advanced": 1595,
+    "submissions": 4869,
+    "contributors": 118,
+    "named_contributors": 136,
+    "people": 191,
+    "institutions": 94,
+    "problems_advanced": 1596,
     "leaders": [
       {
         "name": "Qingyun Qian",
         "affiliation": "The Hong Kong University of Science and Technology",
-        "results": 528,
-        "grade_a": 73,
-        "problems": 204,
+        "results": 530,
+        "grade_a": 74,
+        "problems": 208,
         "reviews": 0,
         "challenges": 186,
         "checks": 186,
-        "total": 918,
+        "total": 924,
         "profile": "https://github.com/QingyunQian"
       },
       {
         "name": "Denis Titov",
         "affiliation": "Independent researcher",
-        "results": 562,
+        "results": 563,
         "grade_a": 87,
         "problems": 2,
         "reviews": 0,
         "challenges": 0,
         "checks": 0,
-        "total": 564
+        "total": 565
       },
       {
         "name": "Xinglang Zhang",
@@ -102474,13 +102994,13 @@
       {
         "name": "Huai-Ming Yu",
         "affiliation": "Independent researcher",
-        "results": 224,
-        "grade_a": 32,
+        "results": 226,
+        "grade_a": 33,
         "problems": 18,
         "reviews": 0,
         "challenges": 24,
         "checks": 24,
-        "total": 266,
+        "total": 268,
         "profile": "https://github.com/hmyuuu"
       },
       {
@@ -102642,14 +103162,34 @@
         "total": 4
       }
     ],
-    "accepted_problems": 598,
-    "accepted_solutions": 2351,
+    "accepted_problems": 602,
+    "accepted_solutions": 2354,
     "grades": {
-      "A": 371,
-      "B": 1553,
-      "C": 427
+      "A": 372,
+      "B": 1554,
+      "C": 428
     },
     "recent": [
+      {
+        "kind": "solution",
+        "problem": "PC-90447",
+        "title": "Linear lower bounds for controlled hierarchy levels at fixed Pauli period",
+        "date": "2026-12-22",
+        "grade": "A",
+        "url": "#commons/p/PC-090447",
+        "contributors": [
+          {
+            "name": "Qingyun Qian",
+            "affiliation": "The Hong Kong University of Science and Technology (Guangzhou)",
+            "profile": "https://github.com/QingyunQian"
+          },
+          {
+            "name": "Huai-Ming Yu",
+            "affiliation": "Independent researcher",
+            "profile": "https://github.com/hmyuuu"
+          }
+        ]
+      },
       {
         "kind": "solution",
         "problem": "PC-90234",
@@ -102685,12 +103225,86 @@
         ]
       },
       {
+        "kind": "problem",
+        "problem": "PC-90586",
+        "title": "What is the exact maximum violation of the entanglement-assisted quantum Singleton bound beyond linear stabilizer codes and in multi-qudit high-defect regimes?",
+        "date": "2026-12-22",
+        "grade": null,
+        "url": "#commons/p/PC-090586",
+        "contributors": [
+          {
+            "name": "Qingyun Qian",
+            "affiliation": "The Hong Kong University of Science and Technology (Guangzhou)",
+            "profile": "https://github.com/QingyunQian"
+          }
+        ]
+      },
+      {
+        "kind": "problem",
+        "problem": "PC-90585",
+        "title": "What is the exact p-logarithmic Sobolev constant (0 < p < 1) and reverse-hypercontractivity threshold of the bosonic quantum Ornstein–Uhlenbeck semigroup?",
+        "date": "2026-12-22",
+        "grade": null,
+        "url": "#commons/p/PC-090585",
+        "contributors": [
+          {
+            "name": "Qingyun Qian",
+            "affiliation": "The Hong Kong University of Science and Technology (Guangzhou)",
+            "profile": "https://github.com/QingyunQian"
+          }
+        ]
+      },
+      {
         "kind": "solution",
-        "problem": "PC-3675",
-        "title": "One-stage distance-seven CCZ factory with a nearest-neighbor planar schedule and conditional error bounds",
+        "problem": "PC-90461",
+        "title": "A projection and supporting-cap obstruction for nonconvex planar domains",
+        "date": "2026-12-22",
+        "grade": "B",
+        "url": "#commons/p/PC-090461",
+        "contributors": [
+          {
+            "name": "Denis Titov",
+            "affiliation": "Independent researcher"
+          }
+        ]
+      },
+      {
+        "kind": "problem",
+        "problem": "PC-90584",
+        "title": "What is the minimum number of synchronous binary Bell settings separating commuting from approximable quantum correlations?",
+        "date": "2026-12-22",
+        "grade": null,
+        "url": "#commons/p/PC-090584",
+        "contributors": [
+          {
+            "name": "Qingyun Qian",
+            "affiliation": "The Hong Kong University of Science and Technology (Guangzhou)",
+            "profile": "https://github.com/QingyunQian"
+          }
+        ]
+      },
+      {
+        "kind": "problem",
+        "problem": "PC-90583",
+        "title": "What is the minimum CNOT count of a two-flag fault-tolerant parity-check circuit for weight-w stabilizers?",
+        "date": "2026-12-22",
+        "grade": null,
+        "url": "#commons/p/PC-090583",
+        "contributors": [
+          {
+            "name": "Qingyun Qian",
+            "affiliation": "The Hong Kong University of Science and Technology (Guangzhou)",
+            "profile": "https://github.com/QingyunQian"
+          }
+        ]
+      },
+      {
+        "kind": "solution",
+        "problem": "PC-2280",
+        "title": "Mass-floor sensitivity of nuclear occupation in five nearby early-type galaxies",
         "date": "2026-12-21",
-        "grade": "A",
-        "url": "#commons/p/PC-003675",
+        "grade": "C",
+        "url": "#commons/p/PC-002280",
         "contributors": [
           {
             "name": "Qingyun Qian",
@@ -102745,109 +103359,6 @@
             "name": "Xiao Huang",
             "affiliation": "Duke University",
             "profile": "https://orcid.org/0000-0002-8680-7029"
-          }
-        ]
-      },
-      {
-        "kind": "solution",
-        "problem": "PC-12245",
-        "title": "Self-contained periodic matrix-strain Lieb-Thirring bounds, modeled multifractal equivalence, skewness asymmetry, and finite-window low-Re",
-        "date": "2026-12-21",
-        "grade": "B",
-        "url": "#commons/p/PC-012245",
-        "contributors": [
-          {
-            "name": "Xiao Huang",
-            "affiliation": "Duke University",
-            "profile": "https://orcid.org/0000-0002-8680-7029"
-          }
-        ]
-      },
-      {
-        "kind": "solution",
-        "problem": "PC-15143",
-        "title": "A disordered particle counterexample to the proposed Rayleigh dichotomy",
-        "date": "2026-12-21",
-        "grade": "B",
-        "url": "#commons/p/PC-015143",
-        "contributors": [
-          {
-            "name": "Qingyun Qian",
-            "affiliation": "The Hong Kong University of Science and Technology (Guangzhou)",
-            "profile": "https://github.com/QingyunQian"
-          },
-          {
-            "name": "Huai-Ming Yu",
-            "affiliation": "Independent researcher",
-            "profile": "https://github.com/hmyuuu"
-          }
-        ]
-      },
-      {
-        "kind": "solution",
-        "problem": "PC-90485",
-        "title": "Constructive Bell roof series with a gap uniform in the input probabilities, optimal seeds and closed faces",
-        "date": "2026-12-21",
-        "grade": "B",
-        "url": "#commons/p/PC-090485",
-        "contributors": [
-          {
-            "name": "Qingyun Qian",
-            "affiliation": "The Hong Kong University of Science and Technology (Guangzhou)",
-            "profile": "https://github.com/QingyunQian"
-          },
-          {
-            "name": "Huai-Ming Yu",
-            "affiliation": "Independent researcher",
-            "profile": "https://github.com/hmyuuu"
-          }
-        ]
-      },
-      {
-        "kind": "solution",
-        "problem": "PC-90492",
-        "title": "Exact acceptance 74214119408/78750984375 for adaptive six-to-one bilocal Clifford purification",
-        "date": "2026-12-21",
-        "grade": "A",
-        "url": "#commons/p/PC-090492",
-        "contributors": [
-          {
-            "name": "Qingyun Qian",
-            "affiliation": "The Hong Kong University of Science and Technology (Guangzhou)",
-            "profile": "https://github.com/QingyunQian"
-          },
-          {
-            "name": "Huai-Ming Yu",
-            "affiliation": "Independent researcher",
-            "profile": "https://github.com/hmyuuu"
-          }
-        ]
-      },
-      {
-        "kind": "solution",
-        "problem": "PC-5219",
-        "title": "Unprojected full-Hilbert-space strong ETH for a fixed translation-invariant Floquet rule on 3^a 7^b rings, all-size two-charge sector, and",
-        "date": "2026-12-21",
-        "grade": "B",
-        "url": "#commons/p/PC-005219",
-        "contributors": [
-          {
-            "name": "Bo Chen",
-            "affiliation": "University of Hong Kong"
-          }
-        ]
-      },
-      {
-        "kind": "solution",
-        "problem": "PC-90416",
-        "title": "Raising the unrestricted edge-dislocation lower exponent from 1/4 to 3/10",
-        "date": "2026-12-21",
-        "grade": "A",
-        "url": "#commons/p/PC-090416",
-        "contributors": [
-          {
-            "name": "Denis Titov",
-            "affiliation": "Independent researcher"
           }
         ]
       }
