@@ -450,6 +450,8 @@ svg.fig .fl-w { font-size: 10px; font-weight: 600; fill: var(--paper) } svg.fig 
 .blabel { display: inline-flex; align-items: center; gap: 7px }
 .blogo { width: 18px; height: 18px; flex: none; color: var(--ink) }
 .blabel b { font-weight: 600 } .blabel span { color: var(--muted) }
+.blabel .ds-short { display: none }
+@media (max-width: 820px) { .blabel .ds-full { display: none } .blabel .ds-short { display: inline } }
 .bval { text-align: right; font: 600 var(--s-lg)/1 var(--f-text); font-variant-numeric: tabular-nums }
 .bcost { text-align: right; color: var(--muted); font-size: var(--s-sm); font-variant-numeric: tabular-nums }
 .brow.lead .bval { color: var(--accent); font-size: 1.4rem }
@@ -1534,7 +1536,7 @@ function viewLeaderboard() {
     return sep + `<li class="brow ${m.key === "opus56" ? "v-opus56" : VENDOR[m.provider] || "v-oth"}${r.complete ? "" : " partial"}${rk === 1 ? " lead" : ""}">
       <span class="bk">${rk}</span>
       <a class="btrack" href="#model-${m.key}"><span class="bfill" style="width:${w.toFixed(1)}%"></span>
-        <span class="blabel">${logo(m.provider)}<b>${esc(m.name)}</b> <span>${esc(m.harness)}${r.complete ? "" : ` · ${r.done}/${total} problems`}</span></span></a>
+        <span class="blabel">${logo(m.provider)}${m.key === "deepseek" ? `<b class="ds-full">${esc(m.name)}</b><b class="ds-short">V4.1 Flash (1017)</b>` : `<b>${esc(m.name)}</b>`} <span>${esc(m.harness)}${r.complete ? "" : ` · ${r.done}/${total} problems`}</span></span></a>
       <span class="bval">${r.mean == null ? "–" : fmt1(r.mean)}</span>
       <span class="bcost">${m.cost_per_task == null ? "–" : money(m.cost_per_task)}</span>
       <span class="bcost">${tokFmt(((S.tokens || {}).models || {})[m.key])}</span></li>`;
