@@ -2924,6 +2924,11 @@ function cnSolved() {   // the run line of the "How they were solved" cards need
   const el = document.getElementById("cn-solved"); if (!el) return;
   el.innerHTML = solvedRows(commonsRows()).map(solvedCard).join(""); typeset(); if (location.hash.startsWith("#solved")) document.getElementById("solved").scrollIntoView();
 }
+/* 2026-12-22 user: topics that cut across the fields (data: commons_founding.json "topics") */
+function cnInTopic(r, k) {
+  const M = S.cnTp || (S.cnTp = {}), t = S.cf?.topics?.[k], m = M[k] || (M[k] = { p: new Set(t?.problems), b: new Set(t?.tasks) });
+  return r.kind === "b" ? m.b.has(r.id) : m.p.has(r.p.no);
+}
 function cnRows() {
   if (S.cAll) return S.cAll;
   const cf = S.cf || { problems: [], bench_map: {}, fields: [] }, rows = [];
@@ -3132,13 +3137,13 @@ const CN_RATEX = "AI estimate from the problem statement and the literature the 
 const CN_OPEN = [["lt5", "Under 5 years"], ["5to20", "5 to 20 years"], ["20to50", "20 to 50 years"], ["50p", "50 years or more"]];
 function cnOpenBand(r) { if (!r.year) return ""; const n = discYear() - r.year; return n < 5 ? "lt5" : n < 20 ? "5to20" : n < 50 ? "20to50" : "50p"; }
 function cnPass(r, F, sel, qs) {
-  return (!sel.f || r.field === sel.f) && (!sel.s || r.sub === sel.s) && (!F.st || r.st === F.st) && (!F.y || cnOpenBand(r) === F.y) && (!F.t || r.tier === F.t) && (!F.d || String(r.dif) === F.d) && (!F.i || String(r.imp) === F.i) && (!F.k || (F.k === "c" ? r.kind === "b" || r.ver === "checker" || r.ver === "lean" : r.kind === F.k))
+  return (!sel.f || r.field === sel.f) && (!sel.s || r.sub === sel.s) && (!F.st || r.st === F.st) && (!F.y || cnOpenBand(r) === F.y) && (!F.t || r.tier === F.t) && (!F.tp || cnInTopic(r, F.tp)) && (!F.d || String(r.dif) === F.d) && (!F.i || String(r.imp) === F.i) && (!F.k || (F.k === "c" ? r.kind === "b" || r.ver === "checker" || r.ver === "lean" : r.kind === F.k))
     && qs.every(w => r.q.includes(w.replace(/^pc-0*/, "pc-")));
 }
 /* 12-18 (user): every filter option shows how many problems it would give, under the other current choices */
 function cnCounts() {
   const sel = S.cnSel, F = S.cnF, qs = F.q.trim().toLowerCase().split(/\s+/).filter(Boolean), rows = cnRows();
-  [["cn-st", "st"], ["cn-k", "k"], ["cn-y", "y"], ["cn-i", "i"], ["cn-d", "d"]].forEach(([id, k]) => {
+  [["cn-st", "st"], ["cn-k", "k"], ["cn-y", "y"], ["cn-i", "i"], ["cn-d", "d"], ["cn-tp", "tp"]].forEach(([id, k]) => {
     const el = document.getElementById(id); if (!el) return;
     const base = { ...F, [k]: "" }, R = rows.filter(r => cnPass(r, base, sel, qs));
     [...el.options].forEach(o => {
@@ -3151,7 +3156,7 @@ function cnCounts() {
 function cnFiltered() {
   const sel = S.cnSel, F = S.cnF, q = F.q.trim().toLowerCase(), qs = q.split(/\s+/).filter(Boolean);
   const TR = { landmark: 0, grand_challenge: 1 };
-  const rows = cnRows().filter(r => (!sel.f || r.field === sel.f) && (!sel.s || r.sub === sel.s) && (!F.st || r.st === F.st) && (!F.y || cnOpenBand(r) === F.y) && (!F.t || r.tier === F.t) && (!F.d || String(r.dif) === F.d) && (!F.i || String(r.imp) === F.i) && (!F.k || (F.k === "c" ? r.kind === "b" || r.ver === "checker" || r.ver === "lean" : r.kind === F.k))
+  const rows = cnRows().filter(r => (!sel.f || r.field === sel.f) && (!sel.s || r.sub === sel.s) && (!F.st || r.st === F.st) && (!F.y || cnOpenBand(r) === F.y) && (!F.t || r.tier === F.t) && (!F.tp || cnInTopic(r, F.tp)) && (!F.d || String(r.dif) === F.d) && (!F.i || String(r.imp) === F.i) && (!F.k || (F.k === "c" ? r.kind === "b" || r.ver === "checker" || r.ver === "lean" : r.kind === F.k))
     && qs.every(w => r.q.includes(w.replace(/^pc-0*/, "pc-"))));
   const rk = r => r.tier in TR ? TR[r.tier] : r.kind === "b" ? 2 : 7 - (r.imp || 0);
   if (F.so === "pick") return rows.sort((a, b) => (b.imp && b.dif ? 1 : 0) - (a.imp && a.dif ? 1 : 0) || (b.imp - b.dif) - (a.imp - a.dif) || b.imp - a.imp || a.no - b.no);
@@ -3185,7 +3190,7 @@ function cnList(more) {
   if (more) el.insertAdjacentHTML("beforeend", R.slice(more, n).map(cnRow).join(""));
   else el.innerHTML = R.length ? R.slice(0, n).map(cnRow).join("") : `<p class="muted" style="padding:12px 0">No problem matches.</p>`;
   document.getElementById("cn-lt").innerHTML = f ? `${esc(f.name)}${s ? ` <span class="muted">›</span> ${esc(s.name)}` : ""}` : "All problems";
-  document.getElementById("cn-lc").textContent = `${R.length} problem${R.length === 1 ? "" : "s"}` + (S.cnF.q || S.cnF.st || S.cnF.k || S.cnF.y || S.cnF.t || S.cnF.d || S.cnF.i ? " match" + (R.length === 1 ? "es" : "") : "");
+  document.getElementById("cn-lc").textContent = `${R.length} problem${R.length === 1 ? "" : "s"}` + (S.cnF.q || S.cnF.st || S.cnF.k || S.cnF.y || S.cnF.t || S.cnF.d || S.cnF.i || S.cnF.tp ? " match" + (R.length === 1 ? "es" : "") : "");
   const b = document.getElementById("cn-more"); b.hidden = n >= R.length; b.textContent = `Show ${Math.min(50, R.length - n)} more of ${R.length - n}`;
 }
 function cnRoute(h, animate) {
@@ -3232,7 +3237,7 @@ function cnMount() {
   cnFigEvents(svg, cnCtx0);
   const q = document.getElementById("cn-q"); let tq = 0;
   q.addEventListener("input", () => { clearTimeout(tq); tq = setTimeout(() => { S.cnF.q = q.value; cnList(0); }, 140); });
-  [["cn-st", "st"], ["cn-k", "k"], ["cn-y", "y"], ["cn-d", "d"], ["cn-i", "i"], ["cn-so", "so"]].forEach(([id, k]) => { const el = document.getElementById(id); el.onchange = () => { S.cnF[k] = el.value; cnList(0); }; });
+  [["cn-st", "st"], ["cn-k", "k"], ["cn-y", "y"], ["cn-d", "d"], ["cn-i", "i"], ["cn-tp", "tp"], ["cn-so", "so"]].forEach(([id, k]) => { const el = document.getElementById(id); if (!el) return; el.onchange = () => { S.cnF[k] = el.value; cnList(0); }; });
   document.getElementById("cn-more").onclick = () => { const a = S.cnN; S.cnN += 50; cnList(a); };
 }
 const gcPayload = document.getElementById("grand-challenges-data");
@@ -3283,7 +3288,7 @@ function viewGrandChallenges(id) {
 }
 function viewCommons() {
   cnLoad();
-  const all = commonsRows(), SV = solvedRows(all), F = S.cnF || (S.cnF = { q: "", st: "", k: "", so: "notable", y: "", t: "", d: "", i: "" });
+  const all = commonsRows(), SV = solvedRows(all), F = S.cnF || (S.cnF = { q: "", st: "", k: "", so: "notable", y: "", t: "", d: "", i: "", tp: "" });
   const ready = S.cf !== undefined;
   const rows = ready ? cnRows() : [], T = ready ? cnTree() : null;
   const cnt = s => rows.filter(r => r.st === s).length;
@@ -3354,6 +3359,7 @@ function viewCommons() {
         <input type="search" id="cn-q" placeholder="Search title, topic or number" value="${esc(F.q)}" aria-label="Search problems">
         <label class="small muted" for="cn-st">Status</label><select id="cn-st"><option value="">All</option>${Object.entries(CN_ST).map(([k, v]) => `<option value="${k}" ${F.st === k ? "selected" : ""}>${v[0]}</option>`).join("")}</select>
         <label class="small muted" for="cn-k">Problems</label><select id="cn-k"><option value="">All</option><option value="c" ${F.k === "c" ? "selected" : ""}>With checker</option><option value="b" ${F.k === "b" ? "selected" : ""}>Our problems</option><option value="p" ${F.k === "p" ? "selected" : ""}>Founding Collection</option></select>
+        ${S.cf?.topics ? `<label class="small muted" for="cn-tp">Topic</label><select id="cn-tp"><option value="">Any</option>${Object.entries(S.cf.topics).map(([k, t]) => `<option value="${k}" ${F.tp === k ? "selected" : ""}>${esc(t.name)}</option>`).join("")}</select>` : ""}
         <label class="small muted" for="cn-y">Open for</label><select id="cn-y"><option value="">Any time</option>${CN_OPEN.map(([k, v]) => `<option value="${k}" ${F.y === k ? "selected" : ""}>${v}</option>`).join("")}</select>
         <label class="small muted" for="cn-i" title="${esc(CN_RATEX)}">Importance</label><select id="cn-i"><option value="">Any</option>${Object.entries(CN_IMP).reverse().map(([k, v]) => `<option value="${k}" ${F.i === k ? "selected" : ""}>${v}</option>`).join("")}</select>
         <label class="small muted" for="cn-d" title="${esc(CN_RATEX)}">Difficulty</label><select id="cn-d"><option value="">Any</option>${Object.entries(CN_DIF).map(([k, v]) => `<option value="${k}" ${F.d === k ? "selected" : ""}>${v}</option>`).join("")}</select>
