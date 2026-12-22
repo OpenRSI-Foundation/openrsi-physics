@@ -3412,7 +3412,7 @@ function viewCommonsProblem(id) {
   if (!p.full && p.failed) { p.failed = false; return `<section class="view">${back}<h1>${mx(p.title)}</h1><p class="muted">This problem could not be loaded. Reload the page to try again.</p></section>`; }
   if (!cnFull(p)) return `<section class="view ddetail cnd"><div>${back}<h1 style="margin-top:8px"><span class="did">PC-${p.no}</span> ${mx(p.title)}</h1></div><p class="muted">Loading…</p></section>`;
   const T = cnTree(), f = T.FK[p.field], s = f && f.subs.find(x => x.slug === p.sub), r = cnRows().find(x => x.id === p.id);
-  const ev = CN_EV[p.evidence] || ["", ""], yrs = p.year ? discYear() - p.year : null;
+  const ev = !["solved", "equivalent"].includes(p.status) && CN_EV[p.evidence] || ["", ""], yrs = p.year ? discYear() - p.year : null;
   const grandChallenge = GC?.entries[p.id];
   const kv = [["Field", f ? `<a href="${cnHash(f.key)}">${esc(f.name)}</a>` : ""], ["Subfield", s && s.slug !== "other" ? `<a href="${cnHash(f.key, s.slug)}">${esc(s.name)}</a>` : ""],
     ["Status", cnStatus(r)], ["Open since", p.year ? `${p.year}${yrs > 0 ? ` <span class="muted">(${yrs} year${yrs === 1 ? "" : "s"})</span>` : ""}` : ""],
@@ -3420,7 +3420,7 @@ function viewCommonsProblem(id) {
     ["Type", esc(CN_TYPE[p.type] || "")],
     ["Importance", CN_IMP[p.importance] ? `<span title="${esc(CN_IMPX[p.importance] + ". " + CN_RATEX)}">${CN_IMP[p.importance]} <span class="muted small">(AI estimate)</span></span>` : ""],
     ["Difficulty", CN_DIF[p.difficulty] ? `<span title="${esc(CN_DIFX[p.difficulty] + ". " + CN_RATEX)}">${CN_DIF[p.difficulty]} <span class="muted small">(AI estimate)</span></span>` : ""],
-    ["Evidence", grandChallenge ? `<a href="${gcHref(p.id)}">Literature and research tree</a>` : p.status_note ? "See sources below" : `<span title="${esc(p.evidence)}">${esc(ev[0])}</span>`],
+    ["Evidence", grandChallenge ? `<a href="${gcHref(p.id)}">Literature and research tree</a>` : p.status_note ? "See sources below" : ev[0] ? `<span title="${esc(p.evidence)}">${esc(ev[0])}</span>` : ""],
     ["Last checked", esc(p.checked || "")],
     ["Checker scope", p.checker_scope ? esc(p.checker_scope) : ""],
     ["Checker", p.checker_status === "defective" ? '<span class="cchk">Defective Lean checker</span>'
@@ -3441,7 +3441,7 @@ function viewCommonsProblem(id) {
     <div class="dkv">${kv}</div>
     <div class="cnd-b">
       <div><h2 class="dh2">Problem</h2><div class="prose">${String(p.statement).split(/\n\n+/).map(x => `<p>${mx(x)}</p>`).join("")}</div></div>
-      <div class="cnd-ev">${p.status_note ? `<p><b>Status.</b> ${esc(p.status_note)}</p>${grandChallenge?.status_refs ? gcRefs(grandChallenge.status_refs) : ""}` : `<p><b>Status.</b> ${esc(CN_STX[r.st] || "")}${p.community_solutions?.length ? ` Community results accepted since it was listed: ${p.community_solutions.length} (see below).` : ""}</p><p><b>Evidence that it is open.</b> ${esc(ev[1])}${p.checked ? ` Last checked ${esc(p.checked)}.` : ""}</p>`}${CN_TIER[p.tier] ? `<p><b>${esc(CN_TIER[p.tier])}:</b> ${esc(CN_TIERX[p.tier])}.</p>` : ""}${p.importance_why ? `<p><b>Why it matters.</b> ${esc(p.importance_why)} <span class="muted small">(AI estimate)</span></p>` : ""}${p.entry_point ? `<p><b>A possible first step.</b> ${esc(p.entry_point)} <span class="muted small">(AI suggestion)</span></p>` : ""}</div>
+      <div class="cnd-ev">${p.status_note ? `<p><b>Status.</b> ${esc(p.status_note)}</p>${grandChallenge?.status_refs ? gcRefs(grandChallenge.status_refs) : ""}` : `<p><b>Status.</b> ${esc(CN_STX[r.st] || "")}${p.community_solutions?.length ? ` Community results accepted since it was listed: ${p.community_solutions.length} (see below).` : ""}</p>${ev[1] ? `<p><b>Evidence that it is open.</b> ${esc(ev[1])}${p.checked ? ` Last checked ${esc(p.checked)}.` : ""}</p>` : ""}`}${CN_TIER[p.tier] ? `<p><b>${esc(CN_TIER[p.tier])}:</b> ${esc(CN_TIERX[p.tier])}.</p>` : ""}${p.importance_why ? `<p><b>Why it matters.</b> ${esc(p.importance_why)} <span class="muted small">(AI estimate)</span></p>` : ""}${p.entry_point ? `<p><b>A possible first step.</b> ${esc(p.entry_point)} <span class="muted small">(AI suggestion)</span></p>` : ""}</div>
       ${cnRelationList(cf, p)}
       ${commonsPartialScope(p)}
       ${p.proposers?.length ? `<p>Proposed by ${commonsCommunityCredits(p.proposers)}.</p>` : ""}

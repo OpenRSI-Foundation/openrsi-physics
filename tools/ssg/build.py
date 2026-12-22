@@ -424,7 +424,7 @@ class Renderer:
         f = D.fields.get(p.get("field"))
         s = next((x for x in f["subs"] if x["slug"] == p.get("sub")), None) if f else None
         sub_ok = s and s["slug"] != "other"
-        ev = CN_EV.get(p.get("evidence"), ["", ""])
+        ev = ["", ""] if p.get("status") in ("solved", "equivalent") else CN_EV.get(p.get("evidence"), ["", ""])
         yrs = D.year - p["year"] if p.get("year") else None
         gce = (D.gc or {}).get("entries", {}).get(pid)
         gch = self.link("commons/grand-challenges/" + pid)
@@ -449,7 +449,7 @@ class Renderer:
               ["Importance", f'<span title="{esc(CN_IMPX[p["importance"]] + ". " + CN_RATEX)}">{CN_IMP[p["importance"]]} <span class="muted small">(AI estimate)</span></span>' if p.get("importance") in CN_IMP else ""],
               ["Difficulty", f'<span title="{esc(CN_DIFX[p["difficulty"]] + ". " + CN_RATEX)}">{CN_DIF[p["difficulty"]]} <span class="muted small">(AI estimate)</span></span>' if p.get("difficulty") in CN_DIF else ""],
               ["Evidence", f'<a href="{gch}">Literature and research tree</a>' if gce else "See sources below" if p.get("status_note")
-               else f'<span title="{esc(p.get("evidence"))}">{esc(ev[0])}</span>'],
+               else f'<span title="{esc(p.get("evidence"))}">{esc(ev[0])}</span>' if ev[0] else ""],
               ["Last checked", esc(p.get("checked") or "")],
               ["Checker scope", esc(p["checker_scope"]) if p.get("checker_scope") else ""],
               ["Checker", chk],
@@ -473,7 +473,7 @@ class Renderer:
         else:
             cs = p.get("community_solutions") or []
             evb = ("<p><b>Status.</b> " + esc(CN_STX.get(st, "")) + opt(cs, f" Community results accepted since it was listed: {len(cs)} (see below).") + "</p>"
-                   + "<p><b>Evidence that it is open.</b> " + esc(ev[1]) + opt(p.get("checked"), " Last checked " + esc(p.get("checked")) + ".") + "</p>")
+                   + (("<p><b>Evidence that it is open.</b> " + esc(ev[1]) + opt(p.get("checked"), " Last checked " + esc(p.get("checked")) + ".") + "</p>") if ev[1] else ""))
         if p.get("tier") in CN_TIER:
             evb += f'<p><b>{esc(CN_TIER[p["tier"]])}:</b> {esc(CN_TIERX[p["tier"]])}.</p>'
         if p.get("importance_why"):
