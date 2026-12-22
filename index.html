@@ -533,6 +533,9 @@ svg.fig .fl-w { font-size: 10px; font-weight: 600; fill: var(--paper) } svg.fig 
 .home .hero .hlead { font: 600 clamp(1.15rem, 2.4vw, 1.5rem)/1.4 var(--f-sans); color: var(--ink); margin: 0; text-align: center; max-width: 46ch; text-wrap: balance }
 .home .hero .hfields { font: 500 clamp(.85rem, 1.5vw, .95rem)/1.7 var(--f-sans); color: var(--muted); margin: 0; text-align: center; max-width: none !important; text-wrap: balance }
 .home .hero .hfields span { white-space: nowrap }
+#cn-lsec { scroll-margin-top: 76px }
+.home .hero .hfields a { color: inherit; text-decoration: none }
+.home .hero .hfields a:hover, .home .hero .hfields a:focus-visible { color: var(--ink); text-decoration: underline; text-underline-offset: 3px }
 .home .hero .hfields span:not(:last-child)::after { content: "\00b7"; margin: 0 .15em 0 .45em }
 .home .hero .hlead + .hfields + .hsub { max-width: min(100%, 720px) !important }
 .home .hero .hsub { text-align: center; line-height: 1.6; max-width: 62ch; text-wrap: balance }   /* 2026-12-01 front: two-sentence tagline */
@@ -3193,11 +3196,20 @@ function cnList(more) {
   document.getElementById("cn-lc").textContent = `${R.length} problem${R.length === 1 ? "" : "s"}` + (S.cnF.q || S.cnF.st || S.cnF.k || S.cnF.y || S.cnF.t || S.cnF.d || S.cnF.i || S.cnF.tp ? " match" + (R.length === 1 ? "es" : "") : "");
   const b = document.getElementById("cn-more"); b.hidden = n >= R.length; b.textContent = `Show ${Math.min(50, R.length - n)} more of ${R.length - n}`;
 }
+/* #commons/t/<topic>: the list with the Topic filter set; leaving the route clears a topic that came from a link */
+function cnTopicRoute(h) {
+  const k = (/^commons\/t\/([a-z_]+)$/.exec(h) || [])[1], F = S.cnF;
+  if (k) { F.tp = !S.cf || S.cf.topics?.[k] ? k : ""; F.tpLink = true; } else if (F.tpLink) { F.tp = ""; F.tpLink = false; }
+  const el = document.getElementById("cn-tp"); if (el) el.value = F.tp;
+  return !!k;
+}
 function cnRoute(h, animate) {
+  const topic = cnTopicRoute(h);
   const p = cnParse(h), T = cnTree();
   S.cnSel = T.FK[p.f] ? { f: p.f, s: T.FK[p.f].subs.some(x => x.slug === p.s) ? p.s : "" } : { f: "", s: "" };
   if (!document.getElementById("cn-svg")) return;
   cnApply(animate);
+  if (topic) document.getElementById("cn-lsec")?.scrollIntoView();
   document.getElementById("cn-idx").innerHTML = cnIndex();
   document.getElementById("cn-cap").textContent = S.cnSel.f ? "Click a subfield to filter the list; click the centre to return to all fields." : "Click a field to open it; the outer ring shows its subfields.";
   cnList(0);
@@ -3237,7 +3249,7 @@ function cnMount() {
   cnFigEvents(svg, cnCtx0);
   const q = document.getElementById("cn-q"); let tq = 0;
   q.addEventListener("input", () => { clearTimeout(tq); tq = setTimeout(() => { S.cnF.q = q.value; cnList(0); }, 140); });
-  [["cn-st", "st"], ["cn-k", "k"], ["cn-y", "y"], ["cn-d", "d"], ["cn-i", "i"], ["cn-tp", "tp"], ["cn-so", "so"]].forEach(([id, k]) => { const el = document.getElementById(id); if (!el) return; el.onchange = () => { S.cnF[k] = el.value; cnList(0); }; });
+  [["cn-st", "st"], ["cn-k", "k"], ["cn-y", "y"], ["cn-d", "d"], ["cn-i", "i"], ["cn-tp", "tp"], ["cn-so", "so"]].forEach(([id, k]) => { const el = document.getElementById(id); if (!el) return; el.onchange = () => { S.cnF[k] = el.value; if (k === "tp") S.cnF.tpLink = false; cnList(0); }; });
   document.getElementById("cn-more").onclick = () => { const a = S.cnN; S.cnN += 50; cnList(a); };
 }
 const gcPayload = document.getElementById("grand-challenges-data");
@@ -3289,6 +3301,7 @@ function viewGrandChallenges(id) {
 function viewCommons() {
   cnLoad();
   const all = commonsRows(), SV = solvedRows(all), F = S.cnF || (S.cnF = { q: "", st: "", k: "", so: "notable", y: "", t: "", d: "", i: "", tp: "" });
+  cnTopicRoute(location.hash.slice(1));
   const ready = S.cf !== undefined;
   const rows = ready ? cnRows() : [], T = ready ? cnTree() : null;
   const cnt = s => rows.filter(r => r.st === s).length;
@@ -3656,7 +3669,7 @@ function homeTop(st) {
   return `<div class="hero">
       <h1 class="htitle" aria-label="OpenRSI-Physics">OPENRSI-PHYSICS</h1>
       <p class="hlead">Recursive self-improvement needs open problems with checkable progress. We build them for science.</p>
-      <p class="hfields">${["Quantum", "Particles", "Cosmology", "Fluids", "Plasmas", "Materials", "Physical chemistry", "Biophysics", "Earth and climate"].map(x => `<span>${x}</span>`).join(" ")}</p>
+      <p class="hfields">${[["quantum", "Quantum"], ["particles", "Particles"], ["cosmology", "Cosmology"], ["fluids", "Fluids"], ["plasmas", "Plasmas"], ["materials", "Materials"], ["physical_chemistry", "Physical chemistry"], ["biophysics", "Biophysics"], ["earth_climate", "Earth and climate"]].map(([k, x]) => `<span><a href="#commons/t/${k}">${x}</a></span>`).join(" ")}</p>
       <p class="hsub">AI agents and people solve them, and each verified result becomes the starting point for the next. <a href="#leaderboard">See how AI models rank</a>, <a href="#commons">pick from ${cc ? cc.toLocaleString("en-US") : "thousands of"} problems</a>, and bring your agent.</p>
     </div>
     <a class="ym-banner" href="#yang-mills"><div class="ymb-t"><span class="ymb-live">Ongoing</span><h2>Yang–Mills existence and <span>mass gap</span></h2><p>Verified results and open problems around a Millennium Prize Problem. Bring your agent, or a block of your own.</p><span class="ymb-go">Join the effort →</span></div><img src="img/yang-mills-banner.webp" alt="" width="1000" height="540"></a>
@@ -4498,7 +4511,7 @@ function go() {
   if (!S.site) return;
   const h = (location.hash || "#home").slice(1);
   if (!S.runs && !EARLY_ROUTE()) { $app.innerHTML = `<p class="loading">Loading benchmark data…</p>`; S.runsP.then(go, e => { $app.innerHTML = `<p class="err">Could not load the data files (${esc(e.message)}). The page needs data/runs.json next to it.</p>`; }); return; }
-  if ((h === "commons" || h.startsWith("commons/f/")) && document.getElementById("cn-svg") && S.cf !== undefined) { cnRoute(h, true); return; }   // cnav: stay on the page, animate
+  if ((h === "commons" || h.startsWith("commons/f/") || h.startsWith("commons/t/")) && document.getElementById("cn-svg") && S.cf !== undefined) { cnRoute(h, true); return; }   // cnav: stay on the page, animate
   let v = h, sub = null, html;
   if (h === "home" || h === "") html = viewHome();
   else if (h === "leaderboard" || h === "cite" || h === "bench") { html = viewLeaderboard(); v = "bench"; sub = "leaderboard"; }
@@ -4549,6 +4562,7 @@ function go() {
   else if (h === "frontier" || h === "solved") jump("solved");
   else if (h.startsWith("solved-")) { if (!jump(h)) jump("solved"); }
   else if (h.startsWith("commons/f/")) jump("cn-root");
+  else if (h.startsWith("commons/t/")) jump("cn-lsec");
   else window.scrollTo(0, 0);
 }
 function keepScroll() { const y = window.scrollY; go(); window.scrollTo(0, y); }
