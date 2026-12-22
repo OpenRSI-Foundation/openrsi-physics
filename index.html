@@ -2926,8 +2926,8 @@ function cnSolved() {   // the run line of the "How they were solved" cards need
 }
 /* 2026-12-22 user: topics that cut across the fields (data: commons_founding.json "topics") */
 function cnInTopic(r, k) {
-  const M = S.cnTp || (S.cnTp = {}), t = S.cf?.topics?.[k], m = M[k] || (M[k] = { p: new Set(t?.problems), b: new Set(t?.tasks) });
-  return r.kind === "b" ? m.b.has(r.id) : m.p.has(r.p.no);
+  const M = S.cnTp || (S.cnTp = {}), t = S.cf?.topics?.[k], m = M[k] || (M[k] = { p: new Set(t?.problems), b: new Set(t?.tasks), f: new Set(t?.fields), s: new Set(t?.subs) });
+  return m.f.has(r.field) || m.s.has(r.field + "/" + r.sub) || (r.kind === "b" ? m.b.has(r.id) : m.p.has(r.p.no));
 }
 function cnRows() {
   if (S.cAll) return S.cAll;
