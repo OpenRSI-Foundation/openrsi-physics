@@ -1542,7 +1542,7 @@ function viewLeaderboard() {
     return sep + `<li class="brow ${m.key === "opus56" ? "v-opus56" : VENDOR[m.provider] || "v-oth"}${r.complete ? "" : " partial"}${rk === 1 ? " lead" : ""}">
       <span class="bk">${rk}</span>
       <a class="btrack" href="#model-${m.key}"><span class="bfill" style="width:${w.toFixed(1)}%"></span>
-        <span class="blabel">${logo(m.provider)}${m.key === "deepseek" ? `<b class="ds-full">${esc(m.name)}</b><b class="ds-short">V4.1 Flash (1017)</b>` : `<b>${esc(m.name)}</b>`} <span>${esc(m.harness)}${r.complete ? "" : ` · ${r.done}/${total} problems`}</span></span></a>
+        <span class="blabel">${logo(m.provider)}${m.provider === "DeepSeek" ? `<b class="ds-full">${esc(m.name)}</b><b class="ds-short">${esc(m.name.replace("DeepSeek ", ""))}</b>` : `<b>${esc(m.name)}</b>`} <span>${esc(m.harness)}${r.complete ? "" : ` · ${r.done}/${total} problems`}</span></span></a>
       <span class="bval">${r.mean == null ? "–" : fmt1(r.mean)}</span>
       <span class="bcost">${m.cost_per_task == null ? "–" : money(m.cost_per_task)}</span>
       <span class="bcost">${tokFmt(((S.tokens || {}).models || {})[m.key])}</span></li>`;
@@ -3651,7 +3651,7 @@ function mountHeroes() {   // 2026-11-29: live-drawn feature images from the loa
 }
 // hero8 (2026-11-29): canvas positions (% of 720 x 900) of the model markers on img/hero-bench-landscape.webp, exported from the
 // renderer camera by figs_src/hero/markers_mtn.py (height on the slope = the model's mean score); [key, x %, y %]
-const HERO_BENCH_MK = /*HERO8_MK*/[["astra63",65.79,32.37],["astra",61.99,37.1],["opus56",56.35,38.21],["sol62",51.88,41.08],["fable",46.12,42.26],["opus",56.59,43.29],["sol",41.26,44.28],["helium",62.02,43.56],["neon",66.56,40.93],["terra",45.84,46.89],["sonnet",34.95,44.68],["carbon",50.67,48.87],["hydrogen",37.0,49.41],["kimi",29.95,49.43],["minimax78",41.94,54.36],["grok",36.19,54.27],["haiku",46.03,57.54],["hy4",51.89,57.66],["luna",60.01,56.53],["deepseek",65.9,56.64],["glm",40.72,59.34],["minimax",35.3,59.17],["nemotron",61.51,66.61]]/*HERO8_MK_END*/;
+const HERO_BENCH_MK = /*HERO8_MK*/[["astra63",65.79,32.37],["astra",61.99,37.1],["opus56",56.35,38.21],["sol62",51.88,41.08],["fable",46.12,42.26],["opus",56.59,43.29],["sol",41.26,44.28],["helium",62.02,43.56],["neon",66.56,40.93],["terra",45.84,46.89],["sonnet",34.95,44.68],["carbon",50.67,48.87],["hydrogen",37.0,49.41],["ds14",29.58,48.43],["kimi",40.33,53.87],["minimax78",45.59,54.88],["grok",51.42,55.51],["haiku",57.03,55.2],["hy4",35.52,56.57],["luna",47.7,59.07],["deepseek",62.69,56.74],["glm",42.05,59.48],["minimax",68.12,58.25],["nemotron",61.51,66.61]]/*HERO8_MK_END*/;
 /* 2026-12-01 rv (user): hero and the three feature cards, shared by the full homepage and the first-paint shell (st = null:
    rendered before any data file has arrived; numbers are left blank and filled when site.json is in). Commons count = the
    curated Founding Collection (site.commons.count, from data/commons_founding.json at build time); the sphere image is the
