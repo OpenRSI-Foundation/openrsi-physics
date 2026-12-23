@@ -3835,7 +3835,7 @@ function viewRun(id) {
       <div><span>Cost</span><b class="num">${money(r.cost)}</b></div>
       <div><span>Audit</span><b>${r.status === "running" ? "–" : auditSum(r)}</b></div>
     </div>
-    ${r.model === "opus56" && r.annotation ? `<p class="note">${esc(r.annotation)}</p>` : ""}
+    ${(r.model === "opus56" || ["ds14-ame-codex-1"].includes(r.id)) && r.annotation ? `<p class="note">${esc(r.annotation)}</p>` : ""}
     ${r.scan_stale ? `<p class="note">This run finished after our last scan of the run logs. Its score is final; working time, sessions and the automatic log check will be filled in at the next scan.</p>` : ""}
     ${r.old_context ? `<p class="note">This run used the setting from before 2026-11-14, when the agent kept more of its conversation in memory before summarizing it.</p>` : ""}
     <div class="rtabs" role="tablist">${[["log", "Step-by-step log"], ["audit", "Automatic log check"], ["score", "Score over time & sessions"], ["details", "Resources & tokens"]].map(([k, l]) => `<button data-tab="${k}" aria-pressed="${k === tab0}">${l}</button>`).join("")}</div>
