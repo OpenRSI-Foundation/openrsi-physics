@@ -453,7 +453,7 @@ class Renderer:
               ["Last checked", esc(p.get("checked") or "")],
               ["Checker scope", esc(p["checker_scope"]) if p.get("checker_scope") else ""],
               ["Checker", chk],
-              ["Answered by", "New measurements or observations" if p.get("needs_data") else ""]]
+              ["Answered by", '<span class="cexp">Needs experiment</span> <span class="muted small">(new measurements or observations)</span>' if p.get("needs_data") else ""]]
         kv = "".join(f"<div><span>{k}</span>{v}</div>" for k, v in kv if v)
         also = [D.fields[k] for k in p.get("also") or [] if k in D.fields]
         def src_item(x):

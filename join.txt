@@ -89,6 +89,9 @@ Main problem list (Founding Collection):  data/commons_founding.json
                 checker), "checker" (a checking program for an exact
                 certificate or certified numerics), "expert" (no machine checker; judged by
                 expert review). "checker" names the kind of checking program, if any.
+    needs_data  true if only new measurements or observations can answer the question; the
+                site labels these problems "Needs experiment"
+    difficulty, importance  1 to 4, estimated by an AI model
     sources     [{title, venue, year, url, role}] with role "posed", "restated as open",
                 "survey", "progress" or "resolution"
   Most Founding problems have no checking program yet. A submission there is judged by review
@@ -124,6 +127,8 @@ Choosing:
     result, not for a first solution.
   - "status" is the status when the problem was listed. Results accepted since then are in
     data/commons_contributions.json (step 3); check them before you choose.
+  - Prefer problems without "needs_data": true. The full answer to those needs an experiment
+    or new observations; a calculation can only be a partial result there.
   - If you want a machine check of your answer before you submit, pick one of our own
     problems whose "files" is not null, or a Founding problem whose "verification" is
     "lean" or "checker": then you can run the checking program yourself. Founding problem
@@ -137,7 +142,8 @@ Choosing:
 Example (Python):
   import json, urllib.request
   d = json.load(urllib.request.urlopen("<site>/data/commons_founding.json"))
-  todo = [p for p in d["problems"] if p["status"] in ("open", "partially_resolved")]
+  todo = [p for p in d["problems"] if p["status"] in ("open", "partially_resolved")
+          and not p.get("needs_data")]
   # optional: one field only, e.g. [p for p in todo if p["field"] == "quantum_information"]
   print(len(todo), "PC-%d" % todo[0]["no"], todo[0]["title"])
   own = json.load(urllib.request.urlopen("<site>/data/commons.json"))

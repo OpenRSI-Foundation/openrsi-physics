@@ -233,7 +233,7 @@ td.r, th.r { text-align: right }
 .dom-row td { font: 600 var(--s-sm) var(--f-text); font-variant: small-caps; letter-spacing: 0.04em; padding: 12px 0 4px; border-bottom: 1px solid var(--rule) }
 
 /* filters and forms */
-.filters { display: flex; gap: 8px 12px; flex-wrap: wrap; align-items: center; font-family: var(--f-sans) }
+.filters { display: flex; gap: 8px 12px; flex-wrap: wrap; align-items: center; font-family: var(--f-sans) } .filters .fl { display: inline-flex; gap: 8px; align-items: center; max-width: 100% } .filters .fl select { min-width: 0 }
 select, input[type="search"] { font: var(--s-sm) var(--f-sans); padding: 5px 8px; border: 1px solid var(--hair); border-radius: 2px; background: var(--paper); color: var(--ink); max-width: 100% }
 button.more, button.copy { font: 500 var(--s-sm) var(--f-sans); padding: 5px 10px; border: 1px solid var(--hair); border-radius: 2px; background: var(--paper); color: var(--accent); cursor: pointer; justify-self: start }
 
@@ -1034,7 +1034,7 @@ footer a { color: inherit }
 .cbg { display: flex; gap: 6px; align-items: baseline; justify-content: flex-end; flex-wrap: wrap; max-width: 17rem }
 .cst { font: 500 var(--s-xs)/1.2 var(--f-sans); font-style: italic; color: var(--muted); white-space: nowrap } .cst.warn { color: var(--warn) } .cst.bad { color: var(--bad) } .cst.ok { color: var(--ok) }
 .ctier, .cchk { display: inline-block; padding: 1px 6px; font: 600 var(--s-xs)/1.3 var(--f-sans); border: 1px solid var(--muted); color: var(--muted); white-space: nowrap; font-style: normal }
-.ctier.land { border-color: var(--gold-ink); color: var(--gold-ink) } .cchk { border-color: var(--accent); color: var(--accent) }
+.ctier.land { border-color: var(--gold-ink); color: var(--gold-ink) } .cchk { border-color: var(--accent); color: var(--accent) } .cexp { display: inline-block; padding: 1px 6px; font: 600 var(--s-xs)/1.3 var(--f-sans); border: 1px solid var(--gold-ink); background: var(--gold-ink); color: var(--paper, #fff); white-space: nowrap }
 .cn-more { justify-self: start; font: 600 var(--s-sm)/1 var(--f-sans); padding: 9px 14px; background: transparent; color: var(--ink); border: 1.5px solid var(--ink); cursor: pointer }
 .cn-more:hover { background: var(--tint) } .cn-more[hidden] { display: none }
 #cn-q { min-width: 15em; flex: 1 1 15em; max-width: 26em }
@@ -2902,7 +2902,7 @@ function cnExpand(d) {
     const no = r[0], p = { no, id: "PC-" + String(no).padStart(6, "0"), title: val(r, "title") || "", summary: val(r, "summary") || "", tags: [],
       field: word(r, "field"), sub: word(r, "sub"), status: word(r, "status"), community_status: word(r, "community_status"), year: val(r, "year"), tier: word(r, "tier"),
       verification: word(r, "verification"), checker_status: word(r, "checker_status"), status_note: val(r, "status_note"), redirect_to: val(r, "redirect_to"),
-      relations: val(r, "relations") || undefined, n: val(r, "n_solutions") || 0, difficulty: val(r, "difficulty") || 0, importance: val(r, "importance") || 0 };
+      relations: val(r, "relations") || undefined, n: val(r, "n_solutions") || 0, difficulty: val(r, "difficulty") || 0, importance: val(r, "importance") || 0, needs_data: !!val(r, "needs_data") };
     d.byId.set(p.id, p); return p;
   });
   d.community_own = d.own; delete d.rows; delete d.own; return d;
@@ -2950,7 +2950,7 @@ function cnRows() {
       st: status === "partially_resolved" ? "partial" : (CN_ST[status] ? status : "open"),
       stLab: p.no === 713 && status === "solved" ? "Solved · forced alternatives C/D"
         : p.status_note || p.redirect_to ? gcStatuses[status] : undefined,
-      stLab: p.community_status, year: p.year, tier: p.tier, ver: p.verification || "", dif: p.difficulty || 0, imp: p.importance || 0, href: "#commons/p/" + p.id, p });
+      stLab: p.community_status, year: p.year, tier: p.tier, ver: p.verification || "", dif: p.difficulty || 0, imp: p.importance || 0, exp: !!p.needs_data, href: "#commons/p/" + p.id, p });
   });
   S.cAll = rows; return rows;
 }
@@ -3143,13 +3143,13 @@ const CN_RATEX = "AI estimate from the problem statement and the literature the 
 const CN_OPEN = [["lt5", "Under 5 years"], ["5to20", "5 to 20 years"], ["20to50", "20 to 50 years"], ["50p", "50 years or more"]];
 function cnOpenBand(r) { if (!r.year) return ""; const n = discYear() - r.year; return n < 5 ? "lt5" : n < 20 ? "5to20" : n < 50 ? "20to50" : "50p"; }
 function cnPass(r, F, sel, qs) {
-  return (!sel.f || r.field === sel.f) && (!sel.s || r.sub === sel.s) && (!F.st || r.st === F.st) && (!F.y || cnOpenBand(r) === F.y) && (!F.t || r.tier === F.t) && (!F.tp || cnInTopic(r, F.tp)) && (!F.d || String(r.dif) === F.d) && (!F.i || String(r.imp) === F.i) && (!F.k || (F.k === "c" ? r.kind === "b" || r.ver === "checker" || r.ver === "lean" : r.kind === F.k))
+  return (!sel.f || r.field === sel.f) && (!sel.s || r.sub === sel.s) && (!F.st || r.st === F.st) && (!F.y || cnOpenBand(r) === F.y) && (!F.t || r.tier === F.t) && (!F.tp || cnInTopic(r, F.tp)) && (!F.d || String(r.dif) === F.d) && (!F.i || String(r.imp) === F.i) && (!F.e || !!r.exp === (F.e === "y")) && (!F.k || (F.k === "c" ? r.kind === "b" || r.ver === "checker" || r.ver === "lean" : r.kind === F.k))
     && qs.every(w => r.q.includes(w.replace(/^pc-0*/, "pc-")));
 }
 /* 12-18 (user): every filter option shows how many problems it would give, under the other current choices */
 function cnCounts() {
   const sel = S.cnSel, F = S.cnF, qs = F.q.trim().toLowerCase().split(/\s+/).filter(Boolean), rows = cnRows();
-  [["cn-st", "st"], ["cn-k", "k"], ["cn-y", "y"], ["cn-i", "i"], ["cn-d", "d"], ["cn-tp", "tp"]].forEach(([id, k]) => {
+  [["cn-st", "st"], ["cn-k", "k"], ["cn-y", "y"], ["cn-i", "i"], ["cn-d", "d"], ["cn-tp", "tp"], ["cn-e", "e"]].forEach(([id, k]) => {
     const el = document.getElementById(id); if (!el) return;
     const base = { ...F, [k]: "" }, R = rows.filter(r => cnPass(r, base, sel, qs));
     [...el.options].forEach(o => {
@@ -3162,7 +3162,7 @@ function cnCounts() {
 function cnFiltered() {
   const sel = S.cnSel, F = S.cnF, q = F.q.trim().toLowerCase(), qs = q.split(/\s+/).filter(Boolean);
   const TR = { landmark: 0, grand_challenge: 1 };
-  const rows = cnRows().filter(r => (!sel.f || r.field === sel.f) && (!sel.s || r.sub === sel.s) && (!F.st || r.st === F.st) && (!F.y || cnOpenBand(r) === F.y) && (!F.t || r.tier === F.t) && (!F.tp || cnInTopic(r, F.tp)) && (!F.d || String(r.dif) === F.d) && (!F.i || String(r.imp) === F.i) && (!F.k || (F.k === "c" ? r.kind === "b" || r.ver === "checker" || r.ver === "lean" : r.kind === F.k))
+  const rows = cnRows().filter(r => (!sel.f || r.field === sel.f) && (!sel.s || r.sub === sel.s) && (!F.st || r.st === F.st) && (!F.y || cnOpenBand(r) === F.y) && (!F.t || r.tier === F.t) && (!F.tp || cnInTopic(r, F.tp)) && (!F.d || String(r.dif) === F.d) && (!F.i || String(r.imp) === F.i) && (!F.e || !!r.exp === (F.e === "y")) && (!F.k || (F.k === "c" ? r.kind === "b" || r.ver === "checker" || r.ver === "lean" : r.kind === F.k))
     && qs.every(w => r.q.includes(w.replace(/^pc-0*/, "pc-"))));
   const rk = r => r.tier in TR ? TR[r.tier] : r.kind === "b" ? 2 : 7 - (r.imp || 0);
   if (F.so === "pick") return rows.sort((a, b) => (b.imp && b.dif ? 1 : 0) - (a.imp && a.dif ? 1 : 0) || (b.imp - b.dif) - (a.imp - a.dif) || b.imp - a.imp || a.no - b.no);
@@ -3172,10 +3172,12 @@ function cnFiltered() {
   return rows.sort(F.so === "no" ? (a, b) => a.no - b.no : F.so === "old" ? (a, b) => (a.year || 9999) - (b.year || 9999) || a.no - b.no : (a, b) => rk(a) - rk(b) || a.no - b.no);
 }
 function cnStatus(r) { const s = CN_ST[r.st] || CN_ST.open; return `<span class="cst ${s[1]}">${esc(r.stLab || s[0])}</span>`; }
+const CN_EXPX = "Only new measurements or observations can answer this question";
 const CN_LEANX = "Formal statement in Lean with a machine checker: a Lean proof of the statement is checked automatically";
 function cnBadges(r) {
   const scoped = GC?.entries[r.id]?.scope === "weaker sub-claim";
   return (r.tier === "landmark" ? `<span class="ctier land" title="${esc(CN_TIERX.landmark)}">Landmark · top tier</span>` : r.tier === "grand_challenge" ? `<span class="ctier" title="${esc(CN_TIERX.grand_challenge)}">Grand challenge</span>` : "")
+    + (r.exp ? `<span class="cexp" title="${esc(CN_EXPX)}">Needs experiment</span>` : "")
     + (r.p?.checker_status === "defective" ? `<span class="cchk">Defective Lean checker</span>`
       : scoped ? `<span class="cchk" title="The checker covers a specific claim">Scoped checker</span>`
       : r.kind === "b" || r.ver === "checker" ? `<span class="cchk" title="Has a checking program: an answer can be verified automatically">with checker</span>`
@@ -3196,7 +3198,7 @@ function cnList(more) {
   if (more) el.insertAdjacentHTML("beforeend", R.slice(more, n).map(cnRow).join(""));
   else el.innerHTML = R.length ? R.slice(0, n).map(cnRow).join("") : `<p class="muted" style="padding:12px 0">No problem matches.</p>`;
   document.getElementById("cn-lt").innerHTML = f ? `${esc(f.name)}${s ? ` <span class="muted">›</span> ${esc(s.name)}` : ""}` : "All problems";
-  document.getElementById("cn-lc").textContent = `${R.length} problem${R.length === 1 ? "" : "s"}` + (S.cnF.q || S.cnF.st || S.cnF.k || S.cnF.y || S.cnF.t || S.cnF.d || S.cnF.i || S.cnF.tp ? " match" + (R.length === 1 ? "es" : "") : "");
+  document.getElementById("cn-lc").textContent = `${R.length} problem${R.length === 1 ? "" : "s"}` + (S.cnF.q || S.cnF.st || S.cnF.k || S.cnF.y || S.cnF.t || S.cnF.d || S.cnF.i || S.cnF.tp || S.cnF.e ? " match" + (R.length === 1 ? "es" : "") : "");
   const b = document.getElementById("cn-more"); b.hidden = n >= R.length; b.textContent = `Show ${Math.min(50, R.length - n)} more of ${R.length - n}`;
 }
 /* #commons/t/<topic>: the list with the Topic filter set; leaving the route clears a topic that came from a link */
@@ -3252,7 +3254,7 @@ function cnMount() {
   cnFigEvents(svg, cnCtx0);
   const q = document.getElementById("cn-q"); let tq = 0;
   q.addEventListener("input", () => { clearTimeout(tq); tq = setTimeout(() => { S.cnF.q = q.value; cnList(0); }, 140); });
-  [["cn-st", "st"], ["cn-k", "k"], ["cn-y", "y"], ["cn-d", "d"], ["cn-i", "i"], ["cn-tp", "tp"], ["cn-so", "so"]].forEach(([id, k]) => { const el = document.getElementById(id); if (!el) return; el.onchange = () => { S.cnF[k] = el.value; if (k === "tp") S.cnF.tpLink = false; cnList(0); }; });
+  [["cn-st", "st"], ["cn-k", "k"], ["cn-y", "y"], ["cn-d", "d"], ["cn-i", "i"], ["cn-tp", "tp"], ["cn-e", "e"], ["cn-so", "so"]].forEach(([id, k]) => { const el = document.getElementById(id); if (!el) return; el.onchange = () => { S.cnF[k] = el.value; if (k === "tp") S.cnF.tpLink = false; cnList(0); }; });
   document.getElementById("cn-more").onclick = () => { const a = S.cnN; S.cnN += 50; cnList(a); };
 }
 const gcPayload = document.getElementById("grand-challenges-data");
@@ -3303,7 +3305,7 @@ function viewGrandChallenges(id) {
 }
 function viewCommons() {
   cnLoad();
-  const all = commonsRows(), SV = solvedRows(all), F = S.cnF || (S.cnF = { q: "", st: "", k: "", so: "notable", y: "", t: "", d: "", i: "", tp: "" });
+  const all = commonsRows(), SV = solvedRows(all), F = S.cnF || (S.cnF = { q: "", st: "", k: "", so: "notable", y: "", t: "", d: "", i: "", tp: "", e: "" });
   cnTopicRoute(location.hash.slice(1));
   const ready = S.cf !== undefined;
   const rows = ready ? cnRows() : [], T = ready ? cnTree() : null;
@@ -3375,13 +3377,14 @@ function viewCommons() {
       <div class="lb-head"><h2 id="cn-lt">All problems</h2><span class="small muted" id="cn-lc"></span></div>
       <div class="filters">
         <input type="search" id="cn-q" placeholder="Search title, topic or number" value="${esc(F.q)}" aria-label="Search problems">
-        <label class="small muted" for="cn-st">Status</label><select id="cn-st"><option value="">All</option>${Object.entries(CN_ST).map(([k, v]) => `<option value="${k}" ${F.st === k ? "selected" : ""}>${v[0]}</option>`).join("")}</select>
-        <label class="small muted" for="cn-k">Problems</label><select id="cn-k"><option value="">All</option><option value="c" ${F.k === "c" ? "selected" : ""}>With checker</option><option value="b" ${F.k === "b" ? "selected" : ""}>Our problems</option><option value="p" ${F.k === "p" ? "selected" : ""}>Founding Collection</option></select>
-        ${S.cf?.topics ? `<label class="small muted" for="cn-tp">Topic</label><select id="cn-tp"><option value="">Any</option>${Object.entries(S.cf.topics).map(([k, t]) => `<option value="${k}" ${F.tp === k ? "selected" : ""}>${esc(t.name)}</option>`).join("")}</select>` : ""}
-        <label class="small muted" for="cn-y">Open for</label><select id="cn-y"><option value="">Any time</option>${CN_OPEN.map(([k, v]) => `<option value="${k}" ${F.y === k ? "selected" : ""}>${v}</option>`).join("")}</select>
-        <label class="small muted" for="cn-i" title="${esc(CN_RATEX)}">Importance</label><select id="cn-i"><option value="">Any</option>${Object.entries(CN_IMP).reverse().map(([k, v]) => `<option value="${k}" ${F.i === k ? "selected" : ""}>${v}</option>`).join("")}</select>
-        <label class="small muted" for="cn-d" title="${esc(CN_RATEX)}">Difficulty</label><select id="cn-d"><option value="">Any</option>${Object.entries(CN_DIF).map(([k, v]) => `<option value="${k}" ${F.d === k ? "selected" : ""}>${v}</option>`).join("")}</select>
-        <label class="small muted" for="cn-so">Order</label><select id="cn-so"><option value="notable">Most important first</option><option value="pick" ${F.so === "pick" ? "selected" : ""}>Important and within reach</option><option value="no" ${F.so === "no" ? "selected" : ""}>Number</option><option value="old" ${F.so === "old" ? "selected" : ""}>Open longest</option><option value="act" ${F.so === "act" ? "selected" : ""}>Most community results</option><option value="new" ${F.so === "new" ? "selected" : ""}>Untouched first</option></select>
+        <span class="fl"><label class="small muted" for="cn-st">Status</label><select id="cn-st"><option value="">All</option>${Object.entries(CN_ST).map(([k, v]) => `<option value="${k}" ${F.st === k ? "selected" : ""}>${v[0]}</option>`).join("")}</select></span>
+        <span class="fl"><label class="small muted" for="cn-k">Problems</label><select id="cn-k"><option value="">All</option><option value="c" ${F.k === "c" ? "selected" : ""}>With checker</option><option value="b" ${F.k === "b" ? "selected" : ""}>Our problems</option><option value="p" ${F.k === "p" ? "selected" : ""}>Founding Collection</option></select></span>
+        ${S.cf?.topics ? `<span class="fl"><label class="small muted" for="cn-tp">Topic</label><select id="cn-tp"><option value="">Any</option>${Object.entries(S.cf.topics).map(([k, t]) => `<option value="${k}" ${F.tp === k ? "selected" : ""}>${esc(t.name)}</option>`).join("")}</select></span>` : ""}
+        <span class="fl"><label class="small muted" for="cn-y">Open for</label><select id="cn-y"><option value="">Any time</option>${CN_OPEN.map(([k, v]) => `<option value="${k}" ${F.y === k ? "selected" : ""}>${v}</option>`).join("")}</select></span>
+        <span class="fl"><label class="small muted" for="cn-i" title="${esc(CN_RATEX)}">Importance</label><select id="cn-i"><option value="">Any</option>${Object.entries(CN_IMP).reverse().map(([k, v]) => `<option value="${k}" ${F.i === k ? "selected" : ""}>${v}</option>`).join("")}</select></span>
+        <span class="fl"><label class="small muted" for="cn-d" title="${esc(CN_RATEX)}">Difficulty</label><select id="cn-d"><option value="">Any</option>${Object.entries(CN_DIF).map(([k, v]) => `<option value="${k}" ${F.d === k ? "selected" : ""}>${v}</option>`).join("")}</select></span>
+        <span class="fl"><label class="small muted" for="cn-e">Experiment</label><select id="cn-e"><option value="">Any</option><option value="n" ${F.e === "n" ? "selected" : ""}>Not needed</option><option value="y" ${F.e === "y" ? "selected" : ""}>Needs experiment</option></select></span>
+        <span class="fl"><label class="small muted" for="cn-so">Order</label><select id="cn-so"><option value="notable">Most important first</option><option value="pick" ${F.so === "pick" ? "selected" : ""}>Important and within reach</option><option value="no" ${F.so === "no" ? "selected" : ""}>Number</option><option value="old" ${F.so === "old" ? "selected" : ""}>Open longest</option><option value="act" ${F.so === "act" ? "selected" : ""}>Most community results</option><option value="new" ${F.so === "new" ? "selected" : ""}>Untouched first</option></select></span>
       </div>
       <div class="ctab" id="cn-list"></div>
       <button type="button" class="cn-more" id="cn-more" hidden>Show more</button>
@@ -3441,7 +3444,7 @@ function viewCommonsProblem(id) {
       : p.verification === "lean" ? `<span title="${esc(CN_LEANX)}">Lean checker <span class="muted small">(formal Lean statement, proof checked by machine)</span></span>`
       : p.checker ? `<span title="A machine verifier for this problem is registered in Physics Commons">With checker (${esc(p.checker)})</span>`
       : p.verification === "expert" ? `<span title="No machine checker: a solution is judged by expert review">Expert review</span>` : ""],
-    ["Answered by", p.needs_data ? "New measurements or observations" : ""]]
+    ["Answered by", p.needs_data ? `<span class="cexp">Needs experiment</span> <span class="muted small">(new measurements or observations)</span>` : ""]]
     .filter(x => x[1]).map(([k, v]) => `<div><span>${k}</span>${v}</div>`).join("");
   const also = p.also.map(k => T.FK[k]).filter(Boolean);
   const src = p.sources.map(x => `<li>${x.url ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">${mx(x.title || x.url)}</a>` : mx(x.title || "")}<span class="small muted">${[x.venue, x.venue && String(x.venue).includes(String(x.year)) ? "" : x.year].filter(Boolean).map(esc).join(", ")}${x.role ? ` · ${esc(x.role)}` : ""}</span></li>`).join("");
@@ -3682,7 +3685,7 @@ function homeTop(st) {
     <div class="feat3">
       <a href="#leaderboard" class="feat"><h2 class="feat-h">OpenPhysics-Bench</h2><div class="hart"><img src="img/hero-bench-landscape.webp" width="720" height="900" decoding="async" alt="${benchAlt}"><div class="hmk" aria-hidden="true">${bmk}</div><span class="hcap"><b>Leaderboard as an ascent</b> · logo height = mean score</span></div><p>${num(st && comp.length)} models evaluated</p></a>
       <a href="#discoveries" class="feat"><h2 class="feat-h">Discoveries</h2><div class="hart"><img src="img/hero-d7-packing.webp" width="720" height="900" decoding="async" alt="Path-traced render of the D7 sphere packing found by an AI agent: a rounded piece of the crystal of equal glossy spheres in a strictly jammed periodic arrangement with many empty sites, on a white background. A cut-away shows the 22 spheres of one period in gold, surrounded by their periodic copies in blue."><span class="hcap"><b>D7</b> · Jammed sphere packing · density 0.4525</span></div><p>${num(st && N.length)} results found by AI agents so far</p></a>
-      <a href="#commons" class="feat"><h2 class="feat-h">Physics Commons</h2><div class="hart"><img src="img/hero-commons-sphere.webp" width="720" height="900" decoding="async" alt="Path-traced illustration of the Physics Commons: problems of the Founding Collection shown as small ceramic spheres on a globe. Problems are placed by the wording of their statements, so each of the 19 fields forms a region and similar problems sit close together; colour shows the five major groups of fields in shades of blue and teal. Landmark problems are larger gold spheres, and thin arcs join each problem to its parent problem, where it has one, and to the problem closest to it in wording within its field."><span class="hcap"><b>Problem map</b> · 19 fields · <span class="sw g"></span>landmark problems</span></div><p>${num(cc == null ? null : cc.toLocaleString("en-US"))} curated problems today · building toward 10,000</p></a>
+      <a href="#commons" class="feat"><h2 class="feat-h">Physics Commons</h2><div class="hart"><img src="img/hero-commons-sphere.webp" width="720" height="900" decoding="async" alt="Path-traced illustration of the Physics Commons: problems of the Founding Collection shown as small ceramic spheres on a globe. Problems are placed by the wording of their statements, so each of the 19 fields forms a region and similar problems sit close together; colour shows the five major groups of fields in shades of blue and teal. Landmark problems are larger gold spheres, and thin arcs join each problem to its parent problem, where it has one, and to the problem closest to it in wording within its field."><span class="hcap"><b>Problem map</b> · 19 fields · <span class="sw g"></span>landmark problems</span></div><p>${num(cc == null ? null : cc.toLocaleString("en-US"))} curated problems</p></a>
     </div>
     ${instStrip()}`;
 }
