@@ -18,6 +18,20 @@ def enc(s):
     return quote(str(s), safe="-_.!~*'()")
 
 
+MATH_NORM = re.compile(r"```[ \t]*(?:math|tex|latex)\b([\s\S]*?)```|(?<!\\)\\\[([\s\S]+?)(?<!\\)\\\]|\$`([^`]+)`\$|```[\s\S]*?```|`[^`\n]*`|\$\$[\s\S]+?\$\$|\\\([\s\S]+?\\\)", re.A)
+
+
+def math_norm(t):
+    """const mathNorm: math fences and \\[..\\] become $$..$$, GitHub math $`x`$ becomes $x$; code, other fences and existing math stay"""
+    def r(m):
+        d = m.group(1) if m.group(1) is not None else m.group(2)
+        if d is not None:
+            return "$$" + re.sub(r"\n\s*\n", "\n", d.strip()) + "$$"
+        return "$" + m.group(3).strip() + "$" if m.group(3) is not None else m.group(0)
+    s = MATH_NORM.sub(r, "" if t is None else str(t))
+    return re.sub(r"\$`(?=[^`]*\Z)", "", re.sub(r"```[ \t]*(?:math|tex|latex)\b\s*", "", s, flags=re.A))   # a fence or $` without its end (shortened text)
+
+
 MATH_RX = re.compile(r"\$\$[\s\S]+?\$\$|\\\([\s\S]+?\\\)|\$(?=\S)(?:[^$\n\\]|\\.)+?(?<=\S)\$(?!\d)")
 _IDENT = re.compile(r"\b[A-Za-z][A-Za-z0-9]*_[A-Za-z0-9]+(?:_[A-Za-z0-9]+)+\b|\b[A-Za-z][A-Za-z0-9]{2,}_[A-Za-z][A-Za-z0-9]{2,}\b", re.A)
 
@@ -40,7 +54,7 @@ def mx1(t):
 
 def mx(t):
     """function mx: GitHub math $`x`$ normalized, math kept verbatim for KaTeX, then **bold** and `code`"""
-    src = re.sub(r"\$`([^`\n]+)`\$", lambda m: "$" + m.group(1) + "$", str(t or ""))
+    src = math_norm(t or "")
     parts, last = [], 0
     for m in MATH_RX.finditer(src):
         parts += [(src[last:m.start()], 0), (m.group(0), 1)]
@@ -57,7 +71,7 @@ def md(src, link, runs=None, tasks=None):
     def k(m):
         keep.append(m.group(0))
         return "\u0000" + str(len(keep) - 1) + "\u0000"
-    s = esc(MATH_RX.sub(k, "" if src is None else str(src)))
+    s = esc(MATH_RX.sub(k, math_norm(src)))
 
     def a(m):
         txt, url = m.group(1), m.group(2)
@@ -83,7 +97,7 @@ def md(src, link, runs=None, tasks=None):
 
 def paras(src, link, runs=None, tasks=None):
     """const paras"""
-    return "".join(f"<p>{md(p, link, runs, tasks)}</p>" for p in re.split(r"\n\n+", str(src or "")))
+    return "".join(f"<p>{md(p, link, runs, tasks)}</p>" for p in re.split(r"\n\n+", math_norm(src or "")))
 
 
 def fmt1(x):
@@ -92,7 +106,7 @@ def fmt1(x):
 
 def plain(s, limit=None):
     """Meta-description text: no markup, no math delimiters, no markdown, collapsed spaces, cut at a word."""
-    t = re.sub(r"<[^>]+>", "", str(s or ""))
+    t = re.sub(r"<[^>]+>", "", math_norm(s or ""))
     t = re.sub(r"\$`([^`\n]+)`\$", r"\1", t)
     t = re.sub(r"\[([^\]\[]+)\]\([^)\s]+\)", r"\1", t)
     t = t.replace("**", "").replace("`", "").replace("$", "")

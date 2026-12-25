@@ -29,7 +29,7 @@ from pathlib import Path
 from string import Template
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from fmt import enc, esc, fmt1, md, mx, no_em_dash, paras, plain  # noqa: E402
+from fmt import enc, esc, fmt1, math_norm, md, mx, no_em_dash, paras, plain  # noqa: E402
 
 SITE_URL = "https://openrsi.foundation/openrsi-physics/"   # the one public base URL (canonical, sitemap, Open Graph)
 HERE = Path(__file__).resolve().parent
@@ -350,7 +350,7 @@ class Renderer:
                            ('Result on "' + p["title"] + '"' if p.get("title") else "Result") + " (Physics Commons " + str(s.get("problem") or "")
                            + ", submission #" + str(s["issue"]) + ")", s.get("contributors"), str(s.get("date") or "2026")[:4], "Physics Commons", s.get("url"))
             date_ = s.get("date")
-            result = re.sub(r"\*\*([^*]+)\*\*", r"<b>\1</b>", esc(s.get("result")))
+            result = re.sub(r"\*\*([^*]+)\*\*", r"<b>\1</b>", esc(math_norm(s.get("result"))))
             head = ("<b>" + esc(s.get("status_label") or s.get("status")) + "</b>" + opt(s.get("grade"), " · Grade " + esc(s.get("grade")))
                     + opt(date_, ' · accepted <time datetime="' + esc(date_) + '">' + esc(date_) + "</time>") + opt(credit, " · " + credit)
                     + opt(s.get("materials"), " · " + A(s.get("materials"), "Materials"))
@@ -392,10 +392,10 @@ class Renderer:
         link = lambda s: f' <a class="small" href="{esc(s["url"])}">{esc(s.get("locator") or "Source")}</a>' if s and s.get("url") else ""
 
         def brief(t):
-            x = re.sub(r"\s+", " ", str(t or "").replace("**", "")).strip()
+            x = re.sub(r"\s+", " ", math_norm(t or "").replace("**", "")).strip()
             m = re.match(r"^.{20,240}?[.!?](?=\s|$)", x)
             return m.group(0) if m else (x[:x.rfind(" ", 0, 238)] + " ..." if len(x) > 240 else x)
-        settled = ((f'<section><h2 class="dh2">Already settled</h2><ul data-verbatim>' + "".join(f"<li>{esc(s.get('text'))}{link(s)}</li>" for s in p["settled"])
+        settled = ((f'<section><h2 class="dh2">Already settled</h2><ul data-verbatim>' + "".join(f"<li>{esc(math_norm(s.get('text')))}{link(s)}</li>" for s in p["settled"])
                     + "</ul></section>") if p.get("settled") else "")
         if comm:
             # 12-19 (#3522): open-ended landmark entries list attached results as related, not as progress
@@ -403,7 +403,7 @@ class Renderer:
             settled += (f'<section><h2 class="dh2">{head}</h2><ul>' + "".join(
                 f'<li><span data-verbatim>{esc(brief(s.get("result")))}</span> <a class="small" href="{esc(s.get("url"))}">Submission #{esc(s["issue"])}</a>'
                 + opt(s.get("grade"), " " + span("small muted", "Grade " + esc(s.get("grade")))) + "</li>" for s in comm) + "</ul></section>")
-        opn = (f'<section><h2 class="dh2">Still open</h2><p data-verbatim>{esc(p["still_open"])}{link(p.get("still_open_source"))}</p></section>'
+        opn = (f'<section><h2 class="dh2">Still open</h2><p data-verbatim>{esc(math_norm(p["still_open"]))}{link(p.get("still_open_source"))}</p></section>'
                if p.get("still_open") else "")
         return ((f'<div class="cn-scope">{settled}{opn}</div>' if settled or opn else "")
                 + '<p class="small muted">Work on the open part, starting from the results above. A result that repeats a settled case or an accepted '
@@ -482,7 +482,7 @@ class Renderer:
             evb += f'<p><b>A possible first step.</b> {esc(p["entry_point"])} <span class="muted small">(AI suggestion)</span></p>'
         back = self.link("commons/f/" + f["key"] + ("/s/" + s["slug"] if sub_ok else "")) if f else self.link("commons")
         crumb = f' · {esc(f["name"])}{" › " + esc(s["name"]) if sub_ok else ""}' if f else ""
-        statement = "".join(f"<p>{mx(x)}</p>" for x in re.split(r"\n\n+", str(p.get("statement") or "")))
+        statement = "".join(f"<p>{mx(x)}</p>" for x in re.split(r"\n\n+", math_norm(p.get("statement") or "")))
         tags = p.get("tags") or []
         alsotags = opt(also or tags, '<p class="small muted" style="margin:0">'
                        + opt(also, "Also relevant to: " + ", ".join(A(self.link("commons/f/" + x["key"]), esc(x["name"])) for x in also) + ". ")
@@ -498,7 +498,7 @@ class Renderer:
       {rel_html}
       {self.partial_scope(p)}
       {f"<p>Proposed by {self.credits(p['proposers'])}.</p>" if p.get('proposers') else ""}
-      {f'<div><h2 class="dh2">Best known result</h2><p data-verbatim>{esc(p["best_known"])}</p></div>' if p.get('best_known') else ""}
+      {f'<div><h2 class="dh2">Best known result</h2><p data-verbatim>{esc(math_norm(p["best_known"]))}</p></div>' if p.get('best_known') else ""}
       {self.community_entries(p)}
       {f'<div><h2 class="dh2">Sources</h2><ol class="cnd-src" data-verbatim>{src}</ol></div>' if src else ""}
       {alsotags}

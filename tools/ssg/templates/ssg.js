@@ -27,7 +27,7 @@
   var typeset = function () {
     if (!window.renderMathInElement || !app) return;
     try { renderMathInElement(app, { delimiters: [{ left: "$$", right: "$$", display: true }, { left: "\\(", right: "\\)", display: false }, { left: "$", right: "$", display: false }],
-      ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code", "option", "svg"], ignoredClasses: ["nomath", "num", "bcost", "bval"], throwOnError: false }); } catch (e) {}
+      ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code", "option", "svg"], ignoredClasses: ["nomath", "num", "bcost", "bval"], macros: { "\\slashed": "\\mathord{\\mathrlap{\\mkern2mu/}{#1}}", "\\fint": "\\mathop{\\mathrlap{\\mkern3.5mu{-}}\\int}\\nolimits" }, throwOnError: false }); } catch (e) {}
   };
   if (document.readyState === "complete") typeset(); else window.addEventListener("load", typeset);
 })();

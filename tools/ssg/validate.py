@@ -29,7 +29,7 @@ from urllib.parse import unquote, urlsplit
 SITE_URL = "https://openrsi.foundation/openrsi-physics/"
 GENERATED = ("commons", "discoveries", "blog", "tasks", "assets/ssg")
 TOP_FILES = ("404.html", "robots.txt", "sitemap.xml")
-DEV_FAIL = re.compile(r"\b(?:pending|under review|draft|snapshot|wip|preview|candidate)\b(?!\.[a-z]{1,5}\b)", re.I)
+DEV_FAIL = re.compile(r"\b(?:pending|under review|draft|snapshot|wip|preview|candidate)\b(?!\.[A-Za-z_])", re.I)
 VERBATIM_OK = {"candidate", "preview", "snapshot", "pending", "draft"}
 # generic secrets and local paths; site-specific names (hosts, accounts, directories) come from --private-patterns
 LEAK = re.compile(r"(?<![\w~.])/home/[a-z]+\d|(?<![\w.])/mnt/[a-z]|\.secrets/|\bslurm\b|\bsbatch\b|"
