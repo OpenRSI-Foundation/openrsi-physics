@@ -1202,12 +1202,20 @@ def build(site_dir, out_dir=None, only=None, commons="all", today=None, router=T
     prev = old_lastmods(out)
     urls = {}                    # sitemap group -> [(url, lastmod)]
 
+    # 2026-12-25: people who open the light landing pages (menu of a problem page, bookmark) go to the full interactive page;
+    # search engines and browsers without scripts keep this page. "?static" shows it to anyone.
+    TO_APP = {"commons/": "commons", "discoveries/": "discoveries", "blog/": "blog"}
+
+    def to_app(rel):
+        return ('<script>if(!location.hash&&!/[?&]static/.test(location.search)&&!/bot|crawl|spider|slurp|preview|facebookexternalhit|lighthouse|headless/i.test(navigator.userAgent))'
+                f'location.replace("../#{TO_APP[rel]}");</script>\n') if rel in TO_APP else ""
+
     def page(rel, kind, group, spec, index=True):
         cur = spec.get("cur")
         html = tmpl.substitute(
             title=esc(spec["title"]), description=esc(spec["description"]), robots="index, follow, max-image-preview:large" if index else "noindex, follow",
             canonical=SITE_URL + rel, og_type=spec.get("og_type", "article"), og_title=esc(spec.get("og_title") or spec["title"]), site_url=SITE_URL,
-            extra_head=spec.get("extra_head", ""), root=R.root or "./", css_v=css_v, js_v=js_v,
+            extra_head=to_app(rel) + spec.get("extra_head", ""), root=R.root or "./", css_v=css_v, js_v=js_v,
             jsonld=jdump(strip_none(spec["jsonld"] if len(spec["jsonld"]) > 1 else spec["jsonld"][0])),
             cur_bench=' aria-current="page"' if cur == "bench" else "", cur_discoveries=' aria-current="page"' if cur == "discoveries" else "",
             cur_commons=' aria-current="page"' if cur == "commons" else "", cur_blog=' aria-current="page"' if cur == "blog" else "",
