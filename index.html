@@ -2905,6 +2905,9 @@ function cnLoad() {
    text.json adds the one-line summaries and tags, p/<n>.json holds the full problems, own.json the community entries of
    our own problems, review.json the solutions without a community review. */
 const cnGet = f => fetch("data/commons/" + f, { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error(f + " " + r.status); return r.json(); });
+/* 2026-12-25: formula notation is normalized here, when the data arrive. The community blocks are rewritten by every publication, so their text stays as the publisher has it. */
+const CN_MATH = new Set(["best_known", "still_open", "text", "result"]);
+const cnMath = x => { if (x && typeof x === "object") for (const k in x) { if (typeof x[k] === "string") { if (CN_MATH.has(k)) x[k] = mathNorm(x[k]); } else cnMath(x[k]); } return x; };
 function cnExpand(d) {
   const at = Object.fromEntries(d.cols.map((c, i) => [c, i])), val = (r, c) => r[at[c]] || null, word = (r, c) => r[at[c]] ? d.values[c][r[at[c]] - 1] : null;
   d.byId = new Map();
@@ -2925,13 +2928,13 @@ function cnTextLoad() {
   }).catch(e => { S.cnTextP = null; console.warn(e); });
 }
 function cnOwnLoad() {
-  S.cnOwnP = S.cnOwnP || cnGet("own.json").then(j => { S.cnOwn = j; if (S.cf) S.cf.community_own = j; if (location.hash.startsWith("#task-")) keepScroll(); })
+  S.cnOwnP = S.cnOwnP || cnGet("own.json").then(j => { S.cnOwn = cnMath(j); if (S.cf) S.cf.community_own = j; if (location.hash.startsWith("#task-")) keepScroll(); })
     .catch(e => { S.cnOwnP = null; console.warn(e); });
 }
 function cnFull(p) {   // true when the full problem is here; otherwise load its file and draw the page again
   if (p.full) return true;
   const n = Math.floor(p.no / S.cf.shard), L = S.cnShard = S.cnShard || {};
-  L[n] = L[n] || cnGet(`p/${n}.json`).then(j => { Object.entries(j).forEach(([id, x]) => { const q = S.cf.byId.get(id); if (q) Object.assign(q, x, { full: true }); }); })
+  L[n] = L[n] || cnGet(`p/${n}.json`).then(j => { Object.entries(j).forEach(([id, x]) => { const q = S.cf.byId.get(id); if (q) Object.assign(q, cnMath(x), { full: true }); }); })
     .catch(e => { delete L[n]; console.warn(e); p.failed = true; })
     .then(() => { if (location.hash.startsWith("#commons/p/")) go(); });
   return false;
@@ -3470,9 +3473,6 @@ function viewCommonsProblem(id) {
       <div class="cnd-ev">${p.status_note ? `<p><b>Status.</b> ${esc(p.status_note)}</p>${grandChallenge?.status_refs ? gcRefs(grandChallenge.status_refs) : ""}` : `<p><b>Status.</b> ${esc(CN_STX[r.st] || "")}${p.community_solutions?.length ? ` Community results accepted since it was listed: ${p.community_solutions.length} (see below).` : ""}</p>${ev[1] ? `<p><b>Evidence that it is open.</b> ${esc(ev[1])}${p.checked ? ` Last checked ${esc(p.checked)}.` : ""}</p>` : ""}`}${CN_TIER[p.tier] ? `<p><b>${esc(CN_TIER[p.tier])}:</b> ${esc(CN_TIERX[p.tier])}.</p>` : ""}${p.importance_why ? `<p><b>Why it matters.</b> ${esc(p.importance_why)} <span class="muted small">(AI estimate)</span></p>` : ""}${p.entry_point ? `<p><b>A possible first step.</b> ${esc(p.entry_point)} <span class="muted small">(AI suggestion)</span></p>` : ""}</div>
       ${cnRelationList(cf, p)}
       ${commonsPartialScope(p)}
-      ${p.proposers?.length ? `<p>Proposed by ${commonsCommunityCredits(p.proposers)}.</p>` : ""}
-      ${p.best_known ? `<div><h2 class="dh2">Best known result</h2><p>${esc(mathNorm(p.best_known))}</p></div>` : ""}
-      ${commonsCommunityEntries(p)}
       ${p.proposers?.length ? `<p>Proposed by ${commonsCommunityCredits(p.proposers)}.</p>` : ""}
       ${p.best_known ? `<div><h2 class="dh2">Best known result</h2><p>${esc(p.best_known)}</p></div>` : ""}
       ${commonsCommunityEntries(p)}
