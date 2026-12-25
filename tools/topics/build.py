@@ -39,11 +39,25 @@ def up(fragment):
 
 
 class Topic:
-    def __init__(self, data):
+    def __init__(self, data, problems=()):
+        self.also = self.related(problems)
         self.d, self.key, self.nodes = data, data["topic"], data["nodes"]
         self.by = {n["id"]: n for n in self.nodes}
         self.res = {i: [c for c in data["community"] if c["node"] == i] for i in self.by}
         self.groups = dict(data["groups"])
+
+    def related(self, problems):
+        """Accepted results on other problems about the same model (problem ids in "related_problems"), newest first."""
+        R = [(s, p) for p in problems for s in p.get("community_solutions") or []]
+        return sorted(R, key=lambda x: (x[0].get("date") or "", x[0]["issue"]), reverse=True)
+
+    def also_rows(self):
+        if not self.also:
+            return ""
+        body = "".join(f'<tr><td class="nw"><a href="../commons/p/{p["id"]}/">{no(p["id"])}</a></td><td>{esc(p["title"].replace("$", ""))} <a class="nw" href="{esc(s["url"])}" target="_blank" rel="noopener">#{s["issue"]}</a></td>'
+                       f'<td>{esc(", ".join(c["name"] for c in s.get("contributors") or []))}</td><td>{esc(s.get("grade") or "")}</td><td class="nw">{esc(s.get("date") or "")}</td></tr>' for s, p in self.also)
+        return (f'<h3 class="tp-g" id="related">Related results on other problems ({len(self.also)})</h3><p class="prose" style="max-width:46em">Accepted results on the same or a closely related model, listed under their own problems. They are not part of the block count above; many are partial, and the linked page gives the scope.</p>'
+                f'<div class="tp-scroll"><table class="ym-tab tp-res"><thead><tr><th>Problem</th><th>Question</th><th>By</th><th>Grade</th><th>Listed</th></tr></thead><tbody>{body}</tbody></table></div>')
 
     # ---- links and small pieces
     def form(self, n, template="submit-solution", word="Solution"):
@@ -104,7 +118,8 @@ class Topic:
                        f'<small>{esc(", ".join(c["by"]))} · {esc(c["date"] or "")}</small></span></li>' for c in C[:4])
         return (f'<div class="home-sec tp-prog" id="progress"><h2>Progress</h2><div class="tp-bar" role="img" aria-label="{esc(label)}">{bar}</div>'
                 f'<div class="tstats cn-stats cn-tiles tp-t{len(cnt) + 1}">{tiles}</div>'
-                f'<p class="small">{moved} of the {len(todo)} unfinished blocks already have accepted results from contributors. <a href="#results">See all results</a></p>'
+                f'<p class="small">{moved} of the {len(todo)} unfinished blocks already have accepted results from contributors. <a href="#results">See all results</a>'
+                + (f' and <a href="#related">{len(self.also)} related results on other problems</a>' if self.also else "") + '</p>'
                 + (f'<h3 class="tp-g">Latest accepted results</h3><ul class="tp-news">{news}</ul>' if news else "")
                 + "</div>")
 
@@ -146,7 +161,7 @@ class Topic:
         for n in N:
             text = region(text, "card-" + n["id"], self.card(n))
         text = region(text, "community", '<p class="prose" style="max-width:46em">Every accepted result, newest first. A block changes status only when its stated target, or part of it, is reached.</p>' + self.rows(C[:12])
-                      + (f'<details class="ym-list"><summary>{len(C) - 12} earlier results</summary>{self.rows(C[12:])}</details>' if len(C) > 12 else ""))
+                      + (f'<details class="ym-list"><summary>{len(C) - 12} earlier results</summary>{self.rows(C[12:])}</details>' if len(C) > 12 else "") + self.also_rows())
         return self.map(region(text, "steps", self.steps()))
 
     # ---- one page per block
@@ -227,10 +242,11 @@ def home_counts(site, text):
 def build(site):
     site, log = Path(site), []
     home = home_counts(site, (site / "index.html").read_text(encoding="utf-8"))
+    catalog = {p["id"]: p for p in json.loads((site / "data/commons_founding.json").read_text(encoding="utf-8"))["problems"]}
     for topic in TOPICS:
         data = json.loads((site / "data" / f"{topic}.json").read_text(encoding="utf-8"))
         check(topic, data)
-        T = Topic(data)
+        T = Topic(data, [catalog[i] for i in data.get("related_problems", ()) if i in catalog])
         page = site / topic / "index.html"
         text = T.index(page.read_text(encoding="utf-8"))
         a, z = text.index("<main"), text.index("</main>") + len("</main>\n")
