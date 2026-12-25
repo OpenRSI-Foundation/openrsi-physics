@@ -2856,12 +2856,12 @@ function commonsPartialScope(p) {
   const comm = p?.community_solutions || [];
   if (p.status !== "partially_resolved" && !comm.length) return "";
   const link = s => s?.url ? ` <a class="small" href="${esc(s.url)}">${esc(s.locator || "Source")}</a>` : "";
-  const brief = t => { const x = mathNorm(t || "").replace(/\*\*/g, "").replace(/\s+/g, " ").trim(); const m = x.match(/^.{20,240}?[.!?](?=\s|$)/); return m ? m[0] : x.length > 240 ? x.slice(0, x.lastIndexOf(" ", 237)) + " ..." : x; };
+  const brief = t => { const x = String(t || "").replace(/\*\*/g, "").replace(/\s+/g, " ").trim(); const m = x.match(/^.{20,240}?[.!?](?=\s|$)/); return m ? m[0] : x.length > 240 ? x.slice(0, x.lastIndexOf(" ", 237)) + " ..." : x; };
   const settled = (p.settled?.length ? `<section><h2 class="dh2">Already settled</h2><ul>
-    ${p.settled.map(s => `<li>${esc(mathNorm(s.text))}${link(s)}</li>`).join("")}</ul></section>` : "") +
+    ${p.settled.map(s => `<li>${esc(s.text)}${link(s)}</li>`).join("")}</ul></section>` : "") +
     (comm.length ? `<section><h2 class="dh2">${["PC-000002","PC-000004","PC-000005","PC-000100","PC-000107","PC-000109","PC-000112","PC-000308","PC-000435","PC-000911"].includes(p.id) ? "Related community results" : "Accepted community results"}</h2><ul>
     ${comm.map(s => `<li>${esc(brief(s.result))} <a class="small" href="${esc(s.url)}">Submission #${esc(s.issue)}</a>${s.grade ? ` <span class="small muted">Grade ${esc(s.grade)}</span>` : ""}</li>`).join("")}</ul></section>` : "");
-  const open = p.still_open ? `<section><h2 class="dh2">Still open</h2><p>${esc(mathNorm(p.still_open))}${link(p.still_open_source)}</p></section>` : "";
+  const open = p.still_open ? `<section><h2 class="dh2">Still open</h2><p>${esc(p.still_open)}${link(p.still_open_source)}</p></section>` : "";
   return `${settled || open ? `<div class="cn-scope">${settled}${open}</div>` : ""}
     <p class="small muted">Work on the open part, starting from the results above. A result that repeats a settled case or an accepted community result is not listed again; cite the submissions you build on.</p>`;
 }
@@ -2881,7 +2881,7 @@ function commonsCommunityEntries(p) {
     const report = s.verification_report;
     return `<article class="prose"><h3><a href="${esc(s.url)}">Submission #${esc(s.issue)}</a></h3>
       <p><b>${esc(s.status_label || s.status)}</b>${s.grade ? " · Grade " + esc(s.grade) : ""}${s.date ? ` · accepted <time datetime="${esc(s.date)}">${esc(s.date)}</time>` : ""}${credit ? " · " + credit : ""}${s.materials ? ` · <a href="${esc(s.materials)}">Materials</a>` : ""}${s.materials && s.materials_original ? ` (<a href="${esc(s.materials_original)}">original repository</a>)` : ""}${s.trace ? ` · <a href="${esc(s.trace)}">Trace available</a>` : ""}</p>
-      <p>${esc(mathNorm(s.result)).replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>")}</p>
+      <p>${esc(s.result).replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>")}</p>
       ${s.made_with ? `<p class="small muted">Made with ${esc(s.made_with)}</p>` : ""}
       ${s.note ? `<p class="small muted">${noteLinks(s.note)}</p>` : ""}
       ${solutionReviewCredits(s)}
@@ -3472,6 +3472,9 @@ function viewCommonsProblem(id) {
       ${commonsPartialScope(p)}
       ${p.proposers?.length ? `<p>Proposed by ${commonsCommunityCredits(p.proposers)}.</p>` : ""}
       ${p.best_known ? `<div><h2 class="dh2">Best known result</h2><p>${esc(mathNorm(p.best_known))}</p></div>` : ""}
+      ${commonsCommunityEntries(p)}
+      ${p.proposers?.length ? `<p>Proposed by ${commonsCommunityCredits(p.proposers)}.</p>` : ""}
+      ${p.best_known ? `<div><h2 class="dh2">Best known result</h2><p>${esc(p.best_known)}</p></div>` : ""}
       ${commonsCommunityEntries(p)}
       ${src ? `<div><h2 class="dh2">Sources</h2><ol class="cnd-src">${src}</ol></div>` : ""}
       ${also.length || p.tags.length ? `<p class="small muted" style="margin:0">${also.length ? `Also relevant to: ${also.map(x => `<a href="${cnHash(x.key)}">${esc(x.name)}</a>`).join(", ")}. ` : ""}${p.tags.length ? `Topics: ${p.tags.map(esc).join(", ")}.` : ""}</p>` : ""}
