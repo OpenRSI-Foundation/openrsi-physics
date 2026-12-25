@@ -35,6 +35,8 @@ SITE_URL = "https://openrsi.foundation/openrsi-physics/"   # the one public base
 HERE = Path(__file__).resolve().parent
 KINDS = ("discoveries", "blog", "tasks", "commons")
 SITEMAP_MAX = 45000
+FULL_ENTRIES_LIMIT = 30     # above this many community solutions on one page, only the newest ones are shown in full
+FULL_ENTRIES_SHOWN = 15
 FIELD_PAGE = 200            # problems per field directory page (about 60-90 KB a page)                                            # URLs per sitemap file (protocol limit 50,000)
 ROUTER_START, ROUTER_END = "<!--SSG-ROUTER-->", "<!--/SSG-ROUTER-->"
 DOI_COMMONS = "https://doi.org/10.5281/zenodo.25305117"
@@ -342,8 +344,11 @@ class Renderer:
     def community_entries(self, p):
         """commonsCommunityEntries"""
         p = p or {}
-        rows = []
-        for s in p.get("community_solutions") or []:
+        rows, older = [], []
+        sols = p.get("community_solutions") or []
+        # a long list keeps the page under the size budget: older entries get one line and a link to the interactive page
+        full = len(sols) if len(sols) <= FULL_ENTRIES_LIMIT or not str(p.get("id") or "").startswith("PC-") else FULL_ENTRIES_SHOWN
+        for n, s in enumerate(sols):
             credit = self.credits(s.get("contributors"))
             report = s.get("verification_report")
             bib = self.bib("physicscommons:" + re.sub(r"\s+", "", str(s.get("problem") or "")) + ":" + str(s["issue"]),
@@ -356,6 +361,9 @@ class Renderer:
                     + opt(s.get("materials"), " · " + A(s.get("materials"), "Materials"))
                     + opt(s.get("materials") and s.get("materials_original"), " (" + A(s.get("materials_original"), "original repository") + ")")
                     + opt(s.get("trace"), " · " + A(s.get("trace"), "Trace available")))
+            if n >= full:
+                older.append(f'<li>{A(s.get("url"), "Submission #" + esc(s["issue"]))} · {head}</li>')
+                continue
             rep_html = opt(report, "<details><summary>Verification report</summary>" + "".join(
                 "<p><b>" + esc(r.get("checker")) + "</b> " + esc(r.get("checked")) + "<br>Limits and open doubts: " + esc(r.get("limits")) + "</p>"
                 for r in report or []) + "</details>")
@@ -370,7 +378,10 @@ class Renderer:
         revisions = "".join("<li>" + esc(str(r["date"])[:10]) + " · " + esc(r.get("problem")) + " · Submission #" + esc(r.get("issue")) + " withdrawn. "
                             + esc(r.get("reason")) + opt(r.get("challenge"), " " + A(r.get("challenge"), "Challenge")) + "</li>"
                             for r in p.get("community_revisions") or [])
-        return ((f'<div><h2 class="dh2">Community solutions</h2>{"".join(rows)}</div>' if rows else "")
+        more = opt(older, f'<h3>Earlier results</h3><p class="small muted">The first sentence of each result is in the list above. '
+                   f'<a href="../../../?app#commons/p/{esc(p.get("id"))}">The interactive page</a> has the full text, verification report and citation entry of all {len(sols)} results.</p>'
+                   f'<ul>{"".join(older)}</ul>')
+        return ((f'<div><h2 class="dh2">Community solutions</h2>{"".join(rows)}{more}</div>' if rows else "")
                 + (f'<div><h2 class="dh2">Community revisions</h2><ul>{revisions}</ul></div>' if revisions else ""))
 
     @staticmethod
