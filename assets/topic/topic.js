@@ -9,12 +9,12 @@
   var svg = document.querySelector(".ym-svgwrap"), tip = document.getElementById("ym-tip");
   if (svg) {
     var nodes = [].slice.call(svg.querySelectorAll(".ymn[data-id]")), edges = [].slice.call(svg.querySelectorAll(".yme")), filt = "";
-    var open = function (g) { var el = document.getElementById(g.dataset.id); history.replaceState(null, "", "#" + g.dataset.id); document.querySelectorAll(".tp-b.hit").forEach(function (x) { x.classList.remove("hit"); }); el.classList.add("hit"); el.scrollIntoView({ behavior: still ? "auto" : "smooth", block: "center" }); };
+    var open = function (g) { location.href = g.dataset.id + "/"; };
     var hide = function () { tip.hidden = true; edges.forEach(function (e) { e.classList.remove("hi"); }); };
     var show = function (g) { var id = g.dataset.id, n = 0;
       edges.forEach(function (e) { var on = e.dataset.a === id || e.dataset.b === id; n += on; e.classList.toggle("hi", on); });
       tip.textContent = ""; var b = document.createElement("b"), s = document.createElement("span"), m = document.createElement("small");
-      b.textContent = id + " · " + g.dataset.s; s.textContent = g.dataset.t; m.textContent = "Related to " + n + (n === 1 ? " block" : " blocks"); tip.append(b, s, m); tip.hidden = false;
+      b.textContent = id + " · " + g.dataset.s; s.textContent = g.dataset.t; m.textContent = (+g.dataset.n ? g.dataset.n + (g.dataset.n === "1" ? " accepted result · " : " accepted results · ") : "") + "Related to " + n + (n === 1 ? " block" : " blocks"); tip.append(b, s, m); tip.hidden = false;
       var r = g.getBoundingClientRect(), W = svg.getBoundingClientRect(), y = r.top - W.top;
       tip.style.left = Math.max(8, Math.min(W.width - tip.offsetWidth - 8, r.left - W.left + r.width / 2 - tip.offsetWidth / 2)) + "px";
       tip.style.top = (y - tip.offsetHeight - 10 < 0 ? r.bottom - W.top + 10 : y - tip.offsetHeight - 10) + "px"; };
@@ -24,6 +24,11 @@
       document.querySelectorAll("[data-f]").forEach(function (x) { x.classList.toggle("on", x.dataset.f === filt); });
       nodes.forEach(function (g) { g.classList.toggle("dim", !!filt && !g.classList.contains("ys-" + filt)); }); edges.forEach(function (e) { e.classList.toggle("dim", !!filt); }); }; });
   }
+
+  document.querySelectorAll("[data-tp-f]").forEach(function (b) { b.onclick = function () { var f = b.dataset.tpF;
+    document.querySelectorAll("[data-tp-f]").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+    document.querySelectorAll(".tp-c").forEach(function (c) { c.classList.toggle("tp-hide", !!f && (f === "res" ? !c.hasAttribute("data-res") : c.dataset.st !== f)); });
+    document.querySelectorAll(".tp-grid").forEach(function (g) { var none = !g.querySelector(".tp-c:not(.tp-hide)"), h = g.previousElementSibling; g.classList.toggle("tp-hide", none); if (h && h.matches("h3.tp-g")) h.classList.toggle("tp-hide", none); }); }; });
 
   var cv = document.getElementById("tp-canvas"); if (!cv) return;
   var ctx = cv.getContext("2d"), D = 24, w = 0, h = 0, nx = 0, ny = 0, vis = true, last = 0, t0 = performance.now(), rnd = function (a, b) { return a + Math.random() * (b - a); };

@@ -3346,13 +3346,12 @@ function viewCommons() {
     .cn-land .cn-who svg{width:30px;height:30px;flex:none;fill:none;stroke:var(--accent);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
     .cn-land .cn-who b{font:600 1.7rem/1 var(--f-text);font-variant-numeric:lining-nums tabular-nums}
     .cn-land .cn-who span{font:400 var(--s-sm)/1.3 var(--f-sans);color:var(--muted)}
-    .cn-land .cn-opencard{display:flex;gap:22px;align-items:center;border:1px solid var(--hair);border-radius:10px;overflow:hidden;color:inherit;text-decoration:none}
-    .cn-land .cn-opencard:hover{border-color:var(--accent)}
-    .cn-land .cn-opencard img{flex:0 1 480px;width:50%;height:auto;display:block}
-    .cn-land .cn-opencard>div{flex:1;padding:12px 18px 12px 0}
-    .cn-land .cn-opencard h3{margin:0 0 4px}.cn-land .cn-opencard p{margin:0 0 8px}
-    .cn-land .cn-opengo{color:var(--accent);font:600 var(--s-sm) var(--f-sans);margin-right:16px}
-    @media (max-width:760px){.cn-land .cn-opencard{flex-direction:column;align-items:stretch;gap:0}.cn-land .cn-opencard img{flex:none;width:100%}.cn-land .cn-opencard>div{padding:12px 16px 14px}}
+    .cn-land .cn-openg{display:grid;gap:16px;grid-template-columns:repeat(2,minmax(0,1fr))}
+    .cn-land .cn-opencard{display:block;position:relative;container-type:inline-size;border:1px solid var(--hair);border-radius:10px;overflow:hidden}
+    .cn-land .cn-opencard:hover,.cn-land .cn-opencard:focus-visible{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+    .cn-land .cn-opencard img{width:100%;height:auto;display:block}
+    .cn-land .cn-openn{position:absolute;left:4.7%;top:71.5%;font:500 2.45cqw/1.45 var(--f-sans)}
+    @media (max-width:640px){.cn-land .cn-openg{grid-template-columns:minmax(0,1fr)}.cn-land .cn-openn{font-size:3cqw;line-height:1.3}}
     .cn-land .cn-info summary{cursor:pointer;font:600 var(--s-sm) var(--f-sans)}
     .cn-land .cn-info ul{margin:8px 0 0;padding-left:1.2em;display:grid;gap:6px}
     </style>
@@ -3361,16 +3360,13 @@ function viewCommons() {
     <p class="cn-rule">All of physics is welcome, including physical chemistry and biophysics. Propose or solve a problem: once checked, it is listed under your name. Discoveries belong to the solvers, and contributors become co-authors on our flagship paper.</p>
     ${ca ? `<div class="cn-who">${who(IC_PEOPLE, ca.people ?? ca.contributors, "contributors")}${ca.institutions ? who(IC_INST, ca.institutions, "institutions") : ""}</div>` : ""}
     ${ready ? `<div class="tstats cn-stats cn-tiles cn-t4">${ca ? tile(ca.accepted_solutions.toLocaleString("en"), "accepted solutions") + tile((ca.problems_advanced ?? nCand).toLocaleString("en"), "problems advanced") + (nRev ? tile(nRev.toLocaleString("en"), "reviews of solutions") : "") + (nChal ? tile(nChal.toLocaleString("en"), "challenges to problems and checkers") : "") : ""}</div>` : ""}
-    ${/* 12-17 user: popular challenges anyone can join; 12-21: card links to the organizer's live site (PR #2); challenges/paper-airplanes/ forwards there */""}<div class="home-sec cn-open"><div class="lb-head"><h2>Open to everyone</h2></div>
-      <a class="cn-opencard" href="https://yuema137.github.io/paper-airplane-challenge/" target="_blank" rel="noopener"><img src="img/paper-airplane-challenge.webp" alt="" width="1200" height="400">
-        <div><h3>Paper Airplane Challenge</h3><p>Fold one sheet of A4, choose your throw, and a flight simulator shows how far it goes. No physics background needed.</p><span class="cn-opengo">Enter your plane</span><span class="small muted">Organized by Yue Ma</span></div></a>
-      <a class="cn-opencard" href="#yang-mills"><img src="img/yang-mills-roadmap.webp" alt="" width="1200" height="400">
-        <div><h3>Yang–Mills existence and mass gap</h3><p>Yang–Mills existence and mass gap remains open. Explore 84 related blocks: 38 listed as solved, 12 as preprint results, one as partly solved and 33 as open.</p><span class="cn-opengo">Join the effort</span><span class="small muted">Physics Commons</span></div></a>
-      <a class="cn-opencard" href="ising-3d/"><img src="img/ising-3d-card.webp" alt="" width="1200" height="400">
-        <div><h3>The 3D Ising critical point</h3><p>Closely related problems around the hardest question in critical phenomena: predict the critical data, certify the bootstrap step by step, prove properties of the scaling limit.</p><span class="cn-opengo">Pick a block</span><span class="small muted">Physics Commons</span></div></a>
-      <a class="cn-opencard" href="hubbard-2d/"><img src="img/hubbard-2d-card.webp" alt="" width="1200" height="400">
-        <div><h3>Superconductivity in the 2D Hubbard model</h3><p>20 closely related problems about whether repelling electrons on a square lattice become a superconductor: numerics, certified bounds and proofs.</p><span class="cn-opengo">Pick a block</span><span class="small muted">Physics Commons</span></div></a></div>
     ${agentCards([CARD_SUBMIT(""), CARD_SOLVE("")])}
+    ${/* 12-17 user: popular challenges anyone can join; 12-21: card links to the organizer's live site (PR #2); challenges/paper-airplanes/ forwards there;
+         12-25 user: two per row, picture only; the counts on the pictures are filled in by tools/topics/build.py */""}<div class="home-sec cn-open"><div class="lb-head"><h2>Open to everyone</h2></div><div class="cn-openg">
+      <a class="cn-opencard" href="#yang-mills" aria-label="Yang–Mills existence and mass gap" title="Yang–Mills existence and mass gap"><img src="img/yang-mills-tile.webp" alt="" width="1200" height="400"><span class="cn-openn" style="color:#cfd6f5"><!--tp:count-yang-mills-->84 blocks · 38 solved · 12 in preprints<br>1 partly solved · 33 open<!--/tp--></span></a>
+      <a class="cn-opencard" href="ising-3d/" aria-label="The 3D Ising critical point" title="The 3D Ising critical point"><img src="img/ising-3d-tile.webp" alt="" width="1200" height="400"><span class="cn-openn" style="color:#6b4a45"><!--tp:count-ising-3d-->27 blocks · 5 proved · 4 partly done<br>17 open · 1 conjecture<!--/tp--></span></a>
+      <a class="cn-opencard" href="hubbard-2d/" aria-label="Superconductivity in the 2D Hubbard model" title="Superconductivity in the 2D Hubbard model"><img src="img/hubbard-2d-tile.webp" alt="" width="1200" height="400"><span class="cn-openn" style="color:#bfe6df"><!--tp:count-hubbard-2d-->20 blocks · 2 proved<br>10 partly done · 8 open<!--/tp--></span></a>
+      <a class="cn-opencard" href="https://yuema137.github.io/paper-airplane-challenge/" target="_blank" rel="noopener" aria-label="Paper Airplane Challenge, organized by Yue Ma" title="Paper Airplane Challenge, organized by Yue Ma"><img src="img/paper-airplane-challenge.webp" alt="" width="1200" height="400"></a></div></div>
     <div class="cta"><a class="btn" href="#commons/needs-review">Needs review</a></div>
     <details class="cite-box" id="cite-commons"><summary>Cite Physics Commons</summary><pre class="bib" id="bib-cn">${esc(BIBTEX_CN)}</pre>
       <p class="small muted">For a single problem or result, also give its number, for example "Physics Commons, problem PC-1134", with the link to its page. If you use OpenPhysics-Bench, cite <a href="#cite">its paper</a> as well.</p></details>
@@ -4180,6 +4176,7 @@ function ymLoad() {
     .then(() => { const h = location.hash.slice(1); if (h === "yang-mills" || h.startsWith("yang-mills/")) go(); });
 }
 const ymSolve = id => `${COMMONS_NEW}submit-solution.yml&title=${encodeURIComponent(`[PC-141] Solution: Yang–Mills roadmap ${id}`)}`;
+const ymSubs = id => `https://github.com/OpenRSI-Foundation/physics-commons/issues?q=${encodeURIComponent(`is:issue label:type:solution in:title ${id}`)}`;
 const ymChallenge = id => `${COMMONS_NEW}challenge-problem.yml&title=${encodeURIComponent(`[PC-141] Challenge: Yang–Mills roadmap ${id}`)}`;
 function ymRef(r) {
   const who = (r.authors || []).join(", "), t = mx(r.title || r.url || "");
@@ -4190,20 +4187,21 @@ function ymNode(id) {
   const L = Object.fromEntries(S.ym.layers.map(([k, name]) => [k, name]));
   const link = i => S.ymById[i] ? `<a href="#yang-mills/${esc(i)}" title="${esc(S.ymById[i].title)}">${esc(i)}</a>` : esc(i);
   const kv = [["Status", `<span class="ym-st ys-${n.status}" title="${esc(YM_STX[n.status])}">${YM_ST[n.status]}</span>`], ["Part of", esc(L[n.layer] || n.layer)],
-    ["Difficulty", esc(YM_DIFF[n.difficulty] || n.difficulty)], ["Uses", n.deps.map(link).join(" ")], ["Used by", n.used_by.map(link).join(" ")]]
+    ["Difficulty", esc(YM_DIFF[n.difficulty] || n.difficulty)], ["Accepted results", String(S.ym.community.filter(c => c.node === n.id).length || "None yet")], ["Uses", n.deps.map(link).join(" ")], ["Used by", n.used_by.map(link).join(" ")]]
     .filter(([, v]) => v).map(([k, v]) => `<div><span>${k}</span><span class="ym-links">${v}</span></div>`).join("");
   const sec = (h, t) => t ? `<div><h2 class="dh2">${h}</h2><div class="prose"><p>${mx(t)}</p></div></div>` : "";
   return `<section class="view ddetail ym-node"><div><a class="small" href="#yang-mills">← Yang–Mills roadmap</a>
       <h1 style="margin-top:8px"><span class="did">${esc(n.id)}</span> ${mx(n.title)}</h1>
       <button type="button" class="ym-share" data-ym-copy="https://openrsi.foundation/openrsi-physics/yang-mills/${esc(n.id)}/" data-ym-ok="Link copied">Copy share link</button></div>
     ${n.status !== "solved" && n.status !== "preprint" ? `<div class="ym-agent"><h2>Work on this block with your agent</h2>${apBox(`work on node ${n.id} (${n.title.replace(/\$[^$]*\$/g, "").trim()}) of the Yang–Mills roadmap in Physics Commons, problem PC-141`)}${AP_NOTE}
-      <p class="small"><a href="${esc(ymSolve(n.id))}" target="_blank" rel="noopener">Or submit your result for ${esc(n.id)} by hand</a></p></div>` : ""}
+      <div class="cta" style="margin:4px 0 10px"><a class="btn" href="${esc(ymSolve(n.id))}" target="_blank" rel="noopener">Submit a result for ${esc(n.id)}</a><a class="btn ghost" href="${esc(ymSubs(n.id))}" target="_blank" rel="noopener">Submissions for ${esc(n.id)}</a></div></div>` : ""}
     <div class="dkv">${kv}</div>
     ${n.links_note ? `<p class="small" style="max-width:46em">${mx(n.links_note)}</p>` : ""}
     ${sec("Statement", n.statement)}
     ${n.setting ? `<div><h2 class="dh2">Setting</h2><table class="ym-tab" style="max-width:46em"><tbody>${n.setting.map(([k, v]) => `<tr><th scope="row" style="white-space:nowrap">${esc(k)}</th><td>${mx(v)}</td></tr>`).join("")}</tbody></table></div>` : ""}
     ${sec(n.status === "open" ? "What is known" : "What is proved", n.proved)}
     ${sec("What remains open", n.open)}
+    ${(R => R.length ? `<div><h2 class="dh2">Accepted results for this block</h2><ul class="ym-refs">${R.map(c => `<li>${esc(c.short)} <a href="${esc(c.url)}" target="_blank" rel="noopener">#${esc(c.issue)}</a> <span class="small muted">${c.grade ? `grade ${esc(c.grade)}` : ""}${c.by.length ? ` · ${c.by.map(esc).join(", ")}` : ""}${c.date ? ` · ${esc(c.date)}` : ""}</span></li>`).join("")}</ul></div>` : "")(S.ym.community.filter(c => c.node === n.id))}
     ${n.refs.length ? `<div><h2 class="dh2">Sources</h2><ul class="ym-refs">${n.refs.map(ymRef).join("")}</ul></div>` : ""}
     ${n.status !== "solved" && n.status !== "preprint" ? `<div><h2 class="dh2">Take on this block</h2>
       ${n.contribute.length ? `<p class="prose">Where to begin: ${n.contribute.map(esc).join("; ")}.</p>` : ""}
@@ -4233,6 +4231,7 @@ function viewYangMills(id) {
     <div>
       <p class="prose ym-lede" style="margin-top:10px">Yang–Mills theory describes the force that holds every atomic nucleus together, and physicists have used it with spectacular success for fifty years. Turning it into rigorous mathematics in four dimensions, and proving that its energy spectrum has a gap above the vacuum, is one of the great open problems of our time. A prize solution requires a proof of the official Jaffe–Witten statement and independent expert and CMI assessment.</p>
       <p class="prose ym-lede">This is a stock of materials for work on the problem, not a finished decomposition of it. The prize problem is not fully formalized, and experts differ on what a solution must contain, so we do not claim that the collection is complete or that settling every block would solve it. Each block is a well-defined statement with its own value, and each result is credited to the people who found it.</p>
+    <div style="display:flex;gap:2px;height:14px;margin:14px 0" role="img" aria-label="${["solved", "preprint", "partial", "open"].map(k => `${cnt(k)} ${YM_ST[k].toLowerCase()}`).join(", ")}">${["solved", "preprint", "partial", "open"].map(k => cnt(k) ? `<i style="flex:${cnt(k)};${{ solved: "background:var(--ok)", preprint: "background:var(--ok);opacity:.55", partial: "background:var(--warn)", open: "background:var(--accent);opacity:.3" }[k]}"></i>` : "").join("")}</div>
     <div class="tstats cn-stats cn-tiles">${tile(cnt("solved"), "listed as solved")}${tile(cnt("preprint"), "preprint results")}${tile(cnt("partial"), "partly solved")}${tile(cnt("open"), "open")}${tile(Y.community.length, "community results")}</div>
     <div class="home-sec"><h2>The prize question</h2>
       <p class="prose" style="max-width:46em">For every compact simple gauge group, construct a nontrivial four-dimensional quantum Yang–Mills theory satisfying axioms at least as strong as those of Wightman or Osterwalder–Schrader and the local-field and short-distance requirements of Jaffe–Witten. With vacuum energy zero in the chosen vacuum representation, the Hamiltonian has kernel equal to the vacuum line and a finite, strictly positive lower spectral edge on its orthogonal complement. <a class="ext" href="${esc(Y.clay)}" target="_blank" rel="noopener">The official statement by Arthur Jaffe and Edward Witten</a>.</p></div>

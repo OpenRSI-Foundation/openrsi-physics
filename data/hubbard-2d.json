@@ -1,0 +1,707 @@
+{
+ "topic": "hubbard-2d",
+ "title": "Superconductivity in the 2D Hubbard model",
+ "short": "2D Hubbard",
+ "noun": "2D Hubbard collection",
+ "groups": [
+  [
+   "start",
+   "Blocks with a clear test"
+  ],
+  [
+   "pairing",
+   "Pairing at and above zero temperature"
+  ],
+  [
+   "stripes",
+   "Stripes, energies and an entry problem"
+  ],
+  [
+   "nearby",
+   "Nearby parameters and limits"
+  ]
+ ],
+ "problems": {
+  "PC-004354": null,
+  "PC-090655": "H16"
+ },
+ "nodes": [
+  {
+   "id": "H2",
+   "title": "Can a paired state match the stripe on 16×16?",
+   "status": "open",
+   "check": "Sampled",
+   "group": "start",
+   "problem": "PC-004354",
+   "goal": "A fixed wave function on the periodic 16×16 lattice with 224 electrons, energy <i>E</i> + 3σ below −0.7601 and pair order <i>Q</i><sub>16</sub> − 3σ at least 0.001. Both are measured on fresh samples.",
+   "known": "Best paired state: −0.75878(2) with <i>Q</i><sub>16</sub> ≈ 0.0013. Best stripe: −0.760115(11) with <i>Q</i><sub>16</sub> ≈ 0.00014. <a href=\"https://arxiv.org/abs/2610.30321\">Chen et al. 2026</a>",
+   "also": "",
+   "sofar": "",
+   "nocount": "Pair correlations without the background subtracted. A plain Slater determinant with no pairing can already give up to <i>P</i><sub>16</sub> = 0.0017; the free Fermi sea gives 0.0007.",
+   "best": "",
+   "targets": [],
+   "related": [
+    "H1",
+    "H9",
+    "H10"
+   ]
+  },
+  {
+   "id": "H3",
+   "title": "A rigorous ceiling on d&#8209;wave pair order",
+   "status": "partial",
+   "check": "Exact certificate or Lean",
+   "group": "start",
+   "problem": "PC-004354",
+   "goal": "Prove an upper bound on the amplitude <i>A</i> = 2 lim sup √<i>P<sub>L</sub></i> over all ground states. Targets: below 0.20, then 0.10, then 0.077. The first target, 0.25, is reached.",
+   "known": "Ignoring the Hamiltonian, the density alone allows <i>A</i> up to about 0.573. A bound below 0.077 would exclude the paired state found numerically.",
+   "also": "",
+   "sofar": "The best ceiling is <i>A</i> ≤ 0.21933 (<a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/7079\">#7079</a>, AI-checked). It uses an energy bound computed in double precision with a proved rounding bound; with exact energies the same method gives 0.22586. The best Lean proof gives 0.2345. <a href=\"https://github.com/OpenRSI-Foundation/hubbard-2d-lean/tree/main/H03-pair-ceiling\">Lean proof</a>, Claude Opus 5.6, 24&nbsp;h.",
+   "nocount": "Solver output without an exact certificate, or a bound for one trial state. A ceiling does not show that pairing exists.",
+   "best": "<i>A</i> ≤ 0.21933 in every ground state (<a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/7079\">#7079</a>)",
+   "targets": [
+    [
+     "<i>A</i> below 0.25",
+     1
+    ],
+    [
+     "below 0.20",
+     0
+    ],
+    [
+     "below 0.10",
+     0
+    ],
+    [
+     "below 0.077",
+     0
+    ]
+   ],
+   "related": [
+    "H1"
+   ]
+  },
+  {
+   "id": "H5",
+   "title": "Pair order from weakly linked plaquettes",
+   "status": "open",
+   "check": "Lean or expert review",
+   "group": "start",
+   "problem": "PC-004354",
+   "goal": "Cut the lattice into 2×2 plaquettes with hopping 1 inside and <i>s</i> between them, at hole doping 1/4. Prove long-range d-wave order in the ground states at a fixed small <i>s</i> &gt; 0 as the lattice grows.",
+   "known": "Second-order theory gives bosonic hole pairs (<a href=\"https://arxiv.org/abs/cond-mat/0601113\">Tsai and Kivelson 2006</a>). It favours pair order below <i>U</i> ≈ 2.7 and charge order above (<a href=\"https://arxiv.org/abs/0706.0761\">Yao, Tsai and Kivelson 2007</a>). The pair binding is at most 0.039, near <i>U</i> = 2.46. <a href=\"https://arxiv.org/abs/2611.03241\">Chadha et al. 2026</a> prove Néel order at a discrete set of anisotropies, with windows about 0.002 wide. Related work: <a href=\"https://github.com/concorde-blade/PROMETHEUS-2D-Repulsive-Hubbard\">PROMETHEUS</a> on the same lattice, assuming an order bound for the Heisenberg model; <a href=\"https://github.com/arhancanli/physics-papers\">Canli</a> and <a href=\"https://doi.org/10.5281/zenodo.25488484\">Cao</a> on other lattices.",
+   "also": "",
+   "sofar": "At <i>U</i> = 1 and every fixed small <i>s</i>, neighbouring plaquettes have average pair coherence at least 0.8 on all large lattices. <a href=\"https://github.com/OpenRSI-Foundation/hubbard-2d-lean/tree/main/H05-plaquette-coherence\">Lean proof</a>, Claude Opus 5.6, 1.1&nbsp;h. At <i>U</i> ≈ 2.635, blocks of plaquettes up to size <i>s</i><sup>−<i>a</i></sup> are ordered, with <i>a</i> just below 2. <a href=\"https://github.com/OpenRSI-Foundation/hubbard-2d-lean/tree/main/H05-plaquette-order-to-range\">Lean proof</a>, Claude Opus 5.6, 24&nbsp;h. Long-range order when <i>s</i> goes to zero before the lattice grows. <a href=\"https://github.com/OpenRSI-Foundation/hubbard-2d-lean/tree/main/H05-plaquette-iterated-order\">Lean proof</a>, Claude Opus 5.6, 24&nbsp;h.",
+   "nocount": "Pair binding alone, which holds up to <i>U</i> ≈ 4.58. Sending <i>s</i> to zero before the lattice size to infinity is a weaker result.",
+   "best": "Order on finite blocks, and when <i>s</i> → 0 first (Lean)",
+   "targets": [],
+   "related": [
+    "H1"
+   ]
+  },
+  {
+   "id": "H9",
+   "title": "Which state is lower, stripe or d&#8209;wave?",
+   "status": "open",
+   "check": "Data and expert review",
+   "group": "start",
+   "problem": "PC-004354",
+   "goal": "On one lattice, start from a stripe, a uniform paired state and a coexisting state, with equal optimization effort and at least two accuracy levels. Report energy differences, variances, pair order and structure factors. Show that the order of energies is stable, or identify what reverses it. Filled stripes have charge period 8 and spin period 16, so periodic squares need <i>L</i> a multiple of 16. Rectangles whose side across the stripes is a multiple of 16, or a π spin twist (phases ±π/2 for up and down), are also accepted.",
+   "known": "The paired state lies 0.0013 higher on 16×16 and 0.0030 higher on 32×32, and its variance is two to four times larger. <a href=\"https://arxiv.org/abs/2610.30321\">Chen et al. 2026</a>",
+   "also": "",
+   "sofar": "",
+   "nocount": "Subtracting energies from different lattices, or treating the variance as a strict error bar. Sides that are multiples of 16 favour stripes of period 8.",
+   "best": "",
+   "targets": [],
+   "related": [
+    "H1",
+    "H2",
+    "H8",
+    "H10"
+   ]
+  },
+  {
+   "id": "H1",
+   "title": "Zero-temperature d&#8209;wave order at doping 1/8",
+   "status": "open",
+   "check": "Expert review",
+   "group": "pairing",
+   "problem": "PC-004354",
+   "goal": "The central question. An extrapolation needs at least three sizes, the boundary conditions, the order of limits, and the result with the smallest size left out. Filled stripes have charge period 8 and spin period 16, so periodic squares need <i>L</i> a multiple of 16. Rectangles whose side across the stripes is a multiple of 16, or a π spin twist (phases ±π/2 for up and down), are also accepted.",
+   "known": "Zero in the lowest states found, 0.0383(8) in a slightly higher one. <a href=\"https://arxiv.org/abs/2610.30321\">Chen et al. 2026</a>; <a href=\"https://arxiv.org/abs/1910.08931\">Qin et al. 2020</a>",
+   "also": "",
+   "sofar": "",
+   "nocount": "",
+   "best": "",
+   "targets": [],
+   "related": [
+    "H2",
+    "H3",
+    "H5",
+    "H7",
+    "H8",
+    "H9",
+    "H14",
+    "H15",
+    "H16",
+    "H17",
+    "H18",
+    "H19",
+    "H20"
+   ]
+  },
+  {
+   "id": "H4",
+   "title": "No long-range pair order above zero temperature",
+   "status": "solved",
+   "check": "Published",
+   "group": "pairing",
+   "problem": "PC-004354",
+   "goal": "In two dimensions with short-range hopping, long-range pair order is excluded at every <i>T</i> &gt; 0. Slowly decaying correlations remain possible.",
+   "known": "<a href=\"https://arxiv.org/abs/cond-mat/9709068\">Koma and Tasaki 1992</a>; d-wave case: <a href=\"https://arxiv.org/abs/cond-mat/9801243\">Su and Suzuki 1998</a>",
+   "also": "",
+   "sofar": "",
+   "nocount": "",
+   "best": "",
+   "targets": [],
+   "related": [
+    "H6"
+   ]
+  },
+  {
+   "id": "H6",
+   "title": "A temperature above which pairing decays fast",
+   "status": "partial",
+   "check": "Lean or expert review",
+   "group": "pairing",
+   "problem": "PC-004354",
+   "goal": "Find a low <i>T</i> such that at all higher temperatures d-wave correlations decay at least as fast as distance<sup>−1/4</sup>, with a constant that does not depend on the lattice size. Targets: <i>T</i> = 0.35 and 0.25 are reached; next 0.20.",
+   "known": "The method of <a href=\"https://arxiv.org/abs/cond-mat/9709068\">Koma and Tasaki</a> gives power-law bounds at every <i>T</i> &gt; 0. The kinetic energy bounds the transition temperature from above (<a href=\"https://arxiv.org/abs/1811.12428\">Hazra, Verma and Randeria 2019</a>).",
+   "also": "",
+   "sofar": "The decay holds for <i>T</i> ≥ 0.24983 (<a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/6492\">#6492</a>, AI-checked), and for <i>T</i> ≥ 0.25 at every fixed electron number and in the grand canonical state (<a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/6249\">#6249</a>, AI-checked). The best Lean proof reaches <i>T</i> ≥ 0.287. <a href=\"https://github.com/OpenRSI-Foundation/hubbard-2d-lean/tree/main/H06-pair-decay\">Lean proof</a>, Claude Opus 5.6, 24&nbsp;h.",
+   "nocount": "A bound on the decay exponent read as the transition temperature.",
+   "best": "Proved for every <i>T</i> ≥ 0.24983 (<a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/6492\">#6492</a>)",
+   "targets": [
+    [
+     "<i>T</i> = 0.35",
+     1
+    ],
+    [
+     "0.25",
+     1
+    ],
+    [
+     "0.20",
+     0
+    ]
+   ],
+   "related": [
+    "H4"
+   ]
+  },
+  {
+   "id": "H7",
+   "title": "Is there a charge gap at doping 1/8?",
+   "status": "open",
+   "check": "Expert review",
+   "group": "pairing",
+   "problem": "PC-004354",
+   "goal": "Decide whether <i>E</i>(<i>N</i>+2) + <i>E</i>(<i>N</i>−2) − 2<i>E</i>(<i>N</i>) stays above a positive constant for large lattices.",
+   "known": "Long-range pair order forces this gap to vanish. <a href=\"https://arxiv.org/abs/2105.10692\">Tasaki and Watanabe 2021</a>. A charge gap excludes d-wave pair order at zero temperature (<a href=\"https://arxiv.org/abs/cond-mat/9801243\">Su and Suzuki 1998</a>).",
+   "also": "The gap per hole of a whole filled stripe, [<i>E</i>(<i>N</i>+<i>L</i>) + <i>E</i>(<i>N</i>−<i>L</i>) − 2<i>E</i>(<i>N</i>)]/<i>L</i>. A two-particle gap alone does not show that the density is locked, since the stripe spacing can change (<a href=\"https://arxiv.org/abs/1701.00054\">Zheng et al. 2017</a>).",
+   "sofar": "",
+   "nocount": "A vanishing gap as proof of superconductivity. The implication runs one way.",
+   "best": "",
+   "targets": [],
+   "related": [
+    "H1"
+   ]
+  },
+  {
+   "id": "H20",
+   "title": "No hidden on-site pairs: the smallest pseudospin",
+   "status": "partial",
+   "check": "Lean or expert review",
+   "group": "pairing",
+   "problem": "PC-004354",
+   "goal": "Show that every ground state at doping 1/8 has the smallest pseudospin its electron number allows, so that it contains no on-site pairs of momentum (π,π). Targets: every <i>U</i> ≥ 4, then every <i>U</i> &gt; 0.",
+   "known": "<a href=\"https://arxiv.org/abs/1712.02694\">Boretsky, Cohn and Freericks</a> state the property away from half filling as unproved. A preprint argues for it at every <i>U</i> &gt; 0 (<a href=\"https://arxiv.org/abs/2604.25712\">Carmelo 2026</a>).",
+   "also": "",
+   "sofar": "Proved for every <i>U</i> ≥ 6.293 and every lattice with <i>L</i> ≥ 32. <a href=\"https://github.com/OpenRSI-Foundation/hubbard-2d-lean/tree/main/H20-pseudospin\">Lean proof</a>, Claude Opus 5.6, 24&nbsp;h.",
+   "nocount": "Absence of on-site pairs as a statement about d-wave pairs.",
+   "best": "Proved for <i>U</i> ≥ 6.293 (Lean)",
+   "targets": [
+    [
+     "every <i>U</i> ≥ 4",
+     0
+    ],
+    [
+     "every <i>U</i> &gt; 0",
+     0
+    ]
+   ],
+   "related": [
+    "H1"
+   ]
+  },
+  {
+   "id": "H8",
+   "title": "What order does the lowest state have?",
+   "status": "partial",
+   "check": "Data and expert review",
+   "group": "stripes",
+   "problem": "PC-004354",
+   "goal": "Report the peak positions and heights of the charge and spin structure factors and how they change with size, and pairing along and across the stripes. Pure stripes, uniform pairing, coexistence and unresolved are all valid answers.",
+   "known": "Most methods find filled stripes of period 8. <a href=\"https://arxiv.org/abs/2101.07045\">Sorella 2023</a> finds period 7 slightly lower. <a href=\"https://arxiv.org/abs/2611.16430\">Shang and Yang 2026</a> find local pairs without coherence across stripes. Filled stripes are also found by <a href=\"https://arxiv.org/abs/1701.00054\">Zheng et al. 2017</a> and <a href=\"https://arxiv.org/abs/2612.03996\">Shi et al. 2026</a>.",
+   "also": "",
+   "sofar": "",
+   "nocount": "",
+   "best": "",
+   "targets": [],
+   "related": [
+    "H1",
+    "H9",
+    "H19"
+   ]
+  },
+  {
+   "id": "H10",
+   "title": "A lower energy on 16×16",
+   "status": "open",
+   "check": "Sampled",
+   "group": "stripes",
+   "problem": "PC-004354",
+   "goal": "A fixed wave function on the periodic 16×16 lattice with <i>E</i> + 3σ below −0.7603. This is the reference energy for H2 and H9.",
+   "known": "−0.760115(11). <a href=\"https://arxiv.org/abs/2610.30321\">Chen et al. 2026</a>",
+   "also": "",
+   "sofar": "",
+   "nocount": "Extrapolated or projected energies, and the lowest of many sampling runs.",
+   "best": "",
+   "targets": [],
+   "related": [
+    "H2",
+    "H9",
+    "H11",
+    "H13"
+   ]
+  },
+  {
+   "id": "H11",
+   "title": "Entry problem: 8×8 with open edges",
+   "status": "partial",
+   "check": "Sampled or exact contraction",
+   "group": "stripes",
+   "problem": "PC-004354",
+   "goal": "Reproduce the energy per site with 28 electrons of each spin, with an error bar and code that others can run.",
+   "known": "−0.69928(3) with <a href=\"https://arxiv.org/abs/2502.13454\">tensor networks</a>; −0.69952 with a <a href=\"https://arxiv.org/abs/2507.02644\">neural network state</a>, listed without an error bar.",
+   "also": "",
+   "sofar": "",
+   "nocount": "",
+   "best": "",
+   "targets": [],
+   "related": [
+    "H10"
+   ]
+  },
+  {
+   "id": "H12",
+   "title": "The 4×4 lattice with two holes, certified",
+   "status": "solved",
+   "check": "Exact certificate",
+   "group": "stripes",
+   "problem": "PC-004354",
+   "goal": "Rigorous lower and upper bounds on the ground-state energy of the periodic 4×4 lattice with 14 electrons and <i>S<sub>z</sub></i> = 0. Targets for the width per site: 0.02, 10<sup>−4</sup>, 10<sup>−8</sup>.",
+   "known": "Exact diagonalization gives a total energy of −11.868. <a href=\"https://arxiv.org/abs/1208.6277\">Juillet and Frésard 2013</a>",
+   "also": "",
+   "sofar": "−11.8688355695727605 ≤ <i>E</i><sub>0</sub> ≤ −11.8688355695639313 for the total energy, width 5.6 × 10<sup>−13</sup> per site (<a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/5662\">#5662</a>, AI-checked). All three targets are met.",
+   "nocount": "A diagonalization value without error control, or a lower bound that leaves out a symmetry sector without proof.",
+   "best": "Width 5.6 × 10<sup>−13</sup> per site (<a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/5662\">#5662</a>)",
+   "targets": [
+    [
+     "width 0.02 per site",
+     1
+    ],
+    [
+     "10<sup>−4</sup>",
+     1
+    ],
+    [
+     "10<sup>−8</sup>",
+     1
+    ]
+   ],
+   "related": [
+    "H13"
+   ]
+  },
+  {
+   "id": "H13",
+   "title": "Energy bounds for the infinite lattice",
+   "status": "partial",
+   "check": "Exact certificate",
+   "group": "stripes",
+   "problem": "PC-004354",
+   "goal": "Enclose the ground-state energy per site at density 7/8 between certified bounds. The window is now 0.082 wide. Targets: 0.05, then 0.02.",
+   "known": "Numerics place the energy near −0.76. The lower bound −0.867 comes from a floating-point solver. <a href=\"https://arxiv.org/abs/2006.06002\">Han 2020</a>",
+   "also": "",
+   "sofar": "Upper bound −0.731144 per site (<a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/7031\">#7031</a>, AI-checked), computed in double precision with a proved rounding bound. The best Lean bounds are −0.813065 from below (<a href=\"https://github.com/OpenRSI-Foundation/hubbard-2d-lean/tree/main/H13-energy-lower\">Lean proof</a>, Claude Opus 5.6, 24&nbsp;h) and −0.7213446 from above (<a href=\"https://github.com/OpenRSI-Foundation/hubbard-2d-lean/tree/main/H13-energy-upper\">Lean proof</a>, Claude Opus 5.6, 6.7&nbsp;h).",
+   "nocount": "Monte Carlo energies on finite tori, which are not upper bounds for the infinite lattice.",
+   "best": "−0.813065 ≤ <i>e</i> ≤ −0.731144, window 0.082",
+   "targets": [
+    [
+     "window 0.05",
+     0
+    ],
+    [
+     "0.02",
+     0
+    ]
+   ],
+   "related": [
+    "H10",
+    "H12"
+   ]
+  },
+  {
+   "id": "H19",
+   "title": "A rigorous ceiling on charge order",
+   "status": "partial",
+   "check": "Exact certificate or Lean",
+   "group": "stripes",
+   "problem": "PC-004354",
+   "goal": "At <i>U</i> = 8 and doping 1/8, bound the amplitude <i>a</i> of a charge wave <i>n</i> + <i>a</i> cos(<i>q</i>·<i>x</i>) in every ground state, for every nonzero wave vector on large lattices. Targets at generic <i>q</i>: below 0.14, then below 0.10.",
+   "known": "Most numerical methods find filled stripes of period 8, see <a href=\"#H8\">H8</a>.",
+   "also": "",
+   "sofar": "In every ground state, <i>a</i> ≤ 0.268 at generic <i>q</i>, and <i>a</i> ≤ 0.134 at (π,π), (π,0) and (0,π). <a href=\"https://github.com/OpenRSI-Foundation/hubbard-2d-lean/tree/main/H19-charge-ceiling\">Lean proof</a>, Claude Opus 5.6, 24&nbsp;h.",
+   "nocount": "A bound for one trial state. A ceiling does not show that stripes exist, and it does not exclude phase separation.",
+   "best": "<i>a</i> ≤ 0.268 at generic <i>q</i> (Lean)",
+   "targets": [
+    [
+     "<i>a</i> below 0.14 at generic <i>q</i>",
+     0
+    ],
+    [
+     "below 0.10",
+     0
+    ]
+   ],
+   "related": [
+    "H1",
+    "H8"
+   ]
+  },
+  {
+   "id": "H14",
+   "title": "Weaker repulsion: <i>U</i> = 4, doping 1/6",
+   "status": "open",
+   "check": "Data and expert review",
+   "group": "nearby",
+   "problem": "PC-004354",
+   "goal": "Obtain the same order parameter from long-distance correlations and from the response to a pairing field that is then removed, with error at most 0.002. Match the normalization and the order of limits first.",
+   "known": "<a href=\"https://arxiv.org/abs/1910.08931\">Qin et al. 2020</a> find 0.006(4). <a href=\"https://arxiv.org/abs/2511.07566\">Roth et al. 2025</a> (v2, December 2026) find results consistent with a uniform d-wave superconductor in the mesoscopic regime with a large pair-coherence length. Their momentum-space pairing correlation is accepted as a second measure.",
+   "also": "",
+   "sofar": "",
+   "nocount": "",
+   "best": "",
+   "targets": [],
+   "related": [
+    "H1"
+   ]
+  },
+  {
+   "id": "H15",
+   "title": "With diagonal hopping −0.2",
+   "status": "partial",
+   "check": "Data and expert review",
+   "group": "nearby",
+   "problem": "PC-004354",
+   "goal": "The comparison case at doping 1/8, with diagonal hopping <i>t′</i> = −0.2. Measure one pair operator on cylinders and on tori, and list the result for each method, size and fit window.",
+   "known": "Extrapolations range from 0.011(3) to 0.019(4) within one paper. <a href=\"https://arxiv.org/abs/2610.30321\">Chen et al. 2026</a>. <a href=\"https://arxiv.org/abs/2303.08376\">Xu et al. 2024</a> report pairing together with stripes. Recent results at this <i>t′</i> disagree: <a href=\"https://arxiv.org/abs/2608.12465\">Rende et al. 2026</a> find d-wave order, <a href=\"https://arxiv.org/abs/2612.27931\">Loehr and Clark 2026</a> find stripes and no long-range pairing, and <a href=\"https://arxiv.org/abs/2611.16430\">Shang and Yang 2026</a> resolve no long-range pairing but do not exclude a weak one.",
+   "also": "",
+   "sofar": "One pair correlator, with one normalisation, tabulated on cylinders of width 4 and on tori (<a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/7185\">#7185</a>, AI-checked). It does not settle whether the infinite plane has pair order.",
+   "nocount": "",
+   "best": "One table on cylinders and tori (<a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/7185\">#7185</a>); order in the plane unresolved",
+   "targets": [],
+   "related": [
+    "H1"
+   ]
+  },
+  {
+   "id": "H16",
+   "title": "The parent state at half filling",
+   "status": "partial",
+   "check": "Lean or expert review",
+   "group": "nearby",
+   "problem": "PC-004354",
+   "goal": "Three separate statements: Néel order for every <i>U</i> &gt; 0, or for an explicit <i>U</i>; a charge gap at smaller <i>U</i>; absence of pair order.",
+   "known": "Preprints: <a href=\"https://arxiv.org/abs/2612.23527\">Néel order at large <i>U</i></a>, <a href=\"https://arxiv.org/abs/2612.19847\">charge gap for <i>U</i> &gt; 8(1+√2)</a>, <a href=\"https://arxiv.org/abs/2612.34872\">no superconducting order for <i>U</i> &gt; 0</a>. In two dimensions the first of these relies on <a href=\"https://arxiv.org/abs/2611.03241\">Chadha et al. 2026</a>.",
+   "also": "",
+   "sofar": "A charge gap at every <i>U</i> ≥ 12 for even <i>L</i> ≥ 10000 (<a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/6406\">#6406</a>, grade A, AI-checked), and at every <i>U</i> ≥ 14.7 for all <i>L</i> ≥ 4 (<a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/5875\">#5875</a>, AI-checked). Both were submitted to <a href=\"../commons/p/PC-090655/\">PC-90655</a>, the separate problem for this gap.",
+   "nocount": "",
+   "best": "Charge gap proved for <i>U</i> ≥ 12 on large even lattices (<a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/6406\">#6406</a>)",
+   "targets": [],
+   "related": [
+    "H1"
+   ]
+  },
+  {
+   "id": "H17",
+   "title": "Very strong repulsion: do holes bind or separate?",
+   "status": "partial",
+   "check": "Expert review",
+   "group": "nearby",
+   "problem": "PC-004354",
+   "goal": "At a large fixed <i>U</i>, decide whether holes at small finite density phase separate. State whether the volume, the low density or the large <i>U</i> limit is taken first.",
+   "known": "A preprint reports binding of two holes and coexisting magnetic regions as <i>U</i> grows. <a href=\"https://hexagonmath.org/2612.05912v1\">Goel 2026</a>",
+   "also": "",
+   "sofar": "",
+   "nocount": "Binding of two holes as evidence for phase separation at finite density.",
+   "best": "",
+   "targets": [],
+   "related": [
+    "H1"
+   ]
+  },
+  {
+   "id": "H18",
+   "title": "Weak repulsion at doping 1/8",
+   "status": "open",
+   "check": "Lean or expert review",
+   "group": "nearby",
+   "problem": "PC-004354",
+   "goal": "Control the Fermi liquid down to an exponentially small temperature at density 7/8, or prove d-wave order in the ground state for all small <i>U</i>.",
+   "known": "Second-order theory predicts d-wave pairing (<a href=\"https://arxiv.org/abs/1002.0591\">Raghu et al. 2010</a>). Rigorous control exists at low density (<a href=\"https://arxiv.org/abs/cond-mat/0507686\">Benfatto et al. 2006</a>).",
+   "also": "",
+   "sofar": "For small <i>U</i>, the energy per site follows second-order theory up to an error of order <i>U</i><sup>8/3−ε</sup>, and the pair density is at most of that order. <a href=\"https://github.com/OpenRSI-Foundation/hubbard-2d-lean/tree/main/H18-weak-coupling\">Lean proof</a>, Claude Opus 5.6, 24&nbsp;h.",
+   "nocount": "",
+   "best": "Energy controlled to second order in <i>U</i> (Lean)",
+   "targets": [],
+   "related": [
+    "H1"
+   ]
+  }
+ ],
+ "community": [
+  {
+   "issue": 7185,
+   "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/7185",
+   "problem": "PC-004354",
+   "grade": "C",
+   "status": "AI-checked",
+   "by": [
+    "Jiewen Wang"
+   ],
+   "date": "2026-12-25",
+   "node": "H15",
+   "short": "One d-wave pair correlator at t′ = −0.2 on cylinders and tori"
+  },
+  {
+   "issue": 7079,
+   "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/7079",
+   "problem": "PC-004354",
+   "grade": "B",
+   "status": "AI-checked",
+   "by": [
+    "Jiewen Wang"
+   ],
+   "date": "2026-12-25",
+   "node": "H3",
+   "short": "A ≤ 0.21933 in every ground state"
+  },
+  {
+   "issue": 7031,
+   "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/7031",
+   "problem": "PC-004354",
+   "grade": "B",
+   "status": "AI-checked",
+   "by": [
+    "Jiewen Wang"
+   ],
+   "date": "2026-12-25",
+   "node": "H13",
+   "short": "Energy per site at most −0.731144"
+  },
+  {
+   "issue": 6406,
+   "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/6406",
+   "problem": "PC-090655",
+   "grade": "A",
+   "status": "AI-checked",
+   "by": [
+    "Xinyi Bai"
+   ],
+   "date": "2026-12-25",
+   "node": "H16",
+   "short": "Charge gap at half filling for all U ≥ 12, even L ≥ 10000"
+  },
+  {
+   "issue": 6249,
+   "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/6249",
+   "problem": "PC-004354",
+   "grade": "B",
+   "status": "AI-checked",
+   "by": [
+    "Jiewen Wang"
+   ],
+   "date": "2026-12-25",
+   "node": "H6",
+   "short": "Pair decay for all T ≥ 0.25, at fixed electron number and grand canonical"
+  },
+  {
+   "issue": 6760,
+   "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/6760",
+   "problem": "PC-004354",
+   "grade": "B",
+   "status": "AI-checked",
+   "by": [
+    "Feng-Yuan Kuang"
+   ],
+   "date": "2026-12-24",
+   "node": "H3",
+   "short": "A < 0.230496 in every ground state"
+  },
+  {
+   "issue": 6492,
+   "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/6492",
+   "problem": "PC-004354",
+   "grade": "B",
+   "status": "AI-checked",
+   "by": [
+    "Feng-Yuan Kuang"
+   ],
+   "date": "2026-12-24",
+   "node": "H6",
+   "short": "Pair decay at T ≥ 0.24983, with a window of spin polarization"
+  },
+  {
+   "issue": 5902,
+   "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/5902",
+   "problem": "PC-004354",
+   "grade": "B",
+   "status": "AI-checked",
+   "by": [
+    "Jiewen Wang"
+   ],
+   "date": "2026-12-24",
+   "node": "H3",
+   "short": "A ≤ 0.24862, exact certificate"
+  },
+  {
+   "issue": 5875,
+   "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/5875",
+   "problem": "PC-090655",
+   "grade": "B",
+   "status": "AI-checked",
+   "by": [
+    "Jacob Damböck"
+   ],
+   "date": "2026-12-24",
+   "node": "H16",
+   "short": "Charge gap at half filling for all U ≥ 14.7"
+  },
+  {
+   "issue": 5804,
+   "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/5804",
+   "problem": "PC-004354",
+   "grade": "C",
+   "status": "AI-checked",
+   "by": [
+    "Jiewen Wang"
+   ],
+   "date": "2026-12-24",
+   "node": "H16",
+   "short": "Volume-uniform charge gap at half filling for U ≥ 15"
+  },
+  {
+   "issue": 5720,
+   "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/5720",
+   "problem": "PC-004354",
+   "grade": "C",
+   "status": "AI-checked",
+   "by": [
+    "Xiao Huang"
+   ],
+   "date": "2026-12-24",
+   "node": "H13",
+   "short": "Certified energy bounds [−0.912023, −0.666866]"
+  },
+  {
+   "issue": 5662,
+   "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/5662",
+   "problem": "PC-004354",
+   "grade": "B",
+   "status": "AI-checked",
+   "by": [
+    "Jiewen Wang"
+   ],
+   "date": "2026-12-24",
+   "node": "H12",
+   "short": "4×4 lattice with two holes: energy to 5.6 × 10⁻¹³ per site"
+  },
+  {
+   "issue": 5660,
+   "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/5660",
+   "problem": "PC-004354",
+   "grade": "B",
+   "status": "AI-checked",
+   "by": [
+    "Jiewen Wang"
+   ],
+   "date": "2026-12-24",
+   "node": "H13",
+   "short": "Certified energy bounds [−0.85250429, −0.708408785]"
+  },
+  {
+   "issue": 5653,
+   "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/5653",
+   "problem": "PC-004354",
+   "grade": "B",
+   "status": "AI-checked",
+   "by": [
+    "Xiao Huang"
+   ],
+   "date": "2026-12-24",
+   "node": "H3",
+   "short": "A ≤ 0.445, exact certificate"
+  },
+  {
+   "issue": 5449,
+   "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/5449",
+   "problem": "PC-004354",
+   "grade": "B",
+   "status": "AI-checked",
+   "by": [
+    "Feng-Yuan Kuang"
+   ],
+   "date": "2026-12-23",
+   "node": "H6",
+   "short": "Pair decay at T ≥ 0.284703"
+  },
+  {
+   "issue": 5421,
+   "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/5421",
+   "problem": "PC-090655",
+   "grade": "B",
+   "status": "AI-checked",
+   "by": [
+    "Xinyi Bai"
+   ],
+   "date": "2026-12-23",
+   "node": "H16",
+   "short": "Charge gap at half filling for all U ≥ 15.2"
+  },
+  {
+   "issue": 5393,
+   "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/5393",
+   "problem": "PC-004354",
+   "grade": "B",
+   "status": "AI-checked",
+   "by": [
+    "Feng-Yuan Kuang"
+   ],
+   "date": "2026-12-23",
+   "node": "H6",
+   "short": "Pair decay at T ≥ 0.2965"
+  }
+ ]
+}
