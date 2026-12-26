@@ -1,0 +1,37 @@
+{
+ "id": "PC-90067",
+ "title": "Sharp thickness scales for surface smoothing and dislocation confinement over a rough substrate",
+ "statement": "**How thick must a crystal be to screen multiscale substrate roughness, and can surface smoothing precede confinement of dislocations by a diverging thickness factor?**\n\nFind the sharp asymptotic orders of two thicknesses as the lateral size $L$ increases. The first guarantees less than one layer of RMS surface relief. The second guarantees that the upper half of the film contains no dislocation cores. Determine whether the screening threshold is of smaller order than the confinement threshold, comparable to it, or exhibits more complicated asymptotics. The two guarantees are defined separately below.\n\nThis question grew out of [the review of #926](https://github.com/OpenRSI-Foundation/physics-commons/issues/926#issuecomment-7718383158). It concerns surface relief at a prescribed film thickness. The reviewer's screening construction used vertical Burgers vectors. Here the only slips are horizontal, defects can occur throughout the film, and the wall has a growing range of roughness scales.\n\n**Geometry.** Work at zero temperature in plane strain. Measure length in elementary spacings $d$ and energy per unit out-of-plane length in $\\mu d^2$, where $\\mu$ is the shear modulus. Use a periodic reference strip $(0,L)\\times(0,m)$ with $L=64\\cdot2^J$, $J=0,1,\\ldots$, and integer nominal thickness $m\\ge 8$. Set\n\n$$\ns_j=64\\cdot2^j,\\qquad h(x)=\\sum_{j=0}^J (s_j/64)^{1/3}\\cos(2\\pi x/s_j+\\phi_j).\n$$\n\nEach $\\phi_j$ ranges independently over $[0,2\\pi)$. Require guarantees for every phase vector. This deterministic family has RMS height of order $L^{1/3}$ and absolute slope bounded by $(2\\pi/64)/(1-2^{-2/3})<0.27$. The exponent and short-scale cutoff are fixed. This is a small-strain reference-domain model. It describes displacement of the exposed layer and omits detachment, independent surface steps, diffusion and thermal fluctuations.\n\n**Energy.** For each $m$ and wall minimize over periodic square-integrable distortions $H$ and allowed core sets:\n\n$$\nF=\\int_{\\Omega}\\left(|e|^2+\\tfrac12(\\mathrm{tr}\\,e)^2\\right)\\,dx\\,dz\n+\\tfrac12\\int_0^L |w'(x)|^2\\,dx+N,\\qquad\ne=(H+H^T)/2 .\n$$\n\nHere $\\Omega$ denotes the strip, the matrix norm is Frobenius, and both Lamé moduli equal one. Write $e_x,e_z$ for unit vectors. Impose the tangential traces\n\n$$\nH(x,0)e_x=h'(x)e_z,\\qquad H_{zx}(x,m)=w'(x).\n$$\n\nThe periodic top displacement $w$ has zero mean and square-integrable derivative. Mean removal fixes the reference for measuring relief. The wall has perfect registry up to translation. The top relaxes freely with unit surface stress, i.e. $\\sigma_{xz}=0$, $\\sigma_{zz}=w''$ there for $\\sigma=2e+(\\mathrm{tr}\\,e)I$.\n\n**Slip and cores.** The $N$ straight edge lines have centers $(x_i,z_i)$ with continuous periodic $x_i$, integer $1\\le z_i\\le m-1$, and pairwise periodic distance at least one. Each carries Burgers vector $\\epsilon_i e_x$, $\\epsilon_i\\in\\{-1,1\\}$. Require $\\sum_{i:z_i=p}\\epsilon_i=0$ on every integer plane $p$. This models nucleation of opposite pairs on the same plane in an initially clean film with no climb. Allow any number of pairs, including zero. With $\\rho$ the unit-mass uniform disk of radius $1/4$ periodized in $x$, require\n\n$$\n\\partial_x H_{\\cdot z}-\\partial_z H_{\\cdot x}\n=e_x\\sum_i\\epsilon_i\\rho(x-x_i,z-z_i).\n$$\n\nElastic energy includes the regularized cores and each line costs one additional energy unit. There is no fixed maximum depth independent of $m$.\n\n**Observables.** For any global minimizer let\n\n$$\nR=\\left(L^{-1}\\int_0^L w^2\\,dx\\right)^{1/2},\\qquad\nD=\\max_i(z_i+1/4),\n$$\n\nwith $D=0$ for no cores. Define $M_s(L)$ as the least integer $M\\ge8$ such that $R<1$ for every integer $m\\ge M$, every phase vector and every global minimizer. Define $M_c(L)$ the same way with $D\\le m/2$ replacing $R<1$. Use infinity if a set is empty. Thus the thickness guaranteeing both properties is $\\max(M_s,M_c)$. No monotonicity of a particular minimizing array is assumed.\n\n**Open question.** Determine the asymptotic orders of $M_s(L)$ and $M_c(L)$ up to multiplicative constants independent of $L$, including any logarithmic factors. In particular, can $M_s(L)/M_c(L)$ tend to zero? The two worst-case thresholds may be attained by different walls.",
+ "best_known": "When dislocations are excluded, solving the elastic equations for each Fourier mode gives the coherent benchmark $$ M_s^{(0)}(L)=\\frac{L}{2\\pi}\\left(\\tfrac13\\log L+\\log\\log L+O(1)\\right). $$ For the model with horizontal slip, my preliminary estimates suggest that screening requires asymptotically greater thickness than in the coherent case and that $M_s(L)\\le M_c(L)$ for sufficiently large $L$. These estimates are unpublished. The sharp growth rates and the possible separation of the two thresholds remain unresolved in my analysis. Fonseca et al. prove localization near the substrate under specific epitaxial mismatch assumptions (Theorem 2.18). Abel et al. derive scaling laws for the minimum energy in a related film model. Here the wall imposes a multiscale normal displacement, and the quantities to be controlled are the surface height and the depth of the highest core.",
+ "still_open": null,
+ "results": [
+  {
+   "id": "PCR-1461",
+   "title": "Two-sided thickness bounds and eventual ordering of the screening and confinement thresholds",
+   "grade": "B",
+   "submitted": "2026-12-16",
+   "accepted": "2026-12-16",
+   "advance": "Smoothing thickness bounded below by order L^(7/6) and confinement above by order L^(4/3)",
+   "direction": null,
+   "claim": "For all sufficiently large allowed L, c L^{7/6}/√(log L) ≤ M_s(L) ≤ M_c(L) ≤ C L^{4/3}(log L)^{1/3}. At thickness ⌊c_0 L^{7/6}/√(log L)⌋ with small fixed c_0 > 0, every minimizer for every phase vector has RMS relief at least a positive constant times L^{1/3}.",
+   "holds_under": "The rough-substrate dislocation model of the problem. The constants and the size threshold are not explicit.",
+   "open": "The exact growth of M_s(L) and M_c(L) between the two bounds is not determined.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 8,
+    "claims_not_checked": 0,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Xinglang Zhang",
+    "Zhiqing Cui"
+   ],
+   "record": "r/PCR-1461.json"
+  }
+ ]
+}

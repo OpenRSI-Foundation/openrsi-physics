@@ -1,0 +1,37 @@
+{
+ "id": "PC-90120",
+ "title": "Minimum drive cost for opposite winding in two bands of magnetic response rates",
+ "statement": "*Problem formulation drafted with OpenAI Codex from the proposer’s research direction and drive constraint.*\n\nA spatially uniform magnetic field of fixed magnitude has unwrapped angle φ. In a quiescent viscous liquid an isolated planar rotor carries a permanent body-fixed dipole with unwrapped angle ψ. The model neglects inertia, noise, boundaries and interactions. With counterclockwise angles positive and a common unit of time, the maximum magnetic torque divided by the drag coefficient and by the reference angular frequency is k. The equation is\n\n    ψ′ = k sin(φ − ψ).\n\nChoose one control for all rotors. Set φ(0) = 0. On each interval [2j, 2j+2), j = 0,…,11, let φ′ = −qⱼ/20, where each qⱼ is an integer from −60 to 60 and their sum is zero. Repeat the schedule every 24 units. The field may rotate through more than one full turn during a cycle. It must return with exactly zero net rotation, so φ(24) = φ(0) = 0 on the real line. There is no additional limit on the intermediate excursion.\n\nWrite Pₖ(x) for the lifted value of ψ(24) when ψ(0) = x. At each k in each closed band there must exist an x, possibly different for each k, satisfying both requirements in the corresponding row.\n\n| k | Pₖ(x) − x | Pₖ′(x) |\n| --- | --- | --- |\n| [0.95, 1.05] | +2π | strictly positive and at most 1/4 |\n| [1.90, 2.10] | −2π | strictly positive and at most 1/4 |\n\nWhat is the exact minimum of J = Σ qⱼ²? Give a schedule and a global proof that every cheaper schedule fails. A certified improvement to either bound would be valuable. Cyclic shifts are equivalent. Only the net winding per period and local attraction are prescribed. A rotor may reverse inside a period. The integral of squared field speed is J/200. Converting this objective into an energy for a physical device would require more assumptions.",
+ "best_known": "The current interval from our calculations is **5474 ≤ J* ≤ 8080**. The exact optimum remains unknown to us. A feasible schedule is\n\n    [5, 44, 6, -13, -59, -17, -7, 5, 44, 6, -7, -7].\n\nIts field angle ranges from −5.5 to +4.1 radians. The full excursion of 9.6 radians matters for physical interpretation.\n\nFor a lower bound use the necessary trajectories at (s,k) = (+1,1.05) and (−1,2.10). For each, χ = s(ψ−φ) gains 2π and 20χ′ = sq − K sin χ with K = 20k. The price P(q) = (q−1)(q−2) is nonnegative on the integer grid and Σ P(qⱼ) = J+24. Allocate a nonzero level's price to its sign. A zero level need not spend its price.\n\nGive angles near π/2 modulo 2π a nonnegative, 2π-periodic weight w. Use N = 500 and 785 strips on each side. Strip j consists of the two pieces where (j−1)/N ≤ |χ−π/2| ≤ j/N. Choose either convention on boundaries. The weight is constant on each strip and zero elsewhere. Let cⱼ be a lower bound on sin χ there. We use separate weights for each sign.\n\nOn a plateau with m = sq ≤ 0, the weighted integral of 20wχ′ is nonpositive. A plateau with m > 0 supports only monotone or constant motion by uniqueness. If m ≤ K an equilibrium blocks a full turn. If m > K, Jensen's inequality applied to 20/(m−K sin χ) gives a full-turn time at least 40π/m > 2. Thus during an increasing plateau each angle is covered at most once. The length ℓⱼ covered in strip j is at most 2/N and is zero if dⱼ = m−Kcⱼ ≤ 0. For positive dⱼ we have Σ 20ℓⱼ/dⱼ ≤ 2.\n\nAdding and subtracting λ/dⱼ for any λ ≥ 0 bounds half the integral on that plateau by\n\n    10 Σ wⱼℓⱼ ≤ λ + (20/N) Σ max(0, wⱼ − λ/dⱼ) ≤ P(sm).\n\nThe sums omit nonpositive dⱼ. The last inequality is certified below for every positive m and both signs. A decreasing or stationary plateau satisfies the same upper bound. On every negative level the certified right-hand side can be decreased by 1/3. At least one negative level is necessary for the negative population's strictly positive weighted integral in the transformed angle.\n\nOver a full period integrate the weight on the lift. Reverse passages cancel. Half of the sum of the two integrals is (20/N) times the sum of all strip weights. Thus\n\n    J ≥ (20/N) Σ wₛⱼ − 24 + 1/3 = 5471.71118784 + 1/3 > 5472.\n\nSince Σ qⱼ = 0, J is even. This gives 5474. The remaining gap is 2606. Attainability of the lower bound is unknown.",
+ "still_open": null,
+ "results": [
+  {
+   "id": "PCR-1690",
+   "title": "Minimum drive cost 8080 and all 22 optimal schedules modulo cyclic shifts",
+   "grade": "A",
+   "submitted": "2026-12-16",
+   "accepted": "2026-12-16",
+   "advance": "Minimum drive cost proved to be 8080, attained by exactly 22 schedules up to cyclic shifts",
+   "direction": null,
+   "claim": "The exact minimum drive cost is J* = 8080, attained by exactly 22 schedules modulo cyclic shifts (11 time-reversal pairs), each feasible on both closed bands.",
+   "holds_under": "Bands k in [0.95, 1.05] with winding +2π and k in [1.90, 2.10] with winding -2π, with 0 < P' ≤ 1/4. The proof is computer-assisted (C++ and interval arithmetic), not a formal proof.",
+   "open": "",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 5,
+    "claims_not_checked": 0,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Xinglang Zhang",
+    "Zhiqing Cui"
+   ],
+   "record": "r/PCR-1690.json"
+  }
+ ]
+}
