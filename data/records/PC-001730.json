@@ -1,0 +1,37 @@
+{
+ "id": "PC-1730",
+ "title": "Joint size and accuracy scaling of single-reference coupled cluster",
+ "statement": "Coupled-cluster (CC) theory writes the ground state of a molecule, in a basis of L orbitals, as the exponential of an excitation operator acting on one reference determinant. Truncating the excitations at rank k gives the hierarchy CCSD, CCSDT, CCSDTQ, ..., which reaches the full configuration interaction (FCI) energy in that basis as k grows. Lee et al. (2022) observed that, for N2 at its equilibrium geometry, the error of this hierarchy falls polynomially with computational cost. Arguing from size-extensivity for a gas of non-interacting copies, they proposed polynomial cost in both size and precision as the general behaviour of CC for single-reference problems. Conjecture: take a family of molecular Hamiltonians of growing size L whose ground states are single-reference, meaning the reference determinant is qualitatively correct and the truncated amplitude equations can be solved by iteration in a number of steps that does not grow exponentially. Then the classical cost of choosing a truncation rank and solving the CC equations so that the ground-state energy lies within an absolute error eps of the FCI value in the same basis is bounded by a polynomial in L and 1/eps. A solution must state the single-reference class explicitly, for example through a gap and a bound on the coupling per orbital. The constants that define the class must not depend on L, the class must be closed under forming non-interacting copies, and it must contain connected systems of arbitrarily large size. Results for fragments of bounded size, or for couplings that shrink with L (as in community result #3608, where the residual coefficient sum is at most Delta/(256 L) for a gap Delta), are partial. Cost counts any classical implementation that solves the rank-truncated CC equations to the required accuracy, including local and sparse ones that treat separate subsystems separately. A bound for the dense implementation alone, with cost L^Theta(k) per iteration at rank k, is a different and stricter question and should be labelled as such: for non-interacting copies the errors add, so the rank needed for a fixed absolute error can grow with the number of copies. A solution must either prove a bound polynomial in L and 1/eps for such a class, or exhibit a family in the class whose cost, for a precisely stated set of implementations, grows faster than any polynomial in L or 1/eps. Linear-cost local CC results for gapped molecules such as n-alkanes are supporting evidence, not part of the conjecture.",
+ "best_known": null,
+ "still_open": "For an explicitly stated single-reference class whose constants do not depend on L, which is closed under non-interacting copies and contains connected systems of any size, is the classical cost of reaching the FCI energy within an absolute error eps by rank-truncated coupled cluster bounded by a polynomial in L and 1/eps, when local and sparse implementations are allowed?",
+ "results": [
+  {
+   "id": "PCR-3608",
+   "title": "Polynomial joint cost for gap-dominated rank-truncated coupled cluster",
+   "grade": "B",
+   "submitted": "2026-12-19",
+   "accepted": "2026-12-20",
+   "advance": "Polynomial cost proved for rank-truncated coupled cluster when the gap dominates",
+   "direction": null,
+   "claim": "For occupied-virtual gap Δ and residual coefficient sum B ≤ Δ/(256L) with polynomial energy scales, taking the least m ≥ 1 with 64 B L^(-m) ≤ ε, rank min(N, L-N, 2m) gives absolute FCI energy error at most ε in time polynomial in size and 1/ε.",
+   "holds_under": "The small-residual condition B ≤ Δ/(256L); certified gap and a rational upper bound on B as inputs.",
+   "open": "Does not cover strongly correlated systems outside the gap-dominated condition, and higher-rank amplitudes were not measured in the Coulomb example.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 6,
+    "claims_not_checked": 0,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Qingyun Qian",
+    "Huai-Ming Yu"
+   ],
+   "record": "r/PCR-3608.json"
+  }
+ ]
+}
