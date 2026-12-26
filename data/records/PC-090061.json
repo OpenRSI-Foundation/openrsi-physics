@@ -1,0 +1,66 @@
+{
+ "id": "PC-90061",
+ "title": "Certified elastic band-gap guarantees over continuous material families",
+ "statement": "For a specified continuous family of two-solid material pairs, construct a periodic-design rule and prove a useful **uniform lower guarantee on complete elastic band-gap width**. This is the companion to [material-adaptive certified gap construction, proposal #915](https://github.com/OpenRSI-Foundation/physics-commons/issues/915); it compares guarantees on the same externally supplied parameter domain.\n\nEach phase is a stable homogeneous isotropic solid: rho>0, E>0, -1<nu<1/2, with mu=E/[2(1+nu)] and K=E/[3(1-2nu)]. The model is three-dimensional, lossless small-strain elasticity, with perfectly bonded interfaces and no voids. A geometry uses an arbitrary rational lattice and finite exact periodic polyhedral material partition, supplied by matching conforming tetrahedra. Fractions, connectivity and band index are free.\n\nThe evaluator supplies a closed rational-endpoint box P in the four coordinates\n\n    p = (rho_B/rho_A, E_B/E_A, nu_A, nu_B).\n\nBoth ratio intervals are positive, and the two Poisson intervals lie strictly inside (-1,1/2). Every REAL point in P, including its boundary, is quantified. The box is external to the answer; the designer cannot shrink it around a favorable result.\n\nThe sole initial public research benchmark is **M**, with the exact rational JSON input in `instances/uniform-benchmark-M.json`:\n\n| Material coordinate | Closed interval |\n| --- | --- |\n| rho_B/rho_A | [10,14] |\n| E_B/E_A | [75,105] |\n| nu_A | [17/50,39/100] = [0.34,0.39] |\n| nu_B | [8/25,37/100] = [0.32,0.37] |\n\nM represents a family of different high-contrast constituent choices. These intervals are not invented manufacturing errors or measurement tolerances. They include the supplied epoxy/WC pair and are strictly separated from the equal-density, equal-shear no-gap locus: rho_B/rho_A is at least 10, and mu_B/mu_A is greater than 73 throughout M. Excluding this obstruction does not prove that a positive uniform gap exists.\n\nOther evaluator-supplied stable boxes remain possible extensions without a general contrast cap. Each domain has its own reported results; scores on different domains are not ranked against M.\n\nConstruct a material-dependent geometry selector D and certify a number G>0 such that for every p in P its selected geometry has a complete relative gap of at least G. Compare larger certified G for the same P. The geometry, band index and frequency interval may change with p. Frequencies are normalized with each pair's material-A shear modulus and density equal to one; absolute frequency scales do not change relative bandwidth.\n\nThe implemented finite proof representation supplies a complete binary partition of P. Each leaf i chooses one reference geometry D_i with a fully reverified positive-gap certificate and proposes a normalized interval (a_i,b_i). At a split, choose left for coordinate<=split and right otherwise. The certificate must prove, for every p in leaf i and every real Bloch vector k,\n\n    omega_(j_i)(D_i,p,k) < a_i < b_i <= omega_(j_i+1)(D_i,p,k),\n    G = min_i 2(b_i-a_i)/(b_i+a_i).\n\nHere the ordered continuous elastic eigenfrequencies include all displacement polarizations and multiplicities. Explicitly, for periodic complex H1 amplitudes v,w,\n\n    integral [lambda conj(tr epsilon_k(v))*tr epsilon_k(w)\n              +2*mu conj(epsilon_k(v)):epsilon_k(w)]\n        = omega^2 integral rho conj(v).w,\n    epsilon_k(v)=sym(grad v+i v tensor k), lambda=K-2mu/3.\n\nA different reference can be selected on each leaf. The number of leaves and each reference's finite geometry complexity can grow; there is no fixed small geometry grid. No minimum number of leaves or reference structures is required. A future single-anchor proof genuinely covering all of M is admissible. The interval need not be numerically the same in every leaf. No proof of global optimality over all geometries is required.\n\nSome domains cannot have a positive uniform guarantee. Identical materials give no complete gap. Equal density and shear modulus also leave a transverse plane-wave channel at every positive frequency, even with different bulk moduli. A domain containing such a point cannot support G>0. Failure of a submitted proof does not itself establish impossibility for other domains.",
+ "best_known": "No positive certified uniform guarantee on benchmark M is currently claimed by the supplied examples. Finding and certifying such a guarantee is part of the research challenge. This is not a claim that the optimal G on M is zero. The supplied classical cube reference proves g=1/50 for one epoxy/WC input. On the whole M box, the existing exact transport bound has squared-frequency factors L=12893924159750/21894687654693 and U=22470068431230/13553854262429. For the current anchor interval (99/20,101/20), L(101/20)^2-U(99/20)^2 is negative, so this anchor and this bound do not yield a positive interval across M. This is a certificate limitation, not a no-gap theorem. The old `instances/uniform-cube-domain.json` is **smoke-test-only**. Its accepted G=2/125 (1.6%) on a tiny box tests the verification machinery. It is not a research benchmark, and optimizing that tiny domain is not the proposed challenge. The historical control and its receipts are retained, with no claim that they solve M. The closest published design references include Lu et al. (2017) and multi-material topology optimization by Chaudhary et al. (2026). They motivate material-dependent design; we do not attribute this exact quantified certificate problem to those authors or assert a published best value for M.",
+ "still_open": null,
+ "results": [
+  {
+   "id": "PCR-5324",
+   "title": "One crystal with a certified complete gap of at least 34.36% on all of M",
+   "grade": "B",
+   "submitted": "2026-12-23",
+   "accepted": "2026-12-23",
+   "advance": "Certified uniform elastic band gap of at least 34.36% claimed for one crystal",
+   "direction": null,
+   "claim": "For one fixed crystal, every material point in M and every real Bloch vector are claimed to satisfy ω_6 < 4.032√(14/r) < 6.75√(10/r) ≤ ω_7, a relative gap of at least 171801/500000 = 34.36%. The bound on ω_6 was verified exactly; the certificate for ω_7 was not rerun.",
+   "holds_under": "Rests on a single-pair checker certificate for ω_7 run with raised limits; not a verdict of the stock uniform checker.",
+   "open": "Optimality is not addressed.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "read only",
+    "code_run": "in part",
+    "claims_checked": 5,
+    "claims_not_checked": 1,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [
+    "PCR-964"
+   ],
+   "alerts": [],
+   "authors": [
+    "Yue Ma"
+   ],
+   "record": "r/PCR-5324.json"
+  },
+  {
+   "id": "PCR-1721",
+   "title": "A uniform gap above 25.762% on M by comparing the two band edges separately",
+   "grade": "B",
+   "submitted": "2026-12-16",
+   "accepted": "2026-12-16",
+   "advance": "Uniform elastic band gap above 25.762% certified over a whole material family",
+   "direction": null,
+   "claim": "For one fixed clipped simple-cubic crystal, every material point in M and every real Bloch vector satisfy ω_6 < 3.881√(14/r) < 5.95√(10/r) ≤ ω_7, a relative complete band gap above 25.762%.",
+   "holds_under": "Continuous 3D linear elasticity for the benchmark material box M. Proved by a two-material comparison using two single-pair checker certificates, not by the stock uniform checker alone.",
+   "open": "Optimality of the gap is not addressed; the stock uniform checker certifies only about 0.81% for this work.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 4,
+    "claims_not_checked": 1,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 1,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Xinglang Zhang",
+    "Zhiqing Cui"
+   ],
+   "record": "r/PCR-1721.json"
+  }
+ ]
+}

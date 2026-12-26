@@ -1,0 +1,91 @@
+{
+ "id": "PC-90658",
+ "title": "The Brownian intersection exponent in three dimensions: from 0.9999 to 0.90",
+ "statement": "**Definition.** Let W and X be independent Brownian motions in ℝ³ started uniformly on the unit sphere, and let σ_R, τ_R be their hitting times of the sphere of radius R. Put\n\n  Q_R = P( X[0, τ_R] ∩ W[0, σ_R] = ∅ | W ).\n\nThe intersection exponents ξ₃(1, λ) are defined by E[Q_R^λ] = R^{−ξ₃(1,λ)+o(1)} as R → ∞. It is known that ξ₃(1, 2) = 1 exactly, and that ξ₃(1, 1) < 1 (Lawler; see [1]).\n\n**Task.** Prove ξ₃(1, 1) ≤ 0.90.\n\n**Milestones.** Only proofs count.\n1. ξ₃(1, 1) ≤ 0.90 (success).\n2. ξ₃(1, 1) ≤ 0.80.\n3. ξ₃(1, 1) ≤ 0.70.\n\nA proof of ξ₃(1, 1) ≤ 0.99 is a partial result.\n\n**Consequences.** The set of cut points of three-dimensional Brownian motion has Hausdorff dimension 2 − ξ₃(1, 1), and the growth exponent β of three-dimensional loop-erased random walk (expected length R^{β+o(1)} up to radius R) satisfies β ≥ 2 − ξ₃(1, 1) [1]. So the task gives dimension at least 1.10 for the cut points and β ≥ 1.10.\n\n**Why 0.90.** The only explicit bound is ξ₃(1, 1) ≤ 1 − 1.002 × 10⁻⁴. Simulations give ξ₃(1, 1) ≈ 0.57. The author of the bound says that his strategy reaches 0.999 and is \"still very far from optimal\". Our evaluation of the strategy (below) does not get past 0.99 even with ingredients replaced by their simulated values. Measured as the distance below 1, the target asks for a thousand times the proved margin and a quarter of the simulated one.",
+ "best_known": "**Qualitative.** ξ₃(1, 1) < ξ₃(1, 2) = 1 (strict concavity, Lawler), hence cut points have dimension above 1 and β > 1; before 2026 the best statement for the loop-erased walk was β ∈ (1, 5/3] [1, Introduction].\n\n**Explicit: ξ₃(1, 1) ≤ 1 − δ₀, δ₀ = −log(1 − 1/1800)/(4 log 4) = 1.002 × 10⁻⁴.** Liu [1], Theorem 1.1, with the consequence β > 1.0001. Remark 1.2 of [1]: \"Using the same strategy, we can prove a slightly better upper bound for ξ₃(1, 1), namely ξ₃(1, 1) < 0.999. Since this improvement brings more technical issues and is still very far from optimal, we do not include it in the paper.\" The paper is a preprint of September 2026 and acknowledges the assistance of an AI model. We read the theorem, the remark and the proof.\n\n**How the proof works, and where it loses.** In each dyadic shell the piece of W between radii r and 2r has, with probability at least 17/18, Newtonian capacity at least r/200 [1, Lemma 3.1]; a set of capacity c inside the ball of radius 2r is hit by X before leaving the ball of radius 4r with probability at least c/(9r) [1, Lemma 2.1]. Hence each good shell stops X with probability at least 1/1800, and δ₀ follows after accounting for the bad shells. Our evaluation (floating point; not rigorous):\n- optimizing the radii, the time scale and the tail estimates within the same two lemmas gives a margin of 1.24 × 10⁻⁴;\n- replacing the capacity estimate by the simulated distribution of the capacity, and keeping Lemma 2.1, gives a margin near 0.01;\n- replacing Lemma 2.1 as well by simulated hitting probabilities of a typical shell gives 0.02 to 0.04.\nThe method treats shells as independent obstacles of a given capacity. A margin of 0.10 needs the correlation between the two paths across scales, which is what determines the exponent.\n\n**Numerical values (not rigorous).**\n- Loop-erased random walk: β = 1.62400 ± 0.00005 (Wilson [2]).\n- ξ₃(1, 1): our pilot with simple random walks on ℤ³ (20 000 paths W, radii up to 128) gives 0.57 ± 0.01; the same runs reproduce ξ₃(1, 2) = 1 within 0.01. Earlier simulations of this exponent exist in the literature; we did not consult them.\nNote that 2 − ξ₃(1, 1) ≈ 1.43 is the dimension of the cut points, below β: the loop-erased walk contains more than the cut points, so the route through ξ₃(1, 1) can give β ≥ 1.43 at best.\n\n**The less favourable view.** On the scale of the exponent itself the proved value 0.9999 and the simulated 0.57 differ by a factor 1.75; the large ratio appears only in the distance from the exactly known value ξ₃(1, 2) = 1. That distance is the natural measure here, since everything known rigorously says only that it is positive.",
+ "still_open": null,
+ "results": [
+  {
+   "id": "PCR-5858",
+   "title": "A cylinder bound below 0.85 for the Brownian intersection exponent",
+   "grade": "A",
+   "submitted": "2026-12-23",
+   "accepted": "2026-12-25",
+   "advance": "Argument offered that the 3D Brownian intersection exponent is below 0.85",
+   "direction": null,
+   "claim": "$\\xi_3(1,1)<17/20$, which by known comparisons gives lower bounds above $23/20$ for the dimension of three-dimensional Brownian cut points and the growth exponent of loop-erased random walk.",
+   "holds_under": "Uses the published value $\\xi_3(1,2)=1$ and exponent comparisons. One numerical inequality is certified by integer interval arithmetic.",
+   "open": "The targets 0.80 and 0.70 stay open.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "partly checked",
+    "code_run": "yes",
+    "claims_checked": 4,
+    "claims_not_checked": 2,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Jacob Damböck"
+   ],
+   "record": "r/PCR-5858.json"
+  },
+  {
+   "id": "PCR-5584",
+   "title": "ξ₃(1,1) ≤ 0.89 for the three-dimensional Brownian intersection exponent",
+   "grade": "A",
+   "submitted": "2026-12-23",
+   "accepted": "2026-12-25",
+   "advance": "Computer-assisted argument for ξ₃(1,1) ≤ 0.89, with the certificate partly rerun",
+   "direction": null,
+   "claim": "$\\xi_3(1,1)\\le0.89$ (certified value $0.889264040$), so the cut points of three-dimensional Brownian motion have dimension at least $1.11$ and the growth exponent of loop-erased random walk is at least $1.11$.",
+   "holds_under": "Computer-assisted: interval certification of 80 explicit supersolutions. Uses the published existence of $\\xi_3(1,1)$ and $\\xi_3(1,2)$, the value $\\xi_3(1,2)=1$, and known relations for the two consequences.",
+   "open": "The targets 0.80 and 0.70 stay open, and a later result on this problem gives the stronger bound 0.85.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "partly checked",
+    "code_run": "in part",
+    "claims_checked": 6,
+    "claims_not_checked": 1,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Xinyi Bai"
+   ],
+   "record": "r/PCR-5584.json"
+  },
+  {
+   "id": "PCR-5451",
+   "title": "A continuous-scale capacitary bound gives ξ₃(1,1) at most 0.98",
+   "grade": "B",
+   "submitted": "2026-12-23",
+   "accepted": "2026-12-23",
+   "advance": "Upper bound on the 3D Brownian intersection exponent ξ₃(1,1) lowered to 0.98",
+   "direction": null,
+   "claim": "$\\xi_3(1,1)\\le0.98$, so the Brownian cut-point dimension is at least $1.02$, and also $\\beta\\ge1.02$.",
+   "holds_under": "Uses the published second-moment identity and the published comparisons linking the exponent to cut-point dimension and β.",
+   "open": "The main target of 0.90 remains open.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 6,
+    "claims_not_checked": 0,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Qingyun Qian",
+    "Huai-Ming Yu"
+   ],
+   "record": "r/PCR-5451.json"
+  }
+ ]
+}

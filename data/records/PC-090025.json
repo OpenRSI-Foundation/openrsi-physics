@@ -1,0 +1,91 @@
+{
+ "id": "PC-90025",
+ "title": "Optimal bidirectional 2D hydrodynamic bearing texture under mass-conserving JFO cavitation (TRIBO-JFO-2D)",
+ "statement": "Consider an incompressible, isothermal Newtonian lubricant film of thickness $h(x, y)$ confined between a smooth moving runner (sliding along $+x$ at speed $U$) and a stationary micro-textured parallel stator on the periodic-in-sliding strip\n\n```math\n\\Omega = \\mathbb{T}^1 \\times [0, 1] = \\{(x, y) : x \\in \\mathbb{R}/\\mathbb{Z},\\; y \\in [0, 1]\\},\n```\n\nwith ambient supply pressure $p = p_a > 0$ on both lateral edges $y = 0$ and $y = 1$ (modelling a textured parallel thrust pad, journal-bearing strip, or mechanical face seal with side leakage).\n\nNondimensionalizing spatial coordinates by the texture period $L$, film thickness by its minimum value $h_{\\min} = 1$, and gauge pressure above cavitation ($p_{\\mathrm{cav}} = 0$) by $p_{\\mathrm{ref}}$, the steady pressure $p(x, y)$ and liquid saturation (fill fraction) $\\theta(x, y)$ satisfy the mass-conserving **Elrod–Adams / Jakobsson–Floberg–Olsson (JFO)** cavitation complementarity problem (Elrod 1981; Alvarez & Carrillo 1994; Bayada, Martin & Vázquez 2005; Ausas et al. 2007, 2009):\n\n```math\n\\nabla \\cdot \\big(h^3 \\nabla p\\big) = \\Lambda\\,\\frac{\\partial (h \\theta)}{\\partial x} \\quad \\text{in } \\Omega,\n```\n\n```math\np \\ge 0, \\qquad 0 \\le \\theta \\le 1, \\qquad p(1 - \\theta) = 0 \\quad \\text{a.e. in } \\Omega,\n```\n\n```math\np(x, 0) = p(x, 1) = p_a, \\qquad p, \\theta \\text{ periodic in } x \\text{ with period } 1,\n```\n\nin weak form: $p - p_a \\in H^1_0(\\Omega)$, $\\theta \\in L^\\infty(\\Omega)$, and $\\iint_\\Omega h^3 \\nabla p \\cdot \\nabla \\varphi\\thinspace dx\\thinspace dy = \\Lambda \\iint_\\Omega h\\theta\\thinspace \\partial_x \\varphi\\thinspace dx\\thinspace dy$ for all $\\varphi \\in H^1_0(\\Omega)$, where $\\Lambda = 6 \\eta U L / (p_{\\mathrm{ref}} h_{\\min}^2)$ is the dimensionless bearing number.\n\n**Bidirectional band-limited texture class.** Many reciprocating and reversing machine elements (piston rings, reversing journal bearings, bidirectional face seals) require identical hydrodynamic performance under forward ($+U$) and reverse ($-U$) sliding (Shen & Khonsari 2014). Fix the operating point\n\n```math\n\\Lambda = 120.0, \\qquad p_a = 0.2, \\qquad h(x, y) \\in [1.0, 2.5] \\;\\;(\\delta = 1.5),\n```\n\nand restrict $h(x, y)$ to smooth isotropic band-limited bidirectional Fourier-cosine polynomials of degree $K = 6$ (35 real modes):\n\n```math\nh(x, y) = \\sum_{\\substack{m, n \\ge 0 \\\\ m^2 + n^2 \\le 36}} c_{m,n} \\cos(2\\pi m x)\\cos(2\\pi n y), \\qquad 1.0 \\le h(x, y) \\le 2.5 \\quad \\forall (x, y) \\in \\Omega.\n```\n\nEvery admissible texture satisfies exact $x$-reversal symmetry $h(1 - x, y) = h(x, y)$ (guaranteeing identical performance under $\\Lambda \\mapsto -\\Lambda$) and centerline symmetry $h(x, 1 - y) = h(x, y)$.\n\n**Physical quantities.**\n- **Net hydrodynamic load-carrying capacity:** $`W_{\\mathrm{net}}(h) = \\iint_\\Omega \\big(p(x, y) - p_a\\big)\\,dx\\,dy`$.\n- **Dimensionless viscous friction force on the moving runner** (Couette + Poiseuille shear, satisfying the exact energy dissipation identity): $`F(h) = \\iint_\\Omega \\left(\\frac{\\theta(x, y)}{h(x, y)} + \\frac{3}{\\Lambda}\\,h(x, y)\\theta(x, y)\\,\\frac{\\partial p}{\\partial x}(x, y)\\right)dx\\,dy = \\iint_\\Omega \\left(\\frac{\\theta(x, y)}{h(x, y)} + \\frac{3}{\\Lambda^2}\\,h(x, y)^3 |\\nabla p(x, y)|^2\\right)dx\\,dy`$.\n- **Effective hydrodynamic friction coefficient** (for $W_{\\mathrm{net}}(h) > 0$): $`\\mu_{\\mathrm{eff}}(h) = \\frac{F(h)}{W_{\\mathrm{net}}(h)}`$.\n\n**Why cavitation is essential.** Under the *linear* Reynolds equation without cavitation ($p > 0, \\theta \\equiv 1$ everywhere), exact $x$-reversal symmetry implies $p(1 - x, y) - p_a = -(p(x, y) - p_a)$, forcing $W_{\\mathrm{net}}(h) \\equiv 0$ identically for every bidirectional texture. Moreover, unlike unidirectional bearings where angled herringbone grooves pump fluid inward even without cavitation and grow toward the narrow-groove homogenization limit as wavenumber $k \\to \\infty$ (Muijderman 1967), bidirectional herringbone grooves become suction pumps upon reversal. Consequently, 100% of the net load support in this problem arises from nonlinear cavitation-rectified 2D hydrodynamic pumping.\n\n**Instances & Task.** Determine the global optima of the following two instances over the admissible $K = 6$ bidirectional class (and establish sharper continuum bounds over either the smooth $K = 6$ bidirectional class or the doubly symmetric measurable extension specified below):\n\n1. **`TRIBO-JFO-LIFT`:** Maximize $W_{\\mathrm{net}}(h)$.\n2. **`TRIBO-JFO-FRIC`:** Minimize $\\mu_{\\mathrm{eff}}(h) = F(h) / W_{\\mathrm{net}}(h)$ over textures with $W_{\\mathrm{net}}(h) > 0$.\n\n**Exact continuum bound scope (Contributions b and c).**\n- **Primary $K = 6$ class** (and any Lipschitz $h \\in W^{1,\\infty}(\\Omega)$ with $1.0 \\le h \\le 2.5$, $h(1-x, y) = h(x, y)$, and $`h(x, 1-y) = h(x, y)`$): covers **every** weak solution $(p, \\theta)$ of the Elrod–Adams / JFO complementarity problem above (the physical streamline mass bound $h\\theta \\ge 1$ a.e. holds automatically for all weak solutions when $h \\in W^{1,\\infty}(\\Omega)$; see `log.md`).\n- **Doubly symmetric measurable extension:** all measurable $h \\in L^\\infty(\\Omega)$ with $1.0 \\le h(x, y) \\le 2.5$ a.e. satisfying **both** $x$-reversal symmetry $h(1 - x, y) = h(x, y)$ and centerline symmetry $h(x, 1 - y) = h(x, y)$ a.e., over all weak solutions $(p, \\theta)$ satisfying the physical streamline mass lower bound $h(x, y)\\theta(x, y) \\ge 1$ a.e. (which holds automatically for every $h \\in W^{1,\\infty}(\\Omega)$ and is preserved under weak limits of smooth-texture solutions).\n\nThe following count as contributions, separately for each instance:\n\n- **(a) New pinned benchmark record:** a valid JSON texture certificate (`schema_version: \"tribo-jfo-v1\"`, $K = 6$) that passes `check.py`'s **certified zero-slack global thickness check** proving $1.0 \\le h(x, y) \\le 2.5$ everywhere on $\\Omega$ (solvers whose candidate touches $1.0$ or $2.5$ tangentially at an interior point should apply a tiny interior shrinkage such as $10^{-6}$ for benchmark eligibility) and whose pinned verifier score `score_pinned` (`check.py`, $N = 128$ Exact-Face-$`h`$ conservative FVM) beats the current record by at least 0.1%:\n  - `TRIBO-JFO-LIFT`: `score_pinned >= 0.534470` (current record `0.533936`),\n  - `TRIBO-JFO-FRIC`: `score_pinned <= 1.223528` (current record `1.224753`).\n- **(b) Rigorous continuum bound:** a proved analytical or computer-assisted continuum bound over either the $K = 6$ bidirectional class (all weak solutions) or the doubly symmetric measurable class specified above (weak solutions with $h\\theta \\ge 1$ a.e.) improving on the current exact-rational certified continuum bounds by at least 10%:\n  - `TRIBO-JFO-LIFT`: $W_{\\mathrm{net}} \\le 1.645$ (current proved bound $W_{\\mathrm{net}} \\le 1.828146$, exact $\\tfrac{182814531}{100000000}$),\n  - `TRIBO-JFO-FRIC`: $\\mu_{\\mathrm{eff}} \\ge 0.206$ (current proved bound $\\mu_{\\mathrm{eff}} > 0.187229$, exact $\\tfrac{187229}{1000000}$, for all $W_{\\mathrm{net}} > 0$).\n- **(c) Resolution to within 1%:** a certified texture together with a proved continuum upper/lower bound bracketing the exact continuum optimum within 1%.\n\nContributions (b) and (c) concern the exact continuum free-boundary PDE, not the pinned $N = 128$ discretization, and require an independently checkable proof.",
+ "best_known": "**Published literature.**\n\n- **1D lubrication (solved):** Rayleigh (1918) proved that a step profile maximizes 1D load capacity in the absence of side leakage.\n- **2D unidirectional texturing, free-boundary analysis & homogenization:** Muijderman (1967) analyzed the narrow-groove limit of spiral/herringbone grooves; Alvarez & Carrillo (1994) established comparison principles and uniqueness for the stationary Elrod–Adams free-boundary problem without a priori free-boundary regularity; Bayada, Martin & Vázquez (2005) established two-scale homogenization for the Elrod–Adams cavitation model; Ausas et al. (2007, 2009) and Giacopini et al. (2010) proved that non-mass-conserving cavitation models (Half-Sommerfeld / Reynolds) systematically distort optimal textures and friction predictions.\n- **2D bidirectional texturing (open):** Dobrica, Fillon, Pascovici & Cicone (2010), Fesanghary & Khonsari (2013), Shen & Khonsari (2014), and Gropper, Wang & Harvey (2015) optimized parametric and free-form dimple, pocket, and double-chevron shapes for parallel sliding under JFO cavitation, demonstrating that bidirectional optima differ qualitatively from unidirectional chevrons and that load-optimal vs. friction-optimal designs diverge, without establishing global optimality or sharp continuum upper/lower bounds.\n\n**Verified baselines, exact-adjoint records, and exact-rational continuum bounds (this package).** Every texture below is verified by `python3 -I check.py` (pure Python + NumPy, zero-slack certified Chebyshev–Bernstein thickness check, `N = 128`, `compl_inf = 0.0`, `energy_rel_err <= 2e-15`):\n\n| Instance | Texture | File | Modes | `score_pinned` | $W_{\\mathrm{net}}$ | $F$ | $\\mu_{\\mathrm{eff}}$ | Cavitation | $N=256$ diff |\n|---|---|---|---:|---:|---:|---:|---:|---:|---:|\n| `TRIBO-JFO-LIFT` | Flat parallel ($h\\equiv 1$) | `baseline/flat_lift.json` | 1 | `0.000000` | `0.000000` | `1.00000` | $\\infty$ | `0.0%` | ,  |\n| `TRIBO-JFO-LIFT` | Circular dimple ($K=6$ proj.) | `baseline/dimple_k6_lift.json` | 35 | `0.053320` | `0.053321` | `0.64911` | `12.1738` | `40.2%` | ,  |\n| `TRIBO-JFO-LIFT` | 1D bidirectional cosine | `baseline/cos1d_lift.json` | 2 | `0.298741` | `0.298742` | `0.57760` | `1.9334` | `47.9%` | ,  |\n| `TRIBO-JFO-LIFT` | Bidirectional lens ($K=6$ proj.) | `baseline/lens_k6_lift.json` | 35 | `0.330463` | `0.330463` | `0.62198` | `1.8822` | `35.4%` | ,  |\n| `TRIBO-JFO-LIFT` | Adjoint-opt $K=2$ | `baseline/trig_k2_lift.json` | 6 | `0.345426` | `0.345426` | `0.67767` | `1.9618` | `40.7%` | ,  |\n| **`TRIBO-JFO-LIFT`** | **Record ($K=6$, 35 modes)** | **`record/record_lift.json`** | **35** | **`0.533936`** | **`0.533937`** | `0.74970` | `1.4041` | `24.6%` | **`0.0050%`** |\n| `TRIBO-JFO-FRIC` | Circular dimple ($K=6$ proj.) | `baseline/dimple_k6_fric.json` | 35 | `12.173755` | `0.053321` | `0.64911` | `12.1738` | `40.2%` | ,  |\n| `TRIBO-JFO-FRIC` | 1D bidirectional cosine | `baseline/cos1d_fric.json` | 2 | `1.933440` | `0.298742` | `0.57760` | `1.9334` | `47.9%` | ,  |\n| `TRIBO-JFO-FRIC` | Bidirectional lens ($K=6$ proj.) | `baseline/lens_k6_fric.json` | 35 | `1.882153` | `0.330463` | `0.62198` | `1.8822` | `35.4%` | ,  |\n| **`TRIBO-JFO-FRIC`** | **Record ($K=6$, 35 modes)** | **`record/record_fric.json`** | **35** | **`1.224753`** | `0.501235` | **`0.61389`** | **`1.2248`** | `43.2%` | **`0.0978%`** |\n\n**Physical divergence & non-convexity.** Multi-start exact-adjoint L-BFGS-B (`search/optimize_tribo.py`) reveals multiple distinct topological basins: for `TRIBO-JFO-LIFT`, 9 starts converge to `0.511–0.5195`, one stalls at `0.3306`, while an inverted-X seed enters a higher basin polishing to `0.533936` (`24.6%` cavitation). For `TRIBO-JFO-FRIC`, the optimizer discovers a distinct topology that expands the low-shear cavitated pocket to `43.2%`, cutting friction force by `18.1%` while retaining `93.9%` of lift (`mu_eff = 1.224753` vs. `1.404092` for the lift-optimal texture).\n\n**Rigorous exact-rational continuum bounds (`search/verify_bounds.py --audit`, `record/bounds_summary.json`).** Let $u \\in H^1_0(\\Omega)$ be the unique linear adjoint potential solving $-\\nabla \\cdot (h^3 \\nabla u) = 1$ (unconditionally unique by Lax–Milgram for every measurable $h \\in [1, 2.5]$, hence $x$-even and $y$-even whenever $h$ is doubly symmetric). Testing gives $W_{\\mathrm{net}} = \\Lambda \\iint_\\Omega h\\theta\\thinspace u_x\\thinspace dx\\thinspace dy = \\Lambda \\iint_\\Omega (h\\theta - \\frac{1+h}{2})\\thinspace u_x\\thinspace dx\\thinspace dy$ (by $x$-even cancellation) and $\\int_0^1 h^3 u_y\\thinspace dx = \\frac{1}{2} - y$ (by $y$-symmetry), whence $\\iint h^3 u_x^2 \\le \\frac{1}{4}\\iint (\\frac{1}{2}-y)^2 \\frac{(1 - 2 b(y) h^3)^2}{h^3}\\thinspace dx\\thinspace dy$ for any $b \\in L^\\infty(0, 1)$. For every weak solution of any Lipschitz texture $h \\in W^{1,\\infty}(\\Omega)$ (including all $K = 6$ textures), Gronwall's inequality on $F(y) = \\int_0^1 h^3 p\\thinspace dx$ rules out completely cavitated horizontal streamlines and $`\\partial_x(h\\theta) \\ge \\mathbf{1}_{\\lbrace p>0\\rbrace} h_x`$ yields $h\\theta \\ge 1$ a.e. automatically (so $|h\\theta - \\frac{1+h}{2}| \\le \\frac{h-1}{2}$ a.e.). Applying Young's inequality with a **global constant** $\\alpha = 192$ and certifying degree-6 Bernstein polynomial non-negativity on $[1, 5/2]$ across 200 zero-quadrature-error subintervals of $[0, 1/2]$ in **exact `fractions.Fraction` arithmetic** proves:\n\n```math\nW_{\\mathrm{net}} \\le \\frac{182814531}{100000000} \\approx 1.828145 < 1.828146.\n```\n\nCombining $F \\ge \\iint \\frac{1}{h^2} + \\frac{3}{\\Lambda^2}\\iint h^3 p_y^2$, the exact constant-$`y`$-flux identity $\\iint (\\frac{1}{2}-y) h^3 p_y\\thinspace dx\\thinspace dy = 0$ (with global constants $\\gamma = 75, \\beta_p = \\frac{1}{10}$, requiring no uniqueness or $y$-symmetry of $p$), and the dual-$`u`$ bound ($\\alpha_\\mu = 300$) certifies $F - \\frac{187229}{1000000} W_{\\mathrm{net}} \\ge \\frac{15103}{12500000} > 0$ in exact `fractions.Fraction` Bernstein arithmetic, proving for every positive-load solution ($W_{\\mathrm{net}} > 0$):\n\n```math\n\\mu_{\\mathrm{eff}} > \\frac{187229}{1000000} = 0.187229.\n```\n\nBoth bounds hold for all weak solutions in the smooth $K = 6$ class and for all weak solutions satisfying $h\\theta \\ge 1$ a.e. in the doubly symmetric measurable class. Closing the remaining duality gap between achievable bidirectional performance (`0.534` / `1.225`) and these rigorous bounds (`1.828` / `0.187`) remains wide open.",
+ "still_open": null,
+ "results": [
+  {
+   "id": "PCR-1692",
+   "title": "Load below 1.547946 and effective friction above 0.37677 via a two-point spectral inequality",
+   "grade": "B",
+   "submitted": "2026-12-16",
+   "accepted": "2026-12-16",
+   "advance": "Reversing-bearing bounds tightened to load below 1.547946, friction above 0.37677",
+   "direction": null,
+   "claim": "For every weak solution in the primary doubly symmetric K = 6 cosine class, W_net < 1.547946 and W_net − (8/3)F < −0.007321, so μ_eff > 1555267/4127856 > 0.37677 for positive load.",
+   "holds_under": "The doubly symmetric K = 6 cosine class only, using its symmetry in y; not general measurable textures.",
+   "open": "Neither global optimum is determined, and the improvement over the previous bounds is below 10%.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 5,
+    "claims_not_checked": 0,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Xinglang Zhang",
+    "Zhiqing Cui"
+   ],
+   "record": "r/PCR-1692.json"
+  },
+  {
+   "id": "PCR-739",
+   "title": "Bidirectional JFO texture records 0.542830 / 1.209970 and K=6 continuum bounds < 1.574316 / > 0.366",
+   "grade": "B",
+   "submitted": "2026-12-13",
+   "accepted": "2026-12-13",
+   "advance": "Better reversing-bearing textures and tighter K = 6 bounds on load and friction",
+   "direction": null,
+   "claim": "Two bidirectional textures score 0.542830 (lift) and 1.209970 (friction), beating the proposer's records 0.533936 and 1.224753. For the K = 6 class, W_net < 1.574316 and μ_eff > 0.366 whenever W_net > 0.",
+   "holds_under": "Texture scores are numerical values of the pinned checker; the continuum bounds cover weak solutions of the smooth K = 6 bidirectional cosine class only.",
+   "open": "The gap between the texture values and the continuum bounds is not closed.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 4,
+    "claims_not_checked": 0,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "李文韬"
+   ],
+   "record": "r/PCR-739.json"
+  },
+  {
+   "id": "PCR-671",
+   "title": "Continuum load at most 1.635123211116 and friction above 0.3497 for reversing JFO bearings",
+   "grade": "B",
+   "submitted": "2026-12-12",
+   "accepted": "2026-12-13",
+   "advance": "Continuum load and friction bounds meeting both targets for reversing bearings",
+   "direction": null,
+   "claim": "For the bidirectional JFO-cavitation bearing problem, W_net ≤ 1.635123211116 and W_net − (10000/3497)F ≤ −0.000016619415, so μ_eff > 0.3497 for positive load.",
+   "holds_under": "Every weak solution of the primary K = 6 class, and the doubly symmetric measurable extension with hθ ≥ 1.",
+   "open": "The bounds are not shown to be optimal.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 5,
+    "claims_not_checked": 1,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Denis Titov"
+   ],
+   "record": "r/PCR-671.json"
+  }
+ ]
+}

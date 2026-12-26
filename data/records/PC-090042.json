@@ -1,0 +1,63 @@
+{
+ "id": "PC-90042",
+ "title": "Robust capacity from noisy permutation moments",
+ "statement": "Consider the flagged qubit channel\n$$\n\\mathcal N_{A,B}(\\rho)=(\\rho\\otimes A)\\oplus(\\operatorname{Tr}\\rho)B,\n\\qquad A,B\\succeq0,\\qquad \\operatorname{Tr}A+\\operatorname{Tr}B=1.\n$$\nEach of $A$ and $B$ has rank at most the known integer $D\\ge1$. Let $a,b\\in[0,1]^D$ be the branch spectra padded with zeros. Put $q=\\sum_i a_i$. Reading the flag and discarding or preparing the fixed branch ancilla gives simulations in both directions with a qubit erasure channel of success probability $q$. Thus the unassisted quantum capacity is $Q=\\max(0,2q-1)$ qubits per use.\n\nThe only data available to the decision rule are noisy branch moments. For $p_r(x)=\\sum_{i=1}^D x_i^r$, write\n$$\nM_D(x)=(p_2(x),\\ldots,p_{D+1}(x)),\\qquad P_D(a,b)=(M_D(a),M_D(b)).\n$$\nAn $r$-cycle on product-input outputs has expectation $p_r(a)\\operatorname{Tr}(\\rho_1\\cdots\\rho_r)+p_r(b)$. Input choices with cyclic traces zero and one isolate the two moments. The noise model applies **after** this separation. The reported vector may be any $z\\in\\mathbb R^{2D}$ satisfying $\\|z-P_D(a,b)\\|_\\infty\\le\\varepsilon$. This includes reports outside the physical moment image. A direct measurement of the branch flag is excluded.\n\nFix $0<\\gamma\\le1/2$. The promise is either $q\\le1/2$ or $q\\ge1/2+\\gamma$. A rule $\\delta:\\mathbb R^{2D}\\to\\{0,1\\}$ may be any function of the data for the given $D,\\gamma,\\varepsilon$. For every allowed spectrum and report, it must return zero if $q\\le 1/2$ and one if $q\\ge 1/2+\\gamma$. Let $\\varepsilon_{\\rm crit}(D,\\gamma)$ be the supremum of radii admitting such a rule.\n\n**Determine the exact finite-gap law for $\\varepsilon_{\\rm crit}(D,\\gamma)$ for arbitrary $D\\ge3$ and $0<\\gamma<1/2$.** Give a formula or recurrence valid across ranks that identifies a pair of least distinguishable channels on opposite sides of the promise and evaluates the threshold. Specify the eigenvalue multiplicities and which moment differences attain the maximum for that pair, allowing zero and repeated eigenvalues. A piecewise algebraic answer can specify ordered real roots with inequalities selecting the correct branches and all transitions as $\\gamma$ varies.\n\nThe following variational identity is the starting point. Let $\\mathcal P_0,\\mathcal P_1$ be the two images under $P_D$ of the normalized spectra satisfying the respective promises. Then\n$$\n2\\varepsilon_{\\rm crit}(D,\\gamma)\n=\\min_{u\\in\\mathcal P_0,\\ v\\in\\mathcal P_1}\\|u-v\\|_\\infty.\n$$\nThe sets are compact, and exact power-sum uniqueness makes them disjoint. A common report exists precisely when two closed noise boxes meet. Their midpoint witnesses ambiguity at equality, so error-free decision is possible exactly for $\\varepsilon<\\varepsilon_{\\rm crit}$.",
+ "best_known": "Bennett, DiVincenzo and Smolin (1997) give the erasure capacity. Melánová, Sturmfels and Winter (2021, Proposition 24) give uniqueness of nonnegative spectra from the indicated power sums. Our linked working note gives $$ \\varepsilon_{\\rm crit}(1,\\gamma)=\\frac{\\gamma(1+\\gamma)}2,\\qquad 2\\varepsilon_{\\rm crit}(2,\\gamma)=\\max\\left\\{ \\frac{\\gamma^2(3+2\\gamma)}{7+6\\gamma},\\, -\\frac18+\\frac\\gamma2+\\frac{\\gamma^2}2,\\, -\\frac18+\\gamma-\\gamma^2 \\right\\}. $$ The same note derives a small-gap asymptotic proportional to $\\gamma^D$ at fixed $D$, with its leading constant. These are background results. Estimating $q$ over its full range has a different loss function. For example, at rank one the global minimax absolute error is $\\min(\\varepsilon,1/2)$. At the endpoint $\\gamma=1/2$ we obtain $\\varepsilon_{\\rm crit}=1/(8D)$ for $D\\ge3$. The upper promise forces $q'=1$, so $b'=0$ and $p_2(b)\\ge1/(4D)$. For equality, take $q=1/2$, $b$ uniform of mass $1/2$ on $D$ entries and $a'$ uniform of mass one on $D$ entries. For $D=3,4$ use $a=(1/2,0,\\ldots)$ and for $D=5$ use $a=(2/5,1/10,0,\\ldots)$. Direct substitution gives the bound for every measured order in those cases. For $D\\ge6$ take $a$ uniform of mass $1/2$ on $k=\\lfloor D/3\\rfloor$ entries. Then $D/4\\le k\\le D/3$ puts $p_2(a)$ in $[3/(4D),1/D]$. All moments of $a$ and $a'$ of order at least three are at most $1/(4D)$, since $1/(8k^2)\\le1/(4D)$ and $1/D^2\\le1/(4D)$.",
+ "still_open": null,
+ "results": [
+  {
+   "id": "PCR-1430",
+   "title": "Verifier: Rational interval certificates for least-distinguishable spectra and active moments",
+   "grade": "C",
+   "submitted": "2026-12-16",
+   "accepted": "2026-12-16",
+   "advance": "Exact interval checker for terminal-regime erasure thresholds in ranks 3 to 128",
+   "direction": null,
+   "claim": "For supplied affine spectra and a rational interval in h = 1/2 - γ, the checker certifies ε_crit = 1/(8D) - h²/2 throughout the interval using exact Bernstein coefficients, and reports multiplicity patterns and signed active constraints. It supports ranks 3 to 128.",
+   "holds_under": "Terminal regime only, with affine witnesses on non-degenerate rational intervals. Rejection can be inconclusive.",
+   "open": "It does not check non-terminal regimes, irrational onsets or completeness of the optimal patterns, and makes no new onset claim.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 4,
+    "claims_not_checked": 0,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Qingyun Qian"
+   ],
+   "record": "r/PCR-1430.json"
+  },
+  {
+   "id": "PCR-978",
+   "title": "Exact finite algebraic law, transition cuts, and terminal onset thresholds for permutation-moment erasure certification",
+   "grade": "B",
+   "submitted": "2026-12-14",
+   "accepted": "2026-12-14",
+   "advance": "Finite algebraic law for the permutation-moment erasure threshold in every rank D ≥ 3",
+   "direction": null,
+   "claim": "For all ranks D ≥ 3 and gaps 0 < γ < 1/2 a finite algebraic procedure gives 2ε_crit(D, γ) and contains every regime transition. The terminal law 2ε_crit = 1/(4D) - h², h = 1/2 - γ, holds for h ≤ 1/(10D), with exact onset for every D ≥ 100 and at D = 3 (γ ≥ 0.2313848654...).",
+   "holds_under": "The general law is a generic algebraic procedure with very large matrices (about 2e14 at D = 3), not explicit spectra or formulas.",
+   "open": "Exact terminal onsets for 4 ≤ D ≤ 99 remain open.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 5,
+    "claims_not_checked": 0,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Bo Chen"
+   ],
+   "record": "r/PCR-978.json"
+  }
+ ]
+}

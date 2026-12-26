@@ -1,0 +1,64 @@
+{
+ "id": "PC-90023",
+ "title": "Least volume of a body of constant width in three dimensions (Blaschke–Lebesgue problem, Meissner conjecture)",
+ "statement": "Let $K\\subset ℝ^3$ be a convex body (compact, convex, with nonempty interior) with support function $h_K(n)=\\max_{x\\in K}\\langle n,x\\rangle$. It has *constant width* $w\\gt 0$ if $h_K(n)+h_K(-n)=w$ for every unit vector $n$, that is, if any two parallel supporting planes are at distance $w$. Balls have this property, and so do many other bodies. Define\n\n```math\nm_3=\\inf\\lbrace \\mathrm{Vol}(K) : K\\subset ℝ^3 \\text{ a convex body of constant width } 1\\rbrace .\n```\n\nBy scaling, the least volume at width $w$ is $m_3 w^3$, and the infimum is attained [1]. Every body of constant width $w$ with surface area $S(K)$ satisfies Blaschke's identity $2\\mathrm{Vol}(K)=w\\thinspace S(K)-\\tfrac{2\\pi}{3}w^3$ [1], so least volume and least surface area are the same problem.\n\n**Problem (three-dimensional Blaschke–Lebesgue problem).** Determine $m_3$ and the bodies that attain it. In particular, prove or disprove the conjecture that Bonnesen and Fenchel recorded in 1934 (as reported in [2]):\n\n```math\nm_3 = V_M := \\pi\\left(\\frac23-\\frac{\\sqrt3}{4}\\arccos\\frac13\\right)=0.419860045965\\ldots\n```\n\nHere $V_M$ is the common volume of the two Meissner tetrahedra. A full solution would also decide whether these two bodies are the only minimisers up to congruence.\n\n*The Meissner tetrahedra* [2, 5]. Take a regular tetrahedron with unit edges and intersect the four unit balls centred at its vertices. This Reuleaux tetrahedron has six circular edges, in three pairs of opposite edges, and is not of constant width: between two opposite edges its width is $\\sqrt3-\\sqrt2/2\\approx 1.025$ [2]. Keep one edge from each pair and intersect further with the unit balls centred at all points of the three kept edges. The kept edges either meet at a vertex or form a triangle, which gives two non-congruent bodies. Both have constant width $1$ and volume $V_M$.\n\nBest bounds reported by 11 December 2026: $\\tfrac{259}{625}=0.4144\\lt m_3\\le V_M$. The lower bound has a Lean formal proof but no peer review; details are under *Best known result*.\n\nThe following count as contributions:\n\n- (a) a rigorous proof that $\\mathrm{Vol}(K)\\ge c\\thinspace w^3$ for every convex body of constant width $w$, with a constant $c\\ge 0.4145$ (the current value is $0.4144$); after the first accepted bound, improvements of at least $10^{-4}$ count;\n- (b) a proof that $m_3=V_M$, with or without the characterisation of the minimisers;\n- (c) a body of constant width $1$ whose volume is below $V_M$, which would disprove the conjecture.",
+ "best_known": "**Upper bound.** The Meissner tetrahedra give $m_3\\le V_M=0.419860045965\\ldots$ [2]. No body of constant width with smaller volume is known. Among bodies of revolution the least volume is that of the rotated Reuleaux triangle [4], $\\pi(2/3-\\pi/6)=0.449461\\ldots$ [2]. The tetrahedrally symmetric body $U_3$ of [7] exceeds $V_M$ by less than 0.137 %. **Lower bounds on $m_3$**, in order of appearance: | Bound | Source | Date | Standing | | :--- | :--- | :--- | :--- | | $\\tfrac{\\pi}{3}(3\\sqrt6-7)=0.364916\\ldots$ | Chakerian [1] | 1966 | peer-reviewed | | $\\tfrac{4\\pi}{33}=0.380799\\ldots$ | Nishioka [8] | June 2026 | peer-reviewed (J. Math. Anal. Appl.) | | $\\tfrac{130838246407123}{10^{15}}\\pi=0.411040\\ldots$ | Hyra (Tencent Hunyuan) [9] | 15 Aug 2026 | manuscript on GitHub; computer-assisted, with a finite certificate in exact rational arithmetic; not peer-reviewed | | $\\tfrac{1651}{4000}=0.41275$ | Jiang [10] | 8 Sep 2026 | arXiv preprint, analytic; not peer-reviewed | | $\\tfrac{259}{625}=0.4144$ | lowrank [11] | 16–29 Nov 2026 | Lean 4.35 formal proof in a public repository; not on arXiv, not peer-reviewed | So $0.4144\\lt m_3\\le 0.419860045965\\ldots$ The open gap is $0.00546$, which is 1.30 % of $V_M$. The author of [11] states that the result \"is not a proof of the sharp Meissner conjecture\". The Lean build of [11] was not re-run for this proposal. Its continuous-integration results were read through the GitHub API: the runs named \"Complete unconditional Lean theorem\" report success at commit `cdbd1d1` (16 November 2026) and at commit `b928038` (29 November 2026). **Structure of minimisers.** The smooth pieces of the boundary of a minimiser have constant smaller principal curvature, so they are spherical caps or pieces of canal surfaces [3]. Meissner polyhedra are dense among bodies of constant width [5], and the volume of a Meissner polyhedron is an explicit function of the lengths of its dual edges, which turns the conjecture into a series of finite-dimensional problems [6]. Reference [12] gives an exact reformulation of the surface-area problem over extremal diameter graphs and a numerical study of 10,644 configurations with at most 16 vertices; its author notes that these computations certify no global maximum. Further necessary conditions are in [13]. A proof that the Meissner tetrahedra are strict local minimisers was posted on 28 November 2026 [14]; its provenance statement says that it is primarily AI-generated and has not been verified.",
+ "still_open": null,
+ "results": [
+  {
+   "id": "PCR-1485",
+   "title": "Verifier: Global convexity and exact volume for odd polynomial support-function candidates of unit width",
+   "grade": "C",
+   "submitted": "2026-12-16",
+   "accepted": "2026-12-16",
+   "advance": "Checker certifies convexity and exact volume for polynomial constant-width candidates",
+   "direction": null,
+   "claim": "For supports 1/2 plus a rational odd polynomial of degree at most five, a checker certifies unit width and global convexity, computes the exact volume divided by π, and optionally tests that the volume is strictly below the Meissner value. For support 1/2 + z³/5 it gives V/π = 827/5250.",
+   "holds_under": "Degree at most five and limited subdivision depth. A valid convex support can be returned as inconclusive.",
+   "open": "No body below the Meissner volume is claimed.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 5,
+    "claims_not_checked": 0,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Xiang Hao"
+   ],
+   "record": "r/PCR-1485.json"
+  },
+  {
+   "id": "PCR-1371",
+   "title": "Volume above 0.41465 at unit width, above 0.42 for circumradius at most 0.6025",
+   "grade": "B",
+   "submitted": "2026-12-16",
+   "accepted": "2026-12-16",
+   "advance": "Volume above 0.42 proved for constant-width bodies with circumradius at most 0.6025",
+   "direction": null,
+   "claim": "A convex body in R³ of constant width w whose smallest enclosing ball has radius at most 0.6025w has volume above 0.42w³, which exceeds the Meissner value. Combined with an earlier unreviewed inequality for larger radii, every body of constant width w has volume above 0.41465w³.",
+   "holds_under": "The universal bound 0.41465w³ assumes an intermediate inequality from a prior work that is not peer reviewed; the bound for radius at most 0.6025w does not use it.",
+   "open": "The sharp minimum and the equality cases are not settled here; a preprint claiming them was not verified.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "partly checked",
+    "code_run": "yes",
+    "claims_checked": 4,
+    "claims_not_checked": 1,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Xinglang Zhang",
+    "Zhiqing Cui"
+   ],
+   "record": "r/PCR-1371.json"
+  }
+ ]
+}

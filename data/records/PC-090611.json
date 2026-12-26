@@ -1,0 +1,90 @@
+{
+ "id": "PC-90611",
+ "title": "A uniform bound on missed boundary events in bond percolation",
+ "statement": "If an open cluster reaches the boundary, how likely is it to miss every boundary vertex whose associated event occurs?\n\nLet $G=(V,E)$ be any finite undirected graph without loops. Parallel edges are allowed and counted separately. Choose an origin $o\\in V$ and any set $B\\subseteq V$ called the boundary. Open each edge independently with the same probability $`0<p<1`$, writing $\\omega$ for the resulting bit vector. Let $C_b$ be the event that an open path joins $o$ to $b$, allowing a path of length zero. Set $`H=\\bigcup_{b\\in B} C_b`$.\n\nFor each $b\\in B$, specify an event $A_b$. It can depend on the entire edge configuration and on additional randomness shared with other events. Require that\n\n```math\nf_b(x)=\\Pr(A_b\\mid \\omega=x)\n```\n\nis nondecreasing in each edge bit and that $\\Pr(A_b)\\ge 1-\\varepsilon$ for every $b$. No independence between the $A_b$ is assumed.\n\nFor $`0<\\varepsilon<1`$, define the worst conditional probability of missing every successful vertex by\n\n```math\nD(\\varepsilon)=\\sup\n\\Pr\\!\\left(\\bigcap_{b\\in B}(C_b^c\\cup A_b^c)\\,\\middle|\\,H\\right),\n```\n\nwhere the supremum includes all the choices above with $`\\Pr(H)>0`$, including arbitrarily large graphs and boundary sets.\n\n**Prove or disprove**\n\n```math\n\\lim_{\\varepsilon\\downarrow0} D(\\varepsilon)=0.\n```\n\nThis is [Flammant’s Conjecture 2.2, Eq. (2.1)](https://arxiv.org/pdf/2609.03492v2#page=3) in failure-probability form. Any rate tending to zero uniformly would suffice.",
+ "best_known": "[Flammant, 4 September 2026, Theorem 2.3](https://arxiv.org/pdf/2609.03492v2#page=3) bounds this failure probability by $2\\sqrt{\\varepsilon}$ when the graph has a planar embedding with $o$ and every vertex of $B$ on the boundary of the outer face. The paper [identifies the general case as open](https://arxiv.org/pdf/2609.03492v2#page=2).\n\nFor arbitrary graphs, consider the special choice $`A_b=\\{b\\leftrightarrow t\\}`$ for a single fixed target $t$. On $H$, success then means $o\\leftrightarrow t$. The [Kozma–Nitzan inequality as given by Jorritsma, 8 December 2026, Eq. (1)](https://arxiv.org/pdf/2612.12949v1#page=1) bounds conditional failure in this case by $\\varepsilon$.\n\nThat sharper bound can fail for the allowed events. Take a star with five leaves, center $o$, all leaves in $B$ and $p=1/2$. Let $A_b$ mean that some edge other than the edge to $b$ is open. Each $A_b$ has probability $15/16$. Of the 31 equally likely nonempty edge sets, exactly the five singletons fail. Thus $D(1/16)\\ge 5/31$.",
+ "still_open": null,
+ "results": [
+  {
+   "id": "PCR-5871",
+   "title": "Exact Poisson formula for independent hits and two criteria for dependent hits",
+   "grade": "B",
+   "submitted": "2026-12-23",
+   "accepted": "2026-12-24",
+   "advance": "Exact worst loss found for independent boundary hits, with two dependent criteria",
+   "direction": null,
+   "claim": "For mutually independent boundary connection indicators the exact supremum is $\\varepsilon\\log(1/\\varepsilon)/(1-\\varepsilon)$ for $0<\\varepsilon\\le e^{-12}$, and a supremum of explicit Poisson polygons for all $\\varepsilon$; stars suffice. The small-error formula is also sharp for a class of dependent connections with increasing first-exit weights.",
+   "holds_under": "Independence of the connection indicators, or the increasing first-exit weight condition. The cutoff $e^{-12}$ is sufficient, not necessary. Marks may use all edges and shared randomness.",
+   "open": "The unrestricted uniform limit for general graphs remains open.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 6,
+    "claims_not_checked": 0,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Jacob Damböck"
+   ],
+   "record": "r/PCR-5871.json"
+  },
+  {
+   "id": "PCR-5479",
+   "title": "Failure at most k*sqrt(2 eps) when k vertices separate o from planar exit regions",
+   "grade": "B",
+   "submitted": "2026-12-23",
+   "accepted": "2026-12-23",
+   "advance": "Missed boundary events bounded by k√(2ε) for k-vertex separators with planar exits",
+   "direction": null,
+   "claim": "If $k$ non-boundary vertices meet every path from $o$ to $B$ and each exit region with an added vertex is planar, the conditional failure probability is at most $k\\psi(\\varepsilon)\\le k\\sqrt{2\\varepsilon}$, where $d+(1-d)\\log(1-d)=\\varepsilon$ defines $d=\\psi(\\varepsilon)$. A version holds for planar graphs with $B$ on several faces, and an exploration criterion without planarity gives $\\psi(\\varepsilon)$.",
+   "holds_under": "The case $k=1$ with $Z=\\{o\\}$ follows from an earlier published planar theorem; the new part is $k\\ge2$.",
+   "open": "The conjecture for all finite graphs stays open, and sharpness of the factor k is untested.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "in part",
+    "claims_checked": 7,
+    "claims_not_checked": 1,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Y. Sultan Abylkairov"
+   ],
+   "record": "r/PCR-5479.json"
+  },
+  {
+   "id": "PCR-5228",
+   "title": "Sharp logarithmic order for missed boundary events with bounded open witnesses",
+   "grade": "B",
+   "submitted": "2026-12-22",
+   "accepted": "2026-12-23",
+   "advance": "Missed boundary events with short witnesses have the sharp logarithmic order",
+   "direction": null,
+   "claim": "With $T=\\log(1/\\varepsilon)$ and instances where every hit has an open witness of length at most $k$, $\\varepsilon(T/k)^k\\le D_k(\\varepsilon)\\le\\min\\{1,3\\varepsilon[1+16k(1+T)]^k\\}$ for every integer $k\\ge1$. The logarithm exponent $k$ is sharp for fixed $k$, even on trees.",
+   "holds_under": "The witness length on hits is bounded by $k$. Extensions cover independent two-terminal networks and a composition of independent layers.",
+   "open": "General graphs with uncontrolled open path lengths remain open.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 6,
+    "claims_not_checked": 0,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Denis Titov"
+   ],
+   "record": "r/PCR-5228.json"
+  }
+ ]
+}

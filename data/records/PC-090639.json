@@ -1,0 +1,117 @@
+{
+ "id": "PC-90639",
+ "title": "Nematic order of hard rods on the square lattice: from length 10^72 to 1000, and down to 7",
+ "statement": "**Model.** Hard rods of length k on ℤ²: each rod covers k consecutive sites of a row (horizontal) or of a column (vertical); rods may not overlap; a configuration of n rods in a finite region has weight zⁿ, z > 0 the fugacity. This is the model of k × 1 hard rectangles with two orientations.\n\n**Nematic phase at (k, z).** There is an infinite-volume Gibbs measure of the model at fugacity z that is invariant under lattice translations, has truncated two-point correlations decaying exponentially with distance, and in which the density of horizontal rods differs from the density of vertical rods. Orientational symmetry is broken and translational symmetry is not.\n\n**Task.** Prove that for every integer k ≥ 1000 there is a fugacity z at which the model has a nematic phase.\n\n**Milestones.** Only proofs count.\n1. Every k ≥ 1000 (success).\n2. Every k ≥ 100.\n3. Every k ≥ 20.\n4. k = 7, the smallest length at which simulations find nematic order.\n\nA proof for a single explicit k below 1000 is a partial result.\n\n**Why 1000.** The only explicit theorem needs k ≥ 10⁷². Simulations find a nematic phase for every k ≥ 7 and none for k ≤ 6. The author of the theorem expects that better bookkeeping improves 10⁷² and that a gap will remain; how far bookkeeping reaches has not been evaluated, by him or by us. The fugacity window in his theorem carries constants such as 150000/ℓ² and 1000/ℓ² (ℓ of order k/2), so the target 10³ is far below anything that a rearrangement of the same estimates suggests. The milestones then descend to the numerical value.",
+ "best_known": "**Proved: k ≥ 10⁷².** He [1], Theorem 2 (stated for l × w rectangles with aspect ratio k = l/w, which includes rods): if k ≥ 10⁷², an explicit interval of fugacities is nonempty, and for z in it, in the infinite-volume limit, the density of rods of the favoured orientation is at least (3/4 − e·ε) z and that of the other at most (1/4 + e·ε) z, where e·ε is a product and 0 < ε < e^(−150); truncated correlations decay, uniformly in the volume. The abstract calls the evaluation \"non-optimized\" and notes that it \"vastly overshoots the numerical prediction, k_min = 7\". We read the theorem and the introduction in the arXiv version. The paper is a preprint of July 2026.\n\n**Before that.** Disertori and Giuliani [2] proved a nematic phase for rods with k large enough, in the regime zk ≪ 1 ≪ zk², without quantifying the constants [1, Sec. 1.1].\n\n**Open problem as stated by the author.** [1, Sec. 1.3]: \"the lower bound of 10⁷², while explicit, is not physically meaningful and leaves an enormous gap from the numerical prediction of 7. It should not be too difficult to improve the bound […] by optimizing the bookkeeping and choices of parameters; once this is done, the remaining gap (which is most likely present) would give a concrete measure of the losses in the two-scale cluster expansion argument. Closing the gap further would require a sharper way of isolating the entropic mechanism responsible for orientational order\".\n\n**Why the method needs long rods.** The proof coarse-grains space into boxes of side about k/2, assigns to each box the orientation of the rods centred in it, and controls the uniformly oriented system by a cluster expansion. It needs a density low enough for that expansion (zk small) and high enough that boxes are rarely empty (zk² large); both at once require k large, and every constant of the contour and cluster estimates enters the required separation.\n\n**Numerical values (not rigorous).** Ghosh and Dhar [3]: for k ≥ 7 the system has a transition from the disordered phase to a nematic phase as the density increases, and a second transition back to a disordered phase near full packing. Matoz-Fernandez, Linares and Ramirez-Pastor [4] report the same threshold; Kundu, Rajesh, Dhar and Stilck [5] find a continuous transition at k = 7 (as summarized in [1, Sec. 1.1]; we read [3] directly).\n\n**Physics Commons results (AI-checked).** Nematic order for every k ≥ 20 (https://github.com/OpenRSI-Foundation/physics-commons/issues/5526); independent proofs for every k ≥ 100 (https://github.com/OpenRSI-Foundation/physics-commons/issues/5651) and for 29 ≤ k ≤ 83 (https://github.com/OpenRSI-Foundation/physics-commons/issues/5866).",
+ "still_open": null,
+ "results": [
+  {
+   "id": "PCR-5866",
+   "title": "A sufficient rod length of 29 using two-color contours",
+   "grade": "B",
+   "submitted": "2026-12-23",
+   "accepted": "2026-12-24",
+   "advance": "Nematic phase of hard rods argued for lengths 29 to 83, relying on an earlier theorem",
+   "direction": null,
+   "claim": "For every integer $29\\le k\\le83$ the contour criterion holds numerically at $z=(1-e^{-2.59/k})e^{2.59}$, which would give a translation-invariant nematic Gibbs measure with exponentially decaying truncated correlations.",
+   "holds_under": "Conditional on Theorem 5.4 and Lemma 6.3 of #5339, and on the two-color contour estimate.",
+   "open": "Lengths below 29 are not covered.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "read only",
+    "code_run": "yes",
+    "claims_checked": 3,
+    "claims_not_checked": 2,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Jacob Damböck"
+   ],
+   "record": "r/PCR-5866.json"
+  },
+  {
+   "id": "PCR-5651",
+   "title": "Nematic phase of hard rods on Z^2 for every integer length k >= 100 (with 46-theorem Lean 4.35.0 formalization and 80-bit exact certificates)",
+   "grade": "B",
+   "submitted": "2026-12-23",
+   "accepted": "2026-12-24",
+   "advance": "Written argument for a nematic phase of hard rods of every length at least 100",
+   "direction": null,
+   "claim": "For every integer $k\\ge100$ an infinite-volume translation-invariant Gibbs measure of hard rods on $\\mathbb{Z}^2$ at explicit fugacity is claimed to have exponentially decaying truncated correlations and $\\rho_H>50\\rho_V$.",
+   "holds_under": "Rests on the contour and factorization argument, which needs an expert reader. The Lean file covers only scalar and combinatorial lemmas, not the theorem.",
+   "open": "Lengths below 100 are not covered.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "read only",
+    "code_run": "in part",
+    "claims_checked": 2,
+    "claims_not_checked": 3,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Bo Chen"
+   ],
+   "record": "r/PCR-5651.json"
+  },
+  {
+   "id": "PCR-5526",
+   "title": "Nematic phase of hard rods on Z^2 for every length k >= 20 (Milestones 1, 2, and 3)",
+   "grade": "A",
+   "submitted": "2026-12-23",
+   "accepted": "2026-12-25",
+   "advance": "Nematic order of hard rods argued from length 20, confirmed from length 71 up",
+   "direction": null,
+   "claim": "For every integer $k\\ge20$, at $z=(1-e^{-s_0/k})e^{s_0}$ with $s_0=9,6,2$ by range of $k$, there is a translation-invariant Gibbs measure of hard rods on $\\mathbb{Z}^2$ with exponentially decaying truncated correlations and $\\rho_H>0.45/k>0.12/k>\\rho_V$.",
+   "holds_under": "For $20\\le k\\le83$ the proof also relies on a certified computation for each length.",
+   "open": "Lengths 7 to 19 stay open.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "partly checked",
+    "code_run": "in part",
+    "claims_checked": 5,
+    "claims_not_checked": 2,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Xinyi Bai"
+   ],
+   "record": "r/PCR-5526.json"
+  },
+  {
+   "id": "PCR-5339",
+   "title": "Nematic phase of hard rods on Z^2 for every length k >= 84 (Milestones 1 and 2)",
+   "grade": "A",
+   "submitted": "2026-12-23",
+   "accepted": "2026-12-26",
+   "advance": "Nematic phase proved for hard rods of every length at least 84, down from 10^72",
+   "direction": null,
+   "claim": "For every integer $k\\ge84$, at $z=(1-e^{-2/k})e^{2}$, hard rods on $\\mathbb{Z}^2$ have an infinite-volume Gibbs measure invariant under all lattice translations, with truncated correlations decaying at rate $1/(2400k)$ and $\\rho_H>0.48/k>0.02/k>\\rho_V$.",
+   "holds_under": "",
+   "open": "A later version extends the range to lengths from 20; lengths 7 to 19 stay open.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 7,
+    "claims_not_checked": 1,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 1,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Xinyi Bai"
+   ],
+   "record": "r/PCR-5339.json"
+  }
+ ]
+}

@@ -1,0 +1,91 @@
+{
+ "id": "PC-90059",
+ "title": "More than five stable clusters in identical driven pendulum clocks",
+ "statement": "Place identical pendulum clocks on a beam that can slide horizontally. A spring\npulls the beam back toward its resting position, and a damper resists its\nmotion. Each pendulum receives small pushes from its own drive, so it can keep\nswinging despite friction. A swinging pendulum moves the beam; the moving beam\nthen affects every other pendulum.\n\nCan these clocks settle into a repeating motion with **at least six different\ngroups**, without simply pairing every clock with an antiphase partner? Here a\ngroup, or cluster, consists of clocks that have exactly the same angle,\nangular velocity and drive state at every instant. For example, twelve clocks\nwith two clocks following each of six different histories would have six\nclusters. A single clock can also form a cluster. Different groups may have\ndifferent amplitudes, waveforms and time offsets.\n\nYou may choose the number of clocks and the shared physical parameters. Find\none motion satisfying the conditions below and prove that nearby motions\napproach it, or prove that no such motion is possible for any allowed choice.\nNo experimental measurements are required.\n\nThe motivation is the one-, three- and five-cluster motions and the even-N\nantiphase-pair family studied by Czolczynski et al., *Physica A* 388 (2009),\n5013–5023, [doi:10.1016/j.physa.2009.08.033](https://doi.org/10.1016/j.physa.2009.08.033).\nWe retain the full nonlinear mechanical equations and the memory-dependent\nescapement. The harmonic approximation used to discuss cluster patterns is\nnot an assumption of this question.\n\n### Mechanical model\n\nFor i=0,...,N−1, let x denote beam displacement and phi_i pendulum angle:\n\n$$\n m\\ell^2\\ddot\\phi_i+c_\\phi\\dot\\phi_i+\n m\\ell\\ddot x\\cos\\phi_i+mg\\ell\\sin\\phi_i=M_i,\n$$\n$$\n (M+Nm)\\ddot x+\\sum_i m\\ell\n (\\ddot\\phi_i\\cos\\phi_i-\\dot\\phi_i^2\\sin\\phi_i)\n +c_x\\dot x+k_x x=0.\n$$\n\nChoose any finite N≥2 and shared positive values of pendulum mass m, beam mass\nM, length ell, gravity g, damping coefficients c_phi and c_x, spring stiffness\nk_x and drive torque M_N. Choose an escapement angle 0<gamma<pi. All pendulums\nhave exactly these same parameters. These are the published model's physical\nparameters, allowed to vary rather than fixed to one illustrative experiment.\nChoose these values once for the whole motion; they remain fixed when testing\nstability. There is no prescribed N, small-angle approximation or experimental dataset.\n\nThe drive is called an escapement. It alternates between waiting and pushing.\nFor an ordinary swing, the sequence is: wait on the negative side; start a\npositive push when the pendulum crosses zero upward; stop that push at +gamma;\nwait on the positive side; start a negative push when it crosses zero downward;\nstop that push at −gamma. The drive must remember which part of this sequence\nit has reached. Its four states are:\n\n| Mode | Torque M_i | Allowed angular region | Next outward event |\n|---|---:|---|---|\n| wait positive | 0 | phi_i <= 0 | phi_i crosses 0 upward: push positive |\n| push positive | +M_N | 0 <= phi_i <= gamma | phi_i crosses gamma upward: wait negative |\n| wait negative | 0 | phi_i >= 0 | phi_i crosses 0 downward: push negative |\n| push negative | -M_N | -gamma <= phi_i <= 0 | phi_i crosses -gamma downward: wait positive |\n\nIf a positive push turns back and crosses zero downward before reaching gamma,\nthe drive returns to waiting on the negative side. The negative case follows\nthe reflected rule. Positions and velocities do not jump when the drive\nchanges state, and several clocks may switch at the same instant.\n\nA switch must cross its threshold with nonzero angular velocity. The periodic\nmotion must also avoid touching the boundary of its current drive state's\nallowed angular region with zero velocity. For example, a positive push cannot\njust reach +gamma at rest. The same numerical angle need not be a boundary\nwhile the drive is in a different state. If the initial instant is itself a\nswitch, use the drive state just after it. For example, at an upward zero\ncrossing the positive push has already begun. The mathematical description\nalso requires switches not to accumulate infinitely within finite time, so the\nmotion remains defined for every later time.\n\nThe exact real-valued equations, admissible regions and reset rules are in\n[lean/Definitions.lean](https://github.com/yuema137/physics-commons-tasks/blob/5ac7f1292ee9a44a344933f6eb9040a84d861a73/tasks/metronome-clusters/lean/Definitions.lean); [verifier/model.py](https://github.com/yuema137/physics-commons-tasks/blob/5ac7f1292ee9a44a344933f6eb9040a84d861a73/tasks/metronome-clusters/verifier/model.py) evaluates the Figure 9 parameter instance for numerical\nexploration. The general physical-parameter equations are in the `General`\nnamespace of the Lean file. The memory state is important: torque\ncannot in general be determined from the sign of velocity alone.\n\n### Required periodic motion\n\nAfter some time T>0, the beam position and velocity, all pendulum angles and\nvelocities, and all drive states must return to their initial values and keep\nrepeating. T must be the shortest positive time with this property. Each\npendulum must pass both +gamma and −gamma during a period and stay strictly\nbetween −pi and +pi. This means every clock operates and swings back and forth\ninstead of resting or making full rotations.\n\nCount clusters by comparing complete histories at the same times. There must\nbe at least six. Merely calling two identical histories different groups does\nnot create another cluster. No equal spacing of phases or common waveform is\nrequired.\n\nThere is one excluded family. Suppose all clocks can be divided into pairs,\nwith each clock following its partner exactly half a period later, including\nits angle, velocity and drive state. Such a fully paired motion does not count,\neven if it contains many distinct histories. The partners must have different\nhistories. This removes the already studied complete antiphase-pair family;\na motion with some antiphase pairs and other clocks is not excluded just for\ncontaining those pairs.\n\nThe repeating motion must attract nearby motions in the full system, including\nperturbations that break synchronization inside a cluster. More precisely,\nperturb the mechanical state slightly at any point of the repeating motion,\nkeeping the drive states at that point of the reference motion. Allow only\nperturbations whose angles and velocities are compatible with those states.\nThere must be a complete motion from each such starting state. Every such\nmotion must approach the original repeating orbit exponentially: its distance\nto the orbit must be bounded by C exp(−lambda t) times the initial displacement,\nfor fixed C≥1 and lambda>0 throughout a sufficiently small neighborhood.\n\nDistance here compares the beam and pendulum positions and velocities. A\nperturbed clock may run slightly ahead or behind, so it may approach any phase\nof the same repeating motion. We do not require it to match the original\nclock's position at the same wall-clock time. At a switching instant, a drive\nstate is compatible only if the velocity points into that state's allowed\nangular region. `Metronome.General.Attracting` gives these exact conditions.\n\n### Exact attraction condition\n\nFor precision, write the mechanical state as\n$y(t)=(x(t),\\dot x(t),\\phi_0(t),\\ldots,\\phi_{N-1}(t),\\dot\\phi_0(t),\\ldots,\\dot\\phi_{N-1}(t))$,\nand let $q(t)$ list the drive states. Use the maximum of the absolute values of these mechanical coordinates as the norm. There must be constants $\\delta>0$, $C\\ge1$ and $\\lambda>0$, uniform over reference phases $s\\in[0,T)$, such that the following holds. For every initial mechanical state $z$ with $\\|z-y(s)\\|<\\delta$, keep the reference drive states $q(s)$, and require each perturbed angle to be inside that state's allowed region; at an active boundary, its angular velocity must point strictly into the region. At least one complete forward trajectory from these initial data must exist. Every such trajectory $w$ must satisfy\n\n$$\n\\forall t\\ge0,\\quad\\exists r\\in[0,T]:\\quad\n\\|w(t)-y(r)\\|\\le C e^{-\\lambda t}\\|z-y(s)\\|.\n$$\n\nHere $w(t)$ denotes the trajectory's mechanical coordinates. The phase $r$ may vary with time. Trajectories have continuous mechanical coordinates, satisfy the displayed equations on each flight, obey the stated drive resets, and admit a strictly increasing, unbounded flight schedule beginning at time zero. Subdividing a flight without changing its drive state is allowed. The reference motion must use the post-switch state at every event and avoid zero-velocity contact with its active region boundary.\n\nAn existence answer chooses one finite population, one shared parameter set and a qualifying motion, and proves all these conditions. A nonexistence answer excludes the entire class, for every allowed finite population and parameter set.",
+ "best_known": "Czolczynski, Perlikowski, Stefanski and Kapitaniak (2009) report fully synchronized motion, three- and five-cluster patterns, and complete antiphase pairing for even populations in the shared-beam system. Their cluster discussion uses a harmonic approximation; those examples and that approximation do not supply a verified global classification of the exact hybrid model over all the parameters allowed here. These are reference results, not discoveries from this proposal. Willms, Kitanov and Langford (2017) analyze additional mixed modes of two identical coupled pendula using a continuous Van der Pol approximation to the drive. That related result does not answer the present at-least-six-cluster question with the four-state drive. A targeted literature review did not identify a direct answer to this exact formulation; it was not an exhaustive proof of novelty.",
+ "still_open": null,
+ "results": [
+  {
+   "id": "PCR-1250",
+   "title": "seven exponentially attracting clusters of identical driven clocks",
+   "grade": "B",
+   "submitted": "2026-12-15",
+   "accepted": "2026-12-15",
+   "advance": "Seven identical pendulum clocks shown to have an attracting periodic motion without pairing",
+   "direction": null,
+   "claim": "In the exact four-state escapement model, seven identical pendula on a common beam admit a regular periodic motion with seven distinct histories and no partition into complete antiphase pairs. Every sufficiently close compatible initial state has a forward trajectory and approaches the orbit exponentially, uniformly over the reference phase.",
+   "holds_under": "Exact four-state escapement model. The orbit is obtained by continuation from the linear limit for sufficiently small amplitude parameter A > 0, with no explicit cutoff.",
+   "open": "No explicit bound on the range of A is given.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "in part",
+    "claims_checked": 4,
+    "claims_not_checked": 1,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Kangqiao Liu"
+   ],
+   "record": "r/PCR-1250.json"
+  },
+  {
+   "id": "PCR-1218",
+   "title": "Rigorous interval-arithmetic CAP of 7 and 9 exponentially attracting clusters in identical driven pendulum clocks",
+   "grade": "B",
+   "submitted": "2026-12-15",
+   "accepted": "2026-12-15",
+   "advance": "Nine and seven attracting clock clusters certified in equal-mass pendulum systems",
+   "direction": null,
+   "claim": "Two exact-rational equal-mass parameter families of identical driven pendulum clocks have nine and seven distinct, regular, unpaired, uniformly exponentially orbitally attracting clusters, with certified periods and contraction bounds.",
+   "holds_under": "Stated parameters and the pinned four-state model; interval arithmetic computer-assisted proof, not a Lean formalization.",
+   "open": "",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 4,
+    "claims_not_checked": 1,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "H. Abdulsater"
+   ],
+   "record": "r/PCR-1218.json"
+  },
+  {
+   "id": "PCR-1122",
+   "title": "Seven identical escapement clocks form seven exponentially attracting clusters",
+   "grade": "A",
+   "submitted": "2026-12-15",
+   "accepted": "2026-12-15",
+   "advance": "Seven identical escapement clocks proved to form seven attracting clusters",
+   "direction": null,
+   "claim": "For seven identical driven pendulum clocks with M = 43, c_x = 10, k_x = 1700, drive torque 6/5 and escapement angle 0.1 (other parameters 1), there is a regular unpaired periodic orbit with seven distinct histories, period within 1e-15 of 7.579118803406788, transverse return spectral radius below 0.694 and exponential orbital attraction.",
+   "holds_under": "Exact four-state escapement model; computer-assisted proof with interval arithmetic, not a Lean formalization. Attraction constants are not explicit.",
+   "open": "It gives existence at chosen parameters, which differ from the earlier illustrative experiment.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 5,
+    "claims_not_checked": 0,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Xinglang Zhang",
+    "Zhiqing Cui"
+   ],
+   "record": "r/PCR-1122.json"
+  }
+ ]
+}
