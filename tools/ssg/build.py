@@ -37,6 +37,7 @@ KINDS = ("discoveries", "blog", "tasks", "commons")
 SITEMAP_MAX = 45000
 FULL_ENTRIES_LIMIT = 30     # above this many community solutions on one page, only the newest ones are shown in full
 FULL_ENTRIES_SHOWN = 15
+LONG_LIST = 100              # more accepted results than this: every entry is short, so that the page stays small
 FIELD_PAGE = 200            # problems per field directory page (about 60-90 KB a page)                                            # URLs per sitemap file (protocol limit 50,000)
 ROUTER_START, ROUTER_END = "<!--SSG-ROUTER-->", "<!--/SSG-ROUTER-->"
 DOI_COMMONS = "https://doi.org/10.5281/zenodo.25305117"
@@ -365,7 +366,7 @@ class Renderer:
                     if re.match(r"\d{4}-\d\d-\d\d", d) else "")
         ordered = sorted(sols, key=lambda s: (day(s), s["issue"]), reverse=True)
         # a long list keeps the page under the size budget: older entries link to the interactive page for the full text
-        full = {s["issue"] for s in (ordered if len(sols) <= FULL_ENTRIES_LIMIT or not str(p.get("id") or "").startswith("PC-") else ordered[:FULL_ENTRIES_SHOWN])}
+        full = {s["issue"] for s in (ordered if len(sols) <= FULL_ENTRIES_LIMIT or not str(p.get("id") or "").startswith("PC-") else [] if len(sols) > LONG_LIST else ordered[:FULL_ENTRIES_SHOWN])}
 
         def row(s):
             c, g = s.get("contributors") or [], esc(s.get("grade"))
@@ -401,6 +402,9 @@ class Renderer:
                 + opt(s.get("materials") and s.get("materials_original"), " (" + A(s.get("materials_original"), "original repository") + ")")
                 + opt(s.get("trace"), " · " + A(s.get("trace"), "Trace available")))
         if not full:
+            if len(p.get("community_solutions") or []) > LONG_LIST:   # links to materials and trace are in the submission
+                head = ("<b>" + esc(s.get("status_label") or s.get("status")) + "</b>" + opt(date_, ' · accepted <time datetime="' + esc(date_) + '">' + esc(date_) + "</time>")
+                        + opt(credit, " · " + credit))
             return (f'<article class="prose"><h3>{A(s.get("url"), "Submission #" + esc(s["issue"]))}</h3><p>{head}</p>'
                     f'<p class="small"><a href="../../../?app#commons/p/{esc(p.get("id"))}">Full text and verification report</a></p></article>')
         rep_html = opt(report, "<details><summary>Verification report</summary>" + "".join(
