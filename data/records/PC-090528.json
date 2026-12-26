@@ -1,0 +1,93 @@
+{
+ "id": "PC-90528",
+ "title": "Minimum single-qubit Pauli measurement settings for k-body quantum overlapping tomography",
+ "statement": "Consider an unknown $n$-qubit quantum state $\\rho$ on $(\\mathbb{C}^2)^{\\otimes n}$. A **single-qubit Pauli product measurement setting** is a word $s = (s_0, \\dots, s_{n-1}) \\in \\{X, Y, Z\\}^n$, specifying that qubit $i$ is measured projectively in the eigenbasis of Pauli operator $s_i$. One setting $s$ simultaneously yields expectation values for every $k$-local Pauli observable $P = \\bigotimes_{r=1}^k P_{i_r}$ ($0 \\le i_1 < \\dots < i_k < n$, $P_{i_r} \\in \\{X, Y, Z\\}$) that is qubitwise compatible with $s$ (i.e., $s_{i_r} = P_{i_r}$ for all $r = 1, \\dots, k$), as well as every lower-weight observable supported on a subset of those qubits.\n\nA collection of $M$ settings $S = \\{s^{(1)}, \\dots, s^{(M)}\\} \\subset \\{X, Y, Z\\}^n$ is **tomographically complete for all $k$-qubit reduced density matrices** ($k$-body **quantum overlapping tomography**, Cotler & Wilczek, *Phys. Rev. Lett.* **124**, 100401, 2020) if and only if for every $k$-subset $\\{i_1, \\dots, i_k\\} \\subseteq \\{0, \\dots, n-1\\}$ and every one of the $3^k$ local Pauli patterns $(P_1, \\dots, P_k) \\in \\{X, Y, Z\\}^k$, there exists at least one setting $s^{(m)} \\in S$ satisfying $(s^{(m)}_{i_1}, \\dots, s^{(m)}_{i_k}) = (P_1, \\dots, P_k)$. Equivalently, $S$ is a ternary **covering array** $\\mathrm{CA}(M; k, n, 3)$ of strength $k$, degree $n$, and alphabet $\\{X, Y, Z\\}$ (Hansenne et al., *Phys. Rev. Lett.* **135**, 060801, 2025).\n\nLet $\\phi_k(n) = \\mathrm{CAN}(k, n, 3)$ denote the minimum number of single-qubit Pauli measurement settings $M$ required to cover all $\\binom{n}{k} 3^k$ $k$-local Pauli observables on $n$ qubits, and define its asymptotic logarithmic growth constant\n$$d(k, 3) := \\limsup_{n \\to \\infty} \\frac{\\phi_k(n)}{\\ln n}.$$\n\n\nFor $k=3,4$ determine this limsup and separately ask whether the liminf agrees. The finite targets are $\\phi_3(40)$ and $\\phi_4(100)$. Determine their exact values or improve the bounds below.",
+ "best_known": "**Asymptotic benchmarks (natural logarithms).** Deletion gives $\\phi_k(n)\\ge3^{k-2}\\phi_2(n-k+2)$, hence even the liminf is at least $3^{k-1}/(2\\ln 2)$. For each independent block of $3^k$ rows $x\\in\\mathbb F_3^k$, column i has entries $v_i\\cdot x+b_i$ with independent uniform nonzero vectors and uniform ternary shifts. For k prescribed columns of rank r a fixed pattern is missed with probability $1-3^{r-k}$. Starting at rank zero each next column has $3^r-1$ choices keeping the rank and $3^k-3^r$ raising it. This gives unconditional miss probabilities $368/1521,237289/864000$. Events on disjoint columns are independent. Dependency degree $O(n^{k-1})$ for the missing-pattern events and the symmetric local lemma give\n$$d(3,3)\\le54/\\ln(1521/368),\\qquad d(4,3)\\le243/\\ln(864000/237289).$$\n\n $\\phi_3(14)=45$ is recorded in arXiv:2510.17596 Sec. 2. Deleting one column and conditioning on each symbol requires at least 15 rows per class for 11 or more remaining columns by arXiv:1901.03594 Sec. 4. Monotonicity gives $\\phi_3(12)=\\phi_3(13)=45$ too. Use $45\\le\\phi_3(40)\\le85$ and $159\\le\\phi_4(100)\\le604$, with upper schedules reported on QArena.\n\nFix any pair-symbol cell for strength four. The remaining 98 columns must have strength two there. If there were at most 16 rows, pad by repetition to 16. For each column order its three classes by sizes $a\\le b\\le c$. In a random permutation consider the event that the smallest class is entirely before or entirely after at least one other class. Such events for distinct columns are disjoint. Indeed for two ordered class pairs the two opposite cross intersections contain rows that would have to precede one another. Inclusion-exclusion gives\n$$2/\\binom{a+b}a+2/\\binom{a+c}a-2/\\binom{16}a-2/(\\binom{16}a\\binom{b+c}b).$$\nThe subtractions correspond to the smallest class extreme against both others, or wholly between them. The minimum over positive sizes is $361/30576$ at $(5,5,6)$, impossible for 98 disjoint events. Thus each cell needs at least 17 rows.\n\nEncode each symbol by a planar unit vector at 120 degrees and concatenate the 100 vectors in each row. In the column Gram matrix each diagonal block is at least $76.5 I$ since each symbol occurs at least 51 times. Its trace is M, so its squared norm is at most $(M^2+(M-153)^2)/2$. Each off-diagonal block has Frobenius norm at most $M-153$ by cancellation of 17 complete copies. Trace $100M$ and rank at most M give $200M\\le M^2+199(M-153)^2$, excluding 153 through 158.",
+ "still_open": null,
+ "results": [
+  {
+   "id": "PCR-4924",
+   "title": "170 settings necessary for four-body Pauli coverage on 100 qubits",
+   "grade": "B",
+   "submitted": "2026-12-22",
+   "accepted": "2026-12-22",
+   "advance": "Four-body Pauli tomography on 100 qubits needs at least 170 settings, up from 165",
+   "direction": null,
+   "claim": "CAN(2,98,3) ≥ 18, CAN(3,99,3) ≥ 55 and CAN(4,100,3) ≥ 170, so four-body coverage of 100 qubits needs at least 170 product Pauli settings.",
+   "holds_under": "Fixed product Pauli measurement settings with complete coverage of the stated body order.",
+   "open": "The exact minimum is still undetermined.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 5,
+    "claims_not_checked": 0,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Qingyun Qian",
+    "Huai-Ming Yu"
+   ],
+   "record": "r/PCR-4924.json"
+  },
+  {
+   "id": "PCR-4691",
+   "title": "Two affine-block improvements and finite lower bounds of 47 and 165 Pauli settings",
+   "grade": "B",
+   "submitted": "2026-12-21",
+   "accepted": "2026-12-22",
+   "advance": "Pauli tomography settings bounded below by 47 (three-body, 40 qubits) and 165 (four-body, 100)",
+   "direction": null,
+   "claim": "Covering array numbers satisfy CAN(3,40,3) ≥ 47 and CAN(4,100,3) ≥ 165, raising lower endpoints of 45 and 162. The asymptotic upper constants are d(3,3) ≤ 156/ln(4826809/79507) ≈ 37.99 and d(4,3) ≤ 720/ln(8388608000000000/181102311290543) ≈ 187.72.",
+   "holds_under": "Single-qubit Pauli product settings covering all subsets; natural logarithms in the two limsup constants.",
+   "open": "The exact covering array numbers and the liminf questions remain open.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 6,
+    "claims_not_checked": 0,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Qingyun Qian",
+    "Huai-Ming Yu"
+   ],
+   "record": "r/PCR-4691.json"
+  },
+  {
+   "id": "PCR-4686",
+   "title": "At least 162 Pauli settings for four-body coverage on 100 qubits",
+   "grade": "B",
+   "submitted": "2026-12-21",
+   "accepted": "2026-12-22",
+   "advance": "Four-body Pauli tomography on 100 qubits needs at least 162 settings, up from 159",
+   "direction": null,
+   "claim": "A covering array CAN(4,100,3), giving four-body coverage on 100 qubits with fixed product Pauli bases, needs at least 162 rows; the previous lower endpoint was 159.",
+   "holds_under": "Fixed product Pauli measurement settings with complete four-body coverage.",
+   "open": "It gives no array construction, no new upper bound and no optimality at 162.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 6,
+    "claims_not_checked": 0,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Qingyun Qian",
+    "Huai-Ming Yu"
+   ],
+   "record": "r/PCR-4686.json"
+  }
+ ]
+}

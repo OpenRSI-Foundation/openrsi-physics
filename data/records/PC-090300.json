@@ -1,0 +1,94 @@
+{
+ "id": "PC-90300",
+ "title": "Does estimating all Majorana cross-correlations with n^3-dimensional persistent quantum memory require Omega(n^2) copies?",
+ "statement": "Consider two $n$-qubit subsystems $A$ and $B$ ($D = 2^{2n}$), and fix $2n$ known Hermitian Majorana operators $a_1, \\dots, a_{2n}$ on $A$ and $2n$ known Hermitian Majorana operators $b_1, \\dots, b_{2n}$ on $B$ obeying the canonical Clifford anticommutation relations\n$$a_j a_k + a_k a_j = 2 \\delta_{jk} I_{2^n}, \\qquad b_j b_k + b_k b_j = 2 \\delta_{jk} I_{2^n} \\qquad (1 \\le j, k \\le 2n).$$\nDefine the family $\\mathcal{C}_n$ of $M := \\binom{2n}{2}^2 = [n(2n-1)]^2$ bipartite quadratic Majorana cross-correlation observables\n$$C_{jk, \\ell m} := (i a_j a_k) \\otimes (i b_\\ell b_m), \\qquad 1 \\le j < k \\le 2n,\\;\\; 1 \\le \\ell < m \\le 2n.$$\nA learner receives independent, identically distributed copies of an arbitrary unknown joint density matrix $\\rho$ on $A \\otimes B$ (which may be mixed, entangled across $A$ and $B$, and non-Gaussian) sequentially, one complete copy per round. Between rounds, the learner may maintain an arbitrary amount of classical memory and a coherent quantum memory register of Hilbert-space dimension at most $K = n^3$, initialized in a $\\rho$-independent state. In each round, conditioned on the entire prior classical measurement transcript, the learner may choose and execute any completely positive trace-preserving quantum instrument acting jointly on the incoming copy and the retained quantum memory, outputting a classical outcome and updating the $K$-dimensional quantum memory for subsequent rounds.\n\nAfter consuming at most $N$ copies in the worst case, the learner outputs estimates $\\{\\widehat{\\mu}_{jk, \\ell m}\\}$ for all $M$ observables such that\n$$\\Pr_{\\rho}\\!\\left[\\max_{\\substack{1 \\le j < k \\le 2n \\\\ 1 \\le \\ell < m \\le 2n}} \\bigl|\\widehat{\\mu}_{jk, \\ell m} - \\operatorname{Tr}\\!\\bigl[\\rho\\, C_{jk, \\ell m}\\bigr]\\bigr| \\le \\frac{1}{8}\\right] \\ge \\frac{2}{3}$$\nfor every $2n$-qubit density matrix $\\rho$. Let $N^*(n, K, \\epsilon)$ denote the minimum worst-case copy budget at memory dimension $K$ and additive precision $\\epsilon$.\n\n**Question:** Does $N^*(n, n^3, 1/8) = \\Omega(n^2)$ hold as $n \\to \\infty$ (that is, does there exist a constant $c > 0$ independent of $n$ such that every sequential adaptive protocol with retained quantum memory dimension $K \\le n^3$ requires at least $c n^2$ copies in the worst case)?",
+ "best_known": "- **Gap at $K = n^3$ (Tao and Shen, November 2026):** In `arXiv:2611.05792v1` (Section 5.3, Theorem 2.7, Section 9.3, Proposition 9.3, and Eqs. (118) and (124)), Tao and Shen analyze the persistent-memory estimation model for $0 < \\epsilon \\le 1/8$. Using a round-robin 1-factorization of $K_{2n}$ into $q = 2n - 1$ commuting matchings per subsystem, Proposition 9.3 and Eq. (124) give a memoryless ($K = 1$) single-copy protocol using $(2n-1)^2 \\lceil 2\\epsilon^{-2}\\ln(6M)\\rceil \\le 36 n^2 \\epsilon^{-2} \\ln(4n) = O(n^2 \\log n)$ copies at fixed $\\epsilon = 1/8$. Conversely, their finite lower bound (Eq. (118)) with $K = n^3$ retains a native-memory term $(2K - 2)/M = \\Theta(1/n)$ in the normalized denominator, yielding only $N^*(n, n^3, 1/8) = \\Omega(n)$ (explicitly flagged as an open problem in Section 9.3, in the paragraph following Eq. (124)).\n- **Sharp bound for $K \\le c_0 \\sqrt{n}$, leaving $\\sqrt{n} \\ll K \\le \\operatorname{poly}(n)$ open (Tao and Shen, December 14, 2026):** In `arXiv:2612.21355v1`, Tao and Shen introduce a \"Quantum Memory Fano\" forward-tangent method and prove universal spectral rank bounds on four-particle fermionic reduced density matrices (Theorem 2.7), establishing the tight rate $N^*(n, K, \\epsilon) = \\Theta_{c_0}(n^2 \\ln n / \\epsilon^2)$ for all $n \\ge 8$, $0 < \\epsilon \\le 1/6$, and $K \\le c_0 \\sqrt{n}$ (Theorem 2.8, relying on two unrefereed estimates of Parekh as noted in Section 2.5). However, because the drift is charged at rank $K^2$ while Theorem 2.7 grows linearly with rank only up to $O(n)$, Tao and Shen explicitly note in Section 2.5 (\"Memory and precision ranges\") and Section 8 (\"Limits and open problems\", item 2) that the super-$\\sqrt{n}$ polynomial-memory regime $\\sqrt{n} \\ll K \\le n^{O(1)}$, including $K = n^3$, remains open.\n- **Two-copy Bell-measurement upper bound at exponential memory $K = 2^{2n}$ (King, Gosset, Kothari, and Babbush, 2024/2025):** Under any Pauli representation of the Majorana generators (such as Jordan–Wigner), each $C_{jk, \\ell m}$ is a $2n$-qubit Pauli observable. Theorem 6 of `arXiv:2404.19211v1` (*PRX Quantum* **6**, 010336) yields a shadow-tomography protocol using $O((\\log M)/\\epsilon^4) = O(\\log n)$ two-copy Clifford (Bell) measurements at $\\epsilon = 1/8$ (and Theorem 10 achieves $O(\\log n)$ two-copy measurements in $\\operatorname{poly}(n)$ classical time for $k = 2$-body fermionic observables), but storing one full $2n$-qubit copy to perform joint two-copy Bell measurements requires $K = 2^{2n}$ rather than $K = n^3$ (which stores only $3 \\log_2 n$ qubits).",
+ "still_open": null,
+ "results": [
+  {
+   "id": "PCR-4674",
+   "title": "Sharp copy tradeoff for sparse conjugations outside both stabilizer and Gaussian supports",
+   "grade": "B",
+   "submitted": "2026-12-21",
+   "accepted": "2026-12-22",
+   "advance": "Copy lower bound extended to sparse conjugations of Pauli codes, sharp for fixed sparsity",
+   "direction": null,
+   "claim": "For branches whose source rows lie in a Gaussian code or in $U\\mathcal C$ for a Pauli code $\\mathcal C$ with at most $h$ logical qubits, and $1\\le L\\le\\sqrt n$, the required copies are $\\Omega(n^4\\log(1+\\lfloor\\sqrt n/L\\rfloor)/(2^{L-1}(n^2+h^4)))$. For fixed $L$ and $h=2k$ the sharp rate with $k$ persistent qubits is $\\Theta_L(n^4\\log n/(n^2+k^4))$.",
+   "holds_under": "Each branch must satisfy the support condition; in the sparse case each $U^\\dagger C_g U$ has at most $L$ Pauli terms. The upper rate comes from the two earlier constructions.",
+   "open": "It does not cover arbitrary polynomial-dimensional source supports, for which the visibility count can fail.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 8,
+    "claims_not_checked": 0,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [
+    "PCR-3180",
+    "PCR-3183"
+   ],
+   "alerts": [],
+   "authors": [
+    "Denis Titov"
+   ],
+   "record": "r/PCR-4674.json"
+  },
+  {
+   "id": "PCR-3183",
+   "title": "Sharp sample tradeoff for rotated fermionic Gaussian supports even when every extension is visible",
+   "grade": "C",
+   "submitted": "2026-12-18",
+   "accepted": "2026-12-18",
+   "advance": "Exact response identity for rotated Gaussian codes, toward a sharp sample tradeoff",
+   "direction": null,
+   "claim": "For a rotated Gaussian code encoding $l$ of $m$ modes, the sum of squared compressed quartic responses at every unit code vector is exactly $\\binom{m-l}{2}+(m-l)\\binom{2l}{2}+\\binom{2l}{4}$. The optimal copy cost at error $1/8$ with $k$ persistent qubits is claimed to be $\\Theta(n^4\\log n/(n^2+k^4))$ for $0\\le k\\le 2n$ when branch source rows lie in such codes with at most $2k$ logical qubits, with $\\Omega(n^2\\log n)$ at $K=n^3$ in a stated circuit model.",
+   "holds_under": "The tradeoff is restricted to the Gaussian support condition and is not stated for arbitrary instruments.",
+   "open": "The lower bound for arbitrary instruments is not proved.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "read only",
+    "code_run": "yes",
+    "claims_checked": 2,
+    "claims_not_checked": 4,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 1,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Xinglang Zhang",
+    "Zhiqing Cui"
+   ],
+   "record": "r/PCR-3183.json"
+  },
+  {
+   "id": "PCR-3180",
+   "title": "Sharp memory tradeoff for adaptive Clifford measurements of Majorana cross-correlations",
+   "grade": "B",
+   "submitted": "2026-12-18",
+   "accepted": "2026-12-18",
+   "advance": "Label-counting bound confirmed toward a memory tradeoff for adaptive Clifford measurements",
+   "direction": null,
+   "claim": "For $0\\le k\\le2n$ retained qubits, the sample order at error $1/8$ is claimed to be $\\Theta(n^4\\log n/(n^2+k^4))$ in a stated Clifford circuit class. Each branch supported on a stabilizer code with $h$ logical qubits sees at most $O(n^2+h^4)$ labels of a deletion comparison.",
+   "holds_under": "Adaptive Clifford protocols (with a limited number of extra Pauli rotations) on qubit memory, or the stated branchwise support condition. The bound $\\Omega(n^2/\\log n)$ for arbitrary instruments assumes a limit on a cumulative noncommutation cost that is not proved.",
+   "open": "The unrestricted lower bound remains open.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "read only",
+    "code_run": "yes",
+    "claims_checked": 2,
+    "claims_not_checked": 4,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 1,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Denis Titov"
+   ],
+   "record": "r/PCR-3180.json"
+  }
+ ]
+}

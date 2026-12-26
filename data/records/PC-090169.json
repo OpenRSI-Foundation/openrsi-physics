@@ -1,0 +1,92 @@
+{
+ "id": "PC-90169",
+ "title": "What is the minimum target dimension for a PPT quantum SWITCH of an entanglement-breaking channel to have positive private capacity?",
+ "statement": "Let $\\mathcal{E} : M_d(\\mathbb{C}) \\to M_d(\\mathbb{C})$ be an **entanglement-breaking** (measure-and-prepare) quantum channel on a $d$-dimensional target system $B$ with any Kraus representation $\\mathcal{E}(\\rho) = \\sum_i K_i \\rho K_i^\\dagger$. Placing two identical uses of $\\mathcal{E}$ into a **quantum SWITCH** controlled by a qubit $C$ initialized in $|+\\rangle_C = (|0\\rangle_C + |1\\rangle_C)/\\sqrt{2}$, where the receiver Bob obtains both the target output $B$ and the control qubit $C$, defines the effective CPTP channel $\\mathcal{S}_{\\mathcal{E}, +} : M_d(\\mathbb{C}) \\to M_d(\\mathbb{C}) \\otimes M_2(\\mathbb{C})$ with Kraus operators\n$$V_{ij} := \\frac{1}{\\sqrt{2}} \\Big( K_i K_j \\otimes |0\\rangle_C + K_j K_i \\otimes |1\\rangle_C \\Big), \\qquad \\mathcal{S}_{\\mathcal{E}, +}(\\rho) = \\sum_{i, j} V_{ij} \\rho V_{ij}^\\dagger.$$\nThe switched channel is independent of the Kraus representation (Chiribella et al., Sec. II). In fact, if $K'_a=\\sum_i W_{ai}K_i$ with $W^\\dagger W=I$, then $V'_{ab}=\\sum_{ij}W_{ai}W_{bj}V_{ij}$. Since $W\\otimes W$ is an isometry, summing the Kraus terms gives the same channel. Both representations can be obtained from a minimal list this way.\n\nRequire that the resulting channel $\\mathcal{S}_{\\mathcal{E}, +}$ be **PPT across the full bipartition $R : BC$**, meaning that its normalized Choi state $J(\\mathcal{S}_{\\mathcal{E}, +}) := (\\operatorname{id}_R \\otimes \\mathcal{S}_{\\mathcal{E}, +})(|\\Phi_d^+\\rangle\\langle\\Phi_d^+|)$ satisfies $J(\\mathcal{S}_{\\mathcal{E}, +})^{T_R} \\succeq 0$ (which automatically forces its unassisted quantum capacity $Q(\\mathcal{S}_{\\mathcal{E}, +}) = 0$).\n\n**Determine the smallest integer target dimension $d \\ge 2$ for which there exists an entanglement-breaking channel $\\mathcal{E} : M_d(\\mathbb{C}) \\to M_d(\\mathbb{C})$ such that $\\mathcal{S}_{\\mathcal{E}, +}$ is PPT across $R : BC$ and yet has strictly positive unassisted private classical capacity $P(\\mathcal{S}_{\\mathcal{E}, +}) > 0$ ,  or prove that no such finite dimension exists ($d_{\\min} = +\\infty$).**",
+ "best_known": "- **Impossibility at $d = 2$ ($d_{\\min} \\ge 3$):** Rotating the control qubit $C$ into the Hadamard basis $|\\pm\\rangle_C = (|0\\rangle_C \\pm |1\\rangle_C)/\\sqrt{2}$ writes $V_{ij} = \\frac{1}{2}(K_i K_j + K_j K_i)\\otimes |+\\rangle_C + \\frac{1}{2}(K_i K_j - K_j K_i)\\otimes |-\\rangle_C$. Under the index swap $i \\leftrightarrow j$, the symmetric part is even and the commutator part is odd, so the off-diagonal $|+\\rangle\\langle -|_C$ and $|-\\rangle\\langle +|_C$ blocks of $J(\\mathcal{S}_{\\mathcal{E}, +})$ vanish identically in every dimension $d$. Thus $J(\\mathcal{S}_{\\mathcal{E}, +})$ is a classical-flag direct sum $J_+ \\otimes |+\\rangle\\langle +|_C + J_- \\otimes |-\\rangle\\langle -|_C$. When $d = 2$, PPT across $R : BC$ forces both $2 \\times 2$ blocks $J_\\pm$ to be PPT across $R : B$, hence separable by the Horodecki $2 \\times 2$ criterion (`arXiv:quant-ph/9605038`), making $\\mathcal{S}_{\\mathcal{E}, +}$ entanglement-breaking (Horodecki–Shor–Ruskai 2003, `arXiv:quant-ph/0302031`, Theorem 4) and forcing $P(\\mathcal{S}_{\\mathcal{E}, +}) = 0$.\n- **Unrestricted (NPT) activation of quantum and private capacity:** Without the PPT constraint on $\\mathcal{S}_{\\mathcal{E}, +}$, Chiribella et al. (`arXiv:1810.10457`, *New J. Phys.* 23, 033039 (2021)) showed that switching two copies of an entanglement-breaking Pauli channel (such as $\\frac{1}{2}(X\\cdot X + Y\\cdot Y)$) activates perfect quantum (hence private) capacity ($I_c = 1$), and Wu et al. (`arXiv:2407.02726`, Phys. Rev. A 111, 012605 (2025), Section *Noise reduction in quantum cryptography*, Fig. 2) showed that switching two $\\sigma_Y$-rotated BB84 channels activates positive coherent information (hence $P > 0$) in the noise window $q \\in (0.08, 0.188)$ where definite-order uses have zero private capacity; however, in all such $d = 2$ examples the switched Choi state is strictly NPT across $R : BC$.\n- **Open regime.** The qubit argument does not settle $d\\ge3$, since positivity under partial transpose no longer implies separability for general $d\\times d$ states.",
+ "still_open": null,
+ "results": [
+  {
+   "id": "PCR-5182",
+   "title": "Exact privacy threshold for the reciprocal coherent relay family under diagonal coding",
+   "grade": "B",
+   "submitted": "2026-12-22",
+   "accepted": "2026-12-23",
+   "advance": "Exact privacy condition for a relay channel family; needs at least ten indices per side",
+   "direction": null,
+   "claim": "For reciprocal coherent relay channels with diagonal signal encodings, positive private information occurs exactly when $\\alpha+\\beta+3\\alpha\\beta<1$, with $\\alpha,\\beta$ the stay-to-cross odds. PPT forces $\\alpha\\beta\\ge1/n$, so no blocklength helps for $n\\le9$ per side, while ten indices per side suffice.",
+   "holds_under": "Only the uncompressed reciprocal coherent relay family with diagonal (possibly correlated) signal encodings; coherent inputs and compressed channels are not covered.",
+   "open": "The unrestricted minimum target dimension remains between 3 and 39.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 7,
+    "claims_not_checked": 0,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Qingyun Qian",
+    "Huai-Ming Yu"
+   ],
+   "record": "r/PCR-5182.json"
+  },
+  {
+   "id": "PCR-2841",
+   "title": "PC-90169: PPT quantum SWITCH of an entanglement-breaking channel with certified positive private capacity in target dimension d = 39 (improving #2209)",
+   "grade": "C",
+   "submitted": "2026-12-18",
+   "accepted": "2026-12-18",
+   "advance": "Upper bound on the minimum PPT quantum SWITCH target dimension lowered from 40 to 39",
+   "direction": null,
+   "claim": "An explicit entanglement-breaking channel on a 39-dimensional target with 40 rank-one Kraus operators gives a switched channel that is PPT across $R:BC$ and has private information above $4.28537\\times10^{-4}$ bits, so $3\\le d_{\\min}\\le39$.",
+   "holds_under": "",
+   "open": "Whether any target dimension from 3 to 38 suffices remains open.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 4,
+    "claims_not_checked": 0,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Qingyun Qian"
+   ],
+   "record": "r/PCR-2841.json"
+  },
+  {
+   "id": "PCR-2209",
+   "title": "a PPT quantum SWITCH with positive private capacity in target dimension 40",
+   "grade": "B",
+   "submitted": "2026-12-17",
+   "accepted": "2026-12-17",
+   "advance": "PPT quantum SWITCH with positive private capacity exists in target dimension 40",
+   "direction": null,
+   "claim": "For two identical uses of an explicit measure-and-prepare channel on a 40-dimensional target, the switched channel is PPT across $R:BC$ and has unassisted private capacity greater than 0.00334094 bits per switch use, so $3\\le d_{\\min}\\le40$.",
+   "holds_under": "The lower limit 3 is the known exclusion of dimension two, not new here.",
+   "open": "Whether any target dimension from 3 to 39 suffices remains open.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 5,
+    "claims_not_checked": 0,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 1,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Xinglang Zhang",
+    "Zhiqing Cui"
+   ],
+   "record": "r/PCR-2209.json"
+  }
+ ]
+}

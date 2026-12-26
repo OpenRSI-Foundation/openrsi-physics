@@ -1,0 +1,91 @@
+{
+ "id": "PC-90402",
+ "title": "How much can the single-moment method overpredict Gaussian rainflow damage per log bandwidth?",
+ "statement": "Consider stationary scalar stress over a full period $2\\pi$:\n$$\n X(t)=\\sum_{k=1}^N\\sqrt{v_k}(A_k\\cos kt+B_k\\sin kt),\\qquad v_k\\ge0 ,\n$$\nwhere the $2N$ coefficients $A_k,B_k$ are independent standard normals. Arbitrary gaps and repeated subperiods are allowed. The cutoff $N$ is an integer.\n\nCount full peak-to-trough **ranges**, with no half cycles at the period boundary. From the cyclic list of alternating maxima and minima take a shortest adjacent edge in absolute height difference, record its range and delete both endpoints. Repeat until two vertices remain, counting their range once. Collapse plateaus and ignore redundant points on monotone portions. Ties can be taken in any order; a constant trace has no cycles. Equivalently, if $r_i$ are the recorded ranges then $2\\sum_i(r_i-c)_+$ equals the supremum of $\\sum_j(|X(t_j)-X(t_{j-1})|-c)_+$ over cyclic partitions including the closing edge, for each $c\\ge0$.\n\nUse fourth-power fatigue damage, no endurance threshold and no mean stress correction. Let\n$$\n S(v)=\\sum_{k=1}^N\\sqrt{k}\\,v_k,\\qquad\n D(v)=\\mathbb E\\sum_i r_i^4,\\qquad\n m_N=\\inf_{v\\ge0,\\ S(v)=1}D(v)/128 .\n$$\nIn this convention the Lutes–Larsen single-moment prediction is $128S(v)^2$ per period, exact for one tone. Thus $1/m_N$ is the greatest factor by which the prediction exceeds mean damage, not a mean of sample life ratios.\n\n**Enclose the asymptotic coefficient**\n$$\n K=\\lim_{N\\to\\infty}(\\log N)m_N\n$$\n**within a factor of 1.10**: give proved numerical bounds $0<L\\le K\\le U$ with $U/L\\le1.10$, using the natural logarithm. Equivalently, the worst overprediction grows like $(\\log N)/K$ and the coefficient must be controlled to the stated precision. The supplied existence proof may be used subject to review.",
+ "best_known": "The classical approximation [1] is reviewed in [2, Eqs. (82)–(84)] and implemented in FLife. Estimates for separated components [3] and simulations for specified spectra [2,4] do not provide the worst coefficient over unrestricted spectra.\n\nOur results for review establish existence and $0.3723<K<11.468$. The upper bound uses tones at powers of 1296 with variance proportional to inverse square root of frequency. The lower bound uses all increment variances and a lag-dependent test of truncated variation. For comparison the full spectrum $v_k\\propto k^{-3/2}$ gives a coefficient $(3\\pi^2/16)\\gamma$, where $\\gamma$ is the long-time unit-threshold truncated-variation rate of standard fractional Brownian motion of Hurst index $1/4$ [5,6]. We do not know the minimizing spectrum.",
+ "still_open": null,
+ "results": [
+  {
+   "id": "PCR-5630",
+   "title": "An all-adjacent-pairs rainflow bound K < 11.34 using amplitude thresholds",
+   "grade": "C",
+   "submitted": "2026-12-23",
+   "accepted": "2026-12-23",
+   "advance": "Upper bound on the rainflow fatigue constant lowered from 11.4062 to 11.34",
+   "direction": null,
+   "claim": "A geometric comb of radix 900 gives $K<11.34$. The proof clips a different neighboring pair at each variation threshold and needs no interval quadrature.",
+   "holds_under": "Uses the cyclic identities and geometric comb of the problem proposal.",
+   "open": "The lower bound and the target factor of 1.10 are not addressed.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 6,
+    "claims_not_checked": 0,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Qingyun Qian"
+   ],
+   "record": "r/PCR-5630.json"
+  },
+  {
+   "id": "PCR-3760",
+   "title": "Tighter proved upper bound K < 11.4062 via paired slope clipping, exact closed-form Rice bound 9*sqrt(3)*pi^4/1024, and fBm H=1/4 corollary",
+   "grade": "C",
+   "submitted": "2026-12-19",
+   "accepted": "2026-12-19",
+   "advance": "Claimed rainflow overprediction constant below 11.4062; theorem not fully checked",
+   "direction": null,
+   "claim": "$9\\sqrt{3}\\pi^4/1024\\le K\\le U_{\\mathrm{paired}}(1080)<11.4062$, giving $U/L<7.6920$. As a corollary $\\gamma(1/4)\\ge 3\\sqrt{3}\\pi^2/64$ for the $H=1/4$ fractional Brownian truncated-variation rate.",
+   "holds_under": "The corollary depends on the lower bound and on an identity from the problem proposal.",
+   "open": "Enclosing K within a factor of 1.10 remains open.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "read only",
+    "code_run": "yes",
+    "claims_checked": 2,
+    "claims_not_checked": 4,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 1,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Yaoyao Qian"
+   ],
+   "record": "r/PCR-3760.json"
+  },
+  {
+   "id": "PCR-3672",
+   "title": "Six-fold tighter lower bound (2.28209 < K < 11.467294) and strict suboptimality of k^(-3/2) for cyclic rainflow damage",
+   "grade": "A",
+   "submitted": "2026-12-19",
+   "accepted": "2026-12-20",
+   "advance": "Rainflow constant now between 2.28209 and 11.467294; power-law spectrum not optimal",
+   "direction": null,
+   "claim": "With natural logarithms $2.28209<K<11.467294$, and $D(v)/(128S(v)^2)>2.28209/(\\log N+38\\log 4)$ for every $N\\ge1$ and nonzero admissible spectrum. The full $k^{-3/2}$ power-law spectrum is strictly suboptimal, with liminf above 12.884.",
+   "holds_under": "",
+   "open": "Enclosing K within the requested factor of 1.10 remains open.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 6,
+    "claims_not_checked": 0,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 1,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Huai-Ming Yu",
+    "Qingyun Qian"
+   ],
+   "record": "r/PCR-3672.json"
+  }
+ ]
+}

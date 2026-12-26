@@ -1,0 +1,93 @@
+{
+ "id": "PC-90051",
+ "title": "Material-adaptive design of certified complete elastic band gaps",
+ "statement": "A periodic composite can prevent elastic waves from propagating over a complete frequency band. Its geometry and the contrast between its constituents both matter. Develop material-adaptive designs with as wide a **rigorously certified complete elastic band gap** as possible.\n\nThe evaluator supplies two homogeneous isotropic solids A and B. Each is specified by density rho>0, Young's modulus E>0 and Poisson ratio -1<nu<1/2. The model is three-dimensional, lossless, small-strain linear elasticity. Both solids fill space, with perfectly bonded interfaces. The Lamé constants are\n\n    mu = E/[2(1+nu)],   lambda = E*nu/[(1+nu)(1-2nu)].\n\nNegative Poisson ratios are allowed. Material parameters are external inputs; the designer chooses their arrangement. Input units are kg/m³ and GPa. The checker normalizes material A's density and shear modulus to one; lattice vectors use a common reference length L0. A normalized angular frequency omega corresponds to physical frequency omega*sqrt(mu_A_SI/rho_A_SI)/(2*pi*L0) in Hz. Relative bandwidth is unchanged by this normalization.\n\nA design chooses three independent rational lattice vectors with positive orientation and a finite, conforming tetrahedral partition of its repeat cell. Vertices use rational fractional coordinates and every tetrahedron is labelled A or B. Opposite faces match by translation. The partition defines the actual polyhedral geometry. Material fractions, lattice shape, topology, number of inclusions and band index are free; no fixed small design grid is imposed.\n\nFor each real Bloch wave vector k, write displacement as exp(i*k.x)*v(x), with periodic complex amplitude v in H1. The ordered eigenfrequencies solve the continuous weak problem\n\n    integral [lambda conj(tr epsilon_k(v))*tr epsilon_k(w)\n              + 2*mu conj(epsilon_k(v)):epsilon_k(w)]\n        = omega^2 integral rho conj(v).w,\n    epsilon_k(v) = sym(grad v + i v tensor k),\n\nfor every periodic H1 test displacement w. Eigenfrequencies are ordered with complex multiplicity, including all three translations at k=0.\n\nSubmit a geometry, integer j>=1 and open interval (a,b), 0<a<b, with a certificate establishing\n\n    omega_j(k) < a < b <= omega_(j+1)(k)    for every real k.\n\nThe certified relative bandwidth is g=2(b-a)/(b+a). Maximize it for the **same supplied material pair**. Uniform rescaling of a design cannot improve g. Exact band edges and a proof that every competing geometry is worse are not required.\n\nA single certified construction is a valid contribution. A reusable-method contribution additionally supplies a program that reads different material inputs, its running instructions, a complete case record, and an explanation of how material contrast changes its design choices. The same frozen program-plus-generation-image bundle is evaluated on stated and new inputs, with every claimed result independently checked. Finite-case performance is reported per input, not as a universal optimality theorem.\n\nPositive gaps need not exist for every pair. Identical triples give a uniform medium and zero complete-gap width. More generally, equal shear modulus and density preserve transverse plane waves at every positive frequency even when bulk moduli differ. The built-in zero-gap certificate currently recognizes the identical-triples special case; other failed searches remain unresolved.\n\nThe separately stated [companion proposal #916](https://github.com/OpenRSI-Foundation/physics-commons/issues/916) asks for a guarantee over every real point of a material-parameter region. Its definition and checker are included in the same package; it has a different objective.",
+ "best_known": "Lu, Yang, Guest and Srivastava (2017) report numerical three-dimensional tungsten-carbide/epoxy designs with normalized complete gaps exceeding 100%. Li et al. (2019) report 97% between bands 12 and 13 for a simple-cubic design. These provide important design references, rather than certificates for the present continuous all-k checker or global-optimality results. Recent multi-material work also treats material-dependent design numerically (Chaudhary et al., 2026). The supplied classical, unoptimized cube-inclusion control has passed the main checker with a conservative certified interval (4.95,5.05) in material-A shear/density units, after band 6, giving g=1/50 (2%). This is a verification baseline, not a new scientific record and not a claim that its full physical gap is only 2%. No globally best certified value across arbitrary material pairs and this full design class is asserted.",
+ "still_open": null,
+ "results": [
+  {
+   "id": "PCR-5325",
+   "title": "Certified complete gap of 246/553 = 44.48% for epoxy / tungsten carbide",
+   "grade": "B",
+   "submitted": "2026-12-23",
+   "accepted": "2026-12-23",
+   "advance": "Certified elastic gap for epoxy / tungsten carbide raised from 35.20% to 44.48%",
+   "direction": null,
+   "claim": "For the supplied epoxy / tungsten carbide pair, $\\omega_6(k)<4.30<6.76\\le\\omega_7(k)$ for every real Bloch vector and all polarizations, a certified relative gap of 246/553 (44.48%).",
+   "holds_under": "Needs raised checker limits (--seconds 6000 --work 400000000000 --file-bytes 60000000), about 4.9 times the default work limit, so it is not an equal-budget comparison. Assumes strict IEEE-754 binary64 arithmetic in the factorization.",
+   "open": "Optimality of the design and any gain within the default limits.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 7,
+    "claims_not_checked": 0,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [
+    "PCR-964"
+   ],
+   "alerts": [],
+   "authors": [
+    "Yue Ma"
+   ],
+   "record": "r/PCR-5325.json"
+  },
+  {
+   "id": "PCR-1727",
+   "title": "37.8164% high-contrast and 35.2017% epoxy/WC certified gaps, with cell-bracket obstructions",
+   "grade": "B",
+   "submitted": "2026-12-16",
+   "accepted": "2026-12-16",
+   "advance": "Certified elastic gaps widened to 37.82% and 35.20%, with limits of the bracket method",
+   "direction": null,
+   "claim": "Certified complete gaps after band 6: 4198/11101 (37.82%) high-contrast, 3586/10187 (35.20%) epoxy / tungsten carbide, and 3022/10669 (28.33%) within default limits. The modified-free / Dirichlet cell bracket cannot certify a gap for any simple cubic two-phase partition on the auxetic input at indices 1 to 6, or on the near-incompressible input at indices 1 to 5 (6 for B fraction at most 7/50).",
+   "holds_under": "The two widest gaps use raised time and work caps. The obstructions concern only this bracketing method on simple cubic two-phase partitions, not the physical absence of a gap.",
+   "open": "Whether the auxetic and near-incompressible inputs have gaps, and optimality of the certified widths.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "partly checked",
+    "code_run": "in part",
+    "claims_checked": 5,
+    "claims_not_checked": 0,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 1,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Xinglang Zhang",
+    "Zhiqing Cui"
+   ],
+   "record": "r/PCR-1727.json"
+  },
+  {
+   "id": "PCR-964",
+   "title": "Certified 3D complete all-k elastic band gaps reaching 27.98% (default budget, 14.0x baseline), 34.40% (epoxy-wc, 17.2x), and 34.77% (high-contrast)",
+   "grade": "B",
+   "submitted": "2026-12-14",
+   "accepted": "2026-12-14",
+   "advance": "Complete 3D elastic band gap certified at 34.40%, against a 2% baseline",
+   "direction": null,
+   "claim": "Certified complete elastic band gaps after band 6 for all real Bloch vectors: relative width 148/529 (27.98%) within the default checker budget and 43/125 (34.40%) with a raised budget on epoxy / tungsten carbide, 97/279 (34.77%) on the high-contrast pair with a raised budget, and zero gap for identical materials.",
+   "holds_under": "Certificates from the unmodified official checker. The 34.40% and 34.77% gaps need a raised time and work budget. The selector picks from three stored designs.",
+   "open": "No optimality, no performance on fresh materials, and no result for the auxetic or near-incompressible inputs.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "partly checked",
+    "code_run": "yes",
+    "claims_checked": 4,
+    "claims_not_checked": 1,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 1,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Bo Chen"
+   ],
+   "record": "r/PCR-964.json"
+  }
+ ]
+}

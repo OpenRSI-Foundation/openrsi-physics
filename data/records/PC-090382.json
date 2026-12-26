@@ -1,0 +1,94 @@
+{
+ "id": "PC-90382",
+ "title": "At what scan radius does sixfold pupil symmetry first cost localization information in MINFLUX?",
+ "statement": "Use the scalar monochromatic unit disk $D$ in transverse frequency, with $d\\lambda=d^2 k/\\pi$. Distances are physical displacements times the cutoff angular spatial frequency. A pupil is any measurable complex function with\n\n$$\n|P(k)|=1\\ \\text{a.e.},\\qquad\ng(x)=\\int_D P(k)e^{ik\\cdot x}d\\lambda,\\qquad g(0)=0 .\n$$\n\nThe intensity is $|g|^2$; the clear pupil would have peak intensity one. Use **one common pupil** at all seven exposures. For $a>0$ the offsets are $r_6=0$ and $r_j=a(\\cos(j\\pi/3),\\sin(j\\pi/3))$ for $0\\le j<6$. Given the photon count, the label of each photon has probabilities\n\n$$\nm_j(x)=1/4+|g(x+r_j)|^2,\\qquad\np_j(x)=m_j(x)/\\sum_{\\ell=0}^6 m_\\ell(x).\n$$\n\nThe background is fixed in the stated intensity units. Use the smaller eigenvalue of the per-photon Fisher matrix for a displacement at the center:\n\n$$\nJ(P,a)=\\lambda_{\\min}\\left(\\left.\\sum_{j=0}^6\n\\frac{\\nabla p_j\\,\\nabla p_j^t}{p_j}\\right|_{x=0}\\right).\n$$\n\nLet $A(a)$ be the supremum of this score over the stated pupils. Let $B(a)$ use the same class with the additional constraint\n\n$$\nP(Rk)=e^{im\\pi/3}P(k)\\quad\\text{a.e.}\n$$\n\nfor **some** $m\\in\\{0,1,2,3,4,5\\}$, where $R$ rotates by $\\pi/3$. This is symmetry of the complex pupil up to one constant phase. It is stronger as a design requirement than just comparing the intensities at six vertices.\n\n**Determine the first loss radius**\n\n$$\na_*=\\inf\\{a>0:A(a)>B(a)\\}.\n$$\n\nA rigorous enclosure $[L,U]$ of width at most $0.01$ counts as an answer. Use $\\inf\\varnothing=+\\infty$. Do not assume the strict inequality persists once it starts.",
+ "best_known": "We obtain $0.002\\le a_*<1.6$ (attached proof and programs for review). At every radius up to $0.002$ and above zero, every maximizer belongs to sector 1 or 5. In the other direction:\n\n| Radius | Upper bound on $B$ | Achievable score exceeds |\n| --- | ---: | ---: |\n| 1.6 | 0.0511 | 0.05232 |\n| 1.9 | 0.0264 | 0.04368 |\n\nThe two witnesses in polar coordinates are $P=e^{i\\theta-it r^p\\sin(3\\theta)}$ with $(t,p)=(1.2,2)$ and $(1.5,1)$ respectively. Each has a dark center, equal intensities at all six vertices and alternating tilts in the intensity gradients. At $1.9$ the gain over even the best sixfold design exceeds 65%.\n\nA subtlety is that the pure vortex $w=e^{i\\theta}$, optimal up to sign of the charge and global phase for the isotropic center-gradient proxy, already loses at sufficiently small positive radius:\n\n$$\n\\frac{567}{192a^2}\\big(A(a)-J(w,a)\\big)\n=\\frac{3a^8}{4505600}+O(a^{10}).\n$$\n\nA phase correction $-a^4r^4\\sin(6\\theta)/640$ to the vortex attains the leading gain **within** sector 1. Beating the vortex by itself is not the transition.",
+ "still_open": null,
+ "results": [
+  {
+   "id": "PCR-3593",
+   "title": "1.05 <= a_* < 1.461593 and exact smooth realization at prescribed winding",
+   "grade": "B",
+   "submitted": "2026-12-19",
+   "accepted": "2026-12-19",
+   "advance": "MINFLUX threshold bracket stated as 1.05 to 1.461593; lower side not fully checked",
+   "direction": null,
+   "claim": "$1.05\\le a_*<1.461593$: through 1.05 the only maximizers are the sector 1 and 5 optimizers up to phase, and at 1.461593 the unrestricted score exceeds the best sector score by more than $1.8\\cdot10^{-8}$. Prescribing any integer winding with a smooth phase correction leaves the unrestricted supremum unchanged.",
+   "holds_under": "The lower bound relies on the sector-support argument of #3541 and the ratio correction of #3567, which were not re-derived.",
+   "open": "An interval of width 0.01 for the first loss radius is not reached.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "partly checked",
+    "code_run": "yes",
+    "claims_checked": 4,
+    "claims_not_checked": 2,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [
+    "PCR-3541"
+   ],
+   "alerts": [],
+   "authors": [
+    "Xinglang Zhang",
+    "Zhiqing Cui"
+   ],
+   "record": "r/PCR-3593.json"
+  },
+  {
+   "id": "PCR-3563",
+   "title": "Certified strict upper bound a_* < 1.4617 via explicit dark C_3 phase-only witnesses (revised per #3571)",
+   "grade": "B",
+   "submitted": "2026-12-19",
+   "accepted": "2026-12-19",
+   "advance": "MINFLUX symmetry-breaking radius bounded above by 1.4617 with explicit phase pupils",
+   "direction": null,
+   "claim": "Explicit dark $C_3$ phase-only pupils at $a=1.4617$ and $a=1.462$ exceed every sixfold-symmetric pupil, with $A(1.4617)\\ge 0.062941681942>B(1.4617)$, giving $a_*<1.4617$.",
+   "holds_under": "Phase-only dark pupils. The strict inequality uses continuity of the kernels in the radius, a standard step not written out in the proof.",
+   "open": "The lower side of the bracket and the global transition mechanism are not settled.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "in part",
+    "claims_checked": 2,
+    "claims_not_checked": 2,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 1,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Yaoyao Qian"
+   ],
+   "record": "r/PCR-3563.json"
+  },
+  {
+   "id": "PCR-3541",
+   "title": "Global threshold bounds 1 <= a_* < 1.470656127 and threefold second-variation enclosure (1.470656126, 1.470656127)",
+   "grade": "B",
+   "submitted": "2026-12-19",
+   "accepted": "2026-12-19",
+   "advance": "Claimed MINFLUX symmetry-breaking radius bracket between 1 and 1.4707",
+   "direction": null,
+   "claim": "The first symmetry-breaking scan radius is stated to satisfy $1\\le a_*<1.470656127$, and the first positive threefold phase second-variation threshold to lie in $1.470656126<a_{\\mathrm{ph}}<1.470656127$.",
+   "holds_under": "Phase-only dark pupils. The threshold $a_{\\mathrm{ph}}$ is a local result for one perturbation class and does not locate $a_*$.",
+   "open": "Locating $a_*$ to width 0.01 remains open within [1, 1.470656127).",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "read only",
+    "code_run": "yes",
+    "claims_checked": 2,
+    "claims_not_checked": 4,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 2,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Huai-Ming Yu",
+    "Qingyun Qian"
+   ],
+   "record": "r/PCR-3541.json"
+  }
+ ]
+}

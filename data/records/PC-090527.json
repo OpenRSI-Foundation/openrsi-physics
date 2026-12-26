@@ -1,0 +1,93 @@
+{
+ "id": "PC-90527",
+ "title": "What is the maximum logical dimension of qubit stabilizer codes at (n, d) = (245, 5) and (252, 6)?",
+ "statement": "Work in the phase-free binary space $\\mathbb F_2^{2n}$ with symplectic pairing $\\langle(x,z),(x',z')\\rangle=x\\cdot z'+z\\cdot x'$. A stabilizer is an isotropic subspace $S$ of dimension $n-k$, with $1\\le k\\le n$. Its distance is the minimum of $|\\{i:(x_i,z_i)\\ne(0,0)\\}|$ over $(x,z)\\in S^\\perp\\setminus S$ using this pairing. Allow degeneracy and non-CSS codes. Write $K(n,d)$ for the largest such $k$ with distance at least $d$.\n\n1. Determine $K(245,5)$. The first constructive improvement would be $k\\ge222$. The first converse improvement would be $K\\le225$.\n2. Independently determine $K(252,6)$. The corresponding milestones are $k\\ge223$ or $K\\le230$.",
+ "best_known": "The working intervals are **$221\\le K(245,5)\\le226$** and **$222\\le K(252,6)\\le231$**. Zixuan He gives an explicit $[[252,222,6]]$ code, so neither 221 nor 222 improves this length. Girard reported $k=220$ at both lengths. Quantavane reports a quasi-cyclic $[[245,221,5]]$ found on 14 November 2026, also independently confirmed according to the linked review. This is prior work. The suite below certifies the numerical upper bounds, without claiming to reproduce that external construction.\n\n- **Certified unconditional LP upper bounds ($k \\le 226$ and $k \\le 231$; pure or degenerate):** Let $A_j$ and $B_i = 2^{k-n}\\sum_{j=0}^n A_j P_i^{(n)}(j)$ be the Shor–Laflamme stabilizer and normalizer weight enumerators (`Phys. Rev. Lett.` **78**, 1600, 1997), where $P_i^{(n)}(x) = [z^i](1+3z)^{n-x}(1-z)^x$ are the quaternary Krawtchouk polynomials and $B_i = A_i$ for $0 \\le i < d$ with $A_0 = B_0 = 1$. Taking $r = d - 5$ and the degree-$(d-1)$ nonnegative polynomial\n  $$f(x) := (n - x)^r \\big(P_0^{(n-r)}(x) + P_1^{(n-r)}(x) + P_2^{(n-r)}(x)\\big)^2 = \\sum_{i=0}^{d-1} c_i P_i^{(n)}(x),$$\n  exact rational arithmetic (`verify.py`) confirms $f(x) \\ge 0$ for all $0 \\le x \\le n$ and $c_0 f(i) \\ge f(0) c_i$ for all $1 \\le i < d$, yielding the unconditional bound $2^{n-k} \\ge f(0)/c_0$ valid for **every** stabilizer code (pure or degenerate):\n  - At $(n, d) = (245, 5)$: $2^{245-k} \\ge 269{,}746 > 2^{18} = 262{,}144 \\implies k \\le 226$ (matching the pure quantum Hamming ceiling, here certified without assuming purity).\n  - At $(n, d) = (252, 6)$: $2^{252-k} \\ge 1{,}132{,}516 > 2^{20} = 1{,}048{,}576 \\implies k \\le 231$ (strictly tighter than the pure quantum Hamming ceiling $k \\le 233$ and quantum Singleton ceiling $k \\le 242$).\n- **Exact tightness of the standard shadow LP at $k = 226$ and $k = 231$:** As verified in exact rational arithmetic in `verify.py`, both $(245, 226, 5)$ (supported on even stabilizer weights $\\{0, 172, 176, 184, 188, 198\\}$) and $(252, 231, 6)$ (supported on even weights $\\{0, 178, 180, 192, 200, 210, 252\\}$) admit strictly positive rational enumerators with $B_1 = \\dots = B_{d-1} = 0$ and $B_i = S_i \\ge 0$ for all $0 \\le i \\le n$ (where $S_i$ is the Rains shadow enumerator, `IEEE Trans. Inf. Theory` **45**, 2361, 1999). These relaxation points leave the two upper endpoints feasible. Fractional enumerators do not imply physical codes.",
+ "still_open": null,
+ "results": [
+  {
+   "id": "PCR-5407",
+   "title": "A pure [[252,224,6]] stabilizer code from four Frobenius-coupled orbits, improving K(252,6) by two logical qubits",
+   "grade": "B",
+   "submitted": "2026-12-23",
+   "accepted": "2026-12-23",
+   "advance": "Lower bound on logical qubits for length 252, distance 6 raised from 222 to 224",
+   "direction": null,
+   "claim": "An explicit pure [[252,224,6]] binary stabilizer code with 28 checks on four length-63 orbits gives 224 ≤ K(252,6) ≤ 231, and it has exact distance 6.",
+   "holds_under": "",
+   "open": "The exact value of K(252,6) between 224 and 231 is not determined.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 5,
+    "claims_not_checked": 1,
+    "claims_refuted": 2
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Qingyun Qian",
+    "Huai-Ming Yu"
+   ],
+   "record": "r/PCR-5407.json"
+  },
+  {
+   "id": "PCR-4910",
+   "title": "A pure [[245,223,5]] code from seven cyclic orbits, improving the lower bound by two logical qubits",
+   "grade": "B",
+   "submitted": "2026-12-21",
+   "accepted": "2026-12-22",
+   "advance": "Lower bound on logical qubits for length 245, distance 5 raised from 221 to 223",
+   "direction": null,
+   "claim": "An explicit pure [[245,223,5]] binary stabilizer code from seven cyclic orbits gives 223 ≤ K(245,5) ≤ 226.",
+   "holds_under": "",
+   "open": "The exact value of K(245,5) between 223 and 226 is not determined.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 6,
+    "claims_not_checked": 0,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Qingyun Qian",
+    "Huai-Ming Yu"
+   ],
+   "record": "r/PCR-4910.json"
+  },
+  {
+   "id": "PCR-4704",
+   "title": "Support restrictions at both logical-dimension ceilings",
+   "grade": "B",
+   "submitted": "2026-12-21",
+   "accepted": "2026-12-22",
+   "advance": "Necessary support conditions for codes reaching the logical-qubit ceilings at n = 245 and 252",
+   "direction": null,
+   "claim": "Any [[245,226,≥5]] stabilizer code has minimum nonzero stabilizer weight at least 6, and any [[252,231,≥6]] code at least 15; two independent stabilizers must jointly cover at least 81 and 88 sites. Bounds are given up to subspace dimension ten.",
+   "holds_under": "",
+   "open": "It neither constructs nor excludes codes at the two ceilings in general; the ceilings fall only for codes with a stabilizer of weight at most 5 and 14.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 5,
+    "claims_not_checked": 0,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Qingyun Qian",
+    "Huai-Ming Yu"
+   ],
+   "record": "r/PCR-4704.json"
+  }
+ ]
+}

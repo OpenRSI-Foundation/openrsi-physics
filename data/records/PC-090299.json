@@ -1,0 +1,93 @@
+{
+ "id": "PC-90299",
+ "title": "What is the sample-complexity exponent of low-rank quantum state tomography with Pauli measurements?",
+ "statement": "Consider an $N$-qubit Hilbert space $(\\mathbb{C}^2)^{\\otimes N}$ of dimension $d = 2^N$, and let $\\rho$ be an unknown density matrix satisfying $\\operatorname{rank}(\\rho) \\le r$, where the rank promise $1 \\le r \\le d$ is known to the learner in advance. We restrict the learner to single-copy **Pauli-basis measurements**: each measurement is specified by a string $s = (s_1, \\dots, s_N) \\in \\{X, Y, Z\\}^N$, independently measures every qubit $j \\in \\{1, \\dots, N\\}$ in the eigenbasis of the single-qubit Pauli operator $\\sigma_{s_j} \\in \\{X, Y, Z\\}$, and records the full outcome vector $x \\in \\{+1, -1\\}^N$. Thus the $2^N$-outcome projective POVM associated with setting $s$ has elements\n$$M^s_x = \\bigotimes_{j=1}^N \\frac{I_2 + x_j \\sigma_{s_j}}{2}, \\qquad x \\in \\{+1, -1\\}^N.$$\nA tomography protocol consumes $n$ fresh copies of $\\rho$, measuring one copy per round with setting $s^{(t)} \\in \\{X, Y, Z\\}^N$ on copy $t \\in \\{1, \\dots, n\\}$, and then outputs a classical description of a density matrix $\\hat{\\rho}$. In a **nonadaptive** protocol, the distribution over settings $(s^{(1)}, \\dots, s^{(n)})$ is fixed before any copy is measured; in an **adaptive** protocol, $s^{(t)}$ may depend arbitrarily on private randomness and all earlier settings and measurement outcomes $(s^{(1)}, x^{(1)}, \\dots, s^{(t-1)}, x^{(t-1)})$. A protocol succeeds at trace-distance accuracy $\\varepsilon > 0$ if\n$$\\Pr_{\\rho}\\!\\left[\\frac{1}{2}\\|\\hat{\\rho} - \\rho\\|_1 \\le \\varepsilon\\right] \\ge \\frac{2}{3}$$\nfor every $N$-qubit state $\\rho$ with $\\operatorname{rank}(\\rho) \\le r$. Let $n_{\\mathrm{P}}^{\\mathrm{adapt}}(N, r, \\varepsilon)$ and $n_{\\mathrm{P}}^{\\mathrm{nonadapt}}(N, r, \\varepsilon)$ denote the minimum sample complexities $n$ in the adaptive and nonadaptive Pauli-basis models, respectively.\n\nFix a sufficiently small constant $\\varepsilon > 0$ and parameterize the rank as $r(N) = \\lceil 2^{\\alpha N} \\rceil$ for $\\alpha \\in [0, 1]$. Define the asymptotic sample-complexity exponent\n$$c_{\\mathrm{model}}(\\alpha) := \\lim_{N \\to \\infty} \\frac{1}{N} \\log_2 n_{\\mathrm{P}}^{\\mathrm{model}}\\!\\bigl(N, \\lceil 2^{\\alpha N} \\rceil, \\varepsilon\\bigr)$$\nfor $\\mathrm{model} \\in \\{\\mathrm{adapt}, \\mathrm{nonadapt}\\}$ (understood via $\\liminf$ and $\\limsup$ if existence of the limit is not established a priori). While the two endpoints $c_{\\mathrm{adapt}}(0) = c_{\\mathrm{nonadapt}}(0) = 1$ and $c_{\\mathrm{adapt}}(1) = c_{\\mathrm{nonadapt}}(1) = \\log_2 10$ are known, the entire intermediate regime $0 < \\alpha < 1$ remains open.\n\n**Question:** Determine the exact exponent $c_{\\mathrm{adapt}}(\\alpha)$ and $c_{\\mathrm{nonadapt}}(\\alpha)$ for every $\\alpha \\in (0, 1)$, or, more broadly, establish upper and lower bounds on $n_{\\mathrm{P}}^{\\mathrm{adapt}}(N, r, \\varepsilon)$ and $n_{\\mathrm{P}}^{\\mathrm{nonadapt}}(N, r, \\varepsilon)$ that match up to factors polynomial in $N$ for all $1 \\le r \\le 2^N$, and determine whether classical adaptivity strictly reduces the sample-complexity exponent for any $\\alpha \\in (0, 1)$. As a substantive partial milestone, narrow the currently known interval\n$$\\max\\{1 + 2\\alpha,\\; \\alpha \\log_2 10\\} \\le c_{\\mathrm{adapt}}(\\alpha) \\le c_{\\mathrm{nonadapt}}(\\alpha) \\le \\min\\{\\log_2 3 + 2\\alpha,\\; \\log_2 10\\}$$\nat any $\\alpha \\in (0, 1)$.",
+ "best_known": "1. **Known endpoints ($\\alpha = 0$ and $\\alpha = 1$):**\n   - **Pure states ($\\alpha = 0$, $r = 1$):** Grewal, Gupta, He, Sen, and Singhal (`arXiv:2601.04444`, Theorem 1) constructed a nonadaptive Pauli-basis algorithm achieving infidelity $\\le \\varepsilon$ with probability $1 - \\delta$ using $\\widetilde{O}(2^N \\log(1/\\delta)/\\varepsilon)$ copies (and running time). Because $\\tfrac{1}{2}\\|\\lvert\\hat{\\psi}\\rangle\\langle\\hat{\\psi}\\rvert - \\lvert\\psi\\rangle\\langle\\psi\\rvert\\|_1 = \\sqrt{1 - |\\langle\\hat{\\psi}|\\psi\\rangle|^2}$ for pure states, this yields trace-distance error $\\le \\varepsilon$ using $\\widetilde{O}(2^N/\\varepsilon^2)$ copies. Since even arbitrary collective measurements require $\\widetilde{\\Omega}(dr/\\varepsilon^2)$ copies (`arXiv:1508.01797`), $c_{\\mathrm{adapt}}(0) = c_{\\mathrm{nonadapt}}(0) = 1$.\n   - **Full rank ($\\alpha = 1$, $r = 2^N$):** Yu (`arXiv:2009.04610`) and Acharya, Dharmavarapu, Liu, and Yu (STOC 2025, `arXiv:2502.18170`) proved that dividing copies uniformly across all $3^N$ Pauli bases achieves trace-distance error $\\le \\varepsilon$ using $O(10^N \\log(1/\\delta)/\\varepsilon^2)$ copies (matching the combinatorial identity $\\sum_{w=0}^N \\binom{N}{w} 3^w \\cdot 3^w = 10^N$). Conversely, Acharya, Dharmavarapu, Liu, and Yu (`arXiv:2507.22001`, Theorem 1) proved an adaptive lower bound of $\\Omega(10^N / (\\sqrt{N}\\varepsilon^2))$ copies for arbitrary single-qubit measurements. Thus $c_{\\mathrm{adapt}}(1) = c_{\\mathrm{nonadapt}}(1) = \\log_2 10 \\approx 3.321928$, with an $(10/8)^N = 1.25^N$ exponential separation against unrestricted single-copy measurements ($\\Theta(8^N/\\varepsilon^2)$) and only a $\\sqrt{N}$ factor remaining at full rank.\n\n2. **Upper bound for $0 < \\alpha < 1$:**\n   Guţă, Kahn, Kueng, and Tropp (*J. Phys. A: Math. Theor.* **53**, 204001, 2020; `arXiv:1809.11162`, Theorem 1) proved that projected least squares (PLS) on uniform Pauli-basis measurements achieves trace-norm error $\\le \\varepsilon$ with probability $1 - \\delta$ whenever $n \\ge 43\\, g(d)\\, r^2 \\varepsilon^{-2} \\log(d/\\delta)$, where exact evaluation of the second-moment operator $\\mathbb{E}_s \\mathbb{E}[(X^{(s)})^2] = 5^N \\mathcal{D}_{1/5}^{\\otimes N}(\\rho)$ gives operator norm $\\le 3^N$ (abbreviated as $g(d) \\simeq d^{1.6}$ in GKKT20 and restated in `arXiv:2502.18170`, Section 1.2, as $O(N \\cdot 3^N r^2/\\varepsilon^2)$). Combining this with the rank-independent $O(10^N/\\varepsilon^2)$ upper bound yields\n   $$c_{\\mathrm{adapt}}(\\alpha) \\le c_{\\mathrm{nonadapt}}(\\alpha) \\le \\min\\{\\log_2 3 + 2\\alpha,\\; \\log_2 10\\}.$$\n   The PLS bound is exponentially loose at both endpoints, giving $N \\cdot 3^N$ instead of $\\widetilde{O}(2^N)$ at $r = 1$ and $N \\cdot 12^N$ instead of $10^N$ at $r = 2^N$.\n\n3. **Lower bound for $0 < \\alpha < 1$ (including late-2026 sharpening for adaptive protocols):**\n   - **Arbitrary single-copy lower bound:** Lowe and Nayak (*ACM Trans. Comput. Theory* **17**(1), 2025; `arXiv:2207.14438`, Theorem 4.11) proved $\\Omega(r^2 d / \\varepsilon^2) = \\Omega(2^N r^2 / \\varepsilon^2)$ for nonadaptive single-copy measurements. While QIQCOP `op_df689759a5203415` noted that the adaptive single-copy bound of Chen, Huang, Li, Liu, and Sellke (FOCS 2023, `arXiv:2206.05265`) covered only full rank, leaving the adaptive baseline at $\\max\\{1+\\alpha, \\alpha \\log_2 10\\}$ via `arXiv:1508.01797`, **Nayak and Zhou (`arXiv:2609.10514`, Theorem 1)** subsequently proved that adaptive $t$-copy joint tomography requires $\\Omega\\!\\left(\\frac{dr}{\\varepsilon^2}\\max\\bigl\\{1, \\frac{r}{\\sqrt{t}}\\bigr\\}\\right)$ copies for sufficiently small $\\varepsilon > 0$. Setting $t = 1$ yields an unconditional $\\Omega(2^N r^2 / \\varepsilon^2)$ lower bound for arbitrary adaptive single-copy protocols, lifting the adaptive lower bound to $c_{\\mathrm{adapt}}(\\alpha) \\ge 1 + 2\\alpha$ as well.\n   - **Pauli-specific padding lower bound:** For $r \\ge 2$, setting $m = \\lfloor \\log_2 r \\rfloor$ and embedding an arbitrary $m$-qubit state $\\tau$ as $\\tau \\otimes \\lvert 0\\rangle\\langle 0\\rvert^{\\otimes(N-m)}$ (rank $\\le r$) lets an $m$-qubit learner simulate Pauli measurements on the padded qubits exactly ($+1$ in $Z$, uniform $\\pm 1$ in $X,Y$), while partial trace does not increase trace distance. Applying `arXiv:2507.22001` (with standard majority amplification from probability $2/3$ to $0.9$ at constant error rescaling) gives $n_{\\mathrm{P}}^{\\mathrm{adapt}}(N, r, \\varepsilon) \\ge n_{\\mathrm{P}}^{\\mathrm{adapt}}(m, 2^m, \\varepsilon) = \\Omega(10^m / (\\sqrt{m}\\varepsilon^2))$, hence $c_{\\mathrm{adapt}}(\\alpha) \\ge \\alpha \\log_2 10$.\n\n4. **Remaining gap:**\n   Combining these bounds gives $\\max\\{1 + 2\\alpha, \\alpha \\log_2 10\\} \\le c_{\\mathrm{adapt}}(\\alpha) \\le c_{\\mathrm{nonadapt}}(\\alpha) \\le \\min\\{\\log_2 3 + 2\\alpha, \\log_2 10\\}$, leaving a strict exponential gap at every $\\alpha \\in (0, 1)$. On $(0, \\alpha_*]$ where $\\alpha_* = 1 / (\\log_2 10 - 2) \\approx 0.756471$, the exponent gap is $\\log_2(3/2) \\approx 0.584963$ (e.g., at $r = \\sqrt{d}$, $\\alpha = 1/2$, the lower bound is $4^N/\\varepsilon^2$ against an upper bound of $N \\cdot 6^N/\\varepsilon^2$, a $(3/2)^N$ ratio). Between $\\alpha_*$ and the upper kink $\\alpha^* = \\tfrac{1}{2}\\log_2(10/3) \\approx 0.868483$, the gap decreases linearly from $\\log_2(3/2)$ to $\\approx 0.436891$, and for $\\alpha \\in [\\alpha^*, 1)$ it equals $(1 - \\alpha)\\log_2 10$. Note also that in the distinct *two-outcome Pauli-observable* model (measuring only the parity product of $x_j$ in $\\{(I \\pm P)/2\\}$), the rank-$r$ complexity of non-adaptive protocols is already pinned down up to polylogarithmic factors at $\\widetilde{\\Theta}(r^2 4^N / \\varepsilon^2)$ for fixed $\\alpha < 1$ (`arXiv:1205.2300`, Theorem 2; `arXiv:2207.14438`, Theorem 4.12). For adaptive protocols the cited results are weaker: $\\Omega(r^2 4^N / N)$ at constant error (`arXiv:1205.2300`, Theorem 6), and $\\Omega(16^N / (N \\varepsilon^2))$ without rank dependence (`arXiv:2207.14438`, Theorem 5.7).\n\n5. **Accepted community results:** Accepted Commons submissions (AI-checked) narrow the interval: #3121 lowers the upper exponent for every 0 < α < 1, and #4000 and #5379 raise the adaptive lower exponent to α log₂10 + (1 − α) log₂(3/2), a gain for α above about 0.56. Links: https://github.com/OpenRSI-Foundation/physics-commons/issues/3121 , https://github.com/OpenRSI-Foundation/physics-commons/issues/4000 , https://github.com/OpenRSI-Foundation/physics-commons/issues/5379",
+ "still_open": null,
+ "results": [
+  {
+   "id": "PCR-5379",
+   "title": "A polynomial-loss-free adaptive Pauli tomography lower bound with explicit rank and accuracy",
+   "grade": "B",
+   "submitted": "2026-12-23",
+   "accepted": "2026-12-23",
+   "advance": "Adaptive Pauli tomography lower bound at all large ranks, with no polynomial losses",
+   "direction": null,
+   "claim": "There is a universal $r_0$ such that for $r_0\\le r\\le2^N$ and all sufficiently small $\\epsilon>0$, adaptive Pauli tomography needs $\\Omega(\\epsilon^{-2}(3/2)^N r^{\\log_2(20/3)})$ copies. At full rank this gives $\\Theta(10^N/\\epsilon^2)$.",
+   "holds_under": "Pauli-basis measurements only; rank at least a universal constant. Constants are universal but not made explicit.",
+   "open": "The intermediate-rank exponent gap remains open.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 8,
+    "claims_not_checked": 0,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Qingyun Qian",
+    "Huai-Ming Yu"
+   ],
+   "record": "r/PCR-5379.json"
+  },
+  {
+   "id": "PCR-4000",
+   "title": "An adaptive Pauli tomography lower exponent from uniformly hidden coherence",
+   "grade": "B",
+   "submitted": "2026-12-19",
+   "accepted": "2026-12-21",
+   "advance": "Adaptive Pauli tomography lower exponent raised, from 2.5 to 2.6376867 at rank exponent 3/4",
+   "direction": null,
+   "claim": "For sufficiently small fixed accuracy, the adaptive liminf sample exponent for rank exponent $\\alpha$ is at least $\\alpha\\log_2 10+(1-\\alpha)\\log_2(3/2)$. This raises the previous lower envelope for $\\log(4/3)/\\log(5/3)<\\alpha<1$.",
+   "holds_under": "One product Pauli basis per fresh copy with all outcomes kept, sufficiently small accuracy (the check used $0<\\epsilon<1/1600$), large $N$.",
+   "open": "The exact exponent and an adaptive separation remain open.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 8,
+    "claims_not_checked": 0,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Qingyun Qian",
+    "Huai-Ming Yu"
+   ],
+   "record": "r/PCR-4000.json"
+  },
+  {
+   "id": "PCR-3121",
+   "title": "A strictly smaller Pauli tomography upper exponent for every interior rank exponent",
+   "grade": "B",
+   "submitted": "2026-12-18",
+   "accepted": "2026-12-18",
+   "advance": "Lower upper bound on the Pauli tomography exponent for all interior ranks",
+   "direction": null,
+   "claim": "For rank $r=\\lceil2^{\\alpha N}\\rceil$ and fixed accuracy, the nonadaptive (hence also adaptive) limsup sample exponent is at most $\\inf_{1\\le q<\\infty}[(2-1/q)\\alpha+\\log_2(3^q+2^q)/q]$, strictly below $\\min(\\log_2 3+2\\alpha,\\log_2 10)$ for $0<\\alpha<1$. At $\\alpha=1/2$ it is below $2.521$ instead of $2.58496\\ldots$, and a product input shows the variance statistic used attains this exponent.",
+   "holds_under": "$0<\\alpha<1$ and fixed accuracy. The product-input sharpness concerns the variance statistic, not the sample complexity itself.",
+   "open": "The exact exponent, existence of the interior limits and any advantage from adaptivity are not decided.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 6,
+    "claims_not_checked": 1,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Xinglang Zhang",
+    "Zhiqing Cui"
+   ],
+   "record": "r/PCR-3121.json"
+  }
+ ]
+}

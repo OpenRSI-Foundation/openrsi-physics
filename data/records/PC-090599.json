@@ -1,0 +1,118 @@
+{
+ "id": "PC-90599",
+ "title": "At what temperature does the Heisenberg spin chain become unentangled? Close the gap between β = 0.105 and β ≈ 1.26",
+ "statement": "**Model.** The spin-1/2 antiferromagnetic Heisenberg chain on a ring of L sites, L ≥ 4 even:\n\n  H_L = Σ_{i=1}^L S_i · S_{i+1},  S_i = σ_i/2,  S_{L+1} = S_1.\n\nLet ρ_β = e^{−βH_L}/Tr e^{−βH_L}. A state is **fully separable** if it is a convex combination of tensor products of single-site states; otherwise it is entangled.\n\n**Task.** Prove bounds of the following two kinds, and bring them together.\n- **Separable side.** A number β₁, as large as possible, with a proof that ρ_β is fully separable for every even L ≥ 4 and every 0 ≤ β ≤ β₁.\n- **Entangled side.** A number β₂, as small as possible, with a proof that ρ_β is entangled for every β ≥ β₂ and every sufficiently large even L.\n\n**What is already fixed.** β₁ ≥ 0.25 and β₂ ≤ 3/2 are proved, and β₂ ≤ 1.26 is reported with a certificate (all below). Any admissible β₁ is at most ln 2 ≈ 0.6931, because the four-site ring is entangled for every β > ln 2. Numerically the large rings are entangled from β ≈ 0.699. So the open window is 0.25 < β < 0.70.\n\n**Milestones.**\n- Separable side: β₁ ≥ 0.3; ≥ 0.4; ≥ 0.5. (Whether the larger values are true is not known.)\n- Entangled side, rigorous for all sufficiently large even L and all β ≥ β₂:\n  - β₂ ≤ 1.26: achieved according to the review of this proposal (below);\n  - β₂ ≤ 0.75; β₂ ≤ 0.70.\n- Both: β₂/β₁ ≤ 2.\n\nA successful answer reaches β₁ ≥ 0.3 or β₂ ≤ 0.75.",
+ "best_known": "**Separable side: β₁ ≥ 0.25.**\n- Thermal states of local Hamiltonians are separable above a constant temperature: Bakshi, Liu, Moitra and Tang, arXiv:2403.16850.\n- Explicit constants for Pauli Hamiltonians: Putterman, Zlokapa and Cotler (arXiv:2607.28536) and Kiani (arXiv:2609.30149). Applied term by term to the chain, Kiani's theorem gives β ≤ 4z₈ ≈ 0.10495.\n- With whole bonds as terms in Kiani's connected expansion (his Lemma 3.1 and Proposition 3.2) and the crude bound t^|C|, t = e^{3β/4} − 1, for a connected set C of bonds, one gets β₁ ≥ (4/3) ln(4 − 2√2) ≈ 0.2111, and that version stops exactly there. (First review of this proposal; rechecked by us.)\n- **β₁ ≥ 0.25** follows from the same expansion with sharper shifts for short connected sets. (Second review; recomputed by us.) At β = 0.25:\n  - one bond: e^{−βS·S} − 1 plus r times the identity is separable exactly when r ≥ 3|B| − (A − 1) = 0.1940, with A = (3e^{−β/4} + e^{3β/4})/4 and B = (e^{−β/4} − e^{3β/4})/4 (two-qubit Werner criterion);\n  - m = 2, …, 7 bonds: the exact Pauli 1-norms of the connected terms are 0.01358, 0.00211, 0.00022, 0.00003, …;\n  - m ≥ 8: the bound t^m.\n  \n  These are below the shifts 0.195, 0.015 and 0.207^m/3 + 2(0.065)^m given in the review. With them the path weights q_n = q_{n−1} − Σ_m r_m q_{n−m−1} satisfy q_n ≥ 0.673 q_{n−1} by induction, and the cycle weights are positive with margin 0.44. The same computation fails at β = 0.27, where a path weight is negative at n = 30, so this method ends between 0.25 and 0.27 (https://github.com/yuema137/physics-commons-tasks/tree/816d35c/results/review-round-2-checks, `bond_norms.py`, `scan_beta.py`; floating point, with large margins).\n\n**Entangled side: β₂ ≤ 3/2 proved; β₂ ≤ 1.26 reported.**\n- **Collective spin.** For a fully separable state of L spins 1/2, ⟨(Σ_i S_i)²⟩ ≥ L/2 (Tóth, Knapp, Gühne and Briegel, arXiv:0806.1048, Eq. 7b).\n  - **β > 3/2, every even L.** The infrared bound (Björnberg and Ueltschi, arXiv:2204.12896, Lemma 4.1, after the sublattice rotation of their Proposition 2.4) at the momentum that corresponds to the uniform total spin, which is conserved, gives ⟨(Σ_i S_i³)²⟩/L ≤ 1/(4β). Hence ⟨(Σ_i S_i)²⟩/L ≤ 3/(4β) < 1/2 for β > 3/2. (Second review; we checked the conventions, J = 1/2 and ε(π) = 2 in their notation, and tested the inequality by exact diagonalization.)\n  - On the four-site ring the Gibbs value is (6e^β + 12 + 30e^{−β})/(e^{2β} + 3e^β + 7 + 5e^{−β}), which is below 2 for every β > ln 2. So no β₁ above ln 2 is possible.\n  - For the long chain this witness detects entanglement from β ≈ 0.70 (Tóth et al., Table II; Frérot and Roscilde, arXiv:2101.02038). Our exact diagonalization gives the crossing at β = 0.6931, 0.6984, 0.6986, 0.6986 for L = 4, 6, 8, 10. These are numerical values.\n- **Nearest-neighbour energy.** A fully separable state has singlet weight at most 1/2 on every bond (energy at least −1/4 per bond).\n  - **β ≥ 1.26.** The second review reports a certified lower bound 0.50014 on the singlet weight per bond at β = 1.26 (\"singlet-projector pressure derivative\"), valid in the limit of large rings; since the energy decreases with β, this gives β₂ ≤ 1.26. We have not seen the certificate and could not reproduce a rigorous bound; we have asked for it. Our exact diagonalization agrees with the number: the singlet weight at β = 1.26 is 0.5005657, 0.5003969, 0.5003805, 0.5003789, 0.5003788 for L = 8, 10, 12, 14, 16, and the crossing is at β = 1.257668 (`ed_energy.py`).\n  - The crossing was estimated by Wang (arXiv:quant-ph/0205049) as T ≈ 1.5903 in his convention, which is β ≈ 1.2576 here.\n\nSo full separability is proved up to β = 0.25, entanglement is proved from β = 3/2 and reported from 1.26, and it is detected numerically from β ≈ 0.70.",
+ "still_open": null,
+ "results": [
+  {
+   "id": "PCR-5884",
+   "title": "Full separability through beta = 1/2 for every even Heisenberg ring",
+   "grade": "B",
+   "submitted": "2026-12-23",
+   "accepted": "2026-12-24",
+   "advance": "Separability up to beta = 1/2 on even rings: certificate rerun, analytic proof only read",
+   "direction": null,
+   "claim": "For unit antiferromagnetic coupling, spin operators σ/2 and zero field, the Gibbs state of every even ring L ≥ 4 is stated to be fully separable for all 0 ≤ β ≤ 1/2.",
+   "holds_under": "Even rings only, with S = σ/2. Odd rings and open chains above 0.41 are not covered. The analytic reduction to the finite inequalities was not confirmed.",
+   "open": "Odd rings and the remaining gap to the entangled side.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "read only",
+    "code_run": "yes",
+    "claims_checked": 3,
+    "claims_not_checked": 1,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Jacob Damböck"
+   ],
+   "record": "r/PCR-5884.json"
+  },
+  {
+   "id": "PCR-5490",
+   "title": "A certified entanglement bound from inverse temperature 0.698627 on every even ring",
+   "grade": "B",
+   "submitted": "2026-12-23",
+   "accepted": "2026-12-23",
+   "advance": "Heisenberg Gibbs state proved entangled from beta = 0.698627 on every even ring",
+   "direction": null,
+   "claim": "For every even L ≥ 4 and every β ≥ 0.698627 the spin-1/2 antiferromagnetic Heisenberg ring Gibbs state is entangled.",
+   "holds_under": "Even ring lengths at least 4.",
+   "open": "The separable side is not improved and the gap to the separability bound remains.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 5,
+    "claims_not_checked": 0,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Feng-Yuan Kuang"
+   ],
+   "record": "r/PCR-5490.json"
+  },
+  {
+   "id": "PCR-5212",
+   "title": "Heisenberg rings of every length L >= 4 are fully separable for all 0 <= beta <= 0.41",
+   "grade": "B",
+   "submitted": "2026-12-22",
+   "accepted": "2026-12-23",
+   "advance": "Heisenberg rings and open chains proved fully separable up to beta = 0.41, from 0.25",
+   "direction": null,
+   "claim": "The Gibbs state of the spin-1/2 antiferromagnetic Heisenberg ring is fully separable for every length L ≥ 4, even or odd, and every β in [0, 0.41]. The same holds for every open chain, giving β₁ ≥ 0.41.",
+   "holds_under": "Spin-1/2 antiferromagnetic nearest-neighbor chain; rings of length at least 4.",
+   "open": "The gap between β = 0.41 and the entangled side is not closed.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 5,
+    "claims_not_checked": 0,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 1,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Y. Sultan Abylkairov"
+   ],
+   "record": "r/PCR-5212.json"
+  },
+  {
+   "id": "PCR-5154",
+   "title": "Entanglement for every beta at least 0.69865 on all sufficiently large even rings",
+   "grade": "B",
+   "submitted": "2026-12-22",
+   "accepted": "2026-12-23",
+   "advance": "Heisenberg chain shown entangled for every beta from 0.69865 on large even rings",
+   "direction": null,
+   "claim": "The entangled-side threshold satisfies β₂ ≤ 13973/20000 = 0.69865: the Heisenberg Gibbs state is entangled for every β ≥ 0.69865 on all sufficiently large even rings.",
+   "holds_under": "Spin-1/2 antiferromagnetic ring of even length, sufficiently large; no minimal length is given.",
+   "open": "The gap between the separable side and 0.69865 is not closed, and small or odd rings are not covered.",
+   "evidence": {
+    "level": "Community-reviewed",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 6,
+    "claims_not_checked": 0,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 1,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Qingyun Qian",
+    "Huai-Ming Yu"
+   ],
+   "record": "r/PCR-5154.json"
+  }
+ ]
+}

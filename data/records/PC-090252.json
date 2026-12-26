@@ -1,0 +1,93 @@
+{
+ "id": "PC-90252",
+ "title": "Minimum-coherence approximate mutually unbiased bases in composite dimensions: a 4-tier benchmark with a 50-digit mpmath verifier",
+ "statement": "Fix the complex Hilbert space $\\mathbb{C}^6$ and $k = 4$ orthonormal bases. Given a quadruple of unitary matrices $U_1, U_2, U_3, U_4 \\in U(6)$ whose columns $|u_{a,j}\\rangle$ ($a \\in \\{1,\\dots,4\\}$, $j \\in \\{0,\\dots,5\\}$) form $4$ orthonormal bases, define the worst-case pairwise cross-basis coherence:\n$$\\mu(U_1, \\dots, U_4) = \\max_{1 \\le a < b \\le 4} \\max_{0 \\le j, l < 6} \\left|\\langle u_{a,j} | u_{b,l} \\rangle\\right| = \\max_{1 \\le a < b \\le 4} \\|U_a^\\dagger U_b\\|_{\\max},$$\nsubject to the unitarity constraint\n$$\\|U_a^\\dagger U_a - I_6\\|_\\infty \\le 10^{-12} \\qquad \\forall a \\in \\{1, \\dots, 4\\}.$$\n\nBecause each pair $(U_a, U_b)$ is unitary, $\\sum_{j,l=0}^{5} |\\langle u_{a,j} | u_{b,l} \\rangle|^2 = \\mathrm{Tr}((U_a^\\dagger U_b)(U_b^\\dagger U_a)) = 6$, which enforces the universal cross-basis MUB / Welch floor\n$$\\mu(6, 4) = \\min_{U_1, \\dots, U_4 \\in U(6)} \\mu(U_1, \\dots, U_4) \\ge \\frac{1}{\\sqrt{6}} \\approx 0.408248,$$\nwith equality if and only if $\\{U_1, \\dots, U_4\\}$ is an exact set of $4$ mutually unbiased bases (MUBs) in $\\mathbb{C}^6$. Since four MUBs are proven not to exist in dimension $d = 6$ ($M(6) = 3$), $\\mu(6, 4) > 1/\\sqrt{6}$ strictly, though its exact value remains unknown. Accepted solutions #2719 and #3294 (AI-checked) report explicit but extremely small lower-bound gaps above $1/\\sqrt{6}$.\n\nThe scope of this submission is strictly the single instance $(d, k) = (6, 4)$ (`easy_d6_k4`):\n\n| Instance | $d$ | $k$ | Welch Floor $1/\\sqrt{6}$ | Frontier / Motivation |\n|---|---:|---:|---:|---|\n| `easy_d6_k4` | 6 | 4 | 0.408248 | Exact 4-MUB proven not to exist ($M(6)=3$); approximate MUB / Welch frontier |\n\n**Open Question:**\nDetermine the exact minimum mutual coherence $\\mu(6, 4)$ over quadruples of orthonormal bases in $\\mathbb{C}^6$ (or prove an explicit certified lower bound $\\mu(6, 4) \\ge 1/\\sqrt{6} + \\varepsilon$ for an explicit $\\varepsilon > 0$). Our explicit family (`easy_d6_k4` in `submissions/L3_challenger.json`) gives the best known upper bound $\\mu(6, 4) \\le 0.421535$ (vs. the Welch floor $1/\\sqrt{6} \\approx 0.408248$, $+3.25\\%$ above floor; $90$ tight overlaps matching $90$ reduced tangent DOF and `clarke_max_sq_descent_unit_box = 0.0`).",
+ "best_known": "For `easy_d6_k4` (`(d, k) = (6, 4)`), a verified, strictly monotonic 4-tier ladder (`L0`–`L3`) is included in `submissions/`, with all tiers satisfying $\\|U_a^\\dagger U_a - I_6\\|_\\infty < 10^{-14}$ and 50-digit `mpmath` cross-check agreement within $10^{-13}$:\n\n| Instance | $d$ | $k$ | Welch Floor $1/\\sqrt{6}$ | L0 (`Haar`) $\\mu$ | L1 (`Baseline`) $\\mu$ | L2 (`Challenger`) $\\mu$ | L3 (`Minimax`) $\\mu$ | Gap vs Floor (L3) | Max Unitarity Err (L3) |\n|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|\n| `easy_d6_k4` | 6 | 4 | 0.408248 | 0.823562 | 0.666667 | 0.466644 | **0.421535** | +3.25% | 4.79e-16 |\n\n**Stationarity & Barrier Note (via unregularized HiGHS Clarke LP on the active overlap set):**\n- `easy_d6_k4` (`0.421535`): Genuine first-order stationary barrier (`clarke_max_sq_descent_unit_box = 0.0`, 90 tight overlaps matching 90 reduced tangent DOF within $10^{-4}$ across multiple independent restarts).\n\n**Note on auxiliary instances in the pinned repository:** For completeness, the pinned repository also ships two auxiliary instances, `(10, 4)` and `(12, 6)`, which are **NOT** part of this open question:\n- `med_d10_k4` (`(10, 4)`): best known upper bound `0.342068`, locally stationary within its basin (`clarke_max_sq_descent_unit_box = 8.73e-14`), while other restarts settle into distinct local basins (`0.34241`–`0.34243`).\n- `hard_d12_k6` (`(12, 6)`): best known upper bound `0.321479`, **NOT** locally stationary (`clarke_max_sq_descent_unit_box = 9.17e-4`), so small improvements there would reflect optimizer effort rather than answer a question.",
+ "still_open": null,
+ "results": [
+  {
+   "id": "PCR-3307",
+   "title": "Exact algebraic family c = (1+sqrt(33))/16 and certified radius-0.008 local-minimum theorem",
+   "grade": "B",
+   "submitted": "2026-12-18",
+   "accepted": "2026-12-19",
+   "advance": "Exact 4-basis construction at (1+√33)/16 in dimension 6, with no better triple nearby",
+   "direction": null,
+   "claim": "An exact algebraic family gives μ(6,4) ≤ (1+√33)/16 = 0.421535165... . For 0 < d ≤ 0.008 from the family, the triple alone has squared coherence above c^2 + d^2/1000, c = (1+√33)/16, so any improvement must leave this neighborhood.",
+   "holds_under": "The local bound concerns triples at distance d ≤ 1/125 from the constructed family; it rests on exact computer certificates.",
+   "open": "This does not show μ(6,4) = (1+√33)/16: configurations far from the family are not covered.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 6,
+    "claims_not_checked": 0,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Huai-Ming Yu",
+    "Qingyun Qian"
+   ],
+   "record": "r/PCR-3307.json"
+  },
+  {
+   "id": "PCR-3294",
+   "title": "Improved certified lower bound mu(6,4) > 1/sqrt(6) + 2^(-8*10^47) via 42-phase sparse resultant",
+   "grade": "C",
+   "submitted": "2026-12-18",
+   "accepted": "2026-12-19",
+   "advance": "Larger but still tiny gap for four bases in dimension 6 claimed; key lemma not confirmed",
+   "direction": null,
+   "claim": "Claimed: μ(6,4) > 1/√6 + 2^(-8·10^47) for exact orthonormal bases, obtained with a 42-phase torus and a sparse resultant bound; using only the absence of four mutually unbiased bases, 2^(-8·10^69).",
+   "holds_under": "Depends on computer-assisted, unrefereed classification results for mutually unbiased bases in dimension six, which were not replayed.",
+   "open": "The exact value of μ(6,4) remains open.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "read only",
+    "code_run": "yes",
+    "claims_checked": 4,
+    "claims_not_checked": 3,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Huai-Ming Yu",
+    "Qingyun Qian"
+   ],
+   "record": "r/PCR-3294.json"
+  },
+  {
+   "id": "PCR-2719",
+   "title": "An explicit positive gap above the Welch floor for four bases in dimension six",
+   "grade": "B",
+   "submitted": "2026-12-18",
+   "accepted": "2026-12-18",
+   "advance": "Tiny explicit gap above the Welch floor for four bases in dimension six, given a cited theorem",
+   "direction": null,
+   "claim": "μ(6,4) ≥ 1/√6 + 2^-(10^67), already for three orthonormal bases and one extra unit vector. Using only the absence of four mutually unbiased bases gives 1/√6 + 2^-(10^92).",
+   "holds_under": "Conditional on a computer-assisted, unrefereed classification of mutually unbiased bases in dimension six (arXiv:2611.06917), whose correctness was not checked.",
+   "open": "The exact optimum for (6,4) remains open; the gap is a separation certificate, not an estimate of its size.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 5,
+    "claims_not_checked": 0,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 1,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Xinglang Zhang",
+    "Zhiqing Cui"
+   ],
+   "record": "r/PCR-2719.json"
+  }
+ ]
+}

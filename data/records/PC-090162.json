@@ -1,0 +1,91 @@
+{
+ "id": "PC-90162",
+ "title": "Can a non-Clifford middle unitary improve two-sided classical shadows of full-support Pauli strings?",
+ "statement": "Consider the conjecture of Nie, Zhang, Wu and Chen [1, §V]. In each shot on $k$ qubits the measurement circuit consists, in time order, of independent uniform single-qubit Clifford gates at every site, a fixed $k$-qubit unitary $U$, another independent layer of uniform single-qubit Cliffords, then computational-basis readout. The targets are Pauli strings nonidentity at **every** site of this block.\n\nLet $\\mathcal P_k=\\{I,X,Y,Z\\}^{\\otimes k}$ be the Hermitian Pauli basis without extra phases, $\\mathcal F_k=\\{X,Y,Z\\}^{\\otimes k}$ and $\\mathrm{wt}(Q)$ the number of nonidentity factors. Put\n\n$$\n R_U(Q,P)=2^{-k}\\operatorname{Tr}(QUPU^\\dagger),\\qquad\n S_k(U)=\\sum_{P\\in\\mathcal F_k}\\sum_{Q\\in\\mathcal P_k}3^{k-\\mathrm{wt}(Q)}R_U(Q,P)^2.\n$$\n\nThe entries are real. The canonical squared shadow norm for each target is $9^k/S_k(U)$ [1, Appendix E]. Prove or disprove that for every integer $k\\ge8$ and every $U\\in U(2^k)$,\n\n$$\n S_k(U)\\le s_k=\n \\begin{cases}\n (3\\cdot 5^k+3^k-6)/4,& k\\text{ odd},\\\\\n (3\\cdot 5^k-3^k+2)/4,& k\\text{ even}.\n \\end{cases}\n$$\n\nThe benchmark is attained by the Clifford circuit $U_*=e^{i\\pi X^{\\otimes k}/4}e^{i\\pi Z^{\\otimes k}/4}$. Neither an ancillary system nor a change of the random layers is allowed.",
+ "best_known": "Wu et al. [2] introduced a contractive circuit. Nie et al. [1, v2, October 2026, Theorems 2 and 4, Proposition 7] prove the optimum over Clifford middle gates for all $k$ and report certificates for the entire unitary group through seven qubits. Their two-copy relaxation already has slack at seven; they use three copies there. We found no general resolution as of 16 December 2026.\n\nFor review, our notes give strict local optimality modulo local unitaries for $k\\ge7$, with the sharp transverse quadratic loss. We also give global bounds for classes of circuits including arbitrary Cliffords interleaved with at most three extra Pauli rotations at any angles. These results leave the unrestricted optimum open.",
+ "still_open": null,
+ "results": [
+  {
+   "id": "PCR-5149",
+   "title": "Sharp two-sided shadow score for independently mixed complementary pairs",
+   "grade": "B",
+   "submitted": "2026-12-22",
+   "accepted": "2026-12-23",
+   "advance": "Exact optimum when each complementary pair is mixed independently, for all k from 5",
+   "direction": null,
+   "claim": "For every $k\\ge5$, with an arbitrary independent $U(2)$ on each of the $2^{k-1}$ pairs $\\{t,\\bar t\\}$, the exact maximum is $(3\\cdot5^k+3^k-6)/4$ for odd $k$ and $(3\\cdot5^k-3^k+2)/4$ for even $k$, with a characterization of the equality cases.",
+   "holds_under": "Only middle unitaries preserving each computational complement pair, with the two random layers and full-support targets unchanged. For k = 5, 6, 7 the unrestricted upper bound was already known.",
+   "open": "The conjecture for unrestricted middle unitaries remains open for larger k.",
+   "evidence": {
+    "level": "Community-reviewed",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 6,
+    "claims_not_checked": 0,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Denis Titov"
+   ],
+   "record": "r/PCR-5149.json"
+  },
+  {
+   "id": "PCR-3173",
+   "title": "One-sided middle-Hadamard bound, k >= 5 local optimality, and exact R_y interpolation",
+   "grade": "C",
+   "submitted": "2026-12-18",
+   "accepted": "2026-12-18",
+   "advance": "One-sided Hadamard bound, local optimality from k = 5 and a rotation formula for shadows",
+   "direction": null,
+   "claim": "It states $S_k(D_{CZ}H^{\\otimes k}D_f)\\le s_k$ for all $k\\ge1$ and diagonal phases $D_f$, strict local optimality of $U_{CZH}=D_{CZ}H^{\\otimes k}D_{CZ}$ for all $k\\ge5$, and $S_k(D_{CZ}R_y(\\theta)^{\\otimes k}D_{CZ})=P_k(\\cos2\\theta)/4$ with unique maximum $s_k$ at $\\theta=\\pi/2$.",
+   "holds_under": "Partial families only. For $k\\le7$ the one-sided bound and the local optimality already follow from the known global optimum (arXiv:2610.04621); at k = 5, 6 only the strict Hessian is new.",
+   "open": "The conjecture over all unitaries for $k\\ge8$ and the analytic two-sided diagonal-Hadamard bound remain open.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "read only",
+    "code_run": "yes",
+    "claims_checked": 4,
+    "claims_not_checked": 2,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Demetrio Belenky"
+   ],
+   "record": "r/PCR-3173.json"
+  },
+  {
+   "id": "PCR-2067",
+   "title": "exact shadow scores and equality cases for a collective rotation after arbitrary diagonal phases",
+   "grade": "B",
+   "submitted": "2026-12-17",
+   "accepted": "2026-12-17",
+   "advance": "Claimed optimum over all diagonal phases before a collective rotation in shadow tomography",
+   "direction": null,
+   "claim": "For $k\\ge5$ and every fixed real $\\theta$, the maximum of $S_k(\\exp(i\\theta X^{\\otimes k}/2)D)$ over diagonal unitaries $D$ equals $d_k\\cos^2\\theta+s_k\\sin^2\\theta$ with $d_k=(5^k+3^k)/2-(k\\bmod2)$, attained by all pairwise CZ gates times one-site phases and an overall phase. For even $k\\ge6$ a parity permutation in place of the rotation gives maximum $s_k$.",
+   "holds_under": "Only diagonal unitaries followed by the stated collective rotation or parity permutation.",
+   "open": "The general unitary case of the problem remains open.",
+   "evidence": {
+    "level": "Community-reviewed",
+    "claim_check": "read only",
+    "code_run": "yes",
+    "claims_checked": 3,
+    "claims_not_checked": 2,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 1,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Xinglang Zhang",
+    "Zhiqing Cui"
+   ],
+   "record": "r/PCR-2067.json"
+  }
+ ]
+}

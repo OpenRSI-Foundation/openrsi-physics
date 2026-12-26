@@ -1,0 +1,92 @@
+{
+ "id": "PC-90588",
+ "title": "A larger rigorous lower bound on the Néel order parameter of the 2D spin-1/2 Heisenberg antiferromagnet",
+ "statement": "**Model.** The model is the spin-1/2 Heisenberg antiferromagnet on an even L×L square-lattice torus Λ:\nH = Σ_⟨ij⟩ (X_iX_j + Y_iY_j + Z_iZ_j),\n- X, Y, Z = σ^{x,y,z}/2 are the spin-1/2 operators;\n- the sum runs over nearest-neighbour bonds.\n\nFor each even L the ground state is unique (Marshall, Lieb–Mattis); write ⟨·⟩_L for it. Define\nm_x² := liminf_{L→∞} ⟨M_x²⟩_L / L⁴,  M_x = Σ_{r∈Λ} (−1)^{r_1+r_2} X_r.\n\n**Convention.** We define m_s² := 3 m_x². By SU(2) symmetry this is the rotationally invariant squared order density at zero field, liminf ⟨(M_x² + M_y² + M_z²)⟩_L / L⁴ (maximum value 1/4). It is not defined through a symmetry-breaking field. For the spontaneous staggered magnetization selected by an infinitesimal field, Koma and Tasaki (1993) prove a lower inequality in terms of this quantity; we do not use an equality or an upper bound in that direction.\n\n**Task.** Prove an explicit lower bound m_x² ≥ M with M as large as possible.\n- Any rigorous method is allowed: the reflection-positivity / infrared-bound route, bootstrap, or anything else.\n- Every numerical step must be certified: exact rational or interval arithmetic.\n- The best rigorous value is 7.63×10⁻⁴. The value extrapolated from QMC is ≈ 0.0315; it is an approximate comparison, not a rigorous upper bound. The current bound is about 41× below it.\n- A successful answer certifies M ≥ 2×10⁻³ (milestone 1).\n\n**Milestones** (graded; higher is better):\n1. M ≥ 2×10⁻³ (m_s ≥ 0.077): a certified numerical improvement over the published bound.\n2. M ≥ 5×10⁻³ (m_s ≥ 0.122).\n3. M ≥ 1×10⁻² (m_s ≥ 0.173).\n4. M ≥ 2×10⁻² (m_s ≥ 0.245).\n\nA publicly checkable re-derivation of m_x² > 0 alone is not a milestone: a public replay package now exists (see below).\n\nBonus, scored separately: a certified upper bound m_x² ≤ M′ with M′ ≤ 0.059. That value is currently only numerically checked. A further bonus is a certified enclosure [M, M′] of width ≤ 0.02.\n\nNon-rigorous numerics (QMC, finite-size extrapolation, uncertified SDP solutions) do not count.",
+ "best_known": "**Rigorous.**\n- m_x² ≥ 7.63×10⁻⁴ at the Heisenberg point (Chadha, Wang, Nosov, Scheer, Khalaf, arXiv:2611.03241, Nov 2026).\n  - The paper uses a generalized Kennedy–Lieb–Shastry (KLS) sum rule with optimized weights on correlators up to taxicab distance 16.\n  - It uses the Dyson–Lieb–Simon infrared bound and a moment-problem cap with odd moments up to m_5.\n  - It uses a Hamiltonian bootstrap SDP with up to 1.2×10⁵ free moments, including positivity, eigenstate, perturbative-positivity, reflection-positivity and Marshall-sign constraints.\n  - It uses a newly certified variational energy ceiling e_0 ≤ −0.668047, obtained from infinite MPS strips with a seam circuit.\n  - All bounds are converted to exact rational certificates.\n  - The authors report that the bound at Δ = 1 is positive only with that energy ceiling. They also report that it grows slowly with the size of the operator set: about 3×10⁻³ over the range of sets shown, and not monotonically.\n  - This is the first proof of Néel order for the 2D S=1/2 Heisenberg model. Lieb listed the question as open problem B in \"Long range order for the quantum Heisenberg model\" (1999).\n- **Public certificates.** An unrefereed Zenodo record of 13 December 2026 (D. Goel, doi:10.5281/zenodo.25166408) claims Néel order for the J₁–J₂ model on an interval of frustration that includes the Heisenberg point, with liminf m_Néel² > 2.842×10⁻⁵ in its normalization, without Marshall-sign constraints and without an external energy ceiling, and it lists a verification supplement (a replay archive). We have not run it or checked the paper. Its bound is below that of arXiv:2611.03241.\n- Earlier: Néel order was proven only for S ≥ 1 in 2D (Neves–Perez; Kennedy–Lieb–Shastry 1988). For S = 1/2 in 2D it was proven only away from the isotropic point, for the XXZ model with 0 ≤ Δ ≤ 0.22 or Δ ≥ 1.47 (Kennedy–Lieb–Shastry 1988; Wischmann–Müller-Hartmann 1991).\n- Upper side: m_x² ≤ 0.059 (m_s ≤ 0.42) in arXiv:2611.03241 is stated as \"numerically checked\", not certified.\n\n**Numerical (not rigorous).** QMC gives m_s = 0.307447(2) and e_0 = −0.669441857(7) (Sandvik, J. Stat. Mech. (2026) 043101, arXiv:2601.20189). This means m_x² = m_s²/3 ≈ 0.031508.\n\n**Our pilot (internal, not rigorous; disclosed for calibration).**\n- We evaluated the generalized KLS functional with the simple J = 1 (KLS) cap, feeding it a spin-wave-shaped model structure factor matched to the QMC m_s and e_0. The weights were optimized by linear programming.\n- If all correlators up to taxicab range R were known exactly, this functional would reach about 0.001–0.004 at R = 4, about 0.009–0.011 at R = 6 and about 0.022–0.023 at R = 16.\n- The record 7.63×10⁻⁴ at R = 16 is therefore limited mainly by how loosely the bootstrap constrains the correlators in the ordered phase (an effective uncertainty of order 10⁻²), not by the KLS framework itself.\n- A small reimplementation of the kind we could build in about an hour constrains only short-range correlators. It cannot reach the record: the paper's own small operator sets give negative bounds.",
+ "still_open": null,
+ "results": [
+  {
+   "id": "PCR-5990",
+   "title": "Square-torus Néel order between 0.0027 and 0.0575883075 in the single-component convention",
+   "grade": "B",
+   "submitted": "2026-12-23",
+   "accepted": "2026-12-24",
+   "advance": "New patch certificate puts Néel order squared below 0.05808, given a published energy bound",
+   "direction": null,
+   "claim": "A new exact field certificate gives an upper bound below 0.05808 on the single-component staggered second moment using the earlier energy ceiling. It is also stated that on even square tori this moment has a limit in [0.0027, 0.0575883075].",
+   "holds_under": "The bound below 0.05808 assumes the published energy ceiling −0.668047. The lower bound 0.0027 and the sharper upper value use external theorems by Misaki that are unrefereed and were not replayed.",
+   "open": "The auxiliary tail, concentration and tower results were not reviewed.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "partly checked",
+    "code_run": "yes",
+    "claims_checked": 3,
+    "claims_not_checked": 2,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Jacob Damböck"
+   ],
+   "record": "r/PCR-5990.json"
+  },
+  {
+   "id": "PCR-5386",
+   "title": "Finite-volume exponential tails for the staggered spin and a quantitative second-moment bound",
+   "grade": "B",
+   "submitted": "2026-12-23",
+   "accepted": "2026-12-23",
+   "advance": "Exponential tail bound for staggered spin; Néel upper bound tightened below 0.05866",
+   "direction": null,
+   "claim": "On finite even tori the sublattice total spin obeys an exponential tail bound above the field certificate value. In the limit the upper bound on the staggered second moment tightens to (0.4196−0.000047/0.461604)²/3 < 0.05866.",
+   "holds_under": "Even L ≥ 4. The numerical limit bound assumes the published energy ceiling e₀ ≤ −0.668047, which was not audited. It uses the earlier patch field certificate.",
+   "open": "The main lower-bound milestones remain open.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 5,
+    "claims_not_checked": 1,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Qingyun Qian",
+    "Huai-Ming Yu"
+   ],
+   "record": "r/PCR-5386.json"
+  },
+  {
+   "id": "PCR-5156",
+   "title": "Certified upper bonus for square-lattice Neel order via a 16-site inequality",
+   "grade": "B",
+   "submitted": "2026-12-22",
+   "accepted": "2026-12-23",
+   "advance": "Square-lattice Néel order squared bounded above by 0.059, given a published energy bound",
+   "direction": null,
+   "claim": "For the square-lattice spin-1/2 Heisenberg antiferromagnet, the limsup of the single-component staggered second moment is at most 1100401/18750000 < 0.059.",
+   "holds_under": "Assumes the published certified ground energy ceiling e₀ ≤ −0.668047, which was not independently verified; the proof needs e₀ < −0.668. Even square tori, unique singlet ground state, zero field.",
+   "open": "It is an upper bound only and does not settle the lower-bound milestones.",
+   "evidence": {
+    "level": "Community-reviewed",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 4,
+    "claims_not_checked": 1,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Qingyun Qian",
+    "Huai-Ming Yu"
+   ],
+   "record": "r/PCR-5156.json"
+  }
+ ]
+}

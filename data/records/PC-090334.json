@@ -1,0 +1,96 @@
+{
+ "id": "PC-90334",
+ "title": "What is the exact two-way distillable entanglement of a finite-energy mixed two-mode Gaussian state?",
+ "statement": "What is the exact two-way distillable entanglement of a finite-energy mixed two-mode Gaussian state?\n\nLet $\\rho_{AB}$ be a finite-energy mixed two-mode Gaussian density operator on one bosonic mode at Alice ($A$) and one bosonic mode at Bob ($B$). Using canonical quadrature operators $\\hat{\\mathbf{R}} = (\\hat{q}_A, \\hat{p}_A, \\hat{q}_B, \\hat{p}_B)^T$ satisfying $[\\hat{R}_j, \\hat{R}_k] = i (\\Omega_2)_{jk}$ with $\\Omega_k := \\bigoplus_{j=1}^k \\begin{pmatrix} 0 & 1 \\\\ -1 & 0 \\end{pmatrix}$, any such Gaussian state is uniquely specified by its first-moment vector $\\mathbf{d} := \\operatorname{Tr}(\\rho_{AB}\\hat{\\mathbf{R}}) \\in \\mathbb{R}^4$ and real symmetric $4 \\times 4$ covariance matrix (in vacuum-$I$ units)\n$$V_{jk} := \\operatorname{Tr}\\!\\left[\\rho_{AB}\\{\\hat{R}_j - d_j,\\, \\hat{R}_k - d_k\\}\\right] = \\begin{pmatrix} A & C \\\\ C^T & B \\end{pmatrix}, \\qquad V + i\\Omega_2 \\succeq 0,$$\nwith finite total mean photon number $\\bar{n}_{\\mathrm{tot}}(\\rho_{AB}) := \\operatorname{Tr}[\\rho_{AB}(\\hat{n}_A + \\hat{n}_B)] = \\frac{1}{4}\\operatorname{Tr}(V - I_4) + \\frac{1}{2}\\|\\mathbf{d}\\|_2^2 < \\infty$ and at least one symplectic eigenvalue of $V$ strictly exceeding $1$ (mixedness).\n\nLet $\\Lambda_k$ range over arbitrary trace-preserving quantum protocols acting on $k$ copies $\\rho_{AB}^{\\otimes k}$ using unrestricted local operations and unlimited two-way classical communication (two-way LOCC), where non-Gaussian local operations, auxiliary quantum registers, and measurements are explicitly permitted. Define the two-qubit maximally entangled Bell-pair density operator and the trace norm by\n$$\\Phi_2 := \\tfrac{1}{2}(|00\\rangle + |11\\rangle)(\\langle 00| + \\langle 11|), \\qquad \\|X\\|_1 := \\operatorname{Tr}\\sqrt{X^\\dagger X}.$$\nA rate $r \\ge 0$ (in ebits per copy) is achievable if there exists a sequence of allowed two-way LOCC protocols $(\\Lambda_k)_{k \\ge 1}$ such that\n$$\\lim_{k \\to \\infty} \\left\\|\\Lambda_k(\\rho_{AB}^{\\otimes k}) - \\Phi_2^{\\otimes \\lfloor r k \\rfloor}\\right\\|_1 = 0.$$\n\n**Open Question:** Determine the exact two-way distillable entanglement\n$$D_2(\\rho_{AB}) := D_{\\leftrightarrow}(\\rho_{AB}) := \\sup\\{r \\ge 0 : r \\text{ is achievable}\\}$$\nas an explicit computable function of the covariance matrix $V$ (or equivalently of the four local-symplectic standard-form invariants $(a, b, c_+, c_-)$) for arbitrary finite-energy mixed two-mode Gaussian states $\\rho_{AB}$.\n\n*(Disambiguation: Unlike Physics Commons `#2940` (`op_6f6de1a285416bb2`), which seeks the finite-copy optimal heralding probability $P_G^{(m)}(\\rho, r, \\varepsilon)$ of Gaussian LOCC plus vacuum projection acting on non-Gaussian inputs, and unlike `op_4b453163f7f8c748`, which asks for the LOCC entanglement cost $E_C(\\rho_V)$ of multimode $m,n \\ge 2$ PPT-entangled Gaussian states, the present problem concerns unrestricted non-Gaussian two-way LOCC entanglement distillation $D_2(\\rho_{AB})$ for two-mode ($1+1$) mixed Gaussian states. It is also distinct from channel-capacity problems (`#1684`, `#2893`, `op_e490c9462b37a548`, `op_1e7f431ed9013d1e`): while `arXiv:2612.27191v1` reduces the two-way capacities of single-mode phase-insensitive Gaussian channels to $D_2(\\omega_N)$ on the isotropic-block channel-output subfamily $\\omega_N$, the state-level formula $D_2(\\rho_{AB})$ remains explicitly open even there and for general asymmetric or phase-sensitive mixed two-mode Gaussian states.)*",
+ "best_known": "While positivity ($D_2(\\rho_{AB}) > 0$ vs. $= 0$) and boundary pure/quantum-limited subcases are settled, **no closed-form or computable exact formula for $D_2(\\rho_{AB})$ is known for general finite-energy mixed two-mode Gaussian states**, even as of December 2026:\n\n1. **Exact positivity criterion and Gaussian no-go (`GDCZ01`, `ESP02`, `GC02`, `Fiurášek 02`):** By Simon (`arXiv:quant-ph/9909044`) and Duan–Giedke–Cirac–Zoller (`arXiv:quant-ph/9908056`), a two-mode Gaussian state $\\rho_{AB}$ is separable if and only if its partial transpose $\\rho_{AB}^{T_B}$ is positive semidefinite (equivalently $\\widetilde{\\nu}_- \\ge 1$, where $0 < \\widetilde{\\nu}_- \\le \\widetilde{\\nu}_+$ are the symplectic eigenvalues of $V^{T_B} = \\Lambda_B V \\Lambda_B$ with $\\Lambda_B = \\operatorname{diag}(1,1,1,-1)$). Consequently $D_2(\\rho_{AB}) = 0$ whenever $\\widetilde{\\nu}_- \\ge 1$. Conversely, Giedke, Duan, Cirac, and Zoller (`arXiv:quant-ph/0104072`, Theorem 1) proved that every NPT bipartite Gaussian state is distillable, so every entangled two-mode Gaussian state satisfies $D_2(\\rho_{AB}) > 0$. Because Gaussian LOCC operations cannot increase entanglement or distill any Gaussian state (`arXiv:quant-ph/0204052`, `arXiv:quant-ph/0204069`, `arXiv:quant-ph/0204085`), non-Gaussian two-way LOCC is strictly required to achieve $D_2(\\rho_{AB}) > 0$.\n2. **Exact boundary cases (pure states and quantum-limited channel outputs):**\n   - For any **pure** two-mode Gaussian state (locally unitarily equivalent to a two-mode squeezed vacuum $|\\psi_N\\rangle$ with $\\nu_1 = \\nu_2 = 1$), entanglement concentration gives $D_2(|\\psi_N\\rangle\\langle\\psi_N|) = S(\\rho_A) = g(N) := (N+1)\\log_2(N+1) - N\\log_2 N$.\n   - For the special **mixed** subfamily generated by sending one half of $|\\psi_N\\rangle$ through a single-mode *quantum-limited* channel, pure loss $\\mathcal{L}_{\\eta,0}$ ($\\tau=\\eta\\in(0,1), v=0$) or quantum-limited amplification $\\mathcal{A}_{\\kappa,0}$ ($\\tau=\\kappa>1, v=\\kappa-1$), Pirandola (`arXiv:2610.06832`) and Pirandola–Barber–Banchi–Spedalieri (`arXiv:2612.27191v1`, Section 5.2 & Appendix E.6) proved that the Devetak–Winter hashing rate matches the regularized relative entropy of entanglement $E_R^\\infty(\\omega_N)$, yielding exact values $D_2(\\omega_N^{\\mathrm{loss}}) = g(N) - g((1-\\eta)N)$ and $D_2(\\omega_N^{\\mathrm{amp}}) = g(\\kappa N + \\kappa - 1) - g((\\kappa - 1)(N + 1))$.\n3. **General computable lower bounds (hashing and non-Gaussian qubit-projection distillation):**\n   - Extending the Devetak–Winter hashing inequality (`arXiv:quant-ph/0306078`, Theorem 10) to finite-energy bosonic states via local photon-number truncation and energy-constrained entropy continuity (`arXiv:1510.08863` Supp. Note 2; `arXiv:2612.27191v1` Sec. E.6) gives\n     $$D_2(\\rho_{AB}) \\ge L_{\\mathrm{hash}}(\\rho_{AB}) := \\max\\bigl\\{0,\\; S(\\rho_A) - S(\\rho_{AB}),\\; S(\\rho_B) - S(\\rho_{AB})\\bigr\\},$$\n     where $S(\\rho_V) = \\sum_j g\\!\\left(\\frac{\\nu_j - 1}{2}\\right)$ in terms of the symplectic eigenvalues $\\nu_j \\ge 1$ of $V$.\n   - Whenever noise drives $L_{\\mathrm{hash}}(\\rho_{AB}) = 0$ despite $\\widetilde{\\nu}_- < 1$, non-Gaussian local projections onto finite-dimensional (e.g., $\\{|0\\rangle,|1\\rangle\\}^{\\otimes 2}$) subspaces followed by Bell-diagonal twirling, DEJMPS recurrence (`arXiv:quant-ph/9604039`), and hashing, or channel-adapted multi-rail/lookahead distillation (`arXiv:2303.12867`, `arXiv:2609.27792`), yield explicit strictly positive certified lower bounds $L_{\\mathrm{proj}}(\\rho_{AB}) > 0$ (for example, $L_{\\mathrm{proj}} = 0.001447$ for thermal loss $\\eta=0.5, \\bar{n}=0.45, N=0.8$ and $L_{\\mathrm{proj}} = 0.003454$ for the asymmetric phase-sensitive state $(a,b,c_+,c_-) = (2.2, 3.6, 2.3, -2.0)$ where $L_{\\mathrm{hash}} = 0$).\n4. **General computable upper bounds (logarithmic negativity, REE/Rains, and squashed entanglement):**\n   Every finite-energy two-mode Gaussian state satisfies\n   $$D_2(\\rho_{AB}) \\le \\min\\bigl\\{R^\\infty(\\rho_{AB}),\\; E_R^\\infty(\\rho_{AB}),\\; E_{\\mathrm{sq}}(\\rho_{AB}),\\; E_N(\\rho_{AB})\\bigr\\},$$\n   where Vidal–Werner logarithmic negativity (`arXiv:quant-ph/0102117`, `arXiv:quant-ph/0505071`) gives $E_N(\\rho_V) = \\log_2\\|\\rho_V^{T_B}\\|_1 = \\max\\{0, -\\log_2\\widetilde{\\nu}_-\\}$, any separable Gaussian comparison state $\\sigma_{\\mathrm{sep}}$ gives a computable relative-entropy bound $E_R(\\rho_V) \\le S(\\rho_V\\|\\sigma_{\\mathrm{sep}})$ (`arXiv:1510.08863` Theorem 7), and any physical Gaussian extension $V_{ABE}$ gives $E_{\\mathrm{sq}}(\\rho_V) \\le \\frac{1}{2}I(A;B\\mid E)_{V_{ABE}}$ (`arXiv:quant-ph/0308088`, `arXiv:1310.0129`).\n5. **December 2026 channel-state reduction and remaining open gap (`arXiv:2610.08786v2`, `arXiv:2610.26783v2`, `arXiv:2612.27191v1`):**\n   - For the 3-parameter noisy isotropic-block channel-output subfamily $\\omega_N = (\\mathrm{id} \\otimes \\mathcal{G}_{\\tau,v})(\\psi_N)$ ($\\max\\{0,\\tau-1\\} < v < \\tau$), Barber–Pirandola (`arXiv:2610.26783v2`, Theorem 4 / Corollary K.3) and Pirandola (`arXiv:2610.08786v2`, Theorem 1) prove exact equality of the regularized Rains bound, regularized REE, and PPT-assisted distillable entanglement:\n     $$D_{\\mathrm{PPT}}(\\omega_N) = R^\\infty(\\omega_N) = E_R^\\infty(\\omega_N) = F_{\\tau,v}(N),$$\n     with a strictly positive integral gap $F_{\\tau,v}(N) - I_{\\mathrm{hash}}(N) = \\int_t^{\\min(N,y)} \\log_2\\!\\left(\\frac{1+N+y-z}{z}\\right) dz > 0$ for all $N > 0$.\n   - In December 2026, Pirandola, Barber, Banchi, and Spedalieri (`arXiv:2612.27191v1`, Corollary 1 & Section 7) prove that two-way quantum and secret-key capacities of phase-insensitive Gaussian channels reduce to $D_2(\\omega_N)$ and $K_2(\\omega_N)$, and explicitly highlight that determining $D_2(\\omega_N)$ (and whether $D_2(\\omega_N) = F_{\\tau,v}(N)$ or strictly less) remains the central open problem.\n   - For **arbitrary** mixed two-mode Gaussian states, with four independent local-symplectic invariants $(a, b, c_+, c_-)$, asymmetric marginals $a \\ne b$, and phase-sensitive correlations $c_+ \\ne -c_-$, even $R^\\infty(\\rho_V)$ and $E_R^\\infty(\\rho_V)$ remain unknown in closed form, leaving a substantial open gap $0 < L_{\\mathrm{best}}(V) \\le D_2(\\rho_V) \\le U_{\\mathrm{best}}(V)$ (e.g., $[0.136518, 0.323993]$ at $(2.5, 4.0, 2.75, -2.4)$ and $[0.003454, 0.207881]$ at $(2.2, 3.6, 2.3, -2.0)$).",
+ "still_open": null,
+ "results": [
+  {
+   "id": "PCR-3996",
+   "title": "A uniform Gaussian NPT distillation floor independent of input energy",
+   "grade": "C",
+   "submitted": "2026-12-19",
+   "accepted": "2026-12-21",
+   "advance": "Gaussian distillation lower bound made independent of input energy",
+   "direction": null,
+   "claim": "For Bell-diagonal inputs with $h=2F-1>0$ the stationary recurrence yields at least $h^\\alpha/600$. For any finite NPT Gaussian bipartition with $z=(1-\\nu)/(1+\\nu)>0$ this gives $D_2\\ge(2z/5)^\\alpha/960$, with $\\alpha$ as in #3234.",
+   "holds_under": "$\\nu$ is the least partially transposed symplectic eigenvalue of a finite Gaussian state; the gain is relative to the coarse coefficient $c=1/(3\\cdot4^{10})$, and two-mode uniformity is not claimed as new.",
+   "open": "The full covariance-dependent optimum remains open.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 7,
+    "claims_not_checked": 0,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [
+    "PCR-3234"
+   ],
+   "alerts": [],
+   "authors": [
+    "Qingyun Qian",
+    "Huai-Ming Yu"
+   ],
+   "record": "r/PCR-3996.json"
+  },
+  {
+   "id": "PCR-3974",
+   "title": "Larger certified distillation rates for five Gaussian benchmarks by sharing the vacuum",
+   "grade": "B",
+   "submitted": "2026-12-19",
+   "accepted": "2026-12-20",
+   "advance": "Larger certified distillation rates on Gaussian benchmarks A to D by sharing the vacuum",
+   "direction": null,
+   "claim": "A finite LOCC instrument that shares the vacuum weight across overlapping photon-number filters gives strict lower bounds of 0.017619559, 0.008462123, 0.004589397 and 0.002769367 ebits per input copy for benchmarks A to D. The case E value 0.018386987 is correct but already implied by earlier literature.",
+   "holds_under": "The five Gaussian states of section 6 of #3234; gains are relative to the rates displayed there.",
+   "open": "No optimality or matching upper bound is claimed.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 4,
+    "claims_not_checked": 0,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [
+    "PCR-3234"
+   ],
+   "alerts": [],
+   "authors": [
+    "Xiao Huang"
+   ],
+   "record": "r/PCR-3974.json"
+  },
+  {
+   "id": "PCR-3234",
+   "title": "A power-law LOCC distillation bound for all NPT two-mode Gaussian states and five improved benchmarks",
+   "grade": "B",
+   "submitted": "2026-12-18",
+   "accepted": "2026-12-19",
+   "advance": "Certified distillation rates improved on five entangled two-mode Gaussian benchmarks",
+   "direction": null,
+   "claim": "Finite LOCC witnesses give strict lower bounds 0.009252746, 0.004400489, 0.002214307, 0.001363071 and 0.007290593 ebits per copy on five NPT two-mode Gaussian benchmarks. A uniform power-law lower bound on two-way distillable entanglement, with exponent $\\alpha\\approx3.8263778226$, is claimed for all NPT two-mode Gaussian states.",
+   "holds_under": "Centered two-mode Gaussian states with smaller partially transposed symplectic eigenvalue $\\nu<1$; the uniform bound depends on total photon number $E$. Benchmark gains are relative to the proposal's own baseline, not to optimized protocols.",
+   "open": "No matching converse or exact mixed-state formula is given.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "partly checked",
+    "code_run": "yes",
+    "claims_checked": 4,
+    "claims_not_checked": 2,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 2,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Xinglang Zhang",
+    "Zhiqing Cui"
+   ],
+   "record": "r/PCR-3234.json"
+  }
+ ]
+}
