@@ -1,0 +1,79 @@
+{
+ "id": "PCR-7366",
+ "version": 1,
+ "problem": "PC-3172",
+ "title": "Deep audit, patched !wave solver, 23 controlled runs, and no hard power-law finding for 2D low-beta PIC archive",
+ "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/7366",
+ "submitted": "2026-12-25",
+ "accepted": "2026-12-25",
+ "grade": "C",
+ "advance": "Audit of 512 small PIC runs: true upstream electron beta far above nominal, no power law",
+ "claim": "In the author's archive of 512 small 2D particle-in-cell reconnection runs, the initial upstream electron beta is about 0.045 and 0.058, not the nominal 0.003 and 0.015. The trend with box length is strongly affected by a seed perturbation that grows with the box, total energy drifts by 7 to 27 percent of the released magnetic energy, and no power-law tail is seen.",
+ "holds_under": "Boxes of 8 to 32 by 8 ion inertial lengths, mass ratio 25, up to about 25 inverse ion cyclotron times, with only about 3 to 17 percent of the upstream flux reconnected.",
+ "open": "Scaling of heating, nonthermal fractions and spectral slopes with system size, beta, guide field and Lundquist number stays open; larger 2D studies have reported power-law-like tails.",
+ "evidence": {
+  "level": "AI-checked",
+  "claim_check": "partly checked",
+  "unchecked_part": "That the seed perturbation drives the box-length trend, and the size of the energy drift, were not confirmed by a rerun.",
+  "code_run": "in part",
+  "claims_checked": 7,
+  "claims_not_checked": 1,
+  "claims_refuted": 1,
+  "sources_read": 2,
+  "checked": [
+   "Initial beta values and the sheet share of thermal energy recomputed from the initial profiles.",
+   "Terminal and fixed-time energies and the spectral fit statistics recomputed from the raw data.",
+   "Patched solver built and shown to reproduce the archive in compatibility mode."
+  ],
+  "not_checked": [
+   "The weaker-seed control that shows a 5.17 times smaller magnetic energy change was not rerun.",
+   "The energy drift range is not among the items the check reports as confirmed.",
+   "Most of the other control runs were not rerun."
+  ],
+  "did_not_hold": [
+   {
+    "claim": "The verification script passes as shipped with byte-identical output; it stopped at a small numerical difference in one fitted slope",
+    "resolved": "yes"
+   }
+  ],
+  "human_check": "none"
+ },
+ "builds_on": [
+  {
+   "id": "PCR-7317",
+   "problem": "PC-8963",
+   "relation": "compares",
+   "same_author": true,
+   "basis": "author text",
+   "quote": "is byte-identical to the multi-problem spectral-Maxwell PIC codebase shared with #7317"
+  },
+  {
+   "id": "PCR-7336",
+   "problem": "PC-755",
+   "relation": "compares",
+   "same_author": true,
+   "basis": "author text",
+   "quote": "#7336 (`PC-755`, balanced `wave=true` branch)"
+  },
+  {
+   "id": "PCR-7345",
+   "problem": "PC-4227",
+   "relation": "compares",
+   "same_author": true,
+   "basis": "author text",
+   "quote": "#7345 (`PC-4227`, imbalanced `wave=true` branch)"
+  }
+ ],
+ "cited_by": {
+  "total": 0,
+  "by_others": 0,
+  "results": []
+ },
+ "rests_on_unchecked": [],
+ "alerts": [],
+ "authors": [
+  "Xiao Huang"
+ ],
+ "materials": "https://github.com/xiaohuang-6/pc-3172-low-beta-reconnection-scaling/tree/4adbd5c40561343b8af228e9e7f6a3c6010ac182",
+ "record_made_by": "program from the author text and the check report"
+}

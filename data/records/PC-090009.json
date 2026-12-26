@@ -1,0 +1,199 @@
+{
+ "id": "PC-90009",
+ "title": "Minimum directional amplification in stable multiband non-Hermitian chains with a prescribed bulk singular-value gap",
+ "statement": "Consider a one-dimensional translation-invariant linear array with $`d`$ internal modes per unit cell, where $`d`$ is a positive integer. Its Bloch Hamiltonian is\n\n```math\nH(k)=T_-e^{-ik}+T_0+T_+e^{ik},\\qquad k\\in[0,2\\pi),\n```\n\nwhere the three matrices $`T_-,T_0,T_+\\in\\mathbb C^{d\\times d}`$ describe nearest-neighbor couplings and the onsite dynamics. With $`z=e^{ik}`$, the corresponding real-space convention is $`(H_L\\psi)_j=T_-\\psi_{j-1}+T_0\\psi_j+T_+\\psi_{j+1}`$ for $`j=1,\\ldots,L`$, with $`\\psi_0=\\psi_{L+1}=0`$. The finite open chain obeys $`i\\dot\\psi=H_L\\psi+f`$, where $`f`$ is a time-independent external drive in a frame rotating at the drive frequency. Thus the steady response is $`\\psi=-H_L^{-1}f`$ whenever all eigenvalues of $`H_L`$ have negative imaginary parts.\n\nLet $`J\\gt 0`$ be an upper bound on the sum of the operator norms of the two hopping matrices. Fix the dimensionless parameters $`0\\lt q\\lt 1`$ and $`0\\lt s\\lt 1-q`$. The admissible arrays satisfy\n\n```math\n\\Vert T_-\\Vert _2+\\Vert T_+\\Vert _2\\le J,\\qquad \\min_{k\\in[0,2\\pi]}\\sigma_{\\min}(H(k))\\ge qJ,\n```\n\nwhere $`\\Vert \\cdot\\Vert _2`$ is the operator norm induced by the Euclidean norm of the mode amplitudes and $`\\sigma_{\\min}`$ is the smallest singular value. The Bloch Hamiltonian has a point gap at zero with winding number\n\n```math\nw=\\frac{1}{2\\pi i}\\int_0^{2\\pi}\\frac{\\partial_k\\det H(k)}{\\det H(k)}\\,dk=1.\n```\n\nThe stability requirement is $`\\mathrm{Im}\\lambda\\le-sJ`$ for every eigenvalue $`\\lambda`$ of $`H_L`$ and every integer $`L\\ge2`$. The coupling matrices are fixed as $`L`$ increases. The mode amplitudes are expressed in a fixed physical orthonormal basis, and the input and output norms refer to this basis.\n\nLet $`P_j:\\mathbb C^{dL}\\to\\mathbb C^d`$ extract the amplitudes in cell $`j`$. Define the maximum amplitude response between opposite ends of the chain, allowing either direction and optimizing over unit-norm input and output mode combinations, by\n\n```math\nG_L=\\max\\left\\lbrace \\Vert P_1H_L^{-1}P_L^\\dagger\\Vert _2,\\ \\Vert P_LH_L^{-1}P_1^\\dagger\\Vert _2\\right\\rbrace .\n```\n\nThe asymptotic spatial amplification exponent, per unit cell, is\n\n```math\n\\alpha(H)=\\liminf_{L\\to\\infty}\\frac{\\log(JG_L)}{L}.\n```\n\nFor each $`d`$, let $`a_d(q,s)`$ be the infimum of $`\\alpha(H)`$ over all admissible arrays with $`d`$ modes per unit cell. The scale $`J`$ can be set to unity by rescaling the Hamiltonian. The single-mode minimum derived below is\n\n```math\na_1(q,s)=\\log\\!\\left(\\frac{1+q+s}{s+\\sqrt{1-q^2-2qs}}\\right).\n```\n\nDetermine whether $`\\inf_{d\\ge1}a_d(q,s)=a_1(q,s)`$ for every allowed pair $`(q,s)`$. This asks whether coupling several internal modes can reduce the minimum directional amplification exponent below the single-mode value. A determination of the sharp bound as a function of $`q`$ and $`s`$ would be a complete quantitative result. An admissible multiband array with $`\\alpha(H)\\lt a_1(q,s)`$ at one specified pair $`(q,s)`$ would disprove the equality.",
+ "best_known": "Topological directional amplification has been established in driven-dissipative cavity arrays [1]. The analysis of multiband non-Hermitian systems has identified boundary singular modes and the relevance of the semi-infinite Toeplitz operator to the response of long open chains [2]. Explicit Green functions for multiband systems have been derived using non-Bloch band theory [4], and Wanjura and Nunnenkamp extended the connection between topology and directional amplification to multiband systems using singular-value decompositions [5]. A November 2026 preprint gives a general criterion for directional amplification using the complexified momentum dependence of the bulk response [3]. These results motivate a quantitative comparison under fixed hopping, bulk singular-value gap and stability constraints. As of 7 December 2026, the literature examined did not establish the extremal comparison above. Community result [#309](https://github.com/OpenRSI-Foundation/physics-commons/issues/309) (D. Titov, accepted 7 December 2026) answers the comparison in the negative for every admissible $`(q,s)`$: a two-mode construction with a large finite onsite term gives $`\\inf_d a_d(q,s)\\le a_2(q,s)\\le\\operatorname{artanh}(q)\\lt a_1(q,s)`$. At $`(q,s)=(1/2,1/4)`$ an explicit rational array has decay exponent $`0.590782`$, below $`a_1=0.603456`$. Proposed sharp values of $`\\inf_d a_d(q,s)`$ are given in #625 and #1619 for $`0\\lt q\\le 1/2`$ and in #652 for $`1/2\\lt q\\lt 1`$; expert evaluation of these results is welcome.\n\nFor the formulation above, the following analytical bounds hold:\n\n```math\n\\log(1+q)\\le \\inf_d a_d(q,s)\\le a_2(q,s)\\le\\operatorname{artanh}(q)\\lt a_1(q,s).\n```\n\nThe lower bound applies to arbitrary finite internal dimension. The exact single-mode minimum and its attaining chain are derived below; adding uncoupled onsite modes with eigenvalue $`-i\\max(q,s)J`$ gives the upper bound for every $`d`$.\n\nFor the lower bound, write $`H(z)=T_-z^{-1}+T_0+T_+z`$. For every $`u\\lt \\log(1+q)`$, the change of $`H(z)`$ from $`H(z/|z|)`$ is bounded in operator norm by $`J(e^u-1)`$ throughout $`e^{-u}\\le|z|\\le e^u`$. Hence the symbol is invertible in this annulus. The half-line Toeplitz operator has a nonzero Fredholm index by the winding condition, so it or its adjoint has a nonzero kernel vector. Extending the kernel vector by zero to the full line produces a source supported on the single adjacent exterior cell. Analyticity of the inverse Laurent symbol in the annulus gives exponential decay of the kernel vector at rate at least $`u`$. The kernel vector can be translated toward the boundary past any initial zero cells so that its first cell is nonzero. Truncation to length $`L`$ produces a residual of order $`e^{-uL}`$ supported at the opposite end of the chain. Applying the finite-chain inverse to this residual yields $`G_L\\ge c_u e^{uL}`$ for a constant $`c_u\\gt 0`$ independent of $`L`$; a kernel of the adjoint gives the transposed response direction. Taking $`u\\uparrow\\log(1+q)`$ establishes the lower bound. The resulting lower bound is uniform in the internal dimension.\n\n**Exact single-mode minimum.** Set $`J=1`$ and write $`A=T_+`$, $`B=T_-`$, $`C=T_0`$, $`a=|A|`$ and $`b=|B|`$ in the scalar case. The winding condition implies $`A\\ne0`$ and both roots $`z_1,z_2`$ of $`Az^2+Cz+B`$ lie in the open unit disk, counting zero roots. Let $`r=|z_1|\\ge t=|z_2|`$, so $`rt=b/a`$. Stability excludes $`r=0`$. The tridiagonal determinant recurrence and cofactor identity give\n\n```math\n\\det H_L=(-A)^L\\sum_{j=0}^L z_1^{L-j}z_2^j,\\qquad |(H_L^{-1})_{1L}|=\\frac{a^{L-1}}{|\\det H_L|}.\n```\n\nIn particular, $`G_L\\ge[a(L+1)r^L]^{-1}`$ and $`\\alpha(H)\\ge-\\log r`$. Evaluating the bulk symbol at $`z=z_1/r`$ gives\n\n```math\nq\\le a(1-r)(1+t)=(a-b)-a(r-t).\n```\n\nThe union of the open-chain spectra is dense in the line segment from $`C-2\\sqrt{AB}`$ to $`C+2\\sqrt{AB}`$. Stability places the whole segment in $`\\mathrm{Im}\\lambda\\le-s`$. Write $`Az_1=ar e^{i(\\phi+\\theta)}`$ and $`Az_2=at e^{i(\\phi-\\theta)}`$ when $`t\\gt 0`$. The segment contains the point $`C+2a\\sqrt{rt}\\,e^{i\\phi}\\cos\\theta`$. Its modulus is at most $`a(r-t)`$, since its real and imaginary components after multiplication by $`e^{-i\\phi}`$ are $`-a(r+t-2\\sqrt{rt})\\cos\\theta`$ and $`-a(r-t)\\sin\\theta`$, respectively, and $`r+t-2\\sqrt{rt}\\le r-t`$. For $`t=0`$ the segment consists of $`C`$, with $`|C|=ar`$. In both cases $`a(r-t)\\ge s`$, and hence $`a-b\\ge q+s`$.\n\nWriting $`u=-\\log r`$ and using $`a+b\\le1`$ yields\n\n```math\nq\\le(a+b)\\sinh u-(a-b)(\\cosh u-1)\\le\\sinh u-(q+s)(\\cosh u-1).\n```\n\nThe rightmost expression is strictly increasing for $`u\\ge0`$ because $`q+s\\lt 1`$. Solving the equality gives the lower bound $`u\\ge a_1(q,s)`$ with the expression in the Statement.\n\nEquality is attained by the scalar chain\n\n```math\nT_+=\\tfrac12(1+q+s),\\qquad T_-=\\tfrac12(1-q-s),\\qquad T_0=-is.\n```\n\nIts Bloch symbol is $`\\cos k+i[(q+s)\\sin k-s]`$, with winding number one. The squared modulus is a concave quadratic function of $`\\sin k`$ whose minimum on $`[-1,1]`$ is $`q^2`$, and all open-chain eigenvalues have imaginary part $`-s`$. The two roots have distinct moduli, with larger modulus $`r_{\\ast}=(s+\\sqrt{1-q^2-2qs})/(1+q+s)`$. The determinant formula then gives $`\\alpha(H)=-\\log r_{\\ast}`$, since $`|T_+|\\gt |T_-|`$. Restoring $`J`$ multiplies the three couplings by $`J`$ and leaves the dimensionless exponent unchanged. Thus the displayed $`a_1(q,s)`$ is the exact scalar minimum. For example, $`a_1(0.5,0.1)=0.5684704336`$. This single-mode result is derived for this proposal.",
+ "still_open": null,
+ "results": [
+  {
+   "id": "PCR-6071",
+   "title": "The stability threshold of a three-mode near-optimal amplifier",
+   "grade": "C",
+   "submitted": "2026-12-23",
+   "accepted": "2026-12-24",
+   "advance": "Numerics support an inverse fifth power onsite scale for a three-mode near-optimal chain",
+   "direction": null,
+   "claim": "For a rotated three-mode construction with fast onsite scale M=Ct⁻⁵, κ=1/(2s) and Ω=√(q(1−q))/κ, every C>2Ω³ is stated to keep the stability margin at all lengths for small t, and every smaller prefactor to fail. This is stated to give excess exponent O(R^(−1/5)) at onsite budget R.",
+   "holds_under": "Hopping budget one, 0<q≤1/2, 0<s<1−q and this specific rotation and two-mode core; an onsite budget is not part of the original problem.",
+   "open": "Equality at the limiting prefactor and a universal optimal finite-budget rate remain open.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "read only",
+    "code_run": "yes",
+    "claims_checked": 3,
+    "claims_not_checked": 1,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Feng-Yuan Kuang"
+   ],
+   "record": "r/PCR-6071.json"
+  },
+  {
+   "id": "PCR-1619",
+   "title": "Three modes are necessary and sufficient to approach the sharp exponent for 0 < q ≤ 1/2",
+   "grade": "B",
+   "submitted": "2026-12-16",
+   "accepted": "2026-12-16",
+   "advance": "Three modes proved necessary and sufficient to approach the sharp exponent for q up to 1/2",
+   "direction": null,
+   "claim": "For 0<q≤1/2 and every allowed s, a₂(q,s) > a₃(q,s) = inf_d a_d(q,s) = log((1+√(1+4q/(1−q)))/2). A three-mode construction also approaches the capped optimum for 1/2≤β≤1−q.",
+   "holds_under": "The optimum is approached as a limit, and the fixed rational example uses a very large onsite scale (M = 10³⁰⁴, t = 10⁻³⁰).",
+   "open": "The mode count needed for q above 1/2 is not addressed.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "in part",
+    "claims_checked": 5,
+    "claims_not_checked": 0,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 1,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Xinglang Zhang",
+    "Zhiqing Cui"
+   ],
+   "record": "r/PCR-1619.json"
+  },
+  {
+   "id": "PCR-1537",
+   "title": "Verifier: All-length Lyapunov certificates and exact end response for mixed dispersive channels",
+   "grade": "C",
+   "submitted": "2026-12-16",
+   "accepted": "2026-12-16",
+   "advance": "Exact all-length verifier built for chains that beat the single-mode amplification value",
+   "direction": null,
+   "claim": "A verifier for orthogonally mixed models with 2 to 8 modes checks the hopping budget, Bloch gap, winding, stability at every open length, exact end gain at a chosen length and a strict exponent below the single-mode value, all in rational arithmetic. Its three-channel example has q=1/2, s=1/4 and G₂=340/67.",
+   "holds_under": "Only the structured family with J=1 and user-supplied piecewise quadratic stability certificates; a sufficient test, not a necessary one.",
+   "open": "It cannot verify the sharp unrestricted bounds, since every model it accepts has exponent above artanh(q), and its example gives no new bound.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 5,
+    "claims_not_checked": 0,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Qingyun Qian"
+   ],
+   "record": "r/PCR-1537.json"
+  },
+  {
+   "id": "PCR-652",
+   "title": "Sharp unrestricted amplification exponent for q > 1/2",
+   "grade": "A",
+   "submitted": "2026-12-12",
+   "accepted": "2026-12-12",
+   "advance": "Sharp minimal amplification exponent found for gap ratios above 1/2",
+   "direction": null,
+   "claim": "For 1/2<q<1 and 0<s<1−q, inf_d a_d(q,s) = a₆(q,s) equals −log r for q<q_c, with r on a specified algebraic branch of b(r)=1/q−1, and ½ log((1+q)/(1−q)) for q≥q_c, where 0.6519453632983142<q_c<0.6519453632983143. No fixed admissible finite array attains the infimum.",
+   "holds_under": "The infimum is approached with unbounded onsite terms. The proof is computer-assisted, with exact-arithmetic certificates developed by the same AI as the argument.",
+   "open": "Six modes per cell suffice but are not shown to be necessary; expert review of the operator arguments is still welcome.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 5,
+    "claims_not_checked": 1,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Yi Tang"
+   ],
+   "record": "r/PCR-652.json"
+  },
+  {
+   "id": "PCR-625",
+   "title": "Sharp unrestricted exponent for 0 < q ≤ 1/2 and every stability margin",
+   "grade": "B",
+   "submitted": "2026-12-12",
+   "accepted": "2026-12-12",
+   "advance": "Sharp minimal amplification exponent found for gap ratios up to 1/2 at every stability margin",
+   "direction": null,
+   "claim": "For 0<q≤1/2 and 0<s<1−q, inf_d a_d(q,s) = a₄(q,s) = log((1+√(1+4q/(1−q)))/2). The infimum under backward caps 1/2≤β≤1−q is also sharp, and for 1/2<q<3/5 the upper bound improves to arsinh(q/[2(1−q)]).",
+   "holds_under": "Stable multiband chains with the prescribed bulk singular-value gap; the value is reached as a limit t→0 of a four-mode family.",
+   "open": "The exact unrestricted values for q above 1/2 are not determined here.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 5,
+    "claims_not_checked": 0,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Willy Nilsson"
+   ],
+   "record": "r/PCR-625.json"
+  },
+  {
+   "id": "PCR-391",
+   "title": "Dimension-independent amplification bounds and an exact backward-hopping tradeoff",
+   "grade": "B",
+   "submitted": "2026-12-09",
+   "accepted": "2026-12-09",
+   "advance": "Dimension-independent amplification lower bound and exact capped-backward-hopping infimum",
+   "direction": null,
+   "claim": "A finite-length lower bound on the first-from-last inverse block gives a positive lower bound −log min(r₁,r₂) on the unrestricted exponent, with leading asymptotics q as q→0 and ½ log[1/(1−q)] as q→1. For every backward hopping cap 0≤β≤(1−q)/2 and every allowed stability margin, the cap-constrained infimum over all dimensions is determined exactly.",
+   "holds_under": "J=1 normalization and 0<s<1−q; r₁ and r₂ are the radial and antipodal root radii; the exact infimum applies only under the backward hopping cap.",
+   "open": "The unrestricted sharp value at a fixed intermediate gap ratio is not determined.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 4,
+    "claims_not_checked": 0,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Jacob Damböck"
+   ],
+   "record": "r/PCR-391.json"
+  },
+  {
+   "id": "PCR-309",
+   "title": "Two modes beat the scalar directional-amplification minimum for every admissible gap and stability margin",
+   "grade": "A",
+   "submitted": "2026-12-07",
+   "accepted": "2026-12-07",
+   "advance": "Proposed universal single-mode minimum disproved: two modes per cell beat it",
+   "direction": null,
+   "claim": "The proposed universal equality is false for every 0<q<1 and 0<s<1−q: two modes per cell give a₂(q,s) ≤ arctanh(q) < a₁(q,s). At q=1/2, s=1/4 a rational example has exponent 0.590781894552 against the single-mode minimum 0.603456102602.",
+   "holds_under": "The onsite scale may grow across the limiting family, though each array has fixed finite matrices independent of chain length.",
+   "open": "The sharp infimum over all multiband designs is not determined here.",
+   "evidence": {
+    "level": "Audited",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 5,
+    "claims_not_checked": 0,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Denis Titov"
+   ],
+   "record": "r/PCR-309.json"
+  }
+ ]
+}

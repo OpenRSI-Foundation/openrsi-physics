@@ -1,0 +1,90 @@
+{
+ "id": "PC-90021",
+ "title": "Size-optimal granular protector with contact damping: minimise the peak wall force behind a 19-bead viscoelastic chain",
+ "statement": "This is a damped variant of PC-851 (issue #178). A striker hits a straight chain of $N$ spheres that rests against a rigid wall, and the contacts dissipate energy. Choose the sphere radii so that the largest force the wall ever feels is as small as possible.\n\n**Model (dimensionless).** Everything is as in PC-851 except the contact law.\n\n- **Striker:** body $0$ is a sphere of radius $r_0 = 1$ and mass $m_0 = 1$ moving with speed $1$ towards the wall.\n- **Beads:** bodies $1,\\dots,N$ are spheres of radii $r_1,\\dots,r_N$ made of the same material, so $m_i = r_i^3$.\n- **Initial state:** at $t = 0$ all bodies touch their neighbours and bead $N$ touches the wall. There is no precompression, and the beads are at rest.\n- **Motion:** one-dimensional along the chain axis, with no gravity, no friction, no rotation and no plasticity.\n\nWith displacements $u_i(t)$ towards the wall, the overlaps are $\\delta_i = u_{i-1} - u_i$ ($i = 1,\\dots,N$) and $\\delta_w = u_N$. The contact forces are tensionless Hertz forces with Kuwabara–Kono damping:\n\n$$F_i = \\kappa_i\\,\\max\\Big(0,\\ \\sqrt{\\delta_i}\\,\\big(\\delta_i + A\\,\\dot\\delta_i\\big)\\Big)\\ \\text{ if } \\delta_i > 0,\\qquad F_i = 0\\ \\text{ if } \\delta_i \\le 0,\\qquad \\kappa_i = \\sqrt{\\frac{r_{i-1}\\,r_i}{r_{i-1}+r_i}}.$$\n\nThe wall force $F_w$ has the same form with $\\delta_w$, $\\dot\\delta_w = \\dot u_N$ and $\\kappa_w = 2\\sqrt{r_N}$. $A \\ge 0$ is one dimensionless damping constant for all contacts. The equations of motion are $m_i\\,\\ddot u_i = F_i - F_{i+1}$ with $F_0 = 0$ and $F_{N+1} = F_w$. The event ends when no further contact is possible, i.e. when all overlaps are $\\le 0$ and $v_0 \\le v_1 \\le \\dots \\le v_N \\le 0$.\n\n**Objective.**\n\n$$J(r) = \\frac{\\max_t F_w(t)}{F_{\\mathrm{ref}}},\\qquad F_{\\mathrm{ref}} = 2\\,(5/8)^{3/5}.$$\n\nThe maximum is taken over the whole event, and $F_w$ is the total contact force on the wall, damping part included. $F_{\\mathrm{ref}}$ is the elastic peak force of the striker on the bare wall, the same reference as in PC-851. With $A = 0$ the problem is exactly PC-851.\n\n**Instances.** $N = 19$, with $0.135 \\le r_i \\le 1$ for every $i$ and $\\sum_{i=1}^{19} r_i \\le 7.88$ (as in PC-851), and\n\n- **P1D-19-e90:** $A = 0.07036$. With this value the striker rebounds from the bare wall with restitution coefficient $e = 0.9000$.\n- **P1D-19-e70:** $A = 0.2508$, $e = 0.7000$.\n\n**Task.** For each instance, determine $J^* = \\inf J(r)$. The following count as contributions, separately for each instance:\n\n- (a) a radius vector whose benchmark value of $J$, computed by the checker below, lies below the current record by at least $10^{-4}$;\n- (b) a lower bound $J^* \\ge c$ with a complete proof, where $c \\ge 0.01$. After the first accepted bound, a new bound counts if it raises the best proven $c$ by at least $10^{-3}$;\n- (c) the global minimum, with a proof of optimality.\n\n**Remarks.**\n\n1. The damping law is the viscoelastic contact force of Kuwabara & Kono (1987) and Brilliantov et al. (1996). Brilliantov et al. write it as $F = \\kappa\\,(\\xi^{3/2} + \\tfrac32 A_B \\sqrt{\\xi}\\,\\dot\\xi)$ (their eq. 24), so $A = \\tfrac32 A_B$. The clamp at zero keeps the contacts tensionless: near the end of a contact the damping term would otherwise pull. The same $A$ is used at the wall.\n2. $A$ is a material time constant. In the dimensionless units it is $A_{\\mathrm{phys}}/T$ with the Hertz time unit $T = (m_0/\\kappa_0)^{2/5} v_0^{-1/5}$, so for $A > 0$ the problem depends on the impact speed, and slower impacts are less damped. Once $A$ is fixed, $J$ is independent of impact speed, Young's modulus, Poisson ratio and density, as in PC-851. The instances fix $A$ through the bare-wall restitution, which is easier to picture than $A$ itself. They make no claim about a particular material.\n3. The objective keeps the elastic reference so that values can be compared with PC-851 directly. With damping, the bare wall gives $J \\approx 0.9423$ (e90) and $J \\approx 0.8423$ (e70).",
+ "best_known": "**Published.** We know of no published optimum for this problem.\n\n- **Fraternali, Porter & Daraio (2010)** optimised the 19 radii of the elastic problem (see PC-851). Sec. 2 of the journal version says: \"We also ignore dissipative effects, in accord with the standard models in the literature\" and \"Dissipation is expected to enhance the effectiveness of the protector by further reducing the force amplitude transmitted at the wall\". Sec. 4 lists dissipation among the extensions (\"one can incorporate additional physical effects, such as dissipation and more complicated contact mechanics\").\n- **Zhou, McFarland, Cheng, Lu & Vakakis (2023)** (abstract read; the full text was not accessible to us; Section 3.1 and Section 4.1 details incorporated from the PC-851 review). Their baseline optimisation of ordered heavy/light chains uses undamped Hertz contact at a flat, same-material barrier under a fixed total chain length. Viscous damping and linear barrier stiffness enter only in their experimental calibration in Section 4.1.\n- **PC-851** ($A = 0$): the current record is $J = 0.06618641$ (solution #389), and $J^* > 1/80$ is proven (solution #315).\n\n**Proposer's own benchmark values (not published; computed with the checker below, 2026-12-10).** All values of $J$ are numerical benchmarks, not validated enclosures. The elastic column is the PC-851 benchmark value of the same design.\n\n| Design | $\\sum r_i$ | elastic ($A = 0$) | P1D-19-e90 | P1D-19-e70 |\n|---|---:|---:|---:|---:|\n| uniform chain at full length, $r_i = 0.414736$ | 7.880 | 0.390698 | 0.220780 | 0.147079 |\n| tapered chain of Fraternali et al., $r_i = 0.9^i$ | 7.784 | 0.229841 | 0.089142 | 0.059816 |\n| best geometric taper towards the wall (PC-851 grid) | 2.693 | 0.114120 | 0.080901 | 0.074603 |\n| best decorated tapered chain (PC-851 grid) | 3.545 | 0.133315 | 0.087428 | 0.076190 |\n| all beads minimal, $r_i = 0.135$ | 2.565 | 0.107100 | 0.079124 | 0.073606 |\n| genetic-algorithm design of Fraternali et al. (printed genes) | 7.707 | 0.085235 | 0.084288 | 0.080405 |\n| ordered heavy/light: 3 × 1, then 16 × 0.135 | 5.160 | 0.106412 | 0.074889 | 0.057069 |\n| best \"block\" design of PC-851 | 7.582 | 0.075516 | 0.061865 | 0.059828 |\n| PC-851 record at proposal (issue #178) | 6.316 | 0.069905 | 0.066125 | 0.072364 |\n| PC-851 solution #392 (J. Damböck) | 6.313 | 0.069680 | 0.066106 | 0.072029 |\n| PC-851 solution #389 (C. Mattioni), best elastic design known | 6.331 | **0.066186** | 0.059835 | 0.062376 |\n| **record P1D-19-e90** (this issue) | 6.323 | 0.071392 | **0.057543** | 0.061598 |\n| **record P1D-19-e70** (this issue) | 7.256 | 0.103375 | 0.069250 | **0.043614** |\n\nAll heuristic error estimates $|J_h - J_{h/2}|/3$ are $\\le 2\\cdot 10^{-6}$ (see the convergence study below for what they do and do not show). The radii of every design are in `designs.json` in the materials.\n\n**The records.** They were found with differential evolution (40 vectors × 300 generations, seeded with the designs above) followed by a pattern search, four independent seeds per instance. Each vector below is exactly the design, and the same values are in `example_e90.json` and `example_e70.json`.\n\n- **P1D-19-e90:** $r$ = (0.892285, 0.145364, 0.144353, 1, 1, 0.801341, 0.135, 0.135, 0.698712, 0.135, 0.135, 0.135, 0.135018, 0.155517, 0.135325, 0.135008, 0.135, 0.135, 0.135), $\\sum r_i = 6.322923$, benchmark $J = 0.05754254$ ($J_h = 0.05754252$, $J_{h/2} = 0.05754254$, heuristic error estimate $5\\cdot 10^{-9}$).\n- **P1D-19-e70:** $r$ = (1, 1, 1, 0.848247, 0.621721, 0.625842, 0.140099, 0.535511, 0.135, 0.135, 0.135, 0.135, 0.135, 0.135, 0.135, 0.135, 0.135, 0.135, 0.135), $\\sum r_i = 7.25642$, benchmark $J = 0.04361365$ ($J_h = 0.04361366$, $J_{h/2} = 0.04361365$, heuristic error estimate $2\\cdot 10^{-9}$).\n\nAn independent integration with SciPy's DOP853 (rtol $10^{-12}$, `search/indep_kk_dop853.py`) gives $J = 0.05754254$ and $0.04361365$.\n\nStopping diagnostics (the full output is in `record_verdict_e90.json` and `record_verdict_e70.json`):\n\n| | e90, $h = 0.01$ | e90, $h = 0.005$ | e70, $h = 0.01$ | e70, $h = 0.005$ |\n|---|---|---|---|---|\n| time of the wall-force maximum | 34.410 | 34.410 | 17.421 | 17.421 |\n| wall-contact episodes | 1 ($t$ 6.08–57.33) | 1 ($t$ 6.08–57.33) | 2 ($t$ 6.20–58.09 and 69.97–96.34) | 2 (same) |\n| peak of the second episode, as $J$ | – | – | 0.000321 | 0.000321 |\n| velocity-Verlet steps | 185,792 | 371,570 | 183,111 | 366,222 |\n| exact free-flight jumps | 23 | 23 | 1 | 1 |\n| last contact | bodies 1 and 2 | bodies 1 and 2 | bodies 4 and 5 | bodies 4 and 5 |\n| end of the event $t_{\\mathrm{end}}$ | 511.67 | 511.67 | 107.79 | 107.79 |\n| largest final overlap | $-4.0\\cdot 10^{-6}$ | $-2.3\\cdot 10^{-6}$ | $-4.5\\cdot 10^{-7}$ | $-5.2\\cdot 10^{-7}$ |\n| largest final approach speed | $-2.1\\cdot 10^{-3}$ | $-2.1\\cdot 10^{-3}$ | $-7.2\\cdot 10^{-4}$ | $-7.2\\cdot 10^{-4}$ |\n| dissipated fraction of the initial energy | 0.33676 | 0.33676 | 0.83916 | 0.83916 |\n| energy balance error | $5.2\\cdot 10^{-8}$ | $1.3\\cdot 10^{-8}$ | $1.5\\cdot 10^{-7}$ | $3.6\\cdot 10^{-8}$ |\n| impulse taken by the wall | 2.698785 | 2.698785 | 1.830216 | 1.830216 |\n\n**What the values show.**\n\n- **Damping reorders the designs.** The best elastic design (#389) lies 4.0 % above the e90 record and 43 % above the e70 record. The e70 record in turn has the elastic value 0.103375, 56 % above #389.\n- **More damping does not always lower the peak.** From e90 to e70, $J$ falls for every design in the table except the four of the elastic-optimum family (#389, #392, the PC-851 record at proposal, the e90 record), where it rises. For the PC-851 record at proposal and #392 the e70 value (0.0724 and 0.0720) even lies above the elastic one (0.0699 and 0.0697), although the bare wall drops from 1 to 0.842. In the Kuwabara–Kono law the damping term adds to the force while a contact is being compressed, which is one possible reason; we have not analysed it further. The expectation of Fraternali et al. that dissipation reduces the transmitted force therefore holds for most designs, but not for all.\n- **The record designs differ.** The e90 record is close to #389 (heavy beads at sites 4 and 5, beads of 0.80 and 0.70 at sites 6 and 9, the rest near the minimum). The e70 record has heavy beads at sites 1–6 and 8, graded from 1 down to 0.54, a near-minimal bead at site 7 and eleven minimal beads in front of the wall, which is closer to the ordered heavy/light family. The length bound is not active for either.\n- **Many local optima.** For e90, three of four seeds end within $5\\cdot 10^{-6}$ of each other with almost the same radii, and the fourth ends at 0.057754. For e70 the four seeds end between 0.043614 and 0.043897 with three different arrangements of the front block.",
+ "still_open": null,
+ "results": [
+  {
+   "id": "PCR-6074",
+   "title": "First-order tests for the full damped-chain optimum, including contact switches",
+   "grade": "B",
+   "submitted": "2026-12-23",
+   "accepted": "2026-12-24",
+   "advance": "Peak time horizon for the damped bead chain cut to 11000, with a first-order test proposed",
+   "direction": null,
+   "claim": "For both damping values a shifted-energy bound of order t^-2 and a force tail of order t^(-6/5) reduce the universal peak horizon to 11000. The whole-event peak is stated to be Lipschitz and Hadamard directionally differentiable, with a necessary test at local minimizers.",
+   "holds_under": "The horizon relies on the computer-assisted force lower bounds of #654. The differentiability and first-order test rest on a sketched argument that was not confirmed.",
+   "open": "The derivative formula has no numerical check, and the global optimum is not found.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "partly checked",
+    "code_run": "yes",
+    "claims_checked": 4,
+    "claims_not_checked": 2,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Feng-Yuan Kuang"
+   ],
+   "record": "r/PCR-6074.json"
+  },
+  {
+   "id": "PCR-723",
+   "title": "An explicit design-independent time horizon for the continuous wall-force peak",
+   "grade": "B",
+   "submitted": "2026-12-13",
+   "accepted": "2026-12-13",
+   "advance": "Wall-force peak of the damped bead chain shown to occur by time 65536 for every design",
+   "direction": null,
+   "claim": "For every feasible design at either damping value, the maximum continuous wall force is attained on [0, 65536] in dimensionless time. The relative kinetic energy satisfies H(t) ≤ (210/t)^(5/3) for t ≥ 1, the force exceeds 0.016 by time 125 and stays below 0.0158 from time 65536.",
+   "holds_under": "The damped 19-bead chain model of the problem and its feasible design set.",
+   "open": "It does not improve the design value or the lower bound on the optimum, and does not identify the optimal design.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 5,
+    "claims_not_checked": 0,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 1,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "kashi"
+   ],
+   "record": "r/PCR-723.json"
+  },
+  {
+   "id": "PCR-654",
+   "title": "improved designs for e90 and e70 with uniform lower bounds on both optima",
+   "grade": "A",
+   "submitted": "2026-12-12",
+   "accepted": "2026-12-12",
+   "advance": "Better damped bead-chain protector designs with rigorous bounds on both optima",
+   "direction": null,
+   "claim": "New e90 and e70 designs score peak wall force 0.0535967567 and 0.0434482501, below the cutoffs 0.057443 and 0.043514. The continuous minima are attained and satisfy 0.01957 < J* < 0.05359675930 (e90) and 0.01904 < J* < 0.04344824787 (e70), with a hand-checkable proof that J* > 1/64.",
+   "holds_under": "The damped 19-bead chain model of the problem. The lower bounds far below the design values do not show the designs are optimal.",
+   "open": "The gap between the lower and upper bounds on each optimum remains.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 5,
+    "claims_not_checked": 0,
+    "claims_refuted": 1
+   },
+   "cited_by_others": 1,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Yi Tang"
+   ],
+   "record": "r/PCR-654.json"
+  }
+ ]
+}

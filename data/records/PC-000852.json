@@ -1,0 +1,117 @@
+{
+ "id": "PC-852",
+ "title": "Critical detection efficiencies of the spin singlet under independent detector loss",
+ "statement": "A source emits one two-qubit spin singlet on every trial (unit source emission probability). Alice and Bob each freely choose any projective spin measurement on the Bloch sphere, specified by unit vectors x and y in S². Each measurement device returns one of three observed outcomes: +1, −1, or no click (∅). Fix setting-independent observed detection efficiencies ηA and ηB in (0, 1]. For a, b ∈ {−1, +1} and every pair of unit vectors x, y ∈ S², the complete nine-cell target distribution is\n\n    P(a, b | x, y) = ηA ηB (1 − a b x·y) / 4\n    P(a, ∅ | x, y) = ηA (1 − ηB) / 2\n    P(∅, b | x, y) = (1 − ηA) ηB / 2\n    P(∅, ∅ | x, y) = (1 − ηA)(1 − ηB).\n\nA local hidden-variable model consists of a single setting-independent probability law μ on a hidden-variable space Λ together with normalized local response probabilities PA(i | x, λ) and PB(j | y, λ) over i, j ∈ {+1, −1, ∅}, measurable in λ for each fixed setting, such that, for every pair of unit vectors x, y ∈ S² and every outcome pair (i, j), integrating PA(i | x, λ) PB(j | y, λ) against μ equals the target probability P(i, j | x, y). Local detection probabilities may depend on the hidden variable λ; statistical independence of the two loss events is a property of the observed table, not a requirement conditioned on λ. No communication and no postselection are allowed.\n\nDetermine the two critical efficiencies:\n\n1. **One perfect detector:** η_one* = sup{η ∈ (0, 1] : a local model exists for (ηA, ηB) = (η, 1)}. By singlet symmetry, either party may hold the perfect detector.\n2. **Two equal detectors:** η_equal* = sup{η ∈ (0, 1] : a local model exists for (ηA, ηB) = (η, η)}.\n\nIndependent additional thinning of detector clicks yields a local model at every efficiency below any achieved value.\n\n**Concrete intermediate challenges.** A certified improvement of either proved endpoint of either published interval below counts as partial progress, for example, an explicit all-directions local model proving η_one* > 5000/9057 or η_equal* > 10000/14057, a certified Bell violation proving η_one* < 2/3 or η_equal* < √(2/3), or a rigorous exact or interval-arithmetic certification of the published numerical A44 upper benchmark η_A44 ≈ 0.6520 for one perfect detector.",
+ "best_known": "**One perfect detector, (ηA, ηB) = (η, 1).** The proved interval is\n\n    5000/9057 ≤ η_one* ≤ 2/3   (approximately 0.552059 ≤ η_one* ≤ 0.666667).\n\n- *Achieved lower bounds (all-directions local models):* Gisin and Gisin (1999, §2, p. 3, following Eq. (10)) gave an explicit local model for all projective spin measurements with one perfect detector and efficiency 1/2 for the other. Pirinen (2026, Theorem 1 and Eq. (1); a preprint that has not been peer reviewed, released with an exact-arithmetic verifier) gave an explicit all-directions local model at η = 5000/9057 ≈ 0.552059.\n- *Proved upper bound:* Brunner, Gisin, Scarani, and Simon (2007, p. 2, Eqs. (4)–(5) and following discussion) proved an analytic singlet violation of the I3322 inequality for every η > 2/3.\n- *Numerical upper benchmark (distinct from proved bounds):* Pál and Vértesi (Phys. Rev. A 79, 022120 (2009); arXiv version 4 of 2014, §VI, p. 11) reported a stronger numerical violation threshold of approximately η_A44 ≈ 0.6520 for the A44 inequality using nondegenerate noncoplanar projective measurements. As four rounded decimals, this figure serves as a numerical comparison rather than an exact endpoint or a certified enclosure.\n\n**Two equal detectors, (ηA, ηB) = (η, η).** The proved interval is\n\n    10000/14057 ≤ η_equal* ≤ √(2/3)   (approximately 0.711389 ≤ η_equal* ≤ 0.816497).\n\n- *Achieved lower bounds (all-directions local models):* Gisin and Gisin (1999, §2, p. 3) showed that exchanging the perfect and lossy roles of their 1/2 model and adding shared silence with probability 1/9 yields independent observed losses at equal efficiency 2/3 (whereas the intermediate 75% per-arm model has correlated losses). Applying the same conversion 2η / (1 + η) to the 5000/9057 model gives an explicit all-directions local model at η = 10000/14057 ≈ 0.711389 (Pirinen 2026, Proposition 6; the same preprint, not peer reviewed).\n- *Proved upper bound:* Massar, Pironio, Roland, and B. Gisin (2002, §III C, Eqs. (30)–(31), p. 8) constructed a three-setting Bell inequality distinguishing no-click events with local bound 2. At unit source emission probability the singlet scores 3η², giving a strict violation for every η > √(2/3) ≈ 0.816497.\n\n*Scope caveats on published comparisons:* Achieving a Bell score equal to the local bound does not establish a local model at that efficiency. Some published thresholds, including the 0.8214 A5 value, restrict which outcomes are scored. Multicopy efficiency bounds (such as Márton, Bene, and Vértesi 2023) use multiple copies of the singlet per pair, which is a different physical resource.",
+ "still_open": null,
+ "results": [
+  {
+   "id": "PCR-1389",
+   "title": "Verifier: Exact three-outcome Bell separators for lossy singlets with rational settings",
+   "grade": "C",
+   "submitted": "2026-12-16",
+   "accepted": "2026-12-16",
+   "advance": "Exact-arithmetic checker for upper-bound witnesses on lossy-singlet detection thresholds",
+   "direction": null,
+   "claim": "The checker computes the exact local bound of an integer-weighted three-outcome Bell functional on rational unit axes; a strict violation by the singlet at rational η proves that the corresponding critical efficiency is strictly below η.",
+   "holds_under": "Rational unit axes, smaller side at most 10 settings, larger side at most 128, and max·3^min at most 5,000,000. It checks upper bounds only, not local models.",
+   "open": "It cannot check the large 36-setting inequality of earlier work, and claims no record.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 4,
+    "claims_not_checked": 0,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Qingyun Qian"
+   ],
+   "record": "r/PCR-1389.json"
+  },
+  {
+   "id": "PCR-653",
+   "title": "Tighter bounds on both singlet detection thresholds and a strict separation",
+   "grade": "A",
+   "submitted": "2026-12-12",
+   "accepted": "2026-12-12",
+   "advance": "Both singlet detection thresholds bounded from two sides and shown to be strictly separated",
+   "direction": null,
+   "claim": "For a singlet emitted on every trial the unrestricted critical efficiencies satisfy 0.616147899036 ≤ η_one* < 0.624395630124 and 0.769362571549 ≤ η_equal* < 0.799219899955. Also η_equal* > 2η_one*/(1+η_one*), and exact thresholds are obtained for restricted sets of measurement directions.",
+   "holds_under": "Spin singlet, independent detector loss, all trials counted. The restricted-direction thresholds hold only for the stated sets of directions.",
+   "open": "The exact values of the two unrestricted thresholds are not determined.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 6,
+    "claims_not_checked": 1,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Yi Tang"
+   ],
+   "record": "r/PCR-653.json"
+  },
+  {
+   "id": "PCR-410",
+   "title": "the A44 one-perfect-detector threshold lies between 0.6520288514068 and 0.6520288514070",
+   "grade": "B",
+   "submitted": "2026-12-09",
+   "accepted": "2026-12-09",
+   "advance": "A44 one-perfect-detector singlet threshold certified between 0.65202885140 and 0.65202885141",
+   "direction": null,
+   "claim": "For the published A44 Bell inequality on a spin singlet with nondegenerate projective measurements and one perfect detector, the optimal threshold lies strictly between 0.6520288514068 and 0.6520288514070. The equal-efficiency threshold of the same inequality lies between 0.8348519721686 and 0.8348519721690.",
+   "holds_under": "These are thresholds of the A44 inequality only, not the optimum over all Bell tests.",
+   "open": "The six-axis inequality already gives a lower one-sided upper bound, and the unrestricted threshold is not settled here.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 5,
+    "claims_not_checked": 0,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Jacob Damböck"
+   ],
+   "record": "r/PCR-410.json"
+  },
+  {
+   "id": "PCR-305",
+   "title": "One-sided singlet upper bound of 0.635092078… and exact threshold for six icosahedral axes",
+   "grade": "B",
+   "submitted": "2026-12-07",
+   "accepted": "2026-12-07",
+   "advance": "One-sided singlet efficiency bound lowered from 2/3 to 0.635092, exact for six axes",
+   "direction": null,
+   "claim": "For a singlet emitted on every trial with Bob perfect, a 6×51 Bell inequality is violated for every η>η₀, where 0.63509207805479045 < η₀ < 0.63509207805479046. With Alice restricted to six icosahedral axes and Bob free to measure any projective spin direction, a local model attains η₀.",
+   "holds_under": "Independent detector loss, every miss retained, Bob perfect. Exactness of the threshold holds only for Alice on the six specified axes.",
+   "open": "The threshold when Alice may use any directions is not determined.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 4,
+    "claims_not_checked": 0,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Denis Titov"
+   ],
+   "record": "r/PCR-305.json"
+  }
+ ]
+}

@@ -1,0 +1,117 @@
+{
+ "id": "Problem 36",
+ "title": "Reconstruct a stellarator boundary with sixteen coils",
+ "statement": "A stellarator confines a fusion plasma with a twisted magnetic field produced almost entirely by external coils, so the coils must reproduce a carefully optimized plasma boundary: the field should be tangent to that surface everywhere. The task fixes the precisely quasi-axisymmetric boundary of Landreman and Paul (2022) and asks for four Fourier-represented coils (sixteen copies by symmetry) that minimize Q, the area-averaged squared relative normal field on the boundary, under limits on coil length, curvature, coil-coil spacing and plasma clearance. Q is evaluated by a fixed two-resolution Biot–Savart protocol. Small Q is exactly what magnet designers need, and coil shapes are a major cost and tolerance driver for stellarator reactors.",
+ "best_known": "Computing coils from a target surface began with the winding-surface method of Merkel (NESCOIL, 1987); direct optimization of filamentary coils (for example FOCUS, 2018, and the SIMSOPT framework) is now standard. Landreman and Paul, Phys. Rev. Lett. 128, 035001 (2022), found plasma boundaries with unprecedentedly precise quasi-symmetry, and Wechsung, Landreman, Giuliani, Cerfon and Stadler, PNAS 119(13), e2202084119 (March 2022), showed that such precision can be achieved with electromagnetic coils, including a four-coil design with total length 24 m (QA[24]). That design is the incumbent: locally re-optimized by the benchmark authors under this task's protocol and engineering limits, its best verified value is Q=2.659043×10⁻⁹ (since 2026-11-21; before that the line was the design re-evaluated without re-optimization, Q=2.699437×10⁻⁹, and a review pointed out that re-optimizing it under the relaxed limits could already reach L3). Gil et al., Phys. Rev. E 114, 025202 (August 2026), introduced an augmented-Lagrangian coil optimization and reported newer four-coil designs for the same Landreman–Paul boundary (scaled to 1 m major radius); their 24 m design has a larger field error than QA[24] in their own Table 2, and re-evaluated by the benchmark authors under this task's protocol it gives fine J≈6.6×10⁻⁹. The engineering limits are slightly relaxed around the published design; the strong target is a tenfold reduction.",
+ "still_open": null,
+ "results": [
+  {
+   "id": "PCR-4017",
+   "title": "Four-family current sensitivity of an L3 coil set, all 16 corners at 260 ppm and an adverse case at 261 ppm",
+   "grade": "C",
+   "submitted": "2026-12-19",
+   "accepted": "2026-12-21",
+   "advance": "Stellarator coil set keeps L3 at all 16 current-error corners of 260 ppm, not at 261",
+   "direction": null,
+   "claim": "For the submitted coils (Q = 2.247474e-9, L3), all 16 sign corners of independent relative current changes of 260 ppm in the four coil families still meet L3, with worst Q = 2.657247e-9; the (−,−,+,+) corner at 261 ppm is admissible but gives Q = 2.660405e-9. A sufficient test for reducing to corners is derived in real arithmetic.",
+   "holds_under": "The frozen two-grid objective and threshold 2.659043e-9, fixed coil shapes and four symmetry-linked current families. The coefficients of the corner test are evaluated numerically, without rigorous rounding bounds.",
+   "open": "It gives no certified bound for the whole 260 ppm box, and its nominal objective is not the best among the earlier designs.",
+   "evidence": {
+    "level": "Checker-accepted",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 5,
+    "claims_not_checked": 2,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Denis Titov"
+   ],
+   "record": "r/PCR-4017.json"
+  },
+  {
+   "id": "PCR-837",
+   "title": "Certified L3 modular stellarator coils achieving Q = 2.207466e-09 (16.98% below incumbent, beating #169; standalone 35.6582, Judge 26.4665)",
+   "grade": "C",
+   "submitted": "2026-12-13",
+   "accepted": "2026-12-14",
+   "advance": "Stellarator coil objective lowered to 2.207466e-9, 0.085% better than the prior entry",
+   "direction": null,
+   "claim": "Four degree-16 generating curves giving sixteen coils reach milestone L3 with Q = 2.207466e-09 on the unmodified official checker, 16.98% below the built-in record 2.659043e-09 and slightly below the 2.209344e-09 of #169.",
+   "holds_under": "The task's vacuum-field objective and constraints; the margins are tiny (0.244 micrometres in intercoil separation). The score of the earlier entry served as an optimization stopping target.",
+   "open": "",
+   "evidence": {
+    "level": "Checker-accepted",
+    "claim_check": "checked",
+    "code_run": "in part",
+    "claims_checked": 4,
+    "claims_not_checked": 2,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Bo Chen"
+   ],
+   "record": "r/PCR-837.json"
+  },
+  {
+   "id": "PCR-169",
+   "title": "L3 modular stellarator coils achieving Q = 2.209344e-09 (16.91% below incumbent, score 35.63)",
+   "grade": "C",
+   "submitted": "2026-12-03",
+   "accepted": "2026-12-09",
+   "advance": "Stellarator coils reach objective 2.21e-9, 16.9% below the frozen task record",
+   "direction": null,
+   "claim": "Four order-16 generating coils reach milestone L3 with objective Q = 2.209344e-09 and score 35.6323, 16.91% below the checker's embedded record r = 2.659043e-09.",
+   "holds_under": "The task's vacuum-field objective, constraints and checker; the intercoil clearance margin is only about 10.6 micrometres in the checker's normalisation.",
+   "open": "It is not the best publicly known value: an earlier released benchmark run reached Q = 2.207433e-09 with the same checker.",
+   "evidence": {
+    "level": "Checker-accepted",
+    "claim_check": "checked",
+    "code_run": "in part",
+    "claims_checked": 5,
+    "claims_not_checked": 2,
+    "claims_refuted": 1
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Kazuki Tsuoka"
+   ],
+   "record": "r/PCR-169.json"
+  },
+  {
+   "id": "PCR-101",
+   "title": "L1 modular stellarator coils achieving Q = 9.340704e-09 (score 26.9478)",
+   "grade": "C",
+   "submitted": "2026-12-03",
+   "accepted": "2026-12-05",
+   "advance": "Sixteen-coil stellarator design passes all constraints with objective 9.34e-9",
+   "direction": null,
+   "claim": "Four order-16 Fourier generating coils, expanded by symmetry to sixteen, reach the task's L1 milestone with objective Q = 9.340704e-09 and score 26.9478, passing all guarded geometry and vacuum-field tests of the official checker.",
+   "holds_under": "The stellarator-coil reconstruction task's vacuum-field objective, constraints and checker.",
+   "open": "",
+   "evidence": {
+    "level": "Checker-accepted",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 5,
+    "claims_not_checked": 1,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Demetrio Belenky"
+   ],
+   "record": "r/PCR-101.json"
+  }
+ ]
+}

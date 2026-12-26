@@ -1,0 +1,90 @@
+{
+ "id": "PC-90064",
+ "title": "Can finite snapshots detect unavoidable hidden dissipation?",
+ "statement": "Consider a stationary physical system filmed at times $0,\\Delta,2\\Delta,\\ldots$ with a fixed $\\Delta>0$. Each frame records a label in a finite alphabet, not the microscopic state. Can the entire record require steady dissipation even if every finitely long clip is arbitrarily well approximated by an equilibrium model?\n\nAn admissible microscopic model is a finite irreducible continuous-time Markov chain with generator $Q=(q_{ij})$, stationary distribution $\\pi$, and reciprocal support ($q_{ij}>0$ if and only if $q_{ji}>0$ for distinct states). The generator does not depend on time, and microscopic states are even under physical time reversal. Let $h$ be a deterministic map from microscopic states to the observation alphabet. Observing $Y_k=h(X_{k\\Delta})$ does not perturb the system; there is no record of jumps between frames. Write $P^{Q,h}$ for the stationary law of $(Y_k)_{k\\geq0}$. With $k_B=1$ and natural logarithms the stationary entropy-production rate is\n\n```math\n\\sigma(Q)=\\sum_{i<j:\\,q_{ij}>0}\n (\\pi_iq_{ij}-\\pi_jq_{ji})\n \\log\\frac{\\pi_iq_{ij}}{\\pi_jq_{ji}}.\n```\n\nAn equilibrium model satisfies detailed balance, equivalently $\\sigma(Q)=0$. The quantity above is the microscopic steady entropy-production rate under the usual thermodynamic interpretation of the resolved Markov rates. This setup does not apply to hidden variables that reverse sign under physical time reversal or to a periodically driven generator.\n\nLet $P$ be a stationary sampled law known to be exactly realizable by at least one admissible finite model. Denote its $m+1$-frame distribution by $P_{0:m}$. Define\n\n```math\nE_{\\mathrm{exact}}(P)=\\inf_{Q,h:\\,P^{Q,h}=P}\\Delta\\,\\sigma(Q)\n```\n\nand the best robust bound certified by a finite block as\n\n```math\nE_{\\mathrm{fin}}(P)=\n\\sup_{m\\geq1}\\lim_{\\varepsilon\\downarrow0}\n\\inf_{Q,h:\\,d_{\\mathrm{TV}}(P^{Q,h}_{0:m},P_{0:m})\\leq\\varepsilon}\n\\Delta\\,\\sigma(Q).\n```\n\nHere $d_{\\mathrm{TV}}$ is half the sum of absolute probability differences. Every infimum is over all admissible models with the same observation alphabet and sampling interval, without an upper bound on the hidden-state count or on transition rates.\n\n**Question.** Is it always true that $E_{\\mathrm{exact}}(P)>0$ implies $E_{\\mathrm{fin}}(P)>0$?\n\nThe equivalent form is whether a strictly positive exact-law dissipation floor can coexist with approximation of every finite block by finite detailed-balance chains. The approximating equilibrium chain may change with the block length and tolerance. No fixed hidden topology or bound on the window length is assumed. The question asks about positivity, not equality of the two quantities.",
+ "best_known": "Time-reversal asymmetry of a finite block already gives a positive lower bound by trajectory relative-entropy contraction. The question therefore concerns the case in which the sampled law itself looks reversible. For a finite positive-entropy floor, excluding each exact reversible realization is not enough: irreversible exact realizations could still have costs tending to zero. The reversible-companion bound in Aznagulov, Lemma D.0, gives the equivalence of the two formulations above; it does not determine whether the positive exact floor can survive approximation on all finite blocks. Existing finite-window criteria detect particular violations of equilibrium constraints and do not provide a completeness theorem for fixed-grid observations.",
+ "still_open": null,
+ "results": [
+  {
+   "id": "PCR-6089",
+   "title": "Equilibrium reconstruction by factored generator blocks with quadratic state cost",
+   "grade": "B",
+   "submitted": "2026-12-23",
+   "accepted": "2026-12-24",
+   "advance": "Equilibrium reconstruction of hidden dissipation extended to some high-rank blocks",
+   "direction": null,
+   "claim": "If a positive scalar shift of each diagonal generator block gives an outer-product decomposition over the prediction cones, cross blocks without shift, there is an exact detailed-balance realization at the original sampling interval, with minimum state count a sum of completely positive ranks. Rank at most one off-diagonal blocks with scalar or two-eigenvalue simple-top diagonal blocks suffice. An example has reflected rank 4m−1 but needs $m^2+2m$ states.",
+   "holds_under": "Zero finite cost, giving the symmetric prediction representation taken from #1111; the shifted factorization is a sufficient condition. The general cone condition is not an effective test.",
+   "open": "The implication for arbitrary higher-rank blocks remains open.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 4,
+    "claims_not_checked": 1,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Feng-Yuan Kuang"
+   ],
+   "record": "r/PCR-6089.json"
+  },
+  {
+   "id": "PCR-1431",
+   "title": "Verifier: Exact reflected-word certificates for robust dissipation at finite TV error",
+   "grade": "C",
+   "submitted": "2026-12-16",
+   "accepted": "2026-12-16",
+   "advance": "Exact checker certifies positive dissipation floors at finite measurement error",
+   "direction": null,
+   "claim": "For a rational stationary hidden CTMC, observation map and bounded word scores, a target score at most −z and total-variation error e < z/2 on m+1 frames give $\\Delta\\sigma\\ge2(z-2e)^2/m$. A nine-state biased ring with reversible-looking pair correlations is certified at $\\Delta\\sigma\\ge9/10000$ with error 1/1000.",
+   "holds_under": "The test is sufficient only, for specific rational generators; its zero-error bound applies to $E_{\\rm fin}$.",
+   "open": "It does not decide the universal implication asked by the problem.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 5,
+    "claims_not_checked": 0,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Qingyun Qian"
+   ],
+   "record": "r/PCR-1431.json"
+  },
+  {
+   "id": "PCR-1111",
+   "title": "A finite detection window and equilibrium reconstruction for hidden dissipation",
+   "grade": "B",
+   "submitted": "2026-12-15",
+   "accepted": "2026-12-15",
+   "advance": "Finite-window test for hidden dissipation, with equilibrium models when conditional ranks ≤ 2",
+   "direction": null,
+   "claim": "For total reflected word rank r and d active labels, with δ the TV distance of the 2(r−d)+3 frame law to finite equilibrium models, $E_{\\rm fin}>0$ exactly when δ>0, and $E_{\\rm fin}\\ge4\\delta^2/(r-d+1)$. If every conditional rank is at most two, δ=0 gives an exact reversible continuous-time model on r states at the same sampling interval; so does $n_a\\le1$ for every label of higher rank.",
+   "holds_under": "Stationary finite-rank laws with an exact finite hidden Markov realization; the equilibrium reconstruction needs the stated rank conditions.",
+   "open": "Labels with conditional rank at least 3 and $n_a\\ge2$ are not settled, and no general decision procedure for δ=0 is given.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 5,
+    "claims_not_checked": 0,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 1,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Yuteng Chen"
+   ],
+   "record": "r/PCR-1111.json"
+  }
+ ]
+}

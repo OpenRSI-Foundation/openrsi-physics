@@ -1,0 +1,119 @@
+{
+ "id": "PC-90263",
+ "title": "fibonacci-anyon-braid-compiler-v2: exact Z[zeta_10] KBS compilation at eps <= 1e-8 / 1e-10",
+ "statement": "In the 3-anyon ($\\tau\\tau\\tau \\to \\tau$) Fibonacci anyon fusion basis, single-qubit $SU(2)$ gates are compiled into reduced braid words $w$ over $\\{\\sigma_1, \\sigma_1^{-1}, \\sigma_2, \\sigma_2^{-1}\\}$.\n\nFor each of the 8 explicit, self-contained canonical $SU(2)$ targets $U_i$ in order (`H`, `T`, `X`, `Rz_pi_3`, `R_phi`, `Ry_pi_4`, `H_T`, `U_euler`), defined by closed-form formulas in `src/gates.py` and pinned to 50 decimal digits in `targets.json`, determine the minimal reduced braid word length $L^*_i(\\epsilon)$ satisfying certified global-phase-invariant projective trace error:\n$$\\epsilon_{\\text{upper}}(w_i, U_i) \\le 1.0 \\times 10^{-8}$$\n(with an optional harder precision tier at $\\epsilon_{\\text{upper}} \\le 1.0 \\times 10^{-10}$).\n\nOur Kliuchnikov–Bocharov–Svore (KBS) compilation pipeline (including direct single-step $R_z(\\phi)X$ synthesis for anti-diagonal targets such as `X` per `arXiv:1310.4150`, Lemma 2 and Sec. V) establishes the following verified **upper bounds** on $L^*_i$:\n- At $\\epsilon \\le 1.0 \\times 10^{-8}$ (`L2`, `submissions/challenger_l2.json`): $L^*_i \\le (306, 101, 118, 101, 288, 317, 308, 310)$ (`TOTAL_LEN = 1849`, `MAX_LEN = 317`).\n- At $\\epsilon \\le 1.0 \\times 10^{-10}$ (`L3`, `submissions/challenger_l3.json`): $L^*_i \\le (392, 124, 154, 114, 388, 396, 396, 390)$ (`TOTAL_LEN = 2354`, `MAX_LEN = 396`).\n\nThe only known worst-case lower bound is the simple counting/volume bound over at most $2 \\cdot 3^L - 1$ reduced words of length $\\le L$ (about $50$ generators at $\\epsilon \\le 10^{-8}$ and about $63$ generators at $\\epsilon \\le 10^{-10}$). Standard meet-in-the-middle (MITM) search cannot reach the current upper-bound lengths on a 2 vCPU / 4 GB RAM machine.\n\n**Open Question & Judging Criteria:**\nA submission or proof qualifies as a win under either of the following unambiguous criteria:\n- **Construction win:** Construct reduced braid words $w_i$ over $\\{\\sigma_1, \\sigma_1^{-1}, \\sigma_2, \\sigma_2^{-1}\\}$ passing `check.py` at the stated tolerance ($\\epsilon \\le 1.0 \\times 10^{-8}$ or $\\epsilon \\le 1.0 \\times 10^{-10}$) with strictly smaller `TOTAL_LEN` across all 8 targets (`< 1849` at $10^{-8}$, or `< 2354` at $10^{-10}$), using `MAX_LEN` as tie-breaker (where these thresholds reflect the best published KBS single-step method for `T`, `Rz_pi_3`, and `X`, and 3-rotation KBS synthesis for the remaining 5 general targets). Improving any single target's certified length $L_i$ strictly below its current upper bound also qualifies as a per-target upper-bound improvement.\n- **Lower-bound win:** Establish an explicit integer bound $b_i$ together with a verifiable proof (e.g., exact/certified exhaustive pruning) that no reduced word of length strictly below $b_i$ achieves projective error $\\le \\epsilon$ for the named target $i$, strictly exceeding the $2 \\cdot 3^L - 1$ counting bound ($\\approx 50$ at $\\epsilon \\le 10^{-8}$ and $\\approx 63$ at $\\epsilon \\le 10^{-10}$).",
+ "best_known": "Implemented a Kliuchnikov–Bocharov–Svore (*PRL* **112**, 140504 / `arXiv:1310.4150`) number-theoretic compilation pipeline (`src/kbs.py`, `src/solve_kbs.py`) combining 4D `mpmath`-LLL candidate search, prime-norm solving in $\\mathbb{Z}[\\phi] \\subset \\mathbb{Z}[\\zeta_{10}]$, direct single-step $R_z(\\phi)X$ synthesis for anti-diagonal targets (`X`), exact KBS reduction, and exact $PSU(2)$ peephole optimization:\n\n| Submission | Tier | `MAX_LEN` | `TOTAL_LEN` | `MAX_EPS_UPPER` | Method Profile |\n| :--- | :---: | :---: | :---: | :---: | :--- |\n| `submissions/baseline.json` | `L0` | 436 | 2526 | `9.416988e-09` | Standard greedy KBS + direct $R_z(\\phi)X$ (`cands=1, beam=1`, $\\epsilon \\le 10^{-8}$) |\n| `submissions/challenger_l1.json` | `L1` | 324 | 1876 | `9.416988e-09` | KBS + direct $R_z(\\phi)X$ + beam (`cands=4, beam=3`) + peephole ($\\epsilon \\le 10^{-8}$) |\n| `submissions/challenger_l2.json` | `L2` | 317 | 1849 | `8.372794e-09` | Deeper KBS + direct $R_z(\\phi)X$ + beam (`cands=25, beam=8`) + peephole ($\\epsilon \\le 10^{-8}$) |\n| `submissions/challenger_l3.json` | `L3` | 396 | 2354 | `9.318513e-11` | Harder precision tier (`cands=10, beam=4`) + peephole ($\\epsilon \\le 10^{-10}$) |\n\n#### Per-Target Verified Results (`L0` Baseline vs `L2` Best `1e-8` vs `L3` `1e-10`)\n\n| Target | `L0` Len (`1e-8`) | `L2` Len (`1e-8`) | `L2` $\\epsilon_{\\text{upper}}$ | `L3` Len (`1e-10`) | `L3` $\\epsilon_{\\text{upper}}$ |\n| :--- | :---: | :---: | :---: | :---: | :---: |\n| `H` | 410 | 306 | `2.451690e-09` | 392 | `2.322384e-11` |\n| `T` | 136 | 101 | `8.372794e-09` | 124 | `6.873721e-11` |\n| `X` | 166 | 118 | `4.914072e-09` | 154 | `7.484072e-11` |\n| `Rz_pi_3` | 140 | 101 | `8.178227e-09` | 114 | `9.318513e-11` |\n| `R_phi` | 416 | 288 | `6.973459e-09` | 388 | `2.466918e-11` |\n| `Ry_pi_4` | 436 | 317 | `1.967429e-09` | 396 | `4.730833e-11` |\n| `H_T` | 406 | 308 | `1.975489e-09` | 396 | `2.751317e-11` |\n| `U_euler` | 416 | 310 | `5.819640e-10` | 390 | `4.037318e-11` |",
+ "still_open": null,
+ "results": [
+  {
+   "id": "PCR-3983",
+   "title": "Certified lower bounds L* >= 67 (1e-8) and >= 78 (1e-10) for the 7 targets besides X, 5 shorter words",
+   "grade": "B",
+   "submitted": "2026-12-19",
+   "accepted": "2026-12-21",
+   "advance": "No braid under 67 letters reaches 1e-8 for any of 8 targets, and five words are shorter",
+   "direction": null,
+   "claim": "For all 8 targets no braid word of at most 66 letters reaches projective error 1e-8, and none of at most 77 letters reaches 1e-10. New certified words at 1e-8 for H, R_phi, Ry_pi_4, H_T and U_euler have 92, 86, 88, 84 and 83 letters, cutting the best combined length from 972 to 726.",
+   "holds_under": "Lower bounds rest on a complete computer enumeration of a lattice; for X they are weaker than the known 91 and 115.",
+   "open": "Minimal lengths are not determined.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "in part",
+    "claims_checked": 6,
+    "claims_not_checked": 1,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Y. Sultan Abylkairov"
+   ],
+   "record": "r/PCR-3983.json"
+  },
+  {
+   "id": "PCR-3917",
+   "title": "X needs at least 91 Fibonacci braid letters at 1e-8 and 115 at 1e-10",
+   "grade": "B",
+   "submitted": "2026-12-19",
+   "accepted": "2026-12-21",
+   "advance": "X gate proved to need at least 91 Fibonacci braid letters at 1e-8 and 115 at 1e-10",
+   "direction": null,
+   "claim": "For the X target, every braid word with projective error at most 1e-8 has at least 91 letters, and at most 1e-10 at least 115 (at least 118 for even length). With the known words this puts the minimal lengths in [91,110] and [115,144].",
+   "holds_under": "X target only; the bounds apply to all words, including ones before inverse cancellations.",
+   "open": "The exact shortest lengths for X and bounds for the other seven targets are not settled.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 6,
+    "claims_not_checked": 0,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Qingyun Qian",
+    "Huai-Ming Yu"
+   ],
+   "record": "r/PCR-3917.json"
+  },
+  {
+   "id": "PCR-2734",
+   "title": "Certified braids for all 8 targets: TOTAL_LEN 974 at eps<=1e-8, 1708 at eps<=1e-10 (best public 1486, 1853)",
+   "grade": "B",
+   "submitted": "2026-12-18",
+   "accepted": "2026-12-18",
+   "advance": "All 8 braid targets certified with total length 974 at precision 1e-8, down from 1486",
+   "direction": null,
+   "claim": "Reduced braid words for all 8 targets have total length 974 (maximum 144) at projective error ≤ 1e-8 and 1708 (maximum 278) at ≤ 1e-10, against 1486 and 1853 for the previous best set. 12 of the 16 words are strictly shorter than every earlier public word.",
+   "holds_under": "Lengths are the best found in a search.",
+   "open": "Minimal lengths and lower bounds are not settled; four of the 16 words are not shorter than the earlier public ones.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 5,
+    "claims_not_checked": 1,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Y. Sultan Abylkairov"
+   ],
+   "record": "r/PCR-2734.json"
+  },
+  {
+   "id": "PCR-2715",
+   "title": "Shorter Fibonacci braids for all 16 cases, total 1486 at 1e-8 and 1853 at 1e-10",
+   "grade": "B",
+   "submitted": "2026-12-18",
+   "accepted": "2026-12-18",
+   "advance": "Shorter Fibonacci braids for all 16 targets; total at 1e-8 cut from 1849 to 1486",
+   "direction": null,
+   "claim": "New braid words meet the certified error bound for all eight targets at 1e-8 (total length 1486, maximum 250, previously 1849 and 317) and at 1e-10 (total 1853, maximum 305, previously 2354 and 396).",
+   "holds_under": "Errors are certified by the benchmark's own checker in exact Z[zeta_10] arithmetic with interval bounds.",
+   "open": "Minimal lengths are still open.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 5,
+    "claims_not_checked": 0,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Xinglang Zhang",
+    "Zhiqing Cui"
+   ],
+   "record": "r/PCR-2715.json"
+  }
+ ]
+}

@@ -1,0 +1,144 @@
+{
+ "id": "PC-90026",
+ "title": "Largest joint SSP coefficient of third- and fourth-order IMEX Runge–Kutta methods (IMEX-SSP)",
+ "statement": "Consider an additive initial-value problem $u'(t) = F(u) + G(u)$ whose operators satisfy independent forward-Euler contractivity conditions in a norm, seminorm, or convex functional $\\Vert\\cdot\\Vert$:\n\n```math\n\\Vert u + \\Delta t\\,F(u)\\Vert \\le \\Vert u\\Vert \\quad (0 \\le \\Delta t \\le \\Delta t_{\\mathrm{FE}}), \\qquad \\Vert u + \\Delta t\\,G(u)\\Vert \\le \\Vert u\\Vert \\quad (0 \\le \\Delta t \\le K\\,\\Delta t_{\\mathrm{FE}}),\n```\n\nwith a fixed stiffness ratio $K \\in (0, \\infty)$ (here $K = 1/10$, so $G$ is $10\\times$ stiffer than $F$ under forward Euler).\n\nAn $s$-stage diagonally implicit–explicit (**IMEX-DIRK**) Runge–Kutta pair $(A, b; \\tilde{A}, \\tilde{b})$ advances $u^n \\mapsto u^{n+1}$ by\n\n```math\n\\begin{aligned}\nu^{(i)} &= u^n + \\Delta t \\sum_{j=1}^{i-1} a_{ij}\\,F(u^{(j)}) + \\Delta t \\sum_{j=1}^{i} \\tilde{a}_{ij}\\,G(u^{(j)}) \\qquad (i = 1, \\dots, s), \\\\\nu^{n+1} &= u^n + \\Delta t \\sum_{j=1}^{s} b_j\\,F(u^{(j)}) + \\Delta t \\sum_{j=1}^{s} \\tilde{b}_j\\,G(u^{(j)}),\n\\end{aligned}\n```\n\nwhere $A \\in \\mathbb{R}^{s \\times s}$ is strictly lower triangular ($a_{ij} = 0$ for $j \\ge i$), $\\tilde{A} \\in \\mathbb{R}^{s \\times s}$ is lower triangular ($\\tilde a_{ij} = 0$ for $j > i$, allowing $\\tilde a_{ii} \\ge 0$), and $b, \\tilde{b} \\in \\mathbb{R}^s$. No equality assumption such as $b = \\tilde{b}$ or $c = \\tilde{c}$ is imposed.\n\n**Joint SSP coefficient.** Form the $(s+1) \\times (s+1)$ augmented matrices\n\n```math\nS = \\begin{pmatrix} A & \\mathbf{0} \\\\ b^T & 0 \\end{pmatrix}, \\qquad \\tilde{S} = \\begin{pmatrix} \\tilde{A} & \\mathbf{0} \\\\ \\tilde{b}^T & 0 \\end{pmatrix}.\n```\n\nFollowing Higueras (2006, 2009) and Conde, Gottlieb, Grant & Shadid (2017), the **joint SSP coefficient** of $(A, b; \\tilde{A}, \\tilde{b})$ at stiffness ratio $K > 0$ is defined by the exact Kraaijevanger–Higueras matrix inequalities\n\n```math\n\\begin{aligned}\nC_K(A, b; \\tilde{A}, \\tilde{b}) := \\sup\\Big\\lbrace r \\ge 0 \\;:\\; & G(r) := I + r S + \\tfrac{r}{K}\\tilde{S} \\text{ invertible}, \\\\\n& G(r)^{-1}\\mathbf{1} \\ge 0,\\;\\; r\\,G(r)^{-1} S \\ge 0,\\;\\; \\tfrac{r}{K}\\,G(r)^{-1}\\tilde{S} \\ge 0 \\Big\\rbrace\n\\end{aligned}\n```\n\n(all inequalities entrywise). For every $0 \\le r \\le C_K$, the matrices $v = G(r)^{-1}\\mathbf{1} \\ge 0$, $P = r G(r)^{-1} S \\ge 0$, and $Q = \\frac{r}{K} G(r)^{-1}\\tilde{S} \\ge 0$ satisfy $v + (P + Q)\\mathbf{1} = \\mathbf{1}$ and decompose every internal stage $u^{(i)}$ and $u^{n+1}$ into convex combinations of $u^n$, forward-Euler $F$-steps of size $\\Delta t / r$, and forward-Euler $G$-steps of size $\\Delta t / (r/K)$, guaranteeing $\\Vert u^{(i)}\\Vert \\le \\Vert u^n\\Vert$ and $\\Vert u^{n+1}\\Vert \\le \\Vert u^n\\Vert$ for all $0 \\le \\Delta t \\le r\\thinspace \\Delta t_{\\mathrm{FE}}$ (Higueras 2006, 2009).\n\n**Classical coupled order $p$.** Writing $c = A\\mathbf{1}$ and $\\tilde{c} = \\tilde{A}\\mathbf{1}$, the pair $(A, b; \\tilde{A}, \\tilde{b})$ has classical coupled order $p$ if it satisfies **all** bicolored rooted-tree order conditions of order $\\le p$:\n- **$p = 2$ (6 equations):** $b^T\\mathbf{1} = \\tilde{b}^T\\mathbf{1} = 1$ (2) and $b^T c = b^T\\tilde{c} = \\tilde{b}^T c = \\tilde{b}^T\\tilde{c} = \\frac{1}{2}$ (4).\n- **$p = 3$ (20 equations):** all 6 order-2 equations, plus 8 tall trees $\\lbrace b^T, \\tilde{b}^T\\rbrace\\lbrace A, \\tilde{A}\\rbrace\\lbrace c, \\tilde{c}\\rbrace = \\frac{1}{6}$ and 6 bushy trees $\\lbrace b^T, \\tilde{b}^T\\rbrace\\lbrace c^2, c\\circ\\tilde{c}, \\tilde{c}^2\\rbrace = \\frac{1}{3}$.\n- **$p = 4$ (72 equations):** all 20 order-3 equations, plus 16 tall chains $\\lbrace b^T,\\tilde{b}^T\\rbrace\\lbrace A,\\tilde{A}\\rbrace^2\\lbrace c,\\tilde{c}\\rbrace = \\frac{1}{24}$, 8 bushy stars $\\lbrace b^T,\\tilde{b}^T\\rbrace\\lbrace c^3, c^2\\circ\\tilde{c}, c\\circ\\tilde{c}^2, \\tilde{c}^3\\rbrace = \\frac{1}{4}$, 12 Y-trees $\\lbrace b^T,\\tilde{b}^T\\rbrace\\lbrace A,\\tilde{A}\\rbrace\\lbrace c^2, c\\circ\\tilde{c}, \\tilde{c}^2\\rbrace = \\frac{1}{12}$, and 16 fork-at-root trees $\\lbrace b^T,\\tilde{b}^T\\rbrace(\\lbrace c,\\tilde{c}\\rbrace\\circ\\lbrace A,\\tilde{A}\\rbrace\\lbrace c,\\tilde{c}\\rbrace) = \\frac{1}{8}$.\n\n**Instances.** Fix stiffness ratio $K = 1/10$ and consider the two open instances corresponding directly to Table 4 of Conde, Gottlieb, Grant & Shadid (2017):\n\n- **`IMEX-SSP-4-3-K01`:** $s = 4$ stages, classical coupled order $p = 3$, $K = 1/10$ ($20$ order equations).\n- **`IMEX-SSP-5-4-K01`:** $s = 5$ stages, classical coupled order $p = 4$, $K = 1/10$ ($72$ order equations).\n\n**Control instance.** A 2-stage second-order control instance `IMEX-SSP-2-2-K01` with $s = 2$, $p = 2$, $K = 1/10$ is included in the companion package to verify unrestricted DIRK handling: allowing $\\tilde a_{11} > 0$ ($\\tilde{c} \\ne c$) raises the certified lower bound from `0.132391` under $b = \\tilde{b}, c = \\tilde{c}$ to `>= 219473/1000000 = 0.219473`, strictly below the exact upper bound $4/11 \\approx 0.363636$.\n\n**Task.** For each open instance (`IMEX-SSP-4-3-K01`, `IMEX-SSP-5-4-K01`), determine the exact nonlinear joint SSP optimum\n\n```math\n\\begin{aligned}\nC_{1/10}^{\\ast}(s, p) := \\sup\\Big\\lbrace C_{1/10}(A, b; \\tilde{A}, \\tilde{b}) \\;:\\; & A \\text{ strictly lower triangular},\\; \\tilde{A} \\text{ lower triangular}, \\\\\n& (A, b; \\tilde{A}, \\tilde{b}) \\text{ of coupled order } p \\Big\\rbrace.\n\\end{aligned}\n```\n\nThe following count as contributions, separately for each instance:\n\n- **(a) New pinned numerical record:** a valid JSON IMEX-DIRK pair (`schema_version: \"imex-ssp-v1\"`) whose pinned numerical benchmark score `C_pinned` (`check.py`, 60-digit `decimal` arithmetic, `TOL_ORDER = 1e-12`, `TOL_SSP = 1e-30`, floored to 6 decimals) strictly exceeds the current pinned record (`>= 0.283671` for `IMEX-SSP-4-3-K01`, `>= 0.200087` for `IMEX-SSP-5-4-K01`).\n- **(b) Rigorous exact algebraic bound:** either\n  - **(i) Proved lower bound:** an independently checkable zero-tolerance proof (exact rational / algebraic tableau or interval-certified existence proof) establishing $C_{1/10}^{\\ast}(4, 3) > \\frac{283670}{1000000}$ (for `IMEX-SSP-4-3-K01`), or $C_{1/10}^{\\ast}(5, 4) \\ge \\frac{200086}{1000000}$ (for `IMEX-SSP-5-4-K01`, where `0.200086` is currently a 60-digit numerical benchmark rather than a zero-tolerance proof); or\n  - **(ii) Proved nontrivial upper bound:** an independently checkable mathematical proof (analytic, semialgebraic, or formal in Lean 4) improving on the proved combined-operator DIRK upper bound by at least 1% ,  namely $C_{1/10}^{\\ast}(4, 3) \\le 0.618$ (below $(3 + \\sqrt{15})/11 \\approx 0.624817$) for `IMEX-SSP-4-3-K01`, or $C_{1/10}^{\\ast}(5, 4) \\le 0.724$ (below $r_3(5)/11 \\approx 0.731609$) for `IMEX-SSP-5-4-K01`.\n- **(c) Exact optimum with proof:** the exact value of $C_{1/10}^{\\ast}(s, p)$ (explicit exact rational or algebraic tableau together with a matching proved upper bound).\n\nContributions (b) and (c) concern the exact algebraic problem above (zero rounding tolerances), not the numerical benchmark score `C_pinned`.\n\n**Remarks (exact structural properties and proved upper bounds).**\n\n1. **Entrywise nonnegativity holds without loss of generality ($A, b, \\tilde{A}, \\tilde{b} \\ge 0$).** Suppose $r > 0$ satisfies $G(r) = I + rS + \\frac{r}{K}\\tilde{S}$ invertible with $v = G(r)^{-1}\\mathbf{1} \\ge 0$, $P = r G(r)^{-1}S \\ge 0$, and $Q = \\frac{r}{K} G(r)^{-1}\\tilde{S} \\ge 0$. Since $G(r)^{-1} = I - P - Q$ is invertible and $P + Q \\ge 0$ satisfies $(P + Q)\\mathbf{1} = \\mathbf{1} - v \\le \\mathbf{1}$, Perron–Frobenius yields $\\rho_{\\mathrm{spec}}(P + Q) < 1$ (if $\\rho_{\\mathrm{spec}}(P+Q) = 1$, then $1$ would be an eigenvalue, contradicting invertibility of $I - P - Q$). Hence $G(r) = \\sum_{k=0}^\\infty (P + Q)^k \\ge 0$, so $rS = G(r)P \\ge 0$ and $\\frac{r}{K}\\tilde{S} = G(r)Q \\ge 0$, proving $A, b, \\tilde{A}, \\tilde{b} \\ge 0$.\n2. **Higueras abscissa identity and role of $b \\ne \\tilde{b}$ for $p \\ge 3$.** Since $b, \\tilde{b} \\ge 0$, the coupled order-3 bushy-tree equations imply $\\sum_i b_i(c_i - \\tilde{c}_i)^2 = \\frac{1}{3} - \\frac{2}{3} + \\frac{1}{3} = 0$ and $\\sum_i \\tilde{b}_i(c_i - \\tilde{c}_i)^2 = 0$, forcing $c_i = \\tilde{c}_i$ on every stage with $b_i > 0$ or $\\tilde{b}_i > 0$ (Higueras 2009). In contrast, $b = \\tilde{b}$ is **not** forced: on `IMEX-SSP-4-3-K01`, restricting to $b = \\tilde{b}, c = \\tilde{c}$ peaks at `0.280644` (`baseline/same_bc_4_3_K01.json`), whereas allowing $b \\ne \\tilde{b}$ with $c = \\tilde{c}$ reaches `0.283670` (`|b - bt| = 0.31164`) on a rank-3 quadrature manifold where $[1, c, c^2, Ac, \\tilde{A}c]$ has exact rank 3.\n3. **Proved combined-operator DIRK upper bounds (via Gottlieb et al., Nov 2026, `arXiv:2611.07981`).** For any $r > 0$ admissible at ratio $K > 0$, set $\\alpha := \\frac{K}{1 + K} \\in (0, 1)$, $\\hat{r} := r(1 + 1/K)$, and define the single-operator $s$-stage DIRK method $(\\hat{A}, \\hat{b}) := (\\alpha A + (1-\\alpha)\\tilde{A},\\enspace \\alpha b + (1-\\alpha)\\tilde{b})$, $\\hat{S} = \\alpha S + (1-\\alpha)\\tilde{S}$. By multilinearity of the coupled order $p$ bicolored trees (equivalently applying the IMEX method to $`u' = \\alpha f(u) + (1-\\alpha)f(u) = f(u)`$), $(\\hat{A}, \\hat{b})$ has classical order $p$. Moreover, $\\hat{r}\\hat{S} = r S + \\frac{r}{K}\\tilde{S}$, so $I + \\hat{r}\\hat{S} = G(r)$ is invertible with $(I + \\hat{r}\\hat{S})^{-1}\\mathbf{1} = v \\ge 0$ and $\\hat{r}(I + \\hat{r}\\hat{S})^{-1}\\hat{S} = P + Q \\ge 0$, which are identically Kraaijevanger's SSP inequalities for $(\\hat{A}, \\hat{b})$ at radius $\\hat{r}$. Hence $C(\\hat{A}, \\hat{b}) \\ge (1 + 1/K) r$. Combining this reduction with the Lean-4-verified implicit/DIRK SSP upper bounds of Gottlieb, Grant, Horesh, Lóczi, Shinnar & Trager (2026, `arXiv:2611.07981`) proves, over the entire unrestricted $s$-stage DIRK-IMEX class:\n   - for $p \\ge 2$ (`ssp_bound_of_conditions`, $C \\le 2s$): $C_K^{\\ast}(s, 2) \\le \\frac{2s K}{1 + K}$ (giving $C_{1/10}^{\\ast}(2, 2) \\le \\frac{4}{11} \\approx 0.363636$);\n   - for $p \\ge 3$ (`order3_bound_of_invMat`, $C \\le s - 1 + \\sqrt{s^2 - 1}$): $C_K^{\\ast}(s, 3) \\le \\frac{K}{1 + K}(s - 1 + \\sqrt{s^2 - 1})$, giving $C_{1/10}^{\\ast}(4, 3) \\le \\frac{3 + \\sqrt{15}}{11} \\in \\left(\\frac{624816}{10^6},\\enspace \\frac{624817}{10^6}\\right)$;\n   - for $p \\ge 4$ (`acyclic_hierarchy` at $k = 3$ on lower-triangular DIRK matrices, $(s+2)m_2 m_4 \\ge (s+3)m_3^2$): $C_K^{\\ast}(s, 4) \\le \\frac{K}{1 + K}\\thinspace r_3(s)$, where $r_3(5) \\approx 8.047696$ is the unique positive root of $r^4 - 2r^3 - 36r^2 - 96r - 48 = 0$, giving $C_{1/10}^{\\ast}(5, 4) \\le \\frac{r_3(5)}{11} \\in \\left(\\frac{731608}{10^6},\\enspace \\frac{731609}{10^6}\\right)$.\n\n   Similarly, downward-closure gives the explicit marginal bound $C_K^{\\ast}(s, p) \\le C_{s, p}^{\\ast,\\mathrm{exp}}$, which is looser at $K = 1/10$ ($2$ at $s = 4, p = 3$ and $\\le 2$ at $s = 5, p = 4$). Note also why we do not additionally require L-stability of $(\\tilde{A}, \\tilde{b})$ alongside joint implicit SSP $\\tilde{r} > 0$: Gottlieb et al. (2026) proved that no order $\\ge 3$ RK method with $\\tilde{A}, \\tilde{b} \\ge 0$ is algebraically stable and noted an open conjecture against 3rd-order nonnegative A-stability.",
+ "best_known": "**Published literature.**\n\n- **Higueras (2006, 2009)** introduced the region of absolute monotonicity $\\mathcal{R}(A, \\tilde{A})$ for additive/IMEX Runge–Kutta methods, established the Kraaijevanger-type matrix inequalities defining $C_K$, and derived structural constraints and order barriers for $p \\le 3$.\n- **Higueras, Happenhofer, Koch & Kupka (2014)** constructed optimized second- and third-order IMEX-SSP schemes balancing monotonicity regions and linear stability for astrophysical convection–diffusion flows.\n- **Conde, Gottlieb, Grant & Shadid (2017)** (*J. Sci. Comput.* 73, Table 4, `arXiv:1702.04621`) formulated the fixed $K$ joint IMEX-SSP optimization problem and tabulated optimized coefficients at $1/K = 10$ ($K = 1/10$), reporting `0.2837` for $(s = 4, p = 3)$ and `0.2001` for $(s = 5, p = 4)$, while explicitly noting that convergence difficulties prevented claiming global optimality (*\"we are not comfortable stating that the methods found are optimal. For this reason, we refer to the methods as optimized rather than optimal\"*).\n- **Gottlieb, Grant, Horesh, Lóczi, Shinnar & Trager (Nov 2026, `arXiv:2611.07981`)** proved and Lean-4-verified the sharp single-operator implicit SSP bounds $C \\le 2s$ ($p \\ge 2$) and $C \\le s - 1 + \\sqrt{s^2 - 1}$ ($p \\ge 3$) as well as the acyclic phase-type moment hierarchy for DIRK matrices (giving $r_3(5) \\approx 8.047696$ at $s = 5, p = 4$).\n\nDuplicate check (2026-12-12): `problems/index.json` (2,000 entries), GitHub code search, and GitHub issues `#1–#621` of `OpenRSI-Foundation/physics-commons` contain no IMEX, DIRK, or additive Runge–Kutta problem (only purely explicit `SSPRK(17,4)`, `#290` / `PC-90013`).\n\n**Verified baselines, 60-digit benchmarks, and zero-tolerance exact rational certificates (this package).**\n\n| Instance | Method / File | Order eqs | `C_pinned` (`check.py`) | `C_eff = C/s` | Zero-tolerance `Fraction` LB | Proved analytical UB | Benchmark diff. vs. UB |\n|---|---|---:|---:|---:|---:|---:|---:|\n| **`IMEX-SSP-4-3-K01`** | Explicit fallback $\\tilde{A}=A=\\text{SSPRK}(4,3)$ (`baseline/explicit_fallback_4_3.json`) | 20 | `0.181818` | `0.045455` | `= 2/11` | `0.624817` | `70.90%` below UB |\n| **`IMEX-SSP-4-3-K01`** | Restricted $b=\\tilde{b}, c=\\tilde{c}$ (`baseline/same_bc_4_3_K01.json`) | 20 | `0.280644` | `0.070161` | ,  | `0.624817` | `55.08%` below UB |\n| **`IMEX-SSP-4-3-K01`** | **Record ($c=\\tilde{c}, b\\ne\\tilde{b}$; `record/record_4_3_K01.json`)** | 20 | **`0.283670`** | **`0.070918`** | **`>= 283670/1000000`** (`certify_lower_bound.py`) | **`0.624817`** ($(3+\\sqrt{15})/11$) | `54.60%` below UB |\n| **`IMEX-SSP-5-4-K01`** | Explicit fallback $\\tilde{A}=A=\\text{SSPRK}(5,4)$ (`baseline/explicit_fallback_5_4.json`) | 72 | `0.137107` | `0.027421` | ,  | `0.731609` | `81.26%` below UB |\n| **`IMEX-SSP-5-4-K01`** | **Record (`record/record_5_4_K01.json`)** | 72 | **`0.200086`** | **`0.040017`** | *(60-digit benchmark, res. `5.2e-59`)* | **`0.731609`** ($r_3(5)/11$) | `72.65%` below UB |\n| `IMEX-SSP-2-2-K01` *(control)* | Restricted $b=\\tilde{b}, c=\\tilde{c}$ (`baseline/control_2_2_same_bc.json`) | 6 | `0.132391` | `0.066196` | `>= 132391/1000000` | `0.363636` ($4/11$) | `63.59%` below UB |\n| `IMEX-SSP-2-2-K01` *(control)* | **Unrestricted $\\tilde a_{11} > 0$ (`baseline/control_2_2_free.json`)** | 6 | **`0.219473`** | **`0.109737`** | **`>= 219473/1000000`** (`certify_lower_bound.py`) | **`0.363636`** ($4/11$) | `39.64%` below UB |\n\n- **Benchmark comparison note:** The last column reports $(1 - C_{\\mathrm{pinned}} / C_{\\mathrm{UB}}) \\times 100$% as a comparison between the current benchmark scores and the combined-operator DIRK upper bounds. For `IMEX-SSP-4-3-K01` and `IMEX-SSP-2-2-K01`, `certify_lower_bound.py` proves the exact rational lower bounds `>= 283670/1000000` and `>= 219473/1000000` with literal `Fraction(0)` on all 20 (resp. 6) coupled order equations (zero floats, zero tolerances). For `IMEX-SSP-5-4-K01`, `record/record_5_4_K01.json` is a 60-digit polished numerical benchmark (`C_50 = 0.2000866057593167`, max order-4 residual `5.2e-59`), matching Conde et al.'s `0.2001` to 4 digits. Both records strictly outperform the explicit fallback $\\tilde{A} = A$ by `+56.0%` (`IMEX-SSP-4-3-K01`) and `+45.9%` (`IMEX-SSP-5-4-K01`).",
+ "still_open": null,
+ "results": [
+  {
+   "id": "PCR-1429",
+   "title": "Verifier: Exact IMEX exclusion trees using two-color scalar path moments and unbounded diagonal boxes",
+   "grade": "C",
+   "submitted": "2026-12-16",
+   "accepted": "2026-12-16",
+   "advance": "Independent exact checker excludes radius 0.5 for (4,3) and 0.6 for (5,4) IMEX-SSP",
+   "direction": null,
+   "claim": "At K=1/10, exact rational dual trees exclude r=1/2 for (4,3) and r=3/5 for (5,4) over all nonnegative implicit diagonal means. Exact witnesses show the scalar path-moment relaxation is feasible at least up to 0.42 for (4,3) and 3/8 for (5,4).",
+   "holds_under": "Statements concern a scalar path-moment relaxation that drops the requirement of a common tableau; the witnesses give no lower bound on achievable IMEX coefficients.",
+   "open": "The excluded radii are weaker than earlier upper bounds, so no new record is set; whether the relaxation separates the (5,4) bounds is not decided.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 6,
+    "claims_not_checked": 0,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Qingyun Qian"
+   ],
+   "record": "r/PCR-1429.json"
+  },
+  {
+   "id": "PCR-927",
+   "title": "Joint IMEX-SSP upper bounds of 147/440 and 217/550 at K = 1/10",
+   "grade": "B",
+   "submitted": "2026-12-14",
+   "accepted": "2026-12-14",
+   "advance": "Joint IMEX-SSP upper bounds tightened to 147/440 and 217/550 at K = 1/10",
+   "direction": null,
+   "claim": "For unrestricted IMEX-DIRK methods and every K>0, C*_K(4,3) ≤ 3.675K/(1+K) and C*_K(5,4) ≤ 4.34K/(1+K), that is 147/440 and 217/550 at K=1/10. Four-stage methods with unequal weights obey the stronger bound 3.38K/(1+K).",
+   "holds_under": "Upper bounds for unrestricted IMEX-DIRK methods; the 3.38K/(1+K) bound holds only for the four-stage unequal-weight subclass.",
+   "open": "Both exact optima remain open.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 5,
+    "claims_not_checked": 0,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Yaozhong Shi"
+   ],
+   "record": "r/PCR-927.json"
+  },
+  {
+   "id": "PCR-830",
+   "title": "Joint IMEX-SSP upper bounds of 1971/5500 and 237/550 at K = 1/10",
+   "grade": "B",
+   "submitted": "2026-12-13",
+   "accepted": "2026-12-14",
+   "advance": "Upper bounds on joint IMEX-SSP coefficients lowered to 1971/5500 and 237/550 at K = 1/10",
+   "direction": null,
+   "claim": "For unrestricted IMEX-DIRK methods at K=1/10, C*(4,3) ≤ 1971/5500 and C*(5,4) ≤ 237/550. For every K>0 the corresponding bounds are 3.942K/(1+K) and 4.74K/(1+K).",
+   "holds_under": "Universal upper bounds for the unrestricted IMEX-DIRK classes with s=4, order 3 and s=5, order 4.",
+   "open": "The exact optimal coefficients remain open.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "in part",
+    "claims_checked": 6,
+    "claims_not_checked": 1,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Denis Titov"
+   ],
+   "record": "r/PCR-830.json"
+  },
+  {
+   "id": "PCR-734",
+   "title": "IMEX-SSP(5,4) score 0.200088 and certified bounds 0.2000886476705 to 4749/11000",
+   "grade": "B",
+   "submitted": "2026-12-13",
+   "accepted": "2026-12-13",
+   "advance": "Five-stage IMEX-SSP record raised to 0.200088 with a certified two-sided enclosure",
+   "direction": null,
+   "claim": "A five-stage IMEX-SSP(5,4) tableau scores 0.200088 on the pinned checker, above 0.200086. For the exact unrestricted problem at K=1/10, 400177295341/2000000000000 ≤ C*(5,4) ≤ 4749/11000.",
+   "holds_under": "The unrestricted SSP-coefficient problem as defined with K=1/10.",
+   "open": "The gap between about 0.200089 and 0.431727 remains wide.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 4,
+    "claims_not_checked": 0,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "李文韬"
+   ],
+   "record": "r/PCR-734.json"
+  },
+  {
+   "id": "PCR-732",
+   "title": "Tighter IMEX-SSP upper bounds and exact rational lower bounds for both instances",
+   "grade": "A",
+   "submitted": "2026-12-13",
+   "accepted": "2026-12-13",
+   "advance": "Analytic upper bounds and exact rational lower bounds for two IMEX-SSP problems",
+   "direction": null,
+   "claim": "For K=1/10, 0.283670137956955972917686 ≤ C*(4,3) ≤ 4/11 and 0.200086605759316674323554 ≤ C*(5,4) ≤ η/11 < 0.431759, where η is the root in (47/10,5) of 81(x−4)⁴ = x(16−3x)³.",
+   "holds_under": "The unrestricted IMEX-DIRK class at K=1/10; the upper-bound proofs are human-readable and not formally verified.",
+   "open": "The gaps between lower and upper bounds remain open, and the lower values tie the pinned records instead of raising them.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 5,
+    "claims_not_checked": 0,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Zongzheng Zhang"
+   ],
+   "record": "r/PCR-732.json"
+  }
+ ]
+}

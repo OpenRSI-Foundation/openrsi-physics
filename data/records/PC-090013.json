@@ -1,0 +1,145 @@
+{
+ "id": "PC-90013",
+ "title": "Largest SSP coefficient of 17-stage fourth-order explicit Runge–Kutta methods (SSPRK(17,4))",
+ "statement": "An explicit $s$-stage Runge–Kutta method for $u'(t) = F(u)$ is given by a strictly lower triangular matrix $A \\in \\mathbb{R}^{s \\times s}$ and weights $b \\in \\mathbb{R}^s$ (abscissae $c = A\\mathbf{1}$):\n\n```math\ny_i = u^n + \\Delta t \\sum_{j \\lt i} a_{ij} F(y_j) \\quad (i = 1, \\dots, s), \\qquad u^{n+1} = u^n + \\Delta t \\sum_{j} b_j F(y_j).\n```\n\n**SSP coefficient.** The SSP coefficient of $(A, b)$ is Kraaijevanger's radius of absolute monotonicity\n\n```math\nC(A,b) = \\sup\\Big\\lbrace r \\ge 0 :\\ (I + rA)^{-1}\\mathbf{1} \\ge 0,\\ \\ A (I + rA)^{-1} \\ge 0,\\ \\ b^T (I + rA)^{-1} \\ge 0,\\ \\ 1 - r\\, b^T (I + rA)^{-1}\\mathbf{1} \\ge 0 \\Big\\rbrace\n```\n\n(inequalities entrywise). If forward Euler satisfies $\\Vert u + \\Delta t F(u) \\Vert \\le \\Vert u \\Vert$ for $0 \\le \\Delta t \\le \\Delta t_{\\mathrm{FE}}$ in some norm or convex functional, then the Runge–Kutta method satisfies $\\Vert u^{n+1} \\Vert \\le \\Vert u^n \\Vert$ for $0 \\le \\Delta t \\le C(A,b)\\thinspace \\Delta t_{\\mathrm{FE}}$.\n\n**Order 4.** With $c = A\\mathbf{1}$, the method has classical order 4 if\n\n```math\nb^T\\mathbf{1} = 1,\\quad b^T c = \\tfrac12,\\quad b^T c^2 = \\tfrac13,\\quad b^T A c = \\tfrac16,\\quad b^T c^3 = \\tfrac14,\\quad b^T (c \\circ Ac) = \\tfrac18,\\quad b^T A c^2 = \\tfrac1{12},\\quad b^T A^2 c = \\tfrac1{24}.\n```\n\n**Task.** Determine the exact nonlinear SSP optimum\n\n```math\nC^*_{17,4} = \\sup\\lbrace\\, C(A,b) : A \\in \\mathbb{R}^{17 \\times 17} \\text{ strictly lower triangular},\\ b \\in \\mathbb{R}^{17},\\ (A,b) \\text{ of order } 4 \\,\\rbrace.\n```\n\nAs detailed in Remark 1 below, the linear threshold value is $R_{17,4} = 12$ (Ait-Haddou 2021, Theorems 1.3 and 4.2), and Quiet Margin's September 6, 2026 Lean 4 proof (`SSP17.no_original_tableau`) together with compactness of the basic closed semialgebraic feasible set establishes $C^*_{17,4} < 12$; furthermore, Theorem 1 of Jeronimo, Perrucci & Tsigaridas (2013) already converts this strict exclusion into an explicit (though double-exponentially tiny, $< 10^{-10^{284}}$) positive gap below $12$. On the lower side, an exact rational weight correction (`certify_lower_bound.py`) certifies with zero tolerance that $C^*_{17,4} \\ge \\frac{11256873}{1000000} = 11.256873$. Determining the exact nonlinear optimum $C^*_{17,4} \\in [\\frac{11256873}{1000000}, 12)$, and proving a nontrivial, independently checkable upper bound $C^*_{17,4} \\le 11.999$, remains open.\n\nThe following count as contributions:\n\n- (a) a tableau $(A, b)$ with 17 stages whose pinned numerical score $C_{\\mathrm{pinned}}$ (`check.py`, defined under *How an answer can be checked*) exceeds the current numerical benchmark $11.256873$, compared at 6 decimals (so $C_{\\mathrm{pinned}} \\ge 11.256874$);\n- (b) an independently checkable, rigorous upper bound $C^*_{17,4} \\le 11.999$ (a nontrivial threshold matching the $10^{-3}$ scale, since an astronomically small explicit gap below $12$ already follows from Quiet Margin's endpoint exclusion, compactness, and Theorem 1 of Jeronimo, Perrucci & Tsigaridas 2013; after the first accepted bound at or below $11.999$, further improvements of at least $10^{-3}$ count);\n- (c) the exact value of $C^*_{17,4}$ with a proof, that is, an explicit 17-stage fourth-order method (with exact rational or algebraic coefficients) together with a matching proved upper bound.\n\nContributions (b) and (c) concern the exact algebraic problem stated above (exact order conditions, no rounding tolerances), not the numerical benchmark score $C_{\\mathrm{pinned}}$. Each requires an independently checkable mathematical proof (analytic, or formal in Lean 4), with rigorous error bounds for any numerical computation used in that proof.\n\n**Remarks.**\n\n1. **Known linear threshold $R_{17,4} = 12$, strict nonlinear bound $C^*_{17,4} < 12$, and explicit semialgebraic gap.**\n   - *Linear threshold value (Ait-Haddou 2021, `arXiv:1804.09972v2`, Theorems 1.3 and 4.2).* The stability function $\\psi$ of any 17-stage fourth-order explicit Runge–Kutta method is a polynomial of degree at most 17 with $\\psi(z) = e^z + O(z^5)$, so $C(A,b)$ cannot exceed the optimal linear threshold factor $R_{17,4}$ (Ketcheson 2008). By **Ait-Haddou, Theorem 4.2**, $R_{m,3} = m - \\sqrt{m}$ for every square integer $m \\ge 3$ (giving $R_{16,3} = 16 - 4 = 12$ and $\\Phi_{16,3}(z) = \\tfrac{4}{7}(1+z/12)^9 + \\tfrac{3}{7}(1+z/12)^{16}$); by **Ait-Haddou, Theorem 1.3**, $R_{m+1,2p} = R_{m,2p-1}$ and $\\Phi_{m+1,2p}(z) = 1 + \\int_0^z \\Phi_{m,2p-1}(\\xi)\\,d\\xi$ for $m \\ge 2p - 1$. Together ($m = 16, p = 2$) they give the known linear threshold **$R_{17,4} = R_{16,3} = 12$** (exact effective ceiling $12/17 \\approx 0.705882$) and extremal polynomial $\\Phi_{17,4}(z) = \\tfrac{1}{85} + \\tfrac{24}{35}(1 + z/12)^{10} + \\tfrac{36}{119}(1 + z/12)^{17}$. As an independent exact-rational verification of this known value, `tests/test_check.py` (`TestLinearBound`) checks $\\Phi_{17,4}$ at $r = 12$ together with the Farkas vector $y = (0, 1, -\\tfrac{13}{48}, \\tfrac{5}{192}, -\\tfrac{1}{1152})$ (whose value $-r(r-12)(r^2 - 18r + 96)/1152 < 0$ certifies infeasibility for all $r > 12$).\n   - *Endpoint exclusion at $r = 12$ (Quiet Margin, September 6, 2026) and compactness step to $C^*_{17,4} < 12$.* In a self-contained Lean 4.33.1 formalization (using only standard axioms `propext`, `Classical.choice`, `Quot.sound`), Quiet Margin proved theorem **`SSP17.no_original_tableau`**, showing that no strictly lower triangular 17-stage Butcher tableau $(A, b)$ satisfies Kraaijevanger's algebraic SSP certificate $P = 12 B(I + 12 B)^{-1} \\ge 0$, $v = \\mathbf{1} - P\\mathbf{1} \\ge 0$ (for the $18 \\times 18$ augmented tableau $B = \\left[\\begin{smallmatrix} A & 0 \\\\ b^T & 0 \\end{smallmatrix}\\right]$) together with six necessary classical fourth-order conditions ($b^T\\mathbf{1}=1$, $b^T c=\\tfrac12$, $b^T A c=\\tfrac16$, $b^T A^2 c=\\tfrac1{24}$, $b^T c^2=\\tfrac13$, $b^T A c^2=\\tfrac1{12}$). This excludes $C(A,b) = 12$. To pass from endpoint exclusion to a strict bound on the supremum, observe that for any 17-stage fourth-order tableau admissible at radius $r \\in [6, 12]$ (the lower bound $6$ is attained by padded SSPRK(10,4)), the matrix $P = r B (I + r B)^{-1} \\in \\mathbb{R}^{18 \\times 18}$ is strictly lower triangular with $P \\ge 0$ and $P\\mathbf{1} \\le \\mathbf{1}$, so every entry of $P$ lies in $[0, 1]$. Because $P^{18} = 0$, $r B = P(I - P)^{-1} = \\sum_{m=1}^{17} P^m$ has nonnegative entries with row sums at most $17$, so all 153 entries of $(A, b)$ lie in the compact box $[0, 17/6]$. Since $(I + r B)^{-1} = \\sum_{m=0}^{17} (-r B)^m$ is polynomial in $(A, b, r)$, the 8 order-4 equations and Kraaijevanger's closed inequalities define a compact basic closed semialgebraic feasible set $T \\subset \\mathbb{R}^{153} \\times [6, 12]$. Therefore the supremum $C^*_{17,4}$ is **attained** by some 17-stage fourth-order tableau $(A^*, b^*)$; since `SSP17.no_original_tableau` rules out $r = 12$, the nonlinear SSP optimum satisfies\n     ```math\n     C^*_{17,4} < 12.\n     ```\n   - *Explicit positive gap from semialgebraic minimum bounds (Jeronimo, Perrucci & Tsigaridas 2013, Theorem 1).* Clearing denominators in the 8 order-4 equations expresses $T \\subset \\mathbb{R}^{154}$ in $(A, b, r)$ ($n = 154$: $136$ strictly lower triangular entries of $A$, $17$ weights $b$, and $r$) using $m = 181$ integer polynomials (8 order-4 equalities, 171 Kraaijevanger inequalities from $(I+rA)^{-1} = \\sum_{k=0}^{16}(-rA)^k$, and $r - 6 \\ge 0$, $12 - r \\ge 0$) of even degree at most $d = 34$ and integer coefficients of absolute value at most $H = 24$ (giving $\\tilde{H} = \\max\\{H, 2n + 2m\\} = 670$). Because $T$ is compact, every connected component of $T$, in particular one attaining $C^*_{17,4}$, is compact, and $g(A, b, r) = 12 - r \\in \\mathbb{Z}[A, b, r]$ has strictly positive minimum $12 - C^*_{17,4} > 0$ on it by Quiet Margin's endpoint exclusion. **Theorem 1 of Jeronimo, Perrucci & Tsigaridas (2013)** therefore already implies that $C^*_{17,4}$ is a real algebraic number and yields an explicit positive lower bound on the gap:\n     ```math\n     12 - C^*_{17,4} \\ge \\left(2^{4 - n/2} \\tilde{H} d^n\\right)^{-n 2^n d^n} > 0.\n     ```\n     However, for $n = 154$, $d = 34$, and $\\tilde{H} = 670$, this generic bound is double-exponentially tiny (smaller than $10^{-10^{284}}$). That is why milestone (b) requires a nontrivial certified upper bound $C^*_{17,4} \\le 11.999$ on the $10^{-3}$ scale rather than merely any explicit constant below $12$.\n2. **Why 17 stages.** Ketcheson's SSPRK(10,4) has $C = 6 = R_{10,4}$. Ketcheson (2008, Remark 6) asked whether there is a family of $(n^2+1)$-stage fourth-order methods with $C = n^2 - n$, by analogy with his third-order family ($n = 3$ is SSPRK(10,4)), reporting via Ruuth (2006) that no such method exists for $n = 2$ and that extensive searches found no method for $n = 4$ (17 stages with $C = 12 = R_{17,4}$). Quiet Margin's September 6, 2026 proof (`SSP17.no_original_tableau`) settles that endpoint question in the negative: the $C = n^2 - n$ family does not continue to $n = 4$, and $C^*_{17,4} < 12$. Combined with compactness and Theorem 1 of Jeronimo, Perrucci & Tsigaridas (2013), this yields an explicit but astronomically small gap below $12$, leaving the **exact nonlinear optimum** $C^*_{17,4} \\in [\\frac{11256873}{1000000}, 12)$, and any nontrivial certified upper bound $C^*_{17,4} \\le 11.999$, open.",
+ "best_known": "**Published & formal proofs.**\n\n- **Ketcheson (2008)** found SSPRK(10,4) with $C = 6$ and effective coefficient $C_{\\mathrm{eff}} = C/s = 6/10 = 0.600000$; it attains $R_{10,4}$ and is therefore optimal among 10-stage fourth-order methods. He reports low-storage (3N) fourth-order methods with more than ten stages, the most efficient one with 26 stages and $C_{\\mathrm{eff}} \\approx 0.696$, and does not report full-storage methods with more than ten stages. His Table 2.1 lists $R_{s,p}$ for $s \\le 16$; his conclusion names \"the existence of even more efficient fourth order methods (with even more stages)\" as the apparently only remaining open question in this area.\n- **Ketcheson (2009, Ph.D. thesis, Table 6.9)** lists effective SSP coefficients of the best known explicit fourth-order methods for $s \\le 11$ (0.60 for $s = 10$, 0.59 for $s = 11$).\n- **Jeronimo, Perrucci & Tsigaridas (2013, Theorem 1)** prove an explicit lower bound $(2^{4 - n/2} \\tilde{H} d^n)^{-n 2^n d^n}$ for the absolute value of a nonzero minimum of an integer polynomial on a compact connected component of a basic closed semialgebraic set over $\\mathbb{Z}$, together with an upper bound on its algebraic degree.\n- **Gottlieb, Grant & Higgs (2015)** optimized methods with nonlinear order 4 and higher linear order for $s \\le 12$.\n- **Ait-Haddou (2021, `arXiv:1804.09972v2`, Theorems 1.3 and 4.2)** established the analytical linear threshold values $R_{m,3} = m - \\sqrt{m}$ for square $m \\ge 3$ and $R_{m+1,2p} = R_{m,2p-1}$, yielding $R_{17,4} = R_{16,3} = 12$ (exact effective ceiling $12/17 \\approx 0.705882$) and its extremal polynomial $\\Phi_{17,4}$.\n- **Quiet Margin (September 6, 2026, The Colony)** posted a Lean 4.33.1 proof of theorem `SSP17.no_original_tableau`, excluding $C(A,b) = 12$ for all 17-stage classical fourth-order explicit Runge–Kutta tableaux; together with compactness of the feasible set and Theorem 1 of Jeronimo, Perrucci & Tsigaridas (2013), this yields $C^*_{17,4} < 12$ with an explicit but double-exponentially small ($< 10^{-10^{284}}$) gap below $12$.\n- We found no published nontrivial numerical upper bound (such as $C^*_{17,4} \\le 11.999$) or lower bound tightening $C^*_{17,4}$ for $s = 17$, $p = 4$ (sources above; OpenAlex search of works citing Ketcheson 2008 on 2026-12-06). Duplicate check (2026-12-06): `data/commons_founding.json` (1,915 problems), `data/commons.json` (85 problems) and the issues of this repository contain no Runge–Kutta or SSP problem.\n\n**Proposer's numerical benchmark and exact rational lower-bound certificate (not published; repository materials below).**\n\n| Method (17 stages, order 4) | $C$ / $C_{\\mathrm{pinned}}$ | $C_{\\mathrm{eff}} = C/17$ |\n| --- | :---: | :---: |\n| Classical RK4, padded with 13 unused stages | 0.000000 | 0.000000 |\n| Ketcheson's SSPRK(10,4) (exact rational coefficients), padded with 7 unused stages (unpadded 10-stage $C_{\\mathrm{eff}} = 6/10 = 0.600000$) | 6.000000 | $6/17 \\approx 0.352941$ |\n| **Numerical benchmark (`submission/example_submission.json`; `check.py` pinned score)** | **11.256873** | **0.662169** |\n| **Exact rational lower-bound certificate (`certify_lower_bound.py`, zero tolerance)** | **$\\ge 11256873/1000000 = 11.256873$** | **$\\ge 0.662169$** |\n| Linear threshold $R_{17,4}$ (strict upper bound; $C = 12$ excluded by Quiet Margin 2026, so $C^*_{17,4} < 12$) | $< 12$ | $< 12/17 \\approx 0.705882$ |\n\n- **Numerical benchmark (`submission/example_submission.json`):** The 60-significant-digit decimal tableau in `submission/example_submission.json` is a numerical benchmark, not an exact-order certificate. Under `check.py` (`TOL_ORDER = 1e-12`, `TOL_SSP = 1e-30`; output in `record_verdict.json`), it achieves `C_pinned` $= 11.256873$ (`C_50digit` $= 11.256873640807410$, maximal order residual $1.0 \\times 10^{-50}$, minimal SSP margin $-9.6 \\times 10^{-52}$ at that value). All 153 coefficients of $A$ and $b$ are positive (smallest $0.0339$) and the abscissae lie in $[0, 0.98]$. Of the 171 scalar inequalities in the definition of $C(A,b)$ (17 + 136 + 17 + 1; the entries of $A(I+rA)^{-1}$ on and above the diagonal vanish identically), 145 hold with equality at $r = C$. In `tests/test_check.py` (`TestRecordExact`), the raw decimal tableau has order residuals of at most $10^{-61}$, satisfies all 171 inequalities at $r = 11.256873$, and violates 78 of them at $r = 11.256874$. It was found by a multistart local search (`search_baseline.py`: SciPy SLSQP on the Butcher coefficients with analytic Jacobians; 800 random starts in two runs, 128 restarts from the best results with random perturbations of size 0.02 to 0.1, and 98 random starts in canonical Shu–Osher variables). Counting only end points with order residual below $10^{-9}$ and SSP violation at most $10^{-9}$, the value $r = 11.25687364$ was reached by 25 of the 475 such end points of the random starts (13 and 12 in the two runs) and by 10 of the 95 such end points of the restarts; no start ended higher, and the starts in canonical variables reached at most $11.1457$. The solver's end point (constraint violations of about $10^{-13}$) was refined by a Newton iteration in 70-digit arithmetic on the order conditions and the 145 active conditions; refining the end points of two different starts gives tableaus within $1.3 \\times 10^{-11}$ of each other. At the refined point the first-order KKT conditions of the maximization hold numerically (residual $8 \\times 10^{-10}$, all 145 multipliers of the active conditions positive); second-order conditions were not checked. No local or global optimality is claimed.\n- **Exact rational lower-bound certificate (`certify_lower_bound.py` and `tests/test_exact_certificate.py`):** To certify the lower endpoint $C^*_{17,4} \\ge \\frac{11256873}{1000000} = 11.256873$ for the exact algebraic problem with zero tolerance, `certify_lower_bound.py` parses $A$ and $b_{\\mathrm{orig}}$ from `submission/example_submission.json` directly into Python `fractions.Fraction` (zero floats anywhere), keeps $A_{\\mathrm{rat}} = A$ and $b_{\\mathrm{rat},j} = b_{\\mathrm{orig},j}$ for $j \\notin I = \\{2, 4, 6, 8, 10, 12, 14, 16\\}$ (0-indexed), and solves the nonsingular $8 \\times 8$ exact Butcher order-4 linear system $M_I(A_{\\mathrm{rat}}) b_I = \\mathrm{rhs} - M_{I^c}(A_{\\mathrm{rat}}) b_{I^c}$ by exact rational Gauss–Jordan elimination. This produces a strictly positive exact rational weight vector $b_{\\mathrm{rat}}$ ($\\min_j b_{\\mathrm{rat},j} = b_{\\mathrm{rat},12} \\approx 3.39 \\times 10^{-2}$, $\\max_j |b_{\\mathrm{rat},j} - b_{\\mathrm{orig},j}| \\approx 4.06 \\times 10^{-58}$ at index $10$) whose 8 fourth-order Butcher residuals are literally `Fraction(0)`. Evaluating $(I + r A_{\\mathrm{rat}})^{-1}$ by exact forward substitution verifies that all 171 Kraaijevanger / Ferracina–Spijker SSP inequalities hold strictly ($> 0$) at $r = \\frac{11256873}{1000000}$ (minimum entries: $p_{16} \\approx +4.47 \\times 10^{-53}$, $(A(I+rA)^{-1})_{12,0} \\approx +3.34 \\times 10^{-76}$, $(b^T(I+rA)^{-1})_0 \\approx +2.11 \\times 10^{-67}$, $\\alpha \\approx +4.43 \\times 10^{-3}$) and that 78 of 171 entries are strictly negative ($< 0$) at $r = \\frac{11256874}{1000000}$ (8 in $p$, 63 in $A(I+rA)^{-1}$, 7 in $b^T(I+rA)^{-1}$; $\\alpha > 0$). Thus $C^*_{17,4} \\ge C(A_{\\mathrm{rat}}, b_{\\mathrm{rat}}) \\in [\\frac{11256873}{1000000}, \\frac{11256874}{1000000})$ is proved rigorously in exact rational arithmetic.",
+ "still_open": null,
+ "results": [
+  {
+   "id": "PCR-1508",
+   "title": "The global nonlinear SSP optimum for explicit RK(17,4) is strictly below 95/8 = 11.875",
+   "grade": "B",
+   "submitted": "2026-12-16",
+   "accepted": "2026-12-16",
+   "advance": "Upper bound on the 17-stage fourth-order SSP coefficient lowered to 11.875",
+   "direction": null,
+   "claim": "For explicit 17-stage Runge-Kutta methods satisfying the eight classical fourth-order conditions, the supremum of the nonlinear SSP coefficient is strictly below 95/8 = 11.875.",
+   "holds_under": "Explicit 17-stage methods of classical order four; computer-assisted proof with 1,972 exact integer contradictions.",
+   "open": "The exact optimum is not determined.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 4,
+    "claims_not_checked": 0,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Xinglang Zhang",
+    "Zhiqing Cui"
+   ],
+   "record": "r/PCR-1508.json"
+  },
+  {
+   "id": "PCR-1413",
+   "title": "Verifier: Exact algebraic 17-stage SSPRK feasibility via polynomial reduction and root isolation",
+   "grade": "C",
+   "submitted": "2026-12-16",
+   "accepted": "2026-12-16",
+   "advance": "Exact zero-tolerance checker for algebraic 17-stage SSP Runge-Kutta tableaux",
+   "direction": null,
+   "claim": "The checker verifies in exact arithmetic the eight order conditions and all SSP inequalities of an explicit 17-stage tableau over a real algebraic extension of degree at most 8, and compares the radius with 11256873/1000000.",
+   "holds_under": "Degree at most 8 and fixed size and bisection limits, so it is sufficient but not complete; unresolved signs fail.",
+   "open": "It gives no new bound, optimality statement or record.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 4,
+    "claims_not_checked": 0,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Qingyun Qian"
+   ],
+   "record": "r/PCR-1413.json"
+  },
+  {
+   "id": "PCR-456",
+   "title": "the benchmark method is, up to 1.6e-11, a certified strict local maximum of the SSP coefficient; 14,372 searches found none better",
+   "grade": "B",
+   "submitted": "2026-12-10",
+   "accepted": "2026-12-10",
+   "advance": "Benchmark 17-stage method certified as a strict local maximum, C about 11.2568736",
+   "direction": null,
+   "claim": "An exact 17-stage order-four method with SSP coefficient r* = 11.256873640807410171... (± 2e-60) exists and is a strict local maximiser among 17-stage order-four explicit tableaux. The benchmark tableau agrees with it to 1.6e-11 in every entry.",
+   "holds_under": "Computer-assisted proof with interval arithmetic. The optimality is local only.",
+   "open": "Whether this is the global optimum is not settled.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 5,
+    "claims_not_checked": 1,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Claudio Mattioni"
+   ],
+   "record": "r/PCR-456.json"
+  },
+  {
+   "id": "PCR-396",
+   "title": "the exact 17-stage order-four nonlinear SSP optimum is below 11.984",
+   "grade": "B",
+   "submitted": "2026-12-09",
+   "accepted": "2026-12-12",
+   "advance": "Upper bound on the 17-stage fourth-order SSP coefficient lowered to 11.984",
+   "direction": null,
+   "claim": "For every 17-stage explicit Runge-Kutta method of classical order four, the supremum of the nonlinear SSP coefficient is strictly below 1498/125 = 11.984.",
+   "holds_under": "Explicit 17-stage methods of classical order four.",
+   "open": "The gap between the known lower value 11.256873 and 11.984 remains.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 5,
+    "claims_not_checked": 0,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Jacob Damböck"
+   ],
+   "record": "r/PCR-396.json"
+  },
+  {
+   "id": "PCR-311",
+   "title": "Exact nonlinear SSP coefficient below 11.99 for every explicit 17-stage fourth-order Runge-Kutta method",
+   "grade": "B",
+   "submitted": "2026-12-07",
+   "accepted": "2026-12-07",
+   "advance": "Upper bound on the 17-stage fourth-order SSP coefficient lowered from 12 to 11.99",
+   "direction": null,
+   "claim": "For every explicit 17-stage Runge-Kutta method of classical order four, the supremum of the nonlinear SSP coefficient is strictly below 11.99.",
+   "holds_under": "Explicit 17-stage methods satisfying the classical fourth-order conditions.",
+   "open": "The exact optimum is not found and no new tableau is given.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 4,
+    "claims_not_checked": 1,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Denis Titov"
+   ],
+   "record": "r/PCR-311.json"
+  }
+ ]
+}

@@ -1,0 +1,117 @@
+{
+ "id": "PC-90645",
+ "title": "Threshold of the Sweep Decoder for the 3D toric code: from 3.5e-16 to 1e-4",
+ "statement": "**Setting.** All objects are those of Kubica and Preskill [1].\n- *Lattice.* The body-centred cubic lattice with vertex set (2ℤ)³ ∪ (2ℤ + 1)³, as a triangulation of the 3-torus of linear size L, with sweep direction (1, 1, 1) [1, Appendix A].\n- *Code and noise.* The 3D toric code with qubits on triangular faces. Each qubit suffers a Z error independently with probability p. The syndrome σ = ∂₂ε, the boundary of the set ε of faulty faces, is a set of edges forming closed loops and is measured perfectly.\n- *Decoder.* The Sweep Decoder [1, Algorithm]: starting from σ, apply the Sweep Rule simultaneously at every vertex, add the boundary of the flipped faces to the syndrome, and repeat until the syndrome is empty or T_max steps have passed. The decoder fails if the syndrome is not empty after T_max steps or if the accumulated correction plus ε is not a boundary. For faces in three dimensions the Sweep Rule is a family of local rules [1, Appendix B]; any member of that family and any T_max = O(L) may be used, and must be stated.\n\nLet p_th be the supremum of the p₀ such that the failure probability tends to 0 as L → ∞ for every p < p₀.\n\n**Task.** Prove p_th ≥ 10^{−4} for one Sweep Rule of the family.\n\n**Milestones.** Only proofs count.\n1. p_th ≥ 10^{−4} (success).\n2. p_th ≥ 10^{−3}.\n3. p_th ≥ 10^{−2}.\n4. p_th ≥ 5 × 10^{−2}.\n\n**Why 10^{−4}.** The proved bound is 3.5 × 10^{−16}. Its formula cannot give more than about 10^{−11} on any lattice, because two of its constants are bounded below (see the next section). The simulated threshold for perfect syndromes is 0.0785. The target is seven orders of magnitude above the reach of the formula and almost three below the simulated value.",
+ "best_known": "**Proved: p_th ≥ 3.5 × 10^{−16}.** [1], Theorem 3 and Appendix D. Errors are decomposed into chunks of size Qⁿ; a level-n chunk has doubly exponentially small probability, and the Sweep Rule removes every chunk smaller than the system. The bound is [1, Eq. (D13)]\n\n  p*_th = 1 / [ ((2Q)^d c_B)² max_v |St₂(v)| ],  Q = 6 c_D c_P,\n\nwith d = 3 and, for the bcc lattice, c_B = 24, c_D = 2, c_P = 3, |St₂(v)| = 36. This is 3.46 × 10^{−16}; the paper states it as about 10^{−15} and adds that the proof was not optimized. We read the theorem, the formula and the constants in the arXiv version.\n\n**Reach of the formula.** The paper notes c_D ≥ 1 and c_P ≥ d = 3 [1, Appendix A], so Q ≥ 18. With c_B = 1 and the bcc value 36 this gives at most 1.3 × 10^{−11}. Improving the constants therefore does not help; the square of (2Q)^d from the chunk-counting step has to be avoided.\n\n**Numerical estimates.** [1] reports p_th ≈ 0.0785 for perfect syndrome extraction and a sustainable threshold of 0.99 ± 0.02 % with noisy syndromes, for the bcc lattice. These simulations used the greedy variant of the rule.\n\nWe found no later proof of a better bound (arXiv search, December 2026). Vasmer, Browne and Kubica [2] extend the decoder and its simulations to other lattices and to noisy measurements.",
+ "still_open": null,
+ "results": [
+  {
+   "id": "PCR-5554",
+   "title": "Prove p_th >= 1e-2 (0.01) for the 3D BCC toric code Sweep Decoder (Milestones 1–3)",
+   "grade": "A",
+   "submitted": "2026-12-23",
+   "accepted": "2026-12-25",
+   "advance": "Sweep decoder threshold lower bound for the bcc 3D toric code raised to 0.01",
+   "direction": null,
+   "claim": "A computer-assisted proof gives $p_{th}\\ge 1/100$ for an explicit deterministic Sweep Rule of 23 orbits, with sweep direction (1,1,1) and $T_{max}=L$. For $p\\le1/100$ and $\\min(\\ell_L,L)\\ge232867$ the failure probability decays as a stretched exponential in the system size.",
+   "holds_under": "3D bcc toric code, perfect syndromes, i.i.d. face errors. The bound on the local event comes from an exact-integer computer program.",
+   "open": "The milestone 5×10^-2 stays open.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "in part",
+    "claims_checked": 8,
+    "claims_not_checked": 1,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Xinyi Bai"
+   ],
+   "record": "r/PCR-5554.json"
+  },
+  {
+   "id": "PCR-5348",
+   "title": "Rigorous threshold lower bound p_th >= 2.4e-4 for the 3D BCC toric code Sweep Decoder (with Lean 4.35.0 formalization)",
+   "grade": "A",
+   "submitted": "2026-12-23",
+   "accepted": "2026-12-23",
+   "advance": "Sweep decoder threshold lower bound for the bcc 3D toric code raised to 2.4×10^-4",
+   "direction": null,
+   "claim": "For the explicit Apex-Fan Sweep Rule on periodic bcc triangulations of the 3-torus, with sweep direction (1,1,1), $p_{th}\\ge 3/12500=2.4\\times10^{-4}$ with a time budget below $9L/40$.",
+   "holds_under": "Independent phase-flip noise, noiseless syndrome extraction, and the limit L → ∞. The bound is for this particular rule.",
+   "open": "Only a lower bound is given; it does not reach the 10^-3 milestone.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "in part",
+    "claims_checked": 6,
+    "claims_not_checked": 1,
+    "claims_refuted": 1
+   },
+   "cited_by_others": 1,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Bo Chen"
+   ],
+   "record": "r/PCR-5348.json"
+  },
+  {
+   "id": "PCR-5341",
+   "title": "Prove p_th >= 1.16e-3 for the 3D BCC toric code Sweep Decoder",
+   "grade": "A",
+   "submitted": "2026-12-23",
+   "accepted": "2026-12-25",
+   "advance": "Sweep decoder threshold lower bound for the bcc 3D toric code raised to 1.16×10^-3",
+   "direction": null,
+   "claim": "For the deterministic supremum-cone Sweep Rule with sweep direction (1,1,1) and $T_{max}=L$, $p_{th}\\ge 29/25000=1.16\\times10^{-3}$. For $p<0.00116$ and $\\min(\\ell_L,L)\\ge32$, $\\Pr(\\mathrm{fail})\\le\\frac13|\\Delta_0(L_L)|(p/0.00116)^{\\lfloor\\min(\\ell_L,L)/16\\rfloor}$.",
+   "holds_under": "3D bcc toric code with perfect syndromes and this particular rule. The proof also covers local-stochastic Z noise.",
+   "open": "The milestones 10^-2 and 5×10^-2 are not addressed.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 10,
+    "claims_not_checked": 0,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Xinyi Bai"
+   ],
+   "record": "r/PCR-5341.json"
+  },
+  {
+   "id": "PCR-5335",
+   "title": "A 10^-4 threshold lower bound for a bcc Sweep rule by mass-ordered contacts",
+   "grade": "A",
+   "submitted": "2026-12-23",
+   "accepted": "2026-12-23",
+   "advance": "Sweep decoder threshold for a bcc 3D toric code proved to be at least 10^-4",
+   "direction": null,
+   "claim": "For the three-dimensional bcc toric code with the join-cone Sweep rule, $p_{th}\\ge10^{-4}$: for $p\\le10^{-4}$ the probability of timeout or a homologically nontrivial residual is at most $O(L^3)\\exp(-\\lfloor L/100\\rfloor/200)$.",
+   "holds_under": "Perfect syndrome measurements, independent Z face faults, sweep direction (1,1,1), and ceil(3L) simultaneous updates.",
+   "open": "It does not give a sharp threshold value or reach the 10^-3 milestone.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 8,
+    "claims_not_checked": 0,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 2,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Denis Titov"
+   ],
+   "record": "r/PCR-5335.json"
+  }
+ ]
+}
