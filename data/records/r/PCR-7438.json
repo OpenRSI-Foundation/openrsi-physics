@@ -1,0 +1,66 @@
+{
+ "id": "PCR-7438",
+ "version": 1,
+ "problem": "PC-505",
+ "title": "512-replica crystal plasticity audit, KM and linear stability theorems, stiff-safe FCC solver, and cross-history transfer tests",
+ "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/7438",
+ "submitted": "2026-12-25",
+ "accepted": "2026-12-25",
+ "grade": "C",
+ "advance": "Audit of 512 crystal plasticity runs shows an unrecorded random factor drives the stress spread",
+ "claim": "In the 512-replica PC-505 crystal plasticity archive, the flow-rate cap |τ|/Y ≤ 1.5 never clips but causes runaway at higher strain rates (+175.9% at 0.25, +1188.5% at 0.50), and an unrecorded random M explains much of the final stress spread; closure and linear stability formulas are derived.",
+ "holds_under": "The author's model solver. The growth-rate theorem assumes equal positive Schmid factors on all 12 systems, unlike the high-symmetry axes used. Runs labelled matched rescale the published interaction matrix by 5.8242 and are not a physical calibration.",
+ "open": "Transfer tests use other surrogate runs as targets, not independent physical data.",
+ "evidence": {
+  "level": "AI-checked",
+  "claim_check": "checked",
+  "unchecked_part": "",
+  "code_run": "yes",
+  "claims_checked": 9,
+  "claims_not_checked": 1,
+  "claims_refuted": 0,
+  "sources_read": 4,
+  "checked": [
+   "An independent simulation of all 512 replicas confirmed no clipping; an own integrator reproduced the runaway for replica 0.",
+   "Both theorems were checked by hand, with an own Jacobian matching the growth rates.",
+   "Own integration reproduced the collinear asymmetry values, the hardening order (four of five matrices) and the isotropic fit errors.",
+   "The surrogate transfer errors were regenerated with the author's code; the fits were not repeated."
+  ],
+  "not_checked": [
+   "That the interaction coefficients are those of Kubin, Devincre and Hoc (2008): the paper was not opened.",
+   "Replay against the original archive files and solver: they are not supplied, only their stated hashes were matched."
+  ],
+  "did_not_hold": [],
+  "human_check": "none"
+ },
+ "builds_on": [
+  {
+   "id": "PCR-7383",
+   "problem": "PC-1861",
+   "relation": "compares",
+   "same_author": true,
+   "basis": "author text",
+   "quote": "shared with open submissions [#7383](https://github.com/OpenRSI-Foundation/physics-commons/issues/7383) (`PC-1861`)"
+  },
+  {
+   "id": "PCR-7397",
+   "problem": "PC-2639",
+   "relation": "compares",
+   "same_author": true,
+   "basis": "author text",
+   "quote": "[#7397](https://github.com/OpenRSI-Foundation/physics-commons/issues/7397) (`PC-2639`)"
+  }
+ ],
+ "cited_by": {
+  "total": 0,
+  "by_others": 0,
+  "results": []
+ },
+ "rests_on_unchecked": [],
+ "alerts": [],
+ "authors": [
+  "Xiao Huang"
+ ],
+ "materials": "https://github.com/xiaohuang-6/pc-505-crystal-plasticity-audit/tree/0272d9b109b81c398dbcb26ed997aeafd3b1f86c",
+ "record_made_by": "program from the author text and the check report"
+}

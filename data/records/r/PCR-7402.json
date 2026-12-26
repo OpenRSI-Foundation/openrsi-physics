@@ -1,0 +1,54 @@
+{
+ "id": "PCR-7402",
+ "version": 1,
+ "problem": "PC-1116",
+ "title": "Audit, DOPRI5 repair, and ML98/D-Pom-Pom/XPP comparison of the fam32 Pom-Pom constitutive ODE solver",
+ "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/7402",
+ "submitted": "2026-12-25",
+ "accepted": "2026-12-25",
+ "grade": "C",
+ "advance": "Audit finds 555 of 1,024 archived pom-pom shear runs stop short of steady state",
+ "claim": "In the author's single-mode pom-pom solver archive, 555 of 1,024 shear runs end more than 1% from steady state because they stop at a fixed strain, and the simplified orientation equation differs from the original McLeish-Larson closure by a median 92.2% in steady shear stress.",
+ "holds_under": "The records are start-up curves at strain 12, so they are errors only if the last point is read as steady state. The variant called D-Pom-Pom here omits the stretch limit (arm number) and is not the published model.",
+ "open": "No prediction from molecular architecture and no comparison with experiment is made, so the problem stays open.",
+ "evidence": {
+  "level": "AI-checked",
+  "claim_check": "checked",
+  "unchecked_part": "",
+  "code_run": "yes",
+  "claims_checked": 7,
+  "claims_not_checked": 0,
+  "claims_refuted": 1,
+  "sources_read": 6,
+  "checked": [
+   "Own steady-state calculation on the raw shards reproduced 555/465/272 shear and 8 extension branches off by more than 1%.",
+   "Own closed forms gave the 92.2% median difference; own RK4 gave the XPP N2/N1 values and the cap slope jump.",
+   "Digit-truncation counts were taken directly from the raw shards.",
+   "The forward Euler error of 14.951% was reproduced with the author's code only."
+  ],
+  "not_checked": [
+   "Forward Euler transient error was not re-derived with separate code.",
+   "The ml98 count of 474 cap hits was only reproduced with the author's solver."
+  ],
+  "did_not_hold": [
+   {
+    "claim": "D-Pom-Pom (Blackwell et al. 2000) has zero slope jump and differs in extension by up to 1187.5%: the code has no stretch limit, so this is an uncapped variant; with the limit kept, 57% and 124%.",
+    "resolved": "yes"
+   }
+  ],
+  "human_check": "none"
+ },
+ "builds_on": [],
+ "cited_by": {
+  "total": 0,
+  "by_others": 0,
+  "results": []
+ },
+ "rests_on_unchecked": [],
+ "alerts": [],
+ "authors": [
+  "Xiao Huang"
+ ],
+ "materials": "https://github.com/xiaohuang-6/pc-1116-branched-polymer-pompom-audit/tree/67c95445888fa4702ff5bcd496fc8932d9592853",
+ "record_made_by": "program from the author text and the check report"
+}

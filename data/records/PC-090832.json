@@ -1,0 +1,36 @@
+{
+ "id": "PC-90832",
+ "title": "Does the antinodal self-energy pole of a doped four-copper impurity with twelve bath levels survive heating to 200 K?",
+ "statement": "**For the impurity model below, with 4 interacting sites, 12 bath levels and all parameters given, what are $-\\mathrm{Im}\\,\\Sigma_{(0,\\pi)}$ at the first two Matsubara frequencies at T = 200 K, and is their ratio above 0.70, below 0.50, or in between?**\n\n**Model.** Sites $i$ at $r=(0,0),(1,0),(0,1),(1,1)$, momenta $K\\in\\{(0,0),(\\pi,0),(0,\\pi),(\\pi,\\pi)\\}$, $d_{K\\sigma}=\\frac12\\sum_ie^{-iK\\cdot r_i}d_{i\\sigma}$:\n\n$$H=\\sum_{K\\sigma}\\Big[\\varepsilon_d\\,d^\\dagger_{K\\sigma}d_{K\\sigma}+\\sum_{l=1}^3\\big(e_{Kl}\\,b^\\dagger_{Kl\\sigma}b_{Kl\\sigma}+V_{Kl}(d^\\dagger_{K\\sigma}b_{Kl\\sigma}+\\mathrm{h.c.})\\big)\\Big]+U\\sum_in_{i\\uparrow}n_{i\\downarrow}.$$\n\n$U=6.542908$ eV. The chemical potential is contained in $\\varepsilon_d$ and $e_{Kl}$ and is **not** readjusted with temperature. Parameters for doping label $p=0.15$ in eV ($\\varepsilon_d=-5.244051$), rounded here, in full precision in `model.json`:\n\n| $K$ | $(e,V)$ | $(e,V)$ | $(e,V)$ |\n|---|---|---|---|\n| $(0,0)$ | −2.951515, 1.585315 | 0.039483, 0.176868 | −0.095429, 0.214995 |\n| $(\\pi,0)$ and $(0,\\pi)$ | −3.233365, 2.405690 | −0.079416, 0.198281 | 0.152767, 0.293278 |\n| $(\\pi,\\pi)$ | −2.686638, 3.062118 | −0.048796, 0.188417 | 0.200360, 0.388739 |\n\n**Quantities.** Grand canonical average over all electron numbers and spins, $\\omega_n=(2n+1)\\pi k_BT$ ($\\omega_0=0.05414$ eV, $\\omega_1=0.16243$ eV at 200 K, $k_B=8.617333\\times10^{-5}$ eV/K),\n\n$$G_K(i\\omega_n)=-\\int_0^{1/k_BT}\\!d\\tau\\,e^{i\\omega_n\\tau}\\langle d_{K\\sigma}(\\tau)d^\\dagger_{K\\sigma}\\rangle,\\qquad \\Sigma_K(i\\omega_n)=i\\omega_n-\\varepsilon_d-\\sum_l\\frac{V_{Kl}^2}{i\\omega_n-e_{Kl}}-\\frac1{G_K(i\\omega_n)},$$\n\n$$s_n=-\\mathrm{Im}\\,\\Sigma_{(0,\\pi)}(i\\omega_n),\\qquad R=s_0/s_1.$$\n\n**Asked.** $s_0$, $s_1$ and $R$ at $T=200$ K for $p=0.15$, with an error of at most 0.02 in $R$ and 3% in $s_0$ and $s_1$, and the average electron number to 0.02.\n\n**Two tests of the code.** (1) The same model with only the second bath level of each momentum in the table above (8 orbitals, 65,536 states), at 200, 400 and 800 K. Exact values of the electron number, of $Z=\\sum_NZ_N$ and of $s_0$, $s_1$, $R$ at each of the four momenta are in `small_0.15_1.json`. (2) The ground-state energy below. A deterministic code reproduces (1) to $10^{-6}$ and (2) to $10^{-6}$ eV. A code with random vectors or Monte Carlo sampling reproduces (1) within its error bars, which must be at most 0.01 in $R$ and 1% in $s_0$ and $s_1$, and gives (2) only if it computes a ground state.\n\n**Partial credit**, each on its own: $R$ to 0.05, which decides the question unless $R$ falls close to a boundary; the canonical values for 20 electrons, from\n$$G_K(i\\omega_n)=\\frac1{Z_{20}}\\sum_{i:\\,N=20}e^{-E_i/k_BT}\\Big[\\sum_f\\frac{|\\langle f|d^\\dagger_{K\\sigma}|i\\rangle|^2}{i\\omega_n+E_i-E_f}+\\sum_f\\frac{|\\langle f|d_{K\\sigma}|i\\rangle|^2}{i\\omega_n+E_f-E_i}\\Big]$$\nand $\\Sigma_K$ as above; the partition functions $Z_N=\\sum_{i\\in N}e^{-(E_i-E_0)/k_BT}$ per electron number to 5%, with $E_0$ the ground-state energy; $R$ at 200 K for the label $p=0.26$ to 0.05.\n\n**Further results:** the same at 155, 100 and 50 K; the temperature above 50 K, if there is one, at which $R$ of the label $p=0.15$ falls through 0.60 on heating; the labels $p=0.18$ and $0.21$ (in `model.json`); on the real axis, whether $\\Sigma_{(0,\\pi)}$ at 200 K still has a peak near +23 meV that carries most of the weight 0.0225 eV² of the ground-state pole.",
+ "best_known": "Ground state (T = 0), with the self-energy evaluated at the frequencies of a 200 K calculation. The first row is the output of `zero.py` (`zero_0.15.txt`). The second comes from our separate program, and `python zero.py 0.26 18` repeats it.\n\n| label | electrons | ground-state energy (eV) | $s_0$ (eV) | $s_1$ (eV) | $R$ |\n|---|---:|---:|---:|---:|---:|\n| $p=0.15$ | 20 | −50.811570 | 0.6003 | 0.7522 | 0.798 |\n| $p=0.26$ | 18 | −47.887344 | 0.1202 | 0.3094 | 0.388 |\n\nAt $p=0.15$ the ground-state self-energy at $K=(0,\\pi)$ has a pole between the highest removal and the lowest addition level, at +22.9 meV with weight 0.0225 eV² (`zero_0.15.txt`). Without this pole $s_0$, $s_1$ would be 0.248 and 0.616 eV and $R=0.40$, close to the 0.39 at $p=0.26$, where our separate program finds no pole with weight above 0.001 eV² between −0.10 and +0.15 eV. So 0.80 and 0.40 are the two values to tell apart, if heating changes nothing else.\n\nAt 200 K $k_BT=17.2$ meV, about the size of the pole energy. Removing an electron from the $p=0.15$ ground state costs 16.8 meV and adding one 58.3 meV (output of `zero.py`). Our separate program finds the lowest excitations at 16.8 meV (19 electrons, spin 1/2, twofold because of the two momenta $(\\pi,0)$ and $(0,\\pi)$), 21.1 meV (20 electrons, spin 1) and 46.7 meV (19 electrons, spin 1/2). Excited states and other electron numbers therefore carry much of the weight. We know no value at $T>0$.",
+ "still_open": null,
+ "results": [
+  {
+   "id": "PCR-7674",
+   "title": "Antinodal self-energy at p=0.15, T=200 K: s_0=0.3785(68) eV, s_1=0.6358(39) eV, R=0.595(12) strictly in between (0.50, 0.70)",
+   "grade": "A",
+   "submitted": "2026-12-25",
+   "accepted": "2026-12-25",
+   "advance": "Antinodal self-energy ratio R = 0.595(12) at 200 K, strictly between 0.50 and 0.70",
+   "direction": null,
+   "claim": "For the 16-orbital plaquette impurity model at p=0.15, fixed chemical potential, T=200 K, the antinodal self-energy values are s_0 = 0.378475 ± 0.006815 eV and s_1 = 0.635753 ± 0.003869 eV, giving R = s_0/s_1 = 0.595318 ± 0.011819, so 0.50 < R < 0.70. The average electron number is 19.357282 ± 0.003375.",
+   "holds_under": "Four interacting sites with 12 bath levels at doping label p=0.15. The errors are numerical estimates mixing a conditional 97.5% bound with empirical allowances, not strict bounds. Which side of 0.60 the value lies on is not decided.",
+   "open": "The labels p=0.18, 0.21 and 0.26 are not computed, and nothing is claimed for a continuous bath.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 8,
+    "claims_not_checked": 2,
+    "claims_refuted": 1
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Xinyi Bai"
+   ],
+   "record": "r/PCR-7674.json"
+  }
+ ]
+}
