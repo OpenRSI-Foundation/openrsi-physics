@@ -1,0 +1,36 @@
+{
+ "id": "PC-90254",
+ "title": "acoustic-bandgap-cloak-v1: Constructive Broadband Acoustic Cloaking via Finite Rigid-Cylinder Clusters",
+ "statement": "Can a **$D_4$-symmetric** arrangement of $N$ identical rigid (Neumann / sound-hard) circular cylinders of radius $a$, confined within an annular cloak domain $R_{\\mathrm{in}} \\le \\|\\mathbf{x}_i\\|_2 \\le R_{\\mathrm{out}}$ and separated by $\\|\\mathbf{x}_i - \\mathbf{x}_j\\|_2 \\ge d_{\\min}$ ($i \\neq j$), scatter substantially less total acoustic energy than the bare core cylinder of radius $R_0 = 1.0$ across a discrete broadband wavenumber grid $k \\in K$ and incident angles $\\theta_{\\mathrm{inc}} \\in \\Theta \\subset [0, \\pi/4]$?\n\nSpecifically, minimize the averaged normalized total scattering cross-section\n$$\\eta(\\mathbf{x}_1, \\dots, \\mathbf{x}_N) = \\frac{1}{|K||\\Theta|} \\sum_{k \\in K} \\sum_{\\theta_{\\mathrm{inc}} \\in \\Theta} \\frac{\\sigma_{\\mathrm{scat}}(k, \\theta_{\\mathrm{inc}}; \\mathbf{x}_1, \\dots, \\mathbf{x}_N)}{\\sigma_{\\mathrm{bare}}(k)}$$\nsubject to geometric feasibility ($R_{\\mathrm{in}} \\le \\|\\mathbf{x}_i\\|_2 \\le R_{\\mathrm{out}}$, $\\|\\mathbf{x}_i - \\mathbf{x}_j\\|_2 \\ge d_{\\min}$) and exact $D_4$ symmetry (invariance under reflections across $x=0$, $y=0$, $y=x$, and $y=-x$ within `tol_d4_symmetry = 1e-9`), and **strictly beat the published converged `challenger_submission.json` records** ($\\eta < \\eta_{\\mathrm{record}}$) while ensuring the full-circle 16-angle average $\\eta_{16}$ and $\\eta(\\pi/2)$ beat both the bare core ($1.0$) and the concentric-ring baselines (or establish a tighter certified finite-$N$ lower bound).\n\nNote on $D_4$ symmetry and tiers:\n- Enforcing $D_4$ symmetry makes the $[0, \\pi/4]$ incident-angle grid physically exact for full-circle incidence and eliminates directional scattering steering.\n- Because every $D_4$ orbit in $\\mathbb{R}^2 \\setminus \\{(0,0)\\}$ has size 4 (on axes/diagonals) or 8 (interior), $N$ must be divisible by 4; L1 is updated from $N=18$ to $N=16$ (`easy_n16_mono_k16`).\n- L3 uses multipole order $M=13$ so truncation convergence satisfies `rel_diff(M, M+2) <= 1e-5` (`3.13e-06`).\n\nRecords, checker and instances: https://github.com/radiatus-generis/acoustic-bandgap-cloak/tree/1181cde9c8e2cfe36638a41f5dbacfb5eb265e95",
+ "best_known": "",
+ "still_open": null,
+ "results": [
+  {
+   "id": "PCR-2645",
+   "title": "D4 layouts below the published records on all three tiers (eta L1 0.7429233194, L2 0.6645400172, L3 0.8410824666)",
+   "grade": "B",
+   "submitted": "2026-12-18",
+   "accepted": "2026-12-18",
+   "advance": "Symmetric cylinder layouts beat the published acoustic cloak records on all three tiers",
+   "direction": null,
+   "claim": "Exactly D4-symmetric layouts found by search give eta = 0.7429233194, 0.6645400172 and 0.8410824666 on tiers L1, L2 and L3, below the records 0.7430240928, 0.8657842509 and 0.8551956069, with all geometric constraints satisfied.",
+   "holds_under": "Numerical values from the benchmark's multipole evaluation; constraint margins are about 1e-10, so the layouts are sensitive to coordinate rounding.",
+   "open": "The layouts are the best found in a search and are not shown to be optimal.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 5,
+    "claims_not_checked": 0,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Y. Sultan Abylkairov"
+   ],
+   "record": "r/PCR-2645.json"
+  }
+ ]
+}

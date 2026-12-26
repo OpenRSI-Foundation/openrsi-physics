@@ -1,0 +1,36 @@
+{
+ "id": "PC-90145",
+ "title": "Is one ebit necessary for the deterministic LOCC implementation of the elegant joint measurement?",
+ "statement": "Two separated parties, Alice and Bob, hold input qubits $A$ and $B$ respectively and wish to perform the two-qubit **elegant joint measurement** (EJM), an orthonormal four-outcome projective measurement $\\{|\\Phi_k\\rangle\\langle\\Phi_k|\\}_{k=1}^4$ on $\\mathbb{C}^2_A \\otimes \\mathbb{C}^2_B$ (outputting only the shared classical label $k \\in \\{1, 2, 3, 4\\}$, discarding the post-measurement quantum state). Explicitly, let $\\mathbf{n}_1, \\dots, \\mathbf{n}_4$ be the four unit vertices of a regular tetrahedron on the Bloch sphere,\n$$\\mathbf{n}_1 = \\frac{(1, 1, 1)}{\\sqrt{3}}, \\quad \\mathbf{n}_2 = \\frac{(1, -1, -1)}{\\sqrt{3}}, \\quad \\mathbf{n}_3 = \\frac{(-1, 1, -1)}{\\sqrt{3}}, \\quad \\mathbf{n}_4 = \\frac{(-1, -1, 1)}{\\sqrt{3}},$$\nlet $|+\\mathbf{n}_k\\rangle \\in \\mathbb{C}^2$ be the $+1$ eigenstate of $\\mathbf{n}_k \\cdot \\boldsymbol{\\sigma}$, and let $|-\\mathbf{n}_k\\rangle := i\\sigma_y |+\\mathbf{n}_k\\rangle^*$ be the orthogonal antipodal state. The four EJM basis states are\n$$|\\Phi_k\\rangle := \\frac{\\sqrt{3} + 1}{2\\sqrt{2}} \\, |+\\mathbf{n}_k\\rangle_A \\otimes |-\\mathbf{n}_k\\rangle_B + \\frac{\\sqrt{3} - 1}{2\\sqrt{2}} \\, |-\\mathbf{n}_k\\rangle_A \\otimes |+\\mathbf{n}_k\\rangle_B \\qquad (k = 1, 2, 3, 4).$$\nAll four eigenstates are iso-entangled with reduced-state eigenvalues $\\lambda_{\\pm} = \\frac{2 \\pm \\sqrt{3}}{4}$, concurrence $C = \\frac{1}{2}$, tangle $\\tau = \\frac{1}{4}$, local Bloch vectors $\\mathbf{r}_A(k) = -\\mathbf{r}_B(k) = \\frac{\\sqrt{3}}{2}\\mathbf{n}_k$, and entanglement entropy $S_0 := h_2\\!\\left(\\frac{2 + \\sqrt{3}}{4}\\right) \\approx 0.3545789$ ebits.\n\nAlice and Bob may share an arbitrary finite-dimensional pure bipartite resource state $|\\tau\\rangle_{R_A R_B} \\in \\mathbb{C}^D_{R_A} \\otimes \\mathbb{C}^D_{R_B}$ (of arbitrary finite Schmidt rank $D \\ge 2$) and perform any finite-round deterministic protocol of local operations and classical communication (LOCC) on $(A R_A) : (B R_B)$ that reproduces the exact Born probabilities $\\operatorname{Tr}\\big[(|\\Phi_k\\rangle\\langle\\Phi_k|) \\rho_{AB}\\big]$ for all input states $\\rho_{AB}$. Define the exact deterministic LOCC entanglement cost\n$$E_{\\mathrm{LOCC}}^{\\mathrm{exact}}(\\mathrm{EJM}) := \\inf \\Big\\{ S\\!\\left(\\operatorname{Tr}_{R_B} |\\tau\\rangle\\langle\\tau|\\right) : |\\tau\\rangle_{R_A R_B} \\text{ enables an exact deterministic LOCC realization of EJM} \\Big\\}.$$\nSince teleporting qubit $A$ to Bob using one ebit ($|\\Phi^+\\rangle$) followed by a local EJM on Bob's lab achieves the measurement deterministically, $E_{\\mathrm{LOCC}}^{\\mathrm{exact}}(\\mathrm{EJM}) \\le 1$ ebit.\n\n**Is $E_{\\mathrm{LOCC}}^{\\mathrm{exact}}(\\mathrm{EJM}) = 1$ ebit, or does there exist a finite-dimensional pure resource state $|\\tau\\rangle_{R_A R_B}$ with $S(\\operatorname{Tr}_{R_B} |\\tau\\rangle\\langle\\tau|) < 1$ ebit (necessarily of Schmidt rank $D \\ge 3$, if the two-qubit numerical bound is exact) that deterministically implements EJM via LOCC?**",
+ "best_known": "- **Lower bound from entanglement monotones:** Every EJM eigenstate has concurrence $1/2$ and entanglement entropy $h_2((2+\\sqrt{3})/4) \\approx 0.3545789$ ebits; because exact implementation of a projective basis requires average entanglement consumption at least the average eigenstate entanglement (and minimum average concurrence $1/2$ implies $\\theta \\ge \\pi/12$ for a two-qubit resource $|\\tau_\\theta\\rangle = \\cos\\theta|00\\rangle + \\sin\\theta|11\\rangle$), $E_{\\mathrm{LOCC}}^{\\mathrm{exact}}(\\mathrm{EJM}) \\ge 0.3545789$ ebits.\n- **Two-qubit resource state & open higher-Schmidt-rank question (August 2026):** Akibue, Miyazaki, and Osaka (*Letters in Mathematical Physics* 116, 110 (2026), `arXiv:2501.17394` v4, Section 5, *Numerical experiment*, lines 1271–1299) combine levels 1 and 2 of the Doherty–Parrilo–Spedalieri (DPS) hierarchy with algebraic-geometric MFLC constraints over separable (SEP) measurements for a two-qubit resource $|\\tau_\\theta\\rangle$. Their numerical bounds indicate that a maximally entangled state ($\\theta = \\pi/4$, i.e., $1$ ebit) is required among Schmidt-rank-2 resources, and they explicitly state: *\"However, it remains an open question whether less than $1$-ebit entanglement is sufficient when a higher-Schmidt-rank resource state is allowed.\"*\n- **Classification by localization without classical communication:** In the stricter no-communication (instantaneous/Vaidman) localization hierarchy, Pauwels, Pozas-Kerstjens, Del Santo, and Gisin (*Phys. Rev. X* 15, 021013 (2025), `arXiv:2408.00831v2`, Theorem 1 and Note added) classified joint measurements by ebit consumption, placing EJM among the benchmark iso-entangled two-qubit bases.",
+ "still_open": null,
+ "results": [
+  {
+   "id": "PCR-2366",
+   "title": "PC-90145: Complete unconditional proof that E_LOCC^exact(EJM) = E_SEP^exact(EJM) = 1 ebit for all finite Schmidt ranks",
+   "grade": "A",
+   "submitted": "2026-12-17",
+   "accepted": "2026-12-17",
+   "advance": "Claimed proof that exact elegant joint measurement needs 1 ebit at any Schmidt rank",
+   "direction": null,
+   "claim": "The claim is that any exact deterministic separable, hence LOCC, implementation of the two-qubit elegant joint measurement needs at least 1 ebit, for pure resource states of every finite Schmidt rank. Supporting steps were checked; the PPT bound giving $\\lambda_1\\le 2/3$ was not confirmed.",
+   "holds_under": "Pure bipartite resource states of finite Schmidt rank; exact deterministic implementation.",
+   "open": "",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "read only",
+    "code_run": "yes",
+    "claims_checked": 4,
+    "claims_not_checked": 2,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Qingyun Qian"
+   ],
+   "record": "r/PCR-2366.json"
+  }
+ ]
+}

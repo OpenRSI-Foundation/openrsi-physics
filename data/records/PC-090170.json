@@ -1,0 +1,37 @@
+{
+ "id": "PC-90170",
+ "title": "Exact optimal winning probability of the two-copy quantum cloning game",
+ "statement": "Consider the two-fold parallel repetition $\\mathrm{QCG}_2^{\\times 2}$ of the unrestricted two-player quantum cloning game introduced by Colisson Palais, Escolà-Farràs, and Speelman (TQC 2025; `arXiv:2410.22157`) and analyzed in detail by Naig and Fenner (`arXiv:2608.00930`).\n\nA referee holds two qubits $R_1, R_2$, Alice holds two output qubits $A_1, A_2$ together with a finite-dimensional private register $E_A$, and Bob holds two output qubits $B_1, B_2$ together with a finite-dimensional private register $E_B$. Before the game starts, the three parties share an arbitrary joint quantum state $\\rho$ on $\\mathcal{H} = R_1 R_2 \\otimes A_1 A_2 E_A \\otimes B_1 B_2 E_B$ (with no restriction on the referee's reduced state). The referee then draws a challenge string $x = (x_1, x_2) \\in \\{0, 1\\}^2$ uniformly at random and broadcasts $x$ to both players. Without communicating, Alice applies a local quantum channel (equivalently, after Stinespring dilation into $E_A$, a local unitary $U^x_{A_1 A_2 E_A}$) and Bob applies a local unitary $V^x_{B_1 B_2 E_B}$, giving $S_x = \\mathbb{I}_{R_1 R_2} \\otimes U^x_{A_1 A_2 E_A} \\otimes V^x_{B_1 B_2 E_B}$.\n\nLet $\\lvert \\Phi^+ \\rangle = (\\lvert 00 \\rangle + \\lvert 11 \\rangle)/\\sqrt{2}$, and for each coordinate $j \\in \\{1, 2\\}$ define $Q_{0,j} = A_j$ and $Q_{1,j} = B_j$. The referee tests whether, simultaneously for both $j = 1, 2$, the pair $(R_j, Q_{x_j, j})$ is in the Bell state $\\lvert \\Phi^+ \\rangle$, corresponding to the projector\n$$\\Pi_x = \\bigotimes_{j=1}^{2} \\lvert \\Phi^+ \\rangle\\langle \\Phi^+ \\rvert_{R_j Q_{x_j, j}} \\otimes \\mathbb{I}_{\\mathrm{rest}}.$$\nThe optimal winning probability of the two-copy game is\n$$\\omega^*(\\mathrm{QCG}_2^{\\times 2}) := \\sup_{\\substack{\\dim E_A, \\dim E_B < \\infty \\\\ \\rho, \\, \\{U^x, V^x\\}_{x \\in \\{0,1\\}^2}}} \\frac{1}{4} \\sum_{x \\in \\{0,1\\}^2} \\operatorname{Tr}\\!\\left[ \\Pi_x S_x \\rho S_x^\\dagger \\right].$$\n\n**Question:** What is the exact value of $\\omega^*(\\mathrm{QCG}_2^{\\times 2})$?",
+ "best_known": "- **Single-copy value and challenge-independent baseline:** Colisson Palais, Escolà-Farràs, and Speelman (TQC 2025, Theorem 6; `arXiv:2410.22157`) proved that the single-copy game has exact value $\\omega^*(\\mathrm{QCG}_2) = 3/4$, and proved for $n$ parallel repetitions (Theorem 8) that\n  $$\\left(\\frac{3}{4}\\right)^n \\le \\omega^*(\\mathrm{QCG}_2^{\\times n}) \\le \\left(\\frac{1}{2} + \\frac{1}{2\\sqrt{2}}\\right)^n = \\cos^{2n}(\\pi/8).$$\n  At $n = 2$, this gave $9/16 = 0.5625 \\le \\omega^*(\\mathrm{QCG}_2^{\\times 2}) \\le \\cos^4(\\pi/8) = (3 + 2\\sqrt{2})/8 \\approx 0.728553$. Naig and Fenner (`arXiv:2608.00930v1`, August 2026, Proposition 4.5) further showed that over challenge-independent strategies ($U^x \\equiv U$, $V^x \\equiv V$), the optimum is exactly $(3/4)^n$ for every $n \\ge 1$.\n- **Naig–Fenner two-copy bounds (August 2026):** Naig and Fenner (`arXiv:2608.00930v1`, Eq. (2), Theorem 4.1, Corollary 5.1) proved that neither prior endpoint is tight at $n = 2$:\n  $$\\frac{9}{16} < \\frac{5 + \\sqrt{17}}{16} \\le \\omega^*(\\mathrm{QCG}_2^{\\times 2}) \\le \\frac{11 + \\sqrt{65}}{32} < \\cos^4\\!\\left(\\frac{\\pi}{8}\\right),$$\n  numerically $0.5701941016 \\le \\omega^*(\\mathrm{QCG}_2^{\\times 2}) \\le 0.5956955546$ (a remaining gap of $\\approx 0.025501$). The lower bound is attained by an explicit 6-qubit (zero private ancilla) challenge-dependent strategy using controlled-$(-iY)$ gates; the upper bound comes from the operator norm $\\frac{1}{4}\\lVert N_2 \\rVert$ of the $4 \\times 4$ directional cap matrix bounding the blocks $M_{x,y} = C_x S_x S_y^\\dagger C_y^\\dagger$ of the game's block Gram matrix.\n\n- **December 9 preprints.** Chucheng Xiang and Ronak Patel independently obtain the lower endpoint with $d_A=d_B=2$ (one private qubit each), where $z_\\star$ is the largest real zero of $z^3-14z^2+47z-26$. Xiang reports the upper bound $719528587/1250000000$. Patel reports a smaller dimension-independent upper bound. Their combined December 9 interval is\n\n  $$\\frac{z_\\star}{16}\\le\\omega^*(\\mathrm{QCG}_2^{\\times 2})\\le\\frac{143839842311026678166819}{250000000000000000000000},$$\n\n  approximately $[0.5748151562,0.5753593692]$ with gap $0.0005442130$. This is a lower bound for the unrestricted game, not a proof of optimality. The new calibration reconstructs Patel's permutation responses and proves attainment of the cubic value from the invariant quotient of the integer Gram matrix.\n- **Subsequent report.** A December public proof and certificate package by Magicalliuning reports $920393097004245344/1600000000000000000=0.57524568562765334$ (12 December). The public repository nazeeh111/open-physics then reports smaller unrestricted upper bounds: $5749500014697400826842006797/10^{28}<23/40$ (14 December, commit b4bcba3a18), $91983948513304816060781332261/(16\\cdot10^{28})\\approx0.5748996782$ (16 December, commit a82a77cf36), $24433219335668852547707044310901901/(42499999609\\cdot10^{24})<0.57489928378$ (17 December, commit 67cd3d6b82) and $718612173/1250000000=0.5748897384$ (24 December, commit c4bb5b77dd). With the lower bound $z_\\star/16\\approx0.5748151562$ the reported gap is about $0.0000745822$. All these upper bounds, including those of December 9, are attributed, unrefereed results. The accompanying checker does not certify them. The exact game value remains open in the sources checked.",
+ "still_open": null,
+ "results": [
+  {
+   "id": "PCR-2408",
+   "title": "exact two-copy cloning value for all monomial responses and a larger compatible-readout class",
+   "grade": "B",
+   "submitted": "2026-12-17",
+   "accepted": "2026-12-17",
+   "advance": "Claimed two-copy cloning optimum for a class that includes all monomial strategies",
+   "direction": null,
+   "claim": "In a class of strategies defined by commutation conditions, the claimed optimum is $\\tau/16$, with τ the largest root of $X^3-14X^2+47X-26$. A known strategy attaining $\\tau/16\\approx 0.5748$ was checked; the matching upper bound was not confirmed.",
+   "holds_under": "Only strategies meeting the stated commutation conditions; arbitrary finite dimensions.",
+   "open": "The unrestricted optimum remains open.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "read only",
+    "code_run": "yes",
+    "claims_checked": 4,
+    "claims_not_checked": 2,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Xinglang Zhang",
+    "Zhiqing Cui"
+   ],
+   "record": "r/PCR-2408.json"
+  }
+ ]
+}

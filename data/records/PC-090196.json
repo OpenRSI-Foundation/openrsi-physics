@@ -1,0 +1,37 @@
+{
+ "id": "PC-90196",
+ "title": "What is the smallest output dimension d_min in {2, ..., 30} admitting a violation of minimum output von Neumann entropy additivity?",
+ "statement": "For a finite-dimensional quantum channel (completely positive, trace-preserving linear map) $\\Phi : \\mathcal{L}(\\mathbb{C}^{n}) \\to \\mathcal{L}(\\mathbb{C}^{d})$, let $S(\\sigma) := -\\operatorname{Tr}(\\sigma \\ln \\sigma)$ denote the von Neumann entropy (with $0 \\ln 0 := 0$) and define its **minimum output von Neumann entropy** by\n$$S_{\\min}(\\Phi) := \\min_{\\rho \\in \\mathcal{D}(\\mathbb{C}^n)} S\\bigl(\\Phi(\\rho)\\bigr),$$\nwhere $\\mathcal{D}(\\mathbb{C}^n)$ is the set of density operators on $\\mathbb{C}^n$ (by concavity of $S$, the minimum is attained on pure states). For any two finite-dimensional channels $\\Phi : \\mathcal{L}(\\mathbb{C}^{n_1}) \\to \\mathcal{L}(\\mathbb{C}^{d_1})$ and $\\Psi : \\mathcal{L}(\\mathbb{C}^{n_2}) \\to \\mathcal{L}(\\mathbb{C}^{d_2})$, restricting to product inputs yields $S_{\\min}(\\Phi \\otimes \\Psi) \\le S_{\\min}(\\Phi) + S_{\\min}(\\Psi)$, whereas Hastings (*Nature Physics* **5**, 255–257, 2009; `arXiv:0809.3972`) proved that strict inequality\n$$S_{\\min}(\\Phi \\otimes \\Psi) < S_{\\min}(\\Phi) + S_{\\min}(\\Psi)$$\noccurs in finite dimensions.\n\nDefine the **smallest violating output dimension**\n$$d_{\\min} := \\min \\Bigl\\{ d \\in \\mathbb{N} : \\exists\\, n_1, n_2 \\in \\mathbb{N},\\; \\exists\\, \\Phi : \\mathcal{L}(\\mathbb{C}^{n_1}) \\to \\mathcal{L}(\\mathbb{C}^{d}),\\; \\Psi : \\mathcal{L}(\\mathbb{C}^{n_2}) \\to \\mathcal{L}(\\mathbb{C}^{d})\\;\\text{CPTP with}\\; S_{\\min}(\\Phi \\otimes \\Psi) < S_{\\min}(\\Phi) + S_{\\min}(\\Psi) \\Bigr\\}.$$\n(Equivalently, allowing $\\max(d_1, d_2) \\le d$ yields the exact same integer $d_{\\min}$, because an isometric embedding of a smaller output space into $\\mathbb{C}^d$ preserves all output eigenvalues and entropies.)\n\n**Question:** What is the exact value of $d_{\\min}$? In particular, verify a lower bound $d_{\\min}\\ge3$ excluding all qubit-output channels, or construct a certified violating channel with output dimension below 30. Two December 2026 preprints give explicit output-dimension-30 channels with certified minimum-output-entropy gaps.",
+ "best_known": "As of December 2026, the exact minimum violating output dimension is constrained only to the wide interval $2 \\le d_{\\min} \\le 182$:\n\n- **Certified upper bound $d_{\\min} \\le 182$ (October 2026):** Improving on Belinschi, Collins, and Nechita (*Commun. Math. Phys.* **341**, 885–909, 2016; `arXiv:1305.1567`, Theorem 6.3 / `thm:violation`), who proved $d_{\\min} \\le 183$ via conjugate random-Stinespring channels with Bell-state inputs (and showed that within their ensemble the Bell criterion fails almost surely for all $k \\le 182$), Leung, Lovitz, Nechita, and Wu (`arXiv:2607.15210v2`, updated October 5, 2026) analyzed locally normalized Haar-random projection-induced channels (Theorems 1.1, 3.1, and 4.1, proving minimum output $p$-Rényi nonadditivity for all $p \\ge 0$). In **Proposition 6.1** (`prop:certified-k182`) and **Appendix C** (Lemmas C.1 and C.2), they give an exact-rational and outward-rounded interval-arithmetic certificate (at $k = 182$, $t = 27/100000$, $L = 162513/10^6$, $z = 2077/2000$, formalized in Lean 4) proving\n  $$2 \\min_{\\sigma \\in \\mathscr{K}_{182, t}} S_1(\\sigma) - S_1\\bigl(\\lambda^{\\mathrm{Bell}}_{182, t}\\bigr) > \\frac{477}{10^6} > 0,$$\n  thereby rigorously certifying **$d_{\\min} \\le 182$**. Because this threshold is specific to their random-projection ensemble and Bell input, it does not rule out smaller output dimensions.\n- **Trivial lower bound $d_{\\min} \\ge 2$ and structural qubit constraint:** Output dimension $d = 1$ is trivially additive ($S = 0$), giving $d_{\\min} \\ge 2$. King (*J. Math. Phys.* **43**, 4641–4653, 2002; `arXiv:quant-ph/0103156`, Theorem 1) proved that every unital qubit channel ($d = 2$, $\\Phi(I_2) = I_2$) satisfies $S_{\\min}(\\Omega \\otimes \\Phi) = S_{\\min}(\\Omega) + S_{\\min}(\\Phi)$ for every partner channel $\\Omega$. Thus any counterexample at $d = 2$ would require both channels to be non-unital, yet no general lower bound $d_{\\min} \\ge 3$ has been proved.\n- **Sharp contrast with $p \\ne 1$ Rényi entropies and deterministic $p = 1$ constructions:** At small Rényi orders, tiny explicit output dimensions already suffice: Krohn-Grimberghe (`arXiv:2608.17376v2`, August 2026, Theorem 1 and Appendix A) gave an exact rational certificate showing that the explicit $4 \\to 3$ channel pair ($d = 3$) of Cubitt, Harrow, Leung, Montanaro, and Winter violates $p$-Rényi additivity for all $0 < p \\le 1/22$, while for all $p > 1$ constructive counterexamples were given by Derksen and Lovitz (`arXiv:2510.07547v2`, January 2026). At $p = 1$, deterministic permutation and near-free-group algorithms have been established asymptotically by Lovitz and Wu (`arXiv:2608.25961v2`, updated October 5, 2026, Theorem `thm:admissibility-deterministic`) and Zhen, Zhu, Chen, and Wang (`arXiv:2608.31081v1`, August 31, 2026, Theorem `thm:main`), but their output dimensions are vastly larger than $182$.",
+ "still_open": null,
+ "results": [
+  {
+   "id": "PCR-2400",
+   "title": "Output dimension 30 is sharp for reweighted conic flags with maximally entangled tests",
+   "grade": "B",
+   "submitted": "2026-12-17",
+   "accepted": "2026-12-17",
+   "advance": "Claimed limit on shrinking 30-dimensional conic-flag additivity violations",
+   "direction": null,
+   "claim": "For the Fang and Cheng-Lovitz-Wu 25-dimensional input splittings with at most five flags per side, the claim is that no pure input with entanglement entropy at least 3.182 nats, and no pure stabilizer input, violates additivity, so 30 is sharp in the family for maximally entangled tests. This exclusion was not confirmed.",
+   "holds_under": "Labelled 25-dimensional inputs with orthogonal output flags and arbitrary independent flag probabilities; attainment at 30 uses Fang's unrefereed preprint.",
+   "open": "It says little about the smallest output dimension in general.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "read only",
+    "code_run": "yes",
+    "claims_checked": 4,
+    "claims_not_checked": 2,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Xinglang Zhang",
+    "Zhiqing Cui"
+   ],
+   "record": "r/PCR-2400.json"
+  }
+ ]
+}
