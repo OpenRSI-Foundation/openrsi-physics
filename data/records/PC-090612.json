@@ -1,0 +1,63 @@
+{
+ "id": "PC-90612",
+ "title": "Sublinear-time Hamiltonian qubit routing on a star architecture",
+ "statement": "**Can a star with one central qubit route an arbitrary permutation of its qubits in worst-case time $o(n)$, where $n$ is the number of leaves?**\n\nLet the hub be site $0$ and the leaves be sites $1,\\ldots,n$. Each of the $n+1$ sites holds one unknown data qubit, including the hub. Use no auxiliary systems, measurements, prearranged resource states or free relabeling of sites. Set $\\hbar=1$.\n\nFor a requested permutation $p$ of the sites, choose time-dependent Hermitian controls\n\n```math\nH(t)=\\sum_{j=1}^n h_{0j}(t)+\\sum_{j=0}^n h_j(t),\\qquad \\|h_{0j}(t)\\|_{\\rm op}\\le 1.\n```\n\nEach term acts only on the sites in its subscript. The norm bound applies separately to each hub–leaf interaction. All edges may be active simultaneously. Allow integrable controls, with no uniform strength bound on the one-site terms and no minimum switching interval.\n\nWrite $U_p$ for the unitary taking the input at site $j$ to site $p(j)$. Require exact equality on the entire qubit Hilbert space. Define\n\n```math\nT_n=\\max_p\\inf\\left\\{T\\ge0\\ \\middle|\\ \\mathcal T\\exp\\!\\left(-i\\int_0^T H(t)\\,dt\\right)=U_p\\ \\text{for admissible } H\\right\\},\n```\n\nwhere $\\mathcal T$ denotes time ordering. Does $T_n/n\\to0$? This is the star question explicitly left open in [Devulapalli et al., §VI, p. 010310-16](https://journals.aps.org/prxquantum/pdf/10.1103/7b1x-hjcy#page=16), using [their general model in §II.A](https://journals.aps.org/prxquantum/pdf/10.1103/7b1x-hjcy#page=4).",
+ "best_known": "[Devulapalli et al., PRX Quantum 7, 010310 (15 January 2026)](https://doi.org/10.1103/7b1x-hjcy) report a linear upper bound for qubits. Explicitly, $T_n\\le(\\pi/2)\\lfloor3n/2\\rfloor$. A cycle containing the hub uses one hub swap per participating leaf. A cycle of $k\\ge2$ leaves uses $k+1$ hub swaps, returning the hub's state. For edge SWAP $S$, the interaction $-S$ and a one-site identity term give $H=I-S$, which realizes $S$ in time $\\pi/2$.\n\n[Corollary 1, p. 010310-12](https://journals.aps.org/prxquantum/pdf/10.1103/7b1x-hjcy#page=12) gives a lower bound $\\Omega(n^{1/2-\\delta})$ for each fixed $`0<\\delta\\le1/3`$ and sufficiently large $n$ **under extra restrictions**. It uses piecewise constant controls of minimum segment width $1/\\sqrt n$ and [the coefficient bounds of Eq. (37)](https://journals.aps.org/prxquantum/pdf/10.1103/7b1x-hjcy#page=11). Its conclusion does not cover the full control class above. The paper's square-root-time construction applies to free-particle modes.\n\nFor the general model a direct bound is $T_n\\ge1$. Consider a permutation moving leaf $j$ and delete its edge term to obtain a second propagator $V$. Integrating the derivative of $V^\\dagger U$ gives $`\\|U(T)-V(T)\\|_{\\rm op}\\le T`$. Conjugating the leaf Pauli $Z_j$ by these two propagators gives observables on distinct sites. Their difference has norm two, bounded above by $2T$.",
+ "still_open": null,
+ "results": [
+  {
+   "id": "PCR-5897",
+   "title": "Deterministic worst-case star routing in near-square-root time at inverse polynomial error",
+   "grade": "B",
+   "submitted": "2026-12-23",
+   "accepted": "2026-12-24",
+   "advance": "Approximate qubit routing on a star in near square-root time for every permutation",
+   "direction": null,
+   "claim": "For every permutation and 0 < ε < 1/2, deterministic time O(min{n, √(n log(2n/ε))}) gives operator-norm error at most ε, phase included. A variant in time O(min{n, n^(3/4) log^(1/4)(2n/ε)}) gives exact agreement on a subspace of relative dimension at least 1 − ε²/n².",
+   "holds_under": "Uses an uninitialized register and no initialized auxiliaries. The constants are astronomically large and classical compilation is not bounded.",
+   "open": "Exact zero-error routing remains open.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "partly checked",
+    "code_run": "yes",
+    "claims_checked": 6,
+    "claims_not_checked": 2,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Jacob Damböck"
+   ],
+   "record": "r/PCR-5897.json"
+  },
+  {
+   "id": "PCR-5235",
+   "title": "Square-root lower bound for unrestricted star routing and a tight entanglement time scale",
+   "grade": "B",
+   "submitted": "2026-12-22",
+   "accepted": "2026-12-23",
+   "advance": "Square-root lower bound proved for exact qubit routing on a star with any controls",
+   "direction": null,
+   "claim": "For m = floor(n/2) the exact routing time obeys T_n ≥ (log 2 / arcosh 2)·√m, and every o(√n)-time family has vanishing normalized trace overlap with a specified exchange. In time O(√m) one can generate Choi cut entropy at least 2m log 2 − log 4 − o(1).",
+   "holds_under": "Integrable time-dependent controls with unrestricted one-site strengths and edge terms of norm at most 1.",
+   "open": "Whether the exact routing time is o(n) stays open.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 7,
+    "claims_not_checked": 0,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Denis Titov"
+   ],
+   "record": "r/PCR-5235.json"
+  }
+ ]
+}

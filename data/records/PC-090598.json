@@ -1,0 +1,63 @@
+{
+ "id": "PC-90598",
+ "title": "Prove that some periodic symbol word of the classical Lorenz attractor is forbidden",
+ "statement": "Consider the Lorenz system ẋ = σ(y − x), ẏ = ρx − y − xz, ż = xy − βz at the classical parameters σ = 10, ρ = 28, β = 8/3. Following Tucker (2002) and Galias and Tucker (2011), let R be the return map to the section Σ = {z = 27, ż < 0}, restricted to the set N defined as follows.\n\n**The set N.** Tucker's posted ResultFile (http://www2.math.uu.se/~warwick/main/rodes/ResultFile) lists 7,259 cells, squares of side 2/256 centred at grid points (u, v)/256 in the coordinates of that file. N is the union of these cells and of their images under the symmetry S(x, y, z) = (−x, −y, z): 14,518 cells. No cell meets the line y = x; write N_R = N ∩ {y < x} and N_L = N ∩ {y > x} = S(N_R), each a union of 7,259 cells. These are the two branches N^±. (Tucker's paper is reported to give 7,260 cells per branch; we use the posted file.)\n\nA periodic orbit of R of period p has a symbol word (s_0, …, s_{p−1}), with s_k = ± according to the branch it visits at step k. Words are considered up to cyclic shift. S maps realized words to realized words with all signs exchanged.\n\n**Admissible words.** Throughout, only non-constant primitive words of principal period p ≥ 2 are considered. The two words of period one are excluded already by Galias and Tucker.\n\n**Least forbidden period.** p* is the least p for which some admissible word of principal period p is realized by no periodic orbit of R. It is known that 17 ≤ p* ≤ 39 (below). Our non-rigorous computation predicts p* = 26, with exactly two forbidden words of that period, (−²⁵ +) and (+²⁵ −).\n\n**Task.** Narrow the interval for p*. A successful answer proves one of:\n- an explicit admissible word of principal period at most 38 is forbidden; or\n- every admissible word of principal period 17 is realized.\n\n**Milestones.**\n1. **Itinerary of the unstable manifold of the origin beyond 27 returns.** A preprint reports a validated itinerary for the first 27 returns (below). A kneading comparison that excludes (−²⁵ +) needs the 28th symbol as well. Milestone: a validated enclosure through return 28, with an independent check of the first 27.\n2. **Forbidden words of shorter period.** An explicit forbidden admissible word of period at most 38; of period at most 30; the words (−²⁵ +) and (+²⁵ −).\n3. **Realized words of longer period.** Every admissible word of principal period 17 is realized; then every period up to 25.\n4. **The value of p*** and the complete list of forbidden words of that period.",
+ "best_known": "**Rigorous: 17 ≤ p* ≤ 39.**\n- **Lower bound.** Galias and Tucker, Int. J. Bifurcation Chaos 21 (2011) 551–563. Theorem 1: for each periodic symbol sequence there is at most one periodic point in N with that sequence. Every periodic sequence with principal period 2 ≤ p ≤ 16 is realized, which gives exactly 8798 periodic orbits of R with period at most 16.\n- **Upper bound: (+³⁸ −) and (−³⁸ +) are forbidden.** This was pointed out in the review of this proposal, and we have recomputed it. Immler (J. Autom. Reasoning 61 (2018) 73–111; Archive of Formal Proofs, entry Ordinary_Differential_Equations, release of 10 October 2017, `Ex/Lorenz`) formally verified in Isabelle/HOL a coarse cover of 400 rectangles and their 400 mirror images, each with a rectangle that contains the returns of all its points. From that data:\n  - all 14,518 cells of N lie inside a single coarse rectangle each, the cells of N_R in \"upper\" rectangles and those of N_L in \"lower\" ones;\n  - the relation \"a point of rectangle A can return into rectangle B\", restricted to one branch, is acyclic, and its longest chain has 38 rectangles. So no orbit makes 39 consecutive returns on one branch;\n  - there is no closed walk that alternates 38 rectangles of one branch with one rectangle of the other. So the word with 38 equal symbols and one opposite symbol is not realized;\n  - the same test does not exclude 37 equal symbols and one opposite symbol.\n  \n  Scripts and outputs: https://github.com/yuema137/physics-commons-tasks/tree/816d35c/results/review-round-2-checks (`immler_runs.py`, `fine_vs_coarse.py`). The computation is ours and uses the formally verified enclosures as input; we did not re-run the Isabelle proof.\n- **Qualitative.** That runs on one branch are bounded also follows without computation: Luzzatto, Melbourne and Paccaut (2005, Section 2) state that Tucker's results make the Lorenz flow a geometric Lorenz flow over a Lorenz-like expanding map f on [−1, 1] (their Definition 1), and such a map has no fixed point in (0, 1], so x − f(x) is bounded below there.\n\n**Reported, unrefereed.** J. Chandler, \"The Runge–Kutta discretisation of the Lorenz system has a unique physical measure near the attractor for small steps\", Hexagon preprint 2612.03133v1 (17 December 2026; marked there as primarily AI-generated, with no part understood by a human). Its Computation 2.8 and Sections 18.1–18.3 report a validated itinerary of the branch of the unstable manifold of the origin through 27 downward crossings of Σ, in Tucker's branch coding: R, L²⁵, R, computed with two interval integrators. It does not discuss forbidden words. We read these parts and did not run the programs.\n\n**Non-rigorous.**\n- Galias and Tucker write that \"non-rigorous computations indicate that each periodic symbol sequence with no more than 24 repeating symbols corresponds to a periodic orbit\", with reference to Viswanath (2003).\n- Our pilot (floating point). We integrated the unstable manifold of the origin and recorded the sign of x at successive maxima of z. The itinerary begins\n\n  +, −²⁵, +², −⁸, +⁴, −⁴, …\n\n  The first 53 symbols agree over 12 choices of tolerances and starting distances, and the first 45 agree with a 50-digit Taylor integration. An independent rerun reproduced the prefix. The first 27 symbols agree with the itinerary reported by Chandler. By kneading theory for Lorenz-type maps, this itinerary bounds all others. It predicts p* = 26: all admissible words of period at most 25 are realized, and exactly two words of period 26 are forbidden, (−²⁵ +) and (+²⁵ −). The comparison of (−²⁵ +) with the itinerary is decided at the 28th symbol, which is + in our computation. This is a prediction, not a proof.",
+ "still_open": null,
+ "results": [
+  {
+   "id": "PCR-5293",
+   "title": "The least forbidden period of the classical Lorenz return map is 26, with exactly two forbidden words",
+   "grade": "A",
+   "submitted": "2026-12-23",
+   "accepted": "2026-12-25",
+   "advance": "Least forbidden period of the Lorenz return map determined as 26, with exactly two words",
+   "direction": null,
+   "claim": "For the return map of the classical Lorenz system on Tucker's set, every admissible word of principal period 2 to 25 belongs to a periodic orbit, and at period 26 exactly two words are missing: 25 equal symbols followed by one opposite symbol, and its mirror image.",
+   "holds_under": "Relies on Tucker's theorem and the published reduction to a Lorenz-like expanding map, which were not verified again.",
+   "open": "Forbidden words of longer period are not treated.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "in part",
+    "claims_checked": 5,
+    "claims_not_checked": 1,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Yue Ma"
+   ],
+   "record": "r/PCR-5293.json"
+  },
+  {
+   "id": "PCR-5140",
+   "title": "a forbidden primitive Lorenz word of period 29",
+   "grade": "B",
+   "submitted": "2026-12-22",
+   "accepted": "2026-12-23",
+   "advance": "Forbidden period-28 word found for the Lorenz map, giving least forbidden period at most 28",
+   "direction": null,
+   "claim": "The block R²⁷LR²⁷ cannot occur on the specified grid. This excludes the primitive periodic word R²⁷L and its mirror L²⁷R, giving 17 ≤ p* ≤ 28.",
+   "holds_under": "The specified grid cover of the return map, with validated integer Taylor integration.",
+   "open": "The exact least forbidden period and the classification of forbidden words are left open.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 6,
+    "claims_not_checked": 1,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 1,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Nataliya Polikarpova"
+   ],
+   "record": "r/PCR-5140.json"
+  }
+ ]
+}

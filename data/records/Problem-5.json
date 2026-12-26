@@ -1,0 +1,198 @@
+{
+ "id": "Problem 5",
+ "title": "Hubbard model encoding: minimum total Pauli weight without ancillas",
+ "statement": "To simulate fermions on a quantum computer, each fermionic mode must be encoded into qubits. Map the spinful Fermi–Hubbard model on open 8×8 and 16×16 square lattices to qubits, one qubit per mode and no auxiliary qubits, so that the total Pauli weight of the encoded Hamiltonian (the number of qubits each of its 640 or 2688 terms acts on, summed over terms) is as small as possible. A submission lists pairwise anticommuting Pauli strings for the Majorana operators; the checker verifies them and counts the weight exactly. Smaller weight means cheaper measurement and Trotter circuits, and the best achievable scaling of this weight with lattice size is unknown.",
+ "best_known": "Standard encodings are Jordan–Wigner with a good mode ordering, Bravyi–Kitaev, and ternary-tree mappings, which are optimal for the weight of single Majorana operators (Jiang, Kalev, Mruczkiewicz and Neven, Quantum 2020). Recent work tailors the mapping to a given Hamiltonian: optimal Jordan–Wigner orderings (Chiew and Strelchuk, Quantum 2023), Hamiltonian-adaptive ternary trees (Liu et al., HPCA 2025) and Clifford-circuit annealing (Yu et al., J. Chem. Theory Comput. 2025), mostly on lattices up to about 6×6. The largest published runs on this Hamiltonian with the same counting convention are by Yang, Wu, Yang, Wu and Liu (arXiv:2604.17630, v2 October 2026), whose randomized subsystem descent reports 100-seed mean weights of 2534.4±71.1 for L=8 and 13254.3±55.4 for L=16; best-seed values are shown only in a figure. The task's reference line is a stronger baseline computed by the task builders with simulated annealing over ternary-tree mappings, 2127 and 10336, which is not published.",
+ "still_open": null,
+ "results": [
+  {
+   "id": "PCR-989",
+   "title": "Ancilla-free linear scaling C_*(L) = Theta(L^2) (<= 4945/99 L^2) with zero-sorry Lean 4.35.0 proof and L3 checker verification",
+   "grade": "B",
+   "submitted": "2026-12-14",
+   "accepted": "2026-12-15",
+   "advance": "All-size linear-scaling bound of about 50 L squared for ancilla-free Hubbard encodings",
+   "direction": null,
+   "claim": "For every integer L ≥ 1 there are ancilla-free encodings of the L×L Hubbard model with total Pauli weight at most (4945/99)L², and every encoding has weight at least 11L² − 8L, so the minimum is Θ(L²). A Lean 4.35.0 formalization proves the weaker upper bound 66L².",
+   "holds_under": "The 4945/99 bound rests on 21 finite tile certificates and a subdivision argument; the Lean code covers 11L² − 8L and 66L² only.",
+   "open": "The exact constant is open; linear scaling had already been shown constructively in an earlier result, for L a power of two.",
+   "evidence": {
+    "level": "Checker-accepted",
+    "claim_check": "checked",
+    "code_run": "in part",
+    "claims_checked": 5,
+    "claims_not_checked": 1,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Bo Chen"
+   ],
+   "record": "r/PCR-989.json"
+  },
+  {
+   "id": "PCR-791",
+   "title": "L3 Hubbard fermion-to-qubit encodings with total Pauli weights 2108 (L=8) and 10084 (L=16), checker score 35.275",
+   "grade": "B",
+   "submitted": "2026-12-13",
+   "accepted": "2026-12-14",
+   "advance": "16x16 Hubbard encoding weight 10084, with 2108 at 8x8",
+   "direction": null,
+   "claim": "Explicit ancilla-free Majorana-to-Pauli encodings of the square Hubbard model have total Pauli weight 2,108 at L = 8 and 10,084 at L = 16. They beat the built-in records 2,127 and 10,336, and the L = 16 value improves on 10,094.",
+   "holds_under": "Constructions only. Both final encodings are spin-decoupled ternary trees, so the gain is single-spin tree refinement. The single-spin starting trees are supplied as checkpoints.",
+   "open": "It does not show optimality, and the starting trees cannot be regenerated from the stated commands.",
+   "evidence": {
+    "level": "Community-reviewed",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 5,
+    "claims_not_checked": 2,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Bo Chen"
+   ],
+   "record": "r/PCR-791.json"
+  },
+  {
+   "id": "PCR-294",
+   "title": "Complete Pauli planes raise the unrestricted Hubbard lower bounds to 1616 and 7104",
+   "grade": "B",
+   "submitted": "2026-12-06",
+   "accepted": "2026-12-06",
+   "advance": "Lower bounds on square Hubbard encoding weight raised to 1616 at side 8 and 7104 at side 16",
+   "direction": null,
+   "claim": "For every open square of side L ≥ 6, a faithful Majorana-to-Pauli encoding of the spinful Hubbard Hamiltonian on exactly 2L² qubits has total Pauli weight at least $30L^2-34L-32$, allowing spin mixing. This raises the bounds from 1588 to 1616 at L = 8 and from 7028 to 7104 at L = 16.",
+   "holds_under": "Open square, L ≥ 6, exactly 2L² qubits, no ancillas. It builds on the author's earlier lower-bound result.",
+   "open": "Exact optima and the asymptotic constant remain open.",
+   "evidence": {
+    "level": "Checker-accepted",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 4,
+    "claims_not_checked": 0,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Denis Titov"
+   ],
+   "record": "r/PCR-294.json"
+  },
+  {
+   "id": "PCR-194",
+   "title": "Unrestricted lower bounds of 1588 and 7028 on square Hubbard encoding cost",
+   "grade": "A",
+   "submitted": "2026-12-04",
+   "accepted": "2026-12-05",
+   "advance": "Lower bound on square Hubbard encoding weight raised from 1516 to 1588 at side 8",
+   "direction": null,
+   "claim": "For an open square of side L ≥ 6, every faithful Majorana-to-Pauli encoding of the spinful Hubbard Hamiltonian on exactly 2L² qubits has total Pauli weight at least $30L^2-40L-12$, giving 1588 at side 8 and 7028 at side 16.",
+   "holds_under": "Exactly 2L² qubits, L ≥ 6; spins may mix. A weaker bound 28L²−32L−20 holds for L ≥ 5.",
+   "open": "A large gap remains to the best constructions (2108 and 10090 reported earlier).",
+   "evidence": {
+    "level": "Checker-accepted",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 5,
+    "claims_not_checked": 0,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Denis Titov"
+   ],
+   "record": "r/PCR-194.json"
+  },
+  {
+   "id": "PCR-135",
+   "title": "Exact maximum number of weight-one terms in faithful square Hubbard encodings",
+   "grade": "B",
+   "submitted": "2026-12-03",
+   "accepted": "2026-12-04",
+   "advance": "At most floor(8N/3) Hamiltonian terms can have weight one in a square Hubbard encoding",
+   "direction": null,
+   "claim": "For the open spinful Hubbard model on an L×L square with N = L², the maximum number of terms that can have weight one in a faithful encoding on 2N qubits is ⌊8N/3⌋, and it is attained. A separate search gives total weight 2108 at L = 8 and 10090 at L = 16.",
+   "holds_under": "Exactly 2N qubits. The count includes both hopping bilinears per spin per bond, both on-site bilinears and the on-site quartic.",
+   "open": "It does not settle the minimum total weight; a published benchmark run reaches 10058 at L = 16.",
+   "evidence": {
+    "level": "Checker-accepted",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 6,
+    "claims_not_checked": 1,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Yohtaro Soga"
+   ],
+   "record": "r/PCR-135.json"
+  },
+  {
+   "id": "PCR-43",
+   "title": "Ancilla-free 2D Hubbard encodings with total Pauli weight 2108 (L=8) and 10094 (L=16)",
+   "grade": "B",
+   "submitted": "2026-12-02",
+   "accepted": "2026-12-04",
+   "advance": "Hubbard encodings of weight 2108 and 10094, with lower bounds for one tree class",
+   "direction": null,
+   "claim": "Ancilla-free encodings of the open 2D spinful Fermi-Hubbard model reach total Pauli weight 2108 at L = 8 and 10094 at L = 16. Within spin-separated ternary trees the weight is at least 2096 and 9938 at these sizes, with exact optima for L = 2, 3, 4, and ancilla-free trees achieve O(L^2) total cost.",
+   "holds_under": "Lower bounds and optimality apply only within the spin-separated ternary-tree class. No improving move is claimed only for the tested Clifford and Majorana neighbourhoods.",
+   "open": "Whether lower weights exist outside that class or those neighbourhoods; at L = 8 and 16 the bounds are not attained.",
+   "evidence": {
+    "level": "Checker-accepted",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 6,
+    "claims_not_checked": 0,
+    "claims_refuted": 1
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Andrew Ivory"
+   ],
+   "record": "r/PCR-43.json"
+  },
+  {
+   "id": "PCR-41",
+   "title": "Ancilla-free 2D Fermi-Hubbard encodings with total Pauli weight 2,108 (8x8) and 10,096 (16x16)",
+   "grade": "B",
+   "submitted": "2026-12-02",
+   "accepted": "2026-12-03",
+   "advance": "Ancilla-free Hubbard encodings with Pauli weight 2108 at 8x8 and 10096 at 16x16",
+   "direction": null,
+   "claim": "Explicit ancilla-free Majorana-to-Pauli encodings of the open 2D spinful Fermi-Hubbard model have total Pauli weight 2,108 on the 8x8 lattice (128 qubits) and 10,096 on the 16x16 lattice (512 qubits). Both beat the benchmark baselines 2,127 and 10,336 and the published 100-seed means.",
+   "holds_under": "Official site-major row ordering and the problem's Hamiltonian and weight convention. These are constructions, not optimality results.",
+   "open": "Whether these weights were new records at the time was not established; another result reports 2,108 at 8x8.",
+   "evidence": {
+    "level": "Checker-accepted",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 4,
+    "claims_not_checked": 2,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Danilo Hernandez"
+   ],
+   "record": "r/PCR-41.json"
+  }
+ ]
+}

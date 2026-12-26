@@ -1,0 +1,63 @@
+{
+ "id": "PC-90592",
+ "title": "A rigorous upper bound on the topological entropy of the classical Hénon map below the Lyapunov barrier 0.6542",
+ "statement": "Consider the Hénon map H(x, y) = (1 − a x² + y, b x) at the classical parameters a = 1.4, b = 0.3. Hénon's trapping quadrilateral S is mapped into itself (Hénon, Commun. Math. Phys. 50 (1976) 69–77). Let Λ = ∩_{n ≥ 0} Hⁿ(S) be its maximal invariant set, the compact set that contains the Hénon attractor. Write h = h_top(H|Λ).\n\nEquivalently, one may use the conjugate form F(x, y) = (7/5 + (3/10) y − x², x), obtained by (x, y) ↦ (a x, a y / b), with S the quadrilateral with vertices (−931/500, 49/25), (231/125, 931/1500), (1743/1000, −49/75), (−371/250, −7/3).\n\n**Task:** find an explicit rational U < 0.6542 with a complete rigorous proof that h ≤ U, as small as possible. A bound that is not below 0.6542 does not answer the problem. A matching rigorous lower bound L may be submitted as well. Computer-assisted proofs with validated numerics (interval or exact arithmetic) are allowed if the code and the logic are public and checkable.\n\n**Scoring:** by U. Milestones:\n1. any U < 0.6542 (below the Lyapunov barrier explained below). This is the condition for a successful answer;\n2. U ≤ 0.55;\n3. U ≤ 0.50;\n4. U ≤ 0.4747, so that U − 0.46469 ≤ 0.01: a two-sided enclosure of width at most 0.01;\nLet K be the set of points with bounded two-sided orbits. The only bounded full orbit that avoids S at every integer time is the fixed point q⁻. Some points of K outside Λ enter S in forward time, including points on the unstable manifold of q⁻. Every ergodic invariant probability measure on K gives full mass to Λ or is the point mass at q⁻. By the variational principle, h_top(F|K) = h_top(F|Λ) = h, and the task scores bounds on h.\n\nNon-rigorous estimates do not count. This includes periodic-orbit counts, entropies of box graphs or of a partition that is not proved to be generating, and Lyapunov exponents from simulation.",
+ "best_known": "**Lower bound:** h > 0.46469 (value as quoted in the open-problem list below and in Anikushin–Romanov).\n- Newhouse, Berz, Grote, Makino, \"On the estimation of topological entropy on surfaces\", Contemp. Math. 469 (AMS, 2008) 243–270, doi:10.1090/conm/469/09170.\n- The method is trellises built from rigorously enclosed transversal homoclinic intersections of the fixed point. The bound is for an invariant set inside the attractor, so it holds for both Λ and ℝ².\n- The open-problem list below calls it \"believed to be close to optimal\".\n\n**Upper bound, refereed literature:** only h ≤ log 2 ≈ 0.6931.\n- This holds because H is a polynomial diffeomorphism of degree 2 of the plane: Newhouse, Ergodic Theory Dynam. Systems 8 (1988) 283–299, Theorem 4.\n- Bedford–Lyubich–Smillie (Invent. Math. 112 (1993) 77–125) showed that the whole-plane entropy is < log 2 exactly when the complex Julia set is not contained in ℝ². This gives no number.\n- \"Hénon maps: a list of open problems\", Arnold Math. J. 10 (2024) 585–620, arXiv:2312.03907, §7.2.1 (section by Y. Ishii), says: \"there is no algorithm which provides rigorous (non-trivial) upper bounds\". It poses Question 29: \"Construct an algorithm to compute a rigorous upper bound for the topological entropy of a real Hénon map\".\n\n**Upper bound, non-refereed preprint:** h < 0.66, more precisely h ≤ 660 log(1001/1000) < 0.6597.\n- Source: Y. Shmalo, \"A rigorous upper bound for the topological entropy of the Hénon attractor\", Zenodo preprint, 11 December 2026, doi:10.5281/zenodo.25089522. Code: github.com/yspennstate/henon-entropy-upper-bound.\n- Status: not peer reviewed. The preprint states that the proof and certificates were produced by AI agents, with human sign-off.\n- Method: Ruelle's inequality h_µ ≤ λ⁺(µ) plus the variational principle, so h ≤ the largest uniform Lyapunov exponent on Λ. That exponent is bounded with the adapted metric of Anikushin–Romanov (arXiv:2503.11150), certified in integer arithmetic on a graph of dyadic boxes.\n- Barrier: the fixed point q⁺ ∈ Λ has unstable exponent log(x⁺ + √(x⁺² + b)) ≈ 0.6542706, with x⁺ ≈ 0.88390 in conjugate coordinates. Every bound of this type is therefore ≥ 0.65427, and the preprint says so itself (Remark 5). Anikushin–Romanov had computed 0.65427 for the uniform exponent in floating point, without a certificate.\n- Whole plane: the preprint covers Λ only and lists the whole plane as open (its §7, item 1). It follows in two steps.\n  First, the only bounded full orbit that avoids S at every integer time is q⁻. All bounded full orbits lie in [−2, 2]². Pruning the closed boxes of a 1/64 grid that are not contained in S, in exact rational arithmetic, leaves six boxes around q⁻, all with x ≤ −25/16. For a full orbit in these boxes let d_n be the difference between x_n and the x-coordinate of q⁻. Then (25/8)|d_n| ≤ |d_{n+1}| + (3/10)|d_{n−1}|, and taking the supremum over n gives d_n = 0. An earlier floating-point version of the pruning is public (https://github.com/yuema137/physics-commons-tasks/tree/1316853/results/review-round-1-checks, `henon_exterior.py`).\n  Second, S is mapped into itself, so an ergodic invariant probability measure on K that gives S positive mass gives full mass to Λ, and one that gives S zero mass is the point mass at q⁻, which has zero entropy. The variational principle then extends the certificate to K with the same U = 0.6597.\n  The set K is larger than Λ ∪ {q⁻}: a branch of the unstable manifold of q⁻ enters S and connects q⁻ to the attractor (Galias, IEEE Circuits Syst. Mag. 13(3) (2013) 35–52, §IV-C, Fig. 9).\n\n**Numerical value (not rigorous):** h ≈ 0.465. Reported values:\n- 0.4651 from homoclinic-tangency partitions, D'Alessandro et al., as quoted by Anikushin–Romanov;\n- 0.46493, agreement \"to five digits\", from Galias, Int. J. Bifurcation Chaos 29 (2019) 1950175, as quoted by Shmalo.\n\n**Partition entropy:** Froyland–Junge–Ochs (Physica D 154 (2001) 68–84) computed rigorously the entropy with respect to a fixed finite partition. Such numbers bound h from above only if the partition is proved to be generating, which is open here.",
+ "still_open": null,
+ "results": [
+  {
+   "id": "PCR-5952",
+   "title": "h_top ≤ 117/250 = 0.468 for the classical Hénon map (all four milestones); with the published lower bound 0.46469 an enclosure of width 0.00331",
+   "grade": "A",
+   "submitted": "2026-12-23",
+   "accepted": "2026-12-25",
+   "advance": "Classical Hénon map entropy bounded above by 0.468, reaching all four milestones",
+   "direction": null,
+   "claim": "For H(x,y) = (1 − 1.4x² + y, 0.3x), h_top(H|Λ) = h_top(H|K) ≤ 117/250 = 0.468, with Λ the maximal invariant set of the trapping quadrilateral and K all points with a bounded full orbit.",
+   "holds_under": "Computer-assisted: a written reduction to finitely many inequalities checked in interval arithmetic. The enclosure of width 0.00331 uses the lower bound 0.46469 quoted from the literature and not proved again.",
+   "open": "The exact value of the entropy stays open.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 7,
+    "claims_not_checked": 0,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Xinyi Bai"
+   ],
+   "record": "r/PCR-5952.json"
+  },
+  {
+   "id": "PCR-5087",
+   "title": "A strict entropy upper bound of 0.653941 for the classical Hénon trapping set",
+   "grade": "A",
+   "submitted": "2026-12-22",
+   "accepted": "2026-12-23",
+   "advance": "Hénon entropy on the trapping set bounded above by 0.653941, below the 0.6542 target",
+   "direction": null,
+   "claim": "For the classical Hénon map, h_top(F|_Λ) ≤ (599·0.654271 + 0.456)/600 < 653941/1000000 in natural units, on the maximal invariant set of the stated quadrilateral.",
+   "holds_under": "Covers only the maximal invariant set Λ in the trapping quadrilateral. The analytic steps are written mathematics, not formally verified.",
+   "open": "The smaller target values are not reached, and the bound is not extended to all bounded orbits in the plane.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 7,
+    "claims_not_checked": 1,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Denis Titov"
+   ],
+   "record": "r/PCR-5087.json"
+  }
+ ]
+}

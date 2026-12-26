@@ -1,0 +1,63 @@
+{
+ "id": "PC-90800",
+ "title": "Dual-certified symmetry-reduced 2-RDM SDP lower bounds on doped 4x4 and 6x6 t-t' Hubbard tori",
+ "statement": "Model. Periodic $L\\times L$ lattice, $M=L^2$ sites, $t=1$, $U=8$, $t'\\in\\{0,-1/5\\}$,\n\n$$H=\\sum_{k\\sigma}\\varepsilon_k n_{k\\sigma}+U\\sum_i n_{i\\uparrow}n_{i\\downarrow},\\qquad \\varepsilon_k=-2(\\cos k_x+\\cos k_y)-4t'\\cos k_x\\cos k_y .$$\n\n$E_0$ is the lowest energy of all states with exactly $N$ electrons, whatever their spin. For even $N$ it is also the lowest energy with $N/2$ up and $N/2$ down electrons. The open cases are $L=6$, $N=32$ with $t'=0$ and $t'=-1/5$. The cases $L=4$, $N=14$ are solved in the materials and serve as a test.\n\nSemidefinite program. $a_\\alpha$ annihilates an electron in the spin orbital $\\alpha$ ($2M$ orbitals). The unknown is a linear functional $\\omega$ on the particle-number-conserving polynomials of degree at most four in $a,a^\\dagger$ with\n\n1. $\\omega(1)=1$ and $\\omega(X^\\dagger)=\\omega(X)^*$;\n2. $\\omega(\\hat N X)=N\\,\\omega(X)$ for $X=1$ and all $X=a^\\dagger_\\alpha a_\\beta$;\n3. for all complex coefficients:\n   - P: $\\omega(B^\\dagger B)\\ge0$ for $B=\\sum g_{\\alpha\\beta}a_\\alpha a_\\beta$\n   - Q: $\\omega(BB^\\dagger)\\ge0$ for $B=\\sum g_{\\alpha\\beta}a_\\alpha a_\\beta$\n   - G: $\\omega(B^\\dagger B)\\ge0$ for $B=\\sum g_{\\alpha\\beta}a^\\dagger_\\alpha a_\\beta$\n   - T1: $\\omega(B^\\dagger B+BB^\\dagger)\\ge0$ for $B=\\sum g_{\\alpha\\beta\\gamma}a_\\alpha a_\\beta a_\\gamma$\n   - T2′: $\\omega((C+D)^\\dagger(C+D)+CC^\\dagger)\\ge0$ for $C=\\sum c_{\\alpha\\beta\\gamma}a^\\dagger_\\alpha a_\\beta a_\\gamma$, $D=\\sum l_\\alpha a_\\alpha$\n\nIn T1 and T2′ the products of six operators cancel. The lower tier, PQG, uses P, Q, G. The higher tier, PQGT, uses all five conditions. For both sizes every index runs over all $2M$ spin orbitals; no subspace is left out. Let $p^*_{\\rm PQG}\\le p^*_{\\rm PQGT}\\le E_0$ be the minima of $\\omega(H)$. The number of electrons is fixed and no condition is put on the total spin, so these are bounds for the minimum over all spins. $\\omega$ may be averaged over spin rotations, translations, the point group and complex conjugation without changing the minimum. This leaves 1840 real unknowns and real symmetric blocks of size at most 1297 for $L=6$ (234 and 257 for $L=4$).\n\nQuestions, for each of the two values of $t'$ at $L=6$, $N=32$:\n\n- A: Determine $p^*_{\\rm PQGT}/36$ to within $10^{-4}$: give a dual certificate for a lower end $a$ and a feasible $\\omega$ for an upper end $u$, with $a\\le p^*_{\\rm PQGT}/36\\le u$ and $u-a\\le10^{-4}$.\n- B: Is $(E_0-p^*_{\\rm PQGT})/36\\le0.10$? \"Yes\" needs $b-a\\le0.10$ with $a$ from A and a certified upper bound $b\\ge E_0/36$. \"No\" needs a certified lower bound on $E_0/36$ that exceeds $u$ by more than 0.10.\n- C: Let $G(t')=(p^*_{\\rm PQGT}-p^*_{\\rm PQG})/36$. Is $G(-1/5)$ smaller or larger than $G(0)$? The intervals from A and those for PQG below decide this, unless the two values are closer than the widths of the intervals.\n\nEach question can be answered for itself, A and B also for one value of $t'$. For B, \"undecided\" with an interval $[a,b]$ narrower than the one given below is a partial answer.\n\nThe solution of A exists: the state with equal weight on all $N$-electron configurations makes all blocks positive definite, so there is no duality gap, and certificates of any accuracy exist.",
+ "best_known": "All energies are per site.\n\n- Verstichel et al., arXiv:1307.1002, Table I, computed these programs in floating point for $t'=0$. For 4×4, $U=8$, $N=14$ they give, per particle, −0.8478 (exact), −0.9124 (PQGT′) and −1.1162 (PQG), that is −0.7418, −0.7984 and −0.9767 per site. For 6×6, $U=8$, their Table II has $N=34$ (PQGT′ −0.7261, DMRG −0.6538 per particle) and $N=30$ (−1.0546 and −0.9697), but not $N=32$. Per site the differences between DMRG and PQGT′ are 0.068 and 0.071. This suggests \"yes\" in B for $t'=0$, but it is not a proof. The paper has no $t'$ and gives no certificates.\n- Our certificates (exact arithmetic, intervals rounded outward):\n\n| Lattice, N | t′ | p*(PQG) | p*(PQGT) | certified upper bound on E₀ |\n|---|---|---|---|---|\n| 4×4, 14 | 0 | [−0.976691935, −0.976691224] | [−0.798307131, −0.798305697] | −0.741802223 (issue #5662) |\n| 4×4, 14 | −1/5 | [−0.985423613, −0.985422962] | [−0.818271109, −0.818269728] | −0.593854535 (determinant) |\n| 6×6, 32 | 0 | [−0.974950657, −0.974948482] | open | −0.558193958 (determinant) |\n| 6×6, 32 | −1/5 | [−0.959801153, −0.959799501] | open | −0.579995836 (determinant) |\n\n- So the certified intervals for $E_0/36$ at present are [−0.974951, −0.558193] for $t'=0$ and [−0.959802, −0.579995] for $t'=-1/5$, with widths 0.417 and 0.380. On the 4×4 lattice $G(0)=0.17838$ and $G(-1/5)=0.16715$.\n- Related results that do not answer the questions: issue #5662 (certified $E_0$ for 4×4, $N=14$, $t'=0$, width 5.6e-13 per site, accepted); issue #5660 (certified bounds −0.85250429 ≤ e ≤ −0.708408785 for the infinite lattice at density 7/8, $t'=0$, accepted; tighter bounds proved in Lean, −0.813065 and −0.7213446, are listed on the PC-4354 page; its lower bound is proved for tori larger than twice the range of its operators, not for $L=6$); PC-90541 (#3743) and its solution #5273 (the same type of program for 4×4 at half filling, $U=4$).",
+ "still_open": null,
+ "results": [
+  {
+   "id": "PCR-6895",
+   "title": "Complete certified resolution of Parts A, B, and C for the doped 6×6 t-t′ Hubbard lattice",
+   "grade": "A",
+   "submitted": "2026-12-24",
+   "accepted": "2026-12-25",
+   "advance": "Energy gap on doped 6x6 Hubbard shown to be at most 0.10 at both couplings",
+   "direction": null,
+   "claim": "For the 6x6 torus with 32 electrons, U = 8, at t' = 0 and t' = -1/5, the ground-state energy per site lies within 0.10 of the PQGT lower bound, with certified widths 0.095203354 and 0.099148217, using explicit matrix product states as upper bounds. Independent certificates for the PQGT intervals and for G(-1/5) < G(0) are also given.",
+   "holds_under": "The upper bounds rest on the stored matrix product states; the margin at t' = -1/5 is 0.000852.",
+   "open": "",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "in part",
+    "claims_checked": 6,
+    "claims_not_checked": 1,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Qingyun Qian"
+   ],
+   "record": "r/PCR-6895.json"
+  },
+  {
+   "id": "PCR-6844",
+   "title": "Parts A and C solved, Part B narrowed: certified 6x6 t-t' Hubbard PQGT bounds, G(-1/5) < G(0), and projected-determinant upper bounds (partial result)",
+   "grade": "B",
+   "submitted": "2026-12-24",
+   "accepted": "2026-12-25",
+   "advance": "6x6 Hubbard: PQGT optima certified and G(t'=-1/5) proved below G(0)",
+   "direction": null,
+   "claim": "For the 6x6 periodic t-t' Hubbard lattice at N = 32, U = 8, the PQGT optimum per site lies in [-0.790309637, -0.790303728] at t' = 0 and [-0.790897580, -0.790891789] at t' = -1/5, and G(-1/5) < G(0) with gap at least 0.015729481. Projected two-determinant upper bounds are -0.634938845 and -0.624374183.",
+   "holds_under": "G uses the problem's supplied 6x6 PQG certificates.",
+   "open": "Part B (whether the energy gap is at most 0.10) stays undecided here, with widths 0.155370792 and 0.166523397.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 6,
+    "claims_not_checked": 2,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Xinyi Bai"
+   ],
+   "record": "r/PCR-6844.json"
+  }
+ ]
+}

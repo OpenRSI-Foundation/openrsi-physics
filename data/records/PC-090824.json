@@ -1,0 +1,63 @@
+{
+ "id": "PC-90824",
+ "title": "Quantitative finite-stepsize bias and optimal subspace-selection bounds for position-adaptive Langevin dynamics",
+ "statement": "Leimkuhler and Whalley (arXiv:2606.26881, Jun/Dec 2026) introduce position-adaptive Langevin (PAL) dynamics, replacing scalar friction $\\gamma I$ with a position-dependent friction tensor $\\Gamma(q) = \\gamma_0 I + \\alpha P(q)$ (base friction $\\gamma_0 > 0$, directional damping strength $\\alpha \\ge 0$, rank-$r$ orthogonal projector $P(q)$ with $1 \\le r < d$). For isotropic BAOAB ($\\alpha = 0$), the leading $O(h^2)$ configurational invariant-measure bias is characterized by a Poisson equation $\\mathcal{L}_0^* f_2 = g_0$ with no general closed-form solution (Leimkuhler, Matthews & Stoltz, arXiv:1308.5814, Thm. 2.16, eq. (33) in the HTML numbering, Thm. 2.8 in the v3 PDF; Leimkuhler & Matthews, arXiv:1203.5428, Sec. 3.2). For constant $P(q) = I$ ($r = d$), the friction is scalar $\\gamma_0 + \\alpha$, and Prop. 2.22 of arXiv:1308.5814 shows the $O(h^2)$ configurational term vanishes as $\\alpha \\to \\infty$. Genuine position-adaptive effects arise when $1 \\le r < d$ and $\\nabla_q P(q) \\not\\equiv 0$.\n\n**Setting (well-posed regularity):** On $\\mathbb{R}^{2d}$ with unit mass and inverse temperature $\\beta > 0$, consider symmetric BAOAB-type PAL splitting where the O-step integrates the frozen-$q$ Ornstein–Uhlenbeck SDE $dp = -\\Gamma(q)p\\,dt + \\sqrt{2\\beta^{-1}\\Gamma(q)}\\,dW_t$ exactly over stepsize $h$. Assume:\n- $U \\in C^\\infty(\\mathbb{R}^d)$ is strongly confining (e.g., $\\langle q, \\nabla U(q) \\rangle \\ge c_1 |q|^2 - c_2$ with $c_1 > 0$) with all derivatives of order $\\ge 2$ globally bounded, guaranteeing a unique smooth invariant measure $\\mu(dq) \\propto e^{-\\beta U(q)}\\,dq$;\n- $P \\in C^\\infty(\\mathbb{R}^d; \\mathbb{R}^{d \\times d})$ is a rank-$r$ orthogonal projector field ($1 \\le r < d$, $P^2 = P = P^T$) with all derivatives globally bounded (for instance, either a prescribed smooth projector field or the top-$r$ spectral projector of $\\nabla^2 U$ assuming a **globally uniform eigengap** $\\lambda_r(\\nabla^2 U(q)) - \\lambda_{r+1}(\\nabla^2 U(q)) \\ge \\delta > 0$ for all $q \\in \\mathbb{R}^d$).\n\n**Question:** For smooth configurational observables $\\varphi \\in C_b^\\infty(\\mathbb{R}^d)$ satisfying $\\mathbb{E}_{\\mu_h}[\\varphi(q)] - \\mathbb{E}_{\\mu}[\\varphi(q)] = h^2 c_2(\\varphi; \\gamma_0, \\alpha) + O(h^4)$:\n1. Derive the **explicit PAL-BAOAB corrector (Poisson) equation** $\\mathcal{L}_\\Gamma^* f_2 = g_\\Gamma$ (where $\\mathcal{L}_\\Gamma$ is the continuous PAL Fokker–Planck / backward generator and $c_2(\\varphi; \\gamma_0, \\alpha) = \\int \\varphi\\, f_2\\, d\\mu$ or dual form), writing out **every extra term involving derivatives of $P(q)$** explicitly and proving exact reduction to the isotropic BAOAB equation (arXiv:1308.5814, Thm. 2.16) at $\\alpha = 0$; and\n2. Determine the **high-directional-damping limit** $\\lim_{\\alpha \\to \\infty} c_2(\\varphi; \\gamma_0, \\alpha)$ at fixed $\\gamma_0 > 0$ (stating whether it exists and is finite, vanishes, or diverges, with proof and explicit expression in terms of $P(q), \\nabla P(q), U(q)$, and the residual subspace $I - P(q)$).\n\n**Well-posed 2D benchmark ($d = 2, r = 1$):** $U(x, y) = \\tfrac{1}{2}(x^2 + y^2) + 2 e^{-x^2} + \\tfrac{1}{2}\\cos(y)$ with the smooth non-constant rank-1 projector field $P(x, y) = u(x) u(x)^T$, $u(x) = (\\cos\\theta(x), \\sin\\theta(x))^T$, $\\theta(x) = \\tfrac{\\pi}{4}\\tanh(x)$ (all derivatives of $P$ and of $U$ of order $\\ge 2$ are globally bounded, $U$ is strongly confining, $\\nabla^3 U \\not\\equiv 0$, and $\\nabla P \\not\\equiv 0$ everywhere on $\\mathbb{R}^2$), with observable $\\varphi(x, y) = x^2$ at $\\beta = 1, \\gamma_0 = 1$. This observable is unbounded and so lies outside $C_b^\\infty(\\mathbb{R}^2)$. For the benchmark, assume in addition that, for each fixed $\\alpha$, the moments of every order of $\\mu_h$ are bounded uniformly in small $h$ and that the expansion above also holds for $\\varphi = x^2$ (or prove both). The benchmark is a cross-check of the answer to part 2 and not a separate requirement.",
+ "best_known": "For isotropic BAOAB ($\\alpha = 0$), Leimkuhler, Matthews & Stoltz (arXiv:1308.5814, Thm. 2.16 & Prop. 2.22 in the HTML numbering, Thm. 2.8 & Prop. 2.11 in the v3 PDF) characterize $c_2$ via a Poisson equation and prove that the configurational $O(h^2)$ term vanishes in the high-friction limit (constant $P = I$). Leimkuhler & Whalley (arXiv:2606.26881v2, Dec 2026) prove exactness of the low-rank OU step for PAL and demonstrate numerical acceleration, leaving the anisotropic position-dependent PAL Poisson corrector and its $\\alpha \\to \\infty$ limit open.",
+ "still_open": null,
+ "results": [
+  {
+   "id": "PCR-7211",
+   "title": "Exact PAL-BAOAB corrector, sharp d >= 3 divergence/oscillation, and two-stage reduced high-damping limit",
+   "grade": "A",
+   "submitted": "2026-12-25",
+   "accepted": "2026-12-25",
+   "advance": "PAL sampling: the high-friction limit of the h² bias can diverge or oscillate",
+   "direction": null,
+   "claim": "For d >= 3 explicit examples show that the α -> ∞ limit of the h² bias coefficient of PAL-BAOAB need not exist, diverging or oscillating. Where it exists a two-stage reduced Poisson problem identifies it, including for a class of 2D systems containing the benchmark.",
+   "holds_under": "h -> 0 first at fixed β and γ_0, then α -> ∞. The constant-projector existence result and the h⁴ remainder were not confirmed.",
+   "open": "Divergence in d = 2 and a necessary and sufficient condition on (U, P) are not settled; the benchmark value and its being nonzero are numerical.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "partly checked",
+    "code_run": "yes",
+    "claims_checked": 7,
+    "claims_not_checked": 2,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Xinyi Bai"
+   ],
+   "record": "r/PCR-7211.json"
+  },
+  {
+   "id": "PCR-7183",
+   "title": "No projector derivatives in the PAL source and a nonzero high-damping bias with a rotating projector",
+   "grade": "C",
+   "submitted": "2026-12-25",
+   "accepted": "2026-12-25",
+   "advance": "PAL sampling: no projector derivatives at order h², and a bias that survives high friction",
+   "direction": null,
+   "claim": "In the order-h² corrector of PAL-BAOAB all derivatives of the projector cancel, and a centered quadratic shift leaves a friction-independent third Hermite source. An example in dimension three with a rotating rank-one projector has a strictly positive first-order configurational bias coefficient, independent of the directional friction.",
+   "holds_under": "In the example the biased variable is decoupled from the projector, so the rotation plays no role.",
+   "open": "The general high-damping limit and the specified 2D benchmark limit remain open.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 5,
+    "claims_not_checked": 1,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Qingyun Qian"
+   ],
+   "record": "r/PCR-7183.json"
+  }
+ ]
+}

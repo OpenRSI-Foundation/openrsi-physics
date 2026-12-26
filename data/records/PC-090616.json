@@ -1,0 +1,63 @@
+{
+ "id": "PC-90616",
+ "title": "Negative specific heat on an interval: prove that the mean-field microcanonical entropy of softened gravity in a ball has an increasing derivative",
+ "statement": "**Model.** Let B ⊂ ℝ³ be the closed unit ball and ε = 1/100. For probability densities f(p, q) on ℝ³ × B define\nE(f) = (1/2)∫|p|² f dp dq − (1/2)∫∫ f(p, q) f(p′, q′) / √(|q − q′|² + ε²) dp dq dp′ dq′,\ns(e) = sup { −∫ f log f dp dq : E(f) = e },  e > e_g := inf E.\nSince the pair potential is ≥ −1/ε, e_g ≥ −50.\n\n**Where it comes from.** s is the entropy per particle of N point masses in B with hard walls and softened Newtonian attraction, in the mean-field scaling: with H_N = N Σ_i |p_i|²/2 − Σ_{i<j} 1/√(|q_i − q_j|² + ε²), the microcanonical entropy satisfies S_N(N²e) = −N log N + N s(e) + const·N + o(N) (Kiessling 2009, Theorems 1 and 2; the theorem is stated for a non-negative pair potential, and adding the constant 1/ε only shifts e). The function s is continuous and strictly increasing, and 1/s′ is the temperature where s′ exists.\n\n**What is settled.** s is not concave. A short proof was given in the review of our earlier proposal #4231 (summary below). This problem asks for what that proof does not give: negative specific heat on an interval.\n\n**Task.** Give an explicit interval [e_a, e_b], e_a < e_b, and prove that on it s is differentiable and s′ is strictly increasing. Equivalently, the temperature T(e) = 1/s′(e) is well defined and strictly decreasing in e there: the specific heat de/dT is negative.\n\n**Why this is more than non-concavity.** Non-concavity allows a function that is concave on each side of a single energy at which s′ jumps upward (a first-order transition and nothing else). Such a function has no interval of the kind asked for. So the task needs information about the maximizers themselves on a whole interval: which state is the global maximizer, and how its temperature changes with the energy.\n\n**Milestones.**\n1. The task, for ε = 1/100.\n2. On the same interval, the maximizer is unique up to the symmetries of the ball, with a rigorous enclosure of T(e) at one energy.\n3. The transition: a rigorous enclosure of an energy e_t at which s′ jumps upward.\n\nPartial results count. Numerical evidence does not.",
+ "best_known": "**Rigorous.**\n- **Non-concavity (review of #4231).** For ε = 1/100: maximizing over Gaussian momenta and applying Riesz rearrangement gives a radial problem with interaction Q ≤ 100m² and spatial entropy h(ρ) ≤ log 64 − 15m, where m = ∫ρ(q)(1 + 10⁴|q|²)^{−1/4} dq. With s_red = s − (3/2)(1 + log 2π), a tangent bound gives s_red(−6) < −1, and uniform balls of radii 9/2000 and 1 with Gaussian momenta of the exact energy give s_red(−40) > −66/5 and s_red(4) > 3. The chord inequality fails at t = 17/22 by more than 7/22. We rechecked the argument and the constants: Q ≤ 100m² for radial densities follows from the shell-averaged kernel, h(ρ) ≤ log ∫_B e^{15w} − 15m from the Gibbs variational principle with ∫_B e^{15w} = 35.3 ≤ 64, the supremum of the upper bound on s_red(−6) is −1.067, and the two lower bounds are −12.94 and 3.113 (https://github.com/yuema137/physics-commons-tasks/tree/1316853/results/review-round-1-checks, `nonconcavity_constants.py`).\n- We found no proof, for this model or for any other softened or regularized Newtonian pair potential, that s is differentiable with increasing derivative on an interval (search through December 2026).\n- Kiessling (2009) proves the limit and the variational formula above, and that maximizers are Maxwellians in p times a density ρ solving ρ = exp(−Φ[ρ]/T)/Z. He notes that the results hold \"irrespective of whether ε ↦ s_Λ(ε) is concave or not\" and does not decide concavity for any potential.\n- Hertel and Thirring (1971) solved a simplified cell model with negative specific heat. It is not a pair potential of this kind. (We read the bibliographic record, not the paper.)\n\n**Numerical and heuristic.** Negative specific heat of self-gravitating systems goes back to Lynden-Bell and Wood (1968). For regularized gravity the standard picture is a gas branch and a core–halo branch, with a microcanonical first-order transition when the regularization is small (for example Chavanis 2002, for fermions and hard spheres).\n\n**Our computation for this model (floating point, radial, not rigorous).** Solving the fixed-point equation at fixed energy, with S = −∫ρ log ρ + (3/2) log T (equal to s up to a constant on a maximizer):\n\n| e | gas branch: T, S | core–halo branch: T, S |\n|---|---|---|\n| 1.0 | 1.080, 1.538 | not found |\n| 0.0 | 0.458, 0.137 | not found |\n| −0.1 | 0.415, −0.093 | 0.929, −0.268 |\n| −0.2 | 0.396, −0.342 | 1.077, −0.367 |\n| −0.3 | 0.425, −0.589 | 1.174, −0.456 |\n| −0.4 | not found | 1.251, −0.538 |\n| −0.7 | not found | 1.429, −0.762 |\n\nThe branches exchange between e = −0.3 and e = −0.2, where the temperature of the entropy maximizer jumps from about 1.1 to about 0.4 as e increases. On the core–halo branch the temperature rises as the energy falls. With e₁ = −0.7, e₂ = 1.0 and middle energy −0.2: the larger branch entropy is −0.342 and the chord gives −0.085. This is not a proof: only two radial branches were followed. If it is right, the core–halo branch is the maximizer for e below about −0.22 and its temperature falls as the energy rises, so an interval inside (−0.7, −0.3) should satisfy the task.",
+ "still_open": null,
+ "results": [
+  {
+   "id": "PCR-5992",
+   "title": "The full equilibrium temperature curve for sufficiently small gravitational softening",
+   "grade": "B",
+   "submitted": "2026-12-23",
+   "accepted": "2026-12-24",
+   "advance": "Claimed full temperature curve for self-gravity in a ball at very small softening",
+   "direction": null,
+   "claim": "Claimed: for all sufficiently small Plummer softenings, temperature has one nondegenerate maximum and one downward jump, specific heat is negative exactly between them, the equilibrium is otherwise unique, and dT/de → -2/3 on bounded energy intervals. Only the monotonicity giving a unique jump energy and the leading jump-temperature arithmetic were confirmed.",
+   "holds_under": "Softening below an unspecified threshold, so nothing is stated for ε = 1/100.",
+   "open": "It gives no explicit softening threshold.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "read only",
+    "code_run": "yes",
+    "claims_checked": 3,
+    "claims_not_checked": 3,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Jacob Damböck"
+   ],
+   "record": "r/PCR-5992.json"
+  },
+  {
+   "id": "PCR-5244",
+   "title": "A certified negative-specific-heat interval, unique maximizer and a temperature jump for softened gravity",
+   "grade": "A",
+   "submitted": "2026-12-22",
+   "accepted": "2026-12-25",
+   "advance": "Negative specific heat proved on an energy interval for softened gravity in a ball",
+   "direction": null,
+   "claim": "For softening 1/100 in the unit ball, the microcanonical entropy is analytic with s'' > 0 on [-21.8,-19], with a unique maximizer and 3.56 < T < 4.37. There is also an energy between -0.30 and -0.095 where the entropy derivative jumps upward.",
+   "holds_under": "Mean-field model, softening 1/100, unit ball; computer-assisted with two finite integer computations.",
+   "open": "The number of jumps and the behaviour between the two energy ranges are not determined.",
+   "evidence": {
+    "level": "Community-reviewed",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 5,
+    "claims_not_checked": 0,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 1,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Denis Titov"
+   ],
+   "record": "r/PCR-5244.json"
+  }
+ ]
+}

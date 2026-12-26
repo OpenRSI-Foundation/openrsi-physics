@@ -1,0 +1,63 @@
+{
+ "id": "PC-90697",
+ "title": "The Kirzhnits one-ninth gradient correction to the kinetic energy functional for a fixed slowly varying density",
+ "statement": "**Setting.** Three dimensions, Hartree atomic units (one-particle kinetic operator −½Δ), electrons with two spin states. For a density ρ ≥ 0 on ℝ³ with √ρ ∈ H¹(ℝ³), define the mixed-state kinetic energy functional\n\n  T[ρ] = inf { Tr(−½Δ γ) : 0 ≤ γ ≤ 1 on L²(ℝ³; ℂ²), ρ_γ = ρ },\n\nwhere ρ_γ is the spin-summed density of the one-particle density matrix γ, and the Kohn–Sham functional T_S[ρ], the same infimum restricted to projections γ of rank N = ∫ρ (the density matrices of Slater determinants). Then T[ρ] ≤ T_S[ρ]. This mixed-state functional is the one called T_GC in [2, Eq. (32)] and T in [1]; in [2] the symbol T denotes a different functional, the minimum over antisymmetric N-particle wave functions, which lies between the two.\n\nFix a density ρ with ∫ρ = 1 and put ρ_N(x) = ρ(x/N^{1/3}), so that ∫ρ_N = N and the density varies on the length N^{1/3} while the Fermi wavelength stays of order one.\n\n**Task.** Prove that for every ρ in an explicitly described class of regular densities,\n\n  T[ρ_N] = N c_TF ∫ρ^{5/3} + N^{1/3} (1/72) ∫ |∇ρ|²/ρ + o(N^{1/3})  as N → ∞,\n\nwith c_TF = (3/10)(3π²)^{2/3} = 2.871234 Ha. The second term is one ninth of the von Weizsäcker functional (1/8)∫|∇ρ|²/ρ = ½∫|∇√ρ|², the coefficient found by Kirzhnits in 1957. The benchmark class is that of smooth, strictly positive densities with Gaussian decay, c₁e^{−a|x|²} ≤ ρ(x) ≤ c₂e^{−b|x|²} with corresponding bounds on derivatives. A proof for another explicitly described class also counts if it contains densities with variation of order one on all of ℝ³ (not only small perturbations of a constant, and not a class chosen so that the tail plays no role).\n\nA disproof also counts: a proof that for the benchmark class the coefficient of N^{1/3} is not (1/72)∫|∇ρ|²/ρ, together with the correct term (for example a contribution of the low-density tail).\n\n**Milestones.** Only proofs count.\n1. *Periodic version at full contrast.* In the setting of [1] (density matrices periodic with respect to ℤ³, energy per unit cell, density h⁻³ρ with ρ a fixed smooth strictly positive ℤ³-periodic function, in the units of [1]): h⁵T(h⁻³ρ) = T_TF(ρ) + h²T_W(ρ) + o(h²) as h → 0. Theorem 1.1 of [1] proves this, and the next order, only for ρ = ρ₀ + h^θσ with 0 < θ < ½, a perturbation of a constant that vanishes in the limit.\n2. *Whole space* (success): the Task for T[ρ_N], or its disproof.\n3. *Slater determinants:* the same expansion for T_S[ρ_N] with N even. Here even the leading order lim T_S[ρ_N]/N = c_TF∫ρ^{5/3} is not in the literature we found.\n4. *Fourth order:* the term of Hodges, of order N^{−1/3} (formula (2) of [1] after the change of units), with remainder o(N^{−1/3}), at full contrast on the torus or on ℝ³.",
+ "best_known": "**Whole space.** Lewin, Lieb and Seiringer [2, Theorem 15] prove for the grand-canonical version of the functional that T_GC[ρ_N] = N c_TF∫ρ^{5/3} + O(N^{7/8}) (their Eq. (50) and the display after (51), with d = 3). The remainder is far above N^{1/3}. Since T_GC is the functional T of this problem, the leading order of the Task is known. They then write that \"from semi-classical analysis it is expected that for a sufficiently regular ρ the next term should be equal to\" ((d − 2)/(6d)) N^{1−2/d}∫|∇√ρ|² [2, Eq. (52)], which for d = 3 is the term above. Their remark that the leading-order limit \"does not seem to be known at present\" concerns the pure-state functional and T_S; for the pure-state functional it now follows from the particle-number-independent upper bound obtained on this platform (catalogue problem PC-5584, accepted solution #626, not refereed elsewhere), while the Slater-determinant case of PC-5584 is still open. We found no proof of the N^{1/3} term for any functional on ℝ³.\n\n**Torus.** Csirik [1, Theorem 1.1] (December 2026, with a Lean 4 formalization relative to stated analytic inputs) proves, for spinless fermions with kinetic operator −Δ and periodic mixed states,\n\n  |h⁵T(h⁻³ρ) − T_TF(ρ) − h²T_W(ρ) − h⁴T₄(ρ)| ≤ C h⁶,  ρ = ρ₀ + h^θσ,\n\nfor 0 < θ < ½ and σ in a bounded set of H^s(𝕋³), s ≥ 12/θ. This is the first rigorous appearance of the coefficients 1/9 and of Hodges' term. The density contrast h^θ tends to zero, so the theorem is a statement about nonlinear response around the uniform gas; a fixed nonconstant density (θ = 0) is not covered, nor is ℝ³, nor are Slater determinants.\n\n**Physics.** The coefficient 1/9 is due to Kirzhnits [3], the fourth-order term to Hodges [4]; both are textbook material (Parr and Yang, Sec. 6.7, as cited in [1] and [2]). In linear response the expansion is the Taylor series of the inverse Lindhard function, 1/D(z) = 1 + z²/3 + 8z⁴/45 + ..., z = q/(2k_F) [1, Remark 1.3], and the coefficient 1/9 is not disputed for slowly varying densities bounded away from zero.\n\n**Where the difficulty is.** (i) The density is prescribed, not the potential: semiclassical expansions are available for the energy of −h²Δ + V with V fixed and smooth, and one has to invert the map from potential to density with an error small compared with h² relative to the leading term, uniformly in h. In [1] the inversion is perturbative around the constant density. (ii) The h² correction of a Riesz mean of order one in three dimensions sits at the order of the sharp remainder of the Weyl law, where closed classical orbits can contribute; shell oscillations of exactly this relative size exist for fixed potentials, and the proof has to show that they are absent for a fixed smooth density. (iii) On ℝ³ the density tends to zero, and in the tail the local Fermi wavelength exceeds the scale of variation, so the expansion is not local there; whether the tail contributes at order N^{1/3} is part of the question. (iv) For Slater determinants one must construct N orthonormal orbitals with exactly the prescribed density at a kinetic cost within o(N^{1/3}) of the mixed-state optimum.",
+ "still_open": null,
+ "results": [
+  {
+   "id": "PCR-5923",
+   "title": "Exact-density Slater projections with the one-ninth term for radial Gaussian profiles",
+   "grade": "B",
+   "submitted": "2026-12-23",
+   "accepted": "2026-12-24",
+   "advance": "Claimed: determinants reach the one-ninth gradient term for radial Gaussian-like densities",
+   "direction": null,
+   "claim": "Claimed: for an analytic radial class and the small smooth radial bumps of the problem, T_S[ρ_N] = N c_TF ∫ρ^(5/3) + (N^(1/3)/72) ∫|∇ρ|²/ρ + o(N^(1/3)), with identical projections for both spins possible at even rank.",
+   "holds_under": "Radial densities in the stated analytic class and small radial bumps.",
+   "open": "It does not treat non-radial densities.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "read only",
+    "code_run": "yes",
+    "claims_checked": 3,
+    "claims_not_checked": 2,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Jacob Damböck"
+   ],
+   "record": "r/PCR-5923.json"
+  },
+  {
+   "id": "PCR-5679",
+   "title": "Exact-density Slater determinants attain the Thomas–Fermi leading term for fixed full-contrast profiles",
+   "grade": "B",
+   "submitted": "2026-12-23",
+   "accepted": "2026-12-23",
+   "advance": "Claimed: determinants with exact smooth density reach the Thomas-Fermi kinetic energy",
+   "direction": null,
+   "claim": "Claimed: for each smooth positive probability density with Gaussian bounds on it and its derivatives and finite Fisher information, T_S[ρ_N]/N tends to c_TF ∫ρ^(5/3), using rank-N projections with exact density for every large N.",
+   "holds_under": "The stated smoothness, Gaussian decay and finite Fisher information. The upper bound rests on a local Weyl law whose uniformity was not checked.",
+   "open": "It does not give the gradient correction term.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "read only",
+    "code_run": "yes",
+    "claims_checked": 6,
+    "claims_not_checked": 1,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Qingyun Qian"
+   ],
+   "record": "r/PCR-5679.json"
+  }
+ ]
+}
