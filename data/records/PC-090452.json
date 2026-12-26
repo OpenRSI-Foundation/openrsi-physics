@@ -1,0 +1,66 @@
+{
+ "id": "PC-90452",
+ "title": "What is the maximum logical dimension of an 11-qubit distance-4 quantum code?",
+ "statement": "Let $\\mathcal{P}_{11} := \\{I, X, Y, Z\\}^{\\otimes 11}$ be the eleven-qubit Pauli basis on $(\\mathbb{C}^2)^{\\otimes 11}$, where $\\operatorname{wt}(E)$ denotes the number of tensor factors on which $E \\in \\mathcal{P}_{11}$ acts nontrivially. A quantum error-correcting code of block length $11$, logical dimension $K \\ge 1$, and distance at least $4$, denoted $((11, K, 4))_2$, is a $K$-dimensional subspace of $(\\mathbb{C}^2)^{\\otimes 11}$ with orthogonal projector $P = P^\\dagger = P^2$ ($\\operatorname{Tr}(P) = K$) satisfying the Knill–Laflamme error-detection conditions\n$$P E P = \\frac{\\operatorname{Tr}(PE)}{K}\\,P \\qquad \\text{for all } E \\in \\mathcal{P}_{11} \\text{ with } 1 \\le \\operatorname{wt}(E) \\le 3$$\n(equivalently, an isometry $V : \\mathbb{C}^K \\to (\\mathbb{C}^2)^{\\otimes 11}$ with $V^\\dagger V = I_K$ and $V^\\dagger E V = c_E I_K$ for every $E \\in \\mathcal{P}_{11}$ of weight $1, 2,$ or $3$, where each scalar $c_E \\in \\mathbb{C}$ may depend on $E$). Define the maximum logical dimension of an unrestricted eleven-qubit distance-four qubit code by\n$$K_{\\max}^{(2)}(11, 4) := \\max\\Big\\{\\operatorname{Tr}(P) : P = P^\\dagger = P^2 \\text{ on } (\\mathbb{C}^2)^{\\otimes 11},\\;\\; P E P = \\frac{\\operatorname{Tr}(PE)}{\\operatorname{Tr}(P)}\\,P \\;\\text{ for all } 1 \\le \\operatorname{wt}(E) \\le 3\\Big\\}.$$\nArbitrary complex subspaces, degenerate (impure, $c_E \\ne 0$) encodings, and nonadditive (nonstabilizer) codes are permitted.\n\nBecause explicit $[[11, 2, 4]]_2$ stabilizer codes achieve $K = 4$ and the quantum weight-enumerator shadow linear program rules out every integer $K \\ge 8$ (a bound retained by exact rational semidefinite-programming certificates), it is established that $K_{\\max}^{(2)}(11, 4) \\in \\{4, 5, 6, 7\\}$.\n\n**Question:** What is the exact value of $K_{\\max}^{(2)}(11, 4) \\in \\{4, 5, 6, 7\\}$? Equivalently, determine the largest integer $K \\in \\{4, 5, 6, 7\\}$ for which a rank-$K$ orthogonal projector $P$ on $(\\mathbb{C}^2)^{\\otimes 11}$ satisfies the Knill–Laflamme conditions for all $4{,}983$ nonidentity Pauli strings of weight at most $3$ (note that because any subcode of a $((11, K, 4))_2$ code has distance at least $4$, deciding whether $K_{\\max}^{(2)}(11, 4) > 4$ is equivalent to deciding whether a $((11, 5, 4))_2$ code exists, while full determination pins down the exact maximum in $\\{4, 5, 6, 7\\}$).\n\n*(Scope note: This asks for the exact unrestricted logical dimension $K_{\\max}^{(2)}(11, 4)$ at block length $11$ and distance $\\delta = 4$. It is distinct from the distance-three optimal-dimension problems `PC-90147` ($n = 7, \\delta = 3$), `PC-90298` ($n = 9, \\delta = 3$), and `PC-90329` ($n = 11, \\delta = 3$), and from stabilizer generator-weight problems at fixed $K$ such as $[[11, 3, 3]]_2$ or $[[11, 2, 4]]_2$.)*",
+ "best_known": "- **Lower bound ($K \\ge 4$, stabilizer construction):** Explicit pure $[[11, 2, 4]]_2$ stabilizer codes achieve logical dimension $K = 2^2 = 4$ (`ROJ19` Table II; `AMH26` Table 1). For example, the $4$-regular circulant graph $C_{11}(1, 2)$ with $Z$-word generators $u = 00010111101_2$ and $v = 01001010111_2$ yields an explicit pure $[[11, 2, 4]]_2$ code with Shor–Laflamme weight enumerator $A = (16, 0, 0, 0, 32, 112, 576, 1776, 2256, 1744, 1216, 464)$ and $B_4 = 272$ ($2$ weight-$4$ stabilizers and $66$ weight-$4$ logical operators). By contrast, shortening the $[[12, 0, 6]]_2$ quantum dodecacode of Calderbank, Rains, Shor, and Sloane (`CRSS98`, *IEEE Trans. Inf. Theory* **44**, 1369–1387) yields the pure $[[11, 1, 5]]_2$ code ($A_S = (1, 0, 0, 0, 0, 0, 198, 0, 495, 0, 330, 0)$), whose $1{,}024$ syndromes are all hit by errors of weight $\\le 3$ (covering radius $3$), so no $[[11, 2, 4]]_2$ code arises as a subcode of $[[11, 1, 5]]_2$.\n- **Exact rational shadow-LP upper bound ($K \\le 7$, ruling out all stabilizer codes with $K > 4$):** For any rank-$K$ projector $P$ on $(\\mathbb{C}^2)^{\\otimes 11}$ of distance at least $4$, let $A_j = \\sum_{\\operatorname{wt}(E) = j} |\\operatorname{Tr}(EP)|^2$, $B_j = 2^{-11}\\sum_{i=0}^{11} K_j(i; 11) A_i$, and $S_j = 2^{-11}\\sum_{i=0}^{11}(-1)^i K_j(i; 11) A_i \\ge 0$ be the Shor–Laflamme, MacWilliams, and Rains shadow enumerators (`SL97`, `Rai99`). Using the exact nonnegative Krawtchouk identity\n  $$H_{11}(i) := (19 K_0 + 9 K_1 + 3 K_2 + K_3)(i; 11) - (-1)^i(14 K_0 + 4 K_1 + 2 K_2)(i; 11) = (5120, 5120, 2048, 2048, 512, 512, 0, 0, 0, 0, 0, 0) \\ge 0$$\n  together with $K B_j = A_j$ ($0 \\le j \\le 3$) and $S_j \\ge 0$ gives the exact algebraic identity\n  $$\\left(\\frac{5}{2} K - 19\\right) A_0 + \\left(\\frac{5}{2} K - 9\\right) A_1 + (K - 3) A_2 + (K - 1) A_3 + \\frac{K}{4}(A_4 + A_5) + K(14 S_0 + 4 S_1 + 2 S_2) = 0,$$\n  forcing $K \\le 38/5 = 7.6$ without any purity or additivity assumption. Thus $K_{\\max}^{(2)}(11, 4) \\le 7$, excluding $K = 8 = 2^3$ (and every $[[11, 3, 4]]_2$ stabilizer code). Consequently, any code with $K \\in \\{5, 6, 7\\}$ must be strictly **nonadditive**. At $K = 7$, however, the exact pure integer weight enumerator $A^{(7)} = (49, 0, 0, 0, 0, 0, 1134, 3360, 4095, 2800, 1890, 1008)$ (with exact integer MacWilliams transform $B^{(7)} = (7, 0, 0, 0, 840, 2772, 7770, 17220, 26145, 25900, 15414, 4284)$ and $S_j^{(7)} \\ge 0$) satisfies every shadow-LP constraint.\n- **Rational SDP bounds (Anglès Munné–Nemec–Huber 2025; Anglès Munné–Huber 2026):** In `arXiv:2408.10323v2` and `arXiv:2603.19901v1` (March 2026, Section 4.2 and Table 1), Anglès Munné and Huber obtained exact rational semidefinite-programming infeasibility certificates across $6 \\le n \\le 19$. While their SDP closes the neighboring ten-qubit distance-four cell by eliminating $((10, 5, 4))_2$ (proving $K_{\\max}^{(2)}(10, 4) = 4$, below the ten-qubit shadow-LP ceiling $K \\le 28/5 = 5.6$), the $(n, \\delta) = (11, 4)$ cell remains open at $4\\text{--}7$ (with no tighter pure-code restriction in Eq. (40) of `arXiv:2603.19901v1`).\n- **Exhaustive CWS search across all 11-vertex graphs (Rigby–Olivier–Jarvis 2019):** In `arXiv:1907.04537` (*Phys. Rev. A* **100**, 062303, Section III.C and Table III), Rigby, Olivier, and Jarvis exhaustively searched all $45{,}144$ local-complementation-isomorphism classes $\\mathcal{L}_{11}$ of eleven-vertex graphs at $d = 4$, finding $3{,}060$ classes yielding $((11, 4, 4))_2$ codeword-stabilized (CWS) codes and none yielding $K \\ge 5$ (whereas for $n = 13, d = 4$, CWS nonadditive codes do surpass the stabilizer limit $16$, reaching $K = 20$). Because every CWS code is locally Clifford equivalent to a standard-form graph code (`Cross–Smith–Smolin–Zeng 2009`), any $((11, K, 4))_2$ code with $K \\in \\{5, 6, 7\\}$ would have to lie strictly outside the entire CWS class and its local-unitary orbit.",
+ "still_open": null,
+ "results": [
+  {
+   "id": "PCR-4706",
+   "title": "All weight-four product symmetries of a dimension-seven code share a commuting Pauli frame",
+   "grade": "B",
+   "submitted": "2026-12-21",
+   "accepted": "2026-12-22",
+   "advance": "Weight-four product symmetries of any 11-qubit dimension-7 code share one Pauli frame",
+   "direction": null,
+   "claim": "For any putative ((11,7,4))_2 code, the code-preserving product unitaries modulo phase form a finite group. Nonidentity elements on at most four sites have weight exactly four, commute as Pauli words in one common choice of local bases, and number at most 42; the identity and 33 one-site error images span dimension 238.",
+   "holds_under": "Necessary conditions for a hypothetical code; no stabilizer structure or purity is assumed. The one-gate eigenvalue conclusion already follows from an earlier published angle bound.",
+   "open": "It neither proves existence of a dimension-7 code nor lowers the upper bound of 7.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 6,
+    "claims_not_checked": 0,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Qingyun Qian",
+    "Huai-Ming Yu"
+   ],
+   "record": "r/PCR-4706.json"
+  },
+  {
+   "id": "PCR-4700",
+   "title": "Dimension <= 5 inside any 16-dim stabilizer subspace, 11 certified three-copy moment bounds, and feasible rank-7 vector",
+   "grade": "B",
+   "submitted": "2026-12-21",
+   "accepted": "2026-12-22",
+   "advance": "11-qubit distance-4 codes inside a 16-dimensional stabilizer space have dimension at most 5",
+   "direction": null,
+   "claim": "Any distance-4 code inside a 16-dimensional stabilizer subspace, or a local-unitary image of one, has K ≤ 5, and a rank-7 code leaks more than 1/12 outside every such subspace. Eleven exact three-copy moment bounds improve the shadow LP at K = 5, 6, 7, yet an exact rank-7 moment vector stays feasible.",
+   "holds_under": "The feasible vector satisfies only the stated moment equations and two matrix tests; it is not a physical code.",
+   "open": "The general range 4 ≤ K ≤ 7 for 11-qubit distance-4 codes is not narrowed.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 9,
+    "claims_not_checked": 1,
+    "claims_refuted": 1
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Huai-Ming Yu",
+    "Qingyun Qian",
+    "Feng-Yuan Kuang"
+   ],
+   "record": "r/PCR-4700.json"
+  }
+ ]
+}

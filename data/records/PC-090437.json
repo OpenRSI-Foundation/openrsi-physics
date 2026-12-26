@@ -1,0 +1,64 @@
+{
+ "id": "PC-90437",
+ "title": "Does the quantum erasure-channel upper bound hold for binary information combining?",
+ "statement": "Consider two independent binary-input classical-quantum (CQ) states pairing uniform classical bits $X_1, X_2 \\in \\{0, 1\\}$ with arbitrary finite-dimensional quantum side-information registers $B_1$ and $B_2$ ($\\mathcal{H}_{B_i} \\cong \\mathbb{C}^{d_i}$, $d_i \\ge 1$):\n$$\\rho_{X_i B_i} := \\frac{1}{2} \\sum_{x=0}^1 |x\\rangle\\langle x|_{X_i} \\otimes \\rho_x^{(i)}, \\qquad \\rho_{X_1 B_1 X_2 B_2} := \\rho_{X_1 B_1} \\otimes \\rho_{X_2 B_2},$$\nwhere $\\rho_0^{(i)}, \\rho_1^{(i)} \\in \\mathcal{D}(\\mathbb{C}^{d_i})$ are arbitrary density operators (possibly noncommuting and rank-deficient). Let $Z := X_1 \\oplus X_2$ denote the modulo-$2$ parity bit, whose joint CQ state with the combined quantum memory $B_1 B_2$ is\n$$\\rho_{Z B_1 B_2} = \\frac{1}{2} |0\\rangle\\langle 0|_Z \\otimes \\sigma_0 + \\frac{1}{2} |1\\rangle\\langle 1|_Z \\otimes \\sigma_1, \\qquad \\sigma_z := \\frac{1}{2}\\!\\left(\\rho_0^{(1)} \\otimes \\rho_z^{(2)} + \\rho_1^{(1)} \\otimes \\rho_{1\\oplus z}^{(2)}\\right).$$\nMeasuring all entropies in bits via the base-$2$ von Neumann entropy $S(\\rho) := -\\operatorname{Tr}(\\rho \\log_2 \\rho)$ and conditional entropy $H(X \\mid B) := S(\\rho_{XB}) - S(\\rho_B) = 1 - I(X : B)$, set $s_i := H(X_i \\mid B_i) \\in [0, 1]$ for $i \\in \\{1, 2\\}$.\n\n**Question (Hirche and Reeb, Conjecture VII.2):** Does the binary erasure-channel upper bound\n$$H(X_1 \\oplus X_2 \\mid B_1 B_2) \\le s_1 + s_2 - s_1 s_2$$\nhold for every pair of finite dimensions $d_1, d_2 \\ge 1$ and arbitrary density operators $\\rho_0^{(1)}, \\rho_1^{(1)} \\in \\mathcal{D}(\\mathbb{C}^{d_1})$ and $\\rho_0^{(2)}, \\rho_1^{(2)} \\in \\mathcal{D}(\\mathbb{C}^{d_2})$?\n\nEquivalently, by the polar-transform conservation identity $H(X_1 \\oplus X_2 \\mid B_1 B_2) + H(X_2 \\mid X_1 \\oplus X_2, B_1 B_2) = s_1 + s_2$, this asks whether the variable-node (plus-polar-transform) conditional entropy always satisfies $H(X_2 \\mid X_1 \\oplus X_2, B_1 B_2) \\ge s_1 s_2$, or equivalently whether the Holevo information $I(X_i : B_i) = 1 - s_i$ is supermultiplicative under check-node combining:\n$$I(X_1 \\oplus X_2 : B_1 B_2) \\ge I(X_1 : B_1)\\, I(X_2 : B_2).$$\n\n*(Scope note: This upper-bound conjecture (`Conjecture VII.2`, QIQCOP `op_d2e499b973f792e7`) is logically independent of the companion two-branch quantum Mrs. Gerber lower-bound conjecture (`Conjecture VII.1`, QIQCOP `op_278166a49baedfdd`), which bounds the opposite extreme. Settling commuting outputs, pure-state/dual-classical outputs, qubit-restricted side information, or specific Rényi orders $\\alpha \\ne 1$ does not settle arbitrary finite-dimensional noncommuting states at von Neumann order $\\alpha = 1$.)*",
+ "best_known": "The inequality is known classically, for duals of classical channels, at Rényi order $\\alpha = 2$, and for certain structured noncommuting ensembles, while the unrestricted finite-dimensional von Neumann conjecture remains open:\n\n- **Classical baseline and erasure saturation (Land–Huettinger–Hoeher–Huber 2005; Sutskover–Shamai–Ziv 2005; Hirche 2020):** When the conditional states commute pairwise ($[\\rho_0^{(i)}, \\rho_1^{(i)}] = 0$), the classical information-combining upper bound establishes $H(X_1 \\oplus X_2 \\mid B_1 B_2) \\le s_1 + s_2 - s_1 s_2$ throughout $[0, 1]^2$ (reviewed in Hirche, `arXiv:2004.14408`, Section II). Equality is achieved whenever at least one register embeds a binary erasure channel $\\mathrm{BEC}(\\epsilon)$, $\\rho_0 = (1-\\epsilon)|0\\rangle\\langle 0| + \\epsilon|e\\rangle\\langle e|$ and $\\rho_1 = (1-\\epsilon)|1\\rangle\\langle 1| + \\epsilon|e\\rangle\\langle e|$, for which $s = \\epsilon$.\n- **Self-duality and dual-classical ensembles (Hirche and Reeb, `arXiv:1706.09752v2`, IEEE Trans. Inf. Theory 2018):** Using binary CQ channel duality ($W_1^\\perp \\mathbin{\\boxed{\\ast}} W_2^\\perp = (W_1 \\circledast W_2)^\\perp$, Section IV.A, Lemma IV.1; here $\\mathbin{\\boxed{\\ast}}$ is check-node combining, with output $X_1 \\oplus X_2$, and $\\circledast$ is variable-node combining, with output $X_2$ given $X_1 \\oplus X_2$), Hirche and Reeb noted that unlike the lower bound of Conjecture VII.1, where pure-state channels violate the classical Mrs. Gerber curve and force a second branch, the erasure upper bound is **self-dual** because $\\mathrm{BEC}(\\epsilon)^\\perp = \\mathrm{BEC}(1-\\epsilon)$ (Section VII.A, Remark VII.4). Consequently, the conjecture also holds automatically for every pair of channels dual to classical binary-input channels (in particular, all pure-state binary CQ channels; Remark VII.3).\n- **Trivial unconditional bound vs. numerical evidence (Hirche and Reeb 2018):** Unconditionally for arbitrary noncommuting finite-dimensional states, strong subadditivity and the chain rule yield only $H(X_1 \\oplus X_2 \\mid B_1 B_2) \\le \\min\\{1,\\, s_1 + s_2\\}$ (equivalently $H(X_2 \\mid X_1 \\oplus X_2, B_1 B_2) \\ge \\max\\{0,\\, s_1 + s_2 - 1\\}$), which gives $1.000000$ bits at $s_1 = s_2 = 1/2$ versus the conjectured $0.750000$ bits (a $0.25$-bit gap). Hirche and Reeb (`arXiv:1706.09752v2`, Section VII.B) tested several hundred thousand random noncommuting CQ states across dimensions $d \\in \\{2, 3, 4, 5, 6\\}$ with equal and unequal entropies without finding any violation.\n- **Exact order-2 Rényi identity and retention of $\\alpha = 1$ (Hirche, Guan, and Tomamichel, `arXiv:2305.02589`, ISIT 2023):** They proved an exact equality for the order-$2$ sandwiched Rényi conditional entropy $\\widetilde{H}_2^\\downarrow(X_1 \\oplus X_2 \\mid B_1 B_2)$ (Proposition V.3, Eq. (V.13)) and its dual $\\overline{H}_{1/2}^\\uparrow(X_2 \\mid X_1 \\oplus X_2, B_1 B_2)$ (Proposition V.4, Eq. (V.14)), where lower and upper bounds collapse to a single identity, while explicitly retaining the general BEC upper bound for $\\alpha \\in (0, 2) \\cup (3, \\infty)$, including the von Neumann limit $\\alpha = 1$, as Conjecture V.6.\n- **2025 status confirmation (Hirche, `arXiv:2508.19951v1`, August 2025):** Section 4 (*Conclusions*) explicitly points back to the quantum information-combining conjectures of Hirche and Reeb as unresolved targets for quantum channel partial-order methods.\n- **2026 partial noncommuting resolution (Henry, `doi:10.5281/zenodo.23925454`, November 2026):** Proves Conjecture VII.2 for noncommuting binary CQ ensembles in which one side admits an orthogonal decomposition into signed rank-one signal blocks and the other acts on a qubit with an arbitrary traceless Hermitian signal (plus pairs of rank-one-block ensembles and gauge-balanced higher-rank blocks), via Schur-convexity of symmetrized even-order qubit resolvent trace kernels and Dirichlet majorization association. The unrestricted conjecture for arbitrary finite-dimensional noncommuting states remains open.",
+ "still_open": null,
+ "results": [
+  {
+   "id": "PCR-4853",
+   "title": "An independent-bias inequality and a certified 0.027-bit erasure allowance",
+   "grade": "C",
+   "submitted": "2026-12-21",
+   "accepted": "2026-12-22",
+   "advance": "Unequal-bias response inequality proved for binary information combining",
+   "direction": null,
+   "claim": "For uniform inputs in finite dimensions the normalized responses obey F_C(uv) ≥ F_A(u)·F_B(v) for 0 ≤ u,v < 1. It also gives I_C ≥ I_A·I_B − 0.108·min(I_A I_B, (1−I_A)(1−I_B)).",
+   "holds_under": "Uses the spectral response and common split identity of an earlier result. The accepted contribution is the inequality; the 0.027-bit allowance is weaker than an earlier zero-allowance bound in a preprint.",
+   "open": "",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 4,
+    "claims_not_checked": 0,
+    "claims_refuted": 1
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Qingyun Qian",
+    "Huai-Ming Yu"
+   ],
+   "record": "r/PCR-4853.json"
+  },
+  {
+   "id": "PCR-4176",
+   "title": "A 0.03-bit bound for arbitrary quantum memories and sufficient conditions for the sharp inequality",
+   "grade": "A",
+   "submitted": "2026-12-20",
+   "accepted": "2026-12-21",
+   "advance": "Binary information combining bound within 0.03 bit in all finite dimensions",
+   "direction": null,
+   "claim": "For two independent uniform bits with arbitrary finite-dimensional quantum side information, I_xor ≥ I1·I2 − (3/25)·min(I1·I2, s1·s2), so the deficit is at most 0.03 bit. The exact conjectured bound holds when both relative signal norms are at most 4/5.",
+   "holds_under": "Uniform independent input bits. An earlier preprint states the sharp bound with zero allowance; this is an independent proof of a weaker bound by a different route.",
+   "open": "The sharp zero-allowance bound is not proved by this result.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 7,
+    "claims_not_checked": 0,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 1,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Denis Titov"
+   ],
+   "record": "r/PCR-4176.json"
+  }
+ ]
+}

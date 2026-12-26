@@ -1,0 +1,64 @@
+{
+ "id": "PC-90475",
+ "title": "Does a depth-7 one-ancilla syndrome schedule for the [[90, 8, 10]] bivariate bicycle code attain full circuit distance 10?",
+ "statement": "Consider the $[[90, 8, 10]]_2$ bivariate bicycle (BB) CSS quantum LDPC code introduced by Bravyi, Cross, Gambetta, Maslov, Rall, and Yoder (*Nature* **627**, 778–782, 2024; `arXiv:2308.07915`, Table 3). Over the abelian group $\\mathbb{Z}_{15} \\times \\mathbb{Z}_3$ ($l = 15$, $m = 3$, $N = lm = 45$), let $x, y$ be the cyclic shift generators ($x^{15} = y^3 = 1$) and define the weight-$3$ group-algebra polynomials\n$$A = x^9 + y + y^2, \\qquad B = 1 + x^2 + x^7 \\in \\mathbb{F}_2[\\mathbb{Z}_{15} \\times \\mathbb{Z}_3].$$\nIndexing the $2N = 90$ data qubits into a left block $L$ ($0 \\dots 44$) and right block $R$ ($45 \\dots 89$) via $\\operatorname{cell}(i, j) = (i \\bmod 15)\\cdot 3 + (j \\bmod 3)$, the $45$ $X$-type checks and $45$ $Z$-type checks have parity-check matrices $H_X = [A \\mid B]$ and $H_Z = [B^T \\mid A^T]$ (all checks of weight $6$, each data qubit in $3$ $X$-checks and $3$ $Z$-checks, $H_X H_Z^T = 0 \\pmod 2$, $\\operatorname{rank}_{\\mathbb{F}_2}(H_X) = \\operatorname{rank}_{\\mathbb{F}_2}(H_Z) = 41$, encoding $k = 8$ logical qubits at exact code distance $d_X = d_Z = 10$).\n\nA **valid depth-7 one-ancilla syndrome-extraction schedule** assigns one ancilla qubit to each of the $45$ $X$-checks and $45$ $Z$-checks (no flag qubits) and assigns to each of the $6$ CNOT gates of every $X$-check $c$ (ancilla controls data, terms $a_0, a_1, a_2$ on $L$ and $b_0, b_1, b_2$ on $R$) and every $Z$-check $c$ (data controls ancilla, terms $-b_0, -b_1, -b_2$ on $L$ and $-a_0, -a_1, -a_2$ on $R$) an integer layer $s \\in \\{0, 1, \\dots, 6\\}$ subject to:\n1. *(Ancilla disjointness)* The $6$ CNOTs of each check occupy $6$ distinct layers in $\\{0, \\dots, 6\\}$.\n2. *(Data disjointness)* The $6$ CNOTs incident to each data qubit ($3$ from $X$-checks, $3$ from $Z$-checks) occupy $6$ distinct layers in $\\{0, \\dots, 6\\}$.\n3. *(Quantum parity / commutation consistency; Rocha et al., `arXiv:2609.40319`)* For every pair $(c_X, c_Z)$ of overlapping $X$- and $Z$-checks, the number of shared data qubits on which $c_X$'s CNOT precedes $c_Z$'s CNOT is even (ensuring deterministic stabilizer measurement with zero crosstalk).\n\nCrucially, schedules may be **nonuniform**: different checks may use different layer orderings. Under the standard circuit-level depolarizing noise model of Bravyi et al. (2024) and Cheng, Guo, and Pan (`arXiv:2611.08247`, Supplementary Section 8.1), six noisy syndrome cycles in both the $Z$- and $X$-memory bases, with single-qubit flip faults after reset and before measurement, $15$-Pauli two-qubit depolarizing faults after each CNOT, and single-qubit depolarizing faults on every idle wire during CNOT, reset, and measurement steps (each elementary fault mechanism carrying weight $1$), let $d_{\\mathrm{circ}} = \\min(d_Z, d_X) \\le 10$ denote the exact circuit-level fault distance (the minimum number of faults that trigger no detector while flipping a logical observable).\n\n**Question:** Does there exist a valid (necessarily nonuniform) depth-7 one-ancilla-per-check syndrome-extraction schedule for the $[[90, 8, 10]]_2$ bivariate bicycle code whose exact circuit-level fault distance attains the full code distance $d_{\\mathrm{circ}} = 10$, or does every valid depth-7 schedule satisfy $d_{\\mathrm{circ}} \\le 9$?\n\n*(Scope note: This asks for the exact maximum circuit-level fault distance over all depth-7 one-ancilla syndrome schedules of the $[[90, 8, 10]]_2$ BB code. It is distinct from static code-distance problems for larger bicycle codes such as `PC-90077`, `PC-90078`, `PC-90091`, and `PC-90114`.)*",
+ "best_known": "- **Depth-6 impossibility and depth-7 minimality (Rocha, Mostad, Lin, and Rosnes, September 2026):** In `arXiv:2609.40319v2`, Rocha et al. formulated CSS syndrome compilation as a proper ordered edge-coloring problem with even-crossing parity constraints and showed that the $6$-layer degree lower bound is unattainable for the weight-$6$ IBM bivariate bicycle codes (in particular, our calibration script verifies zero valid uniform depth-6 schedules). Thus depth $7$ is the minimum two-qubit gate depth with one ancilla per check.\n- **IBM standard schedule ($d_{\\mathrm{circ}} = 8 < 10$; Bravyi et al., 2024):** In `arXiv:2308.07915` (*Nature* **627**, 778–782), Bravyi et al. constructed the uniform depth-7 schedule $p_X = (5, 1, 6, 3, 2, 4)$, $p_Z = (2, 3, 4, 0, 5, 1)$, reporting circuit-level distance upper bound $\\le 8$ due to hook-error propagation; Cheng, Guo, and Pan (`arXiv:2611.08247`) certified this exact value as $d_{\\mathrm{circ}} = 8$.\n- **Exhaustive certification of all $8{,}496$ valid uniform depth-7 schedules ($d_{\\mathrm{circ}} \\le 9$; Cheng, Guo, and Pan, November 2026):** In `arXiv:2611.08247v1` (Section \"Design studies\" and Supplementary Table 9), Cheng, Guo, and Pan enumerated all $8{,}496$ valid uniform depth-7 one-ancilla schedules (where every $X$-check shares one permutation $p_X$ and every $Z$-check shares one permutation $p_Z$) across four IBM BB codes and certified the exact circuit distance of every single schedule:\n  - For $[[72, 12, 6]]_2$, $7{,}416$ uniform schedules (including IBM's standard schedule) attain the full code distance $6$.\n  - For $[[108, 8, 10]]_2$, $1{,}424$ uniform schedules attain the full code distance $10$ (improving over IBM's $8$).\n  - For $[[90, 8, 10]]_2$, **zero** of the $8{,}496$ valid uniform depth-7 schedules reach $10$: exactly $32$ have $d_{\\mathrm{circ}} = 6$, $416$ have $7$, $7{,}888$ have $8$, and $160$ achieve $d_{\\mathrm{circ}} = 9$ (e.g., $p_X = (1, 3, 5, 6, 0, 2)$, $p_Z = (0, 6, 4, 3, 5, 1)$, which has $16{,}605$ minimum-weight fault sets across both bases: $7{,}470$ in $Z$ and $9{,}135$ in $X$).\n- **Best known nonuniform search ($d_{\\mathrm{circ}} = 9$; QArena live record, December 2026):** On the live QArena `bbdcirc` benchmark (`https://qarena.ai/b/bbdcirc`, accessed December 19, 2026), neither a $50$-minute simulated-annealing search over $33{,}633$ nonuniform schedules nor community submissions have reached $d_{\\mathrm{circ}} = 10$; the current best nonuniform schedule (`anot`, submission `#9`, December 1, 2026) remains at $d_{\\mathrm{circ}} = 9$ while slightly reducing the minimum-weight fault-set multiplicity from $16{,}605$ to $16{,}586$.\n- **Trivial upper bound ($d_{\\mathrm{circ}} \\le 10$):** Applying any minimum-weight logical operator of the static $[[90, 8, 10]]_2$ code (e.g., the explicit weight-$10$ $X$-logical on data qubits $\\{4, 8, 12, 18, 28, 33, 34, 58, 71, 72\\}$ verified in `verify.py`) as single-qubit data faults in one layer triggers no detector, so no schedule can exceed $d_{\\mathrm{circ}} = 10$.",
+ "still_open": null,
+ "results": [
+  {
+   "id": "PCR-5997",
+   "title": "Exact order-720 symmetry obstruction, complete 4^8 repair basis, and zero-symmetry mixing bounds for BB90 at depth 7",
+   "grade": "B",
+   "submitted": "2026-12-23",
+   "accepted": "2026-12-24",
+   "advance": "Repair rules for BB90 depth-7 schedules completed and symmetry obstruction extended",
+   "direction": null,
+   "claim": "For depth-7 one-ancilla BB90 schedules, the exact minimal repair basis over 4^8 timing patterns has 266, 1,626 and 7,884 clauses of length 2, 3 and 4 per check direction. The authors further state that any such schedule invariant under a nonidentity element of an order-720 space-time automorphism group cannot reach circuit distance 10.",
+   "holds_under": "The obstruction rests on CNF encodings being necessary conditions for circuit distance 10, which was not re-derived.",
+   "open": "Schedules without any of these symmetries are not decided.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "partly checked",
+    "code_run": "in part",
+    "claims_checked": 4,
+    "claims_not_checked": 2,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Qingyun Qian"
+   ],
+   "record": "r/PCR-5997.json"
+  },
+  {
+   "id": "PCR-4294",
+   "title": "A distance-ten BB90 schedule must break all translations of its data orders",
+   "grade": "B",
+   "submitted": "2026-12-20",
+   "accepted": "2026-12-21",
+   "advance": "Translation-periodic data orders in BB90 depth-7 schedules capped at circuit distance 9",
+   "direction": null,
+   "claim": "For depth-seven one-ancilla schedules of the [[90,8,10]] bivariate bicycle code, if a nonidentity translation preserves the time order of the six incident checks on every data wire, the six-cycle circuit distance is at most 9. A distance-10 schedule would also need every wire active in the middle layer and the two extreme gates of each check on the same data block.",
+   "holds_under": "Six-cycle circuit model. Upper bound only, not the exact distance of every schedule. The UNSAT step is computer-assisted.",
+   "open": "Schedules whose data orders have no translation period are not decided.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 7,
+    "claims_not_checked": 0,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Qingyun Qian",
+    "Huai-Ming Yu"
+   ],
+   "record": "r/PCR-4294.json"
+  }
+ ]
+}

@@ -1,0 +1,64 @@
+{
+ "id": "PC-90411",
+ "title": "Is the Clifford-hierarchy level of bounded-degree permutations computable in P?",
+ "statement": "For $n \\ge 1$, let $\\mathcal{P}_n := \\{ \\omega P_1 \\otimes \\cdots \\otimes P_n : \\omega \\in \\{\\pm 1, \\pm i\\},\\, P_j \\in \\{I, X, Y, Z\\} \\}$ denote the $n$-qubit Pauli group. The $n$-qubit **Clifford hierarchy** is defined inductively by\n$$\\mathcal{C}_1(n) := \\mathcal{P}_n, \\qquad \\mathcal{C}_{k+1}(n) := \\bigl\\{ U \\in U(2^n) : U P U^\\dagger \\in \\mathcal{C}_k(n) \\ \\text{for every } P \\in \\mathcal{P}_n \\bigr\\} \\quad (k \\ge 1).$$\nSet $\\mathcal{C}_\\infty(n) := \\bigcup_{k \\ge 1} \\mathcal{C}_k(n)$, and for $U \\in \\mathcal{C}_\\infty(n)$ define its exact hierarchy level $\\ell_n(U) := \\min\\{ k \\ge 1 : U \\in \\mathcal{C}_k(n) \\}$.\n\nEvery bijection $\\pi : \\mathbb{F}_2^n \\to \\mathbb{F}_2^n$ defines an $n$-qubit permutation unitary $U_\\pi |x\\rangle := |\\pi(x)\\rangle$ acting on $(\\mathbb{C}^2)^{\\otimes n}$ without ancilla qubits. Each coordinate function $\\pi_i : \\mathbb{F}_2^n \\to \\mathbb{F}_2$ ($i \\in \\{1, \\dots, n\\}$) has a unique **algebraic normal form (ANF)**, a multilinear polynomial over $\\mathbb{F}_2$ in the input bits $x_1, \\dots, x_n$. Fix an integer degree bound $d \\ge 2$. An input instance of width $n$ provides the ANFs of all $n$ coordinates of $\\pi$ and all $n$ coordinates of $\\pi^{-1}$, each of total degree at most $d$, so the input specifies at most\n$$2n \\sum_{j=0}^d \\binom{n}{j} = O(n^{d+1})$$\nmonomials.\n\n**Question:** For each fixed integer $d \\ge 2$, and in particular for quadratic permutations ($d = 2$), does there exist a deterministic classical algorithm running in time $\\operatorname{poly}(n)$ (uniformly in the output level) that, given degree-at-most-$d$ ANFs of both $\\pi$ and $\\pi^{-1}$, outputs $\\ell_n(U_\\pi)$ whenever $U_\\pi \\in \\mathcal{C}_\\infty(n)$ and reports $U_\\pi \\notin \\mathcal{C}_\\infty(n)$ otherwise?\n\n*(Scope note: Both $\\pi$ and $\\pi^{-1}$ are supplied in bounded-degree ANF, no ancillas are permitted in defining $U_\\pi$ or $\\mathcal{C}_k(n)$, and the algorithm's polynomial running time must hold uniformly across arbitrary growing levels $\\ell_n(U_\\pi)$ as well as for non-members $U_\\pi \\notin \\mathcal{C}_\\infty(n)$. A polynomial-time membership test only for fixed constant levels $k$, or an NP-hardness reduction for general reversible circuits of unbounded ANF degree, does not resolve this question.)*",
+ "best_known": "- **Polynomial-time decision for levels $k \\le 3$ (deduced from He–Robitaille–Tan 2025 / TQC 2026):** In `arXiv:2510.04993v1` / *LIPIcs* **389** (TQC 2026), 2:1–2:17 (`HRT26`), He, Robitaille, and Tan prove that a sign gate $D_f := \\sum_x (-1)^{f(x)} |x\\rangle\\langle x|$ lies in $\\mathcal{C}_k(n)$ if and only if $\\deg(f) \\le k$ (`Lemma 2.11`) and that a permutation gate $U_\\pi$ lies in $\\mathcal{C}_2(n)$ if and only if $\\pi$ is affine over $\\mathbb{F}_2$ (`Proposition 2.15`; and in $\\mathcal{C}_1(n)$ iff $\\pi$ is a pure translation). Conjugating Pauli generators gives\n  $$U_\\pi Z_i U_\\pi^\\dagger = D_{(\\pi^{-1})_i}, \\qquad U_\\pi X_i U_\\pi^\\dagger = U_{\\tau_i}, \\qquad \\tau_i(y) := \\pi\\bigl(\\pi^{-1}(y) + e_i\\bigr).$$\n  Because $\\mathcal{C}_2(n)$ is a group, checking these $2n$ single-qubit Pauli conjugates is both necessary and sufficient for $\\mathcal{C}_3(n)$ (as used in `HRT26` Proposition 4.3): $U_\\pi \\in \\mathcal{C}_3(n)$ if and only if $\\deg(\\pi^{-1})_i \\le 2$ and $\\tau_i$ is affine for every $i \\in \\{1, \\dots, n\\}$. For fixed $d$, composing and expanding $\\tau_i$ takes $\\operatorname{poly}(n)$ time, deciding $\\ell_n(U_\\pi) \\in \\{1, 2, 3\\}$ versus $> 3$. For $k \\ge 4$, $\\mathcal{C}_{k-1}(n)$ is no longer closed under products or inverses, so this reduction breaks down. Furthermore, `HRT26` (`Section 5.3`, `Proposition 5.8`) constructs a $7$-qubit staircase permutation $U_3 \\in \\mathcal{C}_3(7)$ with $\\deg(\\pi^{-1}) = 2$ and $\\deg(\\pi) = 3$ whose inverse satisfies $U_3^{-1} \\notin \\mathcal{C}_3(7)$, underscoring the asymmetry between $\\pi$ and $\\pi^{-1}$.\n- **Bounded degree ($d = 2$) does not bound the hierarchy level (Xu–Wang 2026):** While `HRT26` (`Lemma 2.13`) establishes the necessary degree bound $U_\\pi \\in \\mathcal{C}_{k+1}(n) \\implies \\deg(\\pi^{-1})_i \\le k$ for all $i$, Xu and Wang (`arXiv:2602.22201v1`, `XW26`) prove that no converse upper bound exists. By `Proposition 8`, every controlled Clifford permutation $CU$ (and its inverse $CU^\\dagger$) has coordinatewise ANF degree at most $2$. Taking the $(n - 1)$-qubit CNOT linear map $M$ given by a single unipotent Jordan block ($M_{ij} = 1$ for $j \\in \\{i, i+1\\}$), `Corollary 2` proves its Pauli periodicity (least $t \\ge 1$ with $U^{2^t} \\in \\mathcal{P}_{n-1}$ up to phase) is $\\lceil \\log_2(n - 1) \\rceil$, and `Theorem 3` establishes the exact level\n  $$\\ell_n(CU) = \\lceil \\log_2(n - 1) \\rceil + 2 \\qquad (n \\ge 3),$$\n  while both $\\pi$ and $\\pi^{-1}$ remain strictly quadratic ($d = 2$). Xu and Wang pose the algorithmic determination problem explicitly as `Open Problem 3` in Section 5.\n- **Quadratic ($d = 2$) permutations can lie outside $\\mathcal{C}_\\infty(n)$ (Anderson 2024; Anderson–Weippert 2024/2025):** On $n = 3$ qubits $(c, a, b)$, the two-Toffoli product $U_\\pi = \\mathrm{TOF}_{1,2,3}\\mathrm{TOF}_{1,3,2}$ has strictly quadratic ANFs\n  $$\\pi(c, a, b) = (c,\\; a + cb,\\; b + ca + cb), \\qquad \\pi^{-1}(c, a, b) = (c,\\; a + ca + cb,\\; b + ca),$$\n  realizing the controlled version of the order-$3$ linear map $V(a, b) = (a + b, a)$. Because $V^{2^t} \\in \\{V, V^2\\}$ is never a Pauli operator for any $t \\ge 1$, Corollary 2.4.1 (from Theorem 2.4) of Anderson and Weippert (`arXiv:2410.04711v3`) proves $U_\\pi \\notin \\mathcal{C}_\\infty(3)$ (also noted in Anderson, *Quantum* **8**, 1370, 2024, Eq. (E.2), and `HRT26` footnote 1). Thus an algorithm cannot assume membership in $\\mathcal{C}_\\infty(n)$ even for $d = 2$.\n- **Exponential general-purpose checks and small-$n$ classifications (Anderson 2024; Anderson–Connelly–Lovejoy-Johnson 2026):** In Appendix D of *Quantum* **8**, 1370 (2024) (`arXiv:2212.05398v2`), Anderson counts the recursive conjugation checks required to test $\\mathcal{C}_k(n)$: $4^{n(k-3)} \\cdot 2n$ queries in general and $2^{n(k-3)} \\cdot n$ queries for permutation gates (each involving $2^n \\times 2^n$ operators), which is already exponential at fixed $k \\ge 4$; his remark on NP-hardness applies only to general reversible circuits, not bounded-degree ANFs. Anderson, Connelly, and Lovejoy-Johnson (`arXiv:2507.14370v3`, accepted in *Quantum*, Oct 2026) classify all $n \\le 4$ permutations in $\\mathcal{C}_\\infty(n)$ up to affine equivalence ($2$ of $4$ classes at $n = 3$; $5$ of $302$ classes at $n = 4$, spanning levels $\\{1, 3, 4\\}$) and explicitly ask (`Open Problem 1`) for a simple membership test for permutations in $\\mathcal{C}_\\infty(n)$.",
+ "still_open": null,
+ "results": [
+  {
+   "id": "PCR-4045",
+   "title": "P-time computability of Clifford-hierarchy level for bounded-degree permutations",
+   "grade": "B",
+   "submitted": "2026-12-19",
+   "accepted": "2026-12-21",
+   "advance": "Faster level-4 test and a sharp log ceiling for quadratic triangular permutations",
+   "direction": null,
+   "claim": "For permutations with π and π⁻¹ of degree at most 2, level-4 membership is decidable in O(n^5) bit-vector (O(n^6) scalar) operations, and affine-equivalent strictly triangular pairs have level at most ceil(log2(n-1)) + 2 for n >= 3, a sharp bound. A recognized quasi-controlled-affine class is solved exactly in O(n^4 log n), and a 6-qubit level-5 witness is minimal among triangular pairs.",
+   "holds_under": "Degrees of π and π⁻¹ at most 2. The O(n^4 log n) solver applies only to the recognized controlled-affine class; the ceiling and the minimality apply to affine-equivalent strictly triangular pairs.",
+   "open": "The general quadratic (d = 2) uniform level problem is not resolved.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 8,
+    "claims_not_checked": 0,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Yaoyao Qian"
+   ],
+   "record": "r/PCR-4045.json"
+  },
+  {
+   "id": "PCR-3866",
+   "title": "NP/coNP-hardness and ETH lower bound for d >= 3 Clifford-hierarchy levels, with O(n^(d+3)) triangularization and d = 2 dichotomy",
+   "grade": "A",
+   "submitted": "2026-12-19",
+   "accepted": "2026-12-21",
+   "advance": "Exact Clifford-hierarchy level of permutations shown NP-hard and coNP-hard at degree 3 or more",
+   "direction": null,
+   "claim": "For every fixed d >= 3, deciding whether the Clifford-hierarchy level of a permutation given by ANFs of π and π⁻¹ with degree at most d meets a variable threshold is NP-hard and coNP-hard, and exact level computation has no 2^{o(n)} algorithm under ETH. The reduction is from 3-SAT.",
+   "holds_under": "The level threshold is part of the input. The time lower bound is conditional on ETH. The hardness holds already under the finite-level strictly triangular promise.",
+   "open": "General uniform level determination for quadratic (d = 2) pairs stays open.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 9,
+    "claims_not_checked": 1,
+    "claims_refuted": 1
+   },
+   "cited_by_others": 1,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Qingyun Qian",
+    "Huai-Ming Yu"
+   ],
+   "record": "r/PCR-3866.json"
+  }
+ ]
+}

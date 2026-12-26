@@ -1,0 +1,65 @@
+{
+ "id": "PC-90429",
+ "title": "What is the minimax copy complexity of single-copy identity testing for k-local Gibbs states?",
+ "statement": "Fix an integer locality parameter $k \\ge 2$. For any system size $n \\ge k$ and inverse temperature $\\beta > 0$, let $\\mathcal{P}_{n,k}$ be the set of all non-identity $n$-qubit Pauli strings $P \\in \\{I, X, Y, Z\\}^{\\otimes n}$ with Pauli weight $1 \\le |P| \\le k$ (of cardinality $M_{n,k} := |\\mathcal{P}_{n,k}| = \\sum_{j=1}^k \\binom{n}{j} 3^j$). Define the class of bounded-coefficient $k$-local Hamiltonians and their associated thermal (Gibbs) states on $(\\mathbb{C}^2)^{\\otimes n}$ by\n$$\\mathcal{H}_{n,k} := \\left\\{\\sum_{P \\in \\mathcal{P}_{n,k}} h_P P \\;:\\; h_P \\in [-1, 1]\\ \\forall\\, P \\in \\mathcal{P}_{n,k}\\right\\}, \\qquad \\mathcal{G}_{n,k,\\beta} := \\left\\{\\frac{e^{-\\beta H}}{\\operatorname{Tr}(e^{-\\beta H})} \\;:\\; H \\in \\mathcal{H}_{n,k}\\right\\}.$$\nNo geometric locality, interaction-graph sparsity, or bounded-degree condition is imposed on the Hamiltonians in $\\mathcal{H}_{n,k}$.\n\nSuppose an algorithm is given access to independent copies of **two unknown** Gibbs states $\\rho, \\sigma \\in \\mathcal{G}_{n,k,\\beta}$ under the promise that one of the following two hypotheses holds:\n$$\\rho = \\sigma \\qquad \\text{or} \\qquad \\|\\rho - \\sigma\\|_1 \\ge \\varepsilon,$$\nwhere $\\|A\\|_1 := \\operatorname{Tr}\\sqrt{A^\\dagger A}$ is the Schatten $1$-norm (sum of singular values, so $\\|\\rho - \\sigma\\|_1 \\in [0, 2]$) and $\\varepsilon > 0$ lies in the non-vacuous parameter regime where pairs in $\\mathcal{G}_{n,k,\\beta}$ separated by at least $\\varepsilon$ exist. The testing algorithm may choose which source ($\\rho$ or $\\sigma$) to measure at each step and may perform **arbitrary adaptive single-copy measurements** (a POVM chosen possibly depending on all prior measurement outcomes, applied to one individual copy at a time), but **no joint or entangled measurements across multiple copies** are allowed.\n\nLet $N^*_{\\mathrm{sc}}(n, k, \\beta, \\varepsilon)$ denote the minimax optimal worst-case total number of copies (of $\\rho$ and $\\sigma$ combined) required by any single-copy adaptive protocol to distinguish the two hypotheses with success probability at least $2/3$ for every promised pair $(\\rho, \\sigma) \\in \\mathcal{G}_{n,k,\\beta}^2$.\n\n**Question:** Determine the minimax single-copy identity-testing complexity $N^*_{\\mathrm{sc}}(n, k, \\beta, \\varepsilon)$ up to polylogarithmic factors, characterizing its joint scaling in $n$, $\\beta$, and $\\varepsilon$ (for each fixed $k \\ge 2$).\n\n*(Scope note: Both states $\\rho$ and $\\sigma$ are guaranteed to lie in $\\mathcal{G}_{n,k,\\beta}$ and both are unknown; dropping the Gibbs promise on one state yields a different device-certification problem, and fixing one state's Hamiltonian as classically known yields a one-unknown-state problem, though upper bounds for two unknown states imply upper bounds for one known state, and lower bounds for one known state imply lower bounds for two unknown states. This problem is distinct from Gibbs Hamiltonian learning problems such as `PC-012688` and `PC-013546`, which ask for reconstructing Hamiltonian couplings on lattice or bounded-degree graphs rather than minimax trace-norm identity testing over unconstrained $k$-local Hamiltonians.)*",
+ "best_known": "A polynomial-sample, polynomial-time single-copy upper bound was established in 2026, while tight many-body lower bounds in $(n, \\beta, \\varepsilon)$ remain wide open:\n\n- **Polynomial-time single-copy Pauli-measurement upper bound (Bluhm–Caro–Escudero Gutiérrez–Lee–Oufkir–Rouzé–Shin 2026):** In `arXiv:2603.29809v1` (`Theorem 17`, building on `Lemma 4` and single-copy randomized Pauli classical shadows following Huang–Kueng–Preskill 2020), Bluhm et al. constructed a non-adaptive, single-copy Pauli-measurement algorithm that, after harmless constant rescaling of $\\varepsilon$, decides between $\\rho = \\sigma$ (in fact $\\|\\rho - \\sigma\\|_1 \\le \\varepsilon^2/(400\\beta n^k)$) and $\\|\\rho - \\sigma\\|_1 \\ge \\varepsilon$ with probability $\\ge 1 - \\delta$ using\n  $$N^*_{\\mathrm{sc}}(n, k, \\beta, \\varepsilon) \\le \\widetilde{O}\\!\\left(3^k k\\,\\beta^2 n^{2k}\\,\\varepsilon^{-4}\\right)$$\n  copies and polynomial classical post-processing time $\\widetilde{O}(3^k k \\beta^2 n^{3k} \\varepsilon^{-4})$. `Theorem 17` explicitly states that the same guarantee holds when **both** $\\rho$ and $\\sigma$ are unknown with copy access to each. The proof hinges on the symmetrized Pinsker bound (`Lemma 4`):\n  $$\\|\\rho - \\sigma\\|_1 \\le \\sqrt{2\\beta\\,\\operatorname{Tr}\\!\\left[(\\rho - \\sigma)(H' - H)\\right]} \\le \\sqrt{4\\beta M_{n,k}\\max_{P \\in \\mathcal{P}_{n,k}} |\\operatorname{Tr}(P(\\rho - \\sigma))|},$$\n  which reduces trace-norm distance $\\varepsilon$ to estimating all $M_{n,k} = \\Theta(3^k n^k / k!)$ $k$-local Pauli expectations to accuracy $O(\\varepsilon^2 / (\\beta n^k))$. The same paper also gives a sample-efficient (though computationally inefficient) Gibbs state *learning* algorithm (`Theorem 16`) with the same $\\widetilde{O}(3^k k (\\max\\{\\beta, 1\\})^2 n^{2k} \\varepsilon^{-4})$ copy bound, and explicitly poses determining the optimal sample complexity and matching lower bound as an open problem in `Section 1.3 (\"Optimal Gibbs state certification\")`, noting that even for the classical Ising/Gibbs counterpart (cf. Daskalakis–Dikkala–Kamath 2019), the tight complexity remains open.\n- **Unstructured quantum state testing contrast (Bădescu–O'Donnell–Wright 2019):** Without the $k$-local Gibbs structure, identity testing of arbitrary $n$-qubit states ($d = 2^n$) requires $\\Theta(2^n / \\varepsilon^2)$ copies with entangled measurements (STOC 2019) and exponentially more with single-copy measurements; thus the $\\mathcal{G}_{n,k,\\beta}$ structure yields an exponential reduction from $2^{\\Omega(n)}$ to $\\mathrm{poly}(n, \\beta, 1/\\varepsilon)$.\n- **Elementary baseline lower bounds fall far short of $\\widetilde{O}(\\beta^2 n^{2k} \\varepsilon^{-4})$:**\n  - *Single-qubit Le Cam bound ($n = 1$):* Comparing $H_0 = 0$ ($\\rho_0 = I/2$) against $H_1 = h Z$ ($h = \\beta^{-1}\\operatorname{arctanh}(\\varepsilon) \\le 1$, valid for $\\varepsilon \\le \\tanh\\beta$) gives $\\|\\rho_0 - \\rho_1\\|_1 = \\varepsilon$ and Uhlmann fidelity $F(\\rho_0, \\rho_1) = \\frac{1}{2}(1 + \\sqrt{1 - \\varepsilon^2})$, forcing $N^*_{\\mathrm{sc}} = \\Omega(\\varepsilon^{-2})$ (even with entangled measurements), with no $n$ or $\\beta$ growth.\n  - *Commuting $1$-local product subfamily:* Perturbing $H_0 = 0$ by $H_\\theta = \\eta \\sum_{i=1}^n \\theta_i Z_i$ ($\\theta \\in \\{\\pm 1\\}^n$, $\\tanh(\\beta\\eta) = \\varepsilon/\\sqrt{n}$) yields $\\|\\rho_\\theta - (I/2)^{\\otimes n}\\|_1 = \\Theta(\\varepsilon)$ while every single-site Pauli bias is only $O(\\varepsilon/\\sqrt{n})$; under classical diagonal single-copy measurements, Paninski's $\\chi^2$ mixture gives a baseline of $\\Omega(\\sqrt{n}/\\varepsilon^2)$.\n  - Neither baseline resolves whether the true minimax single-copy complexity scales as $\\varepsilon^{-2}$ or $\\varepsilon^{-4}$, whether $\\beta$ enters polynomially (or saturates at large $\\beta$), or what the sharp exponent of $n$ is as a function of $k$.",
+ "still_open": null,
+ "results": [
+  {
+   "id": "PCR-5196",
+   "title": "Single-copy Gibbs testing from endpoint purity and reverse entropy alone",
+   "grade": "B",
+   "submitted": "2026-12-22",
+   "accepted": "2026-12-23",
+   "advance": "Single-copy Gibbs testing bound extended to any temperature under two endpoint promises",
+   "direction": null,
+   "claim": "If both states satisfy −τ(log h) ≤ K and τ(h²) ≤ R, where h is the density relative to the maximally mixed state, single-copy measurements test two k-local Gibbs states at distance ε with O_{k,R,K}(n^{k/2}/ε²) copies, at any temperature.",
+   "holds_under": "Fixed k and degree-k exponents; the two dimension-free endpoint promises are assumed, and the constant depends on K and R, growing exponentially in K.",
+   "open": "It does not give a uniform low-temperature theorem over the original class.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 7,
+    "claims_not_checked": 0,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Qingyun Qian",
+    "Huai-Ming Yu"
+   ],
+   "record": "r/PCR-5196.json"
+  },
+  {
+   "id": "PCR-3971",
+   "title": "Sharp high-temperature copy complexity and an all-temperature lower bound",
+   "grade": "B",
+   "submitted": "2026-12-19",
+   "accepted": "2026-12-21",
+   "advance": "Sharp high-temperature copy count for testing two unknown local Gibbs states",
+   "direction": null,
+   "claim": "For fixed k ≥ 2, large n and small ε, Ω_k(n^{k/2}/ε²) copies are necessary when β ≥ C_k ε/√(n choose k), even with collective measurements. Single-copy measurements attain this order if also β n^{k−1} ≤ c_k.",
+   "holds_under": "Fixed k, coefficient-bounded k-local Gibbs states. The matching upper bound needs the high-temperature condition; for k > 2 the overlap requires ε to shrink with n. Concurrent work overlaps the k = 2 case.",
+   "open": "The minimax rate outside the overlapping window of temperature and separation is not settled.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 6,
+    "claims_not_checked": 0,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Qingyun Qian",
+    "Huai-Ming Yu"
+   ],
+   "record": "r/PCR-3971.json"
+  }
+ ]
+}

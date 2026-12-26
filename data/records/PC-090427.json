@@ -1,0 +1,65 @@
+{
+ "id": "PC-90427",
+ "title": "Can qubit LDPC stabilizer codes with uniformly bounded check weight and incidence attain the exact rate-1/2 quantum Gilbert–Varshamov relative distance?",
+ "statement": "Let $h_2(x) := -x \\log_2 x - (1 - x) \\log_2(1 - x)$ (with $h_2(0) = h_2(1) = 0$) denote the binary entropy function, and let $\\delta_*$ be the unique root in $(0, 1/2)$ of the rate-$1/2$ qubit quantum Gilbert–Varshamov (GV) equation\n$$h_2(\\delta_*) + \\delta_* \\log_2 3 = \\frac{1}{2}.$$\nBecause $\\frac{d}{dx}\\left[h_2(x) + x\\log_2 3\\right] = \\log_2\\!\\frac{3(1-x)}{x} > 0$ throughout $(0, 3/4)$, $\\delta_*$ is uniquely determined and equals $\\delta_* = 0.074389600469\\ldots$.\n\nConsider qubit Pauli stabilizer codes $[[n, k_n, d_n]]$ on $(\\mathbb{C}^2)^{\\otimes n}$. Each such code is specified by an abelian subgroup $\\mathcal{S}_n$ of the $n$-qubit Pauli group not containing $-I$, with $\\operatorname{rank}_{\\mathbb{F}_2}(\\mathcal{S}_n) = n - k_n$ (equivalently, an isotropic subspace of $\\mathbb{F}_2^{2n}$ under the standard symplectic inner product). The minimum distance $d_n$ is the smallest Pauli weight (number of qubits acted on by $X$, $Y$, or $Z$) of an $n$-qubit Pauli operator that commutes with every element of $\\mathcal{S}_n$ (hence preserves the codespace) and does not lie in $\\langle iI, \\mathcal{S}_n \\rangle$ (hence acts nontrivially on the codespace). Both degenerate and non-degenerate stabilizer codes are permitted.\n\nCall a family of stabilizer codes **uniformly $w$-LDPC** if there exists a **single** positive integer $w$, independent of the block length $n$, such that every code $[[n, k_n, d_n]]$ in the family admits a generating set for $\\mathcal{S}_n$ (possibly redundant) in which:\n1. every generator acts nontrivially on at most $w$ qubits (row weight $\\le w$), and\n2. every physical qubit is acted on nontrivially by at most $w$ generators in that set (column incidence $\\le w$).\n\n**Question:** Does there exist a constant $w \\in \\mathbb{N}$ and an infinite family of uniformly $w$-LDPC qubit stabilizer codes $\\{[[n, k_n, d_n]]\\}$ with $n \\to \\infty$ satisfying\n$$\\liminf_{n \\to \\infty} \\frac{k_n}{n} \\ge \\frac{1}{2} \\qquad \\text{and} \\qquad \\liminf_{n \\to \\infty} \\frac{d_n}{n} \\ge \\delta_*?$$\n\n*(Scope note: The locality constant $w$ MUST remain uniformly bounded by one fixed integer for the entire sequence as $n \\to \\infty$, including at exact asymptotic equality $\\liminf d_n/n \\ge \\delta_*$. Achieving $\\delta_* - \\varepsilon$ with check weights $w(\\varepsilon) \\to \\infty$ as $\\varepsilon \\to 0$, achieving only the strictly smaller CSS GV distance $h_2^{-1}(1/4) \\approx 0.041693$, or using hidden-variable / punctured representations whose physical syndrome checks are not uniformly bounded-weight does not resolve this problem. Note also that the target here is adversarial minimum distance rather than stochastic Pauli-channel decoding thresholds.)*",
+ "best_known": "Asymptotically good quantum LDPC codes exist and random qLDPC ensembles can come arbitrarily close to the quantum GV bound at diverging locality, yet attaining the exact rate-$1/2$ quantum GV relative distance $\\delta_*$ at a single fixed locality $w$ remains open:\n\n- **Asymptotically good qLDPC codes (Panteleev–Kalachev 2022; Leverrier–Zémor 2022; Dinur–Hsieh–Lin–Vidick 2023):** Explicit lifted-product and quantum Tanner constructions established infinite families of uniformly $w$-LDPC CSS codes with simultaneously linear rate $k_n = \\Theta(n)$ and linear distance $d_n = \\Theta(n)$ (STOC 2022, `doi:10.1145/3519935.3520017`; FOCS 2022, `doi:10.1109/FOCS54457.2022.00117`; STOC 2023, `doi:10.1145/3564246.3585101`). Their proven relative-distance constants lie far below the quantum GV curve.\n- **Arbitrarily close approach to the quantum GV bound with $\\varepsilon$-dependent locality (Mittal–Srivastava–Tulsiani–Wootters 2026):** In `arXiv:2610.02648v1` (`Section 1`, `Theorem 1.2`, `Theorem 4.5`, and `Section 5`), Mittal, Srivastava, Tulsiani, and Wootters introduced a random qLDPC ensemble, built by applying Alon–Edmonds–Luby (AEL) distance amplification to an explicit asymptotically good qLDPC base code and concatenating each outer symbol with an independent random inner stabilizer code, and proved that for every prime $p \\ge 2$, every rate $R \\in (0, 1)$, and every fixed $\\varepsilon > 0$, there exists a uniformly $O_{\\varepsilon,R}(1)$-LDPC family of $p$-ary stabilizer codes achieving relative distance at least $\\delta_{\\mathrm{GV}}(p, R) - \\varepsilon$. Specializing to qubits ($p = 2$) and $R = 1/2$ yields relative distance $\\ge \\delta_* - \\varepsilon$ for any $\\varepsilon > 0$. However, the locality bound $w(\\varepsilon)$ depends on $\\varepsilon$ and diverges as $\\varepsilon \\to 0$ (through the AEL expander degree and inner-code block length), so diagonalizing over $\\varepsilon \\to 0$ yields no single uniform constant $w$ at $\\delta_*$. The authors explicitly ask in `Section 1` whether qLDPC codes can reach the quantum GV bound.\n- **Finite-degree punctured hidden-variable CSS codes (Kasai 2026):** In `arXiv:2603.24588v3` (`Theorem 2.2`, `Corollary 5.2`, `Section 6`), Kasai constructs nested CSS pairs from Hsu–Anastasopoulos and MacKay–Neal ensembles and certifies $56$ fixed balanced degree triples $(j_Z, j_X, k)$ ($32$ with even $j_Z$, $24$ with odd $j_Z$), including four exact rate-$1/2$ triples $(4,12,16)$, $(5,15,20)$, $(6,18,24)$, and $(7,21,28)$, attaining the **CSS** GV benchmark $\\delta_{\\mathrm{CSS}}(R) = h_2^{-1}((1-R)/2)$ with probability tending to $1$. This leaves the present question open for **two** independent reasons: (i) at $R = 1/2$, the CSS GV threshold is $\\delta_{\\mathrm{CSS}}(1/2) = h_2^{-1}(1/4) \\approx 0.041693$, strictly below the general stabilizer GV threshold $\\delta_* \\approx 0.074390$ by $0.032697$; and (ii) as Kasai explains in `Section 2.4` (and as Mittal et al. note in `arXiv:2610.02648v1`, Footnote 2), puncturing out the hidden variables produces compressed physical parity-check matrices $H_Z, H_X$ that are generally dense rather than uniformly bounded-weight stabilizer generators.\n- **Non-LDPC existence and rate-$1/2$ benchmarks (Calderbank–Shor 1996; Calderbank–Rains–Shor–Sloane 1998):** Without the LDPC sparsity constraint, random qubit stabilizer codes attain rate $1/2$ and relative distance $\\delta_* \\approx 0.074390$, lying cleanly between the rate-$1/2$ CSS GV threshold ($0.041693$) and the rate-$1/2$ non-degenerate quantum Hamming ($2\\delta_* \\approx 0.148779$) and quantum Singleton ($(1-R)/2 = 0.25$) upper bounds.",
+ "still_open": null,
+ "results": [
+  {
+   "id": "PCR-5193",
+   "title": "Iterated restrictions force a positive excess over check weight eight at half rate",
+   "grade": "B",
+   "submitted": "2026-12-22",
+   "accepted": "2026-12-23",
+   "advance": "Rate ceiling at check weight eight tightened to below 0.49190",
+   "direction": null,
+   "claim": "For stabilizer codes with distance growing faster than log n and check weight at most eight, limsup k/n < 0.49190. At asymptotic rate at least 1/2, the total excess of generator weights over eight must exceed 0.079 per physical qubit.",
+   "holds_under": "Distance ω(log n); any generating presentation, with no column-weight or purity assumption. Excess is the sum over generators of the positive part of weight minus eight.",
+   "open": "Arbitrary larger bounded check weights remain open.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 5,
+    "claims_not_checked": 0,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Qingyun Qian",
+    "Huai-Ming Yu"
+   ],
+   "record": "r/PCR-5193.json"
+  },
+  {
+   "id": "PCR-3988",
+   "title": "A two-pass obstruction forces check weight at least nine",
+   "grade": "B",
+   "submitted": "2026-12-19",
+   "accepted": "2026-12-21",
+   "advance": "Check weight at most eight forces limit rate at most 79/159, below one half",
+   "direction": null,
+   "claim": "Every qubit stabilizer code family with a generating presentation of check weight at most eight and linear distance has limsup k/n ≤ 79/159 < 1/2. Hence a half-rate family attaining the qubit Gilbert-Varshamov benchmark needs generator weight at least nine.",
+   "holds_under": "Check weight means Pauli support of generators; linear distance. No column-weight bound, CSS form or purity is required.",
+   "open": "Check weights of nine or more are not ruled out.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 5,
+    "claims_not_checked": 0,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Qingyun Qian",
+    "Huai-Ming Yu"
+   ],
+   "record": "r/PCR-3988.json"
+  }
+ ]
+}

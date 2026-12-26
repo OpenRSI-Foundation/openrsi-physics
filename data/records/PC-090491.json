@@ -1,0 +1,65 @@
+{
+ "id": "PC-90491",
+ "title": "What is the minimum physical-qubit overhead per logical CCZ gate from a single transversal physical CCZ layer across three CSS blocks?",
+ "statement": "Consider three binary Calderbank–Shor–Steane (CSS) quantum error-correcting code blocks $\\mathcal{C}_a = [[n_a, k_a, d_a]]$ ($a \\in \\{1, 2, 3\\}$), where block $a$ has $n_a$ physical qubits, $X$-stabilizer subspace $S_a \\subseteq \\mathbb{F}_2^{n_a}$, $r \\ge 1$ addressed logical $X$ basis vectors $L_a = \\{l_{a,1}, \\dots, l_{a,r}\\} \\subset \\mathbb{F}_2^{n_a}$ linearly independent modulo $S_a$, and $Z$-stabilizer subspace $S_a^Z = (S_a \\oplus \\operatorname{span}(L_a))^\\perp$ (so any unaddressed spectator logical qubits are fixed in the $Z$ basis, and $d_{X,a} := \\min\\{\\operatorname{wt}(v) : v \\in (S_a \\oplus \\operatorname{span}(L_a)) \\setminus S_a\\}$, $d_{Z,a} := \\min\\{\\operatorname{wt}(w) : w \\in S_a^\\perp \\setminus S_a^Z\\}$). Require every block to satisfy both $d_{X,a} \\ge d$ and $d_{Z,a} \\ge d$ for a target minimum distance $d \\ge 3$.\n\nLet $M = \\{(i_t, j_t, k_t)\\}_{t=1}^m$ be a matching of $m \\le \\min(n_1, n_2, n_3)$ disjoint physical-qubit triples (each triple contains one physical qubit from each block, and no physical qubit participates in more than one triple). A single depth-$1$ transversal layer of physical $\\mathrm{CCZ}$ gates\n$$U_M := \\prod_{t=1}^m \\mathrm{CCZ}_{(1, i_t),\\, (2, j_t),\\, (3, k_t)}$$\npreserves the joint CSS code space and induces $r$ independent logical $\\mathrm{CCZ}$ gates $\\prod_{\\ell=1}^r \\overline{\\mathrm{CCZ}}_{(1,\\ell),\\, (2,\\ell),\\, (3,\\ell)}$ (with no Clifford correction and no residual cross-terms) if and only if the binary trilinear intersection form\n$$\\tau_M(u_1, u_2, u_3) := \\sum_{t=1}^m (u_1)_{i_t} (u_2)_{j_t} (u_3)_{k_t} \\pmod 2$$\nsatisfies $\\tau_M(l_{1,\\ell_1}, l_{2,\\ell_2}, l_{3,\\ell_3}) = \\delta_{\\ell_1, \\ell_2, \\ell_3}$ for all $\\ell_1, \\ell_2, \\ell_3 \\in \\{1, \\dots, r\\}$ and $\\tau_M(u_1, u_2, u_3) = 0$ whenever at least one $u_a \\in S_a$ (with the other two in $S_b \\oplus \\operatorname{span}(L_b)$).\n\nFix $d=3$, $\\sum n_a\\le486$, and positive integer $r$. Use the effective $r$-qubit codes after any spectator fixing, counting all physical sites. Determine the **single** minimum of $(n_1+n_2+n_3)/r$ over these triples and matchings. A complete answer includes both an attaining construction and an independently verifiable lower proof for every admissible triple.",
+ "best_known": "Jain, Wills and Singh, Table 5, report pure-T triorthogonal $[[161,31,3]]$ and $[[127,5,5]]$ codes. Three identical blocks with aligned triples give $483/31$ for the present target and $381/5$ at distance five. The trilinear logical delta follows from the odd logical rows, even stabilizer rows, pair orthogonality and triple orthogonality for distinct rows. For context their Table 3 codes $[[750,210,3]]$ and $[[879,145,5]]$ give $75/7$ and $2637/145$ with no register cap. Those larger examples do not fit the target.\n\nHere is a finite-budget refinement of the averaging bound in review. In block one translate the sum of all logical X rows by a random X stabilizer. Each matched coordinate is either balanced or identically zero. Indeed a nonzero stabilizer column balances the bit. For a zero X-stabilizer column, distance rules out a weight-one logical Z, forcing every logical X row to vanish there. Some translate therefore selects $s\\le m/2$ triples. Contract with each block-two logical row. In block three the resulting $r$ binary Z words are supported on those $s$ positions, orthogonal to X stabilizers and paired as the identity against logical X. Every nonzero linear combination has weight at least three. The classical Singleton bound gives $r\\le s-2$, hence total size at least $6r+12$. Thus $r\\le79$ and overhead is at least $486/79$, strictly above six.",
+ "still_open": null,
+ "results": [
+  {
+   "id": "PCR-4914",
+   "title": "A [[162,34,3]] plane code gives 34 logical CCZs on 486 qubits and an uncapped family approaches overhead nine",
+   "grade": "A",
+   "submitted": "2026-12-21",
+   "accepted": "2026-12-22",
+   "advance": "162-qubit CCZ code built: 34 logical CCZs on 486 qubits, upper bound now 243/17",
+   "direction": null,
+   "claim": "An explicit binary CSS [[162,34,3]] code gives, on three identical blocks, exactly 34 independent logical CCZs from one transversal layer on 486 physical qubits, overhead 243/17 with no correction. Without the length cap, an explicit distance-three family has overhead tending to 9.",
+   "holds_under": "Three CSS blocks with a single transversal physical CCZ layer; the finite code is within the 486-qubit cap, the family is not.",
+   "open": "The exact finite minimum overhead stays open.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 5,
+    "claims_not_checked": 0,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Qingyun Qian",
+    "Huai-Ming Yu"
+   ],
+   "record": "r/PCR-4914.json"
+  },
+  {
+   "id": "PCR-4300",
+   "title": "At least 237/32 physical qubits per transversal CCZ and at most 65 logical triples",
+   "grade": "A",
+   "submitted": "2026-12-20",
+   "accepted": "2026-12-22",
+   "advance": "Overhead lower bound raised to 237/32 physical qubits per transversal CCZ",
+   "direction": null,
+   "claim": "In the general three-block matching model, every feasible code triple has at most r = 65 logical triples and $(n_1+n_2+n_3)/r\\ge 237/32$, improved from 486/79 and 79. The bound could only be attained at r = 64 with all block lengths 158.",
+   "holds_under": "Three CSS blocks with a single transversal physical CCZ layer, arbitrary matchings, repeated columns and spectator fixing; total length at most 486 is the range argued. The proof uses the ADE classification of root systems.",
+   "open": "Whether the endpoint can be realized, and the exact minimum, stay open.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 7,
+    "claims_not_checked": 0,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Qingyun Qian",
+    "Huai-Ming Yu"
+   ],
+   "record": "r/PCR-4300.json"
+  }
+ ]
+}

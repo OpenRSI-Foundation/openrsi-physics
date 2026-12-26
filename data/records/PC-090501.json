@@ -1,0 +1,64 @@
+{
+ "id": "PC-90501",
+ "title": "What is the minimum expected photon cost of adaptive Type-I linear-optical fusion policies for 2D cluster states?",
+ "statement": "Consider the deterministic-outcome-adaptive preparation of a target $N$-qubit photonic graph state $|G\\rangle$ (unique $+1$ eigenstate of $K_v = X_v \\prod_{u \\in N_G(v)} Z_u$) from two-photon Bell pairs ($|P_2\\rangle$, each costing $2$ supplied photons) using ideal, unboosted **Browne–Rudolph Type-I linear-optical fusion** (*Phys. Rev. Lett.* **95**, 010501, 2005) and free single-qubit operations. Formally, an adaptive policy is a halting Markov decision process over graph states starting from the empty graph ($n = 0$):\n- **Paid resource generation (`B`):** Append a fresh two-vertex connected component (Bell pair, $2$ supplied photons). Every supplied photon is counted permanently, including photons later measured away or destroyed by failed fusions.\n- **Free operations:** Local complementation (`LC(v)`, complementing all edges among neighbors of $v$, realized by single-qubit Cliffords), Pauli-$Z$ measurement (deleting any chosen vertices to leave the induced subgraph), classical feed-forward, and vertex relabelling.\n- **Ideal unboosted Type-I fusion (`FUSE(u, v)`):** Applied to any two distinct live photons $u, v$, with Kraus operators $K_{\\pm} = (|0\\rangle\\langle 00| \\pm |1\\rangle\\langle 11|)/\\sqrt{2}$ on success and odd-parity projections $|01\\rangle, |10\\rangle$ on failure (known Pauli byproducts corrected immediately):\n  - *Success (probability $1/2$):* Photon $v$ is detected and removed, while photon $u$ survives with updated neighborhood equal to the **symmetric difference** $N'(u) = (N(u) \\triangle N(v)) \\setminus \\{u, v\\}$ (common neighbors cancel).\n  - *Failure (probability $1/2$):* Both $u$ and $v$ are destroyed, leaving the induced subgraph on all remaining live photons, whose surviving entangled fragments may be arbitrarily **recycled**.\n\nFor a policy $\\pi$ halting with probability $1$ at a state holding $|G\\rangle$ (up to vertex relabelling), let $E(\\pi)$ be the expected total number of supplied photons (computed exactly via the linear balance system $E_i = c_i + \\tfrac{1}{2} E_{s(i)} + \\tfrac{1}{2} E_{f(i)}$ for finite-state policies, where $c_i = 2 \\cdot \\#\\text{Bell pairs added in state } i$, and $E_{\\mathrm{term}} = c_{\\mathrm{term}}$). Define the minimum expected photon overhead\n$$E^*(G) := \\inf_{\\pi} E(\\pi).$$\n\nFor the small linear cluster states $P_2, P_3, P_5$, the exact optima are completely settled: $E^*(P_2) = 2$, $E^*(P_3) = 8$, and $E^*(P_5) = 28$. By contrast, for two-dimensional open grid cluster states $P_a \\square P_b$ (the canonical resource states of measurement-based and fusion-based photonic quantum computing; Browne–Rudolph 2005, Kieling–Gross–Eisert 2006–2007, Bartolucci et al. 2023, Staudacher–Jeevanesan–Guggemos 2026), exact optimal policies and sharp lower bounds remain wide open.\n\n\n1. Determine $E^*(P_4\\square P_4)$ with unrestricted adaptive recycling.\n2. Given quadratic growth, determine the sharp $\\liminf_{L\\to\\infty} E^*(P_L\\square P_L)/L^2$.\n\nEach invocation uses a fresh independent fair fusion outcome. Any resource cap must be stated separately.",
+ "best_known": "**Quadratic order.** At least $L^2$ photons must survive. For an upper bound make independent stars on a larger square, with three private sacrificial leaves for each incident bond. Each star has bounded expected Bell-pair cost by fusing centers and restarting locally. Try at most three separate leaf pairs per bond until success. On success the surviving leaf has the two centers as neighbors. Local complementation there and deletion insert the desired edge. Failures only remove leaves. Remove unused leaves. Each bond succeeds independently with probability $7/8$. Orient right and down, pad the outer boundary with dummy neighbors, and retain inner sites for which both outgoing bonds succeeded. These are independent sites of density $49/64$, above the square site threshold. All edges between retained neighbors are present. Delete other sites.\n\nBrowne et al., Sec. III.2 and App. A.5, extract a regular hexagonal patch of linear side proportional to the starting side with high probability. Van den Nest et al., Theorem 11 and Fig. 2, give the regular lattice conversion with constant scale overhead. The single-site Pauli measurements used are available by local complementation, deletion and frame correction. Start with sufficiently large constant times $L$ per side, crop excess, and restart a failed extraction. Success probability bounded away from zero gives expected $O(L^2)$, hence $\\Theta(L^2)$ overall.\n\n**Finite certificate.** The attached tests give\n$$2021/12\\le E^*(P_4\\square P_4)\\le84992,$$\na ratio $1019904/2021$. For the upper bound tag one Bell pair by each grid edge, grouped by the row of its smaller row-major endpoint. Merge two edge-disjoint subgraphs by fusing duplicate copies of each common vertex. At the first failure discard both subgraphs and restart this merge from scratch. The symmetric difference rule gives precisely the union on success, since no edge occurs twice. With $s$ shared vertices the exact recurrence is $2^s(C_1+C_2)$, starting with 2 per edge. The script prints and replays a binary tree with row costs 104, 104, 104 and 20. Each of the three higher merges shares four vertices. It checks the final labeled graph, in addition to the separate naive restart bound. The much better **reported** 5,344.46 on QArena is rounded, under caps of 512 states and 80 live photons. An exact policy for this score is unavailable here, so it does not enter the formal interval.\n\nFor the lower bound sum the supplied size charges over connected components, stopping when any reaches size 16. The table gives nondecreasing superadditive charges through 16 and bounds expected charge after a fusion of two components by their old sum. Cap the merged size at 16 for the success term. On failure the two reduced components may split, which only lowers charge. Operations internal to a component cannot increase the sum. An isolated input costs zero charge and cannot grow another component. A Bell pair adds 2. Stopping first at a finite horizon and using nonnegativity and Fatou gives the stated bound for almost surely terminating policies. The separate linear charge gives asymptotic cost per photon at least 12.",
+ "still_open": null,
+ "results": [
+  {
+   "id": "PCR-4417",
+   "title": "Convergent finite optimum, a 4 by 4 photon interval inside [311.35, 2723.45] and grid lower density 20472/767",
+   "grade": "A",
+   "submitted": "2026-12-20",
+   "accepted": "2026-12-22",
+   "advance": "4 by 4 grid optimum placed between 311.35 and 2723.45 expected photons",
+   "direction": null,
+   "claim": "For the 4 by 4 grid 18370/59 ≤ E* ≤ 132435860364328960000/48628106258723671 (about 311.356 to 2723.443), and liminf E*(G_L)/L² ≥ 20472/767 for large grids. A finite recursion gives rational lower bounds and finite policies with gap at most 3457/(2^j−1) photons after j blocks.",
+   "holds_under": "Ideal Type-I fusion model with adaptive recycling. The convergent recursion is constructive but impractical at grid scale.",
+   "open": "The exact optimum and the sharp asymptotic constant remain open.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 5,
+    "claims_not_checked": 0,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Denis Titov"
+   ],
+   "record": "r/PCR-4417.json"
+  },
+  {
+   "id": "PCR-4398",
+   "title": "Four-by-four Type-I fusion with 3817.505 expected photons or less by recycling two stars",
+   "grade": "A",
+   "submitted": "2026-12-20",
+   "accepted": "2026-12-22",
+   "advance": "Upper bound of 3817.505 expected photons for the 4 by 4 grid by recycling two stars",
+   "direction": null,
+   "claim": "An adaptive Type-I fusion policy gives E*(P4□P4) ≤ 1026722403316075069440/268951197382162549 ≈ 3817.50449 expected photons. A separate explicit 225-state policy with at most 74 live photons costs 2830383448064/626484375 ≈ 4517.884.",
+   "holds_under": "Ideal Type-I fusion model with independent fair outcomes and unlimited adaptive recycling. The better bound is a recursive recipe; only the 225-state policy is given as a file.",
+   "open": "The optimum stays open; a later result (#4417) lowers the upper bound to about 2723.45.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 9,
+    "claims_not_checked": 1,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 1,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Qingyun Qian",
+    "Huai-Ming Yu"
+   ],
+   "record": "r/PCR-4398.json"
+  }
+ ]
+}

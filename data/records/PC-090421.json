@@ -1,0 +1,65 @@
+{
+ "id": "PC-90421",
+ "title": "What is the exact finite-energy capacity boundary of the two-user optical multiple-access channel?",
+ "statement": "Consider two independent senders Alice ($A$) and Bob ($B$) transmitting independent classical messages to a common receiver Charlie ($C$) through the two input ports of a single-mode lossless beam splitter with transmissivity $\\eta \\in (0, 1)$. Let $a, b$ be the bosonic annihilation operators of the two input modes ($[a, a^\\dagger] = [b, b^\\dagger] = 1$, $[a, b] = [a, b^\\dagger] = 0$) and $c, d$ those of the two output modes. The beam-splitter unitary $U_\\eta$ is fixed up to a global phase by the Heisenberg transformation\n$$U_\\eta^\\dagger c\\, U_\\eta = \\sqrt{\\eta}\\,a + \\sqrt{1 - \\eta}\\,b, \\qquad U_\\eta^\\dagger d\\, U_\\eta = -\\sqrt{1 - \\eta}\\,a + \\sqrt{\\eta}\\,b.$$\nCharlie receives only output port $C$, while port $D$ is lost to the environment, defining the two-sender pure-loss bosonic multiple-access channel (MAC)\n$$\\mathcal{B}_\\eta(\\omega_{AB}) := \\operatorname{Tr}_D\\!\\left(U_\\eta\\, \\omega_{AB}\\, U_\\eta^\\dagger\\right).$$\n\nIn an unassisted blocklength-$n$ communication code of rates $(R_A, R_B)$ (in bits per channel use), Alice holds a uniform classical message $x \\in \\{1,\\dots,M_A\\}$ with $M_A = \\lceil 2^{n R_A} \\rceil$ and prepares an $n$-mode quantum codeword $\\rho_x^{A^n}$; independently, Bob holds a uniform message $y \\in \\{1,\\dots,M_B\\}$ with $M_B = \\lceil 2^{n R_B} \\rceil$ and prepares an $n$-mode codeword $\\sigma_y^{B^n}$. Each transmitter may use arbitrary non-Gaussian states and arbitrary entanglement across their own $n$ modes, but there is no shared entanglement, quantum memory, or classical coordination between Alice and Bob, so the joint channel input is the product state $\\rho_x^{A^n} \\otimes \\sigma_y^{B^n}$. Denoting the uniformly averaged input states by $\\bar{\\rho}_{A^n} := M_A^{-1} \\sum_{x=1}^{M_A} \\rho_x^{A^n}$ and $\\bar{\\sigma}_{B^n} := M_B^{-1} \\sum_{y=1}^{M_B} \\sigma_y^{B^n}$, the two transmitters are subject to separate finite mean photon-number budgets $N_A, N_B \\in (0, \\infty)$:\n$$\\frac{1}{n}\\sum_{j=1}^n \\operatorname{Tr}\\!\\left(\\bar{\\rho}_{A^n}\\, a_j^\\dagger a_j\\right) \\le N_A, \\qquad \\frac{1}{n}\\sum_{j=1}^n \\operatorname{Tr}\\!\\left(\\bar{\\sigma}_{B^n}\\, b_j^\\dagger b_j\\right) \\le N_B.$$\nAfter transmission through $\\mathcal{B}_\\eta^{\\otimes n}$, Charlie performs an arbitrary joint POVM $\\{\\Lambda_{x,y}\\}$ on the $n$ received modes $C^n$ to decode $(x, y)$. A rate pair $(R_A, R_B) \\in \\mathbb{R}_{\\ge 0}^2$ is **achievable** if there exists a sequence of codes obeying the above energy budgets whose average decoding error probability vanishes as $n \\to \\infty$; the **capacity region** $\\mathcal{C}(\\eta, N_A, N_B)$ is the closure of all achievable rate pairs.\n\n**Question:** For given transmissivity $\\eta \\in (0, 1)$ and finite mean photon budgets $N_A, N_B > 0$, what is the exact boundary of the unassisted capacity region $\\mathcal{C}(\\eta, N_A, N_B)$ (in bits per channel use)?\n\n*(Scope notes: The problem asks for the ultimate unassisted capacity region allowing arbitrary non-Gaussian and intra-sender entangled codewords under separate per-user energy budgets $N_A, N_B$. It is distinct from the point-to-point single-user pure-loss or multimode Gaussian channel capacity, solved by Giovannetti et al. 2004, Giovannetti–Holevo–García-Patrón 2014, and Gao–Adesso 2026, from the global total-energy-budget setting where Alice and Bob can freely reallocate photons across ports, and from entanglement-assisted bosonic MACs.)*",
+ "best_known": "Let $g(x) := (x + 1)\\log_2(x + 1) - x\\log_2 x$ for $x > 0$ (with $g(0) := 0$) denote the von Neumann entropy (in bits) of a single-mode thermal bosonic state with mean photon number $x$. The sum-rate face of $\\mathcal{C}(\\eta, N_A, N_B)$ is known exactly, whereas the individual-rate corners and curved boundary segments at finite energy remain open:\n\n- **Exact ultimate sum-rate capacity and coherent-state inner region (Yen–Shapiro 2005, `YS05` Section II.B Eq. (11) & Section V Eq. (80)):** For any zero-mean-shift-invariant encoding obeying the budgets $N_A, N_B$, the received mode $C$ has average photon number at most $\\eta N_A + (1-\\eta)N_B$, so subadditivity and maximum entropy of thermal states yield the unrestricted sum-rate converse\n  $$R_A + R_B \\le g\\!\\bigl(\\eta N_A + (1 - \\eta) N_B\\bigr).$$\n  Single-use circularly symmetric Gaussian-modulated coherent-state encodings with optimal joint decoding achieve the pentagon\n  $$R_A \\le g(\\eta N_A), \\qquad R_B \\le g\\bigl((1 - \\eta) N_B\\bigr), \\qquad R_A + R_B \\le g\\!\\bigl(\\eta N_A + (1 - \\eta) N_B\\bigr),$$\n  saturating the ultimate sum-rate bound identically for all $(\\eta, N_A, N_B)$ and strictly outperforming coherent-state homodyne (`YS05` Eq. (5)) and heterodyne (`YS05` Eq. (6)) receivers.\n- **Super-receiver outer bound (`YS05` Section V):** Granting Charlie access to *both* output ports $C$ and $D$ allows inverting $U_\\eta$ unitarily, giving the single-user Holevo outer bounds $R_A \\le g(N_A)$ and $R_B \\le g(N_B)$ alongside $R_A + R_B \\le g(\\eta N_A + (1-\\eta)N_B)$. Combining these yields effective single-user ceilings $R_A \\le \\min\\{g(N_A),\\, g(\\eta N_A + (1-\\eta)N_B)\\}$ and $R_B \\le \\min\\{g(N_B),\\, g(\\eta N_A + (1-\\eta)N_B)\\}$.\n- **Squeezed Gaussian inputs strictly enlarge the coherent-state region yet leave a finite-energy gap (`YS05` Section III.B Eqs. (60)–(66), Fig. 5; Anderson–Bash 2022, `AB22` Section II.D & III.C):** Displaced single-mode squeezed-state encodings yield the Holevo–Sohma–Hirota MAC pentagon (`YS05` Eqs. (56)–(65), `AB22` Eqs. (21)–(26)). Strikingly, squeezing strictly beats coherent states on the individual rates even under separate photon budgets:\n  - At the `YS05` Fig. 5 benchmark ($\\eta = 1/2$, $N_A = 10$, $N_B = 8$), coherent states give $R_A \\le g(5) \\approx 3.900135$ bits and $R_B \\le g(4) \\approx 3.609640$ bits (sum $g(9) \\approx 4.689956$ bits). Using matched pure squeezed seeds $V_A = V_B = \\mathrm{diag}(1/32, 2)$ (`YS05` Eq. (66), squeezing photon cost $n_{\\mathrm{sq}} = 49/32 = 1.53125$) keeps the output pure and simultaneously lifts both individual bounds to $R_A \\le 4.088619$ bits ($+0.1885$) and $R_B \\le 3.837126$ bits ($+0.2275$) while still saturating the exact sum rate $g(9) = 4.689956$ bits.\n  - Optimizing over general aligned single-mode pure squeezed seeds $(r_A, r_B)$ raises the individual rates further to $R_A^{\\mathrm{Gauss}} \\approx 4.421177$ bits and $R_B^{\\mathrm{Gauss}} \\approx 4.129050$ bits, still leaving substantial finite-energy gaps of $0.268779$ bits below $g(9) = 4.689956$ bits for Alice and $0.400275$ bits below $g(8) = 4.529325$ bits for Bob (similarly, at symmetric $\\eta = 1/2, N_A = N_B = 1$, $g(0.5) = 1.377444 < R^{\\mathrm{Gauss}} = 1.626104 < g(1) = 2.000000$ bits).\n- **Asymmetric threshold (`YS05` Theorem 1 Eq. (79)) and high-energy asymptotics (`YS05` Eqs. (81)–(84); `AB22` Lemmas 1–2):** Because Giovannetti, Holevo, and García-Patrón (`Nature Photonics 8, 796 (2014)`) proved the Gaussian minimum output entropy conjecture, `YS05` Theorem 1 is unconditional: when Bob transmits a fixed pure squeezed vacuum with photon number $N_B$ (so $R_B = 0$) and Alice's budget exceeds the threshold $N_A \\ge N_{\\mathrm{thresh}}(\\eta, N_B) := \\frac{\\sqrt{N_B(N_B+1)}}{\\eta} + N_B$, Alice achieves $R_A = g(\\eta N_A + (1-\\eta)N_B)$, touching the exact sum-rate ceiling on the $R_A$-axis. However, since $N_{\\mathrm{thresh}}(\\eta, N_B) > N_B$, the two thresholds are mutually exclusive, so at least one corner (and both corners whenever neither budget exceeds the other's threshold) remains open at finite energy. In the asymptotic high-energy limit $N_B \\to \\infty$ followed by $N_A \\to \\infty$, squeezed-state homodyne coding achieves $R_A / g(N_A) \\to 1$ (`YS05` Eqs. (81)–(84)). `AB22` extended Gaussian-input bounds and high-/low-photon asymptotics to thermal-noise lossy bosonic MACs (showing squeezing again strictly outperforms coherent states at finite per-user budgets, `AB22` Figs. 2–3), while leaving the exact finite-energy ultimate capacity boundary, including whether non-Gaussian states or multi-use entanglement within a sender's block can exceed the Gaussian envelope, open.",
+ "still_open": null,
+ "results": [
+  {
+   "id": "PCR-5362",
+   "title": "The weak port attains the lossless low-energy coefficient while the other rate approaches its corner",
+   "grade": "B",
+   "submitted": "2026-12-23",
+   "accepted": "2026-12-23",
+   "advance": "Weak optical user reaches the leading low-energy coefficient 1",
+   "direction": null,
+   "claim": "For 0 < η < 1/2, fixed positive Bob budget N_B and Alice budget E → 0, the maximum Alice rate is E log₂(1/E) + O(E log log(1/E)), attainable while Bob's rate tends to g((1−η)N_B). A finite-budget inner region is also given.",
+   "holds_under": "Lossless two-user optical multiple-access channel, separate energy budgets, no shared resource assumed; the reference of the squeezed helper is sent through the channel and counted.",
+   "open": "The full finite-energy capacity boundary remains open.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 8,
+    "claims_not_checked": 0,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Qingyun Qian",
+    "Huai-Ming Yu"
+   ],
+   "record": "r/PCR-5362.json"
+  },
+  {
+   "id": "PCR-3993",
+   "title": "Single photons beat the fixed-seed multimode Gaussian displacement envelope at low energy",
+   "grade": "B",
+   "submitted": "2026-12-19",
+   "accepted": "2026-12-21",
+   "advance": "Single-photon helper beats fixed-seed Gaussian displacement coding at low energy",
+   "direction": null,
+   "claim": "For fixed positive helper budget, the best displacement modulation of fixed multimode Gaussian seeds gives Alice a rate asymptotic to ηE log₂(1/E) as her budget E → 0. A one-photon helper with photon counting reaches leading coefficient 2η(1−η), which is larger than η for every 0 < η < 1/2.",
+   "holds_under": "Independent senders, fixed seed covariance for each sender, average energy per use, access to the retained port only, fixed positive helper budget. The converse is uniform over block length, squeezing and entanglement across uses.",
+   "open": "It does not give the unrestricted capacity coefficient, cover message-dependent Gaussian seed ensembles or settle the two-user finite-energy region.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 7,
+    "claims_not_checked": 0,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Qingyun Qian",
+    "Huai-Ming Yu"
+   ],
+   "record": "r/PCR-3993.json"
+  }
+ ]
+}

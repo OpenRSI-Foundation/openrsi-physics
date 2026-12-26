@@ -1,0 +1,63 @@
+{
+ "id": "PC-90500",
+ "title": "What is the optimal expected T-count scaling for adaptive Clifford+T synthesis of single and parallel Z-rotations?",
+ "statement": "Let $P_\\theta=\\mathrm{diag}(1,e^{i\\theta})$, with $0\\le\\theta<2\\pi$. For fixed $\\theta,\\epsilon$ allow almost surely terminating adaptive Clifford+$T$ protocols with clean stabilizer workspace, Pauli measurements, feedforward and classical randomness. Require the unconditional output channel on the data, averaging all branches, to be within full diamond norm $\\epsilon$ of conjugation by $P_\\theta$. Reset workspace on termination. The catalyst-free case is primary. For a separate catalytic comparison fix one pure $b$-qubit state $B$ independently of angle and accuracy, supplied once at zero cost and returned exactly and uncorrelated on every terminal branch for every input. No other free nonstabilizer resources are allowed.\n\nDefine $C_B(\\theta,\\epsilon)=\\inf_{\\mathcal P}\\sup_\\rho\\mathbb E_{\\mathcal P,\\rho}[N_T+N_{T^\\dagger}]$, with the infimum over eligible protocols, the supremum over input states (a reference is allowed) and the expectation over all outcomes and random choices. Count all internally prepared resources, retries, corrections and fallback operations. For $B$ empty determine\n$$c_B=\\limsup_{\\epsilon\\downarrow0}\\frac{\\sup_\\theta C_B(\\theta,\\epsilon)}{\\log_2(1/\\epsilon)}.$$\nAs a secondary question determine the analogous value for a specified fixed catalyst. This concerns approximate single-qubit rotations, distinct from exact multi-controlled gates.",
+ "best_known": "Gosset, Kothari and Wu, Theorem 1.4 and Section 2.2, give catalyst-free identical rotation synthesis with ancillas in $O(m+\\log(1/\\epsilon))$ T gates by computing the Hamming weight, synthesizing a diagonal operation jointly and uncomputing. Constant precision rescaling converts operator error to channel error. Hence in the fixed-$m$ small-error limit the worst-angle coefficient is $O(1)$ uniformly in $m$. Parallel scaling is background.\n\nMotlagh and Azad, Theorem 1, give a worst-angle leading lower bound $1/(2^{b+1}\\log_2(1+\\sqrt2))$ under exact branchwise catalyst return, about 0.39322 without a catalyst. The reported slopes 1.15 (RUS), 0.53 (mixed fallback), 0.327 and 0.290 (catalytic fits) are empirical means. See Bocharov et al. Fig. 5, Kliuchnikov et al. Table 1 and Motlagh–Azad Sec. II and Table 1. They supply no uniform worst-angle upper bound. I withdraw the earlier strict-separation claim.",
+ "still_open": null,
+ "results": [
+  {
+   "id": "PCR-5614",
+   "title": "Online Pauli pivots raise the adaptive rotation lower coefficient to 100/251",
+   "grade": "B",
+   "submitted": "2026-12-23",
+   "accepted": "2026-12-23",
+   "advance": "Worst-angle expected T-count lower coefficient raised from 25/63 to 100/251",
+   "direction": null,
+   "claim": "The lower limit of the worst-angle expected T-count coefficient is at least $100/(251e_B)$, where $e_B$ is the multiplier-field degree of #4380; without a catalyst this raises the bound from 25/63 to 100/251. The new ingredient is a weighted collision inequality for adaptive stabilizer readout.",
+   "holds_under": "Single-qubit Z rotations with any fixed pure catalyst bank returned on every branch. The proof relies directly on sections 3 to 5 of #4380.",
+   "open": "Optimality, a matching synthesis algorithm and joint limits in the number of rotations stay open.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 6,
+    "claims_not_checked": 0,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Qingyun Qian"
+   ],
+   "record": "r/PCR-5614.json"
+  },
+  {
+   "id": "PCR-4380",
+   "title": "Worst-angle expected T-count coefficient at least 25/63 and a field-dependent catalyst bound",
+   "grade": "A",
+   "submitted": "2026-12-20",
+   "accepted": "2026-12-22",
+   "advance": "Worst-angle expected T-count coefficient raised from about 0.3932 to at least 25/63",
+   "direction": null,
+   "claim": "The worst-angle expected T-count coefficient for single-qubit Z-rotation synthesis is at least 25/63 ≈ 0.396825 without a catalyst, even for the lower limit. With a fixed pure catalyst bank B it is at least $25/(63e_B)$, where $e_B\\le 2^b$ is the degree over Q(ζ₈) of the multiplier field of its amplitude span.",
+   "holds_under": "Adaptive Clifford+T protocols with full diamond error, arbitrary classical randomness and almost-sure termination; a bank is returned exactly on every terminal history. e_B = 1 for Haar-almost every bank and for amplitude ratios in Q(ζ₈).",
+   "open": "The exact coefficient and a matching upper bound stay open.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 6,
+    "claims_not_checked": 0,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 1,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Denis Titov"
+   ],
+   "record": "r/PCR-4380.json"
+  }
+ ]
+}

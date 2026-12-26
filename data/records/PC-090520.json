@@ -1,0 +1,64 @@
+{
+ "id": "PC-90520",
+ "title": "Does equality in the degree-3 transversal Singleton bound for non-Clifford CSS codes force the code to be MDS and Reed–Solomon?",
+ "statement": "Let $\\mathbb{F}_q$ be a finite field of prime-power order $q = p^r$ ($p$ prime), and let $W_0 \\subseteq H \\subseteq \\mathbb{F}_q^N$ be linear subspaces defining an $N$-qudit **Calderbank–Shor–Steane (CSS) quantum error-correcting code** $\\mathcal{Q} = (H, W_0)$ encoding $K = \\dim H - \\dim W_0$ logical qudits, with $X$-stabilizers $\\{X(a) : a \\in W_0\\}$, $Z$-stabilizers $\\{Z(v) : v \\in H^\\perp\\}$, and **$Z$-distance**\n$$d_Z := \\min\\bigl\\{\\operatorname{wt}(v) : v \\in W_0^\\perp \\setminus H^\\perp\\bigr\\}.$$\nFor vectors $x, y \\in \\mathbb{F}_q^N$, denote their componentwise (Schur) product by $x * y := (x_1 y_1, \\dots, x_N y_N)$, and write $H * H := \\operatorname{span}_{\\mathbb{F}_q}\\{x * y : x, y \\in H\\}$ for the **Schur square** of $H$.\n\nFix nonzero coordinate weights $w \\in (\\mathbb{F}_q^\\times)^N$. A CSS code $(H, W_0)$ satisfies the **degree-$3$ gate condition $(G_3)$** if the relation below holds. Condition $(G_3)$ ensures code preservation for the cubic phase gate $U_{3, w} = \\bigotimes_{\\ell=1}^N \\sum_{j \\in \\mathbb{F}_q} \\omega^{\\operatorname{Tr}(w_\\ell j^3)} |j\\rangle\\langle j|$ when $p \\ge 5$, and for the corresponding weighted three-block $\\mathrm{CCZ}$-type phase in any characteristic (Prakash, Proposition 2.2(i) and Section 2.3). In the binary $T$ setting it is the mod-$2$ overlap condition; exact transversal $T$ requires the appropriate phase-congruence conditions. The definition is (Prakash, `arXiv:2612.00424v1`, Definition 2.1):\n$$(G_3): \\qquad w * W_0 \\perp H * H, \\qquad \\text{i.e.,} \\quad \\sum_{\\ell=1}^N w_\\ell\\, a_\\ell\\, b_\\ell\\, c_\\ell = 0 \\quad \\text{for all } a \\in W_0 \\text{ and } b, c \\in H.$$\nDefine the symmetric trilinear form $\\tau_w(x, y, z) := \\sum_{\\ell=1}^N w_\\ell x_\\ell y_\\ell z_\\ell$ on $H$, which descends modulo $W_0$ to a logical trilinear form $\\bar{\\tau}_w$ on $H / W_0 \\cong \\mathbb{F}_q^K$. Define the radical in $H$ as $\\operatorname{Rad}(\\tau_w) := \\{x \\in H : w * x \\perp H * H\\} \\supseteq W_0$, so that the radical of the quotient form $\\bar{\\tau}_w$ is $\\operatorname{Rad}(\\tau_w)/W_0$. The number of **magic-carrying logical qudits** (on which the transversal degree-$3$ gate acts nontrivially) is\n$$K_\\tau := \\dim H - \\dim\\operatorname{Rad}(\\tau_w) \\le K.$$\nThe induced logical trilinear form can vanish. A nonzero degree-three logical action requires $K_\\tau \\ge 1$, equivalently a nonzero logical trilinear form. For $U_{3, w}$ with $p \\ge 5$, this is exactly the criterion for an induced non-Clifford logical gate (Prakash, Proposition 2.2(iii); Example 2.4 gives codes with $K_\\tau = 0$).\n\nUsing Mirandola and Zémor's product Singleton bound (`IEEE Trans. Inform. Theory` **61**, 2015), Prakash (`arXiv:2612.00424v1`, Theorem 3.4, Nov 30, 2026) proved the **transversal Singleton bound** for every CSS code $(H, W_0)$ over any finite field $\\mathbb{F}_q$ satisfying $(G_t)$ ($t \\ge 2$) with $K_\\tau \\ge 1$ and $d_Z \\ge 2$:\n$$(t - 1) K_\\tau + t(d_Z - 1) \\le N + t - 2.$$\nFor the fundamental non-Clifford case $t = 3$, this gives\n$$2 K_\\tau + 3(d_Z - 1) \\le N + 1$$\n(asymptotically $2 R + 3 \\delta_Z \\le 1$, halving the maximal rate from $1$ to $1/2$ and reducing maximal relative distance from $1/2$ to $1/3$ compared with the standard quantum Singleton bound $K + 2(d - 1) \\le N$). Moreover, when equality $2 K_\\tau + 3(d_Z - 1) = N + 1$ holds with $d_Z \\ge 3$ and $K_\\tau \\ge 1$ (passing without loss of generality to $W_0 = \\operatorname{Rad}(\\tau_w)$), the Schur square of $H$ is forced to hit the minimal critical dimension\n$$\\dim(H * H) = 2 \\dim H - 1 \\le N - 2.$$\nBy the Vosper-type classification of critical pairs for MDS codes (Mirandola and Zémor 2015, Theorem 4.2), **if $H$ is an MDS code** ($d(H) = N - \\dim H + 1$), then $\\dim(H * H) = 2 \\dim H - 1 \\le N - 2$ forces $H$ to be a **generalized Reed–Solomon (GRS)** code, which immediately implies the length ceiling $N \\le q + 1$.\n\n**Question (Prakash, `arXiv:2612.00424v1`, Section 6, Nov 30, 2026):** Let $(H, W_0)$ be an $N$-qudit CSS code over $\\mathbb{F}_q$ satisfying $(G_3)$ with $d_Z \\ge 3$ and $K_\\tau \\ge 1$ that attains **equality** in the degree-$3$ transversal Singleton bound,\n$$2 K_\\tau + 3(d_Z - 1) = N + 1.$$\n1. **MDS / Reed–Solomon rigidity:** Must the outer classical code $H \\subseteq \\mathbb{F}_q^N$ necessarily be **MDS** (and hence, by Mirandola–Zémor, a generalized Reed–Solomon code)?\n2. **Length ceiling and tightened bound for $N > q + 1$:** In particular, does every code achieving $2 K_\\tau + 3(d_Z - 1) = N + 1$ with $d_Z \\ge 3$ and $K_\\tau \\ge 1$ satisfy $N \\le q + 1$, equivalently, does the strictly tighter bound\n   $$2 K_\\tau + 3(d_Z - 1) \\le N$$\n   hold whenever $N > q + 1$, $d_Z \\ge 3$ and $K_\\tau \\ge 1$? Or does there exist a non-MDS (hence non-GRS) extremal transversal non-Clifford CSS code achieving $2 K_\\tau + 3(d_Z - 1) = N + 1$ at $d_Z \\ge 3$ and $K_\\tau \\ge 1$ (possibly over a small field with $N > q + 1$)?\n\n*(Scope note: The hypothesis $d_Z \\ge 3$ is strictly necessary: at $d_Z = 2$, the binary $[[8, 3, 2]]_2$ triorthogonal code $W_0 = \\operatorname{span}\\{\\mathbf{1}\\} \\subset H = \\mathrm{RM}(1, 3)$ over $\\mathbb{F}_2$ achieves exact equality $2(3) + 3(2 - 1) = 9 = 8 + 1$ with $N = 8 > q + 1 = 3$ and non-MDS $H$ ($d(H) = 4 < 5$). This problem is strictly distinct from the standard quantum MDS length conjecture `PC-1725` ($K + 2(d - 1) = N$, $d \\ge 4$, $N \\le q^2 + 1$), which imposes no transversal non-Clifford gate condition $(G_3)$ and involves no Schur-square rigidity.)*",
+ "best_known": "The 2024–2026 magic-state-distillation revolution established constant-overhead ($\\gamma = 0$) distillation and asymptotic transversal non-Clifford code families, culminating in Prakash's November 2026 transversal Singleton bound, yet structural classification of extremal codes meeting the bound at $d_Z \\ge 3$ remains open:\n\n- **Constant-overhead magic state distillation ($\\gamma \\to 0$) and asymptotically good transversal non-Clifford codes (2024–2026):** Wills, Hsieh, and Yamasaki (`arXiv:2408.07764`), Golowich and Guruswami (`arXiv:2408.09254`), and Nguyen (`STOC 2025`, `arXiv:2408.10140`) proved that CSS codes with transversal non-Clifford gates achieve constant-overhead ($\\gamma = 0$) magic state distillation and asymptotically good parameters over both large alphabets and binary qubits; Prakash (`arXiv:2612.00419`, Nov 30, 2026) further constructed asymptotically good **qutrit** CSS codes with a transversal single-qutrit non-Clifford gate. With $\\gamma \\to 0$ resolved, the sharp rate–distance trade-off $(R, \\delta_Z) = (K_\\tau / N, d_Z / N)$ became the central theoretical benchmark.\n- **Transversal Singleton bound and algebraic-geometry TVZ counterpart (Prakash, Nov 30, 2026):** In `arXiv:2612.00424v1` (Theorem 3.4 and Theorem 5.4), Prakash proved $(t - 1) K_\\tau + t(d_Z - 1) \\le N + t - 2$ for every finite field $\\mathbb{F}_q$, degree $t \\ge 2$, $K_\\tau \\ge 1$ and $d_Z \\ge 2$ (sharpening the binary triorthogonal bound of Nezami and Haah, `Phys. Rev. A` **106**, 012437, 2022, `arXiv:2107.09684`), and constructed Garcia–Stichtenoth algebraic-geometry CSS codes over $\\mathbb{F}_{\\ell^2}$ ($\\ell \\ge 2t$) attaining $(t - 1) R + t \\delta_Z \\ge 1 - \\frac{2(t - 1)}{\\ell - 1}$ (for $t = 3$, $2 R + 3 \\delta_Z = 1 - \\frac{4}{\\ell - 1}$, converging to $2 R + 3 \\delta_Z = 1$ as $\\ell \\to \\infty$).\n- **All known extremal codes at $d_Z \\ge 3$ are Reed–Solomon with $N \\le q$:** Prakash (`arXiv:2612.00424v1`, Section 4, Propositions 4.1–4.2) proved that full-length ($N = q$, $w = \\mathbf{1}$) and punctured ($N < q$, Lagrange weights $w_i = \\prod_{j \\neq i} (\\alpha_i - \\alpha_j)^{-1}$) Reed–Solomon evaluation codes $(H, W_0) = (\\mathrm{RS}_N(b + 1), \\mathrm{RS}_N(a + 1))$ with $a + 2b = N - 2$ ($a \\ge 1$, $b > a$) achieve exact equality $2 K_\\tau + 3(d_Z - 1) = N + 1$ with $d_Z = a + 2 \\ge 3$. No non-GRS code meeting the bound at $d_Z \\ge 3$ is known.\n- **Conditional rigidity via Mirandola–Zémor (2015):** Mirandola and Zémor (`IEEE Trans. Inform. Theory` **61**(9), 4928–4937, 2015, Theorem 4.2; `arXiv:1501.06419`) proved that any MDS code $H$ with $\\dim(H * H) = 2 \\dim H - 1 \\le N - 2$ is necessarily generalized Reed–Solomon (hence $N \\le q + 1$). However, Prakash explicitly highlights in Section 6 of `arXiv:2612.00424v1` that **whether equality in $2 K_\\tau + 3(d_Z - 1) = N + 1$ at $d_Z \\ge 3$ forces $H$ to be MDS remains open**, even though equality does force $W_0$ to have maximal dual distance relative to its dimension in the quotient $W_0^\\perp \\setminus H^\\perp$.",
+ "still_open": null,
+ "results": [
+  {
+   "id": "PCR-4506",
+   "title": "Which equality codes exist, and the sharp diagonal length bound N + K ≤ q + 1",
+   "grade": "B",
+   "submitted": "2026-12-21",
+   "accepted": "2026-12-22",
+   "advance": "Transversal-Singleton equality codes classified; diagonal ones exist exactly if N+K ≤ q+1",
+   "direction": null,
+   "claim": "For t ≥ 3, K ≥ 1, r = d_Z−1 ≥ 2 and N = (t−1)K+tr−(t−2), equality codes exist exactly when N ≤ q+1, except K = 1 with N = q+1. A degree-K form g fixes the inner space, weights and logical blocks, and diagonal equality codes exist exactly when N+K ≤ q+1.",
+   "holds_under": "Codes over F_q with nonzero weights under the weighted multilinear condition (G_t), relative Z-distance, and common F_q-linear logical basis changes.",
+   "open": "Physical transversal gates, especially in small characteristic, and arbitrary Clifford equivalence need further conditions.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 8,
+    "claims_not_checked": 0,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Denis Titov"
+   ],
+   "record": "r/PCR-4506.json"
+  },
+  {
+   "id": "PCR-4492",
+   "title": "MDS and Reed–Solomon rigidity at equality via injectivity on radical supports",
+   "grade": "A",
+   "submitted": "2026-12-21",
+   "accepted": "2026-12-22",
+   "advance": "Equality in the transversal Singleton bound forces a generalized Reed-Solomon code",
+   "direction": null,
+   "claim": "Over any finite field, equality in the transversal Singleton bound with d_Z ≥ 3 forces the outer code to be MDS and generalized Reed–Solomon, so N ≤ q+1; this holds for every degree t ≥ 3. At defect s ≥ 0, $(t-1)K_\\tau+t+2\\le (q^{2+\\lfloor s/t\\rfloor}-1)/(q-1)$.",
+   "holds_under": "Nonzero weights, positive magic rank, Z-distance at least 3 and the algebraic condition (G_t). Relies on Prakash's Theorem 3.4 and the Product-MDS classification of Mirandola and Zémor.",
+   "open": "The binary comparison with Zhang and Liu (arXiv:2612.29978) still needs discussion; the binary one-logical-qubit sharp length is already known.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 9,
+    "claims_not_checked": 0,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Qingyun Qian",
+    "Huai-Ming Yu"
+   ],
+   "record": "r/PCR-4492.json"
+  }
+ ]
+}

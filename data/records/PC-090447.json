@@ -1,0 +1,64 @@
+{
+ "id": "PC-90447",
+ "title": "Highest Clifford-hierarchy level reachable by controlling a higher-level gate",
+ "statement": "Fix a positive integer $n \\ge 1$, and let $\\mathcal{P}_n \\subset U(2^n)$ denote the $n$-qubit Pauli group under the strict four-phase convention,\n$$\\mathcal{P}_n := \\bigl\\{\\omega P_1 \\otimes \\cdots \\otimes P_n : \\omega \\in \\{\\pm 1, \\pm i\\},\\; P_j \\in \\{I, X, Y, Z\\}\\bigr\\}.$$\nThe qubit Clifford hierarchy $\\{\\mathcal{C}_k(n)\\}_{k \\ge 1}$ is defined recursively by\n$$\\mathcal{C}_1(n) := \\mathcal{P}_n, \\qquad \\mathcal{C}_{k+1}(n) := \\bigl\\{U \\in U(2^n) : U P U^\\dagger \\in \\mathcal{C}_k(n)\\ \\text{for every } P \\in \\mathcal{P}_n\\bigr\\} \\qquad (k \\ge 1).$$\nSet $\\mathcal{C}_\\infty(n) := \\bigcup_{k \\ge 1} \\mathcal{C}_k(n)$, and for any $V \\in \\mathcal{C}_\\infty(n)$ define its exact hierarchy level $\\ell_n(V) := \\min\\{k \\ge 1 : V \\in \\mathcal{C}_k(n)\\}$. Given an $n$-qubit target unitary $U \\in U(2^n)$, define the $(n+1)$-qubit controlled gate $CU$ and the **Pauli periodicity** $m(U)$ by\n$$CU := |0\\rangle\\langle 0| \\otimes I_{2^n} + |1\\rangle\\langle 1| \\otimes U \\in U(2^{n+1}), \\qquad m(U) := \\min\\bigl\\{t \\in \\mathbb{Z}_{\\ge 0} : U^{2^t} \\in \\mathcal{P}_n\\bigr\\},$$\nwith $m(U) := \\infty$ if no nonnegative integer $t$ satisfies $U^{2^t} \\in \\mathcal{P}_n$. Restricting Pauli phases strictly to $\\{\\pm 1, \\pm i\\}$ in both $\\mathcal{C}_1(n)$ and $m(U)$ is essential: multiplying $U$ by an arbitrary global phase $e^{i\\theta}$ multiplies $CU$ by the control-qubit phase gate $\\operatorname{diag}(1, e^{i\\theta}) \\otimes I_{2^n}$, which changes both $m(U)$ and $\\ell_{n+1}(CU)$.\n\nFor integers $n \\ge 1$, $k \\ge 2$, and $m \\ge 0$, define the maximum Clifford-hierarchy level achievable by controlling a $k$th-level target of Pauli periodicity $m$ whose controlled gate lies in the hierarchy:\n$$L(n, k, m) := \\max\\bigl\\{\\ell_{n+1}(CU) : U \\in \\mathcal{C}_k(n),\\; m(U) = m,\\; CU \\in \\mathcal{C}_\\infty(n+1)\\bigr\\}.$$\nBecause $\\mathcal{C}_k(n)$ is finite modulo global phase for every fixed $(n, k)$ and fixing $m(U) = m$ restricts the global phase to finitely many $2^{m+2}$-th roots of unity, the admissible set is finite; it is also nonempty since $U = e^{i\\pi/2^{m+1}} I_{2^n} \\in \\mathcal{C}_2(n) \\subseteq \\mathcal{C}_k(n)$ satisfies $m(U) = m$ and $\\ell_{n+1}(CU) = m + 2$. Thus $L(n, k, m) < \\infty$ is well-defined and attained, and is nondecreasing in $k$. Notice that $m(U) = 0$ forces $U \\in \\mathcal{P}_n$, giving $L(n, k, 0) = 2$ for all $n \\ge 1$ and $k \\ge 2$.\n\n**Question:**\n1. Determine $L(n, k, m)$ for all integers $n \\ge 1$, $k \\ge 3$, and $m \\ge 1$.\n2. In particular, for fixed integers $k \\ge 3$ and $m \\ge 1$, is $L(n, k, m)$ bounded above by a function of $(k, m)$ alone, independently of the number $n$ of target qubits?\n\n*(Scope note: The condition $CU \\in \\mathcal{C}_\\infty(n+1)$ cannot be omitted, because targets $U \\in \\mathcal{C}_k(n)$ with finite $m(U)$ can fail to keep $CU$ in the hierarchy when $U^\\dagger \\notin \\mathcal{C}_\\infty(n)$. Resolving the generalized semi-Clifford status of $\\mathcal{C}_k(n)$ on $n = 4$ qubits, tracked separately as `PC-090236`, does not by itself determine $L(n, k, m)$.)*",
+ "best_known": "While the Clifford case ($k = 2$) and the Pauli case ($m = 0$) are completely settled, no nontrivial upper bound on $L(n, k, m)$ is known for any non-Clifford target level $k \\ge 3$ and periodicity $m \\ge 1$:\n\n- **Complete resolution for Clifford targets ($k = 2$, Xu–Wang 2026; Surti–Daguerre–Kim 2026):** In `arXiv:2602.22201v1` (`XW26`, Theorem 3), Xu and Wang proved the sharp controlled-jump criterion: every Clifford gate $U \\in \\mathcal{C}_2(n) \\setminus \\{\\pm I\\}$ with $m(U) < \\infty$ satisfies\n  $$CU \\in \\mathcal{C}_{m(U)+2}(n+1) \\setminus \\mathcal{C}_{m(U)+1}(n+1),$$\n  generalizing the third-level characterization ($CU \\in \\mathcal{C}_3(n+1)$ iff $U \\in \\mathcal{C}_2(n)$ with $U^2 \\in \\mathcal{P}_n$) of Surti, Daguerre, and Kim (`PRX Quantum 7, 020329`, Lemma 1; also re-proved in Wang–Zhang `arXiv:2610.06402v1`). The excluded gates $U \\in \\{\\pm I\\}$ have $m(U) = 0$ and $CU \\in \\mathcal{P}_{n+1}$ (level $1$), while $U = e^{i\\pi/2^{m+1}} I_{2^n}$ attains level $m + 2$; hence $L(n, 2, m) = m + 2$ for all $n \\ge 1$ and $m \\ge 0$.\n- **Qubit-count scaling and phase-normalization caveat (`XW26`, Theorem 4, Corollaries 1 & 2):** By analyzing the $2$-power order of the binary symplectic representation $F \\in \\mathrm{Sp}(2n, \\mathbb{F}_2)$ (Lemma 4), Xu and Wang proved $m(U) \\le \\lceil\\log_2(2n)\\rceil$ for $n$-qubit Clifford gates, implying $n \\ge 2^{k-4} + 1$ target qubits to reach exact level $k \\ge 4$. Because the symplectic bound ignores global phases whereas Definition 4 uses strict Pauli phases $\\{\\pm 1, \\pm i\\}$, this qubit bound applies specifically to **phase-normalized** Clifford targets (minimizing $m(U)$ over global phases): without normalization, $U = e^{i\\pi/16} I_2$ on $n = 1$ qubit has $m(U) = 3 > \\lceil\\log_2 2\\rceil = 1$ and $\\ell_2(CU) = 5$. Among phase-normalized Cliffords, the $2$-qubit gate $S_1 \\mathrm{CNOT}_{0\\to 1}$ ($m = 2, \\ell_3(CU) = 4$) saturates Theorem 4, and the $3$-qubit Jordan-block CNOT string $U_{\\mathrm{JB3}} = \\mathrm{CNOT}_{1\\to 2}\\mathrm{CNOT}_{0\\to 1}$ (`XW26` Section 3.1 / Corollary 2) has $\\ell_3(U_{\\mathrm{JB3}}) = 2$, $m(U_{\\mathrm{JB3}}) = 2$, and $\\ell_4(CU_{\\mathrm{JB3}}) = 4$, refuting Anderson and Weippert's Section 3 question (`arXiv:2410.04711v3`) of whether controlling always raises the level by exactly $1$.\n- **Universal lower bounds for arbitrary targets (`AW24`, Theorem 2.4 & Corollary 2.4.1; `XW26`, Theorem 1 & Lemma 2):** The iterated control-$X$ commutator argument of Anderson and Weippert requires no Clifford assumption: $CU \\in \\mathcal{C}_r(n+1)$ ($r \\ge 2$) forces $U^{2^{r-2}} \\in \\mathcal{P}_n$, hence $\\ell_{n+1}(CU) \\ge m(U) + 2$. In addition, the direct identity\n  $$CU\\,(X \\otimes I_{2^n})\\,CU^\\dagger = (X \\otimes I_{2^n})\\bigl(|0\\rangle\\langle 0| \\otimes U + |1\\rangle\\langle 1| \\otimes U^\\dagger\\bigr)$$\n  combined with Xu and Wang's controlled-block-diagonal lemma (Lemma 2) places both $U$ and $U^\\dagger$ at least one level below $CU$. Thus every $U \\notin \\{\\pm I\\}$ with $CU \\in \\mathcal{C}_\\infty(n+1)$ satisfies $U, U^\\dagger \\in \\mathcal{C}_\\infty(n)$ and\n  $$\\ell_{n+1}(CU) \\ge \\max\\bigl\\{m(U) + 2,\\; \\ell_n(U) + 1,\\; \\ell_n(U^\\dagger) + 1\\bigr\\}.$$\n- **Diagonal non-Clifford benchmarks (`CGK17`, `Phys. Rev. A 95, 012329`, Theorem 3):** Cui, Gottesman, and Krishna's classification of diagonal hierarchy gates yields two contrasting families for all $k \\ge 2$:\n  - $U = C^{k-1}Z$ on $k$ qubits: $\\ell_k(U) = k$, $m(U) = 1$, $\\ell_{k+1}(CU) = k + 1$ (strictly exceeding $m(U) + 2 = 3$ for $k \\ge 3$);\n  - $U = Z^{1/2^{k-1}} = \\operatorname{diag}(1, e^{i\\pi/2^{k-1}})$ on $1$ qubit: $\\ell_1(U) = k$, $m(U) = k - 1$, $\\ell_2(CU) = k + 1$ (showing large $m$ does not force a jump larger than $+1$).\n  Combining global phases with multi-controlled-$Z$ gates, $U = e^{i\\pi/2^{m+1}} C^{k-1}Z$ on $k$ qubits satisfies $\\ell_k(U) = k$, $m(U) = m$, and $\\ell_{k+1}(CU) = \\max(m + 2, k + 1)$, establishing the explicit lower bound $L(n, k, m) \\ge \\max(m + 2, k + 1)$ for all $n \\ge k$ and $m \\ge 1$.\n- **Unbounded-jump dichotomy for third-level permutations (`HRT26`, TQC 2026 / `arXiv:2510.04993v1`, Proposition 5.2 & Theorem 5.4):** For every integer $r \\ge 3$, He, Robitaille, and Tan constructed a staircase-form Toffoli permutation $U_r$ on $n = 2^r - 1$ qubits satisfying $U_r \\in \\mathcal{C}_3(2^r - 1)$ yet $U_r^{-1} \\notin \\mathcal{C}_r(2^r - 1)$. By the universal lower bound above, for every $r \\ge 3$, **either** $CU_r \\notin \\mathcal{C}_\\infty(2^r)$ **or** $\\ell_{2^r}(CU_r) \\ge r + 2$. Direct bitstring evaluation gives $\\operatorname{ord}(U_3) = \\operatorname{ord}(U_4) = 4$ (hence $m(U_3) = m(U_4) = 2$), whereas $U_6^4$ is a nonidentity permutation fixing $|0\\cdots 0\\rangle$, forcing $m(U_6) \\ge 3$. If a subsequence with bounded $m$ remained inside $\\mathcal{C}_\\infty$, it would immediately prove $L(n, 3, m)$ is unbounded in $n$.\n- **Necessity of $CU \\in \\mathcal{C}_\\infty(n+1)$ (`dSL26`, `arXiv:2609.11903v1`, Theorems 8.1 & 8.2):** Anderson and Weippert (Section 3) left open whether $U \\in \\mathcal{C}_\\infty(n)$ and $m(U) < \\infty$ suffice for $CU \\in \\mathcal{C}_\\infty(n+1)$. De Silva and Lautsch's 5-qubit counterexample to the generalized semi-Clifford conjecture, $U_{\\mathrm{dSL}} = \\operatorname{ctrl}_c(B)\\operatorname{ctrl}_d(A)$ with $A = \\mathrm{CX}_{2\\to 3}\\mathrm{CZ}_{2,3}$ and $B = \\mathrm{CX}_{2\\to 3}\\mathrm{CX}_{1\\to 2}H_1$, satisfies $U_{\\mathrm{dSL}} \\in \\mathcal{C}_5(5) \\setminus \\mathcal{C}_4(5)$ and $U_{\\mathrm{dSL}}^8 = I_{32}$ with $U_{\\mathrm{dSL}}^4 \\notin \\mathcal{P}_5$ ($m(U_{\\mathrm{dSL}}) = 3$), yet $U_{\\mathrm{dSL}}^\\dagger \\notin \\mathcal{C}_\\infty(5)$ via an order-$3$ symplectic obstruction $R|_E = \\bigl(\\begin{smallmatrix}0 & 1\\\\ 1 & 1\\end{smallmatrix}\\bigr)$, forcing $CU_{\\mathrm{dSL}} \\notin \\mathcal{C}_\\infty(6)$. Recent structural work on the generalized semi-Clifford conjecture (`arXiv:2609.38751v1`, `arXiv:2610.06402v1`) settled $k \\le 4$ and $n \\le 3$ without resolving $L(n, k, m)$ for $k \\ge 3$.",
+ "still_open": null,
+ "results": [
+  {
+   "id": "PCR-4175",
+   "title": "A finite formula for every controlled level maximum and an exact two-qubit table",
+   "grade": "B",
+   "submitted": "2026-12-20",
+   "accepted": "2026-12-21",
+   "advance": "Finite formula for every controlled-gate level maximum, with exact two-qubit values",
+   "direction": null,
+   "claim": "For every n ≥ 1, k ≥ 3 and m ≥ 1 a bounded arithmetic procedure determines the maximum Clifford-hierarchy level L(n,k,m) of the controlled gate and gives a maximizing witness. For two target qubits at k = 3, L = 4 at m = 1 and max(5, m+2) for m ≥ 2.",
+   "holds_under": "The general formula is exhaustive and astronomically expensive. The terminating determination, the ring construction and the boundedness dichotomy were given earlier or concurrently by others; credit here is for the coefficient iteration and the two-target values.",
+   "open": "Sharp asymptotics of the maximum level in the width remain open.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 9,
+    "claims_not_checked": 0,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Denis Titov"
+   ],
+   "record": "r/PCR-4175.json"
+  },
+  {
+   "id": "PCR-4134",
+   "title": "Linear lower bounds for controlled hierarchy levels at fixed Pauli period",
+   "grade": "A",
+   "submitted": "2026-12-20",
+   "accepted": "2026-12-22",
+   "advance": "Controlled-gate hierarchy level shown to grow at least linearly with width",
+   "direction": null,
+   "claim": "For fixed k ≥ 4, m ≥ 2 or k ≥ 3, m ≥ 3, the maximum controlled hierarchy level satisfies L(n,k,m) = Ω(n), counting all work qubits, by explicit constructions with level at least e+4 on 4w+1 and e+5 on 16w+1 target qubits.",
+   "holds_under": "Lower bound only, in the stated ranges of k and m. The dichotomy and a logarithmic lower bound were established earlier by others.",
+   "open": "Sharp growth rates and matching upper bounds are not settled.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 7,
+    "claims_not_checked": 0,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Qingyun Qian",
+    "Huai-Ming Yu"
+   ],
+   "record": "r/PCR-4134.json"
+  }
+ ]
+}
