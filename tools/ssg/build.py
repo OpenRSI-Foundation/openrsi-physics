@@ -341,47 +341,88 @@ class Renderer:
         return (f"@misc{{{key},\n  title        = {{{title}}},\n  author       = {{{au}}},\n"
                 f"  year         = {{{year}}},\n  howpublished = {{{how}}},\n  url          = {{{url}}}\n}}")
 
+    RELATED = {"PC-000002", "PC-000004", "PC-000005", "PC-000100", "PC-000107", "PC-000109", "PC-000112", "PC-000308", "PC-000435", "PC-000911"}
+
+    @staticmethod
+    def brief(t):
+        """cnBrief"""
+        x = re.sub(r"\s+", " ", math_norm(t or "").replace("**", "")).strip()
+        m = re.match(r"^.{20,240}?[.!?](?=\s|$)", x)
+        return m.group(0) if m else (x[:x.rfind(" ", 0, 238)] + " ..." if len(x) > 240 else x)
+
+    def results(self, p):
+        """commonsResults: one line per accepted result, folded by direction when the problem has result_groups"""
+        p = p or {}
+        sols = p.get("community_solutions") or []
+        if not sols:
+            return ""
+        day = lambda s: s.get("submitted") or s.get("date") or ""
+        num = lambda n, w: f"{n} {w}{'' if n == 1 else 's'}"
+        names = lambda l: len({c.get("name") for s in l for c in s.get("contributors") or []})
+
+        def show(d):
+            return (f'{"Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()[int(d[5:7]) - 1]} {int(d[8:10])}, {d[:4]}'
+                    if re.match(r"\d{4}-\d\d-\d\d", d) else "")
+        ordered = sorted(sols, key=lambda s: (day(s), s["issue"]), reverse=True)
+        # a long list keeps the page under the size budget: older entries link to the interactive page for the full text
+        full = {s["issue"] for s in (ordered if len(sols) <= FULL_ENTRIES_LIMIT or not str(p.get("id") or "").startswith("PC-") else ordered[:FULL_ENTRIES_SHOWN])}
+
+        def row(s):
+            c, g = s.get("contributors") or [], esc(s.get("grade"))
+            return (f'<details class="cr-row"><summary><span class="cr-adv" data-verbatim>{esc(s.get("advance") or self.brief(s.get("result")))}'
+                    + opt(s.get("main_claim"), f' <i>{esc(s.get("main_claim"))}</i>') + '</span>'
+                    f'<span class="cr-who">{esc(c[0].get("name") if c else "")}{f" +{len(c) - 1}" if len(c) > 1 else ""}</span>'
+                    f'<time datetime="{esc(day(s))}">{show(day(s))}</time><b class="cr-g cr-{g}" title="Grade {g}">{g}</b></summary>'
+                    + self.entry(p, s, s["issue"] in full) + "</details>")
+        groups = p.get("result_groups") or []
+        known = {g[0] for g in groups}
+        out = "".join(row(s) for s in ordered if s.get("direction") not in known)
+        for k, name, say in groups:
+            l = [s for s in ordered if s.get("direction") == k]
+            if l:
+                gr = " ".join(f'<b class="cr-{g}">{n} {g}</b>' for g in "ABC" if (n := sum(s.get("grade") == g for s in l)))
+                out += (f'<details class="cr-grp"><summary><span class="cr-nm">{esc(name)}</span><span class="cr-n">{num(len(l), "result")} · {num(names(l), "contributor")}'
+                        f' · latest {show(day(l[0]))}</span><span class="cr-gr">{gr}</span><span class="cr-say">{esc(say)}</span></summary>' + "".join(map(row, l)) + "</details>")
+        return (f'<div class="cr"><h2 class="dh2">{"Related community results" if p.get("id") in self.RELATED else "Accepted community results"}</h2>'
+                + (f'<p class="small muted">{num(len(sols), "result")} from {num(names(sols), "contributor")}. Dates are submission dates.</p>' if len(sols) > 1 else "") + out + "</div>")
+
+    def entry(self, p, s, full=True):
+        """commonsEntry"""
+        credit = self.credits(s.get("contributors"))
+        report = s.get("verification_report")
+        bib = self.bib("physicscommons:" + re.sub(r"\s+", "", str(s.get("problem") or "")) + ":" + str(s["issue"]),
+                       ('Result on "' + p["title"] + '"' if p.get("title") else "Result") + " (Physics Commons " + str(s.get("problem") or "")
+                       + ", submission #" + str(s["issue"]) + ")", s.get("contributors"), str(s.get("date") or "2026")[:4], "Physics Commons", s.get("url"))
+        date_ = s.get("date")
+        result = re.sub(r"\*\*([^*]+)\*\*", r"<b>\1</b>", esc(math_norm(s.get("result"))))
+        head = ("<b>" + esc(s.get("status_label") or s.get("status")) + "</b>" + opt(s.get("grade"), " · Grade " + esc(s.get("grade")))
+                + opt(date_, ' · accepted <time datetime="' + esc(date_) + '">' + esc(date_) + "</time>") + opt(credit, " · " + credit)
+                + opt(s.get("materials"), " · " + A(s.get("materials"), "Materials"))
+                + opt(s.get("materials") and s.get("materials_original"), " (" + A(s.get("materials_original"), "original repository") + ")")
+                + opt(s.get("trace"), " · " + A(s.get("trace"), "Trace available")))
+        if not full:
+            return (f'<article class="prose"><h3>{A(s.get("url"), "Submission #" + esc(s["issue"]))}</h3><p>{head}</p>'
+                    f'<p class="small"><a href="../../../?app#commons/p/{esc(p.get("id"))}">Full text and verification report</a></p></article>')
+        rep_html = opt(report, "<details><summary>Verification report</summary>" + "".join(
+            "<p data-verbatim><b>" + esc(r.get("checker")) + "</b> " + esc(r.get("checked")) + "<br>Limits and open doubts: " + esc(r.get("limits")) + "</p>"
+            for r in report or []) + "</details>")
+        return (
+            f'<article class="prose"><h3>{A(s.get("url"), "Submission #" + esc(s["issue"]))}</h3><p>{head}</p>'
+            f'<div data-verbatim><p>{result}</p></div>'
+            + opt(s.get("made_with"), '<p class="small muted">Made with ' + esc(s.get("made_with")) + "</p>")
+            + opt(s.get("note"), '<p class="small muted" data-verbatim>' + esc(s.get("note")) + "</p>")
+            + self.solution_review_credits(s)
+            + f'<details class="cite-box"><summary>Cite this result</summary><pre class="bib" data-verbatim>{esc(bib)}</pre></details>'
+            + rep_html + "</article>")
+
     def community_entries(self, p):
         """commonsCommunityEntries"""
         p = p or {}
-        rows, older = [], []
-        sols = p.get("community_solutions") or []
-        # a long list keeps the page under the size budget: older entries get one line and a link to the interactive page
-        full = len(sols) if len(sols) <= FULL_ENTRIES_LIMIT or not str(p.get("id") or "").startswith("PC-") else FULL_ENTRIES_SHOWN
-        for n, s in enumerate(sols):
-            credit = self.credits(s.get("contributors"))
-            report = s.get("verification_report")
-            bib = self.bib("physicscommons:" + re.sub(r"\s+", "", str(s.get("problem") or "")) + ":" + str(s["issue"]),
-                           ('Result on "' + p["title"] + '"' if p.get("title") else "Result") + " (Physics Commons " + str(s.get("problem") or "")
-                           + ", submission #" + str(s["issue"]) + ")", s.get("contributors"), str(s.get("date") or "2026")[:4], "Physics Commons", s.get("url"))
-            date_ = s.get("date")
-            result = re.sub(r"\*\*([^*]+)\*\*", r"<b>\1</b>", esc(math_norm(s.get("result"))))
-            head = ("<b>" + esc(s.get("status_label") or s.get("status")) + "</b>" + opt(s.get("grade"), " · Grade " + esc(s.get("grade")))
-                    + opt(date_, ' · accepted <time datetime="' + esc(date_) + '">' + esc(date_) + "</time>") + opt(credit, " · " + credit)
-                    + opt(s.get("materials"), " · " + A(s.get("materials"), "Materials"))
-                    + opt(s.get("materials") and s.get("materials_original"), " (" + A(s.get("materials_original"), "original repository") + ")")
-                    + opt(s.get("trace"), " · " + A(s.get("trace"), "Trace available")))
-            if n >= full:
-                older.append(f'<li>{A(s.get("url"), "Submission #" + esc(s["issue"]))} · {head}</li>')
-                continue
-            rep_html = opt(report, "<details><summary>Verification report</summary>" + "".join(
-                "<p data-verbatim><b>" + esc(r.get("checker")) + "</b> " + esc(r.get("checked")) + "<br>Limits and open doubts: " + esc(r.get("limits")) + "</p>"
-                for r in report or []) + "</details>")
-            rows.append(
-                f'<article class="prose"><h3>{A(s.get("url"), "Submission #" + esc(s["issue"]))}</h3><p>{head}</p>'
-                f'<div data-verbatim><p>{result}</p></div>'
-                + opt(s.get("made_with"), '<p class="small muted">Made with ' + esc(s.get("made_with")) + "</p>")
-                + opt(s.get("note"), '<p class="small muted" data-verbatim>' + esc(s.get("note")) + "</p>")
-                + self.solution_review_credits(s)
-                + f'<details class="cite-box"><summary>Cite this result</summary><pre class="bib" data-verbatim>{esc(bib)}</pre></details>'
-                + rep_html + "</article>")
+        rows = "" if str(p.get("id") or "").startswith("PC-") else self.results(p)      # a problem page shows them in partial_scope
         revisions = "".join("<li data-verbatim>" + esc(str(r["date"])[:10]) + " · " + esc(r.get("problem")) + " · Submission #" + esc(r.get("issue")) + " withdrawn. "
                             + esc(r.get("reason")) + opt(r.get("challenge"), " " + A(r.get("challenge"), "Challenge")) + "</li>"
                             for r in p.get("community_revisions") or [])
-        more = opt(older, f'<h3>Earlier results</h3><p class="small muted">The first sentence of each result is in the list above. '
-                   f'<a href="../../../?app#commons/p/{esc(p.get("id"))}">The interactive page</a> has the full text, verification report and citation entry of all {len(sols)} results.</p>'
-                   f'<ul>{"".join(older)}</ul>')
-        return ((f'<div><h2 class="dh2">Community solutions</h2>{"".join(rows)}{more}</div>' if rows else "")
+        return (rows
                 + (f'<div><h2 class="dh2">Community revisions</h2><ul>{revisions}</ul></div>' if revisions else ""))
 
     @staticmethod
@@ -402,21 +443,11 @@ class Renderer:
             return ""
         link = lambda s: f' <a class="small" href="{esc(s["url"])}">{esc(s.get("locator") or "Source")}</a>' if s and s.get("url") else ""
 
-        def brief(t):
-            x = re.sub(r"\s+", " ", math_norm(t or "").replace("**", "")).strip()
-            m = re.match(r"^.{20,240}?[.!?](?=\s|$)", x)
-            return m.group(0) if m else (x[:x.rfind(" ", 0, 238)] + " ..." if len(x) > 240 else x)
         settled = ((f'<section><h2 class="dh2">Already settled</h2><ul data-verbatim>' + "".join(f"<li>{esc(math_norm(s.get('text')))}{link(s)}</li>" for s in p["settled"])
                     + "</ul></section>") if p.get("settled") else "")
-        if comm:
-            # 12-19 (#3522): open-ended landmark entries list attached results as related, not as progress
-            head = "Related community results" if p.get("id") in {"PC-000002","PC-000004","PC-000005","PC-000100","PC-000107","PC-000109","PC-000112","PC-000308","PC-000435","PC-000911"} else "Accepted community results"
-            settled += (f'<section><h2 class="dh2">{head}</h2><ul>' + "".join(
-                f'<li><span data-verbatim>{esc(brief(s.get("result")))}</span> <a class="small" href="{esc(s.get("url"))}">Submission #{esc(s["issue"])}</a>'
-                + opt(s.get("grade"), " " + span("small muted", "Grade " + esc(s.get("grade")))) + "</li>" for s in comm) + "</ul></section>")
         opn = (f'<section><h2 class="dh2">Still open</h2><p data-verbatim>{esc(math_norm(p["still_open"]))}{link(p.get("still_open_source"))}</p></section>'
                if p.get("still_open") else "")
-        return ((f'<div class="cn-scope">{settled}{opn}</div>' if settled or opn else "")
+        return ((f'<div class="cn-scope">{settled}{opn}</div>' if settled or opn else "") + self.results(p)
                 + '<p class="small muted">Work on the open part, starting from the results above. A result that repeats a settled case or an accepted '
                   "community result is not listed again; cite the submissions you build on.</p>")
 
