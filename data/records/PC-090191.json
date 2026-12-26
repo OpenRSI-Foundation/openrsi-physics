@@ -1,0 +1,67 @@
+{
+ "id": "PC-90191",
+ "title": "Highest noise threshold admitting a classical-feedback advantage on the qubit depolarizing channel",
+ "statement": "Consider a memoryless qubit depolarizing channel $\\mathcal{D}_p : \\mathcal{L}(\\mathbb{C}^2) \\to \\mathcal{L}(\\mathbb{C}^2)$ parameterized by $p \\in [0, 1]$ via\n$$\\mathcal{D}_p(\\rho) := (1 - p)\\rho + p \\frac{I_2}{2}.$$\n(In terms of Pauli error probability, $\\mathcal{D}_p(\\rho) = (1 - \\frac{3p}{4})\\rho + \\frac{p}{4}(X\\rho X + Y\\rho Y + Z\\rho Z)$.)\n\nA sender (Alice) transmits a uniformly distributed classical message $M \\in \\{1, \\ldots, K_n\\}$ to a receiver (Bob) using $n$ sequential calls to $\\mathcal{D}_p$, without any preshared entanglement. Between consecutive forward transmissions, Bob may apply an arbitrary quantum instrument to his accumulated quantum register and send the classical measurement outcome back to Alice over an unlimited noiseless backward classical channel; both parties may maintain arbitrary local quantum memories, and Alice may adapt each subsequent input to $M$ and all previously received feedback. After the $n$-th channel use, Bob performs a final decoding POVM producing an estimate $\\widehat{M}$ with average error probability $\\varepsilon_n := \\Pr[\\widehat{M} \\neq M]$.\n\nDefine the **classical-feedback-assisted classical capacity** $C_{\\leftarrow}(\\mathcal{D}_p)$ as the supremum of all rates $R \\ge 0$ (in bits per channel use) for which there exists a sequence of $n$-use adaptive protocols with $\\liminf_{n \\to \\infty} n^{-1}\\log_2 K_n \\ge R$ and $\\lim_{n \\to \\infty} \\varepsilon_n = 0$. Without feedback, the unassisted classical capacity is known exactly for every $p \\in [0, 1]$ by King's theorem:\n$$C(\\mathcal{D}_p) = 1 - h_2\\!\\left(\\frac{p}{2}\\right), \\qquad h_2(x) := -x\\log_2 x - (1 - x)\\log_2(1 - x),$$\nwith $0\\log_2 0 := 0$. For $p \\ge 2/3$, the channel $\\mathcal{D}_p$ is entanglement-breaking and classical feedback provides no capacity gain, so $C_{\\leftarrow}(\\mathcal{D}_p) = C(\\mathcal{D}_p)$.\n\nDefine the **maximum depolarizing noise threshold admitting a strict classical-feedback advantage**:\n$$p_* := \\sup\\!\\Big(\\{0\\} \\cup \\big\\{p \\in (0, 2/3) : C_{\\leftarrow}(\\mathcal{D}_p) > C(\\mathcal{D}_p)\\big\\}\\Big).$$\n(By convention, $p_* = 0$ if classical feedback never strictly increases the classical capacity of $\\mathcal{D}_p$ for any $p \\in (0, 2/3)$.)\n\n**Question:** What is the exact value of $p_* \\in [0, 2/3]$? In particular, is $p_* > 0$ (does classical feedback strictly increase the classical capacity of the qubit depolarizing channel at some noise level $p \\in (0, 2/3)$), or is $p_* = 0$ (does $C_{\\leftarrow}(\\mathcal{D}_p) = 1 - h_2(p/2)$ hold for all $p \\in [0, 1]$)?\n\n*(Disambiguation: Unlike `PC-000248`, which asks for the unassisted quantum capacity $Q(\\mathcal{D}_p)$ and its zero-capacity noise threshold, this problem concerns classical message transmission assisted by free backward classical feedback, where the unassisted capacity $C(\\mathcal{D}_p) = 1 - h_2(p/2)$ is already known exactly.)*",
+ "best_known": "As of December 2026, only the trivial bracket $0 \\le p_* \\le 2/3$ is established: no adaptive protocol is known to beat $C(\\mathcal{D}_p)$ at any $p \\in (0, 2/3)$, while every known feedback-assisted converse still lies strictly above $C(\\mathcal{D}_p)$ on the entire open interval $(0, 2/3)$:\n\n- **Exact unassisted baseline (King 2003):** King (`arXiv:quant-ph/0204172`, Theorem 1 and Theorem 3) proved multiplicativity of the maximal output $p$-norm and additivity of the Holevo capacity for $\\mathcal{D}_p$, establishing $C(\\mathcal{D}_p) = 1 - h_2(p/2)$ for all $p \\in [0, 1]$.\n- **Collapse in the entanglement-breaking regime ($p \\ge 2/3$):** The Choi state of $\\mathcal{D}_p$ is separable (equivalently PPT for two qubits) if and only if $p \\ge 2/3$. For every entanglement-breaking channel, classical feedback cannot enlarge the classical capacity, even in the strong converse sense, so $C_{\\leftarrow}(\\mathcal{D}_p) = C(\\mathcal{D}_p)$ for all $p \\in [2/3, 1]$ (`arXiv:2010.01058`, Sec. VI.C, Fig. 6; `arXiv:2610.04831`, Sec. 7.1). This forces $p_* \\le 2/3$.\n- **Open question and $\\Upsilon$-converse (Ding–Khatri–Quek–Shor–Wang–Wilde 2023):** Ding et al. (`arXiv:2010.01058`, Sec. VI.C, Fig. 6, and Conclusion) proved the semidefinite-programming upper bound $C_{\\leftarrow}(\\mathcal{D}_p) \\le \\Upsilon(\\mathcal{D}_p) = 1 - \\frac{3p}{4}\\log_2 3$ for $p \\in [0, 2/3]$ and explicitly posed whether classical feedback can increase the classical capacity of the depolarizing channel.\n- **Tightest current converse via entanglement-of-formation potentials (Wilde, October 2026):** Wilde (`arXiv:2610.04831`, Theorem 6.1, Section 7, Propositions 7.1–7.2, Table 1, and Appendix B) established two strictly tighter bounds on $C_{\\leftarrow}(\\mathcal{D}_p)$ for $0 < p < 2/3$:\n  1. An analytic flagged-extension bound $U_{\\mathrm{flag}}(p, 2) = 1 - (\\frac{3}{2}\\log_2 3 - 1)p$, strictly improving $\\Upsilon(\\mathcal{D}_p)$ by $p(\\frac{3}{4}\\log_2 3 - 1) > 0$.\n  2. An exact single-variable entanglement-of-formation potential converse\n     $$U_F(\\mathcal{D}_p) = \\max_{r \\in [0, 1]} \\left[1 - h_2\\!\\left(\\frac{1 + (1 - p)r}{2}\\right) + E\\!\\left(\\kappa\\sqrt{1 - r^2}\\right)\\right],$$\n     where $\\kappa := (1 - 3p/2)_+$ and $E(c) := h_2\\!\\left(\\frac{1 + \\sqrt{1 - c^2}}{2}\\right)$. For example, at $p = 1/2$, $U_F(\\mathcal{D}_{1/2}) \\approx 0.1889430634$ bits versus $C(\\mathcal{D}_{1/2}) \\approx 0.1887218755$ bits (a gap of $2.21 \\times 10^{-4}$ bits, compared to $\\Upsilon(\\mathcal{D}_{1/2}) \\approx 0.4056390622$). Crucially, Wilde proved (Proposition 7.2) that $U_F(\\mathcal{D}_p) > C(\\mathcal{D}_p)$ strictly for *every* $p \\in (0, 2/3)$, with the gap shrinking exponentially fast as $p \\to (2/3)^-$ (e.g., $\\approx 2.75 \\times 10^{-15}$ bits at $p = 0.60$), leaving both $p_* > 0$ and $p_* = 0$ completely open (`arXiv:2610.04831`, Sec. 14.2).",
+ "still_open": null,
+ "results": [
+  {
+   "id": "PCR-3999",
+   "title": "Integrating the sign metric sharpens the feedback converse and extends it to p = 5/9",
+   "grade": "B",
+   "submitted": "2026-12-19",
+   "accepted": "2026-12-21",
+   "advance": "Feedback capacity bound tightened by a factor 9/10 in weight and extended to p = 5/9",
+   "direction": null,
+   "claim": "For 5/9 ≤ p < 2/3 the capacity with classical feedback obeys the bound with weight 9λ/10, strictly between the unassisted capacity and Wilde's bound. The logarithmic exponent of the excess bound at p = 2/3 improves from −2 ln2/3 to −20 ln2/27.",
+   "holds_under": "Arbitrary adaptive protocols with backward classical feedback and no initial shared entanglement.",
+   "open": "It does not decide whether feedback gives an advantage below the entanglement-breaking point.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 6,
+    "claims_not_checked": 0,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [
+    "PCR-2407"
+   ],
+   "alerts": [],
+   "authors": [
+    "Qingyun Qian",
+    "Huai-Ming Yu"
+   ],
+   "record": "r/PCR-3999.json"
+  },
+  {
+   "id": "PCR-2407",
+   "title": "A strictly tighter classical-feedback converse for 4/7 ≤ p < 2/3",
+   "grade": "B",
+   "submitted": "2026-12-17",
+   "accepted": "2026-12-17",
+   "advance": "Tighter feedback capacity bound argued for depolarizing noise 4/7 ≤ p < 2/3",
+   "direction": null,
+   "claim": "For 4/7 ≤ p < 2/3, multiplying the formation term in Wilde's bound by λ = (1−p)²(3−2k²)/(p(1−k²)²), k = 1−3p/2, still bounds the classical-feedback capacity from above and is strictly smaller. At p = 0.60 the bound on the excess rate falls from about 2.75×10^-15 to 8.21×10^-19 bits per use.",
+   "holds_under": "Arbitrary adaptive protocols with classical feedback, no initial entanglement and unrestricted finite memories; relies on Wilde's potential framework.",
+   "open": "It does not decide the highest noise with a feedback advantage.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "partly checked",
+    "code_run": "in part",
+    "claims_checked": 4,
+    "claims_not_checked": 2,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 1,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Xinglang Zhang",
+    "Zhiqing Cui"
+   ],
+   "record": "r/PCR-2407.json"
+  }
+ ]
+}

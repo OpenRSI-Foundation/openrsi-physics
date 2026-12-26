@@ -1,0 +1,64 @@
+{
+ "id": "PC-90228",
+ "title": "Can strong data-locking capacity strictly exceed unassisted quantum capacity?",
+ "statement": "Let $\\mathcal N:A\\to B$ be a fixed finite-dimensional memoryless quantum channel. Consider $n$ parallel uses with arbitrary encodings across them. Alice and Bob share an independent uniform classical key $K$ of size $K_n$, with\n\n$$\n\\lim_{n\\to\\infty}\\frac{\\log_2 K_n}{n}=0.\n$$\n\nThe message $M$ is independent and uniform on $1,\\ldots,M_n$. Encoding message $m$ with key $k$ produces a density matrix $\\rho_{m,k}$ on $A^{\\otimes n}$. Bob, knowing $k$, uses a POVM with effects $D_{m|k}$ on $B^{\\otimes n}$. Reliability requires\n\n$$\n1-\\frac{1}{M_nK_n}\\sum_{m,k}\\mathrm{Tr}\\bigl[D_{m|k}\\mathcal N^{\\otimes n}(\\rho_{m,k})\\bigr]\\longrightarrow0.\n$$\n\nFor the strong locking criterion, Eve is allowed to measure the entire encoded channel input, without knowing the key. Put\n\n$$\n\\bar{\\rho}_{m}=K_{n}^{-1}\\sum_{k}\\rho_{m,k}.\n$$\n\nFor every joint POVM with effects $E_{y}$ on $A^{\\otimes n}$ and every outcome with nonzero probability, her posterior is\n\n$$\np(m\\mid y)=\\frac{\\mathrm{Tr}(E_y\\bar\\rho_m)}{\\sum_{j=1}^{M_n}\\mathrm{Tr}(E_y\\bar\\rho_j)}.\n$$\n\nRequire a sequence $\\varepsilon_n\\to0$, uniform over these POVMs and outcomes, with\n\n$$\n\\frac12\\sum_{m=1}^{M_n}\\left|p(m\\mid y)-\\frac1{M_n}\\right|\\le\\varepsilon_n.\n$$\n\nDefine $L_{\\mathrm S}(\\mathcal N)$ as the supremum of achievable $\\liminf_{n\\to\\infty}n^{-1}\\log_2 M_n$ under these conditions, following [1]. There is no preshared entanglement, feedback, extra communication channel or bound on Eve's storage time. The security requirement is the locking criterion just stated; it does not assert universally composable key security. Let $Q(\\mathcal N)$ be the ordinary unassisted asymptotic quantum capacity with vanishing transmission error.\n\n**Does there exist a fixed finite-dimensional channel such that**\n\n$$\nL_{\\mathrm S}(\\mathcal N)\\gt Q(\\mathcal N)?\n$$\n\nAn equivalent negative resolution would prove equality for every such channel, since $Q\\le L_{\\mathrm S}$ is known. The key budget must remain sublinear over the entire coding block, and Eve may perform one collective measurement over the entire encoded input.",
+ "best_known": "Guha and coauthors [1, Physical Review X, 2014; Definitions 1–3, Section 5 and Conclusion] define the operational capacity and prove $Q(\\mathcal N)\\le L_{\\mathrm S}(\\mathcal N)\\le L_{\\mathrm W}(\\mathcal N)\\le C(\\mathcal N)$, where $L_{\\mathrm W}$ restricts Eve to the complementary output and $C$ is unassisted classical capacity. They prove zero locking capacity for entanglement-breaking channels and ask explicitly whether the strong inequality can be strict. Some special channel families have equality.\n\nWinter [2, 2017; arXiv v3, 24 July 2015] separates weak locking capacity from private capacity. This does not separate the strong capacity from quantum capacity under input interception. Lupo and Lloyd [3, 2015] give high-rate constructions with an extensive key budget before bootstrapping; their key-recycling step invokes a finite coherence time for Eve's memory. Those results should not be identified with a sublinear-total-key strong code against an unrestricted collective input measurement.\n\nThe QIQCOP Zoo [4, edited 10 December 2026] retains precisely this strong-locking versus quantum-capacity separation as unsolved. Later-work searches through 17 December 2026 UTC identified no resolution under the stated security and resource conventions.",
+ "still_open": null,
+ "results": [
+  {
+   "id": "PCR-2767",
+   "title": "PC-90228: Exact L_S = Q for block-PVM-complement channels (unbounded L_S << L_W), product-state no-go, L_S^(u) failure on Q = 0, and zero-loss Koashi–Imoto converse (complementary to #2484)",
+   "grade": "B",
+   "submitted": "2026-12-18",
+   "accepted": "2026-12-18",
+   "advance": "Strong locking capacity equals quantum capacity for block-PVM-complement channels",
+   "direction": null,
+   "claim": "For block-PVM-complement channels L_S = Q = P, with an unbounded gap to weak locking capacity L_W. On every finite-dimensional channel, pure-product, 2^(o(n))-mixture and bounded-block codewords with sublinear key give zero strong locking rate. Statements on the upper bound L_S^(u) and a zero-loss converse are also made.",
+   "holds_under": "Sublinear key budget. The no-go covers only the listed encodings, not general entangled codes. The value of L_W for the basis-pair channel is cited from earlier literature.",
+   "open": "Whether some other channel has strong locking capacity above quantum capacity is not decided.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "partly checked",
+    "code_run": "yes",
+    "claims_checked": 2,
+    "claims_not_checked": 2,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Qingyun Qian"
+   ],
+   "record": "r/PCR-2767.json"
+  },
+  {
+   "id": "PCR-2484",
+   "title": "A channel-cost converse and zero locking rate for predictable copies",
+   "grade": "B",
+   "submitted": "2026-12-17",
+   "accepted": "2026-12-17",
+   "advance": "Locking capacity bounded by entanglement cost, with an explicit symmetric-channel value",
+   "direction": null,
+   "claim": "Weak locking capacity is at most parallel channel entanglement cost, which for the symmetric channel S_k equals log2(d+k−1) − k log2(k)/(d+k−1). A sampling bound is also stated: locking rate is zero when a subexponential list of local tests predicts Bob's basis outcomes, excluding repeated product-basis letter codes.",
+   "holds_under": "Sublinear key budget with unrestricted collective measurements. The zero-rate statement needs the local-predictability hypothesis; general encodings are not covered.",
+   "open": "Whether any fixed channel has strong locking capacity above its quantum capacity is not decided.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "partly checked",
+    "code_run": "yes",
+    "claims_checked": 3,
+    "claims_not_checked": 2,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Xinglang Zhang",
+    "Zhiqing Cui"
+   ],
+   "record": "r/PCR-2484.json"
+  }
+ ]
+}

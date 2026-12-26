@@ -1,0 +1,66 @@
+{
+ "id": "PC-90321",
+ "title": "Can pairwise Bell nonlocality be transitive among three qubits?",
+ "statement": "Consider three separated parties Alice ($A$), Bob ($B$), and Charlie ($C$), each holding a single qubit ($\\mathcal{H}_A \\cong \\mathcal{H}_B \\cong \\mathcal{H}_C \\cong \\mathbb{C}^2$), arranged along the chain $A\\text{--}B\\text{--}C$ with Bob in the middle. Given two-qubit density operators $\\rho_{AB}$ on $\\mathcal{H}_A \\otimes \\mathcal{H}_B$ and $\\rho_{BC}$ on $\\mathcal{H}_B \\otimes \\mathcal{H}_C$ overlapping on Bob's qubit, a three-qubit density matrix $\\sigma_{ABC}$ on $\\mathcal{H}_A \\otimes \\mathcal{H}_B \\otimes \\mathcal{H}_C$ ($\\sigma_{ABC} \\succeq 0$, $\\operatorname{Tr}\\sigma_{ABC} = 1$) is called a **completion** of $(\\rho_{AB}, \\rho_{BC})$ if\n$$\\operatorname{Tr}_C \\sigma_{ABC} = \\rho_{AB} \\qquad \\text{and} \\qquad \\operatorname{Tr}_A \\sigma_{ABC} = \\rho_{BC}.$$\nThe marginal pair $(\\rho_{AB}, \\rho_{BC})$ is **compatible** if its completion set $\\mathfrak{C}(\\rho_{AB}, \\rho_{BC})$ is nonempty.\n\nEach bipartite marginal is tested separately on a single shared copy per experimental trial without postselection. On a two-qubit state $\\rho$, two parties independently select measurement settings $x \\in \\mathcal{X}$ and $y \\in \\mathcal{Y}$ from their own finite menus of local positive operator-valued measures (POVMs) $\\{M_{a|x}\\}_a$ and $\\{N_{b|y}\\}_b$ ($M_{a|x} \\succeq 0$, $\\sum_a M_{a|x} = I_2$; similarly for $N_{b|y}$), observing joint probabilities\n$$p(a, b \\mid x, y) = \\operatorname{Tr}\\!\\left[(M_{a|x} \\otimes N_{b|y})\\,\\rho\\right].$$\nA probability table $p$ is **Bell-local** ($p \\in \\mathcal{L}$) if there exist weights $q_\\lambda \\ge 0$ with $\\sum_\\lambda q_\\lambda = 1$ (independent of settings $x, y$) and deterministic local response functions $f_\\lambda, g_\\lambda$ such that\n$$p(a, b \\mid x, y) = \\sum_\\lambda q_\\lambda\\, \\delta_{a, f_\\lambda(x)}\\, \\delta_{b, g_\\lambda(y)} \\qquad \\forall\\, a, b, x, y.$$\nSuch mixtures form the local polytope, whose bounding linear constraints are Bell inequalities. A two-qubit state $\\rho$ is **Bell-nonlocal** ($\\rho \\notin \\mathcal{D}_{\\mathcal{L}}$) if some finite menus of local POVMs yield a probability table $p \\notin \\mathcal{L}$. For each completion $\\sigma_{ABC} \\in \\mathfrak{C}(\\rho_{AB}, \\rho_{BC})$, Alice and Charlie test the unconditional end marginal $\\sigma_{AC} := \\operatorname{Tr}_B \\sigma_{ABC}$ using finite local POVM menus that may depend on $\\sigma_{AC}$.\n\n**Question:** Do there exist compatible, single-copy Bell-nonlocal two-qubit marginals $\\rho_{AB}$ and $\\rho_{BC}$ such that **every** three-qubit completion $\\sigma_{ABC} \\in \\mathfrak{C}(\\rho_{AB}, \\rho_{BC})$ yields a Bell-nonlocal end marginal $\\sigma_{AC} = \\operatorname{Tr}_B \\sigma_{ABC}$?\n\n*(Scope note: Each party holds strictly one qubit, and each pair is tested on single copies of its marginal without sequential filtering or multi-copy collective measurements. Treating $k > 1$ copies per party as a higher-dimensional local system, using qutrit/qudit subsystems $d \\ge 3$, or relaxing Bell nonlocality to quantum steering does not resolve the three-qubit $1+1+1$ problem.)*",
+ "best_known": "State-level Bell-nonlocality transitivity is now known to exist in quantum theory at higher local dimensions, whereas the minimal three-qubit ($1+1+1$) case remains open:\n\n- **Multi-copy $W$-state construction ($d = 2^k \\ge 2^{29}$, Chen–Tabia–Hsieh–Yin–Liang 2026):** In `arXiv:2412.10505v3` / *npj Quantum Information* **12**, 37 (2026) (`CTH+26`), Chen et al. formalized state-level Bell-nonlocality transitivity (Definition 3) and proved it affirmatively by taking $\\rho_{AB} = \\rho_{BC} = \\tau_3^{\\otimes k}$, where $\\tau_3 := \\frac{2}{3}|\\Psi^+\\rangle\\langle\\Psi^+| + \\frac{1}{3}|00\\rangle\\langle 00|$ is the two-qubit reduced state of $|W_3\\rangle = \\frac{1}{\\sqrt{3}}(|100\\rangle + |010\\rangle + |001\\rangle)$ (`Lemma 2` & `Theorem 3`). Because $\\langle 11|\\tau_3|11\\rangle = \\langle\\Psi^-|\\tau_3|\\Psi^-\\rangle = 0$ on every virtual-qubit edge pair of the chain $A\\text{--}B\\text{--}C$, the unique compatible tripartite state on $(\\mathbb{C}^{2^k})^{\\otimes 3}$ is $|W_3\\rangle^{\\otimes k}$, forcing $\\sigma_{AC} = \\tau_3^{\\otimes k}$. Since $\\tau_3$ has fully entangled fraction $F(\\tau_3) = \\frac{2}{3} > \\frac{1}{2}$, Cavalcanti–Acín–Brunner–Vértesi's tensoring activation via the Khot–Vishnoi nonlocal game (`Phys. Rev. A 87, 042104`) certifies Bell nonlocality of $\\tau_3^{\\otimes k}$ for $k \\ge 29$ (`CTH+26` Appendix E.2: $\\mathrm{LV}^*(\\tau_3^{\\otimes 28}) \\ge 0.890207$ versus $\\mathrm{LV}^*(\\tau_3^{\\otimes 29}) \\ge 1.093604 > 1$, with the simplified bound crossing $1$ at $k = 31$). On a single copy ($k = 1$), however, $\\tau_3$ has Horodecki CHSH parameter $M(\\tau_3) = \\frac{8}{9} < 1$ ($S_{\\max} = \\frac{4\\sqrt{2}}{3} \\approx 1.885618 \\le 2$) and no single-copy Bell violation is known for $\\tau_3$.\n- **Three-qutrit Haar-random examples vs. three-qubit absence ($d=3$ vs. $d=2$, `CTH+26` Section V.2, Table I):** Optimizing over $M \\in \\{2, 3\\}$ binary-outcome POVMs on $100{,}000$ Haar-random pure states per dimension, `CTH+26` found $11.31\\%$ ($M=2$) and $11.41\\%$ ($M=3$) of three-qutrit ($d=3$) pure states exhibit Bell nonlocality across all three bipartite marginals (with uniqueness of the global completion implying nonlocality transitivity). In stark contrast, among $100{,}000$ Haar-random three-qubit ($d=2$) pure states, $0\\%$ violated Bell inequalities across all three marginals (for $M=2$, $0\\%$ had even two nonlocal marginals; for $M=3$, $0.51\\%$ had two nonlocal marginals and $0\\%$ had all three).\n- **Single-copy steering transitivity already holds on three qubits (`CTH+26` Appendix F, Corollary 5):** Because $F(\\tau_3) = \\frac{2}{3} > \\frac{5}{8} = 0.625$ (sufficient for two-qubit steerability under projective measurements) and $\\tau_3$ on $AB$ and $BC$ uniquely fixes $|W_3\\rangle\\langle W_3|$, the three-qubit $W$-state marginals already demonstrate **steering transitivity**. This highlights a sharp structural gap between steering and Bell nonlocality in $2 \\times 2 \\times 2$ systems.\n- **Exact CHSH monogamy rules out two-setting CHSH transitivity on three qubits (Horodecki et al. 1995; Toner–Verstraete 2006; Kurzyński et al. 2011):** By Horodecki's criterion, the maximal CHSH value of a two-qubit state $\\rho$ is $S_{\\max}(\\rho) = 2\\sqrt{M(\\rho)}$, where $M(\\rho) = t_1^2 + t_2^2$ is the sum of the two largest squared singular values of $T_{ij} = \\operatorname{Tr}[\\rho(\\sigma_i \\otimes \\sigma_j)]$. Even when Bob is allowed to use *different* optimal CHSH planes $P_1, P_2 \\subset \\mathbb{R}^3$ on $\\rho_{AB}$ and $\\rho_{BC}$, $\\dim(P_1 \\cap P_2) \\ge 1$ forces the eight defining correlation terms to split into two 4-element sets of pairwise anticommuting three-qubit Pauli observables, yielding\n  $$M(\\rho_{AB}) + M(\\rho_{BC}) \\le 2 \\iff S_{\\max}(\\rho_{AB})^2 + S_{\\max}(\\rho_{BC})^2 \\le 8$$\n  for every three-qubit state $\\sigma_{ABC}$ (pure or mixed, real or complex). Hence $\\rho_{AB}$ and $\\rho_{BC}$ can never simultaneously violate CHSH on three qubits.\n- **Beyond-CHSH simultaneous nonlocality in three qubits falls short of transitivity (Collins–Gisin 2004; `CTH+26` Appendix A.2):** The three-qubit family $|\\Psi(\\mu)\\rangle = \\mu|000\\rangle + \\sqrt{(1-\\mu^2)/2}(|110\\rangle + |011\\rangle)$ simultaneously violates the three-setting $I_{3322}$ inequality on $\\rho_{AB}$ and $\\rho_{BC}$ for $\\mu \\ge 0.8343$ (for example, $I_{3322} = 0.004100 > 0$ at $\\mu = 0.852$ using identical settings on Bob), whereas $\\rho_{AC}(\\mu) = (1-\\mu^2)|\\Psi^+\\rangle\\langle\\Psi^+| + \\mu^2|00\\rangle\\langle 00|$ violates CHSH only for $\\mu < \\sqrt{1 - 1/\\sqrt{2}} \\approx 0.541196$. At $\\mu = 0.852$, $\\rho_{AC}$ admits an explicit $7$-qubit permutation-symmetric mixture extension $0.959336\\,\\tau_7 + 0.040664\\,|00\\rangle\\langle 00|$ ($6$-symmetric-extendible), ruling out any Bell violation with $\\le 6$ settings on Alice or Charlie (Terhal–Doherty–Schwab 2003). Moreover, states exhibiting Bell nonlocality across all three marginals in larger dimensions (such as the $6$-qubit triangle and $3$-qutrit Brunner–Vértesi states) fail transitivity because alternative completions yield separable, Bell-local $\\varrho_{AC}$ (`CTH+26` Section IV and Appendix A.3).",
+ "still_open": null,
+ "results": [
+  {
+   "id": "PCR-6042",
+   "title": "Canonical weakest-edge 2x-infinity arbitrary-outcome POVM locality, complete I_4322^3 obstruction, and all-mxn correlation polytope",
+   "grade": "B",
+   "submitted": "2026-12-23",
+   "accepted": "2026-12-24",
+   "advance": "One canonical edge of pure three-qubit states is local against two settings on one side",
+   "direction": null,
+   "claim": "For every pure three-qubit state, the pair opposite the qubit of least purity has ||T||_F² ≤ 1 and is local for all (2,m) and (m,2) arbitrary finite-outcome POVM tests. Further theorems state I4322 obstructions and a correlation-polytope bound for all m×n settings.",
+   "holds_under": "Pure three-qubit states. The m×n polytope statement holds only for full-correlation inequalities with projective measurements.",
+   "open": "It does not decide transitivity for general measurement settings.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "partly checked",
+    "code_run": "yes",
+    "claims_checked": 3,
+    "claims_not_checked": 2,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [
+    "PCR-3170"
+   ],
+   "alerts": [],
+   "authors": [
+    "Qingyun Qian"
+   ],
+   "record": "r/PCR-6042.json"
+  },
+  {
+   "id": "PCR-3170",
+   "title": "No three-qubit Bell transitivity with three binary settings per side; pure-state reduction for arbitrary POVMs",
+   "grade": "B",
+   "submitted": "2026-12-18",
+   "accepted": "2026-12-18",
+   "advance": "Argued that three qubits show no Bell transitivity with three binary settings per side",
+   "direction": null,
+   "claim": "Every three-qubit state has at least one pair that is local for all tests with three binary settings per side. For arbitrary finite POVMs, transitivity exists iff some state has all three marginals nonlocal; stability and a finite rational hierarchy are also given.",
+   "holds_under": "Three-qubit states; the settled obstruction is for at most three binary settings per side.",
+   "open": "Transitivity with arbitrary finite measurements is reduced to an equivalent question, not decided.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "read only",
+    "code_run": "in part",
+    "claims_checked": 2,
+    "claims_not_checked": 4,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 1,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Xinglang Zhang",
+    "Zhiqing Cui"
+   ],
+   "record": "r/PCR-3170.json"
+  }
+ ]
+}

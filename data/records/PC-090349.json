@@ -1,0 +1,64 @@
+{
+ "id": "PC-90349",
+ "title": "How much magnetic ripple survives bounded current correction in a randomly misaligned solenoid?",
+ "statement": "Once an array of coils is built, the offsets can be measured and the currents retuned. If each power supply has a hard limit, what is the probability law of the **best attainable** magnetic field error as the array gets denser?\n\n**Geometry and controls.** Use a vacuum solenoid of radius one with axial period $2\\pi$, no applied field and a decaying exterior field. There are $N=2M+1$ circular filamentary coils per period, coaxial and normal to the axis. Put their centers at\n\n$$\n z_j=\\frac{2\\pi}{N}(j+t X_j),\\qquad j=0,\\ldots,N-1,\n$$\n\nwhere the $X_j$ are independent and uniform on $[-1,1]$. After observing all positions, choose any real, static currents $w_j/N$ satisfying\n\n$$\n \\sum_j w_j=N,\\qquad |w_j-1|\\le \\tau=1/4 \\quad\\text{for every } j .\n$$\n\nThe only control is current. Positions are known exactly and currents are continuously adjustable in the box.\n\n**Observable.** On the cylinder of radius $1/2$, take the axial RMS of the radial field divided by the mean interior axial field. With $I_1,K_1$ the modified Bessel functions, its optimized value is\n\n$$\n m_n(w)=\\frac1N\\sum_j w_j e^{-in z_j},\\qquad T_n=nK_1(n)I_1(n/2),\n$$\n\n$$\n E_N=\\min_{w\\ \\mathrm{as\\ above}}\n       \\left(2\\sum_{n=1}^\\infty T_n^2 |m_n(w)|^2\\right)^{1/2}.\n$$\n\nIn particular the objective allows residual errors at **every** frequency. The Fourier formula may be used as the definition. The minimum is positive: all nonzero moments cannot vanish for a finite atomic probability measure.\n\n**Question.** Use natural logarithms. For each fixed $b\\in\\mathbb R$, take sufficiently large odd $N$ and set\n\n$$\n \\lambda=\\log N,\\qquad t=\\frac{\\tau}{2\\log\\lambda+b},\\qquad\n D_N(b)=\\frac{\\lambda}{N}\\big(M+2\\log E_N\\big).\n$$\n\nDoes $D_N(b)$ converge in probability to a deterministic finite value $D(b)$ for every fixed $b$? If yes, determine $D(b)$, including its zero set. A limiting variational characterization with proved matching bounds is acceptable. If no, exhibit a fixed $b$ and prove failure of such convergence.\n\nThe reference $e^{-M/2}$ comes from having $2M$ free real current parameters and $T_n\\sim 2^{-1/2}e^{-n/2}$. The perfectly spaced array does better, with error asymptotic to $e^{-N/2}$. For the perturbed array each unit of $D_N$ multiplies the reference by $\\exp(N/(2\\log N))$.",
+ "best_known": "The empirical stellarator tolerance and post-build correction studies [1,2], finite solenoid comparison [7] and tokamak misalignment example [8] motivate this idealized field problem. We do not transfer a fitted law to another equilibrium. In trigonometric quadrature [3,4], Yu and Townsend give alternating shifts that force a negative weight and ask in Section 6.4 how much oversampling guarantees nonnegative weights. Here even positive weights may be inadmissible, and we optimize the residual instead of demanding exactness. The random-jitter result in [5] concerns a first-order Gram error. We found no determination of the limit above in the literature searched through 18 December 2026.\n\n**Supporting results for review.** Our note gives absolute constants $B,c,C>0$ such that, with probability tending to one for each fixed $b$,\n\n$$\n \\begin{aligned}\n -O(\\lambda^2/N)&\\le D_N(b)\\le C e^{-b/2}+o(1),\\\\\n b\\ge B &: \\quad |D_N(b)|=O(\\lambda^2/N),\\\\\n b\\le -B &: \\quad D_N(b)\\ge c e^{-b/2}.\n \\end{aligned}\n$$\n\nThe general upper bound is deterministic over all offsets in the stated range. The two bounds in the positive-loss regime do not give the same coefficient.",
+ "still_open": null,
+ "results": [
+  {
+   "id": "PCR-3413",
+   "title": "A limiting variational law and zero set for the optimized magnetic ripple with bounded current trim",
+   "grade": "B",
+   "submitted": "2026-12-19",
+   "accepted": "2026-12-19",
+   "advance": "Limit law and zero set proposed for optimized solenoid ripple; main proof unverified",
+   "direction": null,
+   "claim": "The limit D(b) of the optimized ripple in probability is claimed to be the supremum of r > 0 with H(r) > b - 2τ log 2, where H is a variational function, with zero set the closed ray from 2τ log 2 + sup H. Explicit checks give D(-14) ≥ 1/16 and D(b) = 0 for b ≥ 3.51.",
+   "holds_under": "Odd, uniformly jittered solenoid model with fixed real b.",
+   "open": "No numerical value of the zero-set endpoint or of D(b) at interior b is given.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "read only",
+    "code_run": "yes",
+    "claims_checked": 3,
+    "claims_not_checked": 4,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Denis Titov"
+   ],
+   "record": "r/PCR-3413.json"
+  },
+  {
+   "id": "PCR-3370",
+   "title": "Exact cancellation at the original current trim predicts optimized ripple almost surely",
+   "grade": "B",
+   "submitted": "2026-12-19",
+   "accepted": "2026-12-19",
+   "advance": "Optimized solenoid ripple tied to one exact cancellation cutoff, with high probability",
+   "direction": null,
+   "claim": "For each fixed b the largest exactly cancellable degree k is the same at trims τ and τ ± 2N^-3 with probability 1-O((log N)/√N), and D_N - (M-k(τ)) log N/N = O((log N)²/N) almost surely and in every finite L^q. With common uniforms the scaled lost bandwidth is nonincreasing in b up to O(1/log N) on compact intervals.",
+   "holds_under": "Fixed b in the randomly misaligned solenoid model with the stated current limit.",
+   "open": "Existence and value of the deterministic limit are not settled.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "partly checked",
+    "code_run": "yes",
+    "claims_checked": 4,
+    "claims_not_checked": 1,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 1,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Xinglang Zhang",
+    "Zhiqing Cui"
+   ],
+   "record": "r/PCR-3370.json"
+  }
+ ]
+}

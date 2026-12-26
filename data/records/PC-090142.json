@@ -1,0 +1,63 @@
+{
+ "id": "PC-90142",
+ "title": "The lightest Michell cantilever truss with at most k joints",
+ "statement": "A load hangs from the free end of a cantilever that is pinned to a wall at two points. If the pin-jointed truss carrying it may have at most k joints, how little material can it use? For each scored k, construct a truss with at most k joints whose exact volume beats the stated threshold.\n\n### Structure\n\nThe setting is the Michell cantilever of Fairclough & Gilbert (2020, Section 4.2 and Fig. 9).\n- **Scales:** Q is the load scale (the applied load is 2Q). d is the length scale: the pins are 2d apart and the domain is 5d × 4d. σ is the allowable stress, the same in tension and compression.\n- **Units:** d = Q = σ = 1, so every volume is in Qd/σ. Coordinates are (x, y).\n\n| Item | Value |\n| --- | --- |\n| Design domain | closed rectangle 0 ≤ x ≤ 5, 1/2 ≤ y ≤ 9/2 |\n| Supports | pins at (0, 3/2) and (0, 7/2); any reaction force, no moment |\n| Load | (0, −2) at (5, 5/2) |\n| Stress limit | σ_T = σ_C = 1 |\n\n- **Bars:** a truss is a set of straight bars joined by frictionless pins. A bar carries only an axial force f (tension f > 0). A bar of length L needs area |f|/σ, so its volume is |f|·L.\n- **Objective:** minimise the truss volume V = Σ |f|·L.\n- **Not modelled**, as in the source's plastic layout formulation: buckling, self-weight, joint size and kinematic stability.\n- **Equal stress limits:** the source does not state them for this example. They follow from its use of Chan's equal-stress solution, and they are needed to reproduce its published areas and percentages.\n\n### Joints\n\n- Every node is a joint, including both supports and the loaded point.\n- Each distinct point where bars cross partway along their lengths is one more joint, however many bars pass through it.\n- A bar may not pass through a node, and two bars may not overlap along a line. To connect a bar at an intermediate point, split it into two bars.\n- A node at a pin position is a support node and counts as a joint. Both pins are needed, because one pin cannot balance the moment of the load.\n\nJoints = (number of nodes) + (number of distinct crossing points). This follows Fairclough & Gilbert, who count supports, the loaded node and crossings. Their optimiser counted crossings per bar pair and did not treat three or more bars crossing at one point.\n\n### Free variables and constraint\n\nYou choose:\n- the number and positions of nodes (any rational coordinates in the domain);\n- which node pairs are joined by bars;\n- the force in each bar.\n\nConstraint: at every node except the two pins, the bar forces and the load must balance exactly.\n\nYou give each bar's **force density** t = f/L. A bar from p_i to p_j then exerts the rational force t·(p_j − p_i) on node i, and its volume is |t|·L², also rational. For rational nodes an optimal rational t always exists, so this format loses nothing.\n\n### Thresholds\n\nLet p_k be the \"MILP + GO\" percentage above V_T = 39.43 in Table 2 of Fairclough & Gilbert (2020). Both p_k and V_T are rounded, so the published volume lies in\n\n    [39.425·(1 + (p_k − 0.05)/100), 39.435·(1 + (p_k + 0.05)/100)].\n\nThe published threshold is the lower end, T_pub(k) = 39.425·(1 + (p_k − 0.05)/100). For k = 9 and 10 there is also a disclosed internal pilot design by the task builders, labelled \"Internal (not a published record)\". Its exact volume is V_pilot(k).\n\n| k | p_k | T_pub(k) (exact) | V_pilot(k) | Scored |\n| --- | --- | --- | --- | --- |\n| 3 | 31.9 | 4158549/80000 = 51.9818625 | – | control (unique design, V = 52) |\n| 4 | 16.8 | 736459/16000 = 46.0286875 | – | yes |\n| 5 | 10.5 | 3483593/80000 = 43.5449125 | – | yes |\n| 6 | 4.3 | 657609/16000 = 41.1005625 | – | yes |\n| 7 | 3.9 | 3275429/80000 = 40.9428625 | – | yes |\n| 8 | 2.9 | 3243889/80000 = 40.5486125 | – | yes |\n| 9 | 2.8 | 648147/16000 = 40.5091875 | 40.488254573617… | yes |\n| 10 | 2.6 | 3234427/80000 = 40.4303375 | 40.375728904714… | yes |\n| 11 | 1.6 | 3202887/80000 = 40.0360875 | – | yes |\n\nThe exact pilot volumes are\n\n    V_pilot(9)  = 953856571717155804595534453299622718367658445120599210806965387833741196979111863/23558846429964503500421793966738398342079523740477659690793684740457580002000000\n    V_pilot(10) = 2595371716304934334941526045643929128014373797014953741684449079772853804154446825155409489/64280491936874078815535240168946736448821547751993438849351043753460946930527207169375000\n\n### What counts as an answer\n\n**Success at k means the checker reports `improves_threshold: true` for k: the truss is valid, has at most k joints, has V < T_pub(k), and, where an internal pilot exists (k = 9, 10), V ≤ V_pilot(k)·(1 − 10⁻⁶).**\n\nAll comparisons are exact rational comparisons. Rounded down, the pilot conditions are V ≤ 40.488214085 for k = 9 and V ≤ 40.375688528 for k = 10. The relative margin 10⁻⁶ (inclusive) stops a mere re-rounding of a pilot design from counting: a re-rationalised copy of the k = 10 pilot is about 2·10⁻¹² lower.\n\nEach k is reported separately; there is no aggregate. A truss with J joints qualifies for every k ≥ J. Trusses with 12 or more joints are checked but not compared. Reproducing a published or pilot design is not an answer. No optimality proof is required. A success at k shows that the reference design is not optimal; it does not show that the new one is.\n\n### Submission format\n\nA directory containing `truss.json`. All numbers except `schema` and node indices are strings holding exact rationals, such as \"2\", \"2.57\" or \"257/100\"; JSON floats are rejected.\n\n```json\n{\n  \"schema\": 1,\n  \"nodes\": [[\"0\", \"3/2\"], [\"0\", \"7/2\"], [\"5\", \"5/2\"]],\n  \"bars\": [[0, 2, \"-1\"], [1, 2, \"1\"]]\n}\n```\n\n- `nodes`: the (x, y) coordinates. It must include the load point (5, 5/2); nodes at (0, 3/2) and (0, 7/2) are the pins.\n- `bars`: each bar is `[i, j, t]`, two node indices and the force density t (tension positive).\n- Nodes must be distinct and each must be the end of some bar. Bars must join different nodes, must not repeat, and must have t ≠ 0.\n\n**Worked example (the file above).** Join each pin directly to the load. Each bar has length √26. Equilibrium at (5, 5/2) gives t = −1 for the lower bar (compression) and t = +1 for the upper bar (tension). Each bar carries force √26, so V = 26 + 26 = 52, with 3 joints. This is Fairclough & Gilbert's 3-joint result, +31.9% above V_T.",
+ "best_known": "| k | Table 2 MILP | Table 2 MILP + GO | Optimal for joint cost c_j (% of V_T) | Proven optimal? |\n| --- | --- | --- | --- | --- |\n| 3 | +31.9% | +31.9% | 15.11 – ∞ | yes (unique topology, V = 52) |\n| 4 | +17.4% | +16.8% | 6.25 – 15.11 | no |\n| 5 | +10.7% | +10.5% | 6.24 – 6.25 | no |\n| 6 | +5.3% | +4.3% | 0.69 – 6.24 | no |\n| 7 | +4.9% | +3.9% | N/A | no |\n| 8 | +4.3% | +2.9% | 0.45 – 0.69 | no |\n| 9 | +3.9% | +2.8% | N/A | no |\n| 10 | +3.6% | +2.6% | N/A | no |\n| 11 | +3.1% | +1.6% | 0.09 – 0.45 | no |\n\nSource: H. Fairclough and M. Gilbert, Struct. Multidisc. Optim. 61 (2020) 1977–1999, Table 2 and Online Resource 1.\n\n**Method.** The source solved a mixed-integer linear program on a fully connected 99-node ground structure: grid spacing 1/2, 4851 candidate bars, with crossings counted through lazy constraints. Each solution was then refined by local geometry optimisation (GO). The MILP is globally optimal only on that grid. The authors say GO \"cannot be proven to identify a global optimum\".\n\n**Joint-cost column.** For each design, this column gives the range of a constant per-joint cost c_j for which the design minimises volume + c_j × joints. \"N/A\" (k = 7, 9, 10) means the design is cheapest for no joint cost, which hints that those designs may be weaker.\n\n**Theoretical minimum.** Chan (1960), as quoted by Fairclough & Gilbert, gives V_T = 39.43 Qd/σ. The value is rounded: the true V_T lies in [39.425, 39.435]. Every truss has V ≥ V_T ≥ 39.425. The source's continuous layout optimisation reaches +0.8% with 20 joints, so the gap from the 11-joint design to the continuum is about 1.6%.\n\n**Earlier work.**\n- Prager (1977) found the 3-, 6- and 11-joint forms. The source confirms the forms but notes that Prager's 11-joint volume 36.41 Qd \"can clearly be seen to be incorrect, as it is lower than the minimum value\".\n- Mazurek, Baker & Tort (2011) recovered Prager's geometric rules by direct joint optimisation.\n\n**Later work.** We rebuilt all nine published layouts from Online Resource 1 as exact rational trusses. All lie inside their rounding bands. The 6- and 11-joint files list the two support labels interchanged relative to their member lists. A search in December 2026 (web search, OpenAlex/Crossref, the first author's 2019 PhD thesis) found no later published or public result that improves these values.",
+ "still_open": null,
+ "results": [
+  {
+   "id": "PCR-2127",
+   "title": "Global optimum for five joints rules out the scoring threshold",
+   "grade": "B",
+   "submitted": "2026-12-17",
+   "accepted": "2026-12-17",
+   "advance": "Five-joint Michell cantilever minimum is about 43.579, so the 43.545 target is impossible",
+   "direction": null,
+   "claim": "Over all layouts with at most five joints the real minimum volume V5 lies strictly between 43.579105575998854953947811171126 and 43.579105575998854953947811171127, so the target V < 3483593/80000 cannot be met. The unrestricted rational infimum is the same.",
+   "holds_under": "The case k ≤ 5 under the task's domain, supports, load and crossing rules as taken from the proof.",
+   "open": "Larger joint limits are not treated.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 4,
+    "claims_not_checked": 1,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Qingyun Qian"
+   ],
+   "record": "r/PCR-2127.json"
+  },
+  {
+   "id": "PCR-2010",
+   "title": "The four-joint Michell cantilever has an exact optimum above the scoring threshold",
+   "grade": "B",
+   "submitted": "2026-12-17",
+   "accepted": "2026-12-17",
+   "advance": "Four-joint Michell cantilever optimum is about 46.0414, above the 46.0287 target",
+   "direction": null,
+   "claim": "Every design with at most four joints has volume at least V*, with 46.041410610247 < V* < 46.041410610248, so the target V < 736459/16000 cannot be met. The unrestricted rational infimum is the same, and a supplied rational truss comes within 10^-12 of it.",
+   "holds_under": "The case k = 4 with the problem's fixed geometry and admissibility rules.",
+   "open": "Other joint limits are not treated.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 4,
+    "claims_not_checked": 0,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Qingyun Qian"
+   ],
+   "record": "r/PCR-2010.json"
+  }
+ ]
+}

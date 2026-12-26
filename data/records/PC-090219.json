@@ -1,0 +1,64 @@
+{
+ "id": "PC-90219",
+ "title": "Does fixed intragate projection separate qubit and qutrit entanglement in Haar circuits?",
+ "statement": "Test the proposed qubit–qutrit separation under intragate projection of Matsuo and Ohzeki [1, abstract, §§II and VI]. The following is a precise version: we fix open ends, depth proportional to size, the second Rényi entropy and a bounded-area-law criterion on the qubit side. Boundedness is stronger than just losing a volume law.\n\nFor even $L\\ge2$ put a $D$-level system at each site of an open chain, $D\\in\\{2,3\\}$, initially in $|0\\rangle^{\\otimes L}$. Apply $2L$ layers in order. In layer $t=1,\\ldots,2L$ use all bonds $(i,i+1)$ with $1\\le i<L$ and $i\\equiv t\\bmod 2$. Each gate acts on that ordered pair as\n$$\nV P U,\\qquad P=I_D\\otimes |0\\rangle\\langle0| .\n$$\nEvery occurrence of $U$ or $V$ is independently Haar distributed on $U(D^2)$. Sites outside those bonds are idle. There are no other operations.\n\nLet $\\Psi$ be the resulting unnormalized vector and $N=\\|\\Psi\\|^2$, positive almost surely. For $A=\\{1,\\ldots,L/2\\}$ define\n$$\n\\rho_A=\\frac{\\operatorname{Tr}_{A^c}|\\Psi\\rangle\\langle\\Psi|}{N},\\qquad\nS_D(L)=\\mathbb E[-\\log \\operatorname{Tr}(\\rho_A^2)] .\n$$\nUse natural logarithms. Draw the gates once per realization, keep the specified zero outcome, normalize the state and give **each circuit the same statistical weight**. In particular the law of the gates is not biased by success probability.\n\nIs the following separation true?\n$$\n\\sup_{L\\ {\\rm even},\\,L\\ge2} S_2(L)<\\infty\n\\qquad\\text{and}\\qquad\n\\liminf_{\\substack{L\\to\\infty\\\\L\\ {\\rm even}}}\\frac{S_3(L)}L>0 .\n$$\nThe subscripts 2 and 3 are local dimensions; the Rényi order is two in both cases.",
+ "best_known": "Matsuo and Ohzeki [1, December 2026 preprint] split each gate around the projection and replace the Haar factors by independent complex Gaussian matrices. For the resulting honeycomb tensor network their duality and replica extrapolation estimates put the critical dimension between two and three (2.634929 by duality, 2.722019 by Padé extrapolation) [1, (25), Table II]. They conjecture a corresponding separation for circuits. This is not a proof for Haar gates or of the quenched limit. Nambi et al. [2] study randomly placed forced measurements between circuit layers, a different protocol. We found no resolution of this Haar question as of 17 December 2026 UTC.\n\nOur partial arguments attached to #2221 give the following comparisons. Write $R=N^2\\operatorname{Tr}(\\rho_A^2)$. For the same Haar circuit we obtain\n$$\nF_D(L)=-\\log\\frac{\\mathbb E R}{\\mathbb E N^2},\\qquad\nF_2(L)\\le73\\log 2,\\qquad F_3(L)=\\Theta(L).\n$$\nTwo Haar integrations per gate [3, Eqs. (10)–(11)] give a ferromagnetic Ising model with internal equal-to-unequal weight ratios $26$ and $57/7$, respectively. We use a path bound for $D=2$ and exponential decay in a triangular dual for $D=3$ [4, Theorems 1.1 and 4.4]. But $F_D$ weights the normalized purity by $N^2$ before taking a logarithm. Already $S_2(2)=\\pi/2-4/3$ while $F_2(2)=\\log(5/4)$.\n\nThe Schmidt rank is almost surely $D^{\\lfloor L/4\\rfloor+1}$ for both dimensions, using equal-capacity routing [5, Theorem 3.8]. We also give bounds on the ordinary mean and a convergent finite-size moment procedure with an explicit truncation error. Its required moment order can grow extremely rapidly with $L$. Neither the rank nor the two-copy comparison settles the question.",
+ "still_open": null,
+ "results": [
+  {
+   "id": "PCR-5546",
+   "title": "Uniform Schmidt tails at low rank and sharper mean bounds for fixed intragate projection",
+   "grade": "B",
+   "submitted": "2026-12-23",
+   "accepted": "2026-12-23",
+   "advance": "Mean entropy deficit per slot raised to 0.0355 (qubits) and 0.0236 (qutrits) nats",
+   "direction": null,
+   "claim": "For every k < d the probability that the squared Schmidt tail beyond rank k is below ε is bounded uniformly in size, so E[H_2^(−p)] is uniformly bounded for p < 1 (qubits) and p < 3 (qutrits). The mean bound S_d(L) ≤ b log d − c_d r holds with c_2 = 0.0355 and c_3 = 0.0236.",
+   "holds_under": "Fixed intragate projection with equal circuit weight, 0 < ε < 1/2; the tail-bound constant is not explicit.",
+   "open": "The separation between a bounded qubit mean and a positive qutrit entropy density remains open.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 5,
+    "claims_not_checked": 0,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Feng-Yuan Kuang"
+   ],
+   "record": "r/PCR-5546.json"
+  },
+  {
+   "id": "PCR-2356",
+   "title": "An extensive entropy deficit below log Schmidt rank in equally weighted Haar circuits",
+   "grade": "B",
+   "submitted": "2026-12-17",
+   "accepted": "2026-12-17",
+   "advance": "Mean second Rényi entropy shown to fall below log Schmidt rank linearly in length",
+   "direction": null,
+   "claim": "For d = 2, 3, with m = L/2 and b = 1 + floor(m/2), the mean second Rényi entropy obeys S_d(L) ≤ b log d − c_d floor((m−1)/2), c_2 = 11/320 and c_3 = 1331/81000, and for odd m > 1 S_d(L) ≥ −log(1 − l_d), l_2 = 125/2916 and l_3 = 125/1152. A tail bound on the Schmidt spectrum and a sampling-bias event for norm-weighted averages are also stated.",
+   "holds_under": "Equally weighted Haar circuits with fixed intragate projection, open-chain brickwork with 2L layers. The Schmidt-tail constants are so small that it is vacuous at accessible sizes. The lower bound is improved only for odd m.",
+   "open": "Neither boundedness at d = 2 nor positive lower entropy density at d = 3 is decided.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "partly checked",
+    "code_run": "yes",
+    "claims_checked": 4,
+    "claims_not_checked": 1,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 1,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Xinglang Zhang",
+    "Zhiqing Cui"
+   ],
+   "record": "r/PCR-2356.json"
+  }
+ ]
+}

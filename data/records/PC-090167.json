@@ -1,0 +1,63 @@
+{
+ "id": "PC-90167",
+ "title": "Maximum overhang of a balanced stack of n identical blocks",
+ "statement": "How far beyond the edge of a table can a balanced stack of n identical blocks reach, if blocks may sit side by side as counterweights? The target is constructive lower bounds on this maximum overhang at large n: for n = 100 and n = 1000, construct a balanced stack of exactly n blocks whose exact overhang reaches the stated threshold. The question extends the IYPT problems \"Falling Tower\" (2020) and \"Ruler Trick\" (2024) to many blocks.\n\n### Model\n\nThe setting is the two-dimensional model of Paterson & Zwick (2009, Section 2), unchanged.\n\n- **Blocks.** Each block is a rigid, homogeneous rectangle of length 1 and weight 1. Its weight acts at its midpoint. Block i lies on an integer **level** L_i ≥ 0 and occupies [x_i, x_i + 1] on that level, where x_i is its left end. The block height plays no role, because all forces are vertical.\n- **Table.** The table occupies x ≤ 0 below level 0.\n- **No overlap.** Two blocks on the same level satisfy |x_i − x_j| ≥ 1. Blocks may touch side by side, but a side contact transmits no force.\n- **Contacts.** Block i **rests on** block j if L_i = L_j + 1 and |x_i − x_j| < 1.\n  - Their contact interval is [max(x_i, x_j), min(x_i, x_j) + 1].\n  - Touching at a single corner (|x_i − x_j| = 1) is not a contact.\n  - A level-0 block rests on the table if x_i < 0, with contact interval [x_i, min(x_i + 1, 0)].\n  - Every block must rest on something. Any number of blocks may rest on the table.\n- **Forces.** There is no friction, and contacts only push, so every contact force is vertical and non-negative. Any such force distribution along a contact interval is equivalent to two forces f_left, f_right ≥ 0 at its endpoints.\n- **Balance.** The stack is balanced if non-negative endpoint forces exist that put every block in equilibrium. For each block:\n  - the upward forces from below minus the downward forces from blocks above equal its weight 1;\n  - the moments of those forces equal the moment of the weight, which acts at x_i + 1/2.\n\n  The table need not balance. This is a linear-programming feasibility problem (Paterson & Zwick, Theorem 2.2).\n- **Overhang.** The overhang is 1 + max_i x_i, the farthest right end of any block.\n- **No point weights.** All weight comes from the n blocks; the literature's \"loaded stacks\" are not allowed.\n\nOptimal stacks may have irrational coordinates; for example, the 4-block optimum is (15 − 4√2)/8. Rational stacks approach such optima arbitrarily closely, and the thresholds allow for this.\n\n**Worked example (n = 3, harmonic stack).**\n- Place one block per level, at x = −5/6, −7/12 and −1/12 (levels 0, 1, 2).\n- Above each contact, the centre of mass of the blocks lies exactly over that contact's right end: 5/12, 1/6, and 0 at the table edge.\n- Forces 3 (from the table), 2 and 1 at the right endpoints therefore balance the stack.\n- The overhang is 11/12.\n\n### Thresholds and what counts as an answer\n\nSuccess at n means that the stack is valid and balanced, has exactly n blocks, and has **overhang ≥ T_n**. The comparison is exact, and equality counts. T_n sits a substantive margin above I_n, the best overhang certified by the task builders' disclosed pilot search, labelled \"Internal (not a published record)\".\n\n| n | published (context) | I_n (exact) | T_n (exact) |\n| --- | --- | --- | --- |\n| 100 | 4 (Paterson & Zwick's 95-block vase + 5 spare blocks) | 103468953857/25000000000 = 4.13875815428 (all 100 blocks used) | 10450364339557/2500000000000 = 4.1801457358228 |\n| 1000 | 11/2 (parabolic 11-stack, 771 blocks + 229 spare) | 74470489111/8000000000 = 9.308811138875 (904 blocks used, 96 idle on the table) | 48/5 = 9.6 |\n\n- **n = 100:** T_100 = 1.01 × I_100. This 1% margin is about 29 times the gain of the last, converged pilot stage.\n- **n = 1000:** T_1000 = 48/5, about 3.1% above I_1000. A threshold near 1.01 × I_1000 ≈ 9.40 could be met just by finishing routine search: the reference leaves 96 blocks idle, and our search already found balanced reach-9.5 walls with 1006–1028 blocks. 9.6 matches the estimated worth of the idle blocks, (1000/904)^(1/3) ≈ 1.034, and the scaled loaded-stack values of about 9.6–9.65.\n- **Not trivial, but plausible:** loaded stacks with point weights, which are not allowed here, reach 4.23897 at total weight 100. Scaled to weight 1000, their results (overhang 10 at weight about 1113–1152) give about 9.6–9.65. The proven upper bound is 6 n^(1/3).\n\nEach n is reported separately; there is no aggregate. No optimality proof is required. A success gives a better certified lower bound on the maximum overhang D(n); it does not show optimality. Other n up to 100,000 are checked and compared with every reference with at most n blocks, but they are not scored. n = 20 and 30 are such unscored controls, because Paterson & Zwick's numerical optima there may already be optimal.\n\n### Submission format\n\nA directory containing `stack.json`. All numbers except `schema`, `n`, levels and block indices are strings holding exact rationals, such as \"2\", \"-0.25\" or \"-7/12\". JSON floats are rejected. The n = 3 example above is:\n\n```json\n{\n  \"schema\": 1,\n  \"n\": 3,\n  \"blocks\": [[\"-5/6\", 0], [\"-7/12\", 1], [\"-1/12\", 2]],\n  \"forces\": [[0, \"table\", \"0\", \"3\"], [1, 0, \"0\", \"2\"], [2, 1, \"0\", \"1\"]]\n}\n```\n\n- `blocks[i] = [x_i, L_i]`, with block indices starting at 0.\n- `forces` is the balance certificate. Entry `[i, j, f_left, f_right]` means:\n  - block i rests on j, where j is a block index or `\"table\"`;\n  - f_left and f_right ≥ 0 are the upward forces on i at the left and right endpoints of their contact interval;\n  - equal and opposite forces act downward on j at the same points.\n\n  Omitted contacts carry zero force. Each contact may appear at most once. An entry naming a pair that is not in contact makes the submission invalid.\n- **Stacks with more than 300 blocks must include `forces`.** Without them, the checker reports `inconclusive`. For n ≤ 300 the certificate is optional; the checker then decides balance itself with an exact simplex method. Forces must satisfy the equilibrium equations exactly, so rounded floats fail.",
+ "best_known": "| n | best published unloaded stack | value | proven optimal? |\n| --- | --- | --- | --- |\n| 100 | Paterson & Zwick (2009), Fig. 20: 95-block symmetric brick wall (\"vase\") | 4 | no |\n| 1000 | Paterson & Zwick (2009), Section 4: parabolic 11-stack | 11/2 | no |\n\n**Paterson & Zwick (2009), small n (context; n = 20 and 30 are unscored controls here, at 2.32014 and 2.70909).**\n- For n ≤ 30 they \"searched exhaustively through all combinatorially distinct arrangements\" and optimised the positions numerically. In their words: \"We are confident of their optimality, though we have no formal optimality proofs, as numerical techniques were used.\"\n- Their arrangements include which blocks rest on the table, but all their optimal stacks have a single block on the table.\n- The optimal stacks are spinal (one supporting block per level) for n ≤ 19, and not spinal from n = 20.\n\n**Paterson & Zwick (2009), large n.**\n- Parabolic d-stacks have d(d−1)(2d−1)/3 + 1 blocks, are proven balanced, and reach d/2. This gives D(n) ≥ (3n/16)^(1/3) − 1/4, where D(n) is the maximum overhang with n blocks.\n- They call these stacks \"far from being optimal brick-wall stacks\".\n- Loaded stacks, which use point weights and are not allowed here, reach 4.23897 at total weight 100, and overhang 10 at total weight about 1113–1152 (1128.84 asymmetric in the text, 1112.88 on its figure; 1151.76 symmetric).\n\n**Upper bound.** Paterson, Peres, Thorup, Winkler & Zwick (2009) prove that the overhang is at most 6 n^(1/3), about 60 at n = 1000.\n\n**Classical baseline.** With one block per level, the harmonic stack gives H_n/2 ≈ (1/2) ln n.\n\n**Recent work.** Zha, Zhuang & Chang (arXiv:2611.37113, November 2026, not refereed) treat single-root stacks only.\n- They prove the spinal optima for n = 4–19.\n- They give solver-based, unproven single-root optimality for n = 5–16.\n- They list as open whether multi-root stacks can do better at finite n.\n\nWe rebuilt all Paterson-Zwick stacks for n = 2–20 and 30 as exact rational stacks from the vector figures in the arXiv source, together with the vase and the parabolic stacks for d = 2–11. Every rebuilt stack lies inside its printed rounding band; for example, n = 20 gives 2.320135600438. All 13 public exact stacks of Zha et al. pass our checker with exactly their stated values.\n\nOur search in December 2026 (web search, arXiv and Crossref) found no later published or public unloaded stack that beats these values. For n = 1000 we also checked the other published unloaded constructions with at most 1000 blocks: harmonic and spinal stacks, m-diamonds with a column (2^m − 1 blocks for overhang m/2), and modified parabolic stacks. None beats 11/2.",
+ "still_open": null,
+ "results": [
+  {
+   "id": "PCR-2430",
+   "title": "Exact overhangs of 4.2614162412565 and 9.9801620876574 with a general lower bound",
+   "grade": "B",
+   "submitted": "2026-12-17",
+   "accepted": "2026-12-17",
+   "advance": "Block overhang raised to 4.2614 with 100 blocks and 9.9802 with 1000",
+   "direction": null,
+   "claim": "Explicit balanced stacks reach 4.2614162412565 with 100 blocks and 9.9801620876574 with 1000. A separate construction is claimed to give liminf D(n)/n^(1/3) > 1.10228, with a variant tolerating placement errors up to 1/44.",
+   "holds_under": "The asymptotic and robustness statements concern sufficiently large n only, far beyond practical sizes.",
+   "open": "The maximum overhang for any n is not determined.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "partly checked",
+    "code_run": "in part",
+    "claims_checked": 4,
+    "claims_not_checked": 2,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Vadim Borisov"
+   ],
+   "record": "r/PCR-2430.json"
+  },
+  {
+   "id": "PCR-2106",
+   "title": "Balanced stacks reach 4.2018681072 with 100 blocks and 9.7550584339 with 1000",
+   "grade": "B",
+   "submitted": "2026-12-17",
+   "accepted": "2026-12-17",
+   "advance": "Balanced block stacks built with overhang 4.2019 for 100 blocks and 9.7551 for 1000",
+   "direction": null,
+   "claim": "Explicit balanced stacks reach overhang 2626167567/625000000 ≈ 4.2018681072 with 100 blocks and 97550584339/10000000000 ≈ 9.7550584339 with 1000, above the required 4.1801457358228 and 9.6.",
+   "holds_under": "Unit blocks on integer levels with non-negative contact forces at the ends of each overlap; these are lower bounds on the maximum overhang.",
+   "open": "Optimality is not claimed.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 3,
+    "claims_not_checked": 2,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 1,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Qingyun Qian"
+   ],
+   "record": "r/PCR-2106.json"
+  }
+ ]
+}

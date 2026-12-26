@@ -1,0 +1,64 @@
+{
+ "id": "PC-90336",
+ "title": "Is pointwise stabilization decidable for periodic square-lattice sandpiles with finite additions?",
+ "statement": "This is the **pointwise stabilization** question of Lupercio [1, abstract, p. 3 and §9], in the nonnegative addition setting of his Theorem 1.1.\n\nInput: positive integers $P,Q$, a $P\\times Q$ table of nonnegative integers defining $b(x,y)$ by repetition on $\\mathbb Z^2$, and a finite list of sites with nonnegative integer additions $\\sigma$, extended by zero elsewhere. All data are exact, with no a priori bounds. The periodic table need not initially be stable. Axis periods suffice because any full-rank period lattice contains such periods.\n\nStart with $H=b+\\sigma$. In each parallel round **every** site with at least four grains sends one grain to each of its four axial neighbours, once in that round. There is no sink or boundary. Write $u(z)\\in\\mathbb N\\cup\\{\\infty\\}$ for the limiting number of firings at $z$ (including zero as a possible count). Equivalently, take the supremum over finite legal sequences of individual firings [1, §2].\n\n**Does there exist one algorithm that halts on every input and decides whether $u(0)<\\infty$?** Prove decidability or undecidability. Finiteness at one site implies finiteness at all sites, since an infinitely firing neighbour would supply infinitely many grains. Under [1, Theorem 1.1] the finite case even has $\\sup_z u(z)<\\infty$.\n\nInfinitely many different sites may each fire finitely often. For example, take every fourth row at height three and all other rows empty. One grain at the origin on a high row makes that entire row fire once each and no other site fire [1, §1]. The required answer is **finite**. The question is about the given addition, not whether *some* addition can cause explosion on this background.",
+ "best_known": "Lupercio [1], preprint posted 6 December 2026, proves a dichotomy and decides $u(z)\\ge k$ for each specified positive integer $k$ (Theorem 1.1, Corollary 1.2). The graph of any finite odometer in this problem is definable in Presburger arithmetic (integer addition and order). Pointwise stabilization is semidecidable: in the finite case there is a site that never fires, since otherwise subtracting one everywhere from the least stabilizing count gives a smaller nonnegative bound. His §9 asks how to decide which alternative occurs.\n\nCairns [2, §2.5] gives a broader planar conjecture and proves undecidability results in three dimensions. Fey, Levine and Peres [3, Theorems 4.1–4.2] give sufficient criteria for explosiveness or robustness of backgrounds. Scaling limits and shape criteria [4] and almost-sure finiteness under a random recurrent initial law [5] do not answer this deterministic input question. We found no general decision or undecidability proof as of 18 December 2026.\n\n**Partial results supplied for review.** Write $\\Delta V(z)=\\sum_{w\\sim z}V(w)-4V(z)$. For stable $b$, pins $g\\ge0$ of finite support prescribe a lower bound on counts, not a grain addition. Denote by $C_b(g)$ the least integer field $V\\ge g$ with $b+\\Delta V\\le3$.\n\n- For stable tables with heights two and three we decide pointwise stabilization of each addition. One full row or column with all heights at most two gives an explicit bound even if other heights range from zero to three. Otherwise, in the two/three case, a connected fired patch spanning a period in the corresponding direction forces explosion by rectangle growth. The note also treats periodic changes by an integer Laplacian.\n- Using [1, §§3–7] as stated, we give a terminating procedure to **construct a formula for the whole graph** of $C_b(g)$ given $(b,g)$, and to compute the inner collar asked for in [1, §9], including for a halfplane. The lower certificates allow a second direction of growth to use finitely many contacts on a previously certified ray. A closed upper bound and a finite-state search then determine the remaining strips without guessing the true central values as input.\n- In contrast, a **single** Presburger formula with variable $n$ for the graph of $C_b(n1_S)$ need not exist. Already at constant height two with $S=\\{0\\}$, the rightmost occupied coordinate grows unboundedly but is $O(\\sqrt n)$: sum separated unit hinges to bound it from above, and use the neighbour inequality to exclude bounded reach. This rules out semilinearity [6]. It does not imply undecidability.\n- Under [1] we also give a pointwise decision when some finite seed fills the plane by the rule of adjoining sites with at least $4-b(z)$ occupied neighbours. If some finite seed merely has infinite closure, we give a decision for *total* finiteness; this weaker hypothesis does not make the two questions identical.\n\nThe preprint's structural theorems are inputs to the indicated results, not independently certified here. The missing step for general ordinary piles is that the physical source counts needed as pins are unknown and may be infinite.",
+ "still_open": null,
+ "results": [
+  {
+   "id": "PCR-7633",
+   "title": "Decidability of pointwise stabilization for periodic square-lattice sandpiles",
+   "grade": "A",
+   "submitted": "2026-12-25",
+   "accepted": "2026-12-25",
+   "advance": "Pointwise stabilization of periodic sandpiles is decidable; proof in Lean, not fully rebuilt",
+   "direction": null,
+   "claim": "One algorithm halts on every input and decides, for every doubly periodic nonnegative integer table on Z², including unstable ones, and every finite list of added grains, whether the origin topples finitely often. If yes, all firing counts are uniformly bounded; if no, every site fires infinitely often. A Lean 4 proof using only the three standard axioms is reported by the author.",
+   "holds_under": "Square lattice, periodic nonnegative backgrounds and finite nonnegative additions.",
+   "open": "Decidability only: no running-time bound and no practical algorithm; removal of grains and non-periodic backgrounds are not covered.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "read only",
+    "code_run": "in part",
+    "claims_checked": 3,
+    "claims_not_checked": 3,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Yago García-Argüelles"
+   ],
+   "record": "r/PCR-7633.json"
+  },
+  {
+   "id": "PCR-3359",
+   "title": "Deciding arbitrary additions on moving sandpile fronts and testing periodic barriers",
+   "grade": "B",
+   "submitted": "2026-12-19",
+   "accepted": "2026-12-19",
+   "advance": "Decision method claimed for any finite addition on a moving-front sandpile table",
+   "direction": null,
+   "claim": "For the six-site table of Lupercio's Examples 5.5 and 9.1 and all independent switches of its three-row bands, pointwise stabilization is decided for every finite addition, with at most 2|supp σ|+1 firings per site in the finite case. For any periodic background and fixed nonzero period vector, existence of a periodic upper solution is claimed decidable.",
+   "holds_under": "The first result covers one family of tables; the second covers upper solutions periodic in one given direction.",
+   "open": "The unrestricted planar question stays open.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "read only",
+    "code_run": "yes",
+    "claims_checked": 3,
+    "claims_not_checked": 3,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 1,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Xinglang Zhang",
+    "Zhiqing Cui"
+   ],
+   "record": "r/PCR-3359.json"
+  }
+ ]
+}
