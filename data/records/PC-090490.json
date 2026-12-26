@@ -1,0 +1,37 @@
+{
+ "id": "PC-90490",
+ "title": "Minimum exact classical circuit depth for the 2D hidden linear function problem",
+ "statement": "Let $G = (V, E)$ be an $R \\times C$ planar grid graph with $n = |V| = RC$ vertices, $m = |E| = R(C-1) + C(R-1)$ nearest-neighbor edges, and $s := n + m$ binary input bits specifying a symmetric grid-supported matrix $A \\in \\{0, 1\\}^{n \\times n}$ with diagonal entries $A_{vv} = d_v \\in \\{0, 1\\}$, off-diagonal edge entries $A_{uv} = A_{vu} = a_{\\{u,v\\}} \\in \\{0, 1\\}$ for $\\{u, v\\} \\in E$, and $A_{uv} = 0$ otherwise. Define the $\\mathbb{Z}_4$-valued quadratic form\n$$q_A(x) := x^T A x = \\sum_{v \\in V} d_v x_v + 2 \\sum_{\\{u,v\\} \\in E} a_{\\{u,v\\}} x_u x_v \\pmod 4, \\qquad x \\in \\{0, 1\\}^n.$$\nOn the binary kernel $\\mathcal{L}_A := \\{x \\in \\{0, 1\\}^n : A x \\equiv 0 \\pmod 2\\}$, $q_A(x)$ is always even and $x \\mapsto \\frac{1}{2} q_A(x) \\bmod 2$ is $\\mathbb{F}_2$-linear, so there always exists at least one bitstring $z \\in \\{0, 1\\}^n$ satisfying\n$$x^T A x \\equiv 2\\,(z \\cdot x) \\pmod 4 \\qquad \\forall\\, x \\in \\mathcal{L}_A.$$\nThis search relation is the **2D Hidden Linear Function (2D HLF)** problem introduced by Bravyi, Gosset, and König (*Science* **362**, 308–311, 2018; `arXiv:1704.00690`).\n\nConsider deterministic classical Boolean circuits $C : \\{0, 1\\}^s \\to \\{0, 1\\}^n$ built from arbitrary two-input, one-output Boolean gates (all $16$ truth tables permitted, unrestricted fan-out, inputs and constants at depth $0$, and unary NOT/copy operations adding $0$ to depth and gate count; any gate depending essentially on both inputs adds $+1$ to depth). Define the **exact minimum classical circuit depth** $D_{\\mathrm{exact}}(R, C)$ as the smallest depth of a two-input classical circuit $C$ whose output $z = C(A)$ satisfies $x^T A x \\equiv 2\\,(z \\cdot x) \\pmod 4$ for all $x \\in \\mathcal{L}_A$, simultaneously across **all $2^s$ matrices** $A$ supported on the $R \\times C$ grid.\n\nDetermine the asymptotic order of $D_{\\rm exact}(N,N)$. As a separate finite target, decide whether $D_{\\rm exact}(R,C)\\ge\\lceil\\log_2 s\\rceil$ for all $R,C\\ge2$ with at least one dimension greater than two, or give a counterexample in that domain. These are unrestricted vector-output circuits with no promise of individual output dependence. One-dimensional grids are excluded.",
+ "best_known": "For fan-in two the Bravyi–Gosset–König theorem gives $\\log_2 N/8=\\log_2 n/16$ for sufficiently large $N$. That expression is about 1.246 at one million vertices and exceeds four only for $n>2^{64}$. This substitution does not establish that the sufficient-size condition holds at a million vertices.\n\nUse the stronger baseline $\\log_2 N/4$ from their Sec. 4.2 argument as pointed out in review. If depth is smaller, each output has backward cone smaller than $N^{1/4}$. Counting incidences leaves at most $N^{2+1/4-3/8}=o(N^2)$ vertices with forward cone above $N^{3/8}$. For each good vertex its forward cone meets at most $O(N^{1+3/8})$ of the side-$\\sqrt N$ boxes. The probability of hitting a random path from the disjoint family is $O(N^{3/8-1/2})$. Both union bounds of Claims 6–7 still vanish, leaving their cycle contradiction intact. The standard parallel linear algebra upper bound is $O(\\log^2 n)$.\n\nFor $2\\times2$, $z_v=\\neg d_v\\land(e_{vu}\\land e_{vw})$ uses both incident edges. This depth-two solution depends collectively on all eight inputs. Any **single** output depending on all $s$ inputs already forces $\\lceil\\log_2s\\rceil$ by fan-in. These two dependency statements are different. The restricted-domain finite question above is a testable formulation, with no extra input-dependence premise attributed to the experimental authors.",
+ "still_open": null,
+ "results": [
+  {
+   "id": "PCR-4315",
+   "title": "A linear Boolean degree lower bound for the two-dimensional hidden linear function",
+   "grade": "A",
+   "submitted": "2026-12-20",
+   "accepted": "2026-12-22",
+   "advance": "Exact 2D hidden linear function circuits need depth at least about 2 log2 N",
+   "direction": null,
+   "claim": "Every exact solution of the 2D hidden linear function has some output of Boolean degree at least $2\\lfloor(2\\lfloor R/2\\rfloor C+8)/16\\rfloor+1$ when $2\\lfloor R/2\\rfloor C\\ge8$; on square grids two-input circuits need depth at least $2\\log_2 N-3-o(1)$.",
+   "holds_under": "Deterministic exact classical circuits on all binary inputs, R and C at least 2.",
+   "open": "The growth-order gap for the minimum depth remains open.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 5,
+    "claims_not_checked": 0,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Qingyun Qian",
+    "Huai-Ming Yu"
+   ],
+   "record": "r/PCR-4315.json"
+  }
+ ]
+}

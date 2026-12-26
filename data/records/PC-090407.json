@@ -1,0 +1,37 @@
+{
+ "id": "PC-90407",
+ "title": "A narrower Z→μμ peak from per-muon momentum corrections in CMS 2016 open data (data track)",
+ "statement": "This is a data analysis track task, prepared with the data task template of #2619 (`docs/data-track/task-template.md`). It uses real CMS detector data (CMS open data, record 30522); no simulation is used.\n\nThe Z boson has a known natural width (Γ_Z = 2.4955 GeV). When the Z→μμ dimuon mass peak is fitted with that width held fixed, the remaining width is the detector's momentum resolution. **Task:** supply a correction of each muon's transverse momentum, computed only from that muon's own reconstructed quantities, that makes the fitted resolution of the Z peak as small as possible on later, held-out runs. The corrected momenta must still put the J/ψ, the Υ(1S) and the Z at their correct masses, including in bins of muon pseudorapidity and charge.\n\n- **Submission format:** a declarative per-muon correction table, q/pT → a·q/pT + b + Σ c_f·x_f, binned only in the muon's own allowed fields (at most 20,000 bins). `check.py` applies it to every test muon itself. Partner, pair, event, run and isolation information cannot be used.\n- **Metric (lower is better):** S, the event-weighted Gaussian core width of the Z peak over three |η| categories. The fit is a Breit–Wigner with Γ_Z fixed, convolved with a Crystal Ball, plus background.\n- **Uncertainty:** bootstrap over luminosity sections.\n- **Split:** by run in time order within Run2016G: 35 train, 11 validation and 13 test runs, about 290k Z candidates in test.",
+ "best_known": "- **Best public result:** the published CMS beam-spot pT correction (CMS Collaboration, \"Evidence for Higgs boson decay to a pair of muons\", JHEP 01 (2021) 148, arXiv:2009.04363, Section 5), applied after the Rochester UL2016 scale correction.\n  - The paper describes \"an analytical correction to the muon pT proportional to the product of the muon p²T, its charge, and the minimum distance in the transverse plane between the muon track and the beam position\". It reports this correction to be equivalent to refitting the track with the interaction-point constraint, and to improve the resolution by 3 to 10 %.\n  - CMS has not released it as a table for open data. We rerun the 2016 coefficients that are public in two analyst repositories (MiT-HEP/ChargedHiggs `GeoFit.cpp`; kondratyevd/hmumu-coffea `geofit.py`; identical values, derived for the pre-UL reconstruction).\n  - On the test runs it gives **S = 1.2137 ± 0.0100 GeV**, and 1.2130 GeV in its exact functional form (applied for |dxybs| < 0.1 cm).\n- **Rochester UL2016 alone** (Bodek et al., EPJC 72 (2012) 2194; file from cms-btv-pog/BTVNanoCommissioning, MIT) gives S = 1.2882 GeV. It is the best public *scale* correction for this NanoAOD, but it does not narrow the peak. Uncorrected momenta give S = 1.2808 GeV and fail the scale checks.\n- **Scoring line:** S = 1.2115 ± 0.0099 GeV, from our re-derivation of the published beam-spot technique on the training runs. The pilot applies the Rochester scale correction, then a correction linear in `dxybs` per (η, charge, pT) bin, plus a global scale. It is statistically equivalent to the published technique (difference 0.0021 ± 0.0015 GeV, paired) and numerically the better of the two. The beam-spot correction is not our idea.\n- **Strong target:** open-ended. Any further significant narrowing beyond the published technique counts, which the paper reports to be already equivalent to a constrained refit. We do not claim a known route to a specific value; 1.15 GeV is an illustrative milestone only.\n- Freeze date: 2026-12-18.",
+ "still_open": null,
+ "results": [
+  {
+   "id": "PCR-3801",
+   "title": "Per-muon CMS 2016 momentum correction achieving S = 1.1817 GeV (2.458% gain, 9.51σ) and tracking-only control",
+   "grade": "B",
+   "submitted": "2026-12-19",
+   "accepted": "2026-12-21",
+   "advance": "CMS 2016 dimuon score lowered from 1.2115 to 1.1817 GeV with a per-muon table",
+   "direction": null,
+   "claim": "An 11,024-bin per-muon correction gives S = 1.1817365 ± 0.0097541 GeV on the test runs against the pilot's 1.2115156 GeV. A tracking-only control without the spectrum prior gives S = 1.2036934 GeV, a 0.646% gain.",
+   "holds_under": "Fixed line-shape score on CMS 2016 Open Data, checked from submitted aggregates. It is a partial result and is not listed as an official record improvement under v1.1.",
+   "open": "It does not show that intrinsic muon tracking resolution improved.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "partly checked",
+    "code_run": "in part",
+    "claims_checked": 6,
+    "claims_not_checked": 2,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Huai-Ming Yu",
+    "Qingyun Qian"
+   ],
+   "record": "r/PCR-3801.json"
+  }
+ ]
+}

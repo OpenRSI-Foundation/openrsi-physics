@@ -1,0 +1,65 @@
+{
+ "id": "PC-90434",
+ "title": "Can the exact n-qubit quantum Fourier transform be implemented in O(n) gates?",
+ "statement": "For each integer $n \\ge 1$, let $F_{2^n}$ denote the exact $n$-qubit quantum Fourier transform modulo $2^n$ on $(\\mathbb{C}^2)^{\\otimes n}$, defined on computational basis states $|x\\rangle$ ($0 \\le x < 2^n$) by\n$$F_{2^n} |x\\rangle := 2^{-n/2} \\sum_{y=0}^{2^n - 1} e^{2\\pi i\\, x y / 2^n}\\, |y\\rangle.$$\n\nConsider a family of quantum circuits $\\{C_n\\}_{n \\ge 1}$, where $C_n$ acts on $n$ data qubits and $a(n) \\ge 0$ clean ancilla qubits initialized in $|0\\rangle^{\\otimes a(n)}$, built from arbitrary exact one- and two-qubit unitary gates on arbitrary pairs of wires (unrestricted all-to-all connectivity). Each application of a one-qubit or two-qubit unitary counts as one gate, including gates acting on ancillas. The circuit $C_n$ must implement $F_{2^n}$ **exactly and coherently** with clean ancilla restoration:\n$$C_n\\!\\left(|\\psi\\rangle \\otimes |0\\rangle^{\\otimes a(n)}\\right) = e^{i\\phi_n} \\left(F_{2^n} |\\psi\\rangle\\right) \\otimes |0\\rangle^{\\otimes a(n)} \\qquad \\text{for every } |\\psi\\rangle \\in (\\mathbb{C}^2)^{\\otimes n}$$\nfor some global phase $\\phi_n \\in \\mathbb{R}$ independent of $|\\psi\\rangle$.\n\nRequire **polynomial-time uniformity**: there exists a single deterministic classical algorithm that, on input $n$ (in unary), outputs the ordered sequence of gates and their qubit indices in time $\\operatorname{poly}(n)$, and on input $(n, g, p)$ approximates every matrix entry of gate $g$ to additive error at most $2^{-p}$ in time $\\operatorname{poly}(n, p)$. The quantum circuit executes those exact unitaries at unit cost per gate.\n\n**Question:** Does there exist a polynomial-time uniform family of exact coherent quantum circuits $\\{C_n\\}_{n \\ge 1}$ implementing $F_{2^n}$ with clean ancillas and linear total gate count\n$$\\operatorname{size}(C_n) = O(n)?$$\n\n*(Scope note: This question concerns exact coherent unitary synthesis of the abelian Fourier transform $F_{2^n}$ over $\\mathbb{Z}/2^n\\mathbb{Z}$ with arbitrary exact one- and two-qubit gates at unit cost and polynomial-time uniformity. Approximate QFT circuits, which already achieve $O(n\\log(n/\\varepsilon))$ gates or $O_\\delta(n(\\log\\log n)^{1/2+\\delta})$ Clifford+$T$ gates, fault-tolerant $T$-count metrics, non-uniform circuit families, or polynomial-size QFTs for arbitrary non-abelian finite groups do not settle this problem. Proving an unconditional superlinear lower bound $\\operatorname{size}(C_n) = \\omega(n)$ for uniform circuits, or for unrestricted non-uniform circuits, resolves it in the negative.)*",
+ "best_known": "A sequence of 2000–2026 breakthroughs has compressed the exact QFT gate complexity from $\\Theta(n^2)$ down to $n(\\log n)^{1/2+o(1)}$ conditionally, leaving the **unconditional** separation from $O(n)$ open:\n\n- **Textbook quadratic circuit and elementary linear lower bound:** The standard Coppersmith / textbook circuit implements $F_{2^n}$ exactly with $0$ ancillas using $n$ Hadamard gates, $n(n-1)/2$ controlled phase rotations, and $\\lfloor n/2 \\rfloor$ swaps ($\\Theta(n^2)$ gates total). Conversely, every exact circuit requires at least $n - 1$ two-qubit gates because an output wire depends nontrivially on all $n$ input wires and tracing backward through $g$ two-qubit gates can reach at most $g + 1$ input wires (`Cleve–Watrous 2000`). No unconditional superlinear lower bound is known for unrestricted connectivity.\n- **First subquadratic exact QFT (Cleve–Watrous, FOCS 2000):** In `quant-ph/0006004` (`Theorem 2`), Cleve and Watrous combined a recursive QFT factorization with Schönhage–Strassen fast integer multiplication to build exact circuits of size $O(n \\log^2 n \\log\\log n)$ and depth $O(n)$ (and approximate QFT circuits of size $O(n \\log(n/\\varepsilon))$ and depth $O(\\log n + \\log\\log(1/\\varepsilon))$).\n- **Zero-ancilla $O(n^{1+\\varepsilon})$ exact QFT (Kahanamoku-Meyer–Yao 2024):** In `arXiv:2403.18006v4` (`Section III`), using Toom–Cook $k$-way recursive `PhaseProduct` without ancillas, Kahanamoku-Meyer and Yao constructed zero-ancilla exact QFT circuits of size $O(n^{\\log_k(2k-1)})$ for every fixed integer $k \\ge 2$ (yielding $O(n^{1+\\varepsilon})$ for each fixed $\\varepsilon > 0$, but not a single uniform $O(n)$ family).\n- **Explicit linear-size question and 2025 historical clarification (Aaronson 2025; Shah 2025):** Aaronson (`scottaaronson.blog/?p=8593`, Jan 23, 2025) explicitly posed whether the exact $n$-qubit QFT admits $O(n)$-gate circuits; Shah's preprint `arXiv:2501.12414v2` was withdrawn on Feb 10, 2025 for lack of novelty relative to Cleve–Watrous (2000). Architectural and approximate fault-tolerant results, such as Nam, Su, and Maslov (*npj Quantum Inf.* **6**, 26, 2020) achieving $O(n\\log n)$ $T$ gates for approximate QFT, and Lopes (`arXiv:2605.15297v1`, May 2026) on optimistic QFT routing, address distinct metrics.\n- **$O(n\\log n)$ non-uniform exact QFT (Kayal–Mittal–Paraashar–Saurabh, Nov 2026):** In `arXiv:2611.06341v1` (`Theorem 1.1`), Kayal et al. proved that any $O(n(\\log n)^\\alpha)$ Boolean integer multiplier gives an exact coherent QFT with $O(n(\\log n)^\\alpha)$ gates and clean ancillas; plugging in Harvey–van der Hoeven's $O(n\\log n)$ multiplier (*Ann. Math.* **193**, 563–617, 2021) removes a $\\log n$ factor from Cleve–Watrous to yield $O(n\\log n)$ gates. Uniformity was left open because the circuit uses an $n$-dependent single-qubit rotation $B(\\theta_n)$.\n- **Sub-$n\\log n$ polynomial-time uniform exact QFT: $O_\\delta(n(\\log n)^{1/2+\\delta})$ (Zhou, Nov 2026; OpenAI, Nov 2026):** Building on OpenAI's Nov 24, 2026 multitape integer-multiplication algorithm running in time $n(1+\\log n)^{1/2+o(1)}$, Kangyun Zhou (`Hexagon:2611.01104v1`, `Proposition 3`, `Theorem 4`, `Corollary 5`) constructs a uniform bounded-fan-in Boolean multiplier and a deterministic $\\operatorname{poly}(n, p)$-time classical routine computing $\\theta_n$ to $p$ bits, yielding a **polynomial-time uniform** family of exact coherent unitary QFT circuits with clean ancillas and total size\n  $$O_\\delta\\!\\left(n (\\log n)^{1/2 + \\delta}\\right) \\qquad \\text{for every fixed } \\delta > 0$$\n  (beating $n\\log n$ for $0 < \\delta < 1/2$; and yielding $O_\\delta(n(\\log\\log n)^{1/2+\\delta})$ Clifford+$T$ gates for approximate QFT, `Theorem 1`).\n- **Conditional $\\Omega(n\\sqrt{\\log n})$ lower bound under Weak `#ETH` and unconditional planar $\\Theta(n^2)$ bound (Dong–Fan, Dec 13, 2026):** In `arXiv:2612.20597v1` (`Theorems 1.1–1.2`, `Corollary 1.3`, `Section 1.4`), Dong and Fan prove that under the variable-count form of Weak `#ETH` (which follows from decision Weak ETH), **every** exact $n$-qubit QFT circuit, even non-uniform, with free arbitrary one-qubit gates, unrestricted connectivity, and arbitrary clean ancillas, requires $\\Omega(n\\sqrt{\\log n})$ two-qubit gates. Combined with Zhou's upper bound, this conditionally determines the exact logarithmic exponent $\\lim_{n\\to\\infty} \\frac{\\log(C(F_{2^n})/n)}{\\log\\log n} = \\frac{1}{2}$ (`Corollary 1.3`). For planar circuit graphs, Dong and Fan prove an **unconditional** tight bound of $\\Theta(n^2)$ two-qubit gates via Fourier cut ranks and planar separators (`Section 1.4`). However, an **unconditional** superlinear lower bound for unrestricted connectivity, as well as resolving whether $O(n)$ is unconditionally impossible, remains open.",
+ "still_open": null,
+ "results": [
+  {
+   "id": "PCR-4681",
+   "title": "Unconditional two-qubit gate lower bound g >= a + 4.1151n - O(n/log^2 n) for exact binary QFT",
+   "grade": "B",
+   "submitted": "2026-12-21",
+   "accepted": "2026-12-22",
+   "advance": "Exact binary QFT needs at least a + 4.1151n minus lower-order two-qubit gates",
+   "direction": null,
+   "claim": "Any exact coherent implementation of the $n$-qubit binary QFT with $g$ two-qubit gates, free one-qubit gates and $a$ clean interacting ancillas has $g\\ge a+(1+1/C)n-O(n/\\log^2 n)$ with $1+1/C>4.1151$; if all gates have Schmidt rank at most 2 the coefficient exceeds 4.415.",
+   "holds_under": "Exact implementation, ancillas in the data interaction component returned to |0>. The finite-n bounds g−a ≥ 244, 2493, 10808 at n=128, 1024, 4096 come from a separate bound with leading coefficient 3.",
+   "open": "A superlinear lower bound for the exact QFT is not obtained.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 9,
+    "claims_not_checked": 0,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Huai-Ming Yu",
+    "Qingyun Qian",
+    "Feng-Yuan Kuang"
+   ],
+   "record": "r/PCR-4681.json"
+  },
+  {
+   "id": "PCR-4064",
+   "title": "PC-90434: Tripled all-to-all lower bounds, zero-ancilla sub-polynomial exact QFT, and exact small-n optimality",
+   "grade": "B",
+   "submitted": "2026-12-19",
+   "accepted": "2026-12-22",
+   "advance": "Exact QFT lower bound near 3n two-qudit gates and a zero-ancilla n^(1+o(1)) circuit",
+   "direction": null,
+   "claim": "Exact $F_{p^n}$ needs at least $\\max(n-1,\\lceil(3n-6)/2\\rceil,3n-38n^{2/3})$ two-qudit gates, with all-to-all connectivity. There is a uniform zero-ancilla exact family for $F_{2^n}$ of size $O(n\\,2^{3\\sqrt{\\log_2 n}})$. For two-qubit gates, $S_2(F_4)=1$, $S_2(F_8)=3$ and $5\\le S_2(F_{16})\\le6$.",
+   "holds_under": "Exact implementations in the stated branch and product-ancilla model; cited literature theorems are taken as premises.",
+   "open": "Whether the exact QFT can be done in O(n) gates remains open.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 7,
+    "claims_not_checked": 1,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Yaoyao Qian"
+   ],
+   "record": "r/PCR-4064.json"
+  }
+ ]
+}

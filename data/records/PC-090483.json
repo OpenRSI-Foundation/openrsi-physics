@@ -1,0 +1,37 @@
+{
+ "id": "PC-90483",
+ "title": "For which Pauli channels can quantum LDPC stabilizer codes attain the hashing bound?",
+ "statement": "For a probability vector $\\mathbf{p} = (p_I, p_X, p_Y, p_Z) \\in \\Delta_3$ ($p_P \\ge 0$, $\\sum_{P \\in \\{I, X, Y, Z\\}} p_P = 1$), consider the memoryless single-qubit Pauli channel\n$$\\Lambda_{\\mathbf{p}}(\\rho) := \\sum_{P \\in \\{I, X, Y, Z\\}} p_P\\, P \\rho P$$\nand its unassisted **Pauli hashing rate** (coherent information of a maximally mixed input)\n$$R_{\\mathrm{hash}}(\\mathbf{p}) := \\max\\{0,\\, 1 - H(\\mathbf{p})\\}, \\qquad H(\\mathbf{p}) := -\\sum_{P \\in \\{I, X, Y, Z\\}} p_P \\log_2 p_P \\quad (0 \\log_2 0 := 0).$$\n\nA family of qubit Pauli stabilizer codes $\\{[[n, k_n]]\\}$ ($n \\to \\infty$, with no CSS restriction and allowing degenerate codes) is **uniformly $(w, v)$-LDPC** if there exist fixed positive integers $w, v$ independent of $n$ such that every code in the family admits a generating set (possibly redundant) for its stabilizer group in which:\n1. every generator acts nontrivially on at most $w$ physical qubits (check weight $\\le w$), and\n2. every physical qubit is acted on nontrivially by at most $v$ generators in that set (qubit degree $\\le v$).\n\nSay that $\\mathbf{p} \\in \\Delta_3$ is **qLDPC hashing-attainable** ($\\mathbf{p} \\in \\mathcal{A}_{\\mathrm{LDPC}}$) if there exist constants $w, v \\in \\mathbb{N}$ (allowed to depend on $\\mathbf{p}$), an infinite uniformly $(w, v)$-LDPC family of stabilizer codes $\\{[[n, k_n]]\\}$, isometric stabilizer encoding channels $\\mathcal{E}_n$ into the codespaces, and unassisted CPTP recovery channels $\\mathcal{D}_n$ back to the $k_n$-qubit logical register such that\n$$\\liminf_{n \\to \\infty} \\frac{k_n}{n} \\ge R_{\\mathrm{hash}}(\\mathbf{p}) \\qquad \\text{and} \\qquad \\lim_{n \\to \\infty} F_e\\!\\left(2^{-k_n} I_{2^{k_n}},\\, \\mathcal{D}_n \\circ \\Lambda_{\\mathbf{p}}^{\\otimes n} \\circ \\mathcal{E}_n\\right) = 1,$$\nwhere $F_e(\\rho, \\mathcal{N}) := \\langle \\Phi_\\rho | (\\mathrm{id} \\otimes \\mathcal{N})(|\\Phi_\\rho\\rangle\\langle\\Phi_\\rho|) | \\Phi_\\rho \\rangle$ is the entanglement fidelity on the maximally mixed logical state (with $k_n = 0$ permitted whenever $R_{\\mathrm{hash}}(\\mathbf{p}) = 0$). No preshared entanglement or classical feedback is allowed.\n\nCharacterize $\\mathcal A_{\\rm LDPC}$ for general Pauli noise with positive hashing rate, including the depolarizing channel with total error $p$ and equal nonidentity probabilities $p/3$. Code locality must stay fixed along the family. The zero-rate part is trivial under the stated convention. This is an attainment problem under a check restriction, distinct from the unrestricted capacity problem.",
+ "best_known": "On a dephasing edge of error probability $0<q<1/2$, bounded check weight $w$ forces\n$$ R\\le1-h_2(q)/h_2((1-(1-2q)^w)/2)<1-h_2(q). $$\nIndeed, use independent syndrome bits from bounded-weight generators with independent X projections, of rank $r_X$. Each entropy is at most the denominator. After the syndrome and logical class are fixed, $n-k-r_X$ pivot error bits specify the remaining pure-Z stabilizer ambiguity. Their entropy is at most $(n-k-r_X)h_2(q)$. Maximum-likelihood logical error vanishes for reliable stabilizer recovery, so Fano contributes only $o(n)$. Comparing with $nh_2(q)$ gives the bound.\n\n**Correction to the old check 5.** The five-qubit repetition code has rate $1/5$. At $p=0.1892$ its syndrome-conditioned coherent information per physical use is about $0.00050541$ versus hashing $0.00033018$. Achieving the former by random hashing uses a further code. The product in the earlier check 5 was invalid. Linear distance does not imply capacity-achieving decoding on the raw induced channel.\n\n**A separate sufficient construction.** Suppose a fixed stabilizer inner block produces an iid pair of classical syndrome $S$ and residual Pauli label $L$ on one encoded qubit, with $(1-H(L|S))/b>R_{\\rm hash}>0$ for block length $b$. Choose $u<1-H(L|S)$ and $\\rho>0$ small enough that $u(1-2\\rho)^2/b>R_{\\rm hash}$. First fix a Tanner family of rate at least $(1-2\\rho)^2$ and relative distance $\\delta_0>0$ by Leverrier–Zémor Theorems 17–18. Next choose a **finite**, possibly very large middle random stabilizer hash on $s$ inner blocks, encoding $j=\\lfloor us\\rfloor$ qubits. Decode using all inner flags. On conditionally typical strings there are at most $2^{s(H(L|S)+\\epsilon)}$ alternatives. By symplectic transitivity a nonzero difference has zero syndrome with probability $(2^{s+j}-1)/(2^{2s}-1)\\le 2^{j-s}$. Choosing $\\epsilon<1-u-H(L|S)$ and adding the atypical probability gives a fixed middle code with whole-block logical error below $\\delta_0/4$, still satisfying $j(1-2\\rho)^2/(bs)>R_{\\rm hash}$.\n\nUse $j$ parallel Tanner codes of length $N$, with each column encoded into that same fixed $bs$-qubit block. Decode each column independently, then correct each Tanner row by minimum weight. Failures across columns are independent, even when rows in a column are correlated. With probability tending to one fewer than $\\delta_0N/2$ columns fail, so every row decodes. The total rate exceeds hashing. Inner and middle checks are confined to fixed columns, and an outer check of weight $w$ lifts to weight at most $bsw$. An outer degree bound $v$ contributes at most $jv$ to any physical degree. This existence argument requires the middle hash and the strict entropy margin. It supplies no practical small-check construction or exact decimal crossover theorem. The old blanket interval claim is withdrawn.\n\nIn particular at $p=473/2500$ the rational enclosures in regression.py put hashing below $0.00034$ and the five-site flagged rate above $0.00050$. For example choose $u=0.0024$ per flagged qubit and $\\rho=0.05$, giving an asymptotic product before flooring of $0.0003888$. The middle length is fixed only after the positive Tanner distance fraction is fixed. The use of a fixed block followed by Tanner codes follows the gap-dependent construction in the cited QIQCOP Progress section. This provides one strict-margin example without assuming that a Tanner decoder works at the hashing limit of the induced noisy channel.",
+ "still_open": null,
+ "results": [
+  {
+   "id": "PCR-4330",
+   "title": "A uniform qLDPC rate penalty through the Lyu–He endpoint and a single depolarizing transition",
+   "grade": "B",
+   "submitted": "2026-12-20",
+   "accepted": "2026-12-22",
+   "advance": "Uniform qLDPC rate loss below hashing and a single depolarizing transition",
+   "direction": null,
+   "claim": "For total depolarizing error $0<p\\le p_\\star\\simeq0.14639457$, every fixed check weight and degree forces a positive rate loss below hashing. There is one transition: below it attainment is impossible, above it strictly higher rates than hashing are achievable up to the first hashing zero.",
+   "holds_under": "Fixed-locality stabilizer code families; uses comparison lemmas from Lyu and He.",
+   "open": "The location of the critical point and equality at it when it exceeds p_star are open.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 8,
+    "claims_not_checked": 0,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Qingyun Qian",
+    "Huai-Ming Yu"
+   ],
+   "record": "r/PCR-4330.json"
+  }
+ ]
+}

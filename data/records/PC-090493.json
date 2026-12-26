@@ -1,0 +1,37 @@
+{
+ "id": "PC-90493",
+ "title": "Exact X-distance of the [[480, 15]] magic tricycle quantum LDPC code",
+ "statement": "Consider the three-dimensional homological CSS quantum LDPC code ,  the `[[480, 15]]` **magic tricycle code** ,  introduced by Menon, Bonilla-Ataides, Mehta, Gu, Tan, and Lukin (*Phys. Rev. X* **16**, 021014, 2026; `arXiv:2508.10714`, Tables I and III). Over the abelian group $G = \\mathbb{Z}_4 \\times \\mathbb{Z}_5 \\times \\mathbb{Z}_8$ ($|G| = 160$) with multiplicative generators $x, y, z$ ($x^4 = y^5 = z^8 = 1$), define the three weight-$4$ group-algebra polynomials in $\\mathbb{F}_2[G]$:\n$$a = x^2 z^5 + x^2 y z^4 + x^3 y^3 z^4 + x^3 y^4 z^3,$$\n$$b = x^2 z^3 + x^2 y^4 z^6 + x^3 z^5 + x^3 y z^2,$$\n$$c = y z^5 + x z^4 + x^2 y^4 z^4 + x^3 y^2 z^5.$$\nLet $A, B, C \\in \\mathbb{F}_2^{160 \\times 160}$ denote their regular representations (with right cyclic shifts: $A_{\\alpha, \\beta} = 1$ iff $\\alpha\\beta^{-1} \\in \\operatorname{supp}(a)$). Indexing the $n = 3|G| = 480$ physical qubits into three blocks of $160$ qubits, the CSS parity-check matrices and single-shot $Z$-metacheck matrix are:\n$$H_X = \\begin{bmatrix} A^T & B^T & C^T \\end{bmatrix} \\in \\mathbb{F}_2^{160 \\times 480}, \\qquad H_Z = \\begin{bmatrix} C & 0 & A \\\\ 0 & C & B \\\\ B & A & 0 \\end{bmatrix} \\in \\mathbb{F}_2^{480 \\times 480}, \\qquad M_Z = \\begin{bmatrix} B & A & C \\end{bmatrix} \\in \\mathbb{F}_2^{160 \\times 480}.$$\nEvery $X$-check has weight $12$ (qubit $X$-degree $4$), every $Z$-check has weight $8$ (qubit $Z$-degree $8$), $H_X H_Z^T = 0 \\pmod 2$, $M_Z H_Z = 0 \\pmod 2$, and exact $\\mathbb{F}_2$ ranks satisfy $\\operatorname{rank}(H_X) = 155$ and $\\operatorname{rank}(H_Z) = 310$, yielding $k = 480 - 155 - 310 = 15$ encoded logical qubits.\n\nDefine the exact $X$-sector minimum distance\n$$d_X := \\min\\!\\left\\{ \\operatorname{wt}(v) : v \\in \\ker_{\\mathbb{F}_2}(H_Z) \\setminus \\operatorname{rowspace}_{\\mathbb{F}_2}(H_X) \\right\\}$$\n(and, secondarily, the complementary $Z$-sector distance $d_Z := \\min\\{ \\operatorname{wt}(w) : w \\in \\ker_{\\mathbb{F}_2}(H_X) \\setminus \\operatorname{rowspace}_{\\mathbb{F}_2}(H_Z) \\}$).\n\n**Open question:** Determine and certify the exact $X$-distance $d_X$ of the `[[480, 15]]` magic tricycle code ,  specifically, certify whether $d_X = 40$ (matching the current best explicit $X$-logical witness) or exhibit a nontrivial $X$-logical operator of strictly smaller even weight $w \\in \\{4, 6, \\dots, 38\\}$ together with a matching certified lower bound (and, if possible, certify the complete asymmetric distance pair $(d_X, d_Z)$).\n\n*(Scope note: This concerns the exact $X$-distance of Menon et al.'s `[[480, 15]]` magic tricycle code on $\\mathbb{Z}_4 \\times \\mathbb{Z}_5 \\times \\mathbb{Z}_8$. It is distinct from Kasai's APM codes such as `PC-090080` (`C10`, already solved), bivariate/generalized bicycle codes `PC-090075`–`PC-090078`, `PC-090091`, `PC-090114`, and the `[[480, 8]]` lifted quantum Tanner code `PC-090103`.)*",
+ "best_known": "- **Original Monte Carlo upper bounds (Menon et al., *Phys. Rev. X* **16**, 021014, 2026; `arXiv:2508.10714`, Table I):** Using a structured information-set Monte Carlo sampler, Menon et al. reported asymmetric distance upper bounds $d_X \\le 48$ and $d_Z \\le 14$, without publishing an explicit witness or certifying a lower bound for either sector.\n- **Tightened explicit $X$-logical witness ($d_X \\le 40$; QArena `lightop`, November 2026):** On the live QArena `lightop` exact-verification board (`tricycle-480-15`, accessed December 19, 2026), re-running Menon et al.'s information-set search reached weight $48$ within $1{,}000$ trials, weight $44$ within $20{,}000$ trials, and weight $40$ in $18$ of $32$ seeds at $\\sim 400{,}000$ trials, with no seed descending below $40$; the current best verified explicit $X$-logical witness has weight **$40$** (`yicheng`, submission `#3`, November 22, 2026).\n- **Exact parity and low-weight structure (`verify.py`):** Each of the three $160$-qubit block indicator vectors lies in $\\operatorname{rowspace}_{\\mathbb{F}_2}(H_Z)$, proving that every $X$-logical operator has even support on each block individually and hence **$d_X$ is necessarily even** (similarly $1^{480} \\in \\operatorname{rowspace}_{\\mathbb{F}_2}(H_X)$ forces $d_Z$ to be even). Because all $480$ columns of $H_Z$ and $H_X$ are nonzero and pairwise distinct, $d_X \\ge 4$ (even) and $d_Z \\ge 4$ (even), while the full $160$-element translation group $G = \\mathbb{Z}_4 \\times \\mathbb{Z}_5 \\times \\mathbb{Z}_8$ partitions the $480$ qubits into just $3$ orbits.\n- **Status in 2026 distance-certification audits:** Neither Cheng, Guo, and Pan's tropical tensor-network certification audit (`arXiv:2611.08247`, Nov 2026) nor Jong Yeon Lee's *QEDist* exact distance certification catalogue (`arXiv:2611.21709`, Nov 2026 ,  which certified six smaller trivariate tricycle codes of Jacob, McLauchlan, and Browne, `arXiv:2508.08191`, with $d \\le 16$, rather than Menon et al.'s `[[480, 15]]` code) has certified $d_X$ for `[[480, 15]]`. No rigorous lower bound approaching $40$ is published.",
+ "still_open": null,
+ "results": [
+  {
+   "id": "PCR-4297",
+   "title": "Exact distances d_X = 40 and d_Z = 14 for the [[480,15]] magic tricycle code",
+   "grade": "A",
+   "submitted": "2026-12-20",
+   "accepted": "2026-12-21",
+   "advance": "Exact Z distance 14 and X distance 40 reported for the [[480,15]] magic tricycle code",
+   "direction": null,
+   "claim": "For the stated matrices of the [[480,15]] magic tricycle code, $d_Z=14$ and $d_X=40$, hence $d=14$.",
+   "holds_under": "$d_X\\ge40$ rests on the author's shard enumeration, of which only part was replayed; $34\\le d_X\\le40$ was reproduced independently.",
+   "open": "A complete independent replay of the cap-38 X exclusion has not been done.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "partly checked",
+    "code_run": "in part",
+    "claims_checked": 5,
+    "claims_not_checked": 2,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Qingyun Qian",
+    "Huai-Ming Yu"
+   ],
+   "record": "r/PCR-4297.json"
+  }
+ ]
+}
