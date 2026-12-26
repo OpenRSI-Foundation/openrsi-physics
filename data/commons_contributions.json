@@ -59433,6 +59433,407 @@
       ],
       "community_issue": 8114,
       "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/8114"
+    },
+    "8110": {
+      "id": "PC-090953",
+      "no": 90953,
+      "title": "Convergence of the non-regularized kinetic Langevin Adaptive Biasing Force (ABF) method",
+      "summary": "Consider integers $1 \\le m < d$, a smooth potential $U \\in C^\\infty(\\mathbb{T}^d)$ on the $d$-dimensional flat torus $\\mathbb{T}^d = \\mathbb{T}^m \\times \\mathbb{T}^{d-m}$, an inverse temperature $\\beta > 0$, and a fixed finite",
+      "statement": "Consider integers $1 \\le m < d$, a smooth potential $U \\in C^\\infty(\\mathbb{T}^d)$ on the $d$-dimensional flat torus $\\mathbb{T}^d = \\mathbb{T}^m \\times \\mathbb{T}^{d-m}$, an inverse temperature $\\beta > 0$, and a fixed finite tempering parameter $\\alpha > 0$. Write $x = (x_1, x_2) \\in \\mathbb{T}^m \\times \\mathbb{T}^{d-m}$, where $x_1$ is the collective variable, and define the potential of mean force $A(x_1) = -\\beta^{-1} \\ln\\bigl(\\mathcal{Z}^{-1}\\int_{\\mathbb{T}^{d-m}} e^{-\\beta U(x_1, x_2)}\\,\\mathrm{d}x_2\\bigr)$ with $\\mathcal{Z} = \\int_{\\mathbb{T}^d} e^{-\\beta U(x)}\\,\\mathrm{d}x$ (Eq. (15) of arXiv:2501.17979v2). Let $\\nu_t = \\mathrm{Law}(X_t, V_t)$ denote the joint position–velocity law on $\\mathbb{T}^d \\times \\mathbb{R}^d$, with position marginal $\\nu_t^x$ and collective-variable marginal $\\nu_t^{x,1}$ on $\\mathbb{T}^m$. The mean-field, **non-regularized kinetic (underdamped) Langevin Adaptive Biasing Potential (ABP)** dynamics is the self-interacting Vlasov–Fokker–Planck McKean–Vlasov SDE (Eq. (23) of arXiv:2501.17979v2):\n\n$$\\mathrm{d}X_t = V_t\\,\\mathrm{d}t, \\qquad \\mathrm{d}V_t = -\\nabla_x\\bigl(U + \\tfrac{\\alpha}{\\beta}\\ln \\nu_t^{x,1}\\bigr)(X_t)\\,\\mathrm{d}t - V_t\\,\\mathrm{d}t + \\sqrt{\\tfrac{2}{\\beta}}\\,\\mathrm{d}B_t, \\qquad \\nu_t = \\mathrm{Law}(X_t, V_t),$$\n\nwhose Kolmogorov equation is Eq. (22) of arXiv:2501.17979v2:\n\n$$\\partial_t \\nu_t + v\\cdot\\nabla_x \\nu_t = \\nabla_v \\cdot \\Bigl(\\nu_t\\bigl(v + \\nabla_x(U + \\tfrac{\\alpha}{\\beta}\\ln \\nu_t^{x,1})\\bigr)\\Bigr) + \\tfrac{1}{\\beta}\\Delta_v \\nu_t.$$\n\nIts unique canonical tempered stationary measure (Proposition 1 / Eq. (17) of arXiv:2501.17979v2) is $\\nu_\\alpha^*(x,v) = \\rho_\\alpha^*(x)\\,\\mathcal{N}(0, \\beta^{-1}I_d)(v)$ with $\\rho_\\alpha^*(x_1, x_2) \\propto \\exp\\bigl(-\\beta(U(x_1, x_2) - \\frac{\\alpha}{\\alpha+1}A(x_1))\\bigr)$. Note that this ABP system differs dynamically from standard untempered Adaptive Biasing Force (ABF), which uses the conditional mean force rather than $(\\alpha/\\beta)\\nabla_{x_1}\\ln \\nu_t^{x,1}$: although $\\rho_\\alpha^*$ converges as $\\alpha \\to \\infty$ to the untempered ABF stationary measure $\\bar{\\rho}^* \\propto \\exp(-\\beta(U - A))$, **only the stationary measures match** in that limit. Indeed, in the overdamped analogue at $\\beta = 1$ (Appendix C of arXiv:2501.17979v2), the ABP collective-variable marginal obeys $\\partial_t \\rho_t^1 = \\nabla_{x_1}\\cdot(A_t'\\,\\rho_t^1) + (1 + \\alpha)\\Delta_{x_1}\\rho_t^1$ (with $A_t'(x_1) = \\rho_t^1(x_1)^{-1}\\int_{\\mathbb{T}^{d-m}} \\nabla_{x_1} U(x_1, x_2)\\rho_t(x_1, x_2)\\,\\mathrm{d}x_2$), whose diffusion coefficient $1 + \\alpha$ diverges as $\\alpha \\to \\infty$, whereas under standard ABF the marginal solves the heat equation $\\partial_t \\rho_t^1 = \\Delta_{x_1}\\rho_t^1$ with fixed diffusion coefficient $1$.\n\nDefine an **admissible initial law** to be any probability measure $\\nu_0 \\in \\mathcal{P}_2(\\mathbb{T}^d \\times \\mathbb{R}^d)$ with finite second moment and finite relative entropy $\\mathcal{H}(\\nu_0 \\mid \\nu_\\alpha^*) < \\infty$ (equivalently finite differential entropy $\\int_{\\mathbb{T}^d\\times\\mathbb{R}^d}\\nu_0\\ln\\nu_0 < \\infty$, since $U$ is bounded on $\\mathbb{T}^d$). Define an **admissible global solution** of Eqs. (22)–(23) with initial law $\\nu_0$ to be a weakly continuous curve $(\\nu_t)_{t \\ge 0} \\subset \\mathcal{P}_2(\\mathbb{T}^d \\times \\mathbb{R}^d)$ with $\\nu_t \\rightharpoonup \\nu_0$ as $t \\to 0^+$ that admits a smooth density $\\nu \\in C^\\infty((0, \\infty) \\times \\mathbb{T}^d \\times \\mathbb{R}^d)$ with smooth strictly positive collective-variable marginal $\\nu^{x,1} \\in C^\\infty((0, \\infty) \\times \\mathbb{T}^m)$ satisfying $\\nu_t^{x,1}(x_1) > 0$ for all $(t, x_1) \\in (0, \\infty) \\times \\mathbb{T}^m$, satisfies Eq. (22) classically on $(0, \\infty) \\times \\mathbb{T}^d \\times \\mathbb{R}^d$, and has $\\mathcal{H}(\\nu_t \\mid \\nu_\\alpha^*) < \\infty$ for all $t \\ge 0$. **Question:** Does it hold that for every pair of integers $1 \\le m < d$, every $\\beta > 0$, every $\\alpha > 0$, every smooth potential $U \\in C^\\infty(\\mathbb{T}^d)$, every admissible initial law $\\nu_0$, and **every admissible global solution** $(\\nu_t)_{t \\ge 0}$ of the non-regularized kinetic Langevin ABP system (Eqs. (22)–(23)) with initial law $\\nu_0$,\n\n$$\\lim_{t \\to \\infty} \\mathcal{H}(\\nu_t \\mid \\nu_\\alpha^*) = 0?$$\n\nGlobal existence of admissible solutions is **not** part of this yes/no question: if no admissible global solution exists for a given tuple $(d, m, \\beta, \\alpha, U, \\nu_0)$, the statement holds vacuously for that tuple, and a negative answer must exhibit an admissible global solution that fails to converge. Proving global existence (or well-posedness) for arbitrary finite-entropy initial laws is listed as a separate problem, for instance, at $d = 2$, $m = 1$, $U = 0$, $\\alpha = \\beta = 1$, and velocities concentrated in two narrow beams with a small $x_1$-perturbation, the bias force $-(\\alpha/\\beta)\\nabla_{x_1}\\ln \\nu_t^{x,1}$ acts as the singular Vlasov–Dirac–Benney interaction (see Han-Kwan & Nguyen, arXiv:1507.01813, for ill-posedness without friction and noise), casting doubt on unconditional existence for every finite-entropy $\\nu_0$. Establishing explicit quantitative convergence rates, proving an $\\epsilon$-independent lower bound on the rate $\\kappa_{\\alpha,\\epsilon}$ in Theorem 4 of arXiv:2501.17979v2 together with tightness as $\\epsilon \\to 0$, or proving uniqueness of solutions are likewise separate stronger results (not required to settle this yes/no question).",
+      "best_known": "**Regularized kinetic Langevin ABP (Lelièvre, Lin, & Monmarché, arXiv:2501.17979v2, 28 Jan 2026, Theorem 4):** Replacing the singular marginal entropy $\\int \\rho^1 \\ln \\rho^1$ by the Gaussian-mollified functional $\\int (K_\\epsilon^m \\star \\rho^1)\\ln(K_\\epsilon^m \\star \\rho^1)$ for any $\\epsilon \\in (0, 1]$ yields global exponential convergence $\\mathcal{H}(\\nu_t \\mid \\nu_{\\alpha,\\epsilon}^*) \\le \\beta\\tilde{\\mathcal{F}}_{\\alpha,\\epsilon}(\\nu_t) - \\beta\\tilde{\\mathcal{F}}_{\\alpha,\\epsilon}(\\nu_{\\alpha,\\epsilon}^*) \\le C_{\\alpha,\\epsilon}(\\tilde{\\mathcal{F}}_{\\alpha,\\epsilon}(\\nu_0) - \\tilde{\\mathcal{F}}_{\\alpha,\\epsilon}(\\nu_{\\alpha,\\epsilon}^*)) e^{-\\kappa_{\\alpha,\\epsilon} t}$ for all $\\nu_0 \\in \\mathcal{P}_2(\\mathbb{T}^d \\times \\mathbb{R}^d)$ with finite entropy, with constants $C_{\\alpha,\\epsilon}, \\kappa_{\\alpha,\\epsilon} > 0$ that degenerate a priori as $\\epsilon \\to 0$ and $\\alpha \\to \\infty$. **Overdamped ABP and ABF:** For the mollified overdamped ABP equation (Eq. (25)), Theorem 3 gives rate $c_{\\alpha,\\epsilon} = \\frac{2D}{\\beta}\\exp(-C\\alpha - \\frac{m\\alpha}{8\\epsilon})$ and Theorem 5 yields an $\\epsilon$-independent exponential rate $2D_{\\alpha,\\epsilon}/\\beta$ for $\\epsilon \\in (0, \\frac{c}{\\alpha+1}]$ (with prefactor depending on $\\epsilon, \\alpha, \\beta, \\mathcal{F}_{\\alpha,\\epsilon}(\\rho_0)$). For the non-regularized overdamped ABP equation (Eqs. (20)–(21)) at $\\beta = 1$, Appendix C of arXiv:2501.17979v2 establishes exponential entropy decay for smooth solutions under the restriction $\\alpha < \\frac{2}{M-2}$ whenever $M > 2$ (where $M = c\\|\\partial_{1,2} U\\|_\\infty^2 / \\delta$ and $\\delta$ is a uniform-in-$x_1$ log-Sobolev constant of the conditional measures; no upper restriction on $\\alpha$ is needed when $M \\le 2$). For the distinct non-regularized overdamped **ABF** equation, Lelièvre, Rousset, & Stoltz (*Nonlinearity* 21, 1155–1181, 2008) proved long-time exponential convergence via entropy/Fisher-information bounds. For the non-regularized kinetic Langevin ABP dynamics (Eqs. (22)–(23)), neither global well-posedness nor asymptotic convergence of admissible global solutions to $\\nu_\\alpha^*$ is known. (Related background: Han-Kwan & Nguyen, arXiv:1507.01813v2, 2016, prove Hadamard ill-posedness for the Vlasov–Dirac–Benney system without friction and noise; Monmarché & Ramil, *Electron. Commun. Probab.* 27, 1–8, 2022, analyze non-explicit equilibria of non-equilibrium kinetic Langevin diffusions; Chen, Lin, Ren, & Wang, *Electron. J. Probab.* 29, 1–43, 2024, establish uniform-in-time propagation of chaos for smooth kinetic mean-field Langevin dynamics; Monmarché & Reygner, *Probab. Theory Relat. Fields* 195, 1299–1357, 2025, develop local Wasserstein-gradient-flow convergence tools.)",
+      "field": "statistical",
+      "sub": "other",
+      "also": [],
+      "tags": [],
+      "status": "open",
+      "type": "conjecture",
+      "tier": "open_problem",
+      "evidence": "E3",
+      "checked": "2026-12-26",
+      "verification": "expert",
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/2501.17979",
+          "title": "Convergence rates for an Adaptive Biasing Potential scheme from a Wasserstein optimization perspective",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/1507.01813",
+          "title": "Ill-posedness of the hydrostatic Euler and singular Vlasov equations",
+          "role": "background"
+        },
+        {
+          "url": "https://doi.org/10.1088/0951-7715/21/6/001",
+          "title": "Long-time convergence of an adaptive biasing force method",
+          "role": "background"
+        }
+      ],
+      "proposers": [
+        {
+          "name": "Xiao Huang",
+          "affiliation": "Duke University",
+          "profile": "https://orcid.org/0000-0002-8680-7029"
+        }
+      ],
+      "community_issue": 8110,
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/8110"
+    },
+    "8419": {
+      "id": "PC-090950",
+      "no": 90950,
+      "title": "Are all odd-order projective Clifford stabilizers of Weyl–Heisenberg SIC fiducials cyclic?",
+      "summary": "** For every integer d≥4, let D_v be the cyclic Weyl displacement operators indexed by v∈(ℤ/dℤ)². Suppose a unit vector ψ∈ℂᵈ satisfies |⟨ψ,D_vψ⟩|²=1/(d+1) for every nonzero v. Let Sψ be the stabilizer of the ray ℂψ in the",
+      "statement": "** For every integer d≥4, let D_v be the cyclic Weyl displacement operators indexed by v∈(ℤ/dℤ)². Suppose a unit vector ψ∈ℂᵈ satisfies |⟨ψ,D_vψ⟩|²=1/(d+1) for every nonzero v. Let Sψ be the stabilizer of the ray ℂψ in the projective unitary Clifford group, the unitary normalizer of the cyclic Weyl group modulo scalar phases. Must every subgroup H≤Sψ of odd order be cyclic? This asks about rank-one fiducials, not the existence of a SIC, antiunitary symmetries, or the full group permuting all SIC rays.",
+      "best_known": "** Appleby–Flammia–Kopp (2025, §3.3.2) report numerical evidence for the stronger cyclicity phenomenon. Zhu (2010) establishes prime-dimensional restrictions. Wang (2026, independent manuscript with Gemini and ChatGPT assistance) proves odd-order abelianity in every dimension, cyclicity in prime-power dimensions and in two-prime-power dimensions outside the stated dominant 3-primary exception; subsequent supplements establish additional composite-dimension regimes. A proof of unrestricted odd-order cyclicity is not established by these results.",
+      "field": "quantum_information",
+      "sub": "other",
+      "also": [],
+      "tags": [],
+      "status": "open",
+      "type": "conjecture",
+      "tier": "open_problem",
+      "evidence": "E2",
+      "checked": "2026-12-26",
+      "verification": "expert",
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/2501.03970",
+          "title": "A Constructive Approach to Zauner's Conjecture via the Stark Conjectures",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/0910.5784",
+          "title": "SIC-POVMs: A new computer study",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/1703.03993",
+          "title": "SICs: Extending the list of solutions",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/1003.3591",
+          "title": "SIC POVMs and Clifford groups in prime dimensions",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2609.39192",
+          "title": "The twisted convolution identity and ghost r-SICs from finite quantum dilogarithms",
+          "role": "background"
+        }
+      ],
+      "proposers": [
+        {
+          "name": "Ximing Wang",
+          "affiliation": "South China University of Technology"
+        }
+      ],
+      "community_issue": 8419,
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/8419"
+    },
+    "8470": {
+      "id": "PC-090947",
+      "no": 90947,
+      "title": "Critical-mass dichotomy at m = 4π for the two-dimensional parabolic–parabolic Keller–Segel–Navier–Stokes system on smooth bounded domains",
+      "summary": "**System and domain.** Let $\\Omega \\subset \\mathbb{R}^2$ be a bounded, connected planar domain with smooth ($C^\\infty$) boundary $\\partial\\Omega$ and outward unit normal $\\nu$. In dimensionless units (where cell diffusivity,",
+      "statement": "**System and domain.** Let $\\Omega \\subset \\mathbb{R}^2$ be a bounded, connected planar domain with smooth ($C^\\infty$) boundary $\\partial\\Omega$ and outward unit normal $\\nu$. In dimensionless units (where cell diffusivity, chemotactic sensitivity $\\chi$, chemoattractant diffusivity, production rate, degradation rate, and fluid kinematic viscosity are all set to $1$, and the buoyancy coupling constant is absorbed into the prescribed potential $\\phi$), consider the fully parabolic two-dimensional Keller–Segel–Navier–Stokes initial-boundary value problem\n\n```math\n\\begin{cases}\nn_t + u \\cdot \\nabla n = \\Delta n - \\nabla \\cdot (n \\nabla c), & x \\in \\Omega,\\ t > 0, \\\\\nc_t + u \\cdot \\nabla c = \\Delta c - c + n, & x \\in \\Omega,\\ t > 0, \\\\\nu_t + (u \\cdot \\nabla) u = \\Delta u - \\nabla P + n \\nabla \\phi, & x \\in \\Omega,\\ t > 0, \\\\\n\\nabla \\cdot u = 0, & x \\in \\Omega,\\ t > 0, \\\\\n\\partial_\\nu n = \\partial_\\nu c = 0, \\qquad u = 0, & x \\in \\partial\\Omega,\\ t > 0, \\\\\nn(x,0) = n_0(x), \\quad c(x,0) = c_0(x), \\quad u(x,0) = u_0(x), & x \\in \\Omega.\n\\end{cases}\n```\n\nHere $n(x,t)$ is the chemotactic cell density, $c(x,t)$ is the self-produced chemoattractant concentration, $u(x,t) \\in \\mathbb{R}^2$ is the incompressible fluid velocity, $P(x,t)$ is the hydrodynamic pressure (normalized by $\\int_\\Omega P(x,t)\\,dx = 0$), and $\\phi(x)$ is a time-independent external potential (such as a gravitational potential in bioconvection). In dimensional variables with cell diffusivity $D_n$, chemotactic sensitivity $\\chi$, and chemoattractant diffusivity $D_c$, the critical mass below corresponds to $m_c = 4\\pi D_n D_c / \\chi$.\n\n**Functional setting and admissible data.** Let $L_\\sigma^2(\\Omega)$ be the solenoidal subspace of $L^2(\\Omega;\\mathbb{R}^2)$, let $\\mathcal{P}$ be the Helmholtz projection onto $L_\\sigma^2(\\Omega)$, and let $\\mathcal{A} = -\\mathcal{P}\\Delta$ be the Dirichlet Stokes operator with domain $D(\\mathcal{A}) = W^{2,2}(\\Omega;\\mathbb{R}^2) \\cap W_0^{1,2}(\\Omega;\\mathbb{R}^2) \\cap L_\\sigma^2(\\Omega)$ and fractional powers $\\mathcal{A}^\\alpha$ ($\\alpha > 0$). An *admissible tuple* $(\\Omega, \\phi, n_0, c_0, u_0)$ consists of a bounded, connected $C^\\infty$ domain $\\Omega \\subset \\mathbb{R}^2$, a potential $\\phi \\in W^{2,\\infty}(\\Omega)$, and initial data satisfying\n\n```math\nn_0 \\in C^0(\\overline{\\Omega}),\\ n_0 \\ge 0; \\qquad c_0 \\in W^{1,\\infty}(\\Omega),\\ c_0 \\ge 0; \\qquad u_0 \\in D(\\mathcal{A}),\n```\n\nwith exact critical total cell mass\n\n```math\nm := \\int_\\Omega n_0(x)\\,dx = 4\\pi.\n```\n\n(In particular, $n_0 \\not\\equiv 0$.) By Lemma 2.1 and Lemma 2.2 of Du, Wang, and Zhang (2026), every admissible tuple admits a unique maximal classical solution $(n, c, u, P)$ on $[0, T_{\\max})$ for some $T_{\\max} \\in (0, \\infty]$ with\n\n```math\nn \\in C^0(\\overline{\\Omega} \\times [0, T_{\\max})) \\cap C^{2,1}(\\overline{\\Omega} \\times (0, T_{\\max})),\n```\n\n```math\nc \\in \\bigcap_{q > 2} C^0([0, T_{\\max}); W^{1,q}(\\Omega)) \\cap C^{2,1}(\\overline{\\Omega} \\times (0, T_{\\max})),\n```\n\n```math\nu \\in \\bigcap_{\\alpha \\in (1/2, 1)} C^0([0, T_{\\max}); D(\\mathcal{A}^\\alpha)) \\cap C^{2,1}(\\overline{\\Omega} \\times (0, T_{\\max}); \\mathbb{R}^2),\n```\n\nand $P \\in C^{1,0}(\\Omega \\times (0, T_{\\max}))$, obeying strict positivity $n, c > 0$ on $\\overline{\\Omega} \\times (0, T_{\\max})$, exact mass conservation $\\int_\\Omega n(\\cdot, t)\\,dx = m = 4\\pi$, the signal bound $\\int_\\Omega c(\\cdot, t)\\,dx \\le \\max\\{\\int_\\Omega n_0, \\int_\\Omega c_0\\}$, and the extensibility criterion that if $T_{\\max} < \\infty$, then\n\n```math\n\\lim_{t \\nearrow T_{\\max}} \\bigl(\\|n(\\cdot,t)\\|_{L^\\infty(\\Omega)} + \\|c(\\cdot,t)\\|_{W^{1,q}(\\Omega)} + \\|\\mathcal{A}^\\alpha u(\\cdot,t)\\|_{L^2(\\Omega)}\\bigr) = \\infty\n```\n\nfor every $q > 2$ and $\\alpha \\in (\\frac{1}{2}, 1)$.\n\n**Single decidable question.** At the exact critical mass $m = 4\\pi$, which of the following two mutually exclusive and exhaustive alternatives holds?\n\n- **(A) Global uniform boundedness at $m = 4\\pi$.** For every admissible tuple $(\\Omega, \\phi, n_0, c_0, u_0)$ with $m = 4\\pi$, the maximal classical solution is global ($T_{\\max} = \\infty$) and uniformly bounded in time: for every $q > 2$, there exists a finite constant $C = C(\\Omega, \\phi, n_0, c_0, u_0, q) > 0$ such that\n\n```math\n\\|n(\\cdot,t)\\|_{L^\\infty(\\Omega)} + \\|c(\\cdot,t)\\|_{W^{1,q}(\\Omega)} + \\|u(\\cdot,t)\\|_{L^\\infty(\\Omega)} \\le C \\qquad \\text{for all } t > 0.\n```\n\n- **(B) Existence of an unbounded (blow-up) solution at $m = 4\\pi$.** There exists an admissible tuple $(\\Omega, \\phi, n_0, c_0, u_0)$ with $m = 4\\pi$ such that either $T_{\\max} < \\infty$ (finite-time blow-up), or $T_{\\max} = \\infty$ and there exists $q > 2$ such that\n\n```math\n\\sup_{t > 0} \\bigl(\\|n(\\cdot,t)\\|_{L^\\infty(\\Omega)} + \\|c(\\cdot,t)\\|_{W^{1,q}(\\Omega)} + \\|u(\\cdot,t)\\|_{L^\\infty(\\Omega)}\\bigr) = \\infty\n```\n\n(infinite-time blow-up).\n\n*(Remark on the fluid-free reduction.)* Taking $\\phi$ constant (e.g., $\\phi \\equiv 0 \\in W^{2,\\infty}(\\Omega)$) and $u_0 \\equiv 0 \\in D(\\mathcal{A})$ forces $u \\equiv 0$ identically and reduces the system to the classical fluid-free 2D parabolic–parabolic Keller–Segel problem. Thus establishing (B) for the fluid-free subsystem suffices to prove (B) for the coupled system, whereas establishing (A) for the coupled system simultaneously proves (A) for the fluid-free subsystem (which, as noted in Remark 1.3 of Du, Wang, and Zhang 2026, is itself open at $m = 4\\pi$).",
+      "best_known": "For the classical fluid-free two-dimensional parabolic–parabolic Keller–Segel system ($u \\equiv 0$) on a smooth bounded domain $\\Omega \\subset \\mathbb{R}^2$ with homogeneous Neumann boundary conditions, the chemotactic free energy\n\n```math\n\\mathscr{E}(n,c) := \\int_\\Omega n \\ln n - \\int_\\Omega n c + \\frac{1}{2} \\int_\\Omega \\bigl(|\\nabla c|^2 + c^2\\bigr)\n```\n\nis a strict Lyapunov functional satisfying $\\frac{d}{dt}\\mathscr{E} + \\mathscr{D} = 0$, where $\\mathscr{D} := \\int_\\Omega n |\\nabla(\\ln n - c)|^2 + \\int_\\Omega |\\Delta c - c + n|^2$. Using this identity and the Trudinger–Moser inequality on bounded planar domains, Nagai, Senba, and Yoshida (*Funkcial. Ekvac.* **40**(3), 411–433, 1997) proved global existence and uniform-in-time boundedness for every $m < 4\\pi$ (and for $m < 8\\pi$ in the radial setting on a disk). Horstmann and Wang (*Eur. J. Appl. Math.* **12**(2), 159–177, 2001) proved sharpness from above: on simply connected smooth bounded planar domains, for every mass $m \\in (4\\pi, \\infty) \\setminus 4\\pi\\mathbb{N}$, there exist smooth initial data whose density becomes unbounded in finite or infinite time.\n\nWhen coupled to the incompressible Navier–Stokes equations, the free-energy identity becomes\n\n```math\n\\frac{d}{dt}\\mathscr{E}(n,c) + \\mathscr{D} = -\\int_\\Omega \\nabla c \\cdot (\\nabla u \\cdot \\nabla c),\n```\n\nwhose right-hand side is indefinite in sign. Winkler (*SIAM J. Math. Anal.* **52**(2), 2041–2080, 2020) proved global generalized solvability for $m < 2\\pi$ (with eventual classical regularity and convergence to $(\\bar n_0, \\bar n_0, 0)$ for $m < m_*$ with some $m_* \\in (0, 2\\pi)$), leaving open whether fluid coupling lowers the critical blow-up threshold into $[2\\pi, 4\\pi]$. Numerical simulations by Bonilla and Gutiérrez-Santacreu (*J. Numer. Math.* **32**(2), 175–212, 2024; online 2023) led them to conjecture that the threshold remains $4\\pi$.\n\nIn November 2026, Du, Wang, and Zhang (arXiv:2611.09160v2, preprint, 10 Nov 2026; Theorem 1.1) proved that for every subcritical mass $m < 4\\pi$ and every admissible tuple $(\\Omega, \\phi, n_0, c_0, u_0)$ (with no smallness assumption on $c_0$ or $u_0$), the system admits a unique global classical solution satisfying the uniform-in-time bound in (A). Taking $\\phi$ constant and $u_0 \\equiv 0$, Horstmann and Wang (2001) show that this bound fails for every $m \\in (4\\pi, \\infty) \\setminus 4\\pi\\mathbb{N}$ on simply connected smooth bounded domains (Remark 1.2 of arXiv:2611.09160v2). The exact critical endpoint $m = 4\\pi$ remains open for both the coupled system and its fluid-free counterpart (Remark 1.3 of arXiv:2611.09160v2).\n\nOn the *whole plane* $\\mathbb{R}^2$ (where no boundary concentration occurs and the critical mass is $8\\pi$ rather than $4\\pi$), Dávila, del Pino, Dolbeault, Musso, and Wei (*Arch. Ration. Mech. Anal.* **248**, Article 61, 2024) proved the existence and stability of infinite-time blow-up at $m = 8\\pi$ for the parabolic–elliptic Keller–Segel system; for the fully parabolic fluid-free system on $\\mathbb{R}^2$, Hosono (*Calc. Var. Partial Differential Equations* **65**, Paper No. 232, 2026; arXiv:2602.03768) proved global-in-time existence (without uniform boundedness) for general critical-mass data, and Hosono (arXiv:2610.28230v1, preprint, 20 Oct 2026) proved uniform-in-time boundedness for radial solutions with subcritical mass $m < 8\\pi$. None of these whole-plane results resolves the bounded-domain endpoint $m = 4\\pi$.\n\n**Why no short argument settles (A) vs (B).** First, under the critical 2D Keller–Segel scaling $(n, c, u, P)(x,t) \\mapsto (\\lambda^2 n(\\lambda x, \\lambda^2 t), c(\\lambda x, \\lambda^2 t), \\lambda u(\\lambda x, \\lambda^2 t), \\lambda^2 P(\\lambda x, \\lambda^2 t))$ (with $\\phi$ unscaled), every principal term scales homogeneously while the total mass $m = \\int_\\Omega n\\,dx$ is strictly invariant, so dimensional analysis leaves $m = 4\\pi$ marginal. Second, the Trudinger–Moser coercivity of $\\mathscr{E}(n,c)$ degenerates identically at $m = 4\\pi$: the leading Dirichlet coefficient $\\frac{1}{2} - \\frac{m}{8\\pi}$ vanishes at $m = 4\\pi$, as do both coercivity coefficients in Du, Wang, and Zhang (2026), namely $C(m) = \\frac{1}{2}[1 - (m/4\\pi)^{1/3}]$ (Lemma 3.3, Eq. (3.6)) and $4[1 - (m/4\\pi)^{1/2}]$ (Eq. (3.20)). Third, even if $\\mathscr{E}(n,c)$ remained uniformly bounded from below at $m = 4\\pi$, that does not prevent boundary concentration: on the unit half-disk $B_1^+ = \\{(x,y) \\in \\mathbb{R}^2 : x^2 + y^2 < 1,\\, y > 0\\}$, the explicit boundary-centered Liouville bubble family $n_\\varepsilon(r) = 8\\varepsilon^2/(\\varepsilon^2 + r^2)^2$, $c_\\varepsilon(r) = \\ln n_\\varepsilon(r)$, $\\tilde c_\\varepsilon = c_\\varepsilon - \\bar c_\\varepsilon$ (where $-\\Delta c_\\varepsilon = n_\\varepsilon$ pointwise on $B_1^+$ and $\\partial_\\nu c_\\varepsilon = 0$ on $\\{y = 0\\}$) has mass $4\\pi/(1 + \\varepsilon^2) \\to 4\\pi$, peak density $n_\\varepsilon(0) = 8\\varepsilon^{-2} \\to \\infty$, and Dirichlet energy $\\|\\nabla \\tilde c_\\varepsilon\\|_{L^2(B_1^+)}^2 = 8\\pi[\\ln(1 + \\varepsilon^{-2}) + (1 + \\varepsilon^{-2})^{-1} - 1] = 16\\pi\\ln(1/\\varepsilon) - 8\\pi + O(\\varepsilon^2) \\to \\infty$, yet converges to the finite free energy $\\mathscr{E}(n_\\varepsilon, \\tilde c_\\varepsilon) \\to \\pi(12\\ln 2 + 5) \\approx 41.83900$ (with $\\frac{1}{2}\\|\\tilde c_\\varepsilon\\|_{L^2(B_1^+)}^2 \\to \\pi$ and $\\ln(\\int_{B_1^+} e^{c_\\varepsilon}\\,dx) - \\frac{1}{8\\pi}\\|\\nabla c_\\varepsilon\\|_{L^2(B_1^+)}^2 - \\bar c_\\varepsilon \\to \\ln(\\pi/2) - 1 \\approx -0.54842$). Fourth, for the coupled system, the fluid-gradient forcing $-\\int_\\Omega \\nabla c \\cdot (\\nabla u \\cdot \\nabla c)$ is indefinite in sign (for a 2D simple shear $u = (\\gamma y, 0)$ with $\\nabla \\cdot u = 0$, it evaluates to $\\mp \\gamma/2$ when $\\nabla c = (1, \\pm 1)/\\sqrt{2}$), ruling out direct Lyapunov monotonicity. Fifth, unlike the parabolic–elliptic variant, the parabolic signal equation carries an independent initial datum and memory, preventing Green-function elimination and elementary second-moment virial blow-up proofs.",
+      "field": "mathematical_physics",
+      "sub": "other",
+      "also": [],
+      "tags": [],
+      "status": "open",
+      "type": "conjecture",
+      "tier": "open_problem",
+      "evidence": "E3",
+      "checked": "2026-12-26",
+      "verification": "expert",
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/2611.09160",
+          "title": "On the optimal mass threshold for the two-dimensional Keller-Segel system coupled to the Navier-Stokes equations",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2611.14237",
+          "title": "Generic singularity formation in two-dimensional Keller-Segel systems",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2611.16572",
+          "title": "Critical mass for infinite-time blow-up in a Keller-Segel system with indirect signal production on closed Riemannian surfaces",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2305.18839",
+          "title": "Corners and collapse: Some simple observations concerning critical masses and boundary blow-up in the fully parabolic Keller-Segel system",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2602.03768",
+          "title": "Global existence for the fully parabolic Keller--Segel system with critical mass on the plane",
+          "role": "background"
+        },
+        {
+          "url": "https://doi.org/10.1017/S0956792501004363",
+          "title": "Blow-up in a chemotaxis model without symmetry assumptions",
+          "role": "background"
+        }
+      ],
+      "proposers": [
+        {
+          "name": "Xiao Huang",
+          "affiliation": "Duke University",
+          "profile": "https://orcid.org/0000-0002-8680-7029"
+        }
+      ],
+      "community_issue": 8470,
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/8470"
+    },
+    "8471": {
+      "id": "PC-090948",
+      "no": 90948,
+      "title": "Is the collapse transition of the 3D interacting partially directed self-avoiding walk first order for every inter-hyperplane coupling α ≥ 0?",
+      "summary": "**Model (dimensionless lattice units, $k_B T = 1$).** Let $\\mathbb{N} = \\{1,2,\\dots\\}$, $\\mathbb{N}_0 = \\{0,1,2,\\dots\\}$, and let $(e_1,e_2,e_3)$ be the canonical basis of $\\mathbb{R}^3$. We study the three-dimensional",
+      "statement": "**Model (dimensionless lattice units, $k_B T = 1$).** Let $\\mathbb{N} = \\{1,2,\\dots\\}$, $\\mathbb{N}_0 = \\{0,1,2,\\dots\\}$, and let $(e_1,e_2,e_3)$ be the canonical basis of $\\mathbb{R}^3$. We study the three-dimensional interacting partially directed self-avoiding walk (3D IPDSAW) on $\\mathbb{N}_0 \\times \\mathbb{Z}^2$ introduced by den Hollander and Pétrélis (arXiv:2612.32509v1, Section 2).\n\nAn admissible walk of total length $L \\in \\mathbb{N}$ starts at the origin in $\\{0\\}\\times\\mathbb{Z}^2$, visits $r \\in \\{1,\\dots,L\\}$ consecutive hyperplanes $\\{0\\}\\times\\mathbb{Z}^2, \\{1\\}\\times\\mathbb{Z}^2, \\dots, \\{r-1\\}\\times\\mathbb{Z}^2$ in strictly increasing order of the $e_1$-coordinate, and ends with a single step parallel to $e_1$ (the hyperplane $\\{r\\}\\times\\mathbb{Z}^2$ reached by that final step is not counted as visited). Inside the $j$-th hyperplane ($1 \\le j \\le r$), the walk follows a $(1+1)$-dimensional partially directed self-avoiding walk (PDSAW) with preferential direction $(-1)^{j-1} e_2$ and step-length count $t_j \\in \\mathbb{N}$ (including the exiting $e_1$-step). Formally, for $N, t \\in \\mathbb{N}$, define the set of planar stretch vectors\n\n```math\n\\mathcal{L}_{N,t} := \\begin{cases}\n\\bigl\\{\\ell = (\\ell_1,\\dots,\\ell_N) \\in \\mathbb{Z}^N : \\sum_{n=1}^{N} |\\ell_n| + N = t\\bigr\\}, & t \\ge N,\\\\\n\\emptyset, & 1 \\le t < N,\n\\end{cases}\n```\n\nand set $\\Omega_t := \\bigcup_{N=1}^{t} \\mathcal{L}_{N,t}$ and $\\Omega := \\bigcup_{t \\in \\mathbb{N}} \\Omega_t$. For $\\ell \\in \\mathcal{L}_{N,t}$, let $N_\\ell := N$ denote its extension and $|\\ell| := t$ its length. Setting $\\ell_{[1,0]} := 0$ and $\\ell_{[1,j]} := \\sum_{n=1}^{j} \\ell_n$ for $1 \\le j \\le N_\\ell$, the planar set of sites visited by $\\ell$ (excluding the exit site in the next hyperplane) is\n\n```math\nS(\\ell) := \\bigcup_{j=0}^{N_\\ell - 1} \\{j\\} \\times \\bigl\\{\\min(\\ell_{[1,j]},\\ell_{[1,j+1]}),\\dots,\\max(\\ell_{[1,j]},\\ell_{[1,j+1]})\\bigr\\} \\subset \\mathbb{Z}^2,\n```\n\nwhich satisfies $|S(\\ell)| = |\\ell|$. Define the reversed pattern $\\tilde{\\ell} := (-\\ell_{N_\\ell}, -\\ell_{N_\\ell-1}, \\dots, -\\ell_1) \\in \\mathcal{L}_{N_\\ell,|\\ell|}$, so that $S(\\tilde{\\ell})$ represents the sites visited by $\\ell$ in the local frame of the next hyperplane (whose origin faces the exit site of $\\ell$ and whose preferential direction is opposite). For each $L \\in \\mathbb{N}$, the set of admissible 3D trajectories is\n\n```math\n\\mathcal{W}_L := \\bigcup_{r=1}^{L} \\bigcup_{\\substack{\\mathbf{t} \\in \\mathbb{N}^r \\\\ t_1+\\dots+t_r = L}} \\bigcup_{\\mathbf{N} \\in \\mathbb{N}^r} \\bigl\\{\\boldsymbol{\\ell} = (\\ell^1,\\dots,\\ell^r) : \\ell^j \\in \\mathcal{L}_{N_j,t_j},\\; 1 \\le j \\le r\\bigr\\}.\n```\n\nSelf-avoidance within each hyperplane holds automatically because successive stretches occupy distinct columns along the preferential direction and each stretch is monotone; self-avoidance across hyperplanes holds because the $e_1$-coordinate increases strictly from one hyperplane to the next.\n\n**Interactions and free energy.** Fix dimensionless attractive coupling strengths $\\alpha \\in [0,\\infty)$ (inter-hyperplane) and $\\beta \\in [0,\\infty)$ (intra-hyperplane). For $x, y \\in \\mathbb{Z}$, set $x\\,\\tilde{\\wedge}\\,y := \\min(|x|,|y|)$ if $xy < 0$ and $0$ otherwise (equivalently, $\\frac{1}{2}(|x|+|y|-|x+y|)$). The intra-hyperplane self-touching count of $\\ell \\in \\mathcal{L}_{N,t}$ is\n\n```math\nH(\\ell) := \\sum_{i=1}^{N-1} (\\ell_i\\,\\tilde{\\wedge}\\,\\ell_{i+1}) = t - N - \\frac{1}{2}\\sum_{i=0}^{N} |\\ell_i + \\ell_{i+1}|,\n```\n\nwith the convention $\\ell_0 = \\ell_{N+1} = 0$ (empty sum equals $0$ when $N=1$). The inter-hyperplane self-touching count between consecutive patterns $\\ell, \\ell' \\in \\Omega$ is\n\n```math\nH(\\ell,\\ell') := |S(\\tilde{\\ell}) \\cap S(\\ell')| - 1 = \\frac{1}{2}\\bigl(|S(\\ell)| + |S(\\ell')|\\bigr) - \\frac{1}{2}|S(\\tilde{\\ell}) \\mathbin{\\triangle} S(\\ell')| - 1,\n```\n\nwhere $\\mathbin{\\triangle}$ denotes symmetric difference and $-1$ excludes the consecutively visited pair linked by the $e_1$-step (note that $(0,0) \\in S(\\tilde{\\ell}) \\cap S(\\ell')$, so $H(\\ell,\\ell') \\ge 0$). The Hamiltonian and partition function are\n\n```math\nH_{\\alpha,\\beta}(\\boldsymbol{\\ell}) := \\beta \\sum_{j=1}^{r} H(\\ell^j) + \\alpha \\sum_{j=1}^{r-1} H(\\ell^j,\\ell^{j+1}), \\qquad Z^3_{L,\\alpha,\\beta} := \\sum_{\\boldsymbol{\\ell} \\in \\mathcal{W}_L} e^{H_{\\alpha,\\beta}(\\boldsymbol{\\ell})},\n```\n\nwith the convention that the second sum in $H_{\\alpha,\\beta}$ is $0$ when $r = 1$. The **excess free energy per monomer** is defined by the thermodynamic limit $L \\to \\infty$ at fixed $(\\alpha,\\beta) \\in [0,\\infty)^2$:\n\n```math\n\\tilde{f}(\\alpha,\\beta) := \\lim_{L \\to \\infty} \\frac{1}{L}\\log Z^3_{L,\\alpha,\\beta} - (\\alpha + \\beta) \\in [0,\\infty).\n```\n\nConvergence is guaranteed by superadditivity of $\\log Z^3_{L,\\alpha,\\beta} - \\alpha$; $(\\alpha,\\beta) \\mapsto \\tilde{f}(\\alpha,\\beta)$ is convex, non-increasing in each variable, non-negative, and $1$-Lipschitz in each variable (since every partial derivative of $L^{-1}\\log Z^3_{L,\\alpha,\\beta}$ lies in $[0,1]$; arXiv:2612.32509v1, Remark 3.4).\n\nThe **extended phase** is $\\mathcal{E} := \\{(\\alpha,\\beta) \\in [0,\\infty)^2 : \\tilde{f}(\\alpha,\\beta) > 0\\}$, the **collapsed phase** is $\\mathcal{C} := \\{(\\alpha,\\beta) \\in [0,\\infty)^2 : \\tilde{f}(\\alpha,\\beta) = 0\\}$, and the **critical curve** is\n\n```math\n\\beta_c(\\alpha) := \\inf\\{\\beta \\ge 0 : \\tilde{f}(\\alpha,\\beta) = 0\\}, \\qquad \\alpha \\in [0,\\infty),\n```\n\nwhich satisfies $\\beta_c(\\alpha) \\in (0,\\infty)$ for every $\\alpha \\in [0,\\infty)$, $\\mathcal{E} = \\{\\beta < \\beta_c(\\alpha)\\}$, and $\\mathcal{C} = \\{\\beta \\ge \\beta_c(\\alpha)\\}$ (arXiv:2612.32509v1, Theorem 4.2). Because $\\beta \\mapsto \\tilde{f}(\\alpha,\\beta)$ is convex, non-increasing, $1$-Lipschitz, and identically $0$ on $[\\beta_c(\\alpha),\\infty)$, the left derivative at criticality (order of limits: $L \\to \\infty$ first at fixed $(\\alpha,\\beta)$, then $\\beta \\uparrow \\beta_c(\\alpha)$ at fixed $\\alpha$)\n\n```math\nD_\\beta^- \\tilde{f}\\bigl(\\alpha,\\beta_c(\\alpha)\\bigr) := \\lim_{\\beta \\uparrow \\beta_c(\\alpha)} \\frac{\\tilde{f}(\\alpha,\\beta_c(\\alpha)) - \\tilde{f}(\\alpha,\\beta)}{\\beta_c(\\alpha) - \\beta} = -\\lim_{\\beta \\uparrow \\beta_c(\\alpha)} \\frac{\\tilde{f}(\\alpha,\\beta)}{\\beta_c(\\alpha) - \\beta}\n```\n\nexists and lies in $[-1,0]$ for every $\\alpha \\in [0,\\infty)$ (with the right derivative equal to $0$). Following den Hollander and Pétrélis (Theorem 4.8), the collapse transition at $(\\alpha,\\beta_c(\\alpha))$ is **first order** if $D_\\beta^- \\tilde{f}(\\alpha,\\beta_c(\\alpha)) < 0$ and **higher order** if $D_\\beta^- \\tilde{f}(\\alpha,\\beta_c(\\alpha)) = 0$.\n\n**Task.** Prove or disprove the following strictly complementary dichotomy for the 3D IPDSAW:\n\n- **(A) First order for all $\\alpha \\ge 0$:** For every $\\alpha \\in [0,\\infty)$, $D_\\beta^- \\tilde{f}(\\alpha,\\beta_c(\\alpha)) < 0$ (equivalently, by convexity, for each $\\alpha \\in [0,\\infty)$ there exists $c(\\alpha) > 0$ such that $\\tilde{f}(\\alpha,\\beta) \\ge c(\\alpha)(\\beta_c(\\alpha)-\\beta)$ for all $\\beta \\in [0,\\beta_c(\\alpha))$).\n- **(B) Higher order at some $\\alpha > 0$:** There exists $\\alpha_0 \\in (0,\\infty)$ such that $D_\\beta^- \\tilde{f}(\\alpha_0,\\beta_c(\\alpha_0)) = 0$ (equivalently, $\\tilde{f}(\\alpha_0,\\beta) = o(\\beta_c(\\alpha_0)-\\beta)$ as $\\beta \\uparrow \\beta_c(\\alpha_0)$).\n\n*(Note: den Hollander and Pétrélis expect **(A)** to hold, as quoted in Best known result; either outcome with a complete rigorous proof settles the problem.)*",
+      "best_known": "**Two-dimensional (1+1D) IPDSAW.** For the single-hyperplane partition function $Z^2_{t,\\beta} := \\sum_{\\ell \\in \\Omega_t} e^{\\beta H(\\ell)}$ and excess free energy $\\tilde{f}(\\beta) := \\lim_{t\\to\\infty} t^{-1}\\log Z^2_{t,\\beta} - \\beta$, define for $\\beta > 0$ the parameters $c_\\beta := (1 + e^{-\\beta/2})/(1 - e^{-\\beta/2})$ and $\\Gamma_\\beta := c_\\beta e^{-\\beta}$, and let $(V_i)_{i \\ge 0}$ be the random walk with $V_0 = 0$ and i.i.d. increments $\\mathbf{P}_\\beta(V_{i+1}-V_i = x) = c_\\beta^{-1} e^{-\\beta|x|/2}$ ($x \\in \\mathbb{Z}$). Nguyen and Pétrélis (*J. Stat. Phys.* **151**, 1099–1120, 2013; arXiv:1211.0925) proved a collapse transition at the unique $\\beta_c^* \\in (0,\\infty)$ satisfying $\\Gamma_{\\beta_c^*} = 1$ (explicitly $\\beta_c^* = 2\\log y_* \\approx 1.2188$, where $y_*^3 = y_*^2 + y_* + 1$, with $\\tilde{f}(\\beta) > 0$ for $\\beta < \\beta_c^*$ and $\\tilde{f}(\\beta) = 0$ for $\\beta \\ge \\beta_c^*$) and showed that the 2D collapse transition is continuous of order $3/2$. Carmona, Nguyen, and Pétrélis (*Ann. Probab.* **44**, 3234–3290, 2016; arXiv:1306.4887) derived the exact critical scaling $\\tilde{f}(\\beta_c^* - \\varepsilon) \\sim \\gamma \\varepsilon^{3/2}$ ($\\varepsilon \\downarrow 0$, so $D_\\beta^- \\tilde{f}(\\beta_c^*) = 0$) and the Wulff shape of the collapsed phase; subsequent scaling limits and sharp partition-function asymptotics were obtained by Carmona and Pétrélis (*Ann. Appl. Probab.* **29**, 875–930, 2019) and Legrand and Pétrélis (*J. Stat. Phys.* **186**, 41, 2022).\n\n**Three-dimensional IPDSAW (arXiv:2612.32509v1, 19 Dec 2026).** Den Hollander and Pétrélis proved:\n1. **Variational formula and phase diagram (Theorems 4.1–4.3).** $\\alpha \\mapsto \\beta_c(\\alpha)$ is continuous, non-increasing, convex, strictly positive on $[0,\\infty)$, and satisfies $\\lim_{\\alpha\\to\\infty}\\beta_c(\\alpha) = 0$, with $\\beta_c(0) \\approx 1.4047 > \\beta_c^*$ uniquely solving $c_\\beta \\sum_{N=1}^\\infty \\Gamma_\\beta^N \\mathbf{P}_\\beta(V_{N+1}=0) = 1$ (Eq. (4.8)). Quantitatively, Theorem 4.3(a),(c) establishes $(\\frac{1}{2}+o(1))e^{-2\\alpha} \\le \\beta_c(\\alpha) \\le U(\\alpha) = (2+o(1))e^{-\\alpha/2}$ as $\\alpha \\to \\infty$, where $U(\\alpha) := \\inf\\{\\beta > 0 : \\Psi(\\alpha,\\beta) \\le 1\\}$, $\\sigma_\\alpha := \\coth(\\alpha/4)$, $\\tau_\\alpha := e^{-\\alpha/2}\\sigma_\\alpha$, and $\\Psi(\\alpha,\\beta) := e^{-\\alpha}[e^{-\\beta}\\sigma_\\alpha/(1-e^{-\\beta}\\sigma_\\alpha) + e^{-\\beta}\\tau_\\alpha/(1-e^{-\\beta}\\tau_\\alpha)]$ for $e^{-\\beta}\\sigma_\\alpha < 1$ ($\\infty$ otherwise).\n2. **First-order transition in $\\mathcal{R}_1 \\cup \\mathcal{R}_2$ (Theorem 4.8 and Lemma 8.1).** Define the Hilbert–Schmidt subregions (Eq. (5.1))\n   $\\mathcal{R}_1 := \\{(\\alpha,\\beta) \\in [0,\\infty)^2 : \\beta > \\beta_c^*\\}$ and $\\mathcal{R}_2 := \\{(\\alpha,\\beta) \\in [0,\\infty)^2 : \\alpha > \\log(1+\\sqrt{2}),\\; \\Gamma_{2\\beta}\\coth(\\alpha/2) < 1\\}$,\n   where $\\log(1+\\sqrt{2}) = \\tilde{f}(0) \\approx 0.8814$ and the lower boundary $\\beta_2(\\alpha)$ of $\\mathcal{R}_2$ (defined by $\\Gamma_{2\\beta_2(\\alpha)} = \\tanh(\\alpha/2)$) decreases from $\\log(1+\\sqrt{2})$ to $\\frac{1}{2}\\beta_c^* \\approx 0.6094$ as $\\alpha \\to \\infty$. On $\\mathcal{R}_1 \\cup \\mathcal{R}_2$, the balanced transfer operator $\\mathfrak{M}^*_{\\alpha,\\beta,C}$ (Eq. (4.11)) is Hilbert–Schmidt on $\\ell^2(\\Omega)$ for all $C \\ge 0$, without any unproved assumption. Consequently, Theorem 4.8(b)–(c) proves unconditionally that the transition is first order whenever $(\\alpha,\\beta_c(\\alpha)) \\in \\mathcal{R}_1 \\cup \\mathcal{R}_2$: at $\\alpha = 0$ (Eq. (4.17)), $D_\\beta^- \\tilde{f}(0,\\beta_c(0)) \\in (-1,0)$ (numerically $\\approx -0.7245$, with critical mean pattern length $1/\\kappa^*_{0,\\beta_c(0)} \\approx 6.14$), and on $(\\mathcal{R}_1 \\cup \\mathcal{R}_2) \\cap \\partial\\mathcal{C}$ (Eq. (4.18)), $D_\\beta^- \\tilde{f}(\\alpha,\\beta_c(\\alpha)) = -C_\\alpha \\kappa^*_{\\alpha,\\beta_c(\\alpha)} \\in [-1, -\\kappa^*_{\\alpha,\\beta_c(\\alpha)}]$ with $\\kappa^*_{\\alpha,\\beta_c(\\alpha)} > 0$. By continuity of $\\beta_c$ and Theorem 4.3(b), this holds for all $\\alpha \\in [0,\\alpha_1)$ with $\\alpha_1 > 0$ (numerically $\\alpha_1 \\ge 0.12$).\n3. **Open status outside $\\mathcal{R}_1 \\cup \\mathcal{R}_2$.** In Section 5, item 4, Remark 5.1 (*Large patterns*) of arXiv:2612.32509v1, den Hollander and Pétrélis state verbatim:\n   > \"For critical points outside $\\mathcal{R}_1 \\cup \\mathcal{R}_2$, which by Theorem 4.3(a) includes all $\\alpha \\gtrsim 2.5$, the question remains open. There we have $\\beta_c(\\alpha) < \\beta_c^*$, so large patterns are no longer suppressed inside a hyperplane, and only the inter-hyperplane interaction can control them. This is precisely the region where Assumption 4.5 is not available. We expect the transition to be of first order for all $\\alpha$.\"\n\n   (Numerically, $U(\\alpha) = \\beta_2(\\alpha)$ at $\\alpha \\approx 2.54$, so $\\beta_c(\\alpha) \\le U(\\alpha) < \\beta_2(\\alpha) < \\beta_c^*$ for all $\\alpha \\ge 2.55$; see Remark 8.2 and Fig. 4 of arXiv:2612.32509v1.)\n\n**Why short arguments do not settle this question.**\n- *Convexity:* Convexity of $\\beta \\mapsto \\tilde{f}(\\alpha,\\beta)$ with $\\tilde{f}(\\alpha,\\beta_c(\\alpha)) = 0$ makes $g(\\beta)/(\\beta_c(\\alpha)-\\beta)$ non-increasing on $[0,\\beta_c(\\alpha))$, giving only a lower bound $D_\\beta^- \\tilde{f}(\\alpha,\\beta_c(\\alpha)) \\ge -\\tilde{f}(\\alpha,0)/\\beta_c(\\alpha)$ and never distinguishing $D_\\beta^- < 0$ from $D_\\beta^- = 0$.\n- *Failure of intra-hyperplane suppression and Hilbert–Schmidt compactness:* Lemma 10.1 bounds $|\\ell|-H(\\ell) \\ge \\sqrt{|\\ell|}$, which ensures summability of $\\sum_{\\ell\\in\\Omega} |\\ell|^k e^{-\\beta(|\\ell|-H(\\ell))}$ only for $\\beta > \\beta_c^*$. For $\\beta \\in [0,\\frac{1}{2}\\beta_c^*]$, which contains $\\beta_c(\\alpha)$ for all $\\alpha \\ge 2.67$, since $\\Psi(2.67, \\frac{1}{2}\\beta_c^*) \\approx 0.972 < 1$ (with $e^{-\\beta_c^*/2}\\coth(2.67/4) < 1$), the symmetrized kernel $\\mathfrak{M}^\\sharp_{\\alpha,\\beta,0}(\\ell,\\ell') = e^{-\\alpha} e^{-\\frac{\\beta}{2}[(|\\ell|-H(\\ell))+(|\\ell'|-H(\\ell'))]} e^{-\\frac{\\alpha}{2}|S(\\ell)\\mathbin{\\triangle}S(\\ell')|}$ (Eq. (4.13)) is *not* Hilbert–Schmidt because its diagonal sum alone equals $\\sum_{\\ell\\in\\Omega} \\mathfrak{M}^\\sharp_{\\alpha,\\beta,0}(\\ell,\\ell)^2 = e^{-2\\alpha}\\sum_{t\\in\\mathbb{N}} \\tilde{Z}^2_{t,2\\beta} = e^{-2\\alpha} c_{2\\beta}\\sum_{N\\in\\mathbb{N}}\\Gamma_{2\\beta}^N\\mathbf{P}_{2\\beta}(V_{N+1}=0) = +\\infty$ (for $\\beta = 0$, the sum of $e^{-2\\alpha}$ over $\\Omega$ diverges; for $0 < 2\\beta \\le \\beta_c^*$, $\\Gamma_{2\\beta} \\ge 1$ and $\\mathbf{P}_{2\\beta}(V_{N+1}=0) \\asymp N^{-1/2}$). Note also that for all $\\alpha > 2\\tilde{f}(0) = 2\\log(1+\\sqrt{2}) \\approx 1.7627$, one automatically has $\\alpha > 2\\tilde{f}(\\beta)$, so the failure occurs strictly inside $\\mathcal{E}_1 \\cup \\mathcal{C}$ rather than in the non-normalizable subphase $\\mathcal{E}_2$.\n- *Restricted-ensemble / perturbative arguments:* Restricting $\\mathcal{W}_L$ to tractable sub-ensembles (such as the alternating-stretch perturbation of Theorem 4.3(c), or stacked $(k_1,-k_1,\\dots,k_M,-k_M)$ ribbons mapping onto 2D anisotropic Ising/SOS models with couplings $\\alpha$ across hyperplanes and $\\beta/2$ along $e_2$) yields only lower bounds on $\\tilde{f}(\\alpha,\\beta)$ whose critical thresholds lie strictly below the true $\\beta_c(\\alpha)$ and therefore carry no information about $D_\\beta^- \\tilde{f}(\\alpha,\\beta_c(\\alpha))$. In fact, even the exact large-$\\alpha$ scaling of $\\beta_c(\\alpha)$ within $[(\\frac{1}{2}+o(1))e^{-2\\alpha}, (2+o(1))e^{-\\alpha/2}]$ is not fixed by Theorem 4.3, and the competing ribbon fluctuation model exhibits a $3/2$-like vanishing slope if stretch lengths $k_m \\in \\mathbb{N}$ diverge without an intra-hyperplane cutoff, highlighting that neither **(A)** nor **(B)** follows from elementary 1D or perturbative bounds.\n\n*(Literature status as of December 2026: arXiv:2612.32509v1 appeared on 19 Dec 2026, and no subsequent work resolving Remark 5.1 was found on arXiv or via web search.)*",
+      "field": "statistical",
+      "sub": "other",
+      "also": [],
+      "tags": [],
+      "status": "open",
+      "type": "conjecture",
+      "tier": "research_frontier",
+      "evidence": "E3",
+      "checked": "2026-12-26",
+      "verification": "expert",
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/2612.32509",
+          "title": "Collapse transition for a three-dimensional partially directed polymer",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/1211.0925",
+          "title": "A variational formula for the free energy of the partially directed polymer collapse",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/1306.4887",
+          "title": "Interacting partially directed self avoiding walk. From phase transition to the geometry of the collapsed phase",
+          "role": "background"
+        }
+      ],
+      "proposers": [
+        {
+          "name": "Xiao Huang",
+          "affiliation": "Duke University",
+          "profile": "https://orcid.org/0000-0002-8680-7029"
+        }
+      ],
+      "community_issue": 8471,
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/8471"
+    },
+    "8483": {
+      "id": "PC-090949",
+      "no": 90949,
+      "title": "Can one homogeneous dielectric be exactly transparent to a standing wave at two frequencies?",
+      "summary": "Two counterpropagating plane waves of equal amplitude and polarization produce the electric field $e_1\\cos(kz)$ in vacuum. Can one object give zero exterior scattered field at two different frequencies, keeping both its shape and",
+      "statement": "Two counterpropagating plane waves of equal amplitude and polarization produce the electric field $e_1\\cos(kz)$ in vacuum. Can one object give zero exterior scattered field at two different frequencies, keeping both its shape and its relative refractive index fixed?\n\nLet $x=(x_1,x_2,z)\\in\\mathbb R^3$. Choose a nonempty bounded open strictly convex body $D$ with $C^\\infty$ boundary, invariant under rotations about the $z$-axis and reflection $z\\mapsto-z$. It is homogeneous, lossless and nonmagnetic. In vacuum units its relative permittivity at each of the two frequencies is $n^2I$ with the **same** real $n>1$. No dispersion assumption at other frequencies is needed.\n\n**Prove or disprove the existence** of $D,n$ and two positive vacuum wave numbers $k_1<k_2$ such that $k_2|z|<\\pi/2$ everywhere on $\\overline D$ and\n\n$$\n\\int_D\\cos(k_i z)\\exp(-i n k_i\\,\\theta\\cdot x)\\,d^3x=0\n\\quad\\text{for every }\\theta\\in\\mathbb S^2,\\quad i=1,2.\n$$\n\nThese integrals define the problem. The source phases put the same central antinode at $z=0$. One may set $k_1=1$ by a common change of length units. The ratio $k_2/k_1>1$ is free. Neither the body nor its position may be adjusted between tests.",
+      "best_known": "The [one-frequency question PC-90467](https://github.com/OpenRSI-Foundation/physics-commons/issues/3677) asks for an index threshold. Our [construction](https://github.com/OpenRSI-Foundation/physics-commons/issues/3677#issuecomment-7868240200) works from 6.97, and [Mederov's extension](https://github.com/OpenRSI-Foundation/physics-commons/issues/4299) from 5.188543. These results permit the design to vary.\n\nFor the **same body** we submit two partial results for checking in the [paper](https://github.com/DelicateNorman/two-frequency-transparency/blob/f953c3edb1100154752cdb50b63d4f39e75442b9/proof.pdf). Write $R=\\sup_{x\\in D}|x|$ and $B_s$ for the open ball about the origin of radius $s$.\n\n1. For every finite $M>0$ there exists $0<\\delta<1$ such that $B_{(1-\\delta)R}\\subseteq D$ precludes any pair with $nk_2R\\le M$. This is uniform in $n$ and the frequency ratio, without a curvature bound. The neighborhood can depend on $M$.\n2. Without any roundness restriction, a pair requires $nk_1R>4.493409457$ and $nk_2R>6.987932000$. The two transverse derivatives of the source potentials, taken in the same direction, give orthogonal Dirichlet eigenfunctions with the same reflection parities. Comparing with the enclosing ball in this symmetry class gives the bounds.",
+      "field": "optics_photonics",
+      "sub": "other",
+      "also": [],
+      "tags": [],
+      "status": "open",
+      "type": "construction",
+      "tier": "open_problem",
+      "evidence": "N",
+      "checked": "2026-12-26",
+      "verification": "expert",
+      "sources": [
+        {
+          "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3677",
+          "title": "PC-90467 proposal: lowest index for standing-wave transparency",
+          "role": "background"
+        },
+        {
+          "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/4299",
+          "title": "Solution: transparency for every index from 5.188543 upward",
+          "role": "background"
+        },
+        {
+          "url": "https://sites.math.rutgers.edu/~vogelius/papers/46pp.pdf",
+          "title": "Vogelius and Xiao, Finiteness results concerning non-scattering wave numbers",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2411.07743",
+          "title": "Finiteness results for non-scattering Herglotz waves",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2602.19302",
+          "title": "Xiao, Finiteness of nonscattering wavenumbers for Herglotz incident waves",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2610.30329",
+          "title": "Hovsepyan and Vogelius, Scattering of plane waves and a modified Pompeiu criterion",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2611.25999",
+          "title": "Cakoni and Levitin, homogeneous convex non-scattering domains",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.01858",
+          "title": "Seck, shape functional for Schiffer-Pompeiu conjectures",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2608.05114",
+          "title": "Cao-Labora and de Dios Pont, Counterexamples to Schiffer's conjecture",
+          "role": "background"
+        }
+      ],
+      "proposers": [
+        {
+          "name": "Xinglang Zhang",
+          "affiliation": "Independent Researcher"
+        },
+        {
+          "name": "Zhiqing Cui",
+          "affiliation": "HKUST"
+        }
+      ],
+      "community_issue": 8483,
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/8483"
+    },
+    "8520": {
+      "id": "PC-090951",
+      "no": 90951,
+      "title": "Does a sphere minimize two-flight timing variance when one reflection in four is specular?",
+      "summary": "A unit-speed sound ray in a closed convex room has two consecutive wall-to-wall flight lengths $L_1,L_2$. We sample the common collision, not a random instant. Does the sphere minimize their total timing variance at fixed mean",
+      "statement": "A unit-speed sound ray in a closed convex room has two consecutive wall-to-wall flight lengths $L_1,L_2$. We sample the common collision, not a random instant. Does the sphere minimize their total timing variance at fixed mean flight length when reflection is one quarter specular?\n\nLet $K\\subset\\mathbb R^3$ be any compact convex body with nonempty interior and $C^\\infty$ boundary of strictly positive principal curvatures (positive convention for balls). Draw $x$ uniformly in surface area. Write $n$ for the inward unit normal there. For a unit vector $u$ with $c=u\\cdot n>0$, let $L(x,u)$ be the positive distance to the next boundary point in direction $u$.\n\nDraw $u=cn+t$ with density $c/\\pi$ per unit solid angle on the inward hemisphere; $t$ is tangent. The ray arrives along $-u$, so $L_1=L(x,u)$. Independently choose the reflection type:\n\n- With probability $p=1/4$, let $L_2=L(x,cn-t)$ (specular).\n- Otherwise let $L_2=L(x,u')$ for an independent cosine draw $u'$ at the **same** $x$.\n\nWrite $\\mu=\\mathbb E L_1=\\mathbb E L_2=4\\,\\mathrm{vol}(K)/\\mathrm{area}(\\partial K)$. Is it true for **every** such cavity that\n$$\n B_{1/4}(K):=\\frac{\\operatorname{Var}(L_1+L_2)}{2\\mu^2}\\ \\ge\\ \\frac5{32}\\,?\n$$\nProve this or give an admissible body with a strictly smaller value and a proof of the comparison. Only two flights enter; there is no interior source, attenuation, detector or time weighting. The ratio is unchanged under dilation.",
+      "best_known": "For general mirror probability $p$, the ball gives $B_p=(1+p)/8$: a specular bounce repeats the incident length and a diffuse one redraws it independently on the ball. Projection onto lines gives the mean above. In a general body let $f=\\operatorname{Var}(L_1)/\\mu^2-1/8$, $g=\\operatorname{Var}_x(\\mathbb E[L_1\\mid x])/\\mu^2$ and $d=\\mathbb E[(L(x,cn+t)-L(x,cn-t))^2]/(2\\mu^2)$. Then\n$$\n B_p-(1+p)/8=(1+p)f+(1-p)g-pd .\n$$\nThe question is exactly whether $d\\le5f+3g$. The inequality holds if $\\operatorname{Var}(L_1)/\\mu^2\\ge5/24$, by using the diffuse branch alone.\n\n**Our results for review.** At every $0\\le p\\le1/3$, each fixed smooth deformation of the sphere with a nonzero first-order component of spherical harmonic degree at least two has strictly positive second variation. Nevertheless the sphere loses globally at $p=1/3$. For the quartic body\n$$\n K=\\{(x,y,0.86h): |h|\\le1,\\quad x^2+y^2\\le(1-h^2)(1-0.02h^2)\\}\n$$\nwe certify $-5.5\\cdot10^{-6}<B_{1/3}-1/6<-5\\cdot10^{-6}$. At one quarter this body has $0.000623<B_{1/4}-5/32<0.000624$, so it does not answer the question.",
+      "field": "mathematical_physics",
+      "sub": "other",
+      "also": [],
+      "tags": [],
+      "status": "open",
+      "type": "conjecture",
+      "tier": "open_problem",
+      "evidence": "N",
+      "checked": "2026-12-26",
+      "verification": "expert",
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/math/0612799",
+          "title": "Billiards in a general domain with random reflections",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.29216",
+          "title": "Ball rigidity and global stability from boundary chord means",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.22534",
+          "title": "Classification of Minimizers for the Riesz Liquid Drop Model in Dimension Three",
+          "role": "background"
+        },
+        {
+          "url": "https://websites.umich.edu/~nersa590/Kellerer.pdf",
+          "title": "Considerations on the Random Traversal of Convex Bodies and Solutions for General Cylinders (Radiation Research 47, 359)",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2609.35145",
+          "title": "Revised reverberation theory in diffuse sound fields",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2610.21826",
+          "title": "Statistical foundations of revised reverberation theory for a diffuse sound field in a room",
+          "role": "background"
+        }
+      ],
+      "proposers": [
+        {
+          "name": "Xinglang Zhang",
+          "affiliation": "Independent Researcher"
+        },
+        {
+          "name": "Zhiqing Cui",
+          "affiliation": "HKUST"
+        }
+      ],
+      "community_issue": 8520,
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/8520"
+    },
+    "8525": {
+      "id": "PC-090952",
+      "no": 90952,
+      "title": "Is geometric resetting optimal for a Brownian search at unknown distance?",
+      "summary": "A particle diffuses on the real line starting from zero, with variance $2t$ at time $t$ in a free run. A point target stays at a fixed but unknown distance $x>0$ to the right. Can any schedule beat increasing the duration of each",
+      "statement": "A particle diffuses on the real line starting from zero, with variance $2t$ at time $t$ in a free run. A point target stays at a fixed but unknown distance $x>0$ to the right. Can any schedule beat increasing the duration of each attempt by the same factor, with a random starting scale?\n\nBefore starting, draw a sequence $(t_i)_{i\\ge0}$ of finite positive durations with $\\sum_i t_i=\\infty$ almost surely. Its law $\\mathcal A$ can correlate the entries arbitrarily, is independent of the Brownian motion and must be the same for every $x$. During attempt $i$ use fresh Brownian increments from zero. Stop at the first hit, including during an attempt. On failure after $t_i$, return instantly to zero at no cost and try again. There is no path feedback. Let $T(x)$ be total elapsed time to first contact, infinite on failure.\n\nPut\n$$\n\\rho=\\inf_{\\mathcal A}\\limsup_{x\\to\\infty}\\frac{\\mathbb E_{\\mathcal A}T(x)}{x^2}.\n$$\nThe expectation includes both sources of randomness. The target cannot depend on the realized seed. Define $G$ by the same formula with the infimum restricted to\n$$\n t_i=\\exp((i+U)h),\\qquad i=0,1,\\ldots,\\quad h>0,\n$$\nwhere **one** uniform $U$ on $[0,1)$ is shared by the entire schedule and $h$ is a fixed design choice.\n\n**Prove or disprove $\\rho=G$.** A strict improvement suffices for a negative answer. [Illustration of the timings and the geometric cost curve](https://github.com/DelicateNorman/brownian-reset-schedules/blob/63e94e7707611fb3c108add069a9b026d40a4eea/reset.png).",
+      "best_known": "Our [ten-page paper](https://github.com/DelicateNorman/brownian-reset-schedules/blob/63e94e7707611fb3c108add069a9b026d40a4eea/proof.pdf) gives bounds for review.\n$$\n1.6299\\le \\rho\\le G,\\qquad 1.78891248<G<1.78891249.\n$$\n\nWe also reduce the unrestricted infimum to finite lists. Choose any integer $m\\ge1$, real $a_1,\\ldots,a_m$ and $L>0$. In block $j=0,1,\\ldots$, use durations $\\exp(a_i+(j+U)L)$ in the listed order. The normalized expectation has a limit $W(a,L)$. We prove $\\rho=\\inf_{m,a,L} W(a,L)$. In particular, any strict improvement implies one with a finite list, rational logs and rational positive period. The geometric case has $m=1$.\n\nThe closest physical benchmarks we found use an inverse-time reset rate [1], a known completion law [2] or a prescribed target distribution [3,4]. None of these comparisons settles the equality here.",
+      "field": "statistical",
+      "sub": "other",
+      "also": [],
+      "tags": [],
+      "status": "open",
+      "type": "conjecture",
+      "tier": "open_problem",
+      "evidence": "N",
+      "checked": "2026-12-26",
+      "verification": "expert",
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/1812.11577",
+          "title": "Robust random search with scale-free stochastic resetting",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2312.17539",
+          "title": "Competitive Search in the Line and the Star with Predictions",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2304.11017",
+          "title": "Black-box Acceleration of Las Vegas Algorithms and Algorithmic Reverse Jensen's Inequalities",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2209.06611",
+          "title": "Universal performance bounds of restart",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2410.01941",
+          "title": "Stochastic resetting prevails over sharp restart for broad target distributions",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2505.16626",
+          "title": "How target distributions shape optimal stochastic resetting",
+          "role": "background"
+        }
+      ],
+      "proposers": [
+        {
+          "name": "Xinglang Zhang",
+          "affiliation": "Independent Researcher"
+        },
+        {
+          "name": "Zhiqing Cui",
+          "affiliation": "HKUST"
+        }
+      ],
+      "community_issue": 8525,
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/8525"
     }
   },
   "solutions": {
@@ -159088,8 +159489,7 @@
         }
       ],
       "date": "2026-12-24",
-      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/92e67b88b0cd180d1c790b889b721892060e4637/problems/PC-015822-result",
-      "made_with": "GPT-6.3 Astra via Codex"
+      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/92e67b88b0cd180d1c790b889b721892060e4637/problems/PC-015822-result"
     },
     "6564": {
       "issue": 6564,
@@ -159113,8 +159513,7 @@
         }
       ],
       "date": "2026-12-24",
-      "materials": "https://github.com/DevSingh05/math/tree/fbb362985b7d0a979e69992cdbda9c9b3e7eb4c4/hypergraph-ghz-epr",
-      "made_with": "Claude Opus via Claude Code"
+      "materials": "https://github.com/DevSingh05/math/tree/fbb362985b7d0a979e69992cdbda9c9b3e7eb4c4/hypergraph-ghz-epr"
     },
     "6566": {
       "issue": 6566,
@@ -159139,8 +159538,7 @@
         }
       ],
       "date": "2026-12-24",
-      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/4ee3efcb93aa6923cbfc2163ba5e3decc4823100/problems/PC-090422-ising-visibility-annealed",
-      "made_with": "Gemini 4 Neon via Antigravity"
+      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/4ee3efcb93aa6923cbfc2163ba5e3decc4823100/problems/PC-090422-ising-visibility-annealed"
     },
     "6571": {
       "issue": 6571,
@@ -159165,8 +159563,7 @@
         }
       ],
       "date": "2026-12-24",
-      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/2c46f70576bbabdc3004b1c3175faf7358c02c97/problems/PC-014686-result",
-      "made_with": "GPT-6 via Codex"
+      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/2c46f70576bbabdc3004b1c3175faf7358c02c97/problems/PC-014686-result"
     },
     "6574": {
       "issue": 6574,
@@ -159191,8 +159588,7 @@
         }
       ],
       "date": "2026-12-24",
-      "materials": "https://github.com/fykuang02/PC-7694/tree/v1",
-      "made_with": "GPT-6 via Codex"
+      "materials": "https://github.com/fykuang02/PC-7694/tree/v1"
     },
     "6575": {
       "issue": 6575,
@@ -159217,8 +159613,7 @@
         }
       ],
       "date": "2026-12-24",
-      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/92452292933359d053827dc1d7c38fca424f8976/problems/PC-014685-result",
-      "made_with": "GPT-6 via Codex"
+      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/92452292933359d053827dc1d7c38fca424f8976/problems/PC-014685-result"
     },
     "6579": {
       "issue": 6579,
@@ -159243,8 +159638,7 @@
         }
       ],
       "date": "2026-12-24",
-      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/67176f4c6edbce1c1aa9d09e43434d7f86304aab/problems/PC-014040-result",
-      "made_with": "GPT-6 via Codex"
+      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/67176f4c6edbce1c1aa9d09e43434d7f86304aab/problems/PC-014040-result"
     },
     "6581": {
       "issue": 6581,
@@ -159269,8 +159663,7 @@
         }
       ],
       "date": "2026-12-24",
-      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/df0c7fcaa14579db9beaf0ad9a990c8a61ee6e25/problems/PC-015813-result",
-      "made_with": "GPT-6.3 Astra via Codex"
+      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/df0c7fcaa14579db9beaf0ad9a990c8a61ee6e25/problems/PC-015813-result"
     },
     "6585": {
       "issue": 6585,
@@ -159295,8 +159688,7 @@
         }
       ],
       "date": "2026-12-24",
-      "materials": "https://github.com/fykuang02/PC-12899/tree/v1",
-      "made_with": "GPT-6 via Codex"
+      "materials": "https://github.com/fykuang02/PC-12899/tree/v1"
     },
     "6590": {
       "issue": 6590,
@@ -159321,8 +159713,7 @@
         }
       ],
       "date": "2026-12-24",
-      "materials": "https://github.com/fykuang02/PC-4889/tree/v1",
-      "made_with": "GPT-6 via Codex"
+      "materials": "https://github.com/fykuang02/PC-4889/tree/v1"
     },
     "6591": {
       "issue": 6591,
@@ -159347,8 +159738,7 @@
         }
       ],
       "date": "2026-12-24",
-      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/59bfa74e5fbff03e508077902be5c94c122b6ece/problems/PC-090670-werner-eop-extended",
-      "made_with": "Gemini 4 Neon via Antigravity"
+      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/59bfa74e5fbff03e508077902be5c94c122b6ece/problems/PC-090670-werner-eop-extended"
     },
     "6593": {
       "issue": 6593,
@@ -159373,8 +159763,7 @@
         }
       ],
       "date": "2026-12-24",
-      "materials": "https://github.com/fykuang02/PC-10205/tree/v1",
-      "made_with": "GPT-6 via Codex"
+      "materials": "https://github.com/fykuang02/PC-10205/tree/v1"
     },
     "6595": {
       "issue": 6595,
@@ -159399,8 +159788,7 @@
         }
       ],
       "date": "2026-12-24",
-      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/7a5edbb42646ec5235a6e9371a9d564bfb40b95b/problems/PC-014612-result",
-      "made_with": "GPT-6.3 Astra via Codex"
+      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/7a5edbb42646ec5235a6e9371a9d564bfb40b95b/problems/PC-014612-result"
     },
     "6596": {
       "issue": 6596,
@@ -159425,8 +159813,7 @@
         }
       ],
       "date": "2026-12-24",
-      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/7a5edbb42646ec5235a6e9371a9d564bfb40b95b/problems/PC-014613-result",
-      "made_with": "GPT-6.3 Astra via Codex"
+      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/7a5edbb42646ec5235a6e9371a9d564bfb40b95b/problems/PC-014613-result"
     },
     "6598": {
       "issue": 6598,
@@ -159451,8 +159838,7 @@
         }
       ],
       "date": "2026-12-24",
-      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/2946ae88ce0b5b0830e61c5862cd7ecba4468d09/problems/PC-015926-result",
-      "made_with": "GPT-6 via Codex"
+      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/2946ae88ce0b5b0830e61c5862cd7ecba4468d09/problems/PC-015926-result"
     },
     "6600": {
       "issue": 6600,
@@ -159477,8 +159863,7 @@
         }
       ],
       "date": "2026-12-24",
-      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/b2ab0b97d65e8f38b4aae705bddcdc3a5ced2846/problems/PC-015819-result",
-      "made_with": "GPT-6 via Codex"
+      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/b2ab0b97d65e8f38b4aae705bddcdc3a5ced2846/problems/PC-015819-result"
     },
     "6603": {
       "issue": 6603,
@@ -159503,8 +159888,7 @@
         }
       ],
       "date": "2026-12-24",
-      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/259434e5c3c2273ecfbfd79f29411fc6f3709c66/problems/PC-015372-result",
-      "made_with": "GPT-6 via Codex"
+      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/259434e5c3c2273ecfbfd79f29411fc6f3709c66/problems/PC-015372-result"
     },
     "6606": {
       "issue": 6606,
@@ -159529,8 +159913,7 @@
         }
       ],
       "date": "2026-12-24",
-      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/58f946893f3661806c4ba0ad0f784eb0eea62fdf/problems/PC-013634-result",
-      "made_with": "GPT-6 via Codex"
+      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/58f946893f3661806c4ba0ad0f784eb0eea62fdf/problems/PC-013634-result"
     },
     "6609": {
       "issue": 6609,
@@ -159555,8 +159938,7 @@
         }
       ],
       "date": "2026-12-24",
-      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/02daf79981b0efde3bd6bf7dbe6b9e252e8f57bc/problems/PC-090734-commutator",
-      "made_with": "GPT-6 via Codex"
+      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/02daf79981b0efde3bd6bf7dbe6b9e252e8f57bc/problems/PC-090734-commutator"
     },
     "6610": {
       "issue": 6610,
@@ -159581,8 +159963,7 @@
         }
       ],
       "date": "2026-12-24",
-      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/02daf79981b0efde3bd6bf7dbe6b9e252e8f57bc/problems/PC-090536-pencil-corner",
-      "made_with": "GPT-6 via Codex"
+      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/02daf79981b0efde3bd6bf7dbe6b9e252e8f57bc/problems/PC-090536-pencil-corner"
     },
     "6615": {
       "issue": 6615,
@@ -159607,8 +159988,7 @@
         }
       ],
       "date": "2026-12-24",
-      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/420390ba501e8544200502767692a6bae4febea5/problems/PC-014019-result",
-      "made_with": "GPT-6 via Codex"
+      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/420390ba501e8544200502767692a6bae4febea5/problems/PC-014019-result"
     },
     "6616": {
       "issue": 6616,
@@ -159633,8 +160013,7 @@
         }
       ],
       "date": "2026-12-24",
-      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/bd2eaf81d19baa71eb3e3fc778e13b50ae2de08a/problems/PC-003100-result",
-      "made_with": "GPT-6 via Codex"
+      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/bd2eaf81d19baa71eb3e3fc778e13b50ae2de08a/problems/PC-003100-result"
     },
     "6617": {
       "issue": 6617,
@@ -159659,8 +160038,7 @@
         }
       ],
       "date": "2026-12-24",
-      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/1393930044953692f5e58ad5e40321db686263f2/problems/PC-014018-result",
-      "made_with": "GPT-6 via Codex"
+      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/1393930044953692f5e58ad5e40321db686263f2/problems/PC-014018-result"
     },
     "6620": {
       "issue": 6620,
@@ -159685,8 +160063,7 @@
         }
       ],
       "date": "2026-12-24",
-      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/b823342cde5a83d6653d0702ca480976946a7744/problems/PC-002052-result",
-      "made_with": "GPT-6 via Codex"
+      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/b823342cde5a83d6653d0702ca480976946a7744/problems/PC-002052-result"
     },
     "6627": {
       "issue": 6627,
@@ -159711,8 +160088,7 @@
         }
       ],
       "date": "2026-12-24",
-      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/8e0c76b2681a7ea95fb6484527c81b407670aea2/problems/PC-007824-result",
-      "made_with": "GPT-6 via Codex"
+      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/8e0c76b2681a7ea95fb6484527c81b407670aea2/problems/PC-007824-result"
     },
     "6628": {
       "issue": 6628,
@@ -159737,8 +160113,7 @@
         }
       ],
       "date": "2026-12-24",
-      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/5465e13ef291be61089782aef6b50dcfae941072/problems/PC-003276-result",
-      "made_with": "GPT-6 via Codex"
+      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/5465e13ef291be61089782aef6b50dcfae941072/problems/PC-003276-result"
     },
     "6633": {
       "issue": 6633,
@@ -159763,8 +160138,7 @@
         }
       ],
       "date": "2026-12-24",
-      "materials": "https://github.com/fykuang02/PC-10962/tree/v1",
-      "made_with": "GPT-6 via Codex"
+      "materials": "https://github.com/fykuang02/PC-10962/tree/v1"
     },
     "6650": {
       "issue": 6650,
@@ -159789,8 +160163,7 @@
         }
       ],
       "date": "2026-12-24",
-      "materials": "https://github.com/fykuang02/PC-6507/tree/v1",
-      "made_with": "GPT-6 via Codex"
+      "materials": "https://github.com/fykuang02/PC-6507/tree/v1"
     },
     "6634": {
       "issue": 6634,
@@ -159815,8 +160188,7 @@
         }
       ],
       "date": "2026-12-24",
-      "materials": "https://github.com/fykuang02/PC-13941/tree/v1",
-      "made_with": "GPT-6 via Codex"
+      "materials": "https://github.com/fykuang02/PC-13941/tree/v1"
     },
     "6638": {
       "issue": 6638,
@@ -159841,8 +160213,7 @@
         }
       ],
       "date": "2026-12-24",
-      "materials": "https://github.com/fykuang02/PC-5704/tree/v1",
-      "made_with": "GPT-6 via Codex"
+      "materials": "https://github.com/fykuang02/PC-5704/tree/v1"
     },
     "6640": {
       "issue": 6640,
@@ -159867,8 +160238,7 @@
         }
       ],
       "date": "2026-12-24",
-      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/cc3744bb037c36b2d51327b17b78f0e6e6ce3681/problems/PC-004717-result",
-      "made_with": "GPT-6 via Codex"
+      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/cc3744bb037c36b2d51327b17b78f0e6e6ce3681/problems/PC-004717-result"
     },
     "6641": {
       "issue": 6641,
@@ -159893,8 +160263,7 @@
         }
       ],
       "date": "2026-12-24",
-      "materials": "https://github.com/fykuang02/PC-9491/tree/v1",
-      "made_with": "GPT-6 via Codex"
+      "materials": "https://github.com/fykuang02/PC-9491/tree/v1"
     },
     "6642": {
       "issue": 6642,
@@ -159943,8 +160312,7 @@
         }
       ],
       "date": "2026-12-24",
-      "materials": "https://github.com/fykuang02/PC-9127/tree/v1",
-      "made_with": "GPT-6 via Codex"
+      "materials": "https://github.com/fykuang02/PC-9127/tree/v1"
     },
     "6646": {
       "issue": 6646,
@@ -159969,8 +160337,7 @@
         }
       ],
       "date": "2026-12-24",
-      "materials": "https://github.com/fykuang02/PC-7155/tree/v1",
-      "made_with": "GPT-6 via Codex"
+      "materials": "https://github.com/fykuang02/PC-7155/tree/v1"
     },
     "6647": {
       "issue": 6647,
@@ -159995,8 +160362,7 @@
         }
       ],
       "date": "2026-12-24",
-      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/a06695806a78c2fd0cefc91686e37ccd65f4dd4f/problems/PC-090312-quartic-overlap",
-      "made_with": "GPT-6 via Codex"
+      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/a06695806a78c2fd0cefc91686e37ccd65f4dd4f/problems/PC-090312-quartic-overlap"
     },
     "6652": {
       "issue": 6652,
@@ -160020,8 +160386,7 @@
         }
       ],
       "date": "2026-12-24",
-      "materials": "https://github.com/bochencs/pc10886-3d-ising-bootstrap-wider-window-n2/tree/05927cfa4ac309f3e62061de8c3c47c4a863c18a",
-      "made_with": "Gemini (version not stated)"
+      "materials": "https://github.com/bochencs/pc10886-3d-ising-bootstrap-wider-window-n2/tree/05927cfa4ac309f3e62061de8c3c47c4a863c18a"
     },
     "6653": {
       "issue": 6653,
@@ -160045,8 +160410,7 @@
         }
       ],
       "date": "2026-12-24",
-      "materials": "https://github.com/bochencs/pc12917-certified-atomic-ionization-bounds/tree/d6fbd1c01b8a8c6344ba313d6b26cb8a51ca71c7",
-      "made_with": "Gemini (version not stated)"
+      "materials": "https://github.com/bochencs/pc12917-certified-atomic-ionization-bounds/tree/d6fbd1c01b8a8c6344ba313d6b26cb8a51ca71c7"
     },
     "6655": {
       "issue": 6655,
@@ -160071,8 +160435,7 @@
         }
       ],
       "date": "2026-12-24",
-      "materials": "https://github.com/fykuang02/PC-2168/tree/v1",
-      "made_with": "GPT-6 via Codex"
+      "materials": "https://github.com/fykuang02/PC-2168/tree/v1"
     },
     "6656": {
       "issue": 6656,
@@ -160097,8 +160460,7 @@
         }
       ],
       "date": "2026-12-24",
-      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/1bb3f2bcc3f0baa9a53949573e08e02d4d0bb74b/problems/PC-010282-result",
-      "made_with": "GPT-6 via Codex"
+      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/1bb3f2bcc3f0baa9a53949573e08e02d4d0bb74b/problems/PC-010282-result"
     },
     "6657": {
       "issue": 6657,
@@ -160123,8 +160485,7 @@
         }
       ],
       "date": "2026-12-24",
-      "materials": "https://github.com/fykuang02/PC-7713/tree/v1",
-      "made_with": "GPT-6 via Codex"
+      "materials": "https://github.com/fykuang02/PC-7713/tree/v1"
     },
     "6743": {
       "issue": 6743,
@@ -160553,8 +160914,7 @@
         }
       ],
       "date": "2026-12-24",
-      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/a5f841941aa13ddcdd933ae53bea867cdb552b49/problems/PC-010981-result",
-      "made_with": "GPT-6 via Codex"
+      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/a5f841941aa13ddcdd933ae53bea867cdb552b49/problems/PC-010981-result"
     },
     "6597": {
       "issue": 6597,
@@ -160579,8 +160939,7 @@
         }
       ],
       "date": "2026-12-24",
-      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/f43e793b9e5d70c904c28f52c1a8a1ce00102a1f/problems/PC-003408-result",
-      "made_with": "GPT-6 via Codex"
+      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/f43e793b9e5d70c904c28f52c1a8a1ce00102a1f/problems/PC-003408-result"
     },
     "6764": {
       "issue": 6764,
@@ -162085,8 +162444,7 @@
         }
       ],
       "date": "2026-12-24",
-      "materials": "https://github.com/fykuang02/PC-4752/tree/v1",
-      "made_with": "GPT-6 via Codex"
+      "materials": "https://github.com/fykuang02/PC-4752/tree/v1"
     },
     "6568": {
       "issue": 6568,
@@ -162111,8 +162469,7 @@
         }
       ],
       "date": "2026-12-24",
-      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/e392ba1892808afc52181dd31f1200a785295524/problems/PC-015483-result",
-      "made_with": "GPT-6 via Codex"
+      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/e392ba1892808afc52181dd31f1200a785295524/problems/PC-015483-result"
     },
     "6572": {
       "issue": 6572,
@@ -162137,8 +162494,7 @@
         }
       ],
       "date": "2026-12-24",
-      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/1b8662bf12b0a9c91af925413fe3c8ee48e06d39/problems/PC-001811-result",
-      "made_with": "GPT-6 via Codex"
+      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/1b8662bf12b0a9c91af925413fe3c8ee48e06d39/problems/PC-001811-result"
     },
     "6573": {
       "issue": 6573,
@@ -162163,8 +162519,7 @@
         }
       ],
       "date": "2026-12-24",
-      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/e392ba1892808afc52181dd31f1200a785295524/problems/PC-001386-result",
-      "made_with": "GPT-6 via Codex"
+      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/e392ba1892808afc52181dd31f1200a785295524/problems/PC-001386-result"
     },
     "6577": {
       "issue": 6577,
@@ -162189,8 +162544,7 @@
         }
       ],
       "date": "2026-12-24",
-      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/e392ba1892808afc52181dd31f1200a785295524/problems/PC-015745-result",
-      "made_with": "GPT-6 via Codex"
+      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/e392ba1892808afc52181dd31f1200a785295524/problems/PC-015745-result"
     },
     "6586": {
       "issue": 6586,
@@ -162215,8 +162569,7 @@
         }
       ],
       "date": "2026-12-24",
-      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/e392ba1892808afc52181dd31f1200a785295524/problems/PC-015820-result",
-      "made_with": "GPT-6 via Codex"
+      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/e392ba1892808afc52181dd31f1200a785295524/problems/PC-015820-result"
     },
     "6589": {
       "issue": 6589,
@@ -162241,8 +162594,7 @@
         }
       ],
       "date": "2026-12-24",
-      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/e392ba1892808afc52181dd31f1200a785295524/problems/PC-001389-result",
-      "made_with": "GPT-6 via Codex"
+      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/e392ba1892808afc52181dd31f1200a785295524/problems/PC-001389-result"
     },
     "6592": {
       "issue": 6592,
@@ -162267,8 +162619,7 @@
         }
       ],
       "date": "2026-12-24",
-      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/e392ba1892808afc52181dd31f1200a785295524/problems/PC-001425-result",
-      "made_with": "GPT-6 via Codex"
+      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/e392ba1892808afc52181dd31f1200a785295524/problems/PC-001425-result"
     },
     "6599": {
       "issue": 6599,
@@ -162293,8 +162644,7 @@
         }
       ],
       "date": "2026-12-24",
-      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/728e56cac91faa32f638f599981bb924123fb3a7/problems/PC-002578-result",
-      "made_with": "GPT-6 via Codex"
+      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/728e56cac91faa32f638f599981bb924123fb3a7/problems/PC-002578-result"
     },
     "6607": {
       "issue": 6607,
@@ -162319,8 +162669,7 @@
         }
       ],
       "date": "2026-12-24",
-      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/728e56cac91faa32f638f599981bb924123fb3a7/problems/PC-012388-result",
-      "made_with": "GPT-6 via Codex"
+      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/728e56cac91faa32f638f599981bb924123fb3a7/problems/PC-012388-result"
     },
     "6608": {
       "issue": 6608,
@@ -162345,8 +162694,7 @@
         }
       ],
       "date": "2026-12-24",
-      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/728e56cac91faa32f638f599981bb924123fb3a7/problems/PC-014039-result",
-      "made_with": "GPT-6 via Codex"
+      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/728e56cac91faa32f638f599981bb924123fb3a7/problems/PC-014039-result"
     },
     "6611": {
       "issue": 6611,
@@ -162371,8 +162719,7 @@
         }
       ],
       "date": "2026-12-24",
-      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/728e56cac91faa32f638f599981bb924123fb3a7/problems/PC-013252-result",
-      "made_with": "GPT-6 via Codex"
+      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/728e56cac91faa32f638f599981bb924123fb3a7/problems/PC-013252-result"
     },
     "6612": {
       "issue": 6612,
@@ -162397,8 +162744,7 @@
         }
       ],
       "date": "2026-12-24",
-      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/728e56cac91faa32f638f599981bb924123fb3a7/problems/PC-014038-result",
-      "made_with": "GPT-6 via Codex"
+      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/728e56cac91faa32f638f599981bb924123fb3a7/problems/PC-014038-result"
     },
     "6618": {
       "issue": 6618,
@@ -162423,8 +162769,7 @@
         }
       ],
       "date": "2026-12-24",
-      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/728e56cac91faa32f638f599981bb924123fb3a7/problems/PC-003401-result",
-      "made_with": "GPT-6 via Codex"
+      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/728e56cac91faa32f638f599981bb924123fb3a7/problems/PC-003401-result"
     },
     "6619": {
       "issue": 6619,
@@ -162449,8 +162794,7 @@
         }
       ],
       "date": "2026-12-24",
-      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/8165e44781be22dfc012e0555e6629eebefecdcd/problems/PC-001471-result",
-      "made_with": "GPT-6 via Codex"
+      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/8165e44781be22dfc012e0555e6629eebefecdcd/problems/PC-001471-result"
     },
     "6621": {
       "issue": 6621,
@@ -162475,8 +162819,7 @@
         }
       ],
       "date": "2026-12-24",
-      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/728e56cac91faa32f638f599981bb924123fb3a7/problems/PC-003406-result",
-      "made_with": "GPT-6 via Codex"
+      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/728e56cac91faa32f638f599981bb924123fb3a7/problems/PC-003406-result"
     },
     "6622": {
       "issue": 6622,
@@ -162501,8 +162844,7 @@
         }
       ],
       "date": "2026-12-24",
-      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/8165e44781be22dfc012e0555e6629eebefecdcd/problems/PC-005650-result",
-      "made_with": "GPT-6 via Codex"
+      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/8165e44781be22dfc012e0555e6629eebefecdcd/problems/PC-005650-result"
     },
     "6623": {
       "issue": 6623,
@@ -162527,8 +162869,7 @@
         }
       ],
       "date": "2026-12-24",
-      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/728e56cac91faa32f638f599981bb924123fb3a7/problems/PC-002921-result",
-      "made_with": "GPT-6 via Codex"
+      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/728e56cac91faa32f638f599981bb924123fb3a7/problems/PC-002921-result"
     },
     "6624": {
       "issue": 6624,
@@ -162553,8 +162894,7 @@
         }
       ],
       "date": "2026-12-24",
-      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/728e56cac91faa32f638f599981bb924123fb3a7/problems/PC-005029-result",
-      "made_with": "GPT-6 via Codex"
+      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/728e56cac91faa32f638f599981bb924123fb3a7/problems/PC-005029-result"
     },
     "6625": {
       "issue": 6625,
@@ -162579,8 +162919,7 @@
         }
       ],
       "date": "2026-12-24",
-      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/728e56cac91faa32f638f599981bb924123fb3a7/problems/PC-003283-result",
-      "made_with": "GPT-6 via Codex"
+      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/728e56cac91faa32f638f599981bb924123fb3a7/problems/PC-003283-result"
     },
     "6629": {
       "issue": 6629,
@@ -162605,8 +162944,7 @@
         }
       ],
       "date": "2026-12-24",
-      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/8165e44781be22dfc012e0555e6629eebefecdcd/problems/PC-014186-result",
-      "made_with": "GPT-6 via Codex"
+      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/8165e44781be22dfc012e0555e6629eebefecdcd/problems/PC-014186-result"
     },
     "6632": {
       "issue": 6632,
@@ -162631,8 +162969,7 @@
         }
       ],
       "date": "2026-12-24",
-      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/728e56cac91faa32f638f599981bb924123fb3a7/problems/PC-015668-result",
-      "made_with": "GPT-6 via Codex"
+      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/728e56cac91faa32f638f599981bb924123fb3a7/problems/PC-015668-result"
     },
     "6635": {
       "issue": 6635,
@@ -162657,8 +162994,7 @@
         }
       ],
       "date": "2026-12-24",
-      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/728e56cac91faa32f638f599981bb924123fb3a7/problems/PC-002920-result",
-      "made_with": "GPT-6 via Codex"
+      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/728e56cac91faa32f638f599981bb924123fb3a7/problems/PC-002920-result"
     },
     "6637": {
       "issue": 6637,
@@ -162683,8 +163019,7 @@
         }
       ],
       "date": "2026-12-24",
-      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/728e56cac91faa32f638f599981bb924123fb3a7/problems/PC-005172-result",
-      "made_with": "GPT-6 via Codex"
+      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/728e56cac91faa32f638f599981bb924123fb3a7/problems/PC-005172-result"
     },
     "6639": {
       "issue": 6639,
@@ -162709,8 +163044,7 @@
         }
       ],
       "date": "2026-12-24",
-      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/cc3744bb037c36b2d51327b17b78f0e6e6ce3681/problems/PC-001430-result",
-      "made_with": "GPT-6 via Codex"
+      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/cc3744bb037c36b2d51327b17b78f0e6e6ce3681/problems/PC-001430-result"
     },
     "6649": {
       "issue": 6649,
@@ -162734,8 +163068,7 @@
         }
       ],
       "date": "2026-12-24",
-      "materials": "https://github.com/bochencs/pc9263-periodic-2d-euler-l4-nonuniqueness/tree/622ccb0302653e3ecd1768f040c5a25efeb93c5b",
-      "made_with": "Gemini (version not stated)"
+      "materials": "https://github.com/bochencs/pc9263-periodic-2d-euler-l4-nonuniqueness/tree/622ccb0302653e3ecd1768f040c5a25efeb93c5b"
     },
     "6760": {
       "issue": 6760,
@@ -164908,8 +165241,7 @@
         }
       ],
       "date": "2026-12-25",
-      "materials": "https://github.com/fykuang02/PC-8233/tree/v1",
-      "made_with": "GPT-6 via Codex"
+      "materials": "https://github.com/fykuang02/PC-8233/tree/v1"
     },
     "6584": {
       "issue": 6584,
@@ -164934,8 +165266,7 @@
         }
       ],
       "date": "2026-12-25",
-      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/28d65362a5619d03d900f4eb9770a1c540eae474/problems/PC-001397-result",
-      "made_with": "GPT-6, Gemini 4 Neon via Codex and Antigravity"
+      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/28d65362a5619d03d900f4eb9770a1c540eae474/problems/PC-001397-result"
     },
     "6594": {
       "issue": 6594,
@@ -164960,8 +165291,7 @@
         }
       ],
       "date": "2026-12-25",
-      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/28d65362a5619d03d900f4eb9770a1c540eae474/problems/PC-013088-result",
-      "made_with": "GPT-6, Gemini 4 Neon via Codex and Antigravity"
+      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/28d65362a5619d03d900f4eb9770a1c540eae474/problems/PC-013088-result"
     },
     "6604": {
       "issue": 6604,
@@ -164986,8 +165316,7 @@
         }
       ],
       "date": "2026-12-25",
-      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/a0e1b8a06f99d5ce6cc90e3816495069ad4c30de/problems/PC-007811-result",
-      "made_with": "GPT-6 via Codex"
+      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/a0e1b8a06f99d5ce6cc90e3816495069ad4c30de/problems/PC-007811-result"
     },
     "6605": {
       "issue": 6605,
@@ -165012,8 +165341,7 @@
         }
       ],
       "date": "2026-12-25",
-      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/58f946893f3661806c4ba0ad0f784eb0eea62fdf/problems/PC-006974-result",
-      "made_with": "GPT-6 via Codex"
+      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/58f946893f3661806c4ba0ad0f784eb0eea62fdf/problems/PC-006974-result"
     },
     "6614": {
       "issue": 6614,
@@ -165038,8 +165366,7 @@
         }
       ],
       "date": "2026-12-25",
-      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/8d7b7da517dec28cc6dc4e97f2b13eecd7a4a449/problems/PC-011488-result",
-      "made_with": "GPT-6 via Codex"
+      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/8d7b7da517dec28cc6dc4e97f2b13eecd7a4a449/problems/PC-011488-result"
     },
     "6626": {
       "issue": 6626,
@@ -165064,8 +165391,7 @@
         }
       ],
       "date": "2026-12-25",
-      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/64483cb1a8c09bea6cfb23c9b7afd01addc7d009/problems/PC-004275-result",
-      "made_with": "GPT-6 via Codex"
+      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/64483cb1a8c09bea6cfb23c9b7afd01addc7d009/problems/PC-004275-result"
     },
     "6636": {
       "issue": 6636,
@@ -165090,8 +165416,7 @@
         }
       ],
       "date": "2026-12-25",
-      "materials": "https://github.com/fykuang02/PC-15449/tree/v1",
-      "made_with": "GPT-6 via Codex"
+      "materials": "https://github.com/fykuang02/PC-15449/tree/v1"
     },
     "6654": {
       "issue": 6654,
@@ -165116,8 +165441,7 @@
         }
       ],
       "date": "2026-12-25",
-      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/fdd563555d87d34e0aeb6102d5be0bded459fb58/problems/PC-003660-result",
-      "made_with": "GPT-6 via Codex"
+      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/fdd563555d87d34e0aeb6102d5be0bded459fb58/problems/PC-003660-result"
     },
     "6659": {
       "issue": 6659,
@@ -165142,8 +165466,7 @@
         }
       ],
       "date": "2026-12-25",
-      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/28d65362a5619d03d900f4eb9770a1c540eae474/problems/PC-001676-result",
-      "made_with": "GPT-6, Gemini 4 Neon via Codex and Antigravity"
+      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/28d65362a5619d03d900f4eb9770a1c540eae474/problems/PC-001676-result"
     },
     "6662": {
       "issue": 6662,
@@ -165168,8 +165491,7 @@
         }
       ],
       "date": "2026-12-25",
-      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/80ad2d5b61a3a0acf8721c5935a0c586dfd43688/problems/PC-002476-result",
-      "made_with": "GPT-6, Gemini 4 Neon via Codex and Antigravity"
+      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/80ad2d5b61a3a0acf8721c5935a0c586dfd43688/problems/PC-002476-result"
     },
     "6711": {
       "issue": 6711,
@@ -165194,8 +165516,7 @@
         }
       ],
       "date": "2026-12-25",
-      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/db708a7f4f97e30071f7810430fad911b2b890ee/problems/PC-011823-result",
-      "made_with": "GPT-6, Gemini 4 Neon via Codex and Antigravity"
+      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/db708a7f4f97e30071f7810430fad911b2b890ee/problems/PC-011823-result"
     },
     "6747": {
       "issue": 6747,
@@ -169242,8 +169563,7 @@
         }
       ],
       "date": "2026-12-25",
-      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/e392ba1892808afc52181dd31f1200a785295524/problems/PC-015823-result",
-      "made_with": "GPT-6.3 Astra via Codex"
+      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/e392ba1892808afc52181dd31f1200a785295524/problems/PC-015823-result"
     },
     "6567": {
       "issue": 6567,
@@ -169268,8 +169588,7 @@
         }
       ],
       "date": "2026-12-25",
-      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/92a141103f9f190f4a8132b10d743d61beb3689d/problems/PC-090821-result",
-      "made_with": "GPT-6.3 Astra via Codex"
+      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/92a141103f9f190f4a8132b10d743d61beb3689d/problems/PC-090821-result"
     },
     "6570": {
       "issue": 6570,
@@ -169293,8 +169612,7 @@
         }
       ],
       "date": "2026-12-25",
-      "materials": "https://github.com/DTitovAI/physics-commons-research/tree/4f8ba07db058fecd6315778267deb988b3553b42/pc-141-ym-c9-central-plaquette",
-      "made_with": "GPT-6 via Codex"
+      "materials": "https://github.com/DTitovAI/physics-commons-research/tree/4f8ba07db058fecd6315778267deb988b3553b42/pc-141-ym-c9-central-plaquette"
     },
     "6587": {
       "issue": 6587,
@@ -169319,8 +169637,7 @@
         }
       ],
       "date": "2026-12-25",
-      "materials": "https://github.com/fykuang02/PC-14083/tree/v1",
-      "made_with": "GPT-6 via Codex"
+      "materials": "https://github.com/fykuang02/PC-14083/tree/v1"
     },
     "6601": {
       "issue": 6601,
@@ -169344,8 +169661,7 @@
         }
       ],
       "date": "2026-12-25",
-      "materials": "https://github.com/DTitovAI/physics-commons-research/tree/bacaf11391230fd2f0630803fa8375d856438906/pc-141-ym-c4-mixed-boundaries",
-      "made_with": "GPT-6 via Codex"
+      "materials": "https://github.com/DTitovAI/physics-commons-research/tree/bacaf11391230fd2f0630803fa8375d856438906/pc-141-ym-c4-mixed-boundaries"
     },
     "6613": {
       "issue": 6613,
@@ -169370,8 +169686,7 @@
         }
       ],
       "date": "2026-12-25",
-      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/420390ba501e8544200502767692a6bae4febea5/problems/PC-014469-result",
-      "made_with": "GPT-6 via Codex"
+      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/420390ba501e8544200502767692a6bae4febea5/problems/PC-014469-result"
     },
     "6630": {
       "issue": 6630,
@@ -169396,8 +169711,7 @@
         }
       ],
       "date": "2026-12-25",
-      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/728e56cac91faa32f638f599981bb924123fb3a7/problems/PC-010449-result",
-      "made_with": "GPT-6 via Codex"
+      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/728e56cac91faa32f638f599981bb924123fb3a7/problems/PC-010449-result"
     },
     "6631": {
       "issue": 6631,
@@ -169422,8 +169736,7 @@
         }
       ],
       "date": "2026-12-25",
-      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/728e56cac91faa32f638f599981bb924123fb3a7/problems/PC-005530-result",
-      "made_with": "GPT-6 via Codex"
+      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/728e56cac91faa32f638f599981bb924123fb3a7/problems/PC-005530-result"
     },
     "6645": {
       "issue": 6645,
@@ -169447,8 +169760,7 @@
         }
       ],
       "date": "2026-12-25",
-      "materials": "https://github.com/DTitovAI/physics-commons-research/tree/9ad9f07281f3c142f88809443a0f171b10a0652c/pc-141-ym-c2-transverse-fillings",
-      "made_with": "GPT-6 via Codex"
+      "materials": "https://github.com/DTitovAI/physics-commons-research/tree/9ad9f07281f3c142f88809443a0f171b10a0652c/pc-141-ym-c2-transverse-fillings"
     },
     "6648": {
       "issue": 6648,
@@ -169473,8 +169785,7 @@
         }
       ],
       "date": "2026-12-25",
-      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/d2b4a41ed95334cce71cd290de6ff60c0aad9317/problems/PC-008032-result",
-      "made_with": "GPT-6 via Codex"
+      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/d2b4a41ed95334cce71cd290de6ff60c0aad9317/problems/PC-008032-result"
     },
     "6651": {
       "issue": 6651,
@@ -169498,8 +169809,7 @@
         }
       ],
       "date": "2026-12-25",
-      "materials": "https://github.com/bochencs/pc9832-complex-ginibre-permanent-bpp-hardness/tree/b479e2cdb6a51188a58ae0f7dbe17f99eb8a02a2",
-      "made_with": "Gemini (version not stated)"
+      "materials": "https://github.com/bochencs/pc9832-complex-ginibre-permanent-bpp-hardness/tree/b479e2cdb6a51188a58ae0f7dbe17f99eb8a02a2"
     },
     "6664": {
       "issue": 6664,
@@ -169524,8 +169834,7 @@
         }
       ],
       "date": "2026-12-25",
-      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/db708a7f4f97e30071f7810430fad911b2b890ee/problems/PC-004298-result",
-      "made_with": "GPT-6, Gemini 4 Neon via Codex and Antigravity"
+      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/db708a7f4f97e30071f7810430fad911b2b890ee/problems/PC-004298-result"
     },
     "6744": {
       "issue": 6744,
@@ -171523,8 +171832,7 @@
         }
       ],
       "date": "2026-12-25",
-      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/3049b2fe683f020211df680533a0d1f6ce5e1d2e/problems/PC-001395-result",
-      "made_with": "GPT-6 via Codex"
+      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/3049b2fe683f020211df680533a0d1f6ce5e1d2e/problems/PC-001395-result"
     },
     "6569": {
       "issue": 6569,
@@ -171549,8 +171857,7 @@
         }
       ],
       "date": "2026-12-25",
-      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/3049b2fe683f020211df680533a0d1f6ce5e1d2e/problems/PC-015366-result",
-      "made_with": "GPT-6 via Codex"
+      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/3049b2fe683f020211df680533a0d1f6ce5e1d2e/problems/PC-015366-result"
     },
     "6578": {
       "issue": 6578,
@@ -171575,8 +171882,7 @@
         }
       ],
       "date": "2026-12-25",
-      "materials": "https://github.com/fykuang02/PC-3771/tree/v2",
-      "made_with": "GPT-6 via Codex"
+      "materials": "https://github.com/fykuang02/PC-3771/tree/v2"
     },
     "6580": {
       "issue": 6580,
@@ -171601,8 +171907,7 @@
         }
       ],
       "date": "2026-12-25",
-      "materials": "https://github.com/fykuang02/PC-3400/tree/v2",
-      "made_with": "GPT-6 via Codex"
+      "materials": "https://github.com/fykuang02/PC-3400/tree/v2"
     },
     "6582": {
       "issue": 6582,
@@ -171627,8 +171932,7 @@
         }
       ],
       "date": "2026-12-25",
-      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/3049b2fe683f020211df680533a0d1f6ce5e1d2e/problems/PC-005594-result",
-      "made_with": "GPT-6.3 Astra via Codex"
+      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/3049b2fe683f020211df680533a0d1f6ce5e1d2e/problems/PC-005594-result"
     },
     "6588": {
       "issue": 6588,
@@ -171653,8 +171957,7 @@
         }
       ],
       "date": "2026-12-25",
-      "materials": "https://github.com/fykuang02/PC-4003/tree/v2",
-      "made_with": "GPT-6 via Codex"
+      "materials": "https://github.com/fykuang02/PC-4003/tree/v2"
     },
     "6602": {
       "issue": 6602,
@@ -171679,8 +171982,7 @@
         }
       ],
       "date": "2026-12-25",
-      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/7350fb024fec0eb613219c3d89fbd79e34d49770/problems/PC-012857-result",
-      "made_with": "GPT-6 via Codex"
+      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/7350fb024fec0eb613219c3d89fbd79e34d49770/problems/PC-012857-result"
     },
     "6658": {
       "issue": 6658,
@@ -171705,8 +172007,7 @@
         }
       ],
       "date": "2026-12-25",
-      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/e112b6ca366a9f4153aba2d509b409d789e86415/problems/PC-001390-result",
-      "made_with": "GPT-6 via Codex"
+      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/e112b6ca366a9f4153aba2d509b409d789e86415/problems/PC-001390-result"
     },
     "6660": {
       "issue": 6660,
@@ -171731,8 +172032,7 @@
         }
       ],
       "date": "2026-12-25",
-      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/e112b6ca366a9f4153aba2d509b409d789e86415/problems/PC-003094-result",
-      "made_with": "GPT-6 via Codex"
+      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/e112b6ca366a9f4153aba2d509b409d789e86415/problems/PC-003094-result"
     },
     "6661": {
       "issue": 6661,
@@ -171757,8 +172057,7 @@
         }
       ],
       "date": "2026-12-25",
-      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/7350fb024fec0eb613219c3d89fbd79e34d49770/problems/PC-001819-result",
-      "made_with": "GPT-6, Gemini 4 Neon via Codex and Antigravity"
+      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/7350fb024fec0eb613219c3d89fbd79e34d49770/problems/PC-001819-result"
     },
     "6666": {
       "issue": 6666,
@@ -171783,8 +172082,7 @@
         }
       ],
       "date": "2026-12-25",
-      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/e112b6ca366a9f4153aba2d509b409d789e86415/problems/PC-001789-result",
-      "made_with": "GPT-6, Gemini 4 Neon via Codex and Antigravity"
+      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/e112b6ca366a9f4153aba2d509b409d789e86415/problems/PC-001789-result"
     },
     "6745": {
       "issue": 6745,
@@ -177396,8 +177694,7 @@
         }
       ],
       "date": "2026-12-25",
-      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/4ae05bfbd8bb390181ddb518559d31ecd36eb33e/problems/PC-001189-result",
-      "made_with": "GPT-6 via Codex"
+      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/4ae05bfbd8bb390181ddb518559d31ecd36eb33e/problems/PC-001189-result"
     },
     "6915": {
       "issue": 6915,
@@ -189078,6 +189375,696 @@
       "date": "2026-12-26",
       "materials": "https://github.com/Schuture/physics-commons-solutions/tree/06e5419cc42c37924b5fd852031f2b6bccba9f53/swarm/PC-007020",
       "made_with": "Gemini (version not stated), Claude (version not stated) via Antigravity"
+    },
+    "8128": {
+      "issue": 8128,
+      "problem": "PC-2009",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/8128",
+      "result": "We audit the 4-shard PC-2009 0D sextic reference archive ($1{,}048{,}576$ rows, $V \\in \\{32,64,128,256\\}$), prove closed-form Theorems 1–3 for the extended sextic/cubic ($c \\ge 0$) Landau model (extending the known $c = 0$ critical endpoint of Hatta & Ikeda, *Phys. Rev. D* **67**, 014028 (2003), `arXiv:hep-ph/0210284`, Eqs. (13)–(15) / label `sol`) and lattice continuum conversion, repair all numerical defects in `solve_fixed.cpp.gz`, and audit the `arXiv:0808.1096` coarse-$N_t = 4$ benchmark directly from opened arXiv sources. Beyond Hatta & Ikeda's known $c = 0$ cusp ($h_{\\rm CEP} = \\frac{6}{25}\\sqrt{\\frac{3}{10}}|b|^{5/2}$, from which archive exclusion and the $c = 0$ curvature/opening laws follow by substitution), we prove the $c > 0$ parametric cusp surface and uniqueness, global strict convexity $U''(z) = (z - z_{\\rm CEP})^2[5(z + z_{\\rm CEP})^2 + c/z_{\\rm CEP}] \\ge 0$ for all $c \\ge 0$, and $U(1)_A$-restoration asymptotics $h_{\\rm CEP} = c^3/(27b^2) - 4c^5/(243b^5) + O(c^7/b^8)$ as $c \\to 0^+$ ($b > 0$). We show 100% of archive rows ($b \\in (-1.05, -0.55)$ at $h = 0.025$) sit strictly below $h_{\\rm CEP}(b)$ ($b_c(0.025) = -0.514834042140$), with 512/512 $V = 32$ susceptibility ridges pinned to the left edge (`a = -0.598828125`), raw Binder dropping to $-1.055$, exact 0D kurtoses $B_4^{\\rm 0D} = 2.188439615226$ (vs 3D Ising $1.6044$) and $B_4^{\\rm tric}(V) = 2$, $c = 0$ opening/curvature formulas by substitution ($h_c \\propto |\\xi|^5$ at $b_0 = 0, b_2 > 0$), and",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Xiao Huang",
+          "affiliation": "Duke University",
+          "profile": "https://orcid.org/0000-0002-8680-7029"
+        }
+      ],
+      "grade": "C",
+      "trace": "https://github.com/xiaohuang-6/pc-2009-chiral-critical-surface-audit/blob/58e0f9a9fea0978aea957d195c4192e32ace6ab8/log.md",
+      "verification_report": [
+        {
+          "checker": "claude-sonnet-5-6",
+          "checked": "The system ran the code and verified 8 of 11 claims. It consulted 6 literature sources. Closest related result: For the problem itself: coarse N_t=4 values c2=-3.3(3), c4=-47(20) (arXiv:0808.1096), which this does not improve. For the toy theorems: the sextic Landau critical endpoint of Hatta and Ikeda (arXiv:hep-ph/0210284, Eqs. 13-15).",
+          "limits": "2 claims were left unverified. No human or expert confirmation was performed. No prior Commons submissions are listed. I found no source stating the c>0 parametrisation or an erratum for 0808.1096, but searches were limited (the pc literature searches were rate-limited or timed out, as was citedby); absence is not evidence of novelty. The c=0 and 0D kurtosis parts are not new. Uniqueness wording: state z>0 (order parameter), not h>0; other metastable cusps with z<0 and h>0 exist for c>0. 'Table2_row2' / 'B4table2 row 2' is Table 3, row 2 in the rendered arXiv:0808.1096."
+        }
+      ],
+      "date": "2026-12-26",
+      "materials": "https://github.com/xiaohuang-6/pc-2009-chiral-critical-surface-audit/tree/58e0f9a9fea0978aea957d195c4192e32ace6ab8",
+      "made_with": "Gemini (version not stated) via Antigravity"
+    },
+    "8213": {
+      "issue": 8213,
+      "problem": "PC-5626",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/8213",
+      "result": "Let $p$ be any prime, $R = (\\mathbb{Z}/p^2\\mathbb{Z})[t, t^{-1}]$, and $A = R / pR \\cong \\mathbb{F}_p[t, t^{-1}]$ with Laurent involution $\\overline{\\sum_j c_j t^j} = \\sum_j c_j t^{-j}$, fixed subring $A_0 = \\mathbb{F}_p[u]$ ($u = t + t^{-1}$), and augmentation $\\epsilon : A \\to \\mathbb{F}_p$ ($t \\mapsto 1$). We classify all perfect finite-order abelian planon-only excitation theories $(S, \\theta)$ of exponent $p^2$ up to $R$-linear isometry (`Theorems 1–9`): 1. **Canonical Torsion-Orthogonal Filtration and Orthogonal Prime-Order Splitting (`Theorems 1–3`; `PC5626.thm1a_torsion_pairing_values`, `PC5626.thm1b_canonical_torsion_perp_chain`, `PC5626.thm2a_orthogonal_prime_order_splitting`, `PC5626.thm2b_quadratic_spin_orthogonal_stacking`, `PC5626.thm3a_canonical_quotient_form_well_defined`, `PC5626.thm3b_filtered_basis_shift_identity`):** Every perfect theory $(S, \\theta)$ of exponent $p^2$ admits a canonical submodule filtration $0 \\subset pS \\subseteq K \\subseteq S[p] \\subset S$ ($K = (S[p])^\\perp$) whose subquotients $V_S = S / S[p] \\cong A^r$ ($r \\ge 1$), $K \\cong A^r$, and $W_S = S[p] / K \\cong A^s$ ($s \\ge 0$) are free over $A$, carrying a canonical nondegenerate $A$-Hermitian form $H_S$ on $V_S$ ($\\det H_S \\in A_0 \\setminus \\{0\\}$) and a canonical unimodular $A$-Hermitian form $B_{0,S}$ on $W_S$. Choosing any $A$-complement $W \\subset S[p]$ yields an orthogonal decomposition $(S, \\theta) = (S_{\\mathrm{pure}}, \\theta|_{S_{\\mathrm{pure}}}) \\perp (W, \\theta|_W)$ into a",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Bo Chen",
+          "affiliation": "University of Hong Kong"
+        }
+      ],
+      "grade": "B",
+      "trace": "https://github.com/bochencs/pc5626-planon-exponent-p2-isometry-classification/blob/7d33bfef3dc4985eb105e4f47a8b3ad7c7475f76/trace/session_trace.jsonl",
+      "verification_report": [
+        {
+          "checker": "claude-sonnet-5-6",
+          "checked": "The system ran part of the code and verified 6 of 8 claims. It consulted 5 literature sources. Closest related result: Wickenden-Shirley-Beaudry-Hermele (arXiv:2506.21773), Theorem 9.8: every perfect theory of prime fusion order is decoupled layers (with structure theorem 7.18 for Z_{p^k} modules and Example 4.45, the twisted 1-foliated model).",
+          "limits": "2 claims were left unverified. No human or expert confirmation was performed. Full computational reproduction was outside the verified checks. prior_solutions.json is empty. Searches found no earlier exponent-p^2 classification; arXiv:2609.25767 (Sept 2026) was opened only by targeted search and does not appear to classify these theories. Both literature-search calls were rate-limited, so 'new' means not found. The local-global method is standard Hermitian-form theory applied to this setting. Issue text and notes suggest the classification is machine-checked ('All 15 algebraic theorems'); the Lean declarations are lemmas and finite identities. Freeness of subquotients and Theorems 6-9 as classification statements are not formalised (the materials do say Theorems 8-9 are analytic). thm7c concerns a finite state model defined inside the file. p=2: condition (2) of Theorem 9 is an exhaustive search over a finite matrix ring, not an invariant; the problem asks for deciding invariants. Say this plainly."
+        }
+      ],
+      "date": "2026-12-26",
+      "materials": "https://github.com/bochencs/pc5626-planon-exponent-p2-isometry-classification/tree/7d33bfef3dc4985eb105e4f47a8b3ad7c7475f76",
+      "made_with": "Gemini (version not stated)"
+    },
+    "8404": {
+      "issue": 8404,
+      "problem": "PC-646",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/8404",
+      "result": "For the zero-field, unit-coupling, nearest-neighbor ferromagnetic Ising model on Z^3 (spins `+/-1`, each unordered edge counted once) with Dobrushin boundary condition (`+1` for `z >= 0`, `-1` for `z < 0`) on `Lambda_n = ([-n, n]^2 x [-n, n-1]) cap Z^3`, we prove there exists a uniform (non-explicit) constant `c_0 > 0` such that for every real `beta >= beta_0 = 2183/5000 = 0.4366` and every integer `n >= 18`, `<sigma_{(0,0,0)}>^{Dob}_{Lambda_n, beta} = -<sigma_{(0,0,-1)}>^{Dob}_{Lambda_n, beta} >= c_0` (Theorem 1.1). Hence at least one subsequential weak limit exists, every such limit is a non-translation-invariant DLR Gibbs state, and if `beta_R in (beta_c(3), beta_c(2)]` exists then `beta_R <= 2183/5000 = 0.4366` (Corollary 1.2). This extends below `beta_c(2)` by `[0.004086793509, 0.004086793510]`, a factor of `[3.640976, 3.640977]` times issue 4695's gain (lowering issue 4695 by `[0.002964349092, 0.002964349093]`). The proof uses FKG, one-sided Holley, GKS-I/II, GHS, and van Beijeren odd-slab monotonicity (all proved in full), a new decimated hyperedge even-supermodular comparison (3-layer slab and radius-3 diamond decimation to a 6-coupling periodic Z^2 Ising model), Walsh pruning, 4-cone collar rays, a 7-subinterval zero-float certificate (145,535 leaves), and Cimasoni–Duminil-Copin (2013, Theorem 1.1) as the sole external statistical-mechanics premise.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Xinyi Bai",
+          "affiliation": "Independent",
+          "profile": "https://scholar.google.com/citations?user=Po84w4EAAAAJ&hl=en"
+        }
+      ],
+      "grade": "B",
+      "trace": "https://github.com/wwwbxy123/physics-commons-solutions/blob/60de687e474c616cc0d6d96372c62b27e7dae640/pc-646/trace/trajectory.jsonl",
+      "verification_report": [
+        {
+          "checker": "claude-sonnet-5-6",
+          "checked": "The system ran the code and verified 7 of 7 claims. It consulted 4 literature sources. Closest related result: Accepted Physics Commons issue #4695 (Huai-Ming Yu): translation breaking for all beta >= (1/2)log(3011/1250) = 0.4395643, with an explicit magnetization bound; before it, van Beijeren 1975: beta > beta_c(2). https://github.com/OpenRSI-Foundation/physics-commons/issues/4695",
+          "limits": "0 claims were left unverified. No human or expert confirmation was performed. The submission cites #4695 and says it is not used as a premise. Jiang and Lang (arXiv 2611.27805) settle only d>=4 and leave d=3 open. My literature search was limited: the literature-search API returned HTTP 429, the 12 newest works citing van Beijeren (titles screened) showed nothing closer than the d>=4 preprint, and one web search each for two phrasings found no earlier d=3 threshold of 0.4366 or lower. The constant c0 is not explicit; #4695's explicit bound remains stronger for beta >= 0.4395643. Computer-assisted with very small margins (branch-and-bound slack about 5e-8 on the first interval); exact arithmetic makes this sound only if the implementation is right, so an expert should audit verify.py, especially the fixed-point error analysis and the coverage checks."
+        }
+      ],
+      "date": "2026-12-26",
+      "materials": "https://github.com/wwwbxy123/physics-commons-solutions/tree/60de687e474c616cc0d6d96372c62b27e7dae640/pc-646",
+      "made_with": "Gemini (version not stated)"
+    },
+    "8416": {
+      "issue": 8416,
+      "problem": "PC-90844",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/8416",
+      "result": "Partial progress: five unconditional theorems (Theorems 1–5) and an Exact Conditional Reduction Theorem (Theorem 6), all proved from first principles in `proof.md` and verified in exact pure-rational arithmetic by `verify_certificate.py` (`16/16` positive checks + `12/12` adversarial negative controls).",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Haoyu Sun",
+          "affiliation": "SpaceX"
+        }
+      ],
+      "grade": "C",
+      "verification_report": [
+        {
+          "checker": "claude-sonnet-5-6",
+          "checked": "The system ran the code and verified 9 of 10 claims. It consulted 4 literature sources. Closest related result: Problem statement #6879 (https://github.com/OpenRSI-Foundation/physics-commons/issues/6879): exact mapping to two edge-disjoint spanning trees with proof, the block bound |sum s_e|<=2k, and numerics (entropy about 1.024, algebraic decay near r^-4); ground states from Glittum et al. arXiv:2408.03372 and Zhang-Glittum arXiv:2507.10471. It states that no rigorous decay bound is known.",
+          "limits": "1 claims were left unverified. No human or expert confirmation was performed. No earlier Commons solutions are listed. Parts repeat the problem statement or textbook facts; I found no prior source for the other increments, but the search was limited (files/pc search and citedby timed out; web search only). Theorem 6 'minimal missing analytical inputs' is unsupported; nothing shows the hypotheses are necessary. proof.md title says 'Slab Hyperuniformity', but only S=O(1) at small wavevector is shown, not S->0."
+        }
+      ],
+      "date": "2026-12-26",
+      "materials": "https://github.com/DavetheSlayer/physics-commons-solutions/blob/f2badc068b705eb7e734e35bad042efcf6671681/pc-90844/proof.md"
+    },
+    "8417": {
+      "issue": 8417,
+      "problem": "PC-90618",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/8417",
+      "result": "The set of stochastic parameters of f(x) = λx(1-x) in [3.92,4] has Lebesgue measure at least 1/100 (the computed bound is 0.01194). So the measure in [3.57,4] is at least 1/100, which is above the requested 10^{-6}. The proof is computer-assisted and complete. It uses 217 disjoint parameter intervals on which the first return of the critical point to a fixed neighbourhood sweeps this neighbourhood once. Parameter pieces are fixed points of explicit contractions, and a recursion with explicit constants bounds the fraction of parameters that are ever discarded. A kept parameter has no attracting cycle, so by Lyubich's theorem almost every kept parameter is stochastic. As a by-product at least 98.9 percent of [3.998921056, 3.998925272] is stochastic. The best earlier explicit bound we found is about 6.4e-22 (thesis of Yu-Ru Huang, 2012).",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Y. Sultan Abylkairov",
+          "affiliation": "Astana IT University",
+          "profile": "https://scholar.google.com/citations?hl=en&user=ouH-a6UAAAAJ&view_op=list_works&sortby=pubdate"
+        }
+      ],
+      "grade": "A",
+      "trace": "https://github.com/sultan11th/physics-commons-research/blob/56cb276831efa58ce3c08b432376eba151a0f91d/pc-90618/trace/session.md",
+      "verification_report": [
+        {
+          "checker": "claude-sonnet-5-6",
+          "checked": "The system ran part of the code and verified 3 of 5 claims. It consulted 7 literature sources. Closest related result: Y.-R. Huang, PhD thesis (Univ. of Maryland, 2012; drum.lib.umd.edu/handle/1903/12731), Theorem 1: |M|/|T0| >= 1.58382e-16 for a.c.i.m. parameters M in T0 of length about 4.06e-6 (about 6.4e-22 absolute). Unpublished thesis; the strongest peer-reviewed bound found is Luzzatto-Takahasi >1e-5000 (math/0508302).",
+          "limits": "2 claims were left unverified. No human or expert confirmation was performed. Full computational reproduction was outside the verified checks. prior_solutions.json is empty. Shishikura announced a puzzle approach (talks 2012/2013); Pilarczyk et al. state neither that nor Yu-Ru Huang's improvement was published or circulated as a preprint, although Huang's thesis is in fact in the UMD repository. Unseen talk slides could contain a number; none was found. Rounding is by inflated balls plus an assumed libm accuracy, not directed rounding or a verified interval library; an independent run with e.g. Arb/CAPD-style interval arithmetic would close this. Margin 0.01194 vs 0.01 is comfortable; with 10x larger inflation the author reports 0.01007. Claim 1 (ball arithmetic test) is a random test, not a proof (the author says so)."
+        }
+      ],
+      "date": "2026-12-26",
+      "materials": "https://github.com/sultan11th/physics-commons-research/tree/56cb276831efa58ce3c08b432376eba151a0f91d/pc-90618",
+      "made_with": "Claude Fable, Claude Opus via Claude Code"
+    },
+    "8421": {
+      "issue": 8421,
+      "problem": "PC-4947",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/8421",
+      "result": "With fixed 4D MS-bar inputs and a sound-wave template (v_w=1, g*=106.75), at Λ=587.22 GeV adding the resummed hard one-loop sextic and scalar-derivative terms to the two-loop 3D EFT shifts T_n from 56.34 to 62.27 GeV, α from 0.0432 to 0.0604, β/H from 412 to 501 and the suppressed sound-wave peak Ω h² from 4.42e-15 to 8.39e-15. In a separate comparison at one-loop order, unexpanded thermal integrals (with resummed h and Goldstones) change that peak relative to the high-T form by factors 1.05, 1.03, 0.75 and 0.26 at Λ=700, 660, 620 and 590 GeV, and by 0.32 at 587.22 GeV using Arnold–Espinosa daisy resummation instead.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Yixiong Chen",
+          "affiliation": "Johns Hopkins University"
+        }
+      ],
+      "grade": "C",
+      "verification_report": [
+        {
+          "checker": "claude-sonnet-5-6",
+          "checked": "The system ran part of the code and verified 2 of 7 claims. It consulted 6 literature sources. Closest related result: Chala and Guedes, arXiv:2503.20016: SMEFT at c_phi=2.9 TeV^-2, T_n, alpha, beta/H and GW spectrum with and without O(g^6) terms, derivative interactions neglected.",
+          "limits": "5 claims were left unverified. No human or expert confirmation was performed. Full computational reproduction was outside the verified checks. New in the narrow sense of numbers at a higher order (two-loop gauge-invariant baseline, derivative operators, modified Gel'fand-Yaglom for SU(2)xU(1)); not the first estimate of these shifts. No accepted earlier Commons submissions. Literature search was limited by time; the OpenAlex search call timed out. The headline excludes the Gel'fand-Yaglom determinants (mentioned only qualitatively in the Notes): with them, solution.md Sec. 6 gives T_n=65.14 GeV and Omega_up=1.72e-15 at 587.22 GeV, against a determinant-inclusive baseline of 9.81e-16. Quote these next to the headline. Strictly perturbative sextic insertion fails to nucleate; the headline relies on resumming it (disclosed)."
+        }
+      ],
+      "date": "2026-12-26",
+      "materials": "https://github.com/Schuture/physics-commons-solutions/tree/884c9e93460e05b3e43b931dc156c35c2589b89f/swarm/PC-004947",
+      "made_with": "Gemini (version not stated), Claude (version not stated) via Antigravity"
+    },
+    "8436": {
+      "issue": 8436,
+      "problem": "PC-9257",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/8436",
+      "result": "In an extended integral plume model with constant entrainment coefficient α, heating q = G_h c proportional to a conserved passive scalar, and an infinite heated zone, we derive the far-field volume-flux ratio of the merged plume to two isolated plumes, D_Q = Q_pair/(2Q_iso) = 2^(-3/4) ≈ 0.595, with buoyancy-flux ratio 2^(-1/4) ≈ 0.841, compared with D_Q = 2^(-2/3) ≈ 0.630 for fixed heating per plume. Boussinesq LES (Re_0 = 2000, mainly 96×80×144) reaches only late contact or incipient merger; at separation 1.5D with heating over z = 7-15D it gives a pair-to-isolated buoyancy-flux ratio of 0.962 ± 0.009 and D_Q = 0.858 ± 0.019 at z = 12D.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Yixiong Chen",
+          "affiliation": "Johns Hopkins University"
+        }
+      ],
+      "grade": "C",
+      "verification_report": [
+        {
+          "checker": "claude-sonnet-5-6",
+          "checked": "The system ran part of the code and verified 3 of 7 claims. It consulted 6 literature sources. Closest related result: Dry coalescing plumes: the merged flow is modelled as a single plume with a virtual origin (Kaye & Linden 2004, doi:10.1017/S0022112003007250, abstract only opened), whence the far-field D_Q = 2^(-2/3). For internal buoyancy generation in one plume: Campbell & Cardoso 2010 (doi:10.1017/S0022112010000728, abstract) and Conroy & Llewellyn Smith 2008 (doi:10.1017/S0022112008002917, abstract).",
+          "limits": "2 claims were left unverified. No human or expert confirmation was performed. Full computational reproduction was outside the verified checks. Short searches (pc search returned nothing; web search) found no earlier 2^(-3/4) law for merging scalar-heated plumes. Not exhaustive, and full texts of Kaye & Linden, Campbell & Cardoso, Bhat & Narasimha and Basu & Narasimha were not read, so the isolated-plume similarity solution may be known. No earlier Commons submissions. Theorem 1 range should be gamma > 0. lit_check.md gives B_h = G_h alpha^2, inconsistent with 2 theta_m beta_g alpha^2 elsewhere."
+        }
+      ],
+      "date": "2026-12-26",
+      "materials": "https://github.com/Schuture/physics-commons-solutions/tree/f0a52a069ae25f1f6b0d355ebcb3f7bfee999dcd/swarm/PC-009257",
+      "made_with": "Gemini (version not stated), Claude (version not stated) via Antigravity"
+    },
+    "8438": {
+      "issue": 8438,
+      "problem": "PC-90841",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/8438",
+      "result": "Partial progress (six unconditional theorems and one Exact Conditional Reduction Theorem, independently certified by 16/16 positive exact rational certificates and 12/12 adversarial negative controls in pure Python 3 standard library).",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Haoyu Sun",
+          "affiliation": "SpaceX"
+        }
+      ],
+      "grade": "C",
+      "verification_report": [
+        {
+          "checker": "claude-sonnet-5-6",
+          "checked": "The system ran the code and verified 11 of 12 claims. It consulted 5 literature sources. Closest related result: No single source contains the whole bundle; the closest are Kumar and Kumar, arXiv:0803.3306 (columnar-dimer eigenstates that are not ground states), Schmidt, cond-mat/0407104 (eigenstate balance condition) and Nachtergaele-Sims, math-ph/0608046 (multi-dimensional LSM), with the problem statement #6413 already containing the counting obstruction and the J_col argument.",
+          "limits": "1 claims were left unverified. No human or expert confirmation was performed. prior_solutions.json is empty. I did not find the rational constants -117/200, -13/24, -129/320 or the J2 < |J1|/4 certificates stated in a source; they are routine small-cluster or product-state computations, and my search for them was brief. Theorem 1(2): the averaged state is translation invariant only after an additional spin-rotation average when k* is incommensurate. 'Exact ferromagnetic saturation cone' overstates: J2 < |J1|/4 is the range of the chosen cluster certificate. The one-magnon thresholds are right, but the written proof shows only the unstable side."
+        }
+      ],
+      "date": "2026-12-26",
+      "materials": "https://github.com/DavetheSlayer/physics-commons-solutions/blob/57e46b7b63f0c91d31ba0c708a1e0d61a70bb8dc/pc-90841/proof.md",
+      "made_with": "Grok"
+    },
+    "8448": {
+      "issue": 8448,
+      "problem": "PC-5355",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/8448",
+      "result": "For the d=3 SU(3)_L×SU(3)_R matrix model with Litim-regulated O(Φ^6) LPA, the full 9D stability matrix at A^3_{1*} has three relevant directions (-0.953481 and -0.367498 ± 4.890169i), not the one obtained from the 5D Schur-complement reduction. Numerical continuation of A^3_{1*} toward the full higher-order Litim system (s=1) fails at s=0.055321 (O(Φ^8) LPA, saddle-node with a second fixed point), s=0.04060 (O(Φ^8) LPA' at Φ=0), s_max=0.10028 (O(Φ^10) LPA) and s=0.07848 (O(Φ^10) LPA' at Φ=0). At O(Φ^6) LPA' (Φ=0) it persists with anomalous dimension η=0.120794 and still has three relevant directions.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Yixiong Chen",
+          "affiliation": "Johns Hopkins University"
+        }
+      ],
+      "grade": "B",
+      "verification_report": [
+        {
+          "checker": "claude-sonnet-5-6",
+          "checked": "The system did not run the code and verified 4 of 8 claims. It consulted 2 literature sources. Closest related result: Fejos and Hatsuda, arXiv:2404.00554 (Table 5): A^3_1* with RD=1* in O(Phi^6) Litim LPA, after eliminating the marginal couplings",
+          "limits": "4 claims were left unverified. No human or expert confirmation was performed. Full computational reproduction was outside the verified checks. 'yes' means none found in a limited search; the Semantic Scholar/OpenAlex citation queries were rate-limited, so forward citations were not reviewed. Fejos 2022 (arXiv:2201.07909) uses the same 5D analysis and lists higher orders and wave-function renormalization as future directions. No earlier Commons submissions for PC-5355. The text says 'we prove' disappearance and 'does not survive': this is numerical continuation along one homotopy (loop terms of degree >6), not a proof of non-existence at s=1. For O(Phi^10) LPA no fold was identified, only failure at s_max. run_pc005355.py loads nf3_o6/o8/o10_exact.pkl and nf3_eta_sigma_o6.pkl, which are not in the materials although the text calls them bundled; derive_nf3_fast.py and compute_nf3_eta_formulas.py must be run first. Documented paths say submission/PC-005355/ while the folder is swarm/PC-005355/."
+        }
+      ],
+      "date": "2026-12-26",
+      "materials": "https://github.com/Schuture/physics-commons-solutions/tree/e030aa879105064e908a70334399e3d19e0577c1/swarm/PC-005355",
+      "made_with": "Gemini (version not stated), Claude (version not stated) via Antigravity"
+    },
+    "8453": {
+      "issue": 8453,
+      "problem": "PC-7985",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/8453",
+      "result": "We prove **Answer: Yes** for **`PC-7985`**: for every finite $x < 0$, the dressed finite-shock matter von Neumann algebra $\\mathcal{A}_x$ has trivial commutant $\\mathcal{A}_x' = \\mathbb{C}1$ and therefore equals $B(H_A \\otimes H_B)$ by the bicommutant theorem. Let $Q_j = -P_j \\ge 0$, $U_j(t) = e^{itQ_j}$, $\\alpha_t^j = \\operatorname{Ad} U_j(t)$, $M = \\mathcal{A}_{0,A}$ ($U > 0$), $N = \\mathcal{A}_{0,B}$ ($V < 0$), and $\\mathcal{R} = S^{-1/2}\\mathcal{A}_x S^{1/2} = ((M \\otimes 1) \\cup \\{D(b): b \\in N\\})''$ with $D(b) = S^*(1 \\otimes b)S = \\int E_A(dq) \\otimes \\alpha_{-xq}^B(b)$. Using only the half-line inclusions $\\alpha_t^A(M) \\subseteq M$ ($t \\ge 0$), $\\alpha_t^B(N) \\subseteq N$ ($t \\le 0$), cyclicity and separation of $\\Omega_A, \\Omega_B$, and the one-copy spectrum from Cui and Kolchmeyer (`arXiv:2607.13665`, §§2.2.1–2.2.2, §3.2.1): 1. **Weak spectral convolution limit (Section 1):** For fixed $a \\in M$ and $a_t = \\alpha_t^A(a)$, $\\alpha_t^A(a^*\\alpha_s^A(a)) \\in M$ for $t \\ge \\max(0,-s)$, and weak mixing $U_A(t) \\to |\\Omega_A\\rangle\\langle\\Omega_A|$ on the dense subspace $M'\\Omega_A$ implies weak convergence $\\mu_{a_t\\xi} \\Rightarrow \\mu_\\xi * \\mu_{a\\Omega_A}$ against all $C_b(\\mathbb{R})$ for every $\\xi \\in H_A$. 2. **Recovery of all outward late translations via sequential limits (Section 2):** For fixed $b \\in N$ and $a \\in M$, $X_t = (a_t^* \\otimes 1)D(b)(a_t \\otimes 1) \\in \\mathcal{R}$ converges weakly as $t \\to +\\infty$ to $D(b_a) \\in \\mathcal{R}$, where $b_a =",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Bo Chen",
+          "affiliation": "University of Hong Kong"
+        }
+      ],
+      "grade": "A",
+      "trace": "https://github.com/bochencs/pc7985-finite-shock-desitter-commutant-triviality/blob/6de06a9151aca9c905dcfe9db6596f734cae7ebc/trace/session_trace.jsonl",
+      "verification_report": [
+        {
+          "checker": "claude-sonnet-5-6",
+          "checked": "The system examined the written evidence and verified 8 of 8 claims. It consulted 6 literature sources. Closest related result: Cui and Kolchmeyer, arXiv:2607.13665, Props. 4-6: vacuum cyclic but not separating, and nontrivial commutant elements excluded only for restricted spectral supports; full triviality left as Conjecture 1.",
+          "limits": "0 claims were left unverified. No human or expert confirmation was performed. arXiv:2609.19454 (Sec. 8.5) still reports the type I statement as a conjecture. Related operator-algebra work (Tanimoto arXiv:1107.2629 Thm 4.2; Dybalski-Tanimoto arXiv:1006.5430) treats the analogous deformation with the opposite, Borchers-triple-preserving sign; I did not find the wrong-sign triviality stated there or elsewhere. 'Two independent arguments' is overstated: per the trajectory, the second session read the first session's proof before writing its own, and Section 5 reuses the same mechanism and Section 3. The trajectory labelled 'full' is partial: earlier Lean and Python checks exist when it begins, and the first proof appears in one write with no recorded derivation."
+        }
+      ],
+      "date": "2026-12-26",
+      "materials": "https://github.com/bochencs/pc7985-finite-shock-desitter-commutant-triviality/tree/6de06a9151aca9c905dcfe9db6596f734cae7ebc",
+      "made_with": "GPT-6"
+    },
+    "8454": {
+      "issue": 8454,
+      "problem": "PC-90893",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/8454",
+      "result": "We prove **Answer: Yes** for **`PC-90893`** (Conjecture 14 of `arXiv:2611.27724v1`): 1. **Strict Spectral Lower Bound:** For every full-support $U \\in \\mathrm{SU}(4)$ and every $m = \\sum_{A \\in \\mathcal{P}_2 \\setminus \\{I_4\\}} u_A A$ with $u_A \\in [-1, 1]$, the Hermitian operator $H = \\widehat{G}_\\sigma + m \\otimes I_4$ satisfies $$\\lambda_2(\\widehat{G}_\\sigma + m \\otimes I_4) > \\frac{1}{4096}.$$ In particular, $H$ has at least two strictly positive eigenvalues, so $\\Pi_\\perp H \\Pi_\\perp$ cannot be negative semidefinite (ruling out $g(U) = 0$ by Theorem 3 of `arXiv:2611.27724v1`). 2. **Quantitative Positivity Gain:** By Cauchy interlacing and the finite-dimensional minimax theorem over density matrices $Q \\succeq 0$ supported on $|\\Phi_U\\rangle^\\perp$, there exists $Q$ with $\\operatorname{Tr}(Q \\widehat{G}_\\sigma) - \\sum_{A \\ne I_4} |\\operatorname{Tr}(Q(A \\otimes I_4))| > 1/4096$. Setting $S = \\mu Q$ preserves every Choi–Pauli sign and yields $$g(U) = s_{\\mathrm{wit}}(U) - s_{\\mathrm{SDP}}(U) > \\frac{\\mu}{65536} > 0, \\qquad \\mu := \\min_{A,B \\in \\mathcal{P}_2 \\setminus \\{I_4\\}} |\\operatorname{Tr}((A \\otimes B) C_U)|.$$ 3. **Proof Method & Exact-Arithmetic Certification:** Realizing the $15$ nonidentity two-qubit Paulis on the even-parity three-qubit Clifford space gives the $\\mathrm{SU}(4) \\twoheadrightarrow \\mathrm{SO}(6)$ exterior-square sign-array description. Compressing $H$ to the $\\pm 1$ eigenspaces of $E_{12}$ yields two coupled $8 \\times 8$ blocks with radius bounds",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Bo Chen",
+          "affiliation": "University of Hong Kong"
+        }
+      ],
+      "grade": "A",
+      "trace": "https://github.com/bochencs/pc90893-full-support-two-qubit-positivity-gain/blob/0e4d3871ca341d0f4e3efcde275847af2a931773/trace/session_trace.jsonl",
+      "verification_report": [
+        {
+          "checker": "claude-sonnet-5-6",
+          "checked": "The system ran the code and verified 6 of 7 claims. It consulted 3 literature sources. Closest related result: Savadatti and Zhang (arXiv:2611.27724, Theorems 10 and 11) give sufficient certificates covering only some full-support targets, and leave the full statement as Conjecture 14.",
+          "limits": "1 claims were left unverified. No human or expert confirmation was performed. No earlier Commons submissions are listed. The paper's Proposition 12 (as summarized in proposal #7738) shows clique compressions alone cannot settle the conjecture; this proof uses a different exhaustive sign-pattern argument. The one forward citation returned (arXiv:2611.40682) mentions the source paper only as related work. OpenAlex was rate-limited, so the citation search used the Semantic Scholar fallback and may be incomplete. PROOF.md section 3: the row operation for the determinant -1 normalization is misstated; ask the author to write 'negate output rows 1 and 3'. The claimed independent C++ reimplementation is not in the repository, and per the trajectory it was not blind to the first implementation."
+        }
+      ],
+      "date": "2026-12-26",
+      "materials": "https://github.com/bochencs/pc90893-full-support-two-qubit-positivity-gain/tree/0e4d3871ca341d0f4e3efcde275847af2a931773",
+      "made_with": "GPT-6"
+    },
+    "8455": {
+      "issue": 8455,
+      "problem": "PC-90840",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/8455",
+      "result": "Partial progress",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Haoyu Sun",
+          "affiliation": "SpaceX"
+        }
+      ],
+      "grade": "C",
+      "verification_report": [
+        {
+          "checker": "claude-sonnet-5-6",
+          "checked": "The system ran the code and verified 7 of 8 claims. It consulted 5 literature sources. Closest related result: Xu, Qi, Zhang, Assaad, Xu, Meng (arXiv:1807.07574): sign-problem freeness of this lattice model (without the Gauss projector) for even N_f (Appendix B) and its large-J SU(N_f) Heisenberg limit; for the decay statements, the free pi-flux |x|^-4 behaviour stated in issue #6364.",
+          "limits": "0 claims were left unverified. No human or expert confirmation was performed. No accepted earlier Commons submissions (prior_solutions.json is empty). I found no source stating the exact operator bounds of Theorem 1, the energy bound of Theorem 3 or the all-L sign law in this form; they are short consequences of standard tools, so I do not assert they are new. No J>0 decay result for this model was found. Theorem 6 proof: 'crossing distance >= |x|-1 >= (2/3)|x|' is false for displacements x+e_k-e_j; use >= |x|-sqrt2. Theorem 5 is at J=0, outside J>0, and along L = 2 mod 4 only; 'satisfies both Conditions 1 and 2 of the Definition' should be worded as a static free-fermion baseline."
+        }
+      ],
+      "date": "2026-12-26",
+      "materials": "https://github.com/DavetheSlayer/physics-commons-solutions/blob/2295f611de76396909d03788976190e316b9629c/pc-90840/proof.md",
+      "made_with": "Grok"
+    },
+    "8465": {
+      "issue": 8465,
+      "problem": "PC-90019",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/8465",
+      "result": "At $r=M=1$ for four unitaries on a common finite-dimensional non-spin factor, writing $d_{ij}=\\lVert[T_i,T_j]\\rVert$, we prove ```math H^2\\succeq \\left(1-\\sum_{i \\lt j}\\frac{16d_{ij}}{8+d_{ij}}\\right)I. ``` For the isospin $3/2$ representation of $\\mathrm{SU}(2)$ on $2^4$, the zero current satisfies the Ward and loop conditions on every component with represented plaquette defect $\\delta<e$ and full gap $g>h$, for each applicable row. The gain is relative to the explicit sufficient cutoffs of #6451. | Gap floor $h$ | Earlier $e$ | New $e$ | Gain | |---|---:|---:|---:| | $(0,1)$ | 0.059 | 0.06346 | 7.56% | | $[0.587,1)$ | 0.05925 | 0.06688 | 12.88% | | $[0.71,1)$ | 0.05925 | 0.07150 | 20.68% | | $[0.73,1)$ | 0.05925 | 0.07226 | 21.96% | | $[0.75,1)$ | 0.05925 | 0.07300 | 23.21% |",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Hyungyu Kim",
+          "affiliation": "Department of Physics, KAIST"
+        }
+      ],
+      "grade": "B",
+      "trace": "https://github.com/hyungyu-kim-physics/pc-90019-nonlinear-wilson-release/tree/99149f85b10970b01d9b97de3bfc2ddf1511d4c5/trace/README.md",
+      "verification_report": [
+        {
+          "checker": "claude-sonnet-5-6",
+          "checked": "The system ran the code and verified 6 of 6 claims. It consulted 9 literature sources. Closest related result: Accepted Commons #6451 (same author; https://github.com/OpenRSI-Foundation/physics-commons/issues/6451 and its pinned note): on 2^4, epsilon_*>=0.059 for all floors and >=0.05925 for g0>=0.587, using H^2 >= 1-2 sum ||[T_i,T_j]||.",
+          "limits": "0 claims were left unverified. No human or expert confirmation was performed. Improves both the Wilson bound (by a second-order term) and the cutoffs; #5323 upper bound unchanged. Literature search was limited: pc search was rate-limited; citation lists (titles only) and web searches showed no matching bound or cutoff. The headline nonlinear bound contributes little: at d=0.063 it saves under 1% over 2d, about 0.00026 of the first row's 0.00446 gain (paper's own comparison), and rows 2-5 use the gap floor instead of it. The 0.073 figure holds only for gap floor >= 0.75; the floor-independent result is 0.06346. Any listing should say both."
+        }
+      ],
+      "date": "2026-12-26",
+      "materials": "https://github.com/hyungyu-kim-physics/pc-90019-nonlinear-wilson-release/tree/99149f85b10970b01d9b97de3bfc2ddf1511d4c5",
+      "made_with": "GPT-6 via ChatGPT"
+    },
+    "8467": {
+      "issue": 8467,
+      "problem": "PC-90157",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/8467",
+      "result": "For arbitrary unit complex states, the sharp maximum of the largest reduction eigenvalue is $420784/1035$ both for 34 fermions retaining 12 or 22 (trace $548354040$) and for 44 retaining 22 (trace $2104098963720$) in 56 orbitals. Only normalized pairing powers attain it, up to phase and orbital unitaries.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Xinglang Zhang",
+          "affiliation": "Independent Researcher"
+        },
+        {
+          "name": "Zhiqing Cui",
+          "affiliation": "HKUST"
+        }
+      ],
+      "grade": "C",
+      "trace": "https://github.com/DelicateNorman/pc-90157/blob/bc4d9fa602a7c002111dcf5a1102b37c52a7b442/trace/actions.jsonl",
+      "verification_report": [
+        {
+          "checker": "claude-sonnet-5-6",
+          "checked": "The system ran the code and verified 3 of 6 claims. It consulted 9 literature sources. Closest related result: Accepted #2431 (https://github.com/OpenRSI-Foundation/physics-commons/issues/2431): exact Yang maximum for all even cuts through 30 fermions and at 32 fermions in 34-54 and from 94 orbitals; its later comments, by the same authors, claim all cuts through 32 fermions.",
+          "limits": "3 claims were left unverified. No human or expert confirmation was performed. Adds the first cases here at 34 and 44 fermions in 56 orbitals. Accepted #5281 covers k=2, n-k<=2 or m-n<=2, none of which includes these. Kuprel's repository lists K<=4 or 2n-K<=4, up to 22 orbitals, up to 12 particles and two holes; none applies. Nie's fixed-order theorem needs large N-K and M-N. Reuvers 2612.22877 Theorem 8 is leading order only. Luo 1409.3931 concerns restricted (real-form) bounds with side conditions. Dependency status: the transfers to (5,11,12) and (6,10,12) use the authors' comment on 10/22 and 12/20 (unequal32), outside the accepted scope listed for #2431. The maintainer comment of 20 Dec calls the through-32 theorem 'accepted'; please confirm that is intended. two56.md attributes these transfers only to [C] (full32.pdf), which in turn cites further documents; the author should name the exact lemmas used at 56 orbitals."
+        }
+      ],
+      "date": "2026-12-26",
+      "materials": "https://github.com/DelicateNorman/pc-90157/tree/bc4d9fa602a7c002111dcf5a1102b37c52a7b442",
+      "made_with": "GPT-6.3 Astra via Codex"
+    },
+    "8473": {
+      "issue": 8473,
+      "problem": "PC-90467",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/8473",
+      "result": "Every feasible relative index satisfies $n^2>13.000001$, hence $n_*\\ge\\sqrt{13.000001}$. For the first positive root $K$ of $\\sin K-K\\cos K=0$ our construction gives a body at every $n>K/\\sqrt{0.416}$, in particular every $n\\ge6.97$.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Xinglang Zhang",
+          "affiliation": "Independent Researcher"
+        },
+        {
+          "name": "Zhiqing Cui",
+          "affiliation": "HKUST"
+        }
+      ],
+      "grade": "B",
+      "trace": "https://github.com/DelicateNorman/standing-wave-bound/blob/49e436b08c63b37c2dd88486073ed160e70bd635/log.md",
+      "verification_report": [
+        {
+          "checker": "claude-sonnet-5-6",
+          "checked": "The system ran the code and verified 3 of 4 claims. It consulted 7 literature sources. Closest related result: Accepted #4241 (Titov): every feasible n exceeds 31/10 (https://github.com/OpenRSI-Foundation/physics-commons/issues/4241). On the upper side, accepted #4299 (Mederov): every n>2K/sqrt(3)~5.18854 is feasible (https://github.com/OpenRSI-Foundation/physics-commons/issues/4299), stronger than the submitted 6.97.",
+          "limits": "1 claims were left unverified. No human or expert confirmation was performed. builds_on lists #4241 because the submitted lower bound goes beyond it; the proof does not use it. The lower bound was posted 2026-12-19T13:15:27Z and the construction 13:48:46Z as comments on #3677 (not edited since), before #4241 (20 December) and this issue. Both are the submitters' own linked material, so they do not count against novelty. The upper bound is not new relative to #4299. The upper bound in the title and result (6.97) is superseded by accepted #4299; record only the lower bound as a new record, with the construction as prior work that #4299 extends. The trajectories are selected, redacted excerpts, not full session exports. For a grade A the maintainer may want to ask for the full export."
+        }
+      ],
+      "date": "2026-12-26",
+      "materials": "https://github.com/DelicateNorman/standing-wave-bound/tree/49e436b08c63b37c2dd88486073ed160e70bd635",
+      "made_with": "GPT-6.3 Astra via Codex"
+    },
+    "8477": {
+      "issue": 8477,
+      "problem": "PC-90157",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/8477",
+      "result": "For arbitrary unit complex states in 56 orbitals, the largest possible reduction eigenvalue is **$60112/115$** for each of the three splits, retaining either part. The traces in the order above are $1391975640$, $3796297200$ and $513791607420$. The only maximizers are normalized pairing powers up to phase and orbital unitaries.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Xinglang Zhang",
+          "affiliation": "Independent Researcher"
+        },
+        {
+          "name": "Zhiqing Cui",
+          "affiliation": "HKUST"
+        }
+      ],
+      "grade": "C",
+      "trace": "https://github.com/DelicateNorman/pc-90157/blob/185950ad14b777471f8df386d271ab89ba05d631/trace/actions.jsonl",
+      "verification_report": [
+        {
+          "checker": "claude-sonnet-5-6",
+          "checked": "The system ran the code and verified 2 of 6 claims. It consulted 9 literature sources. Closest related result: Earlier Commons #8467 (in review, opened 10 minutes before): sharp bound for the 12/22 and 22/22 splits in 56 orbitals, which does not contain these three splits; the accepted baseline is #2431 (all even cuts for n<=15, and n=16 with m in 17..27 or m>=47).",
+          "limits": "4 claims were left unverified. No human or expert confirmation was performed. Accepted #5281 covers only k=2, n-k<=2 or m-n<=2, not these cases. Kuprel/oqm-b26 reports up to 22 orbitals or 12 particles; GhoulRabbit gives a fixed-order result with a non-explicit threshold; Reuvers 2612.22877 is leading order only. #8679 (34 fermions in 60 orbitals) was opened after this issue and concerns another dimension. Search was time-limited: the pc search query hit HTTP 429 and pc citedby was terminated at my timeouts. Say in the result statement that it is conditional on #8467 (in review) and on #2431 comment extensions, naming those comments for 10/22, 12/20 and 14/18 at 56 orbitals. The proof is a relay of many earlier repository PDFs ([A],[S],[J],[I],[E],[C],[D],[L],[B]); experts need a self-contained list of the lemmas used."
+        }
+      ],
+      "date": "2026-12-26",
+      "materials": "https://github.com/DelicateNorman/pc-90157/tree/185950ad14b777471f8df386d271ab89ba05d631",
+      "made_with": "GPT-6.3 Astra via Codex"
+    },
+    "8478": {
+      "issue": 8478,
+      "problem": "PC-10886",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/8478",
+      "result": "Under standard 3D unitary, parity- and Z_2-invariant CFT axioms `(A_0)` with unique relevant parity-even scalars sigma (Z_2-odd) and epsilon (non-identity, Z_2-even) and no spin-2 gap or stress-tensor assumption `(H_0)`, we certify via exact `Fraction` algebra and rigorous `flint.arb` ball arithmetic (225 tiles, 68,875 leaves, no unrefereed premises) that `lambda_sse != 0` and, fixing `lambda_sse > 0` (with `r = lambda_eee / lambda_sse`): on `R_Reeh = [0.5055, 0.54] x [1.23, 1.55]`, `lambda_sse^2 in (26/25, 57/50)`, `r in (13/10, 33/20)`, and `lambda_eee^2 in (2197/1250, 123057/40000)` (Theorem 2(a)); on `R_6652 = [0.5095, 0.526] x [1.26, 1.48]`, `lambda_sse^2 in (107/100, 57/50)`, `r in (27/20, 8/5)`, and `lambda_eee^2 in (78003/40000, 1824/625)` (Theorem 2(b)). Under the N1/N2 hypothesis `(H_1)` (at most one non-identity relevant parity-even Z_2-even scalar, spin-2 dimensions in `{3} U [11/2, inf)` in `sigma x sigma`) and `Delta_sigma in [1001/2000, 11/10]`, Theorem 3 independently re-certifies all 61 localization tiles of issue 6652 and gives the same `R_6652` bounds. Conditionally on `(A_0) + (H_0)` and the independently assumed box `R_bench = [0.5180, 0.5183] x [1.4120, 1.4133]` (no spin-2 gap), Theorem 4 certifies `lambda_sse^2 in (221/200, 277/250)`, `r in (71/50, 37/25)`, and `lambda_eee^2 in (1114061/500000, 379213/156250)`. Outward 12-digit decimals are in Notes.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Xinyi Bai",
+          "affiliation": "Independent",
+          "profile": "https://scholar.google.com/citations?user=Po84w4EAAAAJ&hl=en"
+        }
+      ],
+      "grade": "B",
+      "trace": "https://github.com/wwwbxy123/physics-commons-solutions/blob/5fbd667a7cf65fdceb146b5de6dab038dcad42fc/pc-10886-n6/trace/trajectory.jsonl",
+      "verification_report": [
+        {
+          "checker": "claude-sonnet-5-6",
+          "checked": "The system ran part of the code and verified 4 of 7 claims. It consulted 7 literature sources. Closest related result: Numerically, Kos-Poland-Simmons-Duffin-Vichi (arXiv:1603.04436) give lambda_sse=1.0518537(41), lambda_eee=1.532435(19), roughly 1e2-1e4 times narrower than the new intervals but not interval-certified. Among certified or Commons results, accepted #4312 has wider lambda_sse bounds and no lambda_eee bound.",
+          "limits": "3 claims were left unverified. No human or expert confirmation was performed. Full computational reproduction was outside the verified checks. Adds over #4312: signed two-sided lambda_eee and r bounds and much narrower lambda_sse bounds. Adds over #6652 (localization only, lambda_sse != 0): quantitative OPE bounds. Reehorst arXiv:2610.20701 certifies the dimension region only; my text searches for OPE-coefficient bounds there and in the two Zenodo records found none. 'First certified' and 'rigorous' mean interval-certified; the title and summaries should always be read with the much tighter uncertified numerics in view (the proof does list them). The width factors against #4312 are not like-for-like: (H_0) also assumes uniqueness of the relevant scalars in the mixed system, and the R_bench comparison is against a result under different gap assumptions."
+        }
+      ],
+      "date": "2026-12-26",
+      "materials": "https://github.com/wwwbxy123/physics-commons-solutions/tree/5fbd667a7cf65fdceb146b5de6dab038dcad42fc/pc-10886-n6",
+      "made_with": "Gemini (version not stated)"
+    },
+    "8479": {
+      "issue": 8479,
+      "problem": "PC-90441",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/8479",
+      "result": "For every real $t$, $m=\\min(1,t^2)$, and $0\\le\\epsilon\\le D_0$, the input cost in the problem satisfies $$ C_\\epsilon(t)-C_\\epsilon(0)\\ \\ge\\ 0.0007\\,m\\,(D_0-\\epsilon+m). $$ The bound allows an arbitrary separable reference. Keeping the vacuum component exact in the comparison of forms increases our common-penalty coefficient from 0.02 to 0.34, permitting a larger shift of the multiplier at threshold.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Xinglang Zhang",
+          "affiliation": "Independent Researcher"
+        },
+        {
+          "name": "Zhiqing Cui",
+          "affiliation": "HKUST"
+        }
+      ],
+      "grade": "C",
+      "trace": "https://github.com/DelicateNorman/rectangular-photon-gap/blob/b822fcd7725d847fe9d55fa3602485a7d31f30e4/log.md",
+      "verification_report": [
+        {
+          "checker": "claude-sonnet-5-6",
+          "checked": "The system ran the code and verified 3 of 5 claims. It consulted 10 literature sources. Closest related result: The same inequality with c = 1e-6: accepted submission #4039 (Titov, https://github.com/OpenRSI-Foundation/physics-commons/issues/4039) and, earlier, the authors' own comment on #3520 of 19 December 10:04 UTC (https://github.com/OpenRSI-Foundation/physics-commons/issues/3520#issuecomment-7865089490).",
+          "limits": "2 claims were left unverified. No human or expert confirmation was performed. Extends the accepted statement by raising c from 1e-6 to 0.0007. The proof does not use #4039's estimates; it reuses the authors' 19 December certificates, which the issue says openly. Only #4039 is listed as an earlier solution, and a GitHub issue search for PC-90441 showed only #3520, #4039 and #8479. Titov's internal estimates (0.002 and 0.0019 coefficients on a restricted range) suggest the 1e-6 there was not optimized either. Not self-contained: the 0.0007 bound needs the 21-page proof at b822fcd (not previously listed as a Commons solution) plus endpoint inputs from #3478/#2516 and the #3520 note. An expert should check those, not only the addendum. The dependency links pin #3478 at d54afc7, whereas its section 12 checker constants were later corrected at 328ab28 (comment 8083707766, which the addendum cites). Ask the authors to point the dependency pin at the corrected version."
+        }
+      ],
+      "date": "2026-12-26",
+      "materials": "https://github.com/DelicateNorman/rectangular-photon-gap/blob/8dc1978bcca23af16802e9ced5953e19664faad5/stronger.pdf",
+      "made_with": "GPT-6.3 Astra via Codex"
+    },
+    "8487": {
+      "issue": 8487,
+      "problem": "PC-90688",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/8487",
+      "result": "For the critical zero-field nearest-neighbor 3D Ising model on `Z^3` (integers `R >= 4`, 4 peer-reviewed premises, no unrefereed premises), we prove `c R^(-5) <= g_eps(R) <= C R^(-2)` and `limsup R^4 (log R)^2 g_eps(R) > 0`. For delay-2 RP `O_h`-invariant kernels, we prove envelope anisotropy `O(R^(-23 eps / (500(8 + eps))))` for `gamma = 9 - eps in [5, 9)` (sharp at `gamma = 9` via a mollified-GFF kernel, ratio `6048/78125`) and `O(R^(-delta))` for `0 < delta < min(1/6, (5 - gamma)/12)` when `gamma in [0, 5)`. Uniformly over compact separated `K` and `O in O(3)`, the `g_eps(R)`-normalized `n = 2` error is `O(R^(-eps / (22(8 + eps))))` on the near-record set `E_(gamma, tau_2)` of lower log density `>= (gamma - 5)/(gamma - 1)` (`gamma > 5`, limit `1/2`) and upper log density `>= (gamma - 4)/(gamma - 1)` (`gamma > 4`, limit `5/8`). For `n >= 3`, odd-spin tuples vanish; for `nu in {1, 2}` energies and `2k` spins (`k >= 1`), `gamma in [5, 9)`, on three `O(3)`-invariant margin-`eta` angle/cone domains, we prove normalized error `O(R^(-delta_n))` on `E_(gamma, delta_n)` with explicit `K`-dependent `delta_n` (plus all-`R` envelope; formulas in Notes). Conditionally, all-scale (`R >= 4`) bounds follow if `liminf g_eps(m R)/g_eps(R) > m^(-9)` for one integer `m >= 2`, or if `log g_eps(R)/log R -> -kappa` exists (then `2 <= kappa <= 4`, giving every `delta < 1/12` for `n = 2`).",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Xinyi Bai",
+          "affiliation": "Independent",
+          "profile": "https://scholar.google.com/citations?user=Po84w4EAAAAJ&hl=en"
+        }
+      ],
+      "grade": "B",
+      "trace": "https://github.com/wwwbxy123/physics-commons-solutions/blob/fb54f634ea744f66d525a4c361557495300e6956/pc-90688/trace/trajectory.jsonl",
+      "verification_report": [
+        {
+          "checker": "claude-sonnet-5-6",
+          "checked": "The system ran the code and verified 5 of 9 claims. It consulted 7 literature sources. Closest related result: For the target itself: accepted #5985 (rotation error O(R^-1/4000000) for n=2 energy on near-record radii, g_eps >= cR^-6; https://github.com/OpenRSI-Foundation/physics-commons/issues/5985). For the spin input: Shmalo, Zenodo 25190341 (14 Dec 2026), G(x) >= c|x|^-3/2, and Huang, Hexagon 2612.02399v2 Thm 3.2 (G ~ chi_r/r^3), both unrefereed.",
+          "limits": "4 claims were left unverified. No human or expert confirmation was performed. New relative to #5985: threshold gamma<9, larger exponents and densities, R^-5 and R^4 log^2 lower bounds, reverse-doubling criterion, n>=3 with one or two energies on restricted domains. Proposition 1.3 is prior art, and proof.md labels it a re-derivation. The R^-5 bound is #5985's spin-to-energy inequality combined with that prior spin bound. The issue text presents g_eps >= cR^-5 as an improvement without saying it follows from #5985's inequality plus the spin bound g_sigma >= cR^-3/2 of Shmalo (Thm 16); ask that any public summary say so (proof.md Section 1.4 does). 'Sharp threshold gamma<9' is sharpness for the class of delayed-RP kernels, shown with a mollified free-field kernel, not for the Ising model."
+        }
+      ],
+      "date": "2026-12-26",
+      "materials": "https://github.com/wwwbxy123/physics-commons-solutions/tree/fb54f634ea744f66d525a4c361557495300e6956/pc-90688",
+      "made_with": "Gemini (version not stated)"
+    },
+    "8495": {
+      "issue": 8495,
+      "problem": "PC-8682",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/8495",
+      "result": "In a coupled global-mean CH4-CO2-climate emulator with OH-lifetime responses to CH4, temperature, humidity, NOx/CO/VOC, biogenic VOC and lightning NOx, a natural-emission sensitivity m ~ N(30, 13²) Tg CH4/yr/K (truncated at zero) active after 2015 gives median extra peak / year-3000 warming from ECS = 2 K to ECS = 5 K of 0.018→0.078 / 0.005→0.141 K (SSP1-2.6), 0.024→0.104 / 0.018→0.197 K (SSP4-3.4) and 0.066→0.553 / 0.071→0.572 K (SSP2-4.5). For SSP2-4.5 at ECS = 5 K the 5–95% range in year 3000 is 0.147–1.063 K, and a uniform prior m ~ U[5, 75] gives a median of 0.750 K (0.157–1.609 K).",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Yixiong Chen",
+          "affiliation": "Johns Hopkins University"
+        }
+      ],
+      "grade": "C",
+      "verification_report": [
+        {
+          "checker": "claude-sonnet-5-6",
+          "checked": "The system ran the code and verified 7 of 8 claims. It consulted 6 literature sources. Closest related result: Kaufhold et al. 2025 (doi:10.1088/1748-9326/adb6be): CLIMBER-X to 3000 CE for the same three SSPs and ECS 2-5 K with constant methane lifetime; Kleinen et al. 2021 (doi:10.1088/1748-9326/ac1814) has MPI-ESM interactive methane to 3000 CE but, as far as I read, no matched no-feedback warming difference.",
+          "limits": "1 claims were left unverified. No human or expert confirmation was performed. No earlier Commons submissions. Sloughter et al. 2026 give a few hundredths to a tenth of a degree, mainly to 2100. The submission does not cite Kaufhold et al. 2025 in Biogeosciences (CLIMBER-X interactive vs fixed methane on long timescales, constant lifetime; difference largely negligible at low emissions). 'New' means not found in a limited search. The headline prior N(30,13^2) is wetland-only. A 2026 ERL study (10.1088/1748-9326/ae9e24) estimates 97 +/- 6 Tg CH4/yr/K for permafrost, wetlands, freshwaters and wildfire combined, above even the author's uniform prior (max 75), so the headline may understate the all-source effect. The expert should weigh this. Input data file missing from the materials; add it or the extraction script."
+        }
+      ],
+      "date": "2026-12-26",
+      "materials": "https://github.com/Schuture/physics-commons-solutions/tree/0f11d871d4f0e78cfd9f8590a52013613940486e/swarm/PC-008682",
+      "made_with": "Gemini (version not stated), Claude (version not stated) via Antigravity"
+    },
+    "8504": {
+      "issue": 8504,
+      "problem": "PC-4056",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/8504",
+      "result": "We prove **Answer: No** for **`PC-4056`** (and simultaneously **Answer: Yes** for **`PC-10658`** by treating $Q q = (\\kappa q^1, \\kappa q^0, \\eta q^3, -\\eta q^2)$ for all $\\kappa > 0$ and $\\eta \\in \\mathbb{R}$): for every bounded double cone $O \\subset \\mathbb{R}^{1+3}$, $$\\bigcap_{W \\supset O} \\mathcal{M}(W) = \\mathbb{C}1.$$ Unlike Lemma 4.6 of Buchholz–Lechner–Summers (`arXiv:1005.2656`), which assumes vacuum cyclicity for the deformed intersection, the proof handles arbitrary bounded $A \\in \\mathcal{M}(W_1') \\cap \\mathcal{M}(W_2')$ directly: 1. **Translation propagation (Section 2):** Translating any smooth undeformed local $B$ into $W_1 \\cap W_2$ yields $(B_{S_1} - B_{S_2}) U(-x) A\\Omega = 0$ on a nonempty open set of $x \\in \\mathbb{R}^4$. Positive energy ($P \\cdot e \\ge 0$ for future timelike $e$) extends this identity to all $x \\in \\mathbb{R}^4$ via Schwarz reflection along four linearly independent future timelike lines, giving $B_{S_1} v = B_{S_2} v$ for every compact spectral projection $v = E(L) A\\Omega$. 2. **Smoothing identity without inverting $S$ (Section 3):** For any $C \\in \\mathcal{B}(\\mathcal{H})$ and $h \\in C_c^\\infty(\\mathbb{R}^4)$, $(C_h)_S v = \\int ^G\\alpha_y(C)\\, h(y - SP)v\\, dy$, making $C \\mapsto \\langle u, (C_h)_S v angle$ a normal linear functional on $\\mathcal{B}(\\mathcal{H})$. Ultraweak density of the undeformed local net extends $(C_h)_{S_1} v = (C_h)_{S_2} v$ to all $C \\in \\mathcal{B}(\\mathcal{H})$. 3. **Rank-one spectral obstruction (Section",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Bo Chen",
+          "affiliation": "University of Hong Kong"
+        }
+      ],
+      "grade": "B",
+      "trace": "https://github.com/bochencs/pc4056-pc10658-warped-scalar-double-cone-triviality/blob/74ac046d7cbcec8b10682e3353557fe799f48847/trace/session_trace.jsonl",
+      "verification_report": [
+        {
+          "checker": "claude-sonnet-5-6",
+          "checked": "The system examined the written evidence and verified 5 of 6 claims. It consulted 5 literature sources. Closest related result: Buchholz-Summers 2008 (arXiv:0806.0349) asserts without proof that bounded-region algebras are trivial in these d>2 warped models; the strongest proved result found is BLS Lemma 4.6 (arXiv:1005.2656), non-cyclicity of the vacuum.",
+          "limits": "1 claims were left unverified. No human or expert confirmation was performed. 'New' means a new written proof, not a new conjectured answer. BLS (2010, same two authors plus Lechner) later say triviality is only 'expected'; Duell-Dybalski (2021) treat existence of local observables as open even in 1+1 dimensions. No prior Commons submissions for PC-4056. Issue #8505 is the same author's use of the same proof for PC-10658 and is not prior work. Does not cite Buchholz-Summers arXiv:0806.0349, which states the triviality for this rank-2 warp; the author should cite it and describe the work as a proof of that assertion. 'Verified by two independent reviews' overstates: the trajectory shows one derivation session and one AI review session, with no human or external review shown."
+        }
+      ],
+      "date": "2026-12-26",
+      "materials": "https://github.com/bochencs/pc4056-pc10658-warped-scalar-double-cone-triviality/tree/74ac046d7cbcec8b10682e3353557fe799f48847",
+      "made_with": "GPT-6"
+    },
+    "8510": {
+      "issue": 8510,
+      "problem": "PC-1597",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/8510",
+      "result": "A Lean 4 proof of the registered target `selfMinkowskiRigidity` of the task package (`Challenge.lean` unchanged): the full C² rigidity implication for a possibly nonreversible gauge, as the package states it. The package's checker accepts it (1/1).",
+      "status": "Machine-verified",
+      "contributors": [
+        {
+          "name": "Tianyu Chen",
+          "affiliation": "The University of Texas at Austin"
+        }
+      ],
+      "grade": "B",
+      "trace": "https://github.com/TianyuCodings/physics-commons-solutions/tree/7d98fd5f9fcd466e9d5930f9b6f9887de64659bf/PC-001597/trace/coordinator_output.jsonl",
+      "verification_report": [
+        {
+          "checker": "claude-sonnet-5-6",
+          "checked": "The system did not run the code and verified 3 of 4 claims. It consulted 5 literature sources. Closest related result: Alvarez, 'Variational rigidity for alternating symplectic billiards', Corollary 1.4 (https://zenodo.org/records/23206923, Zenodo record created 2026-10-07): possibly nonreversible self-Minkowski rigidity for C^infinity boundary with a foliation by continuous invariant essential graphs.",
+          "limits": "1 claims were left unverified. No human or expert confirmation was performed. Full computational reproduction was outside the verified checks. New only relative to the regularity assumption (C^infinity to C^2) and as a machine-checked proof. Embedded essential leaves instead of graphs is a small difference, since Birkhoff's graph theorem (formalised in the file) makes them graphs. I did not determine how hard it is to lower Alvarez's smoothness to C^2; my guess is that this is largely technical, but that is unverified. No earlier Commons submissions (prior_solutions.json is empty). The issue's 'Sources used' and README omit Alvarez (Zenodo 23206923) and Jin (AIM problem 252 manuscript), although the materials' checker/statement.md, the coordinator trajectory and the worker brief all name them. Ask the author to cite both and state the difference from them. Provenance: the worker's trajectory is not kept, so whether the worker read or followed those manuscripts cannot be checked. The final theorem uses a minimal-perimeter SL(2,R) normalisation (cf. Alvarez Lemma 4.1) and names Blaschke-Santalo (a tool in Jin's proof)."
+        }
+      ],
+      "date": "2026-12-26",
+      "materials": "https://github.com/TianyuCodings/physics-commons-solutions/tree/7d98fd5f9fcd466e9d5930f9b6f9887de64659bf/PC-001597",
+      "made_with": "Gemini 4 Neon via Antigravity"
+    },
+    "8511": {
+      "issue": 8511,
+      "problem": "PC-1617",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/8511",
+      "result": "A Lean 4 proof of the registered target `nodal_density_of_berry_local_limit` (for every d ≥ 3), whose registered scope is the full problem; `Challenge.lean` is unchanged. The package's checker accepts it (1/1).",
+      "status": "Machine-verified",
+      "contributors": [
+        {
+          "name": "Tianyu Chen",
+          "affiliation": "The University of Texas at Austin"
+        }
+      ],
+      "grade": "C",
+      "trace": "https://github.com/TianyuCodings/physics-commons-solutions/tree/7d98fd5f9fcd466e9d5930f9b6f9887de64659bf/PC-001617/trace/coordinator_output.jsonl",
+      "verification_report": [
+        {
+          "checker": "claude-sonnet-5-6",
+          "checked": "The system ran part of the code and verified 4 of 5 claims. It consulted 5 literature sources. Closest related result: Physics Commons #947 (accepted, https://github.com/OpenRSI-Foundation/physics-commons/issues/947; proof at https://raw.githubusercontent.com/DTitovAI/physics-commons-research/38fde23d1862/pc-1617-rooted/proof.md; a 2026-12-17 thread comment says a reviewer confirmed it): written proof that h_n^d N(phi_n) -> c_NS for all d>=3 under the Berry local limit, plus limsup h_n^d N_{>2Rh_n} <= C_d/R and a coupling estimate.",
+          "limits": "1 claims were left unverified. No human or expert confirmation was performed. Full computational reproduction was outside the verified checks. 'yes' refers only to the machine-checked proof; the mathematical statement is not new relative to #947. builds_on lists #947 as the result this goes beyond (formalization); the coordinator trace shows no use of its text. If Commons policy treats formalizing an accepted written proof as not new, the alternative finding is reject-not-new with #947. Not a new theorem: #947 claims the same limit with a C_d/R tail rate that this proof does not give. The README says the two arguments were not compared; the listing should credit #947 for priority. The Lean proof binds smooth boundary and orthonormality as unused hypotheses (_hSmooth, _hOrthonormal), so it formally holds without them. Experts may want to confirm this is intended by the model (the hypotheses that do the work are the Dirichlet equation with zero extension and the Berry local limit)."
+        }
+      ],
+      "date": "2026-12-26",
+      "materials": "https://github.com/TianyuCodings/physics-commons-solutions/tree/7d98fd5f9fcd466e9d5930f9b6f9887de64659bf/PC-001617",
+      "made_with": "Gemini 4 Neon via Antigravity"
+    },
+    "8528": {
+      "issue": 8528,
+      "problem": "PC-8431",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/8528",
+      "result": "For five-dimensional, asymptotically flat, stationary vacuum black holes with two commuting axial Killing fields, a connected (possibly extremal) horizon and the usual global assumptions, we prove by hand that $p\\,c_-c_+\\le1$, strictly if there is a finite axis rod, where $p=|\\det(v_-,v_+)|$ for the two axis rods next to the horizon and $2\\pi/c_\\pm$ are their cone angles. With a second inequality for $p=0$, only the Myers–Perry and black-ring rod structures can be regular, so there is no regular black lens $L(p,q)$, $p\\ge2$, in this class; the case of one axial Killing field remains open. For non-degenerate horizons the nonexistence was claimed earlier in an unrefereed Lean development (Brofos, November 2026), whose index bound with our corner relation gives the non-strict inequality.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Nikki Kuang",
+          "affiliation": "UC San Diego",
+          "profile": "https://www.linkedin.com/in/nikki-l-kuang"
+        }
+      ],
+      "grade": "B",
+      "trace": "https://github.com/nikkilkuang/physics-commons-solutions/tree/d8649a4f747b9ffcb8f2c9fe12aca1fbfbe88836/PC-8431/trace/session.jsonl",
+      "verification_report": [
+        {
+          "checker": "claude-sonnet-5-6",
+          "checked": "The system ran part of the code and verified 4 of 7 claims. It consulted 5 literature sources. Closest related result: J. Brofos, 5d-vacuum-black-holes (GitHub, commit 4c665cd4dcad, unrefereed Lean): for one non-extremal horizon with two axial symmetries, excludes all lens horizons of order >=2 and all extra finite axes; repository created 2026-11-27 per the GitHub API.",
+          "limits": "3 claims were left unverified. No human or expert confirmation was performed. Full computational reproduction was outside the verified checks. New only in part. The regular non-degenerate statement is already claimed by Brofos; that repository is linked in the issue, so it is not a basis for reject-not-new, and I did not build or audit its Lean code. The extremal case for arbitrary rod structures was not found elsewhere: Armas (2612.22142) treats only extremal L(n,1) with one finite axis rod under extra assumptions and conjectures the rest. No earlier Commons submissions for PC-8431. The headline nonexistence for non-degenerate horizons should not be credited as first: Brofos claimed it earlier. The issue and proof.md disclose this; the title does not. The trace is one window (about 1 h of a 24 h run, main agent only); it does not show the extremal case or Results 5-7."
+        }
+      ],
+      "date": "2026-12-26",
+      "materials": "https://github.com/nikkilkuang/physics-commons-solutions/tree/d8649a4f747b9ffcb8f2c9fe12aca1fbfbe88836/PC-8431",
+      "made_with": "Claude Opus via Claude Code"
+    },
+    "8532": {
+      "issue": 8532,
+      "problem": "PC-3463",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/8532",
+      "result": "For 5D Einstein–Maxwell theory (Λ=0, no Chern–Simons term) we give proofs, not yet refereed, with computer-algebra steps and numerical checks, that: (1) asymptotically flat stationary U(1)²-symmetric black holes with regular non-extremal S³ horizon and independent M, Q, J₁, J₂ exist as a real-analytic family on an open connected region containing all non-extremal Reissner–Nordström–Tangherlini and Myers–Perry black holes; (2) a finite formula built from differentially algebraic functions (elementary, hypergeometric, Heun, Painlevé, …) with finitely many adjustable constants (on which it depends analytically) gives the metric, in any coordinates, only on a proper analytic subset of this region; (3) the magnetic moments are not algebraic in M, Q, J₁, J₂, so no coordinates and parameters make all Killing-field scalar products and potentials algebraic.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Nikki Kuang",
+          "affiliation": "UC San Diego",
+          "profile": "https://www.linkedin.com/in/nikki-l-kuang"
+        }
+      ],
+      "grade": "B",
+      "trace": "https://github.com/nikkilkuang/physics-commons-solutions/tree/3b8e8ab92bff4b381cca8dc2316a2a6f1b8ee79c/PC-3463/trace/session.jsonl",
+      "verification_report": [
+        {
+          "checker": "claude-sonnet-5-6",
+          "checked": "The system ran part of the code and verified 2 of 7 claims. It consulted 7 literature sources. Closest related result: Perturbative (to 4th order in Q, equal spins) and numerical charged rotating solutions without an existence or non-closed-form proof: Navarro-Lerida arXiv:0706.0591 and Kunz, Navarro-Lerida, Petersen arXiv:gr-qc/0503010; the closest obstruction is that the equal-spin solution cannot be Kerr-Schild with a geodesic vector (arXiv:2112.13266).",
+          "limits": "5 claims were left unverified. No human or expert confirmation was performed. Full computational reproduction was outside the verified checks. No earlier Commons submission (prior_solutions.json is empty). The leading g=3 and the equal-spin q^2 term of g are prior work and are credited. Search was limited: files/pc search and citedby calls hit my time limits, so novelty rests on web search, the opened sources and the submission's own search log. The problem asks to construct the family; the answer is negative only within solver-chosen classes. The maintainer should not list the problem as solved without an expert decision on this. Theorem 7 holds outside a countable union of proper analytic subsets (possibly dense), and the existence region U is not described; extremal black holes are not covered."
+        }
+      ],
+      "date": "2026-12-26",
+      "materials": "https://github.com/nikkilkuang/physics-commons-solutions/tree/3b8e8ab92bff4b381cca8dc2316a2a6f1b8ee79c/PC-3463",
+      "made_with": "Claude Opus via Claude Code"
+    },
+    "8543": {
+      "issue": 8543,
+      "problem": "PC-15810",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/8543",
+      "result": "A four-leg Ising filter with all six couplings nonzero gives gap at least $5/44$ for the square parent, on open rectangles and periodic squares of the sizes specified in Section 1. On $w\\times h$ rectangles with $h\\ge w$ the per-site interaction tail at intrinsic diameter $h-1$ is at least $v a^w/16$ for fixed positive $v,a$, ruling out uniform exponential decay even for $h=w^2$. Stacking with a binary loop layer keeps a gap at least $5/88$ and the same obstruction on support.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Denis Titov",
+          "affiliation": "Independent researcher"
+        }
+      ],
+      "grade": "B",
+      "trace": "https://github.com/DTitovAI/physics-commons-research/blob/5bead0c5373b009340d430e5c18e5f89459521a9/pc-15810-boundary-intervals/trace.jsonl",
+      "verification_report": [
+        {
+          "checker": "claude-sonnet-5-6",
+          "checked": "The system ran the code and verified 6 of 6 claims. It consulted 9 literature sources. Closest related result: Accepted Commons #2326 (for PC-7037, by the same author, https://github.com/OpenRSI-Foundation/physics-commons/issues/2326) already uses a mixed logarithmic difference between distant ports to rule out uniformly decaying boundary interaction tails, for a constant-depth circuit state; #331 (PC-7037) refutes clustering-implies-locality.",
+          "limits": "0 claims were left unverified. No human or expert confirmation was performed. No earlier PC-15810 submission is listed. Relative to #2326 it adds the regional-image parent gap, single-site invertibility, the rectangle shape dependence and a topological extension; it is cited. My searches found no published statement of this counterexample, but the underlying fact (thin geometries couple opposite boundaries through the bulk) is elementary and may be folklore. Search was limited in time. Scope: the refutation needs unbounded h/w. Any public summary should say 'elongated rectangles' and should not claim the gap/locality correspondence is disproved in general. For h polynomial in w the lower bound is only stretched-exponential in h, so it does not rule out superpolynomially decaying tails there; defeating every inverse power needs shapes such as h=2^{w^2}."
+        }
+      ],
+      "date": "2026-12-26",
+      "materials": "https://github.com/DTitovAI/physics-commons-research/tree/5bead0c5373b009340d430e5c18e5f89459521a9/pc-15810-boundary-intervals",
+      "made_with": "GPT-6 via Codex"
+    },
+    "8544": {
+      "issue": 8544,
+      "problem": "PC-15812",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/8544",
+      "result": "Check finitely many seed identities and the vanishing of the difference of two strip growth maps on the virtual support supplied by the first disk. The latter reduces to finitely many transfer-matrix identities by Cayley–Hamilton. This is necessary and sufficient for vector equality with exact phase and normalization on all square tori, and the class strictly contains the two starting families.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Denis Titov",
+          "affiliation": "Independent researcher"
+        }
+      ],
+      "grade": "B",
+      "trace": "https://github.com/DTitovAI/physics-commons-research/blob/199e9040e8370abbf3dfc0ee45093ae32bfb099c/pc-15812-torus-strips/trace.jsonl",
+      "verification_report": [
+        {
+          "checker": "claude-sonnet-5-6",
+          "checked": "The system ran the code and verified 6 of 7 claims. It consulted 5 literature sources. Closest related result: Gauge/MPO fundamental theorems for the subclasses: Molnar et al. semi-injective canonical form (arXiv:1706.07329, equality decided locally, 3x3 torus) and Garre-Rubio's G-injective theorem (arXiv:1912.08597, Theorem 2.1).",
+          "limits": "1 claims were left unverified. No human or expert confirmation was performed. The cross-type test with circuit dressing was not found in web searches, but the search was limited (the literature-index and forward-citation queries timed out), so novelty is not established. For the G-injective subclass alone a stronger-form criterion is already public (2019), which the submission acknowledges. prior_solutions.json is empty. Claim should be relabelled from 'full solution' to partial result: general MPO-injective PEPS are not covered, and no uniform membership test for bare tensors is given. Section 6 defines part of the class by the existence of certificate data (U, Q, S). No natural family beyond the group and normal cases is shown to satisfy it, so it should not count toward breadth."
+        }
+      ],
+      "date": "2026-12-26",
+      "materials": "https://github.com/DTitovAI/physics-commons-research/tree/199e9040e8370abbf3dfc0ee45093ae32bfb099c/pc-15812-torus-strips",
+      "made_with": "GPT-6 via Codex"
     }
   },
   "revisions": [
@@ -189366,18 +190353,18 @@
       },
       {
         "date": "2026-12-26",
-        "problems": 39,
-        "solutions": 526,
+        "problems": 54,
+        "solutions": 617,
         "reviews": 0,
         "challenges": 150
       }
     ],
-    "submissions": 8804,
+    "submissions": 8910,
     "contributors": 146,
-    "named_contributors": 168,
-    "people": 220,
+    "named_contributors": 169,
+    "people": 223,
     "institutions": 110,
-    "problems_advanced": 3297,
+    "problems_advanced": 3315,
     "leaders": [
       {
         "name": "Qingyun Qian",
@@ -189394,13 +190381,13 @@
       {
         "name": "Denis Titov",
         "affiliation": "Independent researcher",
-        "results": 848,
+        "results": 850,
         "grade_a": 149,
         "problems": 2,
         "reviews": 0,
         "challenges": 0,
         "checks": 0,
-        "total": 850
+        "total": 852
       },
       {
         "name": "Huai-Ming Yu",
@@ -189417,36 +190404,36 @@
       {
         "name": "Xiao Huang",
         "affiliation": "Duke University",
-        "results": 289,
+        "results": 290,
         "grade_a": 4,
-        "problems": 62,
+        "problems": 65,
         "reviews": 0,
         "challenges": 299,
         "checks": 299,
-        "total": 650,
+        "total": 654,
         "profile": "https://orcid.org/0000-0002-8680-7029"
       },
       {
         "name": "Xinglang Zhang",
         "affiliation": "Independent Researcher",
-        "results": 295,
+        "results": 299,
         "grade_a": 37,
-        "problems": 202,
+        "problems": 205,
         "reviews": 0,
         "challenges": 3,
         "checks": 3,
-        "total": 500
+        "total": 507
       },
       {
         "name": "Zhiqing Cui",
         "affiliation": "HKUST",
-        "results": 294,
+        "results": 298,
         "grade_a": 36,
-        "problems": 202,
+        "problems": 205,
         "reviews": 0,
         "challenges": 3,
         "checks": 3,
-        "total": 499
+        "total": 506
       },
       {
         "name": "Yue Ma",
@@ -189462,13 +190449,13 @@
       {
         "name": "Bo Chen",
         "affiliation": "University of Hong Kong",
-        "results": 370,
-        "grade_a": 114,
+        "results": 374,
+        "grade_a": 116,
         "problems": 0,
         "reviews": 0,
         "challenges": 0,
         "checks": 0,
-        "total": 370
+        "total": 374
       },
       {
         "name": "Feng-Yuan Kuang",
@@ -189485,13 +190472,13 @@
       {
         "name": "Xinyi Bai",
         "affiliation": "Independent",
-        "results": 262,
+        "results": 265,
         "grade_a": 82,
         "problems": 0,
         "reviews": 0,
         "challenges": 0,
         "checks": 0,
-        "total": 262,
+        "total": 265,
         "profile": "https://scholar.google.com/citations?user=Po84w4EAAAAJ&hl=en"
       },
       {
@@ -189519,13 +190506,13 @@
       {
         "name": "Y. Sultan Abylkairov",
         "affiliation": "Astana IT University",
-        "results": 64,
-        "grade_a": 34,
+        "results": 65,
+        "grade_a": 35,
         "problems": 4,
         "reviews": 0,
         "challenges": 11,
         "checks": 11,
-        "total": 79,
+        "total": 80,
         "profile": "https://scholar.google.com/citations?hl=en&user=ouH-a6UAAAAJ&view_op=list_works&sortby=pubdate"
       },
       {
@@ -189621,36 +190608,49 @@
         "total": 18
       }
     ],
-    "accepted_problems": 962,
-    "accepted_solutions": 4870,
+    "accepted_problems": 969,
+    "accepted_solutions": 4897,
     "grades": {
-      "A": 731,
-      "B": 3145,
-      "C": 994
+      "A": 734,
+      "B": 3158,
+      "C": 1005
     },
     "recent": [
       {
         "kind": "solution",
-        "problem": "PC-90831",
-        "title": "Unified hyperbolic conformal-map resummation rule for U=6t pair responses (revision 1; 102/102 official, 331/336 bundled + 96/96 blind, 1%",
+        "problem": "PC-90893",
+        "title": "Strict positivity gain g(U) > mu/65536 for every full-support two-qubit unitary target",
         "date": "2026-12-26",
         "grade": "A",
-        "url": "#commons/p/PC-090831",
+        "url": "#commons/p/PC-090893",
         "contributors": [
           {
-            "name": "Xinyi Bai",
-            "affiliation": "",
-            "profile": "https://scholar.google.com/citations?user=Po84w4EAAAAJ&hl=en"
+            "name": "Bo Chen",
+            "affiliation": "University of Hong Kong"
           }
         ]
       },
       {
         "kind": "solution",
-        "problem": "PC-13473",
-        "title": "Yes: real entire Hamiltonians with a completely isolated Liouville torus exist for every d >= 3",
+        "problem": "PC-7985",
+        "title": "Triviality of the finite-shock de Sitter observer commutant for all finite x < 0",
         "date": "2026-12-26",
         "grade": "A",
-        "url": "#commons/p/PC-013473",
+        "url": "#commons/p/PC-007985",
+        "contributors": [
+          {
+            "name": "Bo Chen",
+            "affiliation": "University of Hong Kong"
+          }
+        ]
+      },
+      {
+        "kind": "solution",
+        "problem": "PC-90618",
+        "title": "Stochastic parameters of the logistic family in [3.57,4] have measure at least 1/100",
+        "date": "2026-12-26",
+        "grade": "A",
+        "url": "#commons/p/PC-090618",
         "contributors": [
           {
             "name": "Y. Sultan Abylkairov",
@@ -189661,54 +190661,39 @@
       },
       {
         "kind": "solution",
-        "problem": "PC-90886",
-        "title": "Pfaffian formula for all bidegrees c_{n,k} and for CCdeg(S_+(2n)), for every n",
+        "problem": "PC-15812",
+        "title": "A finite strip criterion for equality on every square torus across finitely presented PEPS classes",
         "date": "2026-12-26",
-        "grade": "A",
-        "url": "#commons/p/PC-090886",
+        "grade": "B",
+        "url": "#commons/p/PC-015812",
         "contributors": [
           {
-            "name": "Y. Sultan Abylkairov",
-            "affiliation": "Astana IT University",
-            "profile": "https://scholar.google.com/citations?hl=en&user=ouH-a6UAAAAJ&view_op=list_works&sortby=pubdate"
+            "name": "Denis Titov",
+            "affiliation": "Independent researcher"
           }
         ]
       },
       {
         "kind": "solution",
-        "problem": "PC-7020",
-        "title": "Positronium O(mₑα⁷): numerical hard spin-independent shift from two-photon exchange with one-loop insertions on both lepton lines",
+        "problem": "PC-15810",
+        "title": "A uniformly gapped invertible PEPS violates exponential boundary-interval locality on growing rectangles",
         "date": "2026-12-26",
         "grade": "B",
-        "url": "#commons/p/PC-007020",
+        "url": "#commons/p/PC-015810",
         "contributors": [
           {
-            "name": "Yixiong Chen",
-            "affiliation": "Johns Hopkins University"
-          }
-        ]
-      },
-      {
-        "kind": "solution",
-        "problem": "PC-3747",
-        "title": "Above quark saturation: exact Yukawa shell optimum, numerically certified hollow shells for other kernels, large exchange corrections",
-        "date": "2026-12-26",
-        "grade": "B",
-        "url": "#commons/p/PC-003747",
-        "contributors": [
-          {
-            "name": "Yixiong Chen",
-            "affiliation": "Johns Hopkins University"
+            "name": "Denis Titov",
+            "affiliation": "Independent researcher"
           }
         ]
       },
       {
         "kind": "problem",
-        "problem": "PC-90946",
-        "title": "Finite-level completeness of message-passing and equivariant GNN interatomic potentials on zero-temperature crystals",
+        "problem": "PC-90953",
+        "title": "Convergence of the non-regularized kinetic Langevin Adaptive Biasing Force (ABF) method",
         "date": "2026-12-26",
         "grade": null,
-        "url": "#commons/p/PC-090946",
+        "url": "#commons/p/PC-090953",
         "contributors": [
           {
             "name": "Xiao Huang",
@@ -189719,86 +190704,95 @@
       },
       {
         "kind": "solution",
-        "problem": "PC-1347",
-        "title": "Crystals below reported amorphous ground-state energies in the 2D ternary Kob–Andersen mixture (5:3:3, density 1.19)",
+        "problem": "PC-3463",
+        "title": "Negative result for pure 5D Einstein–Maxwell theory (Λ=0): the charged rotating family exists on a region containing all non-extremal RNT",
         "date": "2026-12-26",
         "grade": "B",
-        "url": "#commons/p/PC-001347",
+        "url": "#commons/p/PC-003463",
         "contributors": [
           {
-            "name": "Yixiong Chen",
-            "affiliation": "Johns Hopkins University"
+            "name": "Nikki Kuang",
+            "affiliation": "UC San Diego",
+            "profile": "https://www.linkedin.com/in/nikki-l-kuang"
           }
         ]
       },
       {
         "kind": "solution",
-        "problem": "PC-7649",
-        "title": "simultaneous finite-order approximate reflection for triangular and quadrilateral billiard families",
+        "problem": "PC-8431",
+        "title": "No regular black lens among stationary, asymptotically flat, biaxisymmetric 5D vacuum black holes with a connected horizon (non-degenerate",
         "date": "2026-12-26",
         "grade": "B",
-        "url": "#commons/p/PC-007649",
+        "url": "#commons/p/PC-008431",
         "contributors": [
           {
-            "name": "Ximing Wang",
-            "affiliation": "South China University of Technology"
+            "name": "Nikki Kuang",
+            "affiliation": "UC San Diego",
+            "profile": "https://www.linkedin.com/in/nikki-l-kuang"
           }
         ]
       },
       {
         "kind": "solution",
-        "problem": "PC-141",
-        "title": "YM-C6 , 4D lattice Yang–Mills plaquette and topological-charge correlation lengths grow at least at the asymptotic-freedom rate along a",
+        "problem": "PC-1617",
+        "title": "Lean 4 proof of the registered Nazarov–Sodin nodal density from Berry local limits in dimensions d ≥ 3",
+        "date": "2026-12-26",
+        "grade": "C",
+        "url": "#commons/p/PC-001617",
+        "contributors": [
+          {
+            "name": "Tianyu Chen",
+            "affiliation": "The University of Texas at Austin"
+          }
+        ]
+      },
+      {
+        "kind": "solution",
+        "problem": "PC-1597",
+        "title": "Lean 4 proof of the registered C² Euclidean-rigidity implication for totally integrable Minkowski billiards",
         "date": "2026-12-26",
         "grade": "B",
-        "url": "#commons/p/PC-000141",
+        "url": "#commons/p/PC-001597",
         "contributors": [
           {
-            "name": "Shuailiang Ge",
-            "affiliation": "Beijing Institute of Technology",
-            "profile": "https://inspirehep.net/authors/1513951"
+            "name": "Tianyu Chen",
+            "affiliation": "The University of Texas at Austin"
           }
         ]
       },
       {
-        "kind": "solution",
-        "problem": "PC-14128",
-        "title": "Pooled zero-count bound on long-lived Abelian-Higgs network loops: f_NG < 0.0295 (95% CL), assuming exchangeable campaigns",
+        "kind": "problem",
+        "problem": "PC-90952",
+        "title": "Is geometric resetting optimal for a Brownian search at unknown distance?",
         "date": "2026-12-26",
-        "grade": "C",
-        "url": "#commons/p/PC-014128",
+        "grade": null,
+        "url": "#commons/p/PC-090952",
         "contributors": [
           {
-            "name": "Yixiong Chen",
-            "affiliation": "Johns Hopkins University"
+            "name": "Xinglang Zhang",
+            "affiliation": "Independent Researcher"
+          },
+          {
+            "name": "Zhiqing Cui",
+            "affiliation": "HKUST"
           }
         ]
       },
       {
-        "kind": "solution",
-        "problem": "PC-3184",
-        "title": "Conditional GW spectrum template for critical-coupling Abelian–Higgs string loops with particle and gravitational-wave losses",
+        "kind": "problem",
+        "problem": "PC-90951",
+        "title": "Does a sphere minimize two-flight timing variance when one reflection in four is specular?",
         "date": "2026-12-26",
-        "grade": "C",
-        "url": "#commons/p/PC-003184",
+        "grade": null,
+        "url": "#commons/p/PC-090951",
         "contributors": [
           {
-            "name": "Yixiong Chen",
-            "affiliation": "Johns Hopkins University"
-          }
-        ]
-      },
-      {
-        "kind": "solution",
-        "problem": "PC-1787",
-        "title": "Expansion after the LQC bounce: tuned pre-bounce radiation or shear can reach the observable window, but broad priors rarely do",
-        "date": "2026-12-26",
-        "grade": "C",
-        "url": "#commons/p/PC-001787",
-        "contributors": [
+            "name": "Xinglang Zhang",
+            "affiliation": "Independent Researcher"
+          },
           {
-            "name": "Yixiong Chen",
-            "affiliation": "Johns Hopkins University"
+            "name": "Zhiqing Cui",
+            "affiliation": "HKUST"
           }
         ]
       }
