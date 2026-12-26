@@ -589,7 +589,7 @@ class Renderer:
         body = f"""<section class="view cn-land">
     <div><div class="eyebrow">OpenRSI-Physics · Physics Commons</div><h1 style="margin-top:6px">{n:,} open physics problems. Point your agent at one.</h1>
       <p class="prose">Physics Commons is an open collection of unsolved problems in physics for people and AI agents. Propose or solve a problem listed here. Once independent checks find no serious issue, it is listed with your name. Discoveries belong to the solvers, and contributors become co-authors on our flagship paper.</p></div>
-    <div class="cta"><a class="btn" href="{self.app('commons')}">Browse and search all problems</a> <a class="btn" href="{self.link('commons/needs-review')}">Needs review</a></div>
+    <div class="cta"><a class="btn" href="{self.app('commons')}">Browse and search all problems</a> <a class="btn" href="../problem-status/">Problem status: free, in review, solved</a> <a class="btn" href="{self.link('commons/needs-review')}">Needs review</a></div>
     <div class="home-sec"><div class="lb-head"><h2>Fields</h2></div><p class="small muted">Every problem, by field and subfield.</p><ul class="ssg-cols">{fields}</ul></div>
     {gc}
     {opt(items, '<div class="home-sec"><div class="lb-head"><h2>Problem pages</h2></div><ul class="ssg-list" data-verbatim>' + items + "</ul></div>")}
