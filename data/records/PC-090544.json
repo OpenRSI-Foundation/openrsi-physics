@@ -1,0 +1,37 @@
+{
+ "id": "PC-90544",
+ "title": "Does the hexagonal GKP code achieve the optimal single-mode pure-loss infidelity exponent?",
+ "statement": "Consider a single bosonic mode with annihilation operator $\\hat{a}$ ($[\\hat{a}, \\hat{a}^\\dagger] = 1$), photon-number operator $\\hat{n} := \\hat{a}^\\dagger \\hat{a}$, and Hilbert space $\\mathcal{H} = \\operatorname{span}\\{|n\\rangle\\}_{n \\ge 0}$. For photon-loss probability $\\gamma \\in (0, 1)$, the single-mode bosonic pure-loss channel $\\mathcal{E}_\\gamma$ acts on density operators $\\rho$ as\n$$\\mathcal{E}_\\gamma(\\rho) = \\sum_{\\ell = 0}^{\\infty} A_\\ell \\rho A_\\ell^\\dagger, \\qquad A_\\ell := \\sqrt{\\frac{\\gamma^\\ell}{\\ell!}}\\,(1 - \\gamma)^{\\hat{n}/2}\\,\\hat{a}^\\ell,$$\ncorresponding to mixing the mode with vacuum on a beam splitter of transmissivity $\\eta = 1 - \\gamma$ and tracing out the reflected environment.\n\nA single-mode bosonic qubit code ($d_L = 2$) is specified by an encoding isometry $V : \\mathbb{C}^2 \\to \\mathcal{H}$ (code subspace $\\mathcal{C} = \\operatorname{span}\\{|\\mu_L\\rangle = V|\\mu\\rangle\\}_{\\mu=0,1}$, projector $P_{\\mathcal{C}} = V V^\\dagger$, encoding channel $\\mathcal{E}_V(\\rho_L) := V \\rho_L V^\\dagger$) with code-averaged mean photon number $\\bar{n}(V) := \\frac{1}{2}\\operatorname{Tr}(P_{\\mathcal{C}} \\hat{n})$. Following `Albert et al. 2018` and `Zheng–He–Lee–Jiang 2024`, the optimal-recovery entanglement (channel) fidelity of $V$ under $\\mathcal{E}_\\gamma$ is\n$$F_e^{\\mathrm{opt}}(\\gamma; V) := \\sup_{\\mathcal{R}\\ \\mathrm{CPTP}} F_e(\\mathcal{R} \\circ \\mathcal{E}_\\gamma \\circ \\mathcal{E}_V), \\qquad F_e(\\mathcal{Q}) := \\langle \\Phi | (\\mathcal{Q} \\otimes \\mathcal{I}_R)(|\\Phi\\rangle\\langle\\Phi|) | \\Phi \\rangle,$$\nwhere $|\\Phi\\rangle = \\frac{1}{\\sqrt{2}}(|00\\rangle + |11\\rangle)$ is the maximally entangled two-qubit state. Define the finite-energy optimal single-mode entanglement fidelity and its unconstrained single-mode supremum:\n$$F_e^\\star(\\gamma, \\bar{n}) := \\sup_{\\substack{V : \\mathbb{C}^2 \\to \\mathcal{H} \\\\ \\bar{n}(V) \\le \\bar{n}}} F_e^{\\mathrm{opt}}(\\gamma; V), \\qquad F_e^\\star(\\gamma) := \\sup_{0 < \\bar{n} < \\infty} F_e^\\star(\\gamma, \\bar{n}).$$\n\nDetermine $c_*=\\limsup_{\\gamma\\downarrow0}-\\gamma\\log(1-F_e^\\star(\\gamma))$ with natural logarithm. Energy may grow with decreasing loss but every actual code has finite energy. The channel is used only once.",
+ "best_known": "Fan, Eq. (3) and Supplement II.E, gives the one-mode converse $1-F_e^\\star(\\gamma)\\ge e^{-50(1-2\\gamma)/\\gamma}/12$ in the small-loss regime and the sharper asymptotic ceiling $c_*\\le4\\ln4$. The theta-series equality in arXiv:2412.06715v1 Eqs. (22) and (178) concerns the limiting perturbative quantity of Eqs. (14)–(15). The formal hexagonal theta exponent $\\pi/\\sqrt3$ is not taken here as a proved fidelity exponent.\n\n**A conservative achievable bound with normalizable inputs.** Use quadratures with $[Q,P]=i$. Post-amplify with quantum-limited gain $1/(1-\\gamma)$. The net channel is classical displacement noise with independent coordinate variances $v=\\gamma/(1-\\gamma)$, since the two vacuum contributions each have variance $v/2$ and their added quadratures commute. Set $a=\\sqrt\\pi$. For $j=0,1$ take Zak coordinates\n$$Z_j f(q,p)=\\sum_{l\\in\\mathbb Z} e^{-ip(q+(2l+j)a)} f(q+(2l+j)a).$$\nOn a centered square of side a this is unitary onto two-component functions with measure $dq\\,dp/a$ by Fourier inversion in l. Shifts of q by a exchange the components and shifts of p by a act by diagonal phases. Thus any measurable fundamental cell for $a\\mathbb Z^2$ works. A physical displacement $(u,v')$ translates the two functions by $(u,v')$ up to the same scalar phase, by direct substitution, as long as one uses their extended coordinates.\n\nChoose an area-preserving linear map S sending the square lattice to the triangular lattice of area $\\pi$. Use its metaplectic unitary after encoding and its inverse before Zak decoding, and use the pullback of the triangular Voronoi cell as fundamental cell. Encode a logical vector as that constant vector times a smooth normalized packet supported inside $|S(q,p)|<\\delta$ about zero. For small $\\delta$ the inverse Fourier coefficients and their q derivatives decay faster than any power in l, with no boundary jumps, so both codewords have finite oscillator energy. A fixed linear canonical transform preserves finiteness. Decode by discarding the continuous register. For displacements of length below $R-\\delta$, $R^2=\\pi/(2\\sqrt3)$ the squared inradius, the translated packet stays in the same cell, so the qubit is transmitted exactly even with a reference. The radial Gaussian tail bounds the error by $\\exp(-(R-\\delta)^2/(2v))$. Taking the supremum at fixed loss and then $\\delta\\downarrow0$ gives $c_*\\ge\\pi/(4\\sqrt3)$. This calculation is independent of the perturbative series.",
+ "still_open": null,
+ "results": [
+  {
+   "id": "PCR-4697",
+   "title": "Optimal recovery of finite-energy hexagonal GKP packets across joint loss and energy limits",
+   "grade": "B",
+   "submitted": "2026-12-21",
+   "accepted": "2026-12-22",
+   "advance": "Exact leading error for finite-energy hexagonal GKP codes under pure loss, with energy scaling",
+   "direction": null,
+   "claim": "For the damped hexagonal GKP packet with loss g and damping δ ≤ C0 g, δ/g → c gives -g log(1-F_e^opt) → 2A/(1+c+√(1+c)), A = π/√3; for δ = o(g^2), 1-F_e^opt = (3/2+o(1)) exp(-(1-g)A/g). Hence the optimal single-mode exponent is at least π/√3.",
+   "holds_under": "Small-loss limit for this family of finite-energy encoders with optimized recovery.",
+   "open": "A matching converse over all encoders remains open.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 7,
+    "claims_not_checked": 0,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Qingyun Qian",
+    "Huai-Ming Yu"
+   ],
+   "record": "r/PCR-4697.json"
+  }
+ ]
+}

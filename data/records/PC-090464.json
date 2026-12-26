@@ -1,0 +1,37 @@
+{
+ "id": "PC-90464",
+ "title": "Can qubit quantum codes attain Rains's asymptotic relative distance (3 - sqrt(3))/4?",
+ "statement": "For a positive integer $n$, let $\\mathcal{P}_n := \\{I, X, Y, Z\\}^{\\otimes n}$ be the $n$-qubit Pauli basis on $(\\mathbb{C}^2)^{\\otimes n}$, where the weight $\\operatorname{wt}(E)$ counts the number of tensor factors on which $E \\in \\mathcal{P}_n$ acts nontrivially. Given a nontrivial subspace $Q \\subseteq (\\mathbb{C}^2)^{\\otimes n}$ of dimension $\\dim Q \\ge 2$ with orthogonal projector $P = P^\\dagger = P^2$, the exact **minimum distance** $d(Q)$ is the smallest positive integer $w$ for which there exists $E \\in \\mathcal{P}_n$ with $\\operatorname{wt}(E) = w$ such that $P E P$ is not a scalar multiple of $P$:\n$$d(Q) := \\min\\bigl\\{\\operatorname{wt}(E) : E \\in \\mathcal{P}_n,\\ \\nexists\\, c_E \\in \\mathbb{C} \\text{ with } P E P = c_E P\\bigr\\}.$$\nIn *IEEE Trans. Inf. Theory* **49**(5), 1261–1274 (2003) (`arXiv:math/0104145`, Section 5, Theorem 5.6), Eric M. Rains proved via quantum shadow enumerators that **every** sequence of binary qubit quantum codes $Q_j \\subseteq (\\mathbb{C}^2)^{\\otimes n_j}$ with $n_j \\to \\infty$ obeys the universal asymptotic upper bound\n$$\\limsup_{j \\to \\infty} \\frac{d(Q_j)}{n_j} \\le \\frac{3 - \\sqrt{3}}{4} \\approx 0.3169872981.$$\n\n**Question:** Does there exist a sequence of qubit quantum codes $Q_j \\subseteq (\\mathbb{C}^2)^{\\otimes n_j}$, with $n_j \\to \\infty$, $\\dim Q_j \\ge 2$, and exact minimum distances $d_j = d(Q_j)$, attaining Rains's universal asymptotic upper bound:\n$$\\limsup_{j \\to \\infty} \\frac{d_j}{n_j} = \\frac{3 - \\sqrt{3}}{4}\\text{?}$$\nArbitrary nonadditive (nonstabilizer) and degenerate (impure) codes are permitted, and the asymptotic coding rate $R_j := \\frac{\\log_2(\\dim Q_j)}{n_j}$ is **not** required to stay bounded away from zero (for instance, $\\dim Q_j = 2$ for all $j$ is allowed).\n\n*(Scope note: This asks about exact distance attainability at $\\dim Q_j \\ge 2$ without any rate, locality/LDPC, purity, or stabilizer restriction. It is distinct from `PC-012410`, which studies maximum $k$-uniformity of single pure $n$-qubit states, i.e., one-dimensional codes $\\dim Q_j = 1$, and distinct from quantum LDPC Gilbert–Varshamov rate-$1/2$ and Pauli hashing-bound problems, which impose bounded stabilizer check weights and positive rates.)*",
+ "best_known": "- **Universal asymptotic upper-bound hierarchy (unrestricted binary quantum codes, $\\dim Q_j \\ge 2$):**\n  - *Quantum Singleton bound (`KL97`, `Rai99`):* $K \\le 2^{n - 2(d - 1)}$ yields $\\limsup d_j / n_j \\le \\frac{1}{2} = 0.500000$.\n  - *Rains $q$-ary MacWilliams bound (`Rai03`, Theorem 5.5 / `thm:quantq`):* Using invariant/anti-invariant polynomial combinations $C(x, y), D(x, y)$ of the Shor–Laflamme enumerators $A, B$, Rains proved $\\limsup d_j / n_j \\le \\frac{1}{2}(1 - q^{-2})$ for arbitrary $q$-ary quantum codes; at $q = 2$ this yields $\\frac{3}{8} = 0.375000$ (tighter than the nondegenerate quantum Hamming zero-rate limit $2 \\delta_{\\mathrm{GV}} \\approx 0.378579$).\n  - *Rains shadow bound (`Rai99s`, `Rai03`):* Incorporating the nonnegativity of the quantum shadow enumerator $S(x, y) = A(\\frac{x+3y}{2}, \\frac{y-x}{2}) \\ge 0$ yields $\\limsup d_j / n_j \\le \\frac{1}{3} \\approx 0.333333$ (first noted for general codes via linear-programming/shadow arguments in `Rai99s` / `AL99`), and Rains's refined Mallows–Odlyzko–Sloane method (`Rai03`, Theorem 5.6 / `thm:quant2`) strengthens this to\n    $$\\limsup_{j \\to \\infty} \\frac{d_j}{n_j} \\le \\frac{3 - \\sqrt{3}}{4} \\approx 0.3169872981.$$\n  - *Scope of sharper rate-dependent bounds (`AL99`, `Rai03`):* As Rains explicitly notes immediately after Theorem 5.6 (`math/0104145`), the stronger Aaltonen-type linear-programming upper bound of Ashikhmin and Litsyn (`AL99`, *IEEE Trans. Inf. Theory* **45**, 1206–1215) is established only in a regime of coding rates bounded strictly above zero, and does not rule out equality in $\\limsup d_j / n_j = (3 - \\sqrt{3})/4$ when $R_j \\to 0$. Likewise, Section 6 of `Rai03` analyzes lower-order $o(n)$ improvements (growing faster than $O(\\sqrt{n})$) that do not lower the leading constant $(3 - \\sqrt{3})/4$.\n- **Finite-length rational SDP bounds (Anglès Munné–Nemec–Huber 2025; Anglès Munné–Huber 2026):** In `arXiv:2408.10323v2` and `arXiv:2603.19901v1` (March 2026, Section 4 and Table 1), Anglès Munné and Huber gave exact rational Terwilliger-algebra SDP infeasibility certificates tightening finite-length upper bounds for $6 \\le n \\le 19$. These finite-$n$ exclusions do not establish a strictly smaller universal asymptotic constant below $(3 - \\sqrt{3})/4$.\n- **Best known asymptotic lower bound (Quantum Gilbert–Varshamov, $\\delta_{\\mathrm{GV}} \\approx 0.189290$):** Random stabilizer codes (Calderbank–Rains–Shor–Sloane 1998) achieve positive rate $R > 0$ for every relative distance $0 < \\delta < \\delta_{\\mathrm{GV}}$, where $\\delta_{\\mathrm{GV}} \\approx 0.1892896249$ is the unique root in $(0, 3/4)$ of\n  $$H_2(\\delta_{\\mathrm{GV}}) + \\delta_{\\mathrm{GV}} \\log_2 3 = 1, \\qquad H_2(x) := -x \\log_2 x - (1 - x) \\log_2(1 - x)$$\n  (improving substantially on the CSS Gilbert–Varshamov root $2 H_2(\\delta_{\\mathrm{CSS-GV}}) = 1 \\implies \\delta_{\\mathrm{CSS-GV}} \\approx 0.110028$). In August 2026, Anand, Gorokhovsky, Hritz, and Sun (`AGHS26`, `arXiv:2608.18536v1`, Theorem 1.1) proved that $O(\\log n)$-depth random Clifford circuits with random matchings realize this entire rate-distance tradeoff $R < 1 - H_2(\\delta) - \\delta \\log_2 3$. In November 2026, Yuan and Zhu (`YZ26`, `arXiv:2611.16447v1`) proved a $\\Theta(n)$-multiplicative improvement to finite-length stabilizer GV code sizes, which shifts finite-$n$ relative distance only by $O((\\log n)/n) \\to 0$ and leaves the asymptotic constant $\\delta_{\\mathrm{GV}} \\approx 0.189290$ unchanged. Thus an asymptotic relative-distance gap of width $(3 - \\sqrt{3})/4 - \\delta_{\\mathrm{GV}} \\approx 0.127698$ separates the best known constructions from Rains's bound.",
+ "still_open": null,
+ "results": [
+  {
+   "id": "PCR-4585",
+   "title": "Asymptotic relative distance upper bound g(alpha) < 0.3161 for arbitrary qubit quantum codes",
+   "grade": "A",
+   "submitted": "2026-12-21",
+   "accepted": "2026-12-22",
+   "advance": "Asymptotic distance of qubit codes bounded below 0.3161, improving Rains's 0.31699",
+   "direction": null,
+   "claim": "For every sequence of n-qubit code subspaces of dimension K ≥ 2, including degenerate, nonadditive and K = 2, limsup d/n ≤ g(α) < 0.316099683371, where g(a) = (√(3(1-a)) - √a)^2/4 and α is the root of H(α) = 1.",
+   "holds_under": "Exact qubit codes; asymptotic bound.",
+   "open": "The optimal asymptotic distance stays open.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 7,
+    "claims_not_checked": 0,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Huai-Ming Yu",
+    "Qingyun Qian"
+   ],
+   "record": "r/PCR-4585.json"
+  }
+ ]
+}
