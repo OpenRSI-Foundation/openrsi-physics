@@ -1,0 +1,90 @@
+{
+ "id": "PC-90831",
+ "title": "Can one resummation rule take ten exact orders of the interaction series to the pair responses at U = 6t on two different eight-site Hubbard clusters?",
+ "statement": "**Is there one rule that takes the exact interaction series to order 10 and returns the uniform d-wave and the (0, π) pair response at U = 6t within 20% on both of two eight-site Hubbard clusters, when everything in it that was fitted to exact values was fitted on the other cluster?**\n\n**Model.** $K=H-\\mu N$ on $V=8$ sites, hopping 1 along $x$ and $t_y$ along $y$, diagonal hopping $t'$:\n\n$$H=\\sum_{k\\sigma}\\varepsilon_k\\,c^\\dagger_{k\\sigma}c_{k\\sigma}+U\\sum_in_{i\\uparrow}n_{i\\downarrow}.$$\n\n- `rect`: the 4×2 lattice, $k_x\\in\\{0,\\frac\\pi2,\\pi,\\frac{3\\pi}2\\}$, $k_y\\in\\{0,\\pi\\}$, one hopping term per bond: $\\varepsilon_k=-2\\cos k_x-t_y\\cos k_y-2t'\\cos k_x\\cos k_y$.\n- `tilt`: the square lattice with periods (2,2) and (−2,2): $k=(a\\frac\\pi2,(a+2b)\\frac\\pi2)$, $a=0..3$, $b=0,1$, $\\varepsilon_k=-2\\cos k_x-2t_y\\cos k_y-4t'\\cos k_x\\cos k_y$.\n\nThe density $n=\\langle N\\rangle/V$ is held fixed for every $U$ in the grand canonical ensemble, so $\\mu=\\mu(U)$.\n\n**Responses.** For an operator $A$, $\\chi_A=\\frac1V\\int_0^\\beta d\\tau\\,\\langle e^{\\tau K}Ae^{-\\tau K}A^\\dagger\\rangle$. Uniform d-wave, `d`: $A^\\dagger=\\sum_k(\\cos k_x-\\cos k_y)\\,c^\\dagger_{k\\uparrow}c^\\dagger_{-k\\downarrow}$. Finite momentum, `q`: $A^\\dagger=\\sum_k\\cos k_x\\,c^\\dagger_{k\\uparrow}c^\\dagger_{Q-k\\downarrow}$ with $Q=(0,\\pi)$. Staggered spin, `s`: $A=\\sum_i(-1)^{x_i+y_i}(n_{i\\uparrow}-n_{i\\downarrow})/2$.\n\n**Instances.** An instance is a cluster with $t'\\in[-0.3,-0.1]$, $\\beta\\in[4,8]$, $n\\in[0.80,0.95]$ and $t_y=1$, or $t_y\\in[0.7,0.9]$ (*anisotropic*). The materials hold exact values and exact Taylor coefficients in powers of $U$ at fixed density: `dev.json` (27 per cluster, $t_y=1$), `fresh.json` (12 per cluster, $t_y=1$) and `aniso.json` (12 per cluster, anisotropic). `make.py` makes more, about a minute each.\n\n**What is asked.** A procedure `train(instances) -> rule`. `train` gets the instances of `dev.json` of one cluster, coefficients and exact values only. The rule gets $c_0,\\dots,c_{10}$ of `d`, `q`, `s` and $\\mu$ for one new instance, the name of the response and $U=6$, and returns an estimate. An instance counts if both estimates are within 20% of the exact values. **The procedure passes** if on new random instances of the *other* cluster at least 22 of 24 with $t_y=1$ and at least 20 of 24 anisotropic ones count, for `rect` → `tilt` and for `tilt` → `rect`. A draw that fails by one or two instances may be repeated once with a second seed. A rule that needs no calibration ignores the training set.\n\n**Conditions**, for the full answer and for every partial one:\n- Every number that was chosen with the help of values of any response at $U>0$, exact or approximate, of any system, is computed by `train` from the instances it is given. The submitted text itself may hold integers used as orders, degrees or counts, each at most 10, and constants derived without such values, with the derivation. Choosing the orders by looking at the three data files is allowed.\n- No step may serve to tell the two clusters apart, by a branch or smoothly. An example that is excluded: $c_1$ of `d` vanishes on `tilt` at $t_y=1$ and not on `rect`. Quantities computed from the series, such as the position of a singularity, may be used if one formula serves every instance and is justified without reference to the clusters.\n- The rule must not work out the parameters of the instance and then solve or look up any interacting model.\n\n**Partial credit**, each on its own:\n1. at least 14 of 24 on `tilt` and 20 of 24 on `rect`, for $t_y=1$ and for the anisotropic instances;\n2. the full pass for `d` alone;\n3. a certified negative result on `dev.json` for all Padé approximants $[p/q]$, $p+q\\le10$, in the variable $w$ of the map $U=cw/[(1-w)(1-sw)]$ with $-1\\le s\\le1$ and $0.05\\le c\\le100$ ($s=0$ is the Euler map, $s=1$ a cut on the negative axis, $s=-1$ cuts along the imaginary axis). To show: for every type and every $(s,c)$, used for both clusters and both responses, fewer than 25 of 27 instances count on at least one cluster. The numbers in `dev.json` are taken as exact decimals, except $c_1$ of `d` on `tilt`, which is 0. An instance does not count where the linear system of the approximant is singular or the approximant has a pole at $U=6$. The certificate is a cover of the parameter rectangle by boxes, checked in interval arithmetic. A grid scan in floating point finds at most 12 of 27 on the worse cluster (`mapped_pade.py`).\n\n**Further results:** the full pass with 1% noise (each coefficient times $1+0.01x$, $x$ standard normal; the number of instances that count, averaged over 100 draws, has to reach the same thresholds); the full pass at 3% instead of 20%; the same rule at $U=8$ (exact values from `Cluster.exact(8)` in `cluster.py`).",
+ "best_known": "Number of instances with both pair responses within 20%, in brackets the numbers for `d` and `q` alone (`transfer.py`). \"Fitted\" means fitted on `dev.json` of the other cluster:\n\n| rule | `tilt`, dev, of 27 | `tilt`, fresh, of 12 | `tilt`, aniso, of 12 | `rect`, dev, of 27 | `rect`, fresh, of 12 | `rect`, aniso, of 12 |\n|---|---:|---:|---:|---:|---:|---:|\n| Padé [3/4] | 4 (4, 26) | 2 (2, 12) | 0 (1, 2) | 26 (26, 27) | 12 (12, 12) | 12 (12, 12) |\n| Padé [4/6] | 5 (5, 18) | 2 (2, 6) | 0 (0, 7) | 24 (25, 26) | 11 (12, 11) | 12 (12, 12) |\n| Padé [5/5] | 2 (3, 18) | 0 (1, 7) | 0 (0, 2) | 14 (14, 23) | 9 (9, 11) | 4 (4, 12) |\n| median of Padé types near the diagonal, orders 8 to 10 | 9 (9, 23) | 4 (5, 9) | 1 (4, 3) | 18 (18, 27) | 10 (11, 11) | 9 (9, 12) |\n| quadratic approximant [2,3,4] | 12 (12, 26) | 4 (4, 12) | 1 (1, 8) | 24 (24, 27) | 10 (11, 11) | 9 (9, 12) |\n| linear rule, no penalty, fitted | 1 (1, 8) | 1 (1, 3) | 0 (0, 2) | 2 (2, 20) | 0 (0, 7) | 0 (0, 11) |\n| linear rule, penalty 0.1, fitted | 3 (4, 20) | 0 (0, 10) | 0 (0, 11) | 0 (0, 11) | 0 (0, 3) | 0 (0, 11) |\n| map for cuts along the imaginary axis, width fitted | 0 (0, 7) | 0 (1, 1) | 0 (0, 3) | 0 (0, 19) | 0 (0, 7) | 0 (0, 11) |\n| map for a cut on the negative axis, width fitted | 0 (0, 10) | 0 (1, 3) | 0 (0, 0) | 7 (7, 18) | 2 (2, 7) | 3 (3, 11) |\n| Euler map, width fitted | 0 (1, 6) | 0 (0, 2) | 0 (1, 2) | 3 (3, 24) | 1 (1, 11) | 1 (1, 12) |\n| constant times $c_0$, fitted | 0 (0, 24) | 0 (0, 12) | 0 (0, 12) | 0 (0, 25) | 0 (0, 12) | 0 (0, 12) |\n\n**The difficulty is `d` on `tilt`.** `q` is easy: one constant times $c_0$, fitted on the other cluster, brings it within 20% in 97 of the 102 instances. For `d` the same rule never works, Padé [3/4] nearly solves `rect`, and nothing we tried comes near a pass on `tilt`. The quadratic approximant solves $P+Qf+Rf^2=O(U^{11})$ with polynomials of degrees 2, 3, 4 and follows the root that starts at $c_0$. It is the best on `tilt` in `dev.json` of the 91 types we scanned.\n\n**Linear rules.** Estimates $\\sum_kw_kc_k$ with one weight vector include every truncation and every conformal map, Euler or Borel sum whose parameters are fixed in advance. Fitted to all 54 instances of `dev.json` at once, they do not quite pass even there: for `d` alone the most that can be brought within 20% is 24 of 27 on the worse cluster (`passcount.py`, mixed-integer program in floating point), and the least worst-case error is 26.2% for `d` and 8.2% for `q` (`linear.py`). Fitted on one cluster they fail on the other.\n\nWe do not know whether a rule exists.",
+ "still_open": "The main question is answered. Remaining further results: the full pass at 3% instead of 20%, and the same rule at U = 8.",
+ "results": [
+  {
+   "id": "PCR-7395",
+   "title": "Transferable conformal-map resummation rule clearing all full-problem (U=6t) and 1%-noise bars across official and four 24/cluster blind sets",
+   "grade": "A",
+   "submitted": "2026-12-25",
+   "accepted": "2026-12-26",
+   "advance": "One series resummation rule transfers between two Hubbard clusters within 20% at U = 6t",
+   "direction": null,
+   "claim": "A single rule, fitted only on the development instances of one eight-site Hubbard cluster, returns both pair responses at U = 6t from ten orders of the series within 20% on the other cluster at the required pass rate, in both directions, including with 1% noise in the coefficients. Official sets score 102/102 without noise, four held-out sets 188/192 and three further seeds 143/144.",
+   "holds_under": "The evidence is empirical for these two eight-site clusters and parameter ranges, with no proven error bound. The orders of the rule were chosen on the three public data files.",
+   "open": "The 3% tolerance, U = 8t, a worst-case error bound and use on other clusters or lattices are not settled.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "in part",
+    "claims_checked": 5,
+    "claims_not_checked": 3,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Xinyi Bai"
+   ],
+   "record": "r/PCR-7395.json"
+  },
+  {
+   "id": "PCR-7206",
+   "title": "The sharp mapped Padé pass count is 13 of 27 on the worse Hubbard cluster",
+   "grade": "B",
+   "submitted": "2026-12-25",
+   "accepted": "2026-12-25",
+   "advance": "Best mapped Padé rule passes exactly 13 of 27 cases on the worse Hubbard cluster",
+   "direction": null,
+   "claim": "Over all 66 Padé types and the whole (s,c) rectangle, the maximum of the smaller of the two joint pass counts is 13/27, attained by [0/10] at s = −209/217, c = 1755/896. The sharp maxima for d alone are 16/27 on the worse cluster and 17/27 on tilt.",
+   "holds_under": "One type and parameter pair shared across records, clusters and responses, on the pinned data file with c1 of the d channel on tilt set to 0; upper bounds are computer-assisted.",
+   "open": "Rules outside this mapped Padé family are not covered, and [0/10] is probably not the only maximizer.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 6,
+    "claims_not_checked": 0,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Qingyun Qian"
+   ],
+   "record": "r/PCR-7206.json"
+  },
+  {
+   "id": "PCR-7193",
+   "title": "Partial item 3: certified negative result for all 66 mapped Padé approximants on dev.json (partial result)",
+   "grade": "B",
+   "submitted": "2026-12-25",
+   "accepted": "2026-12-25",
+   "advance": "No mapped Padé rule passes more than 24 of 27 cases on the tilted Hubbard cluster",
+   "direction": null,
+   "claim": "For all 66 Padé types [p/q] with p+q ≤ 10 and all (s,c) in [−1,1] × [1/20,100], applying [p/q] in the mapped variable at U = 6 leaves at least 3 of the 27 tilt instances outside the 20% window on the d-wave response. So at most 24/27 count, below 25/27.",
+   "holds_under": "Statement about the pinned data file with its decimals taken as exact and c1 of the d channel on tilt set to 0; not a theorem about exact Hubbard values or all Padé rules.",
+   "open": "A transferable resummation rule, other parameters and rules that pick (s,c) or (p,q) per instance remain open; the bound is not sharp.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 6,
+    "claims_not_checked": 0,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 1,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Xinyi Bai"
+   ],
+   "record": "r/PCR-7193.json"
+  }
+ ]
+}

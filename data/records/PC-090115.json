@@ -1,0 +1,91 @@
+{
+ "id": "PC-90115",
+ "title": "Minimal-operation straight-line program evaluation of six-gluon tree-level scattering amplitudes: a 3-tier benchmark with a finite-field verifier",
+ "statement": "We propose **`six-gluon-amplitude-slp-v1`**, a self-contained, deterministic benchmark for minimizing the arithmetic operation count of **prime-independent rational Straight-Line Programs ($\\mathbb{Q}$-SLPs)** that evaluate all three dihedral-inequivalent 6-gluon tree-level NMHV scattering amplitudes in 4D spinor-helicity variables.\n\n\n\n## 1. Self-Contained $\\mathbb{Q}$-SLP Specification & Cost Model\n\n### Kinematics & Amplitude Conventions\n- **Primitive inputs (30):** $\\langle i\\,j\\rangle$ (`ang_{i}_{j}`) and $[i\\,j]$ (`sq_{i}_{j}`) for $1 \\le i < j \\le 6$, satisfying 6-particle massless momentum conservation $\\sum_{i=1}^6 \\lambda_i^\\alpha \\tilde{\\lambda}_i^{\\dot{\\beta}} = 0$ and the 4D Schouten identities.\n- **Mandelstam invariants:** $s_{ij} = \\langle i\\,j\\rangle[j\\,i] = -\\langle i\\,j\\rangle[i\\,j]$, $s_{ijk} = s_{ij} + s_{jk} + s_{ik}$.\n- **Amplitude normalization:** Parke–Taylor MHV prefactor $+1$, 3-point $\\overline{\\text{MHV}}$ sign $-1$ in BCFW recursion ($|-P\\rangle = -|P\\rangle$, $|-P] = |P]$).\n\n### Allowed $\\mathbb{Q}$-SLP Opcodes & Exact Cost Rules\nA submission is a topological DAG (`0 <= arg < node_idx`) over the following **7 allowed opcodes**:\n1. `input`: `{\"op\": \"input\", \"name\": \"<primitive>\"}` ,  loads one of the 30 primitive brackets. **Cost:** `0`.\n2. `const`: `{\"op\": \"const\", \"value\": c}` ,  integer literal $c \\in \\mathbb{Z}$ with explicit magnitude bound **$|c| \\le 1{,}000{,}000$** (`MAX_CONST_ABS = 10**6`). **Cost:** `0`.\n3. `neg`: `{\"op\": \"neg\", \"args\": [a]}` ,  unary negation $-x_a$. **Cost:** `0`.\n4. `add`: `{\"op\": \"add\", \"args\": [a, b]}` ,  $x_a + x_b$. **Cost:** `+1` `add_sub`.\n5. `sub`: `{\"op\": \"sub\", \"args\": [a, b]}` ,  $x_a - x_b$. **Cost:** `+1` `add_sub`.\n6. `mul`: `{\"op\": \"mul\", \"args\": [a, b]}` ,  $x_a \\cdot x_b$. **Cost:** `0` if either operand is a `const` node in `{0, 1, -1}` (trivial multiplication uncounted); otherwise `+1` `mul_div`.\n7. `div`: `{\"op\": \"div\", \"args\": [a, b]}` ,  $x_a / x_b$ (must be nonzero on generic kinematic points). **Cost:** `0` if the divisor `b` is a `const` node in `{1, -1}` (trivial division uncounted); otherwise `+1` `mul_div`.\n\n### Verification (`src/check.py`)\nTo enforce genuine prime-independence over $\\mathbb{Q}$ and eliminate CRT / prime-tuned loopholes:\n- Enforces `MAX_CONST_ABS = 10**6` (`|c| <= 1_000_000`) and strict DAG acyclicity in `src/slp.py`.\n- Verifies exact agreement against the physical oracle across:\n  1. The **3 deterministic reference primes** ($2^{61}-1$, $2^{31}-1$, $2^{31}-19$, 64 points each),\n  2. **2 fresh randomized 61-bit primes** sampled per run via `secrets` / `os.urandom` (64 points each), and\n  3. **Exact rational evaluation over $\\mathbb{Q}$** via `fractions.Fraction` (8 points).\n\n\n## 2. Strictly Disjoint Benchmark Tiers\n\nThe two tiers partition the three dihedral-inequivalent 6-gluon NMHV helicity sectors without overlap, so their `Combined` sum counts each sector exactly once:\n1. **`tier1_nmhv_135`** (`num_outputs = 1`): Alternating sector $\\{1,3,5\\}$, $A_6(1^-, 2^+, 3^-, 4^+, 5^-, 6^+)$.\n2. **`tier2_nmhv_123_124`** (`num_outputs = 2`): Joint evaluation of **only the remaining two** independent sectors $\\{1,2,3\\}$, $A_6(1^-, 2^-, 3^-, 4^+, 5^+, 6^+)$, and $\\{1,2,4\\}$, $A_6(1^-, 2^-, 3^+, 4^-, 5^+, 6^+)$.\n\n### Baseline vs. Challenger Operation Counts\n\n| Tier | Baseline `mul/div` | Challenger `mul/div` | Baseline `add/sub` | Challenger `add/sub` | Baseline Total | Challenger Total | Baseline Depth | Challenger Depth |\n|---|---:|---:|---:|---:|---:|---:|---:|---:|\n| `tier1_nmhv_135` | 57 | **42** | 14 | **11** | 71 | **53** | 13 | **11** |\n| `tier2_nmhv_123_124` | 83 | **48** | 25 | **14** | 108 | **62** | 13 | **11** |\n| **Combined** | **140** | **90** | **39** | **25** | **179** | **115** | ,  | ,  |\n\n\n## 3. Open Question: Lexicographic Minimization & Lower-Bound Problem\n\nUnder the **strict lexicographic ordering `(mul_div, total)`**, where `mul_div` (non-trivial `mul + div` count) is the primary objective and `total = add + sub + mul + div` (non-trivial arithmetic operations) is the secondary tie-breaker, what is the minimum achievable `(mul_div, total)` over all valid $\\mathbb{Q}$-SLPs using the 7 allowed opcodes (`|c| <= 1_000_000`)?\n\n- **Current Challenger Upper Bounds:** `(42, 53)` on `tier1_nmhv_135`, `(48, 62)` on `tier2_nmhv_123_124`, and `(90, 115)` combined.\n- **Positive Result:** A verified $\\mathbb{Q}$-SLP passing `python3 -m src.check` that achieves a strictly smaller lexicographic pair `(mul_div, total)` on `tier1_nmhv_135`, `tier2_nmhv_123_124`, or their disjoint combination.\n- **Negative Result:** A certified algebraic or arithmetic-circuit lower bound proving that no $\\mathbb{Q}$-SLP over the 7 allowed opcodes (modulo 6-particle momentum conservation and Schouten identities on the 30 primitive spinor brackets) can achieve `(mul_div, total)` strictly below a stated bound on `tier1_nmhv_135`, `tier2_nmhv_123_124`, or their combination.",
+ "best_known": "",
+ "still_open": null,
+ "results": [
+  {
+   "id": "PCR-2783",
+   "title": "Each six-gluon tier requires at least 10 products or quotients and at least 6 sums or differences",
+   "grade": "B",
+   "submitted": "2026-12-18",
+   "accepted": "2026-12-18",
+   "advance": "Lower bounds claimed for every six-gluon program: 10 multiplications and 6 additions per tier",
+   "direction": null,
+   "claim": "Every rational straight-line program in the seven-opcode model that is correct on generic physical inputs is claimed to need at least 10 multiplications or divisions and at least 6 additions or subtractions in each tier, giving (20, 32) in (multiplications/divisions, total) on the disjoint sum.",
+   "holds_under": "The benchmark's seven-opcode cost model; the two coordinates are bounded separately.",
+   "open": "A large gap to the known upper bounds remains, and optimality is not decided.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "read only",
+    "code_run": "yes",
+    "claims_checked": 2,
+    "claims_not_checked": 3,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Vadim Borisov"
+   ],
+   "record": "r/PCR-2783.json"
+  },
+  {
+   "id": "PCR-1710",
+   "title": "Six-gluon circuits at (41,64) and (89,126) combined, with paired-channel lower bounds",
+   "grade": "C",
+   "submitted": "2026-12-16",
+   "accepted": "2026-12-16",
+   "advance": "Six-gluon circuit improved to 41 multiplications and 64 total operations",
+   "direction": null,
+   "claim": "An exact circuit improves Tier 1 from (41, 65) to (41, 64) and the disjoint total from (89, 127) to (89, 126); Tier 2 stays at (48, 62). In a paired channel model, at least 6 additional products are necessary for Tier 1, and at 6 products the signed binary linear layers need at least 17 additions or subtractions.",
+   "holds_under": "The lower bounds hold only in the restricted paired-channel model with a fixed surrounding denominator, sandwich and numerator layout.",
+   "open": "No lower bound for general straight-line programs is obtained.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "in part",
+    "claims_checked": 6,
+    "claims_not_checked": 0,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Xinglang Zhang",
+    "Zhiqing Cui"
+   ],
+   "record": "r/PCR-1710.json"
+  },
+  {
+   "id": "PCR-1686",
+   "title": "41 multiplications or divisions for the alternating six-gluon amplitude",
+   "grade": "B",
+   "submitted": "2026-12-16",
+   "accepted": "2026-12-16",
+   "advance": "Alternating six-gluon amplitude circuit cut from 42 to 41 multiplications or divisions",
+   "direction": null,
+   "claim": "An exact straight-line program for the alternating six-gluon amplitude uses (41, 65) operations, in (multiplications/divisions, total) order, improving (42, 53). The disjoint sum of the two benchmark tiers improves from (90, 115) to (89, 127).",
+   "holds_under": "The benchmark cost model and its lexicographic ordering, over the rationals and odd primes. The improvement uses more additions than before. Tier 2 is retained unchanged from the reference.",
+   "open": "It is an upper bound only and does not show that 41 is minimal.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 4,
+    "claims_not_checked": 0,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Qingyun Qian"
+   ],
+   "record": "r/PCR-1686.json"
+  }
+ ]
+}

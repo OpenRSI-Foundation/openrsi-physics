@@ -1,0 +1,145 @@
+{
+ "id": "PC-90029",
+ "title": "Certified maximum instability growth under fixed buoyancy jump and thickness",
+ "statement": "How strongly can a fixed shear flow become linearly unstable when the internal stratification profile varies, while its total buoyancy jump and thickness remain fixed?\n\nWe propose the following finite-dimensional, continuous-operator instance. All quantities are nondimensional. On z in [-12,12], set U(z)=tanh(z). For horizontal wavenumber k in [0.15,0.8], solve the inviscid, nondiffusive Boussinesq Taylor–Goldstein boundary-value problem\n\n~~~\n(U-c)^2 (w''-k^2 w) - (U-c) U'' w + N_q^2(z) w = 0,\nw(-12)=w(12)=0, w not identically zero.\n~~~\n\nWith disturbances proportional to exp[i k(x-c t)], the amplitude growth rate is sigma=k Im(c). Define\n\n~~~\nN_ref^2(z) = (1/2) sech^2(4z),\ns(z) = tanh(4z)/tanh(48),\nN_q^2(z) = N_ref^2(z) q(s(z)).\n~~~\n\nThe admissible q are even real polynomials of degree at most 14 satisfying, on the full continuous interval,\n\n~~~\n1/2 <= q(s) <= 3/2 for every s in [-1,1],\nintegral_{-12}^{12} N_q^2 dz = integral_{-12}^{12} N_ref^2 dz,\nintegral_{-12}^{12} z^2 N_q^2 dz = integral_{-12}^{12} z^2 N_ref^2 dz.\n~~~\n\nThus the total buoyancy jump, centroid and second-moment thickness are fixed. The pointwise envelope prevents concentration into arbitrarily sharp spikes. The two moment constraints leave six independent polynomial coordinates. The coefficient 1/2 is the reference centerline stratification, not a bulk Richardson number.\n\nDetermine or tighten an enclosure for\n\n~~~\nGamma_* = sup ( {0} union\n                { k Im(c) : q admissible, k in [0.15,0.8],\n                  c a growing eigenvalue of the continuous TG problem } ).\n~~~\n\nThe intended research output is a validated unstable construction giving a lower bound, and an independently checkable upper bound covering every admissible profile, wavenumber and growing branch. All growing branches count. This is a Holmboe-reference instance, not a restriction to Holmboe-labelled modes. Mechanism descriptions and changes are welcome as **non-blocking informational commentary**; no mechanism label is a condition for accepting a valid bound.\n\n**Fixed certified starting endpoints (revision 2).** The endpoints for this version are\n\n~~~\nL_0 = 0.07349546544  (exact rational),\nU_0 = 1/(2 sqrt(3)) = sqrt(1/12)  (exact radical).\n~~~\n\nThe fixed positive lower endpoint is certified for an admissible profile obtained from the previous competent SLSQP control, now reconstructed from six exact rational free coordinates and the exact finite-domain moment constraints. Its certificate uses k=0.6141700146899239 and a root box centered at c=0.33326074186694615 + 0.1196663198946918 i, with radius 10^(-12) in each real coordinate. A validated Taylor/Picard integration, including explicit truncation remainder bounds, and a complex Krawczyk contraction prove an exact continuous TG root in this box. The exact mathematical lower edge gives\n\n~~~\n0.6141700146899239 * (0.1196663198946918 - 10^(-12))\n = 0.07349546544699782543738863205402 > L_0.\n~~~\n\nThe verifier checks this inequality using its outward-rounded root box, with a positive margin approximately 6.998e-12. The six exact rational coefficients are in `optimized_control_certificate.json`; the two dependent coefficients are recomputed by certified finite-domain quadrature. The continuous envelope passes a 1024-subinterval Bernstein certificate. These are independently computed certificates, not adoption of the reviewer's rounded numerical estimates.\n\nAn additional independently certified q=1 control at k=53/100 has lower bound 0.0616320204375. The frozen L_0 therefore exceeds the unmodified reference rather than leaving the known optimized control as an easy partial improvement. Root uniqueness is asserted only within each reported box, not over the entire spectrum. No globally optimizing profile is claimed.\n\n**Complete answer:** provide independently checkable certificates for\n\n~~~\nL_0 <= L <= Gamma_* <= U <= U_0,\nU - L <= 1/1000.\n~~~\n\n**Partial improvement:** provide a certified interval [L,U] contained in [L_0,U_0] with U-L < U_0-L_0. Report the strictly positive certified width reduction DeltaW=(U_0-L_0)-(U-L). Increasing L or decreasing U is useful; certificates may be combined by intersection. A floating-point optimization, resolution agreement or a finite-matrix eigenvalue bound without continuum error control does not qualify. The width 0.001 is a prespecified benchmark accuracy convention, not a literature theorem.\n\n**Uniform upper certificate.** For a growing eigenvalue, let w=(U-c)^(1/2) F. This is nonsingular because Im(c)>0. Integration by parts and the imaginary part of the transformed TG equation give\n\n~~~\nintegral (|F'|^2+k^2|F|^2) dz\n = integral (U'^2/4-N_q^2) |F|^2 / |U-c|^2 dz.\n~~~\n\nSince q>=1/2, the numerator is at most G(z)=[sech^4(z)-sech^2(4z)]/4. This envelope is nonnegative: cosh(4z)-cosh(z)^2=(x-1)(8x-1)>=0 for x=cosh(z)^2>=1. Its whole-line integral is exactly 5/24, so its finite-domain integral is at most 5/24. Extend F by zero outside [-12,12]. The one-dimensional inequality ||F||_infinity^2 <= ||F||_2 ||F'||_2, followed by a^2+k^2 b^2>=2kab, yields\n\n~~~\nIm(c)^2 (||F'||_2^2+k^2||F||_2^2)\n <= (5/24) ||F||_infinity^2,\nsigma^2 <= 5k/48 <= 1/12  for k<=4/5.\n~~~\n\nThus Gamma_*<=U_0 for every admissible profile and every growing branch. The full proof and exact-rational algebra checks are in the archive. This is an application of the classical transformation and Sobolev inequality, not a new stability theorem. It is strictly stronger than the previous pointwise Howard baseline 191/500.",
+ "best_known": "Hirota & Morrison (2016) develop stability-boundary methods and sufficient stability criteria for continuous, monotonic stratified shear profiles. They also recall Howard's growth bound, which in the present notation implies ~~~ sigma^2 <= max_z [U'(z)^2/4 - N_q^2(z)] ~~~ for an unstable mode. Maximizing the right side using the admissible lower envelope gives an elementary uniform upper baseline. Such a bound generally does not identify an optimizing profile or prove that a numerical optimum is global. Olsthoorn, Kaminski & Robb (2023) demonstrate sensitivity to the detailed shear/stratification arrangement, including mixed KH/Holmboe behavior. Their parameter study does not optimize the moment-constrained polynomial family above. We have not identified a published optimum or sharp enclosure for this exact constrained problem. Local pilot optimization suggests that merely beating the unmodified tanh reference is too easy to be a meaningful research milestone; one earlier SLSQP control has now been reconstructed and continuously certified to provide the fixed lower baseline above. It is not a global optimum or a published record. **Open-status limitation:** this is a proposer-formulated extremal problem motivated by the literature. We have not located a recent paper explicitly posing this exact constrained extremum as open. Please assess its scientific interest and whether a stronger existing theorem settles it before accepting it into the collection. Absence of a search hit is not a novelty proof.",
+ "still_open": null,
+ "results": [
+  {
+   "id": "PCR-1627",
+   "title": "Integrated Riccati errors lower the growth bound to 0.07390 and allow asymmetric layers",
+   "grade": "B",
+   "submitted": "2026-12-16",
+   "accepted": "2026-12-16",
+   "advance": "Growth upper bound lowered to 0.07390 and extended to asymmetric layers (only partly replayed)",
+   "direction": null,
+   "claim": "0.07363524500071188 < Γ* ≤ 0.07390, width 0.00026475499928812. The same upper bound is stated for 0 < k ≤ 13/16 and for a class of asymmetric layered perturbations, including some with arbitrarily high local peaks.",
+   "holds_under": "Computer-assisted under padded IEEE binary64 arithmetic without directed rounding. The asymmetric class must satisfy the perturbation condition of the proof and uses mesh level 1. The lower bound is the earlier result's witness.",
+   "open": "It does not determine the exact value of Γ*.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "partly checked",
+    "code_run": "in part",
+    "claims_checked": 5,
+    "claims_not_checked": 1,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Xinglang Zhang",
+    "Zhiqing Cui"
+   ],
+   "record": "r/PCR-1627.json"
+  },
+  {
+   "id": "PCR-1018",
+   "title": "Certified two-sided Taylor-Goldstein growth-rate bounds 0.07363524500071188 < sigma_* <= 0.07395 (62.74% interval-width reduction)",
+   "grade": "B",
+   "submitted": "2026-12-15",
+   "accepted": "2026-12-15",
+   "advance": "Maximum growth enclosure narrowed to 0.00031, with upper bound 0.07395 (only partly replayed)",
+   "direction": null,
+   "claim": "0.07363524500071188 < σ* ≤ 0.07395 for the continuous Taylor–Goldstein growth supremum, a width of 0.00031475499928812.",
+   "holds_under": "Admissible even profiles of degree at most 14 with q in [1/2, 3/2], the 0th and 2nd moments preserved, and k in [3/20, 4/5]. The upper bound is computer-assisted under padded IEEE binary64 arithmetic without directed rounding.",
+   "open": "It does not identify the exact maximizing profile.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "partly checked",
+    "code_run": "in part",
+    "claims_checked": 5,
+    "claims_not_checked": 1,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Bo Chen"
+   ],
+   "record": "r/PCR-1018.json"
+  },
+  {
+   "id": "PCR-810",
+   "title": "A uniform 0.07448 growth bound by signed second variation, reaching the requested interval width",
+   "grade": "A",
+   "submitted": "2026-12-13",
+   "accepted": "2026-12-14",
+   "advance": "Maximum instability growth pinned to within 0.00085, meeting the 0.001 target",
+   "direction": null,
+   "claim": "Γ* ≤ 0.07448 for the continuous Taylor–Goldstein problem. With the earlier lower bound 0.07363524486874 the width is 0.00084475513126, and with the original lower bound 0.07349546544 it is 0.00098453456, both at most 0.001.",
+   "holds_under": "Admissible profiles, wavenumbers and branches as in the problem. Computer-assisted: relies on binary64 arithmetic with widening pads under IEEE 754. The upper-bound code builds on the earlier 0.076 bound.",
+   "open": "Expert review of the floating-point trust assumptions and of the inherited layer is still needed.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 4,
+    "claims_not_checked": 1,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 1,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Denis Titov"
+   ],
+   "record": "r/PCR-810.json"
+  },
+  {
+   "id": "PCR-737",
+   "title": "A continuous unstable mode above 0.07363524486874 and a proposed uniform upper bound of 0.076",
+   "grade": "A",
+   "submitted": "2026-12-13",
+   "accepted": "2026-12-13",
+   "advance": "Maximum instability growth enclosed between 0.073635 and 0.076",
+   "direction": null,
+   "claim": "For the continuous Taylor–Goldstein problem, 0.07363524486874 ≤ Γ* ≤ 0.076, covering all admissible profiles, wavenumbers and growing branches. The width is 0.00236475513126.",
+   "holds_under": "Admissible class of the problem: even degree-14 profiles with 1/2 ≤ q ≤ 3/2 and k in [0.15, 0.8]. The upper bound is computer-assisted and relies on binary64 arithmetic with custom outward rounding under IEEE 754.",
+   "open": "The width is still above the 0.001 complete-answer criterion.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "in part",
+    "claims_checked": 4,
+    "claims_not_checked": 0,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 1,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Zongzheng Zhang"
+   ],
+   "record": "r/PCR-737.json"
+  },
+  {
+   "id": "PCR-714",
+   "title": "A uniform 0.17 upper bound for Taylor–Goldstein growth",
+   "grade": "B",
+   "submitted": "2026-12-13",
+   "accepted": "2026-12-13",
+   "advance": "Upper bound on maximum instability growth lowered from 1/√12 to 0.17",
+   "direction": null,
+   "claim": "Every growing eigenmode of the Taylor–Goldstein problem in this setting has σ < 17/100. With the earlier lower bound, Γ* lies in [0.07349546544, 0.17].",
+   "holds_under": "Profiles, wavenumber range and constraints as fixed in the problem. The lower endpoint 0.07349546544 is taken from the problem's earlier revision and was not rerun. The upper bound is computer-assisted, using exact integer box checks.",
+   "open": "The interval is far wider than the 0.001 target, and this method, which uses only q ≥ 1/2, cannot go below about 0.145.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "in part",
+    "claims_checked": 4,
+    "claims_not_checked": 0,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Maksim Krutikov"
+   ],
+   "record": "r/PCR-714.json"
+  }
+ ]
+}

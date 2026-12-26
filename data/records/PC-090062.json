@@ -1,0 +1,64 @@
+{
+ "id": "PC-90062",
+ "title": "Does the soft edge of the entanglement spectrum equilibrate at linear circuit depth?",
+ "statement": "Take an open chain of $2n$ qubits in the product state $|0\\rangle^{\\otimes 2n}$. One cycle applies independent Haar-distributed $U(4)$ gates on $(1,2),(3,4),\\ldots,(2n-1,2n)$ and then on $(2,3),(4,5),\\ldots,(2n-2,2n-1)$. Gates are independent across bonds and cycles. Let $\\rho_A(t)$ be the reduced density matrix on the first $n$ qubits after $t$ complete cycles and let $D=2^n$ be the Hilbert-space dimension of that half. Its largest eigenvalue, $\\lambda_{\\max}(\\rho_A(t))$, is the largest Schmidt weight across the cut.\n\nAt Haar equilibrium that weight is near $4/D$, with fluctuations of order $D^{-5/3}$. To resolve those fluctuations, define\n\n```math\nX_{n,t}=\\frac{D^{2/3}}{2^{4/3}}\\left(D\\lambda_{\\max}(\\rho_A(t))-4\\right).\n```\n\nLet $X_{n,H}$ be the same random variable for a Haar-random pure state on $\\mathbb C^D\\otimes\\mathbb C^D$. Its finite-size law is the reference, and its limit as $n\\to\\infty$ is the type-2 Tracy–Widom distribution [1]. For random variables $X,Y$ on the real line, write $d_K(X,Y)=\\sup_{x\\in\\mathbb R}|\\Pr(X\\le x)-\\Pr(Y\\le x)|$. At fixed tolerance $0<\\varepsilon<1$, define\n\n```math\nt_{\\mathrm{edge}}(n,\\varepsilon)=\n\\inf\\left\\{t_0\\in\\mathbb Z_{\\geq 0}:\\ \n\\sup_{t\\in\\mathbb Z_{\\geq 0},\\ t\\geq t_0}d_K(X_{n,t},X_{n,H})\\leq\\varepsilon\n\\right\\},\n```\n\nwith $\\inf\\varnothing=+\\infty$.\n\n**Open problem.** Is $t_{\\mathrm{edge}}(n,\\varepsilon)=\\Theta(n)$ for every fixed $0<\\varepsilon<1$? Equivalently, given the lower bound below, does the circuit law converge to the type-2 Tracy–Widom law along every sequence of integer depths with $t/n\\to\\infty$? The multiplicative constant may depend on $\\varepsilon$. A single constant $C$ for which the distance tends to zero uniformly for $t\\ge Cn$ is a stronger claim, not required here.",
+ "best_known": "Nechita [1] gives the equilibrium law, and Baer and Haah [2] prove a spectral gap uniform in both chain length and representation for the open-chain, two-layer Haar $SU(4)$ walk. The difference between $SU(4)$ and $U(4)$ is an overall phase per gate and does not affect the density matrix. These results give the reference distribution and uniform contraction of moment operators; they do not control the edge distribution at linear depth. A starting lower bound follows directly from locality. Each cycle has exactly one gate across the cut, which can multiply the Schmidt rank by at most four. Hence $D\\lambda_{\\max}(\\rho_A(t))\\geq 2^{n-2t}$, while the Haar value of $D\\lambda_{\\max}$ tends to $4$ in probability. For any fixed $c<1/2$ the Kolmogorov distance tends to one at $t=\\lfloor cn\\rfloor$, so $\\liminf_{n\\to\\infty}t_{\\mathrm{edge}}(n,\\varepsilon)/n\\ge 1/2$. The open direction is whether linear depth also suffices.",
+ "still_open": null,
+ "results": [
+  {
+   "id": "PCR-1488",
+   "title": "Verifier: Finite-depth soft-edge Kolmogorov separation by exact prefix twirls and spectral polynomials",
+   "grade": "C",
+   "submitted": "2026-12-16",
+   "accepted": "2026-12-16",
+   "advance": "Exact finite-size test certifies, for example, that soft-edge mixing needs 18 cycles at n = 32",
+   "direction": null,
+   "claim": "A rational certificate method shows t_edge(n, ε) > t at finite depth by comparing circuit and Haar tails of the largest Schmidt weight. It gives t_edge(5, 193/2000) ≥ 5 and t_edge(32, 1/2000) ≥ 18.",
+   "holds_under": "Half-chain size up to 128 qubits, up to 512 complete cycles and polynomial degree up to 48. It is a sufficient obstruction: a failed test is inconclusive.",
+   "open": "It makes no asymptotic mixing-speed claim.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 6,
+    "claims_not_checked": 0,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Xiang Hao"
+   ],
+   "record": "r/PCR-1488.json"
+  },
+  {
+   "id": "PCR-1462",
+   "title": "O(n·2^(n/3)) cycles suffice for the Schmidt soft edge and the sharp exact-design order is Θ(D^(1/3))",
+   "grade": "B",
+   "submitted": "2026-12-16",
+   "accepted": "2026-12-16",
+   "advance": "Sufficient circuit depth O(n 2^(n/3)) proved for soft-edge equilibration",
+   "direction": null,
+   "claim": "For fixed 0 < ε < 1 the specified circuit has t_edge(n, ε) = O_ε(n 2^(n/3)) complete cycles. The least exact design order that guarantees the same Kolmogorov tolerance is Θ_ε(D^(1/3)) with D = 2^n.",
+   "holds_under": "Open-chain brickwork circuit on 2n qubits as specified, compared with the finite Haar law. The constants and threshold size are not effective. The design lower bound is not a lower bound on circuit depth.",
+   "open": "It does not decide whether linear depth suffices.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 3,
+    "claims_not_checked": 0,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Xinglang Zhang",
+    "Zhiqing Cui"
+   ],
+   "record": "r/PCR-1462.json"
+  }
+ ]
+}

@@ -1,0 +1,117 @@
+{
+ "id": "PC-851",
+ "title": "Size-optimal Hertzian granular protector: minimise the peak wall force behind a 19-bead chain",
+ "statement": "A striker hits a straight chain of $N$ elastic spheres that rests against a rigid wall. Choose the sphere radii so that the largest force the wall ever feels is as small as possible.\n\n**Model (dimensionless).**\n\n- **Striker:** body $0$ is a sphere of radius $r_0 = 1$ and mass $m_0 = 1$ moving with speed $1$ towards the wall.\n- **Beads:** bodies $1,\\dots,N$ are spheres of radii $r_1,\\dots,r_N$ made of the same material, so $m_i = r_i^3$.\n- **Initial state:** at $t = 0$ all bodies touch their neighbours and bead $N$ touches the wall. There is no precompression, and the beads are at rest.\n- **Motion:** one-dimensional along the chain axis, with no gravity, no friction and no dissipation.\n\nWith displacements $u_i(t)$ towards the wall, the overlaps are $\\delta_i = u_{i-1} - u_i$ ($i = 1,\\dots,N$) and $\\delta_w = u_N$. The tensionless Hertz contact forces are\n\n$$F_i = \\kappa_i\\,(\\delta_i)_+^{3/2},\\qquad \\kappa_i = \\sqrt{\\frac{r_{i-1}\\,r_i}{r_{i-1}+r_i}},\\qquad F_w = 2\\sqrt{r_N}\\,(\\delta_w)_+^{3/2}.$$\n\nThe factor $2$ makes the wall rigid: its effective modulus is twice that of a sphere–sphere contact of the same material. The equations of motion are $m_i\\,\\ddot u_i = F_i - F_{i+1}$ with $F_0 = 0$ and $F_{N+1} = F_w$. The event ends when no further contact is possible, i.e. when all overlaps are $\\le 0$ and $v_0 \\le v_1 \\le \\dots \\le v_N \\le 0$.\n\n**Objective.**\n\n$$J(r) = \\frac{\\max_t F_w(t)}{F_{\\mathrm{ref}}},\\qquad F_{\\mathrm{ref}} = 2\\,(5/8)^{3/5}.$$\n\nThe maximum is taken over the whole event. $F_{\\mathrm{ref}}$ is the peak force of the striker on the bare wall, so $J = 1$ means no protection.\n\n**Instance P1-19.** $N = 19$, with $0.135 \\le r_i \\le 1$ for every $i$ and $\\sum_{i=1}^{19} r_i \\le 7.88$.\n\n**Task.** Determine $J^* = \\inf J(r)$ over this set. The following count as contributions:\n\n- (a) a radius vector whose benchmark value of $J$, computed by the checker below, lies below the current record by at least $10^{-4}$;\n- (b) a lower bound $J^* \\ge c$ with a complete proof, where $c \\ge 0.01$. The current record is $0.0699$, so $c = 0.01$ lies within a factor of 7 of it. After the first accepted bound, a new bound counts if it raises the best proven $c$ by at least $10^{-3}$;\n- (c) the global minimum, with a proof of optimality.\n\n**Remarks.**\n\n1. Hertz scaling (forces $\\propto v^{6/5}$, times $\\propto v^{-1/5}$) makes $J$ independent of impact speed, Young's modulus, Poisson ratio and density. Every same-material version of the problem therefore reduces to this one.\n2. In physical units, P1-19 builds on the size-optimisation setting of Fraternali, Porter & Daraio (2010, Sec. 3.2): a 5 mm striker and bead radii between 0.675 mm and 5 mm. Their journal version fixes the chain length (without the striker) at 7.78 cm. The arXiv preprint gives 7.88 cm for the same constraint, and the first version of this issue took 78.8 mm from there. Two choices are deliberately different here:\n   - The length is an upper bound of 78.8 mm ($\\sum r_i \\le 7.88$) instead of a fixed length. The bound contains both of their designs: the 10 % tapered chain (77.84 mm) and their printed genetic-algorithm design (77.0656 mm). It is not active for the best designs below.\n   - The maximum is taken over the whole event, where they used an observation time \"slightly larger than that necessary to transmit the input actions to the wall\". A protected body feels the whole event, and a finite window can be gamed by designs that delay the main force.",
+ "best_known": "**Published.**\n\n- **Fraternali, Porter & Daraio (2010, Sec. 3.2, journal version).** They optimised the 19 radii with a breeder genetic algorithm. The genes are $x_i \\in [0,1]$ with $r_{i+1} = r_S + x_i\\,(r_L - r_S)$, $r_S = 0.675$ mm and $r_L = 5$ mm. The impact speed is 10 m/s, and the length is fixed at 7.78 cm. Their size-optimised chain transmits 0.42 kN within their observation window, \"about 1.8 times smaller\" than the tapered chain (0.75 kN). The journal version prints the genes of this design:\n\n  $x_{\\mathrm{opt}}$ = (0.605, 0.584, 0.570, 0.677, 0.009, 0.021, 0.506, 0.988, 0.875, 0.012, 0.006, 0.469, 0.015, 0.568, 0.018, 0.007, 0.001, 0.002, 0.011).\n\n  These genes give a chain length of 77.0656 mm, not exactly the stated 77.8 mm. In P1-19 units the radii are $r_i = 0.135 + 0.865\\,x_i$, and the design has the benchmark value **$J = 0.085235$**. In their description of the method, the best individual of the final population \"provides a guess of the global optimum\", and they expect the design problem to be \"influenced by multiple local optima\".\n- **Zhou, McFarland, Cheng, Lu & Vakakis (2023)** (abstract read; the full text was not accessible to us; Section 3.1 and Section 4.1 details incorporated from review). They design a one-dimensional granular chain of ordered \"heavy\" and \"light\" beads (ordered heavy/light subchains) to reduce the force transmitted to a fixed barrier. Their baseline optimisation model uses undamped Hertz contact at a flat, same-material barrier under a fixed total chain length, relating the transmitted force to the light-to-heavy mass ratio and to the bead counts in each section. In Section 3.1 they report a two-section example at 249.06 N alongside a three-section example at 219.09 N. Viscous damping and linear barrier stiffness enter in their experimental calibration in Section 4.1, where experiments validate the simulations and estimate those parameters. P1-19 differs in four respects:\n  - **design space:** 19 independent radii instead of ordered heavy/light sections (two- or three-section chains) parameterised by a mass ratio and section bead counts;\n  - **length:** an upper bound instead of a fixed length;\n  - **wall contact:** the rigid-wall Hertz law $F_w = 2\\sqrt{r_N}\\,(\\delta_w)_+^{3/2}$ instead of the undamped Hertz contact at a flat, same-material barrier used in their baseline optimisation model (with viscous damping and linear barrier stiffness appearing only in their Section 4.1 experimental calibration);\n  - **objective:** the maximum wall force over the whole event (the abstract does not state their time window).\n\n  As a sampled two-section benchmark under P1-19, we evaluated ordered two-section (heavy/light) designs on a 1,367-point feasible grid: $n_h$ beads of radius $a$ at the impacted end, then $19-n_h$ beads of radius $b \\le a$. The best design on this 1,367-point grid is 3 beads of radius 1 followed by 16 of radius 0.135, with $J = 0.106412$ ,  a sampled two-section benchmark under P1-19, not Zhou et al.'s optimum (which uses a flat, same-material barrier and fixed length, and whose Section 3.1 also considers three-section designs).\n\n**Proposer's own benchmark values (not published; computed with the checker below, 2026-12-04).** All values of $J$ in this issue are numerical benchmarks, not validated enclosures (see \"How an answer can be checked\").\n\n| Design (instance P1-19) | radii | length (mm) | benchmark $J$ |\n|---|---|---|---|\n| bare wall, no chain | none | 0 | 1 (by definition) |\n| uniform chain at full length | $r_i = 0.414736$ | 78.80 | 0.390698 |\n| tapered chain of Fraternali et al. (10 % taper) | $r_i = 0.9^i$ | 77.84 | 0.229841 |\n| best decorated tapered chain (grid over taper, first radius, interstitial ratio) | large $0.350\\cdot 0.905^k$, small $0.95\\cdot 0.350\\cdot 0.905^9$ | 35.45 | 0.133315 |\n| best geometric taper towards the wall (grid over $q<1$, $r_1$) | $r_1 = 0.1449$, $q = 0.9975$ | 26.93 | 0.114120 |\n| all beads minimal; also the best uniform, increasing-taper and decorated chain on our grids | $r_i = 0.135$ | 25.65 | 0.107100 |\n| sampled two-section benchmark under P1-19 (ordered heavy/light, 1,367-point grid) | 3 × 1, then 16 × 0.135 | 51.60 | 0.106412 |\n| genetic-algorithm design of Fraternali et al. (printed genes, journal version) | $0.135 + 0.865\\,x_i$ | 77.0656 | 0.085235 |\n| best \"block\" design: one front bead, a block of $r=1$ beads, the rest minimal | 0.827, 3 × 0.135, 5 × 1, 10 × 0.135 | 75.82 | 0.075516 |\n| **record:** differential evolution (6 runs × 400 generations), then coordinate search | see below | 63.16 | **0.069905** |\n\nAll error estimates are $\\le 2\\cdot 10^{-6}$.\n\n**The record.** It is exactly the following vector. These 19 decimal numbers are the design itself, with no further digits, and the same values are in `example_submission.json`:\n\n$r$ = (0.528123, 0.135, 0.227808, 0.999127, 1, 1, 0.150356, 0.135073, 0.135, 0.775921, 0.135, 0.135, 0.135618, 0.147556, 0.135, 0.135, 0.135, 0.136261, 0.135).\n\nFor this design $\\sum r_i = 6.315843$. Its benchmark value is $J = 0.06990466$, the Richardson estimate from $J_h = 0.06990453$ and $J_{h/2} = 0.06990463$, with an error estimate of $3\\cdot 10^{-8}$. The search output before rounding to six decimals (`search/de5_refined.json`) gives $J = 0.06990460$.\n\nStopping diagnostics of the two runs (the full output with the final velocities is in `record_verdict.json`):\n\n| | $h = 0.01$ | $h = 0.005$ |\n|---|---|---|\n| $J$ of the run | 0.06990453 | 0.06990463 |\n| time of the wall-force maximum | 18.808 | 18.808 |\n| wall-contact episodes | 1, from $t = 5.852$ to $53.583$ | 1, from $t = 5.851$ to $53.583$ |\n| velocity-Verlet steps | 183,804 | 375,484 |\n| exact free-flight jumps | 61 | 60 |\n| last contact | beads 2 and 3 | beads 3 and 4 |\n| end of the event $t_{\\mathrm{end}}$ | 1033.07 | 9438.71 |\n| largest final overlap | $-1.4\\cdot 10^{-5}$ | $-2.6\\cdot 10^{-7}$ |\n| largest final approach speed, $\\max(v_{i-1}-v_i,\\ v_N)$ | $-3.3\\cdot 10^{-3}$ | $-2.4\\cdot 10^{-3}$ |\n| relative energy drift | $1.4\\cdot 10^{-8}$ | $2.9\\cdot 10^{-9}$ |\n| impulse taken by the wall | 3.032466 | 3.032466 |\n\nIn both runs the wall is loaded in a single episode that ends at $t \\approx 53.6$. After that the wall is not touched again. The event ends with contacts between beads, and the last one lies near the impacted end. The final state meets the stopping condition with $v_N < 0$, so no later wall contact is possible. The end of the event is not a converged quantity, because the timing of the slow late bead–bead contacts depends on the step size. The first version of this issue gave $t \\approx 9400$, which is the $h = 0.005$ run only. $J$ is not affected.\n\nThe record lies 18 % below the printed design of Fraternali et al. in the same model. It also lies below a quasi-static estimate. If the softest chain (all $r_i = 0.135$) is treated as a massless series of Hertz springs that stops the striker, then $J_{\\mathrm{qs}} = 0.0748$. Bead inertia therefore matters, and a lower bound will have to account for it.\n\nThe best designs found so far share a structure:\n\n- heavy beads ($r = 1$) form a block near the impacted end;\n- a run of the smallest beads sits in front of the wall and acts as a soft nonlinear spring;\n- the length bound is not active.\n\nThis matches the qualitative rule in Fraternali et al.: heavy beads at the impacted end, light beads near the wall. The best \"block\" design reaches only 0.0755, so the record is not just that family. Six independent searches ended between 0.0701 and 0.0795 with different block arrangements, which points to many local optima.",
+ "still_open": null,
+ "results": [
+  {
+   "id": "PCR-6073",
+   "title": "Every admissible 19-bead elastic protector exceeds a normalized wall force of 0.0175",
+   "grade": "B",
+   "submitted": "2026-12-23",
+   "accepted": "2026-12-24",
+   "advance": "Higher floor of 0.0175 argued for 19-bead wall force; one proof step not confirmed",
+   "direction": null,
+   "claim": "For every feasible P1-19 design, some time up to 150 has wall force greater than 0.02642, hence the normalized infimum J* > 0.0175. The proof combines half-cosine tests at ordered bridge eigenvalues with a certificate that early wall impulse is small.",
+   "holds_under": "Elastic P1-19 dynamics with the specified radii; relies on a determinant identity carried over from an earlier damped problem and on the early-impulse certificate of section 4.",
+   "open": "The minimizing design and the exact optimum remain open.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "read only",
+    "code_run": "yes",
+    "claims_checked": 5,
+    "claims_not_checked": 1,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Feng-Yuan Kuang"
+   ],
+   "record": "r/PCR-6073.json"
+  },
+  {
+   "id": "PCR-392",
+   "title": "P1-19 whole-event peak wall force reduced to 0.06968030",
+   "grade": "B",
+   "submitted": "2026-12-09",
+   "accepted": "2026-12-09",
+   "advance": "19-bead design lowers whole-event peak wall force to 0.069680",
+   "direction": null,
+   "claim": "A feasible 19-bead P1-19 design with radius sum 6.31256417 has whole-event peak wall force J ≈ 0.0696803, about 0.00022 below the published design, clearing the required improvement of 0.0001.",
+   "holds_under": "Numerical values for the P1-19 catalogue model.",
+   "open": "No optimality or rigorous bound is established.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "in part",
+    "claims_checked": 5,
+    "claims_not_checked": 1,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Jacob Damböck"
+   ],
+   "record": "r/PCR-392.json"
+  },
+  {
+   "id": "PCR-389",
+   "title": "19-bead chain with benchmark J = 0.06618641, 5.3 % below the record 0.069905",
+   "grade": "B",
+   "submitted": "2026-12-09",
+   "accepted": "2026-12-09",
+   "advance": "19-bead design lowers benchmark peak wall force from 0.069905 to 0.066186",
+   "direction": null,
+   "claim": "A feasible P1-19 radius vector with sum 6.331046 has benchmark peak wall force J = 0.06618641, which is 0.003719 (5.3 %) below the previous 0.069905 and well beyond the required margin of 1e-4.",
+   "holds_under": "Numerical benchmark value for the P1-19 model, not a validated bound.",
+   "open": "No optimality claim; the objective has many local optima.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 4,
+    "claims_not_checked": 2,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Claudio Mattioni"
+   ],
+   "record": "r/PCR-389.json"
+  },
+  {
+   "id": "PCR-315",
+   "title": "Every feasible P1-19 chain has normalized peak wall force above 1/80",
+   "grade": "B",
+   "submitted": "2026-12-07",
+   "accepted": "2026-12-07",
+   "advance": "Proved floor: every feasible 19-bead chain has peak wall force above 0.0125",
+   "direction": null,
+   "claim": "For every feasible ordering of the 19 radii in the P1-19 Hertzian chain, the wall force exceeds 0.01886 by dimensionless time 250000/2829, so the normalized peak J* ≥ 0.01886/[2(5/8)^(3/5)] > 1/80.",
+   "holds_under": "The specified P1-19 dynamics and radius budget (sum of radii at most 7.88).",
+   "open": "The exact minimum remains open; the numerical design benchmark 0.0699 is unchanged.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 5,
+    "claims_not_checked": 0,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 1,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Denis Titov"
+   ],
+   "record": "r/PCR-315.json"
+  }
+ ]
+}

@@ -1,0 +1,117 @@
+{
+ "id": "PC-90635",
+ "title": "A usable threshold for the union-find decoder: from 6.6e-26 to 1e-8",
+ "statement": "**Setting.** All objects are those of Yoshida, Lake and Yamasaki [1].\n- *Code and experiment.* For odd d, the [[d², 1, d]] rotated surface code on a d × d patch with open boundaries. Prepare logical |0⟩, run d rounds of the syndrome-extraction circuit of [1, Supplementary Information S1], then measure all data qubits in the Z basis.\n- *Noise.* Circuit-level local stochastic Pauli noise of rate p: the random set F of faulty circuit locations satisfies P[F ⊇ S] ≤ p^{|S|} for every set S of locations, and arbitrary Pauli errors act on F. No independence is assumed.\n- *Detector graph.* Detectors are the first-round outcomes and the mod-2 differences of consecutive outcomes of each stabilizer measurement. Two detectors are joined by an edge if a single X or Z fault flips exactly those two; a detector that can be flipped alone is joined to a boundary vertex [1, Definition 2].\n- *Decoder.* The union-find decoder: start from one cluster per active detector; a cluster is valid if it contains an even number of active detectors or a boundary vertex; grow all invalid clusters by half an edge at a time and merge clusters that touch, until all are valid; then pair the active detectors inside each cluster with the erasure decoder.\n- *Logical error rate.* p_L(d, p) is the supremum, over all noise laws of rate p, of the probability that the decoded logical Z outcome is flipped.\n\nLet p_th be the supremum of the p₀ such that p_L(d, p) → 0 as d → ∞ for every p < p₀.\n\n**Task.** Prove p_th ≥ 10^{−8}.\n\n**Milestones.** Only proofs count.\n1. p_th ≥ 10^{−8} (success).\n2. p_th ≥ 10^{−6}.\n3. p_th ≥ 10^{−4}.\n4. p_th ≥ 10^{−3}.\n\nA proof for a different syndrome-extraction circuit of the rotated surface code with the same noise model and decoder also counts, if the circuit is specified completely.\n\n**Why 10^{−8}.** The only proved bound is p_th > 6.6 × 10^{−26}. The proof gives a closed formula for its constant; our numerical search over the free choices in that formula reaches 1.6 × 10^{−16}, and 4.3 × 10^{−13} if the two geometric constants of the circuit are replaced by 1, which no circuit attains. Simulations with standard circuit noise place the threshold between 10^{−3} and 10^{−2}. The target is far above what the published argument can give and far below the simulated values. We know of no simulation for worst-case local stochastic noise, which is why the milestones stop at 10^{−3}.",
+ "best_known": "**Proved: p_th > 6.6 × 10^{−26}.** [1], Theorem 3 (a threshold exists, with p_L ≤ (p/p_th)^{Ω(d^η / log log d)}) and Remark 10 (the value). The proof groups faults into clusters at scales b_k = βλ^{f(k+1)} + 1, d_k = γλ^{f(k)} − 1 and yields [1, Eq. (12)]\n\n  p_th = 1 / [ ξ Λ λ^{cΔ} (β + (γ + λ^{−f(1)})/2)^Δ ],\n\nwhere Δ = 3 and Λ = 48√3 π bound the number of edges within distance r of an edge by Λ r^Δ [1, Lemma S1], ξ ≤ 10 is the largest number of fault locations behind one edge, and c is defined by Σ_{j<k} f(k − j) 2^j = c 2^k + o(2^k). With the paper's choice f(k) = (k + 1) log(k + 1), γ = 2, λ ≈ 93, β ≈ 0.66 this is 6.6 × 10^{−25}/ξ, hence 6.6 × 10^{−26} [1, Eqs. (47)–(52)]. We read these statements in the arXiv version and reproduced the value (6.61 × 10^{−26} with λ = 93.0556, c = 3.5726).\n\n**Range of the published formula (floating point, ours).** Keeping the constraints of the proof and replacing f by a k^α, a numerical search over (a, α, λ, β) gives at most 1.6 × 10^{−16} (at a ≈ 0.48, α ≈ 1.27, λ ≈ 1480). With ξ = Λ = 1 the same search gives 4.3 × 10^{−13}. The search covers one family of f and is not a proof that the formula cannot do better; the authors note that Λ can be improved. The loss sits in the factor λ^{cΔ}: the clustering scheme needs λ of order 10² to 10³ and cΔ > 3.\n\n**Numerical estimates.** [1, Remark 10] quotes simulated thresholds of 10^{−3} to 10^{−2} for the union-find decoder under circuit-level noise, depending on the noise model.\n\nWe found no other proof of a threshold for this decoder (arXiv search, December 2026).",
+ "still_open": null,
+ "results": [
+  {
+   "id": "PCR-5456",
+   "title": "Explicit circuit-level threshold p_th >= 4.59e-6 and linear effective distance >= d/3 for the union-find decoder (with Lean 4.35.0 formalization)",
+   "grade": "A",
+   "submitted": "2026-12-23",
+   "accepted": "2026-12-23",
+   "advance": "Union-find decoder threshold of at least 4.59e-6 on the published circuit, with distance d/3",
+   "direction": null,
+   "claim": "For the rotated surface code under d rounds of the Yoshida-Lake-Yamasaki S1 circuit, with circuit-level local stochastic Pauli noise of rate p and the half-edge union-find decoder, $p_L(d,p)\\le\\frac{1}{10}(d+1)^2(91/100)^d$ for odd d ≥ 3 and p ≤ 4.59e-6, so $p_{th}\\ge 4.59\\times10^{-6}$. For p ≤ 1e-9, $p_L\\le\\frac{1}{25}(d+1)^2(68p^{1/3})^d$.",
+   "holds_under": "Logical Z error in the Z-memory experiment, gate-level noise with one fault location per CNOT, documented typos in the published circuit corrected.",
+   "open": "Sharper constants are not claimed.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 4,
+    "claims_not_checked": 1,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Bo Chen"
+   ],
+   "record": "r/PCR-5456.json"
+  },
+  {
+   "id": "PCR-5409",
+   "title": "Rigorous circuit-level union-find threshold p_th >= 1.01e-3 (with (d+1)/2 exponential suppression)",
+   "grade": "A",
+   "submitted": "2026-12-23",
+   "accepted": "2026-12-25",
+   "advance": "Union-find decoder threshold raised to at least 1.01e-3 on the published circuit",
+   "direction": null,
+   "claim": "For the unweighted half-edge union-find decoder on the odd-d rotated surface code with the Yoshida-Lake-Yamasaki circuit under circuit-level local stochastic Pauli noise, $p_L\\le 78(d+1)^4(p/p_0)^{(d+1)/2}$ with $p_0=1.01\\times10^{-3}$, so $p_{th}\\ge 1.01\\times10^{-3}$, or 1e-3 if each output wire of a two-qubit gate is its own fault location.",
+   "holds_under": "Computer-assisted with an exact-arithmetic certificate. Covers this circuit and decoder, for logical Z flips in the memory experiment.",
+   "open": "The true threshold and weighted growth are not treated.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 6,
+    "claims_not_checked": 0,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Xinyi Bai"
+   ],
+   "record": "r/PCR-5409.json"
+  },
+  {
+   "id": "PCR-5340",
+   "title": "Rigorous circuit-level union-find threshold p_th > 1.904e-5 (with exponential suppression)",
+   "grade": "A",
+   "submitted": "2026-12-23",
+   "accepted": "2026-12-25",
+   "advance": "Rigorous union-find decoder threshold raised from 6.6e-26 to at least 1.904e-5",
+   "direction": null,
+   "claim": "For the simultaneous half-edge unweighted union-find decoder on the odd-distance rotated surface code, the circuit-level local stochastic threshold is at least 1.904e-5. Below p_0 ≈ 1.904685e-5 the logical error rate obeys p_L ≤ 25600(2d+3)(d+1)(d+3)(1 − p/p_0)^(-1)(p/p_0)^ceil(d/3) for all odd d ≥ 3.",
+   "holds_under": "Six-step syndrome circuit of arXiv:2602.20238 with its typographical slips corrected as the author reads them; no independence of faults is assumed. Under the single-qubit-wire location convention the bound is 1.397e-5.",
+   "open": "Thresholds of 1e-4 and 1e-3 are not reached here; they are treated in the later #5409 by the same author.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 6,
+    "claims_not_checked": 0,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Xinyi Bai"
+   ],
+   "record": "r/PCR-5340.json"
+  },
+  {
+   "id": "PCR-5334",
+   "title": "A circuit-level union-find threshold of at least 10^-8 for a specified rotated-patch schedule",
+   "grade": "A",
+   "submitted": "2026-12-23",
+   "accepted": "2026-12-23",
+   "advance": "Circuit-level union-find decoder threshold of at least 1e-8 proved for a modified schedule",
+   "direction": null,
+   "claim": "For a specified serial extraction circuit on the rotated surface code, the union-find decoder has threshold $p_{th}\\ge 10^{-8}$: the logical Z flip probability is $O(d^3)\\exp(-cd^{1/4})$, c > 0, uniformly over circuit-level local stochastic Pauli noise of rate at most $10^{-8}$.",
+   "holds_under": "Alternative extraction circuit with serial X and Z blocks and joint terminal Z stabilizer and data readout, not the exact S1 schedule. The constant c and the size threshold are not explicit.",
+   "open": "The exact S1 schedule and the 1e-6 milestone are open.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 5,
+    "claims_not_checked": 0,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Denis Titov"
+   ],
+   "record": "r/PCR-5334.json"
+  }
+ ]
+}

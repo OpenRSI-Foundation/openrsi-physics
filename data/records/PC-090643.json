@@ -1,0 +1,90 @@
+{
+ "id": "PC-90643",
+ "title": "Raise the rigorous lower bound on the critical noise of Toom's rule from 1/12000 to 1/100",
+ "statement": "**Model (North-East-Centre form of Toom's rule).** Space-time sites are (i,j,t) in Z^2 x Z. Let (e(i,j,t)) be independent Bernoulli random variables with P(e(i,j,t)=1)=p, where 0 <= p <= 1. A trajectory x : Z^2 x Z -> {0,1} satisfies, for every (i,j,t),\n\n  x(i,j,t) = 0 if e(i,j,t)=1, and otherwise\n  x(i,j,t) = round( [ x(i,j,t-1) + x(i+1,j,t-1) + x(i,j+1,t-1) ] / 3 ),\n\nwhere round rounds 1/3 down to 0 and 2/3 up to 1; equivalently, without an error the site takes the majority of the three sites (i,j), (i+1,j), (i,j+1) at the previous time. This is the map called phi_NEC in [1, eq. (1.16)] and [2, eq. (1.11)]; by the space-time change of coordinates in [1, eq. (1.18)] it has the same density as Toom's rule (1.14) of [1].\n\nThere is a unique maximal trajectory X^p, one that dominates every other trajectory pointwise [2, Lemma 13]. It is the decreasing limit, as T -> infinity, of the configurations X^{p,-T} that are equal to one for t <= -T and follow the rule for t > -T; by monotonicity X^{p,-(T+1)} <= X^{p,-T} [2, Lemma 14 and eq. (3.6)]. (The set of trajectories is not closed under pointwise maxima; the maximal trajectory exists for the reason just given.) Define rho(p) = P(X^p(0,0,0)=1) and the critical noise parameter\n\n  p_c = sup { p in [0,1] : rho(p) > 0 }.\n\n**Task.** Prove that p_c >= 1/100. Equivalently, prove that the all-one state is stable with a positive density at the explicit noise level p = 1/100.\n\n**Milestones.** Only rigorous proofs count.\n- Partial: p_c >= 1/1000.\n1. p_c >= 1/100 (success).\n2. p_c >= 0.02.\n3. p_c >= 0.04.\n\n**Why 1/100.** The known bound went from 3^{-21} to 2.8 x 10^{-6} to 1/12000 through better ways of summing contours, so a further factor of ten from refinements of the same kind cannot be excluded. The target is put a factor 120 above the known bound and a factor 5 below the numerical value.\n\nThis is a one-sided problem: an improved upper bound (the known ones are 0.3118 and 0.2452, see below) is not requested.",
+ "best_known": "- **Rigorous lower bound: p_c >= 1/12000.** Swart, Szabo and Toninelli [1, Theorem 3] prove this for the local rules (1.14) and (1.16). Their proof evaluates a Peierls sum via the explicit parameter optimization in [1, Section 4.2]. With parameters p_hat = 0.14 and theta = 0.05, the quantity epsilon in [1, eq. (4.26)] is approximately 8.3928 x 10^{-5}, slightly above 1/12000 = 8.3333 x 10^{-5} (quoted from [1]). The earlier paper [2, Proposition 12] had proved the much weaker p_c >= 3^{-21} for phi_NEC and p_c >= 1/64 for phi_coop; [1] is the companion preprint with the sharper estimate. In between, Hartarsky and Szabo [3, Theorem 1.4] proved p_c > 1/(2 x 3^{11}) > 2.8 x 10^{-6} by a variant of the same contour method; they remark that 4.2 x 10^{-6} is within reach and that \"reaching, say, 10^{-3} with the present method seems hard\" [3, Remark 5.4].\n- **The published Peierls bound cannot simply be optimized to reach the first milestone.** The bound [1, eq. (4.26)] is\n  epsilon(p_hat, theta) = p_hat(1-p_hat) theta^2 (1 - 8 theta (1-p_hat)^{-3}) / (1+2 theta)^3,\n  valid for 0 < p_hat < 1 and 8 theta < (1-p_hat)^3. A two-variable numerical maximization (float) gives epsilon_max = 8.393855892... x 10^{-5} at (p_hat, theta) = (0.1393680..., 0.0504420...), which is only 0.73 percent above 1/12000. Hence optimizing this published bound gives at most 1/11913; it cannot reach 1/1000.\n- **Rigorous upper bounds: p_c <= 0.3118, and p_c < 0.2452.** Hartarsky and Szabo [3, Remark 1.5] note that \"the bound 0.3118 follows from comparison with oriented site percolation and [4]\", and that with the methods of the first author for bootstrap percolation one can prove p_c < 0.2452; a sketch is in the appendix of [3].\n- **Numerical value (not rigorous).** [1, Section 1.3] reports p_c approximately 0.053, from simulations estimating edge speeds. The same value is quoted in [2, Section 1.4]. Thus the rigorous lower bound 1/12000 is about 640 times smaller than the numerical value.",
+ "still_open": null,
+ "results": [
+  {
+   "id": "PCR-5853",
+   "title": "Critical noise of Toom’s North-East-Centre rule is at least 1/86",
+   "grade": "B",
+   "submitted": "2026-12-23",
+   "accepted": "2026-12-24",
+   "advance": "Certificate for a Toom rule critical noise bound of 1/86, counting step not fully checked",
+   "direction": null,
+   "claim": "For Toom's North-East-Centre rule, the density in the maximal trajectory is stated to be at least 0.98786 for 0 ≤ p ≤ 1/86, so that $p_c\\ge 1/86$. The method refines the 1/98 argument of #5406 with an interval count of distinct emissions with a fixed terminal displacement, certified by 38 strict integer inequalities.",
+   "holds_under": "Independent one-sided errors. The bound relies on the framework and lemmas of #5406 and on new counting bounds that were read but not fully checked.",
+   "open": "The targets 1/50 and 1/25 remain open.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "read only",
+    "code_run": "yes",
+    "claims_checked": 3,
+    "claims_not_checked": 2,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Jacob Damböck"
+   ],
+   "record": "r/PCR-5853.json"
+  },
+  {
+   "id": "PCR-5406",
+   "title": "p_c ≥ 1/98 for the critical noise of Toom's North-East-Centre rule",
+   "grade": "A",
+   "submitted": "2026-12-23",
+   "accepted": "2026-12-25",
+   "advance": "Lower bound on the critical noise of Toom's rule raised from 1/12000 to 1/98",
+   "direction": null,
+   "claim": "For the North-East-Centre form of Toom's rule with independent one-sided errors of rate p, the density of ones in the maximal trajectory is at least 0.9896 for p ≤ 1/100 and at least 0.9894 for p ≤ 1/98, hence $p_c\\ge 1/98$. The proof is computer-assisted: a written recursion in the time horizon is closed by finitely many exact rational inequalities.",
+   "holds_under": "Independent one-sided errors. Computer-assisted proof.",
+   "open": "The milestones 0.02 and 0.04 stay open.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 6,
+    "claims_not_checked": 0,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 1,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Xinyi Bai"
+   ],
+   "record": "r/PCR-5406.json"
+  },
+  {
+   "id": "PCR-5358",
+   "title": "A rigorous lower bound of 1/613 on the critical noise of Toom’s North-East-Centre rule",
+   "grade": "B",
+   "submitted": "2026-12-23",
+   "accepted": "2026-12-23",
+   "advance": "Lower bound on the critical noise of Toom's rule raised from 1/12000 to 1/613",
+   "direction": null,
+   "claim": "For Toom's North-East-Centre rule with one-sided errors, $p_c\\ge 1/613$. For p ≤ 1/613 the probability of zero at the origin is at most 8750/148959 < 0.059, uniformly over all-one starting horizons and in the maximal trajectory, and tuning parameters in the displayed scalar recursion alone cannot reach 1/100.",
+   "holds_under": "Independent one-sided error model.",
+   "open": "The target 1/100 remains open.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 6,
+    "claims_not_checked": 0,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Denis Titov"
+   ],
+   "record": "r/PCR-5358.json"
+  }
+ ]
+}

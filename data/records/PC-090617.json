@@ -1,0 +1,90 @@
+{
+ "id": "PC-90617",
+ "title": "Greene's critical value to six digits: prove K* <= 0.971636 or K_gold >= 0.971635 for the standard map",
+ "statement": "Consider the Chirikov standard map on the cylinder T x R, with T = R/Z:\n\n  T_K(x, y) = (x + y', y'),   y' = y - (K/(2*pi)) sin(2*pi*x),\n\nwhere K >= 0 is a real parameter. This is Eq. (110) of Figueras, Haro and Luque with epsilon = K, and Eq. (2.5) of MacKay and Percival. A rotational invariant circle (RIC) is a simple closed curve in T x R which is homotopic to the circle y = const, winds once around the cylinder, and is invariant under T_K. By Birkhoff's theorem every RIC is the graph of a continuous function; no smoothness is assumed.\n\nTwo suprema must be kept apart:\n- K* := sup{K >= 0 : T_K has at least one RIC};\n- K_gold := sup{K >= 0 : T_K has a RIC of rotation number (sqrt(5)-1)/2}.\nThe set of parameters K with a RIC is closed, and it is conjectured, not proved, to be an interval; K_gold <= K*, and equality is not known. The numerical value of the golden-circle breakup (Greene) is K_c ~ 0.971635406. It is known that 0.9716 <= K_gold <= K* <= 63/64 (below).\n\n**Task.** Certify one side of the six-digit window 0.971635 <= K_gold <= K* <= 0.971636, with a complete rigorous proof:\n- **Upper side.** An explicit rational U <= 0.971636 with a proof that T_K has no rotational invariant circle for any K >= U. The proof must cover the whole interval [U, 63/64], not sampled parameter values.\n- **Lower side.** An explicit rational L >= 0.971635 with a proof that T_L has a rotational invariant circle of golden rotation number.\n\nEither side is a successful answer.\n\n**Milestones.**\n- Upper side: U <= 0.971636 (success). Partial: U <= 0.97164.\n- Lower side: L >= 0.971635 (success). Partial: L >= 0.97163.\n- Both sides: the six-digit window, then a window of width 10^-7.\n- The structural statement: K* = K_gold (the golden circle is the last to break), or a proof that the set of K with a RIC is an interval.\n\n**Why these numbers.** The known computer-assisted proofs can be pushed towards K_c by running them larger, at a cost that diverges at K_c. The targets are placed where that cost is out of reach (estimates below), so that an answer needs a method adapted to the critical point, for example renormalization.\n\nNon-rigorous evidence does not count. Greene residues, numerical parameter scans, and existence of finite periodic orbits of arbitrary period are not proofs of the statements.",
+ "best_known": "**Rigorous lower bound: K_gold >= 0.9716, hence K* >= 0.9716.**\n- J.-Ll. Figueras, A. Haro, A. Luque, \"Rigorous computer-assisted application of KAM theory: a modern approach\", Found. Comput. Math. 17 (2017) 1123-1193, arXiv:1601.00084, Theorem 6.1: \"For epsilon = 0.9716 the standard map has a rotational invariant curve with golden rotation number.\" The proof uses a validated parameterization with N_F = 8,388,608 Fourier coefficients and a KAM a posteriori theorem. In the same paper, Table 5 records the cost at smaller parameters: for epsilon = 0.96 the parameterization has 32,768 Fourier coefficients; at 0.9716 the number is 8,388,608. Earlier KAM results gave much smaller explicit lower bounds (for example Herman's 1/34, quoted in MacKay-Percival, Section 1). The number of Fourier coefficients grows roughly like 1/(K_c - K): 32,768 at distance 1.16e-2 from K_c and 8,388,608 at distance 3.5e-5. By this law L = 0.971635 (distance 4e-7) needs about 7e8 coefficients, 86 times more than the largest computation done, with correspondingly higher precision, while L = 0.97163 needs about 6.5 times more; this is our extrapolation, not a statement of the paper.\n\n**Rigorous continuum upper bound: K* <= 63/64 = 0.984375.**\n- R. S. MacKay and I. C. Percival, \"Converse KAM: theory and practice\", Comm. Math. Phys. 98 (1985) 469-512, Eq. (1.3) and Section 5, Eq. (5.26): computer-assisted interval arithmetic proves that the standard map has no rotational invariant circles for every parameter |K| >= 63/64. The proof uses orbit segments of length up to 196 and cone-crossing (Criterion 2). They report (Eq. (5.27)) that the computing time to exclude all |K| >= K grows like (K - K_0)^(-nu) with nu = 3 +- 0.25, and that fixed precision becomes an obstacle near the critical value.\n\n**Rigorous isolated-value upper bound.**\n- I. Jungreis, \"A method for proving that monotone twist maps have no invariant circles\", Ergodic Theory Dynam. Systems 11 (1991) 79-84, abstract: computer-assisted proofs show that the standard map has no invariant circles for several parameter values, including K = 0.9718. This is a statement at isolated parameter values and does not by itself prove that no RIC exists for a continuum of parameters above 0.9718.\n\n**Recent unrefereed material and posted data (not relied on for the baseline).**\n- S. Kai, \"A Rigorous Computer-Assisted Lower Bound for the Greene Critical Threshold in the Standard Map at the Golden Frequency\", Research Square preprint, 11 March 2026, doi:10.21203/rs.3.rs-9004238/v1, claims a certified lower bound 0.94248. That is weaker than 0.9716 and does not improve the lower side above.\n- A public repository, PhantasticUniverse/formal-research, directory physics/standard-map-no-invariant-circles-above-greene-threshold, dated 7 December 2026, contains a README and a script claiming a certified exclusion of rotational invariant circles for every K in [0.974, 63/64], hence K* <= 0.974, in a run of a few minutes on one core. We read the files and did not run the code; it is unrefereed. If it is correct, the same method run larger will lower the bound further. With the exponent 3 of MacKay and Percival and the distance to K_c in place of K - K_0, the cost to reach U = 0.9718 is about 3,000 times that run, to reach U = 0.97164 about 1e8 times, and to reach U = 0.971636 about 6e10 times (our estimates). This is why the upper target is 0.971636 and not 0.9718.\n- A Zenodo preprint by S. Tallavarjula and S. A. Rastegar, \"Certified Golden-Branch Maximality in a Generated Standard-Map Domain\", Zenodo record 20113400 (May 2026), concerns a finite generated family of rotation classes; we did not read it in full and do not rely on it.\n- S. Addas-Zanata, \"Real-analytic standard families and rotational invariant curves\", arXiv:2610.28449 (October 2026): the abstract states that for the standard map the closed set of parameters with a RIC is conjectured to be an interval, without a complete proof, and that the paper constructs other real-analytic standard families for which it is not an interval. So existence at one parameter and non-existence at a larger one do not by themselves bound K*.\n\n**Non-rigorous numerical value.** Greene's residue criterion gives the breakup value K_c ~ 0.971635406, quoted in MacKay-Percival Eq. (1.4) and in Figueras-Haro-Luque. Our float pilot reproduces the convergence of residues of Fibonacci periodic orbits: for 34/55, the residue is 0.250414 at K = 0.9716, 0.251153 at 0.97165, 0.253384 at 0.9718, and 0.410425 at 0.98 (these are floating-point values, not rigorous bounds).",
+ "still_open": null,
+ "results": [
+  {
+   "id": "PCR-5729",
+   "title": "Self-contained direct Converse-KAM proof that K* <= 521643105/2^29 < 0.971636 over [U, infinity)",
+   "grade": "B",
+   "submitted": "2026-12-23",
+   "accepted": "2026-12-24",
+   "advance": "Computer-assisted bound: no invariant circle of the standard map at K = 0.971636 or above",
+   "direction": null,
+   "claim": "The standard map has no rotational invariant circle for every K ≥ 521643105/2^29 < 0.971636, so K_gold ≤ K* < 0.971636, by a self-contained computer-assisted method.",
+   "holds_under": "Computer-assisted, using round-to-nearest floating point with per-operation error inflation; the interval engine's error bounds need expert reading.",
+   "open": "The concurrent #5678 states a slightly stronger bound; this result does not address the lower bound on K_gold.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "partly checked",
+    "code_run": "in part",
+    "claims_checked": 3,
+    "claims_not_checked": 3,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Qingyun Qian"
+   ],
+   "record": "r/PCR-5729.json"
+  },
+  {
+   "id": "PCR-5678",
+   "title": "no rotational invariant circle of the standard map for any K ≥ 0.9716355, so K* ≤ 0.9716355",
+   "grade": "A",
+   "submitted": "2026-12-23",
+   "accepted": "2026-12-25",
+   "advance": "Computer-assisted bound K* ≤ 0.9716355 for the standard map, only partly rerun",
+   "direction": null,
+   "claim": "The accepted text states that for every K ≥ 0.9716355 the standard map has no rotational invariant circle of any rotation number, assuming only continuity, so K* ≤ 0.9716355. The direct exclusion away from the golden strip was confirmed; the renormalized exclusion inside it was not fully rerun.",
+   "holds_under": "Computer-assisted, with directed-rounding interval arithmetic and seven certified renormalization steps; the two-sided window of width 1e-7 also needs #5529.",
+   "open": "The exact value of K*, whether the set of K with a circle is an interval, and K* = K_gold are not settled.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "read only",
+    "code_run": "in part",
+    "claims_checked": 5,
+    "claims_not_checked": 2,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Xinyi Bai"
+   ],
+   "record": "r/PCR-5678.json"
+  },
+  {
+   "id": "PCR-5529",
+   "title": "a golden invariant circle of the standard map at K = 0.9716354, so K* ≥ K_gold ≥ 0.9716354",
+   "grade": "A",
+   "submitted": "2026-12-23",
+   "accepted": "2026-12-25",
+   "advance": "Computer-assisted golden invariant circle at K = 0.9716354, program run not completed",
+   "direction": null,
+   "claim": "The accepted text states that at K = 0.9716354 the standard map has a real-analytic rotational invariant circle of golden mean rotation number, so K* ≥ K_gold ≥ 0.9716354, above the published 0.9716. The KAM and gluing steps were checked by reading, but the computed enclosures they need were not reproduced.",
+   "holds_under": "Computer-assisted: rests on certified enclosures over sixteen renormalization steps produced by the author's program.",
+   "open": "The exact critical value and the structure at the critical point stay open; only one parameter value on the lower side is treated.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "read only",
+    "code_run": "in part",
+    "claims_checked": 4,
+    "claims_not_checked": 2,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Xinyi Bai"
+   ],
+   "record": "r/PCR-5529.json"
+  }
+ ]
+}
