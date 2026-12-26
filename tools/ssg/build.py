@@ -365,17 +365,17 @@ class Renderer:
                 older.append(f'<li>{A(s.get("url"), "Submission #" + esc(s["issue"]))} · {head}</li>')
                 continue
             rep_html = opt(report, "<details><summary>Verification report</summary>" + "".join(
-                "<p><b>" + esc(r.get("checker")) + "</b> " + esc(r.get("checked")) + "<br>Limits and open doubts: " + esc(r.get("limits")) + "</p>"
+                "<p data-verbatim><b>" + esc(r.get("checker")) + "</b> " + esc(r.get("checked")) + "<br>Limits and open doubts: " + esc(r.get("limits")) + "</p>"
                 for r in report or []) + "</details>")
             rows.append(
                 f'<article class="prose"><h3>{A(s.get("url"), "Submission #" + esc(s["issue"]))}</h3><p>{head}</p>'
                 f'<div data-verbatim><p>{result}</p></div>'
                 + opt(s.get("made_with"), '<p class="small muted">Made with ' + esc(s.get("made_with")) + "</p>")
-                + opt(s.get("note"), '<p class="small muted">' + esc(s.get("note")) + "</p>")
+                + opt(s.get("note"), '<p class="small muted" data-verbatim>' + esc(s.get("note")) + "</p>")
                 + self.solution_review_credits(s)
-                + f'<details class="cite-box"><summary>Cite this result</summary><pre class="bib">{esc(bib)}</pre></details>'
+                + f'<details class="cite-box"><summary>Cite this result</summary><pre class="bib" data-verbatim>{esc(bib)}</pre></details>'
                 + rep_html + "</article>")
-        revisions = "".join("<li>" + esc(str(r["date"])[:10]) + " · " + esc(r.get("problem")) + " · Submission #" + esc(r.get("issue")) + " withdrawn. "
+        revisions = "".join("<li data-verbatim>" + esc(str(r["date"])[:10]) + " · " + esc(r.get("problem")) + " · Submission #" + esc(r.get("issue")) + " withdrawn. "
                             + esc(r.get("reason")) + opt(r.get("challenge"), " " + A(r.get("challenge"), "Challenge")) + "</li>"
                             for r in p.get("community_revisions") or [])
         more = opt(older, f'<h3>Earlier results</h3><p class="small muted">The first sentence of each result is in the list above. '

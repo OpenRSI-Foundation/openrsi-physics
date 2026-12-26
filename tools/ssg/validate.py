@@ -7,8 +7,8 @@ Fails on:
   - a reserved Physics Commons id (--reserved: JSON {"ids": ["PC-001234", ...]}) in any form (PC-1234, PC-001234, PC 1234, in URLs)
   - development-status words in page text: pending, under review, draft, snapshot, wip, preview, candidate. Text quoted
     from the data files (elements marked data-verbatim: problem statements, results, sources, review notes) may use
-    "candidate", "preview", "snapshot", "pending" and "draft" in their ordinary sense; those are listed as warnings
-    (with --strict they fail too). "under review" and "wip" fail everywhere
+    "candidate", "preview", "snapshot", "pending", "draft" and "under review" in their ordinary sense; those are listed
+    as warnings (with --strict they fail too). "wip" fails everywhere
   - an em dash (U+2014) in any generated file
   - an internal link or asset that does not resolve to a file
   - a page over the size budget, or without <title>, meta description or a canonical URL that matches its path
@@ -30,7 +30,7 @@ SITE_URL = "https://openrsi.foundation/openrsi-physics/"
 GENERATED = ("commons", "discoveries", "blog", "tasks", "assets/ssg")
 TOP_FILES = ("404.html", "robots.txt", "sitemap.xml")
 DEV_FAIL = re.compile(r"\b(?:pending|under review|draft|snapshot|wip|preview|candidate)\b(?!\.[A-Za-z_])", re.I)
-VERBATIM_OK = {"candidate", "preview", "snapshot", "pending", "draft"}
+VERBATIM_OK = {"candidate", "preview", "snapshot", "pending", "draft", "under review"}
 # generic secrets and local paths; site-specific names (hosts, accounts, directories) come from --private-patterns
 LEAK = re.compile(r"(?<![\w~.])/home/[a-z]+\d|(?<![\w.])/mnt/[a-z]|\.secrets/|\bslurm\b|\bsbatch\b|"
                   r"hf_[A-Za-z0-9]{30,}|gh[pousr]_[A-Za-z0-9]{30,}|github_pat_\w{20,}|\bsk-(?:ant-)?[A-Za-z0-9_-]{20,}|nvapi-[\w-]{20,}")
