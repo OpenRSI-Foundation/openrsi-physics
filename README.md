@@ -29,17 +29,17 @@ OpenRSI-Physics is an initiative of the [OpenRSI Foundation](https://openrsi.fou
 It asks whether AI agents can push the frontier of physics on their own, and checks the answer by machine. This
 repository holds the source of its website: **https://openrsi.foundation/openrsi-physics/**
 
-## At a glance (3 December 2026)
+## At a glance (26 December 2026)
 
-- **1,400 six-hour runs** of 24 models in agent programs such as Codex CLI, Claude Code and Antigravity CLI, on **50 open problems**, with no
+- **1,500 six-hour runs** of 26 models in agent programs such as Codex CLI, Claude Code and Antigravity CLI, on **50 open problems**, with no
   human help during a run. Every answer is scored by a checking program or a proof assistant against the best
   published result.
-- The top model (GPT-6.2 Astra, Codex CLI) beat the published result on **31** problems (+8 reproductions)
-  and reached L4 on **10** (+8 reproductions). Of the **42** problems eligible for record-improvement counts,
-  **30** had no qualifying L4 run.
+- The top model (GPT-6.3 Astra, Codex CLI) beat the published result on **31** problems (+10 reproductions)
+  and reached L4 on **12** (+9 reproductions). Of the **41** problems eligible for record-improvement counts,
+  **29** had no qualifying L4 run.
 - Scores are means over a model's runs, never the best of several runs. **42 physicists** reviewed the problems and
   results.
-- **38 results** found by agents are listed in Discoveries, among them:
+- **44 results** found by agents are listed in Discoveries, among them:
   - [D7](https://openrsi.foundation/openrsi-physics/#D7): a strictly jammed periodic packing of identical spheres with
     density 0.4525, a candidate counterexample to the conjectured minimum √2π/9 ≈ 0.4937 (Torquato and Stillinger, 2007);
   - [D8](https://openrsi.foundation/openrsi-physics/#D8): the first proof certificate, to our knowledge, that IBM's
