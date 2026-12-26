@@ -1,0 +1,36 @@
+{
+ "id": "PC-90886",
+ "title": "What is the exact closed-form coupled cluster degree of the spinor variety S_+(2n) for all n ≥ 4 spin-orbitals?",
+ "statement": "Let $n \\ge 4$ be an integer representing the number of spin-orbitals, write $[n] = \\{1, \\dots, n\\}$, and set $m := \\binom{n}{2}$. Let $\\mathrm{Skew}_n(\\mathbb{C}) \\cong \\mathbb{C}^m$ denote the vector space of complex $n \\times n$ skew-symmetric matrices $T = (t_{ij})_{1\\le i,j\\le n}$ ($t_{ji} = -t_{ij}$, $t_{ii} = 0$). For every subset $I \\subseteq [n]$ of even cardinality, let $T_I$ be the $|I| \\times |I|$ principal submatrix of $T$ indexed by $I$, and let $\\operatorname{Pf}(T_I) \\in \\mathbb{C}[t_{ij} : 1 \\le i < j \\le n]$ be its Pfaffian (a homogeneous polynomial of degree $|I|/2$, with the convention $\\operatorname{Pf}(T_\\varnothing) = 1$ and $\\operatorname{Pf}(T_{\\{i,j\\}}) = t_{ij}$ for $i < j$). There are $2^{n-1}$ even subsets of $[n]$.\n\nConsider the affine sub-Pfaffian parametrization\n$$\\Phi_n : \\mathbb{C}^m \\longrightarrow \\mathbb{P}^{2^{n-1}-1}, \\qquad T \\longmapsto \\bigl[\\operatorname{Pf}(T_I)\\bigr]_{I \\subseteq [n],\\ |I|\\text{ even}},$$\nwhose Zariski-closed image is the spinor variety $S_+(2n) \\subset \\mathbb{P}^{2^{n-1}-1}$ (one connected component of the orthogonal Grassmannian $\\mathrm{OG}(n, 2n)$ of maximal isotropic $n$-planes in $\\mathbb{C}^{2n}$, of dimension $m = \\binom{n}{2}$). In second-quantized Fock-space coupled cluster theory (Sverrisdóttir, arXiv:2505.17276, Sec. 5, Theorem labeled `thm:spin`), $S_+(2n)$ is isomorphic to the truncation variety $V_{\\{(2,0),(1,1),(0,2)\\}}$ for any reference electron count $d$.\n\n**Equivalent definitions of $\\mathrm{CCdeg}(S_+(2n))$.**\n1. **Algebraic / coupled-cluster equations.** For a generic complex $2^{n-1} \\times 2^{n-1}$ matrix $H$ (indexed by even subsets $I \\subseteq [n]$), let $\\mathrm{CCdeg}(S_+(2n))$ be the number of isolated complex solutions $(\\lambda, T) \\in \\mathbb{C} \\times \\mathbb{C}^m$ (counted with multiplicity) to the square polynomial system of $m + 1$ equations\n$$\\bigl(H\\,\\psi(T)\\bigr)_I = \\lambda\\,\\psi_I(T) \\qquad \\text{for all } I \\subseteq [n] \\text{ with } |I| \\in \\{0, 2\\},$$\nwhere $\\psi_I(T) := \\operatorname{Pf}(T_I)$ for every even $I \\subseteq [n]$ (eliminating $\\lambda = (H\\psi(T))_\\varnothing$ yields $m$ polynomial equations in $m$ unknowns $t_{ij}$).\n2. **Graph multidegree (bidegree sum).** Let $\\overline{\\Gamma}_n \\subset \\mathbb{P}^m \\times \\mathbb{P}^{2^{n-1}-1}$ be the Zariski closure of the graph $\\bigl\\{([1:T],\\, [\\operatorname{Pf}(T_I)]_{I\\text{ even}}) : T \\in \\mathrm{Skew}_n(\\mathbb{C})\\bigr\\}$, an irreducible projective variety of dimension $m$. With $h_1$ and $h_2$ the hyperplane classes of the two factors, define its bidegrees by $c_{n,k} := \\int_{\\overline{\\Gamma}_n} h_1^k h_2^{m-k}$ for $0 \\le k \\le m$ (so $c_{n,0} = \\deg S_+(2n)$ and $c_{n,m} = 1$). Then $\\mathrm{CCdeg}(S_+(2n)) = \\sum_{k=0}^m c_{n,k}$ is the total degree (sum of multidegree coefficients) of $\\overline{\\Gamma}_n$.\n\n**Question.** Determine an explicit closed-form formula (as an elementary, binomial, sum-over-tableaux/partitions, or generating-function expression in $n$, computable in polynomial time in $n$ ,  or prove exact formulas for every multidegree coefficient $c_{n,k}$ summing to it) for $\\mathrm{CCdeg}(S_+(2n))$ for all integers $n \\ge 4$, and prove it rigorously (for example via Schubert calculus, Segre classes of Pfaffian degeneracy loci, or toric degenerations).",
+ "best_known": "Sverrisdóttir (arXiv:2505.17276v2, May 22, 2025, Sec. 5–7) identified the Fock-space truncation variety $V_{\\{(2,0),(1,1),(0,2)\\}}$ with the spinor variety $S_+(2n)$ (independent of $d$), proved that $\\mathrm{CCdeg}(S_+(2n))$ equals the total degree of the graph of the sub-Pfaffian map (Sec. 6, extending Theorem 1 of Borovik–Sturmfels–Sverrisdóttir, J. Symb. Comput. 128, 102396, 2025; arXiv:2310.15474), and computed certified numerical values via `HomotopyContinuation.jl` (Table 2 / `ta:CCdegSpin`): $\\mathrm{CCdeg}(S_+(8)) = 13$ ($n=4$), $98$ ($n=5$), $2{,}572$ ($n=6$), and $318{,}118$ ($n=7$, taking 60,504 s to solve and 55 s to certify). For comparison, the projective degree $c_{n,0} = \\deg(S_+(2n)) = \\binom{n}{2}! \\prod_{k=1}^{n-1} \\frac{(k-1)!}{(2k-1)!}$ equals $2, 12, 286, 33{,}592$ for $n = 4, 5, 6, 7$, and for the Grassmannian $\\mathrm{Gr}(2,n)$, Borovik–Sturmfels–Sverrisdóttir (2025) proved $\\mathrm{CCdeg}(\\mathrm{Gr}(2,n)) = \\frac{2}{n}\\binom{2n-2}{n-1} - 1$ using Gröbner bases and toric degenerations (with further birational-graph degenerations in Feigin 2024, 2025). No general formula for $\\mathrm{CCdeg}(S_+(2n))$ (or even $n = 8$) is known. (Independent verification for $n=4$ confirms $c_{4,\\bullet} = [2,2,2,2,2,2,1]$, sum $13$.)",
+ "still_open": null,
+ "results": [
+  {
+   "id": "PCR-8177",
+   "title": "Pfaffian formula for all bidegrees c_{n,k} and for CCdeg(S_+(2n)), for every n",
+   "grade": "A",
+   "submitted": "2026-12-26",
+   "accepted": "2026-12-26",
+   "advance": "Proved Pfaffian formula for the coupled cluster degree of spinor varieties for all n",
+   "direction": null,
+   "claim": "A generating function given by one Pfaffian of size 2⌊n/2⌋ with truncated exponential entries yields every bidegree c_{n,k} of the graph of the sub-Pfaffian map. Its Laplace integral gives CCdeg(S_+(2n)), computable in time polynomial in n, with value 226743809 at n = 8.",
+   "holds_under": "All n ≥ 2 and a generic complex matrix H.",
+   "open": "A product formula and the corresponding question for flag varieties stay open.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "in part",
+    "claims_checked": 7,
+    "claims_not_checked": 0,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Y. Sultan Abylkairov"
+   ],
+   "record": "r/PCR-8177.json"
+  }
+ ]
+}
