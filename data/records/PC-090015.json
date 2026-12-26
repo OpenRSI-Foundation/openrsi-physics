@@ -1,0 +1,64 @@
+{
+ "id": "PC-90015",
+ "title": "Classical parity-moment spoofing of IQP quantum generative models",
+ "statement": "Define a standard IQP quantum circuit Born machine (IQP-QCBM) on n qubits as follows. The initial state is |0^n>. Apply H^{otimes n}, then apply a diagonal parity-phase gate for each j = 1,...,m: for a mask g_j in {0,1}^n and a binary dyadic angle theta_j, the gate multiplies the computational basis state |x> by exp(i theta_j (-1)^{g_j . x}), where the dot product is over GF(2). Then apply H^{otimes n} again and measure in the computational basis. Each theta_j is a dyadic rational multiple of pi with poly(n) bits, and the input to the problem is the circuit description C, which lists the masks and the binary encodings of the angles.\n\nThe input to the algorithm is (C, 1^K) with integer K >= 2; no circuit samples, no training data, and no supplied parity list are available. For a distribution D and a subset S of the n qubits, define the parity moment\n\n  mu_D(S) = E_{x ~ D}[ prod_{k in S} (-1)^{x_k} ].\n\nThe question is whether there is a randomized classical algorithm with the following uniform worst-case guarantee for every standard IQP-QCBM circuit and every unary accuracy input K >= 2: with probability at least 2/3 over its internal randomness it returns one reusable classical sampler P such that\n\n  max_{S subset of {1,...,n}} | mu_P(S) - mu_Q(S) | <= 1/K,\n\nand both the construction time and the per-draw time are polynomial in n, the description length of C, and K. Each draw of P uses fresh random bits and takes polynomial time in the same parameters. If such an algorithm exists, construct it and prove correctness; if it does not, prove hardness under a standard complexity-theoretic assumption.",
+ "best_known": "arXiv:2612.02404 (December 2026) formalizes quantum advantage in generative modeling in a generative PAC framework and analyzes circuit-only spoofing of parity moments. It proves that certain supplied-list spoofing tasks for IQP and boson-sampling circuits are efficiently classically solvable under anticoncentration assumptions, gives an efficient spoofing algorithm for any linearly independent list of parities at inverse-polynomial accuracy without anticoncentration, and shows that certain discrete-logarithm and white-box Simon models make the all-parity matching task classically intractable under complexity assumptions. It states explicitly that, for IQP-QCBMs themselves, it remains open whether a polynomial-time classical algorithm can construct, for every circuit, one efficient sampler matching all parity moments simultaneously to inverse-polynomial additive error. Concurrently, arXiv:2612.00529 proves polynomial-time classical spoofing for fixed-accuracy Gaussian-kernel MMD at bandwidth sigma^2 = Theta(n), with a runtime exponent depending on epsilon, and reports empirical MMD^2 below 10^-6 on 784-qubit trained IQP circuits. It also proves values-input hardness for selected 2- and 4-bit parities. That paper addresses deployment-criterion and empirical spoofing, which is distinct from the worst-case circuit-only all-parity construction problem above.",
+ "still_open": null,
+ "results": [
+  {
+   "id": "PCR-1441",
+   "title": "Degree-independent even-cycle bounds and simultaneous parity matching for random IQP masks",
+   "grade": "B",
+   "submitted": "2026-12-16",
+   "accepted": "2026-12-16",
+   "advance": "Degree-independent even-cycle bounds and simultaneous parity matching for random IQP masks",
+   "direction": null,
+   "claim": "For one- and two-bit mask circuits with angles odd multiples of π/8, incoherent sampling has maximum parity error at most $3\\cdot 2^{-g/2}$, where g is the shortest even cycle length. For independent uniform masks and fixed such angles, a polynomial algorithm meets error 1/K for every unary K except on an exponentially small fraction of mask lists.",
+   "holds_under": "Fixed odd multiples of π/8 for the random-mask results; the cycle bound uses merged masks and a common anchor for singletons, with the extension to unequal angles in Eq. 6.",
+   "open": "It does not improve the earlier cycle-sum bound for very small angles.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 5,
+    "claims_not_checked": 0,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Xinglang Zhang",
+    "Zhiqing Cui"
+   ],
+   "record": "r/PCR-1441.json"
+  },
+  {
+   "id": "PCR-400",
+   "title": "all-parity samplers from even mask dependencies and small relation blocks",
+   "grade": "B",
+   "submitted": "2026-12-09",
+   "accepted": "2026-12-10",
+   "advance": "Exact criterion for when a classical bit-flip sampler matches IQP parities for all angles",
+   "direction": null,
+   "claim": "On a fixed mask list the independent bit-flip sampler matches the ideal IQP distribution for every dyadic angle assignment exactly when the binary matroid of the masks has no even circuit. A weighted sum over even circuits bounds all parity errors at once, and a rejection sampler is worst-case polynomial when every relation block has logarithmic nullity.",
+   "holds_under": "Dyadic angles; the polynomial guarantee needs logarithmic nullity of each relation block. Computing the weighted sum on arbitrary masks has no polynomial-time guarantee.",
+   "open": "",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 6,
+    "claims_not_checked": 0,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Jacob Damböck"
+   ],
+   "record": "r/PCR-400.json"
+  }
+ ]
+}
