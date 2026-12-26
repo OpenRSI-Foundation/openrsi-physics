@@ -1,0 +1,91 @@
+{
+ "id": "PC-90454",
+ "title": "What is the PPT entanglement cost of two-qubit Bell-diagonal states?",
+ "statement": "Let $|\\Phi_2\\rangle := \\frac{1}{\\sqrt{2}}(|00\\rangle + |11\\rangle) \\in \\mathbb{C}^2_A \\otimes \\mathbb{C}^2_B$ denote the canonical two-qubit maximally entangled state (one ebit) and set $\\Phi_2 := |\\Phi_2\\rangle\\langle\\Phi_2|$. Denote the four orthonormal Bell projectors by\n$$B_\\sigma := (I_2 \\otimes \\sigma)\\,\\Phi_2\\,(I_2 \\otimes \\sigma)^\\dagger, \\qquad \\sigma \\in \\{I, X, Y, Z\\},$$\nwhere $X, Y, Z$ are the single-qubit Pauli operators. For any probability vector $\\mathbf{p} = (p_I, p_X, p_Y, p_Z)$ with $p_\\sigma \\ge 0$ and $\\sum_\\sigma p_\\sigma = 1$, define the **two-qubit Bell-diagonal state**\n$$\\rho_{\\mathbf{p}} := \\sum_{\\sigma \\in \\{I, X, Y, Z\\}} p_\\sigma B_\\sigma, \\qquad F := \\max_{\\sigma \\in \\{I, X, Y, Z\\}} p_\\sigma.$$\nBy local Pauli relabeling, one may assume without loss of generality that $p_I = F$. By the Peres–Horodecki criterion, $\\rho_{\\mathbf{p}}$ is separable (equivalently PPT) if and only if $F \\le 1/2$, entangled and mixed if $1/2 < F < 1$, and pure maximally entangled if $F = 1$.\n\nA bipartite quantum channel $\\Lambda : \\mathcal{L}(\\mathcal{H}_A \\otimes \\mathcal{H}_B) \\to \\mathcal{L}(\\mathcal{H}_{A'} \\otimes \\mathcal{H}_{B'})$ is **completely PPT-preserving** (a *PPT channel*) if both $\\Lambda$ and $\\Gamma_{\\mathrm{out}} \\circ \\Lambda \\circ \\Gamma_{\\mathrm{in}}$ are completely positive and trace-preserving, where $\\Gamma$ denotes partial transposition on Bob's registers in a fixed local orthonormal basis. The vanishing-error **PPT entanglement cost** $E_{C,\\mathrm{PPT}}(\\rho_{\\mathbf{p}})$, measured in ebits per copy, is the infimum of rates $r \\ge 0$ for which there exists a sequence of completely PPT-preserving channels $\\Lambda_n$ mapping $\\lceil r n \\rceil$ shared ebits to $n$ two-qubit pairs such that\n$$\\lim_{n \\to \\infty} \\left\\|\\Lambda_n\\!\\left(\\Phi_2^{\\otimes \\lceil r n \\rceil}\\right) - \\rho_{\\mathbf{p}}^{\\otimes n}\\right\\|_1 = 0.$$\n*(Equivalently, by Fuchs–van de Graaf inequalities and the strong converse proved in `arXiv:2612.27193v1` Theorem 4, replacing the trace norm by purified distance or requiring fixed target error $\\varepsilon \\in (0, 1)$ yields the same asymptotic threshold $E_{C,\\mathrm{PPT}}(\\rho_{\\mathbf{p}})$.)*\n\n**Question:** What is the exact value (or an efficiently computable single-letter characterization) of the vanishing-error PPT entanglement cost $E_{C,\\mathrm{PPT}}(\\rho_{\\mathbf{p}})$ for entangled mixed two-qubit Bell-diagonal states ($1/2 < F < 1$)? In particular:\n1. What is the exact value of $E_{C,\\mathrm{PPT}}(\\iota_2(F))$ along the two-qubit isotropic/depolarizing line $\\iota_2(F) := \\rho_{(F, \\frac{1-F}{3}, \\frac{1-F}{3}, \\frac{1-F}{3})}$ and of $E_{C,\\mathrm{PPT}}(\\rho_2(F))$ along the rank-$2$ dephased-Bell line $\\rho_2(F) := F B_I + (1-F) B_Z$, for instance at the benchmark fidelity $F = 3/4$?\n2. Does $E_{C,\\mathrm{PPT}}(\\rho_{\\mathbf{p}})$ depend solely on the largest Bell probability $F$ (as do both $E_{C,\\mathrm{LOCC}}(\\rho_{\\mathbf{p}})$ and $E_{C,\\mathrm{PPT}}^{\\mathrm{exact}}(\\rho_{\\mathbf{p}})$), or does it exhibit genuine spectrum dependence $E_{C,\\mathrm{PPT}}(\\iota_2(F)) < E_{C,\\mathrm{PPT}}(\\rho_2(F))$ for some $F \\in (1/2, 1)$?\n\n*(Scope note: This problem concerns vanishing-error **dilution** $E_{C,\\mathrm{PPT}}(\\rho_{\\mathbf{p}})$, which is distinct from both zero-error exact PPT dilution $E_{C,\\mathrm{PPT}}^{\\mathrm{exact}}(\\rho_{\\mathbf{p}}) = \\log_2 \\max\\{1, 2F\\}$ and PPT **distillation** $D_{\\mathrm{PPT}}(\\rho_{\\mathbf{p}})$, tracked separately in `PC-090189`.)*",
+ "best_known": "As of December 19, 2026, exact endpoint values, sharp analytical lower and LOCC upper bounds, a broadcast-regularized asymptotic characterization, and strict separations below LOCC cost are known, yet no closed-form or finite-level computable expression exists for $E_{C,\\mathrm{PPT}}(\\rho_{\\mathbf{p}})$ anywhere in $1/2 < F < 1$:\n\n- **Endpoints and exact (zero-error) PPT cost:** For $F \\le 1/2$, $\\rho_{\\mathbf{p}}$ is separable so $E_{C,\\mathrm{PPT}}(\\rho_{\\mathbf{p}}) = 0$; for $F = 1$, $\\rho_{\\mathbf{p}}$ is a pure Bell state so $E_{C,\\mathrm{PPT}}(\\rho_{\\mathbf{p}}) = 1$. If one instead demands **exact** (zero-error) preparation $\\Lambda_n(\\Phi_2^{\\otimes \\lceil r n \\rceil}) = \\rho_{\\mathbf{p}}^{\\otimes n}$, every two-qubit state has zero binegativity ($|\\rho^\\Gamma|^\\Gamma \\succeq 0$, Ishizaka 2004, *Phys. Rev. A* **69**, 020301), so Audenaert–Plenio–Eisert (2003, *Phys. Rev. Lett.* **90**, 027901) gives $E_{C,\\mathrm{PPT}}^{\\mathrm{exact}}(\\rho_{\\mathbf{p}}) = E_N(\\rho_{\\mathbf{p}}) = \\log_2 \\max\\{1, 2F\\}$; in general finite dimensions $D = d_A d_B$, Mele, Sen, and Lami (`arXiv:2611.41528v1`, Theorem 1) recently proved that the exact PPT-cost SDP hierarchy of Lami–Mele–Regula (`Phys. Rev. Lett.` **134**, 090202) collapses to a single-letter SDP at an explicit finite level depending only on $D$. Exact cost, however, strictly exceeds the vanishing-error cost already at $F = 3/4$ ($\\log_2(3/2) \\approx 0.584963$ vs. $\\le 0.354579$).\n- **Universal LOCC monotonicity chain and analytical enclosure:** The six bilateral single-qubit Clifford unitaries $(U \\otimes U^*)$ fixing $B_I$ generate all of $S_3$ on $\\{B_X, B_Y, B_Z\\}$. Hence every Bell-diagonal state $\\rho_{\\mathbf{p}}$ with $p_I = F$ admits deterministic LOCC interconversions $\\rho_2(F) \\xrightarrow{\\mathrm{LOCC}} \\rho_{\\mathbf{p}} \\xrightarrow{\\mathrm{LOCC}} \\iota_2(F)$, where $\\rho_2(F) = F B_I + (1-F) B_Z$ and $\\iota_2(F) = F B_I + \\frac{1-F}{3}(B_X + B_Y + B_Z)$. Combining the regularized PPT relative-entropy / Rains lower bound $E_{R,\\mathrm{PPT}}^\\infty(\\rho_{\\mathbf{p}}) = R^\\infty(\\rho_{\\mathbf{p}}) = 1 - h_2(F)$ (Rains 2001; Wang–Duan 2017, *Phys. Rev. Lett.* **119**, 180506; Barber–Pirandola `arXiv:2611.33317v2`, Appendix B) with Fang's exact vanishing-error LOCC cost $E_{C,\\mathrm{LOCC}}(\\rho_{\\mathbf{p}}) = E_F(\\rho_{\\mathbf{p}}) = h_2\\!\\left(\\frac{1 + \\sqrt{1 - (2F-1)^2}}{2}\\right)$ (`arXiv:2610.00187v2`, Theorem 2.1 and Corollary 2.3; extended to all two-qubit states in Dong et al., `arXiv:2611.40180v2`, and Lin, `hexagonmath.org/2612.00490v1`) yields, for all $1/2 < F < 1$:\n  $$1 - h_2(F) \\le E_{C,\\mathrm{PPT}}(\\iota_2(F)) \\le E_{C,\\mathrm{PPT}}(\\rho_{\\mathbf{p}}) \\le E_{C,\\mathrm{PPT}}(\\rho_2(F)) \\le h_2\\!\\left(\\frac{1 + \\sqrt{1 - (2F-1)^2}}{2}\\right),$$\n  where $h_2(x) := -x\\log_2 x - (1-x)\\log_2(1-x)$. At $F = 3/4$, this brackets $E_{C,\\mathrm{PPT}}(\\rho_{\\mathbf{p}}) \\in [0.188722,\\, 0.354579]$.\n- **Broadcast regularization, strong converse, and strict PPT-vs-LOCC separation (Parentin and Ganardi, `arXiv:2612.27193v1`, December 16, 2026):** Using Wang–Wilde's $\\kappa$-entanglement $E_\\kappa(\\omega) := \\log_2 \\min_{S \\succeq 0}\\{\\operatorname{Tr} S : -S^\\Gamma \\preceq \\omega^\\Gamma \\preceq S^\\Gamma\\}$ (`Phys. Rev. Lett.` **125**, 040502), Parentin and Ganardi proved that correlated catalysis does not reduce vanishing-error PPT cost (Theorem 2), that an exponential strong converse holds (Theorem 4), and that for every **full-rank** state $\\rho$, vanishing-error PPT cost equals the exact catalytic PPT cost and the **broadcast regularization** of $E_\\kappa$ (Theorem 1 & Corollary 3):\n  $$E_{C,\\mathrm{PPT}}(\\rho) = E_{C,\\mathrm{PPT},c}^{\\mathrm{exact}}(\\rho) = E_\\kappa^{\\infty,b}(\\rho) := \\lim_{m \\to \\infty} E_\\kappa^{(m)}(\\rho), \\qquad E_\\kappa^{(m)}(\\rho) := \\min_{\\Omega \\in \\mathcal{B}_m(\\rho)} \\frac{E_\\kappa(\\Omega)}{m},$$\n  where $\\mathcal{B}_m(\\rho)$ is the set of permutation-invariant $m$-pair states with single-pair marginal $\\rho$ (for rank-deficient states such as $\\rho_2(F)$, $E_{C,\\mathrm{PPT}}(\\rho)$ is the lower semicontinuous envelope of $E_\\kappa^{\\infty,b}$, still upper-bounded by $E_\\kappa^{(m)}(\\rho)$ for every $m \\ge 1$). For isotropic states $\\iota_d(F)$, their Lemma S5.1 reduces $E_\\kappa^{(m)}(\\iota_d(F))$ to an $(m+1)$-variable linear program, and Lemma S5.2 proves exact $m$-fold reduction $m E_\\kappa^{(m)}(\\iota_2(F)) = \\log_2(2F)$ on the boundary interval $F \\le \\frac{1}{2} + \\frac{1}{2(3^m - 1)}$.\n- **Exact rational broadcast upper bounds strictly beating LOCC at $d = 2$:** Evaluating Parentin–Ganardi's Lemma S5.1 LP at $d = 2$ and certifying feasible primal solutions in exact rational arithmetic (`verify.py`) establishes strict separation $E_{C,\\mathrm{PPT}}(\\iota_2(F)) < E_{C,\\mathrm{LOCC}}(\\iota_2(F))$ already at moderate broadcast order $m$:\n  - $F = 4/5$ ($m = 18$): $0.278072 \\le E_{C,\\mathrm{PPT}}(\\iota_2(4/5)) \\le 0.455848 < 0.468996 = E_{C,\\mathrm{LOCC}}(4/5)$;\n  - $F = 17/20$ ($m = 12$ and $m = 18$): $0.390160 \\le E_{C,\\mathrm{PPT}}(\\iota_2(17/20)) \\le 0.572935 < 0.591857 = E_{C,\\mathrm{LOCC}}(17/20)$ (with $0.578129$ already at $m = 12$);\n  - $F = 9/10$ ($m = 10$ and $m = 18$): $0.531004 \\le E_{C,\\mathrm{PPT}}(\\iota_2(9/10)) \\le 0.698277 < 0.721928 = E_{C,\\mathrm{LOCC}}(9/10)$ (with $0.713467$ already at $m = 10$).\n  Parentin and Ganardi explicitly note as open how large $m$ must be to approximate $E_\\kappa^{\\infty,b}(\\rho)$ to a prescribed accuracy, and no closed-form limit or tight lower bound beating $1 - h_2(F)$ is known.",
+ "still_open": null,
+ "results": [
+  {
+   "id": "PCR-5288",
+   "title": "PPT entanglement cost of the two-qubit isotropic state is at least 0.2865 at F=3/4 (0.388 at 4/5, 0.636 at 9/10)",
+   "grade": "B",
+   "submitted": "2026-12-23",
+   "accepted": "2026-12-23",
+   "advance": "PPT cost of the isotropic state at F = 3/4 raised from 0.1887 to at least 0.2865",
+   "direction": null,
+   "claim": "The PPT entanglement cost of the two-qubit isotropic state is at least 0.2865, 0.388 and 0.636 at F = 3/4, 4/5 and 9/10, and the same bounds hold for every Bell-diagonal state with largest weight F. They follow from a general theorem that turns a suitable measure on the line into a lower bound.",
+   "holds_under": "Vanishing-error cost under PPT-preserving channels; only the three stated fidelities are certified.",
+   "open": "The exact isotropic value stays open; at F = 3/4 it lies between 0.2865 and the earlier upper bound 0.320272.",
+   "evidence": {
+    "level": "Community-reviewed",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 6,
+    "claims_not_checked": 0,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Yue Ma"
+   ],
+   "record": "r/PCR-5288.json"
+  },
+  {
+   "id": "PCR-4222",
+   "title": "Exact dephased Bell PPT cost and all maximizers at every interior fidelity",
+   "grade": "B",
+   "submitted": "2026-12-20",
+   "accepted": "2026-12-21",
+   "advance": "Exact PPT cost formula for rank-two dephased states, with all maximizing Bell spectra",
+   "direction": null,
+   "claim": "The PPT entanglement cost on the rank-two dephased line is given by a two-branch elliptic-integral formula, and at every 1/2 < F < 1 the maximizers among Bell spectra are exactly the permutations of (F, 1-F, 0, 0). At F = 3/4 the rank-two value lies in (0.3495989460, 0.3495989461) ebits per copy and the isotropic cost is below 0.320272.",
+   "holds_under": "Vanishing trace-norm error on the whole block under completely PPT-preserving channels; the analytic proof relies on cited literature theorems.",
+   "open": "The exact isotropic cost and the general non-binary cost remain open here.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 6,
+    "claims_not_checked": 0,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Denis Titov"
+   ],
+   "record": "r/PCR-4222.json"
+  },
+  {
+   "id": "PCR-4142",
+   "title": "Strict spectrum dependence of PPT entanglement cost for all 15/16 <= F < 1",
+   "grade": "B",
+   "submitted": "2026-12-20",
+   "accepted": "2026-12-21",
+   "advance": "PPT entanglement cost shown to depend on the Bell spectrum for all F from 15/16 to 1",
+   "direction": null,
+   "claim": "For 15/16 ≤ F < 1 the PPT entanglement cost of the rank-two dephased state exceeds that of the isotropic state with the same F by more than 11(1-F)/(480 ln 2) ebits per copy. Uniformly over Bell spectra with maximum 1-q, the cost is 1 - (q/2)log₂(1/q) + O(q).",
+   "holds_under": "Two-qubit Bell-diagonal states, vanishing-error cost under completely PPT-preserving channels.",
+   "open": "The exact costs are not determined; only bounds and leading asymptotics are given.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 6,
+    "claims_not_checked": 0,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 2,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Qingyun Qian",
+    "Huai-Ming Yu"
+   ],
+   "record": "r/PCR-4142.json"
+  }
+ ]
+}

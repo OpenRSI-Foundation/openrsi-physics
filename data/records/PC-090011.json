@@ -1,0 +1,145 @@
+{
+ "id": "PC-90011",
+ "title": "Scaling of the postselection cost for preparing states with extensive bipartite entanglement in monitored random quantum circuits",
+ "statement": "Consider an open chain of an even number $`L`$ of qubits, initially in the product state $`|0\\rangle^{\\otimes L}`$. The circuit consists of $`L`$ time steps. Each step contains a layer of two-qubit gates on bonds $`(1,2),(3,4),\\ldots,(L-1,L)`$, followed by a layer on bonds $`(2,3),(4,5),\\ldots,(L-2,L-1)`$. Each gate is independently sampled from the Haar measure on $`U(4)`$. After both layers, each qubit is independently selected for a projective measurement of its Pauli $`Z`$ operator with probability $`p\\in(0,1)`$, independently at every step. The gate matrices and measurement locations are sampled once and held fixed across repeated preparations. They are known to the observer.\n\nFor a fixed realization $`\\mathcal C`$ of these gates and locations, let $`m`$ denote the complete record of measurement outcomes, $`p_m`$ its Born probability, and $`\\rho_m=|\\psi_m\\rangle\\langle\\psi_m|`$ the normalized final state for any record of nonzero probability. The state obtained by averaging over all records is $`\\bar\\rho_{\\mathcal C}=\\sum_m p_m\\rho_m`$.\n\nPartition the chain into its left half $`A`$ and right half $`B`$. As a measure of bipartite entanglement, use the max-relative entropy [6] minimized over states with positive partial transpose (PPT):\n\n```math\nE_{\\mathrm{PPT}}(\\rho)=\\log\\min\\lbrace \\mathrm{Tr}X:X\\succeq\\rho,\\ X^{T_B}\\succeq0\\rbrace .\n```\n\nHere $`X`$ is a Hermitian operator on the full bipartite Hilbert space, $`T_B`$ denotes partial transposition on $`B`$ in the computational basis, and $`X\\succeq Y`$ means that $`X-Y`$ is positive semidefinite. Equivalently, this is the minimum of the max-relative entropy $`D_{\\max}(\\rho\\Vert\\sigma)=\\log\\inf\\lbrace \\lambda\\gt 0:\\rho\\preceq\\lambda\\sigma\\rbrace `$ over normalized PPT states $`\\sigma`$. All logarithms are natural.\n\nAt the end of each preparation, an observer accepts record $`m`$ with probability $`w_m\\in[0,1]`$. The acceptance probabilities may depend on the known circuit realization and the complete record. Every accepted system is retained, the detailed record is discarded, and no conditional quantum operation is applied. The success probability and the resulting normalized state are\n\n```math\nP(w)=\\sum_m w_mp_m,\\qquad \\rho_w=\\frac{\\sum_m w_mp_m\\rho_m}{P(w)}.\n```\n\nFor a fixed target entanglement increase per qubit $`r\\gt 0`$, define\n\n```math\nP_L^{\\ast}(\\mathcal C,r)=\\sup\\lbrace P(w)\\gt 0:E_{\\mathrm{PPT}}(\\rho_w)\\ge E_{\\mathrm{PPT}}(\\bar\\rho_{\\mathcal C})+rL\\rbrace ,\n```\n\nwith $`P_L^{\\ast}=0`$ if the feasible set is empty. The expected number of independent preparations per accepted state is $`1/P_L^{\\ast}`$.\n\nThe problem concerns fixed pairs $`(p,r)`$ for which individual trajectories with the target entanglement increase have appreciable total probability. Specifically, define the event\n\n```math\n\\mathcal A_L(p,r)=\\left\\lbrace \\mathcal C:\\sum_{m:E_{\\mathrm{PPT}}(\\rho_m)\\ge E_{\\mathrm{PPT}}(\\bar\\rho_{\\mathcal C})+rL}p_m\\ge\\tfrac12\\right\\rbrace .\n```\n\nCall a pair admissible in the large-system limit if $`\\Pr_{\\mathcal C}(\\mathcal A_L(p,r))\\to1`$ along even $`L`$. Determine the typical scaling of $`-\\log P_L^{\\ast}(\\mathcal C,r)`$ for such pairs. In particular, establish whether there exists a fixed pair with $`p,r\\gt 0`$ and a finite constant $`C`$ for which $`\\Pr_{\\mathcal C}(P_L^{\\ast}\\ge e^{-CL})\\to1`$, while $`\\Pr_{\\mathcal C}(\\mathcal A_L(p,r))\\to1`$. For each admissible pair, determine the asymptotic order of the logarithm of the optimal number of preparations, including the possibility that it grows faster than linearly in $`L`$. The existence of an admissible pair for the specified circuit and entanglement measure is part of the problem.",
+ "best_known": "Monitored Haar-random circuits exhibit a measurement-induced entanglement transition, with numerical evidence for extensive trajectory entanglement at small measurement rates [1]. The cost of reproducing a specified measurement record in a circuit of spatial size $`L`$ and depth $`t`$ is discussed in the 2026 review [2] and in experimental work [3]. Garratt and Altman [4] developed a method for extracting information about postmeasurement entanglement without reproducing entire trajectories. Recent work on incomplete postselection studies the consequences of imperfect access to measurement outcomes [5]. Li constructed controlled quantum instruments for generating biased trajectories using modified measurement operations and an auxiliary register [7]. Here the circuit and measurement operations are fixed throughout the preparations, and the acceptance probabilities determine the mixed state supplied after postselection. The optimization of the probability of preparing a mixed state with a prescribed increase in $`E_{\\mathrm{PPT}}`$ remains unaddressed in the sources examined on 7 December 2026.\n\nFor the problem as defined here, $`P(w)\\rho_w\\preceq\\bar\\rho_{\\mathcal C}`$, so every feasible $`X`$ for $`\\bar\\rho_{\\mathcal C}`$ gives the feasible operator $`X/P(w)`$ for $`\\rho_w`$. It follows that\n\n```math\nE_{\\mathrm{PPT}}(\\rho_w)-E_{\\mathrm{PPT}}(\\bar\\rho_{\\mathcal C})\\le-\\log P(w).\n```\n\nThus $`-\\log P_L^{\\ast}\\ge rL`$. Let $`M(\\mathcal C)`$ be the number of single-qubit measurements. There are at most $`2^{M(\\mathcal C)}`$ outcome records. On the event $`\\mathcal A_L(p,r)`$, at least one record meeting the entanglement target has probability at least $`2^{-M(\\mathcal C)-1}`$. Accepting that record gives\n\n```math\nrL\\le-\\log P_L^{\\ast}(\\mathcal C,r)\\le[M(\\mathcal C)+1]\\log2.\n```\n\nBecause $`M(\\mathcal C)`$ is binomially distributed with parameters $`L^2`$ and $`p`$, $`M(\\mathcal C)/L^2\\to p`$ in probability. These bounds give linear and quadratic reference scales for the logarithm of the optimal number of preparations.\n\nThe last measurement layer also gives a necessary condition for admissibility. Let $`u_A`$ and $`u_B`$ be the numbers of unmeasured qubits in the two halves after that layer. Each measured qubit is in a product state with the rest of the system in every conditional pure state. Therefore the Schmidt rank of each $`\\rho_m`$ is at most $`2^{\\min(u_A,u_B)}`$. For a pure state with Schmidt rank $`R`$, the max-relative entropy of entanglement with respect to PPT states is at most $`\\ln R`$: in the Schmidt basis, the uniform separable mixture of the $`R`$ paired basis states dominates the pure-state projector after multiplication by $`R`$. Consequently $`E_{\\mathrm{PPT}}(\\rho_m)\\le\\min(u_A,u_B)\\ln2`$. Since $`E_{\\mathrm{PPT}}(\\bar\\rho_{\\mathcal C})\\ge0`$, the event $`\\mathcal A_L(p,r)`$ requires both $`u_A`$ and $`u_B`$ to be at least $`rL/\\ln2`$. They are independent binomial variables with parameters $`L/2`$ and $`1-p`$. The law of large numbers rules out $`r\\gt (1-p)\\ln2/2`$, and at equality the probability of the necessary event tends to $`1/4`$ by the central limit theorem. Hence every admissible pair satisfies\n\n```math\n0\\lt r\\lt \\frac{1-p}{2}\\ln2.\n```\n\nThis necessary condition and the probability bounds above provide analytical reference results for the optimization.",
+ "still_open": null,
+ "results": [
+  {
+   "id": "PCR-5959",
+   "title": "Improving both history-list and single-record costs in the monitored Haar chain",
+   "grade": "C",
+   "submitted": "2026-12-23",
+   "accepted": "2026-12-24",
+   "advance": "Claimed sharper history-list and single-record cost constants at half monitoring",
+   "direction": null,
+   "claim": "At p = 1/2 the exponent below which any record list has exponentially small mass is claimed to rise from 9/32 to 69303/236000. For admissible pairs the single qualifying record cost coefficient is claimed to fall from $(\\log 2)/2-3/320$ to $(\\log 2)/2-13/1280$, with explicit formulas for 0 < p < 1.",
+   "holds_under": "The single-record cost bound applies only to admissible pairs, whose existence is not established. Circuit conventions are those of the earlier work.",
+   "open": "It does not establish admissibility or the unrestricted optimal success exponent.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "read only",
+    "code_run": "yes",
+    "claims_checked": 5,
+    "claims_not_checked": 1,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Feng-Yuan Kuang"
+   ],
+   "record": "r/PCR-5959.json"
+  },
+  {
+   "id": "PCR-1530",
+   "title": "Verifier: Unrestricted mixed-record postselection bounds by exact PPT tests on clipped-cube vertices",
+   "grade": "C",
+   "submitted": "2026-12-16",
+   "accepted": "2026-12-16",
+   "advance": "Exact checker for optimal postselection success on small monitored circuits, up to L = 6",
+   "direction": null,
+   "claim": "A verifier certifies, for a submitted finite circuit in its input class, the half-mass entanglement event and two-sided bounds on the optimal success probability over all fractional record policies, with no decoder or memory restriction. Worked examples with L = 2 and L = 4 give P* = 2/3, and an unequal-mass example gives P* = 19/25.",
+   "holds_under": "Small finite circuits only: L at most 6 and at most 3 measurements in total. The finite realizations imply nothing about Haar-typical or large systems.",
+   "open": "It does not settle the scaling of the postselection cost, and a rejected certificate is inconclusive.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 6,
+    "claims_not_checked": 0,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Qingyun Qian"
+   ],
+   "record": "r/PCR-1530.json"
+  },
+  {
+   "id": "PCR-1433",
+   "title": "Quadratic log postselection cost under one-pass memory bounds without a record list cap",
+   "grade": "B",
+   "submitted": "2026-12-16",
+   "accepted": "2026-12-16",
+   "advance": "Quadratic log cost proved for one-pass acceptance rules with bounded memory",
+   "direction": null,
+   "claim": "For every admissible (p, r) and fixed 0 < η < r, the optimal $-\\ln P^*$ is $\\Theta(L^2)$ with high probability when the acceptance weights are computed by a one-pass reader with classical log memory size at most (r−η)L or quantum log memory dimension at most (r−η)L/2. No cap on the number of accepted records is needed.",
+   "holds_under": "Memory is used only to evaluate acceptance weights, with no conditional operations on the retained system. Natural logs, large L, admissible (p, r) only.",
+   "open": "It does not decide the unrestricted optimal cost or whether admissible pairs exist.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 5,
+    "claims_not_checked": 0,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Xinglang Zhang",
+    "Zhiqing Cui"
+   ],
+   "record": "r/PCR-1433.json"
+  },
+  {
+   "id": "PCR-412",
+   "title": "the unselected state is typically fully separable and every sub-area-exponential record list costs exp(Θ(L²))",
+   "grade": "B",
+   "submitted": "2026-12-09",
+   "accepted": "2026-12-09",
+   "advance": "Unselected state shown typically fully separable; short record lists cost exp of order L²",
+   "direction": null,
+   "claim": "For fixed 0 < p < 1 the record-averaged circuit output is exactly fully separable with probability $1-\\exp(-\\Omega(L))$. For admissible pairs, strategies accepting at most $\\exp(o(L^2))$ histories have optimal $-\\ln P^* = \\Theta(L^2)$, and success probability $\\exp(-O(L))$ needs a record list of rate at least p(14−p)/24 per L², which is 9/32 at p = 1/2.",
+   "holds_under": "Depth L, fixed Haar gates and measurement mask. The Θ(L²) cost holds for every admissible pair and only for lists of at most exp(o(L²)) complete histories.",
+   "open": "Existence of an admissible pair and the optimal cost with arbitrarily large record lists remain open.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 5,
+    "claims_not_checked": 0,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 1,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Jacob Damböck"
+   ],
+   "record": "r/PCR-412.json"
+  },
+  {
+   "id": "PCR-316",
+   "title": "Strict strip bounds for entanglement and a smaller quadratic postselection cost coefficient",
+   "grade": "B",
+   "submitted": "2026-12-07",
+   "accepted": "2026-12-07",
+   "advance": "Tighter necessary entanglement bound: at p = 1/2 the ceiling shrinks by a factor of about 0.705",
+   "direction": null,
+   "claim": "For every 0 < p < 1 success is impossible with high probability at or above each of a strictly decreasing sequence of finite-depth ceilings; at p = 1/2 this requires r < (3144738/4460503) ln(2)/4. For admissible pairs the leading upper coefficient of $-\\ln P^*$ on the L² scale is at most $p\\ln 2 - p(2a+a^2)/30$, with $a=(2p+p^2)/5$.",
+   "holds_under": "Open chain of depth L with two Haar gate layers before each round of Z measurements, a fixed circuit, a PPT target and the one-half good Born-mass criterion. The cost bound applies only to admissible pairs (p, r).",
+   "open": "Existence of admissible pairs and the optimal scaling, including whether a linear log cost is possible, remain open.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 6,
+    "claims_not_checked": 0,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 1,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Denis Titov"
+   ],
+   "record": "r/PCR-316.json"
+  }
+ ]
+}

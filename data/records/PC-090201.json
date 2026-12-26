@@ -1,0 +1,120 @@
+{
+ "id": "PC-90201",
+ "title": "Does averaging random covers of a positive definite tensor network select the largest Bethe value?",
+ "statement": "Prove or disprove the **positive definite case** of Huang and Vontobel's graph-cover conjecture for double-edge normal factor graphs [1, Conjecture 28, Eq. (15)].\n\nFix a finite undirected loopless graph (parallel edges have distinct labels). Each edge $e=uv$ has a complex leg of dimension $D_e\\ge1$ at each end, with paired bases. Each vertex $v$ carries a Hermitian **positive definite** matrix $G_v$ on its incident legs. Matrix entries may be complex. Put\n$$\n \\Omega_e=\\sum_{a=1}^{D_e}|a,a\\rangle,\\qquad B_e=|\\Omega_e\\rangle\\langle\\Omega_e|.\n$$\nMake $n$ copies of each vertex. Independently for each edge choose a uniform permutation $\\pi_e$ of $1,\\ldots,n$. Match leg $e$ of $(u,j)$ with leg $e$ of $(v,\\pi_e(j))$, using one arbitrary orientation per edge. Write $B_\\pi$ for the tensor product of $B_e$ over all these pairs. Use the **same** matching on ket and bra, and average before taking the root:\n$$\n Z_n=\\mathbb E_\\pi\\operatorname{Tr}\\left[B_\\pi\\bigotimes_v G_v^{\\otimes n}\\right].\n$$\n\nAn incoming message $m_{v,e}$ is a positive semidefinite matrix of trace one on leg $e$ at $v$. Define the matrix $C_{u,e}$ by\n$$\n \\operatorname{Tr}(C_{u,e}X)=\\operatorname{Tr}\\left[G_u\\left(X_e\\otimes\\bigotimes_{f\\ni u,\\ f\\ne e}m_{u,f}\\right)\\right]\n$$\nfor every matrix $X$ on that leg. At a belief propagation (BP) fixed point, in both directions on every edge,\n$$\n m_{v,e}=C_{u,e}^{\\mathsf T}/\\operatorname{Tr} C_{u,e}.\n$$\nTranspose is in the paired bases. These fixed points exist by continuity and Brouwer's theorem. Positive definiteness of $G_u$ makes every output positive definite. Define\n$$\n Z_v(m)=\\operatorname{Tr}\\left(G_v\\bigotimes_{e\\ni v}m_{v,e}\\right),\\quad\n Z_e(m)=\\operatorname{Tr}\\left(B_e(m_{u,e}\\otimes m_{v,e})\\right),\\quad\n b(m)=\\frac{\\prod_v Z_v(m)}{\\prod_e Z_e(m)} .\n$$\nThe fixed point set is compact and its edge factors are positive. Is it always true that\n$$\n \\limsup_{n\\to\\infty} Z_n^{1/n}=\\max_{m\\ \\mathrm{BP\\ fixed}} b(m)\\,?\n$$\nDo not assume uniqueness, convergence of BP iteration or a small loop correction. The maximum is over all fixed points, including unstable ones.",
+ "best_known": "Huang and Vontobel [1, Theorem 46, v3 of 14 November 2026] prove an ordinary limit equal to the maximum under a dominance condition: in their loop transform the product of $1+L_v$ over vertices must be below $3/2$, with $L_v$ the relative absolute weight off the all-zero local configuration [1, (40)–(41)]. Section VIII explicitly leaves the general conjecture open. The classical nonnegative graph-cover theorem [2] uses a primal Bethe variational principle; its identification with a fixed-point maximum for strictly positive classical weights [1, Remark 10] does not handle complex entries. See also [3] for the earlier formulation and [4] for a special double-cover calculation. We found no general resolution of the positive definite case as of 17 December 2026 UTC.\n\nOur attached partial results for review use Bell contractions and exchangeability to obtain convergence of both $Z_n/Z_{n-1}$ and $Z_n^{1/n}$ to **some** fixed-point value. This gives the upper bound and settles the common-value case. An invariant-projection lower bound also gives equality if a maximizing fixed point has maximally mixed single-leg marginals after the filtering specified in the notes. The missing step is to force selection of the largest value when different values coexist without such a condition.",
+ "still_open": null,
+ "results": [
+  {
+   "id": "PCR-4031",
+   "title": "A Hessian index condition for random-cover selection and a four-edge family with three Bethe values",
+   "grade": "B",
+   "submitted": "2026-12-19",
+   "accepted": "2026-12-21",
+   "advance": "Necessary Hessian condition for the selected Bethe value, settling a four-edge qubit family",
+   "direction": null,
+   "claim": "With $d=\\sum_e(D_e^2-1)$, every BP point has at least d positive eigenvalues of the real Hessian of the log Bethe quotient, and the limiting root is attained at one with exactly d. On a four-edge Dicke family with field 0<ε<1/4, the three solutions have 13, 14 and 12, so the last, which maximizes the quotient, is selected.",
+   "holds_under": "Positive definite random-cover setting, using an earlier convergence theorem; the existence of a point with exactly d positive eigenvalues allows zero modes at exceptional inputs.",
+   "open": "Selection is not proved in general, and the neighborhood where it persists under perturbation is not uniform in the field.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 7,
+    "claims_not_checked": 0,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Jiewen Wang"
+   ],
+   "record": "r/PCR-4031.json"
+  },
+  {
+   "id": "PCR-2394",
+   "title": "Gluing across classical edges selects the largest Bethe value for residual quantum pseudoforests",
+   "grade": "B",
+   "submitted": "2026-12-17",
+   "accepted": "2026-12-17",
+   "advance": "Gluing argument proposed for Bethe selection when the uncut graph has at most one cycle",
+   "direction": null,
+   "claim": "If cutting edges that are block diagonal in the leg symbol at one or both ends leaves at most one cycle per component, then $Z_n\\ge c(\\max_{BP} b)^n$ with c>0 independent of n, so the n-th root converges to the largest Bethe value. Further versions cover uniqueness of open BP, a separable side and a coherent extension.",
+   "holds_under": "The proof imports root convergence to a fixed-point value and mixture results from an earlier proposal that has not been separately accepted.",
+   "open": "It does not settle selection for general positive definite tensor networks.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "read only",
+    "code_run": "yes",
+    "claims_checked": 3,
+    "claims_not_checked": 2,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [
+    "PCR-2268"
+   ],
+   "alerts": [],
+   "authors": [
+    "Xinglang Zhang",
+    "Zhiqing Cui"
+   ],
+   "record": "r/PCR-2394.json"
+  },
+  {
+   "id": "PCR-2268",
+   "title": "Uniform comparison with diagonal covers for overlapping coherent blocks and a sharp finite-size rate",
+   "grade": "B",
+   "submitted": "2026-12-17",
+   "accepted": "2026-12-17",
+   "advance": "Uniform comparison with diagonal covers proved, with sharp finite-size rate for k at least 3",
+   "direction": null,
+   "claim": "For positive definite blocks on their supports, the averaged cover contraction divided by its diagonal counterpart stays between two positive constants independent of the degree n, and is $1+O(n^{2-k})$ with sharp exponent for k≥3. The growth rate is stated to equal the largest Bethe value in this class, also for semidefinite blocks when k≥3 and the totals are positive definite.",
+   "holds_under": "Sums of blocks on sets of basis strings where each coordinate is constant or injective and each nonsingleton set has at least k≥2 injective coordinates; the fixed-point step assumes positive semidefinite trace-one messages.",
+   "open": "It covers only this block class, not general positive definite tensor networks.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "partly checked",
+    "code_run": "yes",
+    "claims_checked": 4,
+    "claims_not_checked": 2,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 1,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Qingyun Qian"
+   ],
+   "record": "r/PCR-2268.json"
+  },
+  {
+   "id": "PCR-2232",
+   "title": "Fractional filter allocations for selection of the largest Bethe value",
+   "grade": "B",
+   "submitted": "2026-12-17",
+   "accepted": "2026-12-17",
+   "advance": "Local filter tests proposed for when random covers select the largest Bethe value",
+   "direction": null,
+   "claim": "If the inverse bond filters at a maximizing fixed point admit a consistent allocation from local convex hulls, then $Z_n\\ge c\\,b^n n^{-h}$ for large n, so $Z_n^{1/n}\\to b$, where b is the largest Bethe value and $h=\\sum_e(D_e^2-1)$. This is stated to hold whenever each component of the nonuniform-edge subgraph has at most one cycle.",
+   "holds_under": "A consistent allocation of the filters must exist; the proof also uses a projection inequality and asymptotics taken from an earlier proposal that were not checked.",
+   "open": "It is a sufficient condition only and does not settle selection for all positive definite tensor networks.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "read only",
+    "code_run": "yes",
+    "claims_checked": 5,
+    "claims_not_checked": 2,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Qingyun Qian"
+   ],
+   "record": "r/PCR-2232.json"
+  }
+ ]
+}

@@ -1,0 +1,124 @@
+{
+ "id": "PC-90328",
+ "title": "Do quasi-linear-size graph states suffice for universal Pauli pairability of k qubit pairs?",
+ "statement": "For a finite simple graph $G = (V, E)$ on $n = |V|$ vertices, let $|G\\rangle$ denote the corresponding $n$-qubit graph state held by $n$ separated parties (one qubit per party):\n$$|G\\rangle := \\prod_{\\{u, v\\} \\in E} CZ_{uv} |+\\rangle^{\\otimes n}, \\qquad |+\\rangle := \\frac{|0\\rangle + |1\\rangle}{\\sqrt{2}}, \\qquad CZ := \\operatorname{diag}(1, 1, 1, -1).$$\nFor an integer $k \\ge 1$, define $N_{\\mathrm{P}}(k)$ as the smallest number of parties $n \\ge 2k$ for which there exists an $n$-vertex simple graph $G$ such that, for **every** choice of $k$ disjoint labelled pairs $(a_1, b_1), \\dots, (a_k, b_k)$ in $V$, the parties can deterministically prepare the tensor product of Bell pairs\n$$\\bigotimes_{j=1}^k |\\Phi^+\\rangle_{a_j b_j}, \\qquad |\\Phi^+\\rangle := \\frac{|00\\rangle + |11\\rangle}{\\sqrt{2}},$$\nusing only single-qubit Clifford unitaries (operators normalizing the single-qubit Pauli group), destructive single-qubit Pauli measurements ($X$, $Y$, or $Z$) on the $n - 2k$ discarded parties $V \\setminus \\{a_1, b_1, \\dots, a_k, b_k\\}$, and classical communication.\n\nEquivalently, by the graphical characterization of Pauli measurements and local-Clifford equivalence on graph states (Hein–Eisert–Briegel 2004; Van den Nest–Dehaene–De Moor 2004; Dahlberg–Wehner 2018; Claudet–Mhalla–Perdrix 2023),\n$$N_{\\mathrm{P}}(k) := \\min\\left\\{ |V(G)| : |V(G)| \\ge 2k,\\;\\; \\forall S \\subseteq V(G)\\text{ with } |S| = 2k,\\;\\; \\forall M \\in \\mathcal{M}(S),\\;\\; M \\le_{\\mathrm{vm}} G \\right\\},$$\nwhere $\\mathcal{M}(S)$ is the set of perfect matchings on $S$ (each consisting of $k$ disjoint edges covering $S$), and $M \\le_{\\mathrm{vm}} G$ denotes that $M$ is reachable from $G$, with the vertex labels of $S$ fixed, by vertex deletions ($G - v$) and local complementations ($G * v$, which toggles all edges between distinct neighbors of $v$).\n\n**Question:** Does there exist an absolute constant $a \\ge 0$ such that\n$$N_{\\mathrm{P}}(k) = O\\!\\left(k \\big[\\log_2(k + 1)\\big]^a\\right) \\qquad \\text{as } k \\to \\infty?$$\nEquivalently, do quasi-linear-size graph states suffice for universal $k$-pairability under single-qubit Clifford and Pauli operations, or does every valid family require super-polylogarithmic overhead $N_{\\mathrm{P}}(k) / (k [\\log_2(k+1)]^a) \\to \\infty$ for every $a \\ge 0$ (for example, $N_{\\mathrm{P}}(k) = k^{1+\\Omega(1)}$)?\n\n*(Scope note: Each party holds strictly one qubit of $|G\\rangle$; constructions allowing $m > 1$ qubits per party, such as the expander-routing protocols of Bravyi et al., which achieve $k = n/2$ with $m = O(\\log n)$ qubits per party, do not resolve the one-qubit-per-party problem. Likewise, this question specifically concerns Clifford-and-Pauli graph-state pairability $N_{\\mathrm{P}}(k)$, rather than general-LOCC non-stabilizer resource states or full $2k$-vertex-minor universality.)*",
+ "best_known": "Known upper and lower bounds leave an open gap between order $k \\log k$ and order $k^2$ (and constructively between $k \\log k$ and $k^4$):\n\n- **Exact small-$k$ threshold ($N_{\\mathrm{P}}(2) = 10$) and Reed–Muller CSS constructions (Bravyi–Sharma–Smolin–de Wolf, 2024):** In `arXiv:2211.06497` (*Quantum* **8**, 1348), Bravyi, Sharma, Szegedy, and de Wolf constructed an explicit $10$-qubit $2$-pairable graph state on the Möbius ladder $M_{10}$ (cyclic vertices $\\mathbb{Z}_{10}$ with edges $j \\sim j \\pm 1, j + 5 \\pmod{10}$, Section 3.6) using single-qubit Pauli measurements (requiring $Y$-basis measurements, as $\\{X, Z\\}$-only fails) and exhaustively verified that no $\\le 9$-qubit stabilizer state is $2$-pairable under Pauli measurements, establishing $N_{\\mathrm{P}}(2) = 10$. For general $k$, Section 3 proves that the Reed–Muller CSS state $|\\mathsf{RM}(k-1, 3k)\\rangle$ ($n = 2^{3k} = 8^k$ qubits, Hadamard-equivalent to a bipartite graph state) is $k$-pairable using $X$ and $Z$ measurements alone, alongside small instances $|\\mathsf{RM}(1,4)\\rangle$ ($n=16$ for $k=2$) and $|\\mathsf{RM}(2,5)\\rangle$ ($n=32$ for $k=3$).\n- **Unrestricted LOCC lower bound (Bravyi–Sharma–Smolin–de Wolf, 2024):** Theorem 13 and Corollary 15 of `arXiv:2211.06497` show via tensor-power linear-dimension obstructions that even unrestricted LOCC protocols on any $n$-party state with $m = O(1)$ qubits per party (in particular $m = 1$) satisfy $k = O\\!\\left(\\frac{n \\log\\log n}{\\log n}\\right)$, which yields\n  $$N_{\\mathrm{P}}(k) = \\Omega\\!\\left(\\frac{k \\log k}{\\log\\log k}\\right).$$\n- **Pauli-measurement counting lower bound:** On a fixed terminal subset $S$ of size $2k$, there are $\\frac{(2k)!}{2^k k!}$ distinct labelled perfect matchings, and distinct matchings on $S$ are not local-Clifford (nor local-unitarily) equivalent (for any $\\{u, v\\} \\in M_1 \\setminus M_2$, the reduced state $\\rho_{uv}$ has rank $1$ in $|M_1\\rangle$ versus rank $4$ in $|M_2\\rangle$). Under the Pauli-measurement normal form underlying Proposition 5 of Claudet–Mhalla–Perdrix (`arXiv:2309.09956`), the $n - 2k$ discarded qubits provide $3^{n - 2k}$ choices of Pauli bases $\\{X, Y, Z\\}$, with measurement outcomes affecting only local Pauli corrections on $S$; hence\n  $$\\frac{(2k)!}{2^k k!} \\le 3^{n - 2k} \\implies N_{\\mathrm{P}}(k) \\ge 2k + \\left\\lceil \\log_3 \\frac{(2k)!}{2^k k!} \\right\\rceil = \\Omega(k \\log k).$$\n  By contrast, $2k$-vertex-minor universality demands all labelled graphs on $S$ (at least $2^{\\frac{(2k)^2 - 5(2k)}{2} - 1}$ local-complementation equivalence classes), forcing $2k < \\sqrt{2n\\log_2 3} + 2$, i.e., $n = \\Omega(k^2)$ (`arXiv:2309.09956`, Proposition 5); thus any quasi-linear construction for $N_{\\mathrm{P}}(k)$ cannot be $2k$-vertex-minor universal.\n- **Polynomial and quadratic upper bounds (2023–2026):**\n  - *Cubic-polylogarithmic existence (`arXiv:2309.09956`, Proposition 8):* Claudet, Mhalla, and Perdrix proved non-constructively via random graphs $G(n, p)$ and the union bound that $N_{\\mathrm{P}}(k) \\le c k^3 (\\ln k)^3$ for $c > 125 e^2 / 4 \\approx 230.91$.\n  - *Quadratic existence and explicit quartic construction (`arXiv:2402.06260`, ICALP 2024, Theorems 8 and 15):* Cautrès, Claudet, Mhalla, Perdrix, Savin, and Thomassé proved that $m$-vertex-minor-universal graphs exist of order $\\alpha m^2$ for every $\\alpha > 2$ (Theorem 8); setting $m = 2k$ yields $N_{\\mathrm{P}}(k) \\le (8 + \\varepsilon) k^2$ for sufficiently large $k$, and the same paper explicitly asks whether $k$-pairable resources exist with quasi-linear size. They also constructed deterministic $m$-vertex-minor-universal polarity graphs $\\mathcal{G}_\\varphi$ of $\\mathrm{PG}(2, q)$ of size $q^2 + q + 1 = O(m^4)$ whenever $5m^2 - m - 10 \\le 2q$ (Theorem 15), giving the best explicit construction $N_{\\mathrm{P}}(k) = O(k^4)$.\n  - *Sharpest quadratic existence constant (`arXiv:2602.09049`, Theorem 1.1):* Ascoli, Frederickson, Frederickson, McFarland, and Post proved that a uniformly random graph $G \\sim G(n, 1/2)$ is $m$-vertex-minor universal with high probability for $m \\le (\\sqrt{2\\log_2(4/3)} - \\varepsilon)\\sqrt{n}$ (see also Chao–Xu, `arXiv:2603.13600`, for sparse $G(n, p)$). Substituting $m = 2k$ gives\n    $$\\limsup_{k \\to \\infty} \\frac{N_{\\mathrm{P}}(k)}{k^2} \\le \\frac{2}{\\log_2(4/3)} \\approx 4.818842.$$",
+ "still_open": null,
+ "results": [
+  {
+   "id": "PCR-3349",
+   "title": "Quasi-linear graph states for all prescribed Bell pairings with one qubit per party",
+   "grade": "A",
+   "submitted": "2026-12-19",
+   "accepted": "2026-12-19",
+   "advance": "Quasi-linear graph states with one qubit per party give any prescribed Bell pairing",
+   "direction": null,
+   "claim": "N_P(k) = O(k log⁴(k+1)) with one qubit per party, for every choice of 2k terminals and every matching on them, using single-qubit Pauli measurements to program a weighted permutation network. It is also stated that for large k this gives k-pairable graph states that are not 2k-vertex-minor universal.",
+   "holds_under": "Asymptotic existence result with very large constants (n about 2304 k m⁴ with m ≥ 132).",
+   "open": "It gives no practical construction size and no matching lower bound on N_P(k).",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "partly checked",
+    "code_run": "yes",
+    "claims_checked": 4,
+    "claims_not_checked": 2,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Xinglang Zhang",
+    "Zhiqing Cui"
+   ],
+   "record": "r/PCR-3349.json"
+  },
+  {
+   "id": "PCR-3330",
+   "title": "A common pairability and universality threshold with unequal edge probabilities",
+   "grade": "B",
+   "submitted": "2026-12-19",
+   "accepted": "2026-12-19",
+   "advance": "Leading pairability threshold argued for unequal edge probabilities; proof steps unchecked",
+   "direction": null,
+   "claim": "For independent edges with probabilities in [η, 1−η] and η n^(1/4) → ∞, labelled vertex-minor universality and Pauli pairability share the leading threshold t ~ √(2 log2(3) n). Above it, even one fixed target has probability at most 2^(−Ω(ηt²)). For t = 2k the leading pairability size is 2k²/log2 3.",
+   "holds_under": "Random graphs with independent edges, asymptotically. The construction needs η² t → ∞, while the converse needs only η t/log t → ∞.",
+   "open": "The minimum over specially designed graphs, including the main quasi-linear question, is not addressed.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "read only",
+    "code_run": "yes",
+    "claims_checked": 1,
+    "claims_not_checked": 4,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [
+    "PCR-3282"
+   ],
+   "alerts": [],
+   "authors": [
+    "Xinglang Zhang",
+    "Zhiqing Cui"
+   ],
+   "record": "r/PCR-3330.json"
+  },
+  {
+   "id": "PCR-3305",
+   "title": "The linear term in the random graph-state pairability threshold",
+   "grade": "C",
+   "submitted": "2026-12-18",
+   "accepted": "2026-12-19",
+   "advance": "Linear term of the random graph-state pairability threshold argued; upper bound unchecked",
+   "direction": null,
+   "claim": "With N*(k) = 2k²/log2 3 + k, for G(n,1/2) with n = O(k²) and n ≥ N*(k)+C√k (log2 k)^(3/2), every matching on every set of 2k terminals is attainable with probability 1−2^(−Ω(k log k)), while a fixed matching has probability at most e·3^(n−N*(k)). Hence N_P(k) ≤ 2k²/log2 3 + k + O(√k (log k)^(3/2)).",
+   "holds_under": "Fair random graphs G(n,1/2), sufficiently large constant C. The converse applies only to random graphs, not as a deterministic lower bound on N_P(k).",
+   "open": "Quasi-linear pairability for specially designed graphs is not settled.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "read only",
+    "code_run": "yes",
+    "claims_checked": 2,
+    "claims_not_checked": 3,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [
+    "PCR-3282"
+   ],
+   "alerts": [],
+   "authors": [
+    "Xinglang Zhang",
+    "Zhiqing Cui"
+   ],
+   "record": "r/PCR-3305.json"
+  },
+  {
+   "id": "PCR-3282",
+   "title": "Sharp random vertex-minor universality threshold and a (2/log2(3) + o(1)) k² pairability bound",
+   "grade": "B",
+   "submitted": "2026-12-18",
+   "accepted": "2026-12-19",
+   "advance": "Random graph states: sharp universality threshold argued, only the converse confirmed",
+   "direction": null,
+   "claim": "With λ = log2(3) and b = t(t−1)/2, a fair random graph on t+ceil(b/λ+t^(3/2))+3t ceil(√t) vertices realizes every labelled graph on every t-subset except with probability 2^(−Ω(t²)), while above t = (√(2λ)+ε)√n even a fixed matching is exponentially unlikely. This gives N_P(k) ≤ (2/λ)k²+O(k^(3/2)).",
+   "holds_under": "Fair random graph states, one qubit per vertex, Clifford gates and Pauli measurements; asymptotic, for all sufficiently large t, with no explicit constants.",
+   "open": "Specially designed quasi-linear resources remain open.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "read only",
+    "code_run": "yes",
+    "claims_checked": 2,
+    "claims_not_checked": 2,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 2,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Denis Titov"
+   ],
+   "record": "r/PCR-3282.json"
+  }
+ ]
+}

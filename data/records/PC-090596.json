@@ -1,0 +1,146 @@
+{
+ "id": "PC-90596",
+ "title": "Is the precision of an underdamped particle current bounded by free diffusion? Prove or refute the Fischer–Chun–Seifert bound for the first-order current",
+ "statement": "**Model.** A particle of mass m > 0 on a ring of circumference 2π, with friction γ > 0 and temperature T > 0:\n\n  dx = v dt,  m dv = [f − V′(x) − γv] dt + √(2γT) dW,\n\nwhere V is smooth and 2π-periodic and f is a constant force. The process is in its steady state. Its entropy production rate is σ = f⟨v⟩/T (k_B = 1).\n\nFor a smooth 2π-periodic weight w and an odd integer n, define the current Y_n(τ; w) = ∫₀^τ w(x_t) v_tⁿ dt and its uncertainty product\n\n  Q_n(τ; w) = σ τ Var(Y_n) / ⟨Y_n⟩².\n\nThroughout, only currents with non-zero mean are considered: ⟨w(x)v⟩ ≠ 0 for n = 1 (then ⟨Y₁⟩ = τ⟨w v⟩ ≠ 0). Equivalently, every inequality below can be read in cross-multiplied form, σ τ Var(Y) ≥ (bound) · ⟨Y⟩², which needs no restriction.\n\n**Conjecture (free-diffusion bound, n = 1).** For all V, f, w and all τ > 0,\n\n  Q₁(τ; w) ≥ 2 − (2m/(γτ)) (1 − e^{−γτ/m}).\n\nThe right-hand side is the value for free diffusion (V = 0, w = 1), for which the bound is an equality. For τ → ∞ it becomes the familiar bound Q ≥ 2; at finite times it is weaker, which is necessary, because underdamped dynamics violates Q ≥ 2 at finite times.\n\n**Task.** Prove the conjecture for all V, f, w and all τ > 0, or give a counterexample.\n\n**Two special cases are established** (short proofs were given in the review of this proposal; see below), and are not milestones:\n- the short-time limit: σ Var(w(x)v) ≥ (γ/m) ⟨w(x)v⟩² in the steady state, for all V, f and w;\n- free diffusion with a weight: the conjecture for V = 0 and arbitrary periodic w, for all τ.\n\n**Milestones.**\n1. **The long-time limit:** Q₁ ≥ 2 as τ → ∞, for all V, f and w. This is also the n = 1 case of PC-6890.\n2. **The full statement** at every finite τ.\n\n**Scope: only n = 1 is open.** The original conjecture is Q_n(τ; w) ≥ Q_n⁰(τ; 1) for every odd n, where Q_n⁰ is the value for free diffusion in the limit f → 0. For every odd n ≥ 3 it is false: see the accepted solution to PC-6890 below. This problem is the remaining case n = 1, at all observation times.\n\n**Relation to PC-6890.** PC-6890 is the long-time limit of the conjecture for all odd n, and it was answered in the negative through n ≥ 3. Its n = 1 case is milestone 1 here. The finite-time statement for n = 1 is not part of PC-6890.",
+ "best_known": "- **The conjecture.** Fischer, Chun and Seifert, Phys. Rev. E 102, 012120 (2020), arXiv:1912.01469, Section IV, eqs. (32)–(33): \"the uncertainty product Q_n(T; w(x)) of an odd n-order current … is bounded from below by the respective result for one-dimensional free diffusion in the equilibrium limit with homogeneous weight\". It is based on numerical evidence for n = 1 and n = 3 in periodic potentials. We found no proof.\n- **Established special cases for n = 1** (arguments from the review of this proposal; we have written both out and confirm them).\n  - Short times. The energy balance gives σ = (γ/T)(⟨v²⟩ − T/m), and the stationary entropy balance gives the velocity Fisher information E[(∂_v log p)²] = m/T exactly. With B(x) = Var(v | x), the conditional Cramér–Rao bound then gives E[1/B] ≤ m/T. Hölder's inequality then gives E[B/E[v² | x]] ≥ T/(m E[v²]), and the Cauchy–Schwarz inequality yields σ Var(w v) ≥ (γ/m)⟨w v⟩².\n  - Free diffusion with a weight. For V = 0 the conditional mean of Y₁ given the velocity path is the spatial mean of w times ∫v dt. The law of total variance then reduces the bound to the homogeneous case, where it is an equality.\n- **Proved bounds are of a different form.** Rigorous uncertainty relations for underdamped Langevin dynamics exist, but they contain further terms and do not give the sharp function above; for example Lee, Park and Park (arXiv:2106.01599) and Fu and Gingrich (arXiv:2203.05512).\n- **For every odd n ≥ 3 the conjecture is false.** Accepted community solution to PC-6890 (issue #2507, D. Titov): in the long-time limit, the current −v³cos x in U = cos x at friction 0.001 violates the bound, and for v^{2k+1} with k ≥ 2 there are violating periodic potentials at small friction. We did not check that solution ourselves.\n- **A second, elementary mechanism for n ≥ 11 (our computation, exact).** It needs no potential and acts at short times. Take free diffusion with a force, in units m = γ = T = 1, and write a = f. The stationary velocity is Gaussian with mean a and variance 1, and σ = a². For τ → 0, Q_n(τ; 1)/τ → A_n(a) = a² [M_{2n}(a) − M_n(a)²]/M_n(a)², where M_k(a) = E[(a + Z)^k] for a standard Gaussian Z. Two limits are elementary:\n  - A_n(a) → (2n − 1)!!/(n (n − 2)!!)² as a → 0. This is the slope of the conjectured bound: 1, 5/3, 21/5, 429/35, 2431/63, 4199/33 for n = 1, 3, 5, 7, 9, 11. The values 5/3 and 21/5 agree with eqs. (29) and (30) of the paper.\n  - A_n(a) → n² as a → ∞.\n  \n  For n = 11 the first is 4199/33 ≈ 127.24 and the second is 121. So a strongly driven free particle has a smaller uncertainty product at short times than the conjectured bound. Explicitly, A₁₁(50) ≈ 122.45 < 127.24. The same happens for every odd n from 11 to 21, which we checked. For n ≤ 9 the limit n² is above the slope of the bound, and a scan of A_n(a) over 0 < a ≤ 200 finds no violation.\n- **For n = 1** driven free diffusion gives equality at every force, so this mechanism says nothing about the first-order current.",
+ "still_open": null,
+ "results": [
+  {
+   "id": "PCR-6090",
+   "title": "Strong-drive current precision uniformly over all spatial weights after a fixed time",
+   "grade": "B",
+   "submitted": "2026-12-23",
+   "accepted": "2026-12-24",
+   "advance": "Proof offered of the current bound at strong drive after a fixed time, not confirmed",
+   "direction": null,
+   "claim": "A written proof states that for any positive mass, friction, temperature and smooth nonconstant ring potential, large forces of either sign give the strict free-diffusion bound for every smooth weight of nonzero mean at all times above one threshold. It also gives mobility 1−A/F⁴ and normalized diffusivity 1+7A/F⁴ to leading order.",
+   "holds_under": "Sufficiently large |f| and times above a fixed threshold; both thresholds are existential. F = mf/γ² and A is the angular variance of mV/γ².",
+   "open": "Shorter times at strong drive and arbitrary parameters remain open.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "read only",
+    "code_run": "yes",
+    "claims_checked": 2,
+    "claims_not_checked": 3,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Feng-Yuan Kuang"
+   ],
+   "record": "r/PCR-6090.json"
+  },
+  {
+   "id": "PCR-5864",
+   "title": "The first-order current bound at high friction for all times and weights",
+   "grade": "B",
+   "submitted": "2026-12-23",
+   "accepted": "2026-12-24",
+   "advance": "Proof offered of the current bound at high friction for all times; key estimates unconfirmed",
+   "direction": null,
+   "claim": "For a fixed nonconstant smooth periodic potential and finite M, a written proof states that for small enough √(mT)/γ the Fischer-Chun-Seifert bound holds strictly for 0 < |f|/T ≤ M, all positive times and every smooth weight of nonzero mean, with the long-time lower limit above two.",
+   "holds_under": "High friction: the threshold on √(mT)/γ depends on V/T and M and is not quantified.",
+   "open": "The bound at arbitrary friction and drive remains open.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "read only",
+    "code_run": "yes",
+    "claims_checked": 5,
+    "claims_not_checked": 2,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Jacob Damböck"
+   ],
+   "record": "r/PCR-5864.json"
+  },
+  {
+   "id": "PCR-5428",
+   "title": "Weak-drive current bounds uniform over all spatial weights",
+   "grade": "B",
+   "submitted": "2026-12-23",
+   "accepted": "2026-12-23",
+   "advance": "Weak-drive time window for the current bound made uniform over all spatial weights",
+   "direction": null,
+   "claim": "For each fixed smooth nonconstant potential, the force threshold and constant c of the bound on 0 < t ≤ c/f² can be chosen simultaneously for every smooth weight. In that force range, the long-time inequality implies all finite times for all weights, including force- and time-dependent ones.",
+   "holds_under": "Small drive near equilibrium; uses the linear-response facts M(f) → D > 0 and D(f) − M(f) = O(f²) from #4977. The all-time statement is conditional on the long-time inequality.",
+   "open": "The sign of the unrestricted long-time inequality remains open.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 6,
+    "claims_not_checked": 0,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 1,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Qingyun Qian",
+    "Huai-Ming Yu"
+   ],
+   "record": "r/PCR-5428.json"
+  },
+  {
+   "id": "PCR-5105",
+   "title": "A uniform weak-potential gap for velocity currents and all-time bounds near equilibrium",
+   "grade": "B",
+   "submitted": "2026-12-22",
+   "accepted": "2026-12-23",
+   "advance": "Current precision bound proved at all times for weak potentials and weak drive",
+   "direction": null,
+   "claim": "For potential εU with fixed smooth nonconstant periodic U and bounded drive, small nonzero ε gives D − j/f ≥ cε²f². With unit weight the conjectured bound holds at all positive times when drive and potential are both weak, and at short and long times over the whole drive interval; each fixed nonconstant weight of nonzero mean gets all positive times over that interval for small enough ε.",
+   "holds_under": "Dimensionless variables; smooth periodic potential and weights; smallness of ε depends on the drive interval and, for nonconstant weights, on the weight.",
+   "open": "The unrestricted conjecture stays open, including intermediate times at larger drive for unit weight and non-smooth weights.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 7,
+    "claims_not_checked": 0,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Denis Titov"
+   ],
+   "record": "r/PCR-5105.json"
+  },
+  {
+   "id": "PCR-4977",
+   "title": "A sharp equilibrium comparison and a growing finite-time window at nonzero drive",
+   "grade": "B",
+   "submitted": "2026-12-22",
+   "accepted": "2026-12-22",
+   "advance": "Underdamped current bound proved at weak drive for observation times up to order 1/f²",
+   "direction": null,
+   "claim": "For each smooth periodic potential and first-order current weight of nonzero mean there are c, f₀ > 0 such that the Fischer-Chun-Seifert bound holds for 0 < |f| < f₀ and 0 < τ ≤ c/f². At each small nonzero drive, validity at all times is equivalent to validity of the long-time limit.",
+   "holds_under": "Small nonzero drive; the constants c and f₀ are not explicit and depend on the potential, weight and physical parameters.",
+   "open": "Arbitrary drives and the sign of the long-time excess at general small drives remain open.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "not stated",
+    "claims_checked": 4,
+    "claims_not_checked": 0,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Qingyun Qian",
+    "Huai-Ming Yu"
+   ],
+   "record": "r/PCR-4977.json"
+  }
+ ]
+}

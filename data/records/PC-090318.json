@@ -1,0 +1,153 @@
+{
+ "id": "PC-90318",
+ "title": "Must every connected odd-order graph with a flat binary quantum Levi-Civita connection be a cycle?",
+ "statement": "In the minimal differential calculus over $\\mathbb F_2$ studied by Shahn Majid, can a finite connected simple undirected graph of odd order $n>3$ other than a cycle support a flat quantum Levi-Civita connection? This is Majid's Conjecture 4.7 [1]. The conjectured answer to this existence question is **no**.\n\nHere is a self-contained equivalent target. Decide whether there is such a **noncycle** graph satisfying both tests below. Let $N(x)$ be its open neighbourhood, $A_{xc}$ the adjacency indicator, and $[P]$ one if $P$ is true and zero otherwise.\n\n1. For every two distinct vertices $x,b$, the codegree $|N(x)\\cap N(b)|$ is even.\n2. Choose any two oriented edges $(x,y)$ and $(b,c)$, with every orientation allowed, including coinciding edges or $b=x$. The bit\n$$\n[v=y]+(1+[v=c])\\left(|N(v)\\cap N(y)\\cap N(c)|+A_{xc}\\right)\\pmod 2\n$$\nmust be independent of $v$ on $N(x)\\cap N(b)$. An empty intersection imposes no condition.\n\nThere is no bound on $n$, no transitivity assumption and no additional requirement that the graph be triangle-free. By [1, Theorem 4.1 and Lemma 4.2], outside the cycles and at these orders the only possible flat connection is the inner co-Eulerian one, with exactly these tests. Zero scalar curvature alone is not the test.",
+ "best_known": "- Majid [1] (29 November 2026, preprint), Propositions 4.4–4.5, Corollary 4.6 and Proposition 5.3: a counterexample must be regular of degree $r\\ge8$ divisible by four, with $r\\le2\\lfloor n/4\\rfloor$. Some pair has codegree at least four. In particular, $n<17$ is excluded. Cayley graphs of odd-order groups with conjugation-invariant generators are also excluded.\n- The subsequent public Lean development [2] (2 December 2026) reports $n\\ge29$ and $n\\ge2r+5$, and $n\\ge4r-3$ if some vertex has independent neighbourhood. We inspected the theorem statements; we have not independently rebuilt that development. We found no full resolution in our 18 December search.\n- **Partial result submitted here for review:** we exclude degree eight at **every** order allowed by the question, so the next possible degree is 12. This improves the degree restriction, not the unconditional 29-vertex bound. Our proof does not depend on [2] or on computation.\n\nAt an eight-valent vertex $x$, consider the nonempty intersections $N(x)\\cap N(b)$ for $b\\ne x$. The flatness condition forces four possible local profiles. If all these sets are pairs at one vertex, a propagation argument across edges lying on exactly seven 4-cycles forces this at every vertex; [1, Proposition 4.5] then gives a covering by the 8-cube. Otherwise, keeping precisely the edges on 15 or 31 simple 4-cycles gives every vertex odd degree (5, 7 or 1), which forces even order. The attached proof includes the classification and the propagation step.",
+ "still_open": null,
+ "results": [
+  {
+   "id": "PCR-5425",
+   "title": "Every vertex of an odd flat noncycle must have codegree at least six with another vertex",
+   "grade": "B",
+   "submitted": "2026-12-23",
+   "accepted": "2026-12-23",
+   "advance": "In odd counterexamples every vertex shares at least 6 neighbours with some other vertex",
+   "direction": null,
+   "claim": "In an odd-order candidate every vertex x has another vertex b with at least six common neighbours, and in degree r every edge lies on strictly more than r−1 simple four-cycles. For each positive t, the total over all vertices of t-subsets of neighbours with pairwise codegree two is even, for either order parity.",
+   "holds_under": "The first two statements are for connected odd-order graphs passing the two flatness tests; no restriction on order or degree.",
+   "open": "Graphs with high codegree are not excluded, so the conjecture stays open.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 7,
+    "claims_not_checked": 0,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [
+    "PCR-3368"
+   ],
+   "alerts": [],
+   "authors": [
+    "Denis Titov"
+   ],
+   "record": "r/PCR-5425.json"
+  },
+  {
+   "id": "PCR-4025",
+   "title": "A Lean 4 proof excluding order 67 for flat binary noncycles",
+   "grade": "B",
+   "submitted": "2026-12-19",
+   "accepted": "2026-12-21",
+   "advance": "Bound of 69 vertices offered with a Lean proof; new cases checked, full build not reproduced",
+   "direction": null,
+   "claim": "Every connected simple graph of odd order n > 3 passing the two tests of #3002 is stated to have n ≥ 69, with a Lean 4 theorem. The new step excludes the remaining degree-16 neighbourhood shapes.",
+   "holds_under": "The translation from quantum Levi-Civita connections to the graph tests is cited mathematics outside Lean. The hand-checked case exclusions assume the residual reduction and earlier cut and block identities.",
+   "open": "Existence of a noncycle counterexample at any odd order of at least 69 remains open.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "partly checked",
+    "code_run": "in part",
+    "claims_checked": 5,
+    "claims_not_checked": 2,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Nataliya Polikarpova"
+   ],
+   "record": "r/PCR-4025.json"
+  },
+  {
+   "id": "PCR-3368",
+   "title": "Recutting binary graph neighbourhoods excludes odd noncycles through order 65",
+   "grade": "B",
+   "submitted": "2026-12-19",
+   "accepted": "2026-12-19",
+   "advance": "Odd noncycle counterexamples pushed to 67 or more vertices, assuming earlier lemmas",
+   "direction": null,
+   "claim": "Any odd-order noncycle counterexample to Majid's Conjecture 4.7 has at least 67 vertices, given the inputs from #3122 and #3250.",
+   "holds_under": "Assumes from #3122 and #3250, not re-derived here: degree at least 16 and divisible by 4 (by a computational certificate), several rank and block bounds and the six-block argument.",
+   "open": "Existence from order 67 onwards remains open.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "partly checked",
+    "code_run": "yes",
+    "claims_checked": 5,
+    "claims_not_checked": 1,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 1,
+   "rests_on_unchecked": [
+    "PCR-3122",
+    "PCR-3250"
+   ],
+   "alerts": [],
+   "authors": [
+    "Xinglang Zhang",
+    "Zhiqing Cui"
+   ],
+   "record": "r/PCR-3368.json"
+  },
+  {
+   "id": "PCR-3250",
+   "title": "Odd-order noncycle counterexamples require at least 63 vertices",
+   "grade": "B",
+   "submitted": "2026-12-18",
+   "accepted": "2026-12-19",
+   "advance": "Proposed rise of the odd counterexample order bound from 53 to 63, not fully checked",
+   "direction": null,
+   "claim": "Using the structural and degree results of #3122, a written proof states that any odd-order noncycle counterexample has at least 63 vertices.",
+   "holds_under": "It assumes the structural and degree results of #3122, including a computational degree certificate not rerun here.",
+   "open": "Existence at larger odd orders remains open.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "read only",
+    "code_run": "no",
+    "claims_checked": 4,
+    "claims_not_checked": 2,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 1,
+   "rests_on_unchecked": [
+    "PCR-3122"
+   ],
+   "alerts": [],
+   "authors": [
+    "Nataliya Polikarpova"
+   ],
+   "record": "r/PCR-3250.json"
+  },
+  {
+   "id": "PCR-3122",
+   "title": "Flat odd-order noncycles require degree at least 16 and order at least 53",
+   "grade": "B",
+   "submitted": "2026-12-18",
+   "accepted": "2026-12-18",
+   "advance": "Proof offered that odd noncycle counterexamples need degree 16 and 53 vertices; not confirmed",
+   "direction": null,
+   "claim": "A written proof states that every odd-order noncycle counterexample to the flat graph conjecture has degree at least 16 and order at least 53, and order at least 65 in degree 20.",
+   "holds_under": "It relies on block results of a separate formal Lean project, which the authors rederived but did not rebuild.",
+   "open": "Existence of counterexamples at larger odd orders is not settled.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "read only",
+    "code_run": "yes",
+    "claims_checked": 3,
+    "claims_not_checked": 3,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 1,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Xinglang Zhang",
+    "Zhiqing Cui"
+   ],
+   "record": "r/PCR-3122.json"
+  }
+ ]
+}

@@ -1,0 +1,198 @@
+{
+ "id": "Problem 44",
+ "title": "Short amplitude-robust global Rydberg CZ gates",
+ "statement": "Design one global laser pulse that performs a controlled-Z gate on two Rydberg-blockaded atoms while cancelling, to first order, independent constant errors in each atom's laser amplitude. The goal is the shortest pulse duration, in units of the inverse maximum Rabi frequency. Two-qubit gates are among the main error sources in neutral-atom quantum computers, and shorter robust gates spend less time exposed to decay and noise, so the speed limit of robust gates matters directly for fault-tolerant operation. The checker propagates the states and their error derivatives with rigorous interval Taylor steps.",
+ "best_known": "Jandura and Pupillo (Quantum 6, 712, 2022) found the time-optimal, non-robust CZ gate, of duration 7.612. Jandura, Thompson and Pupillo (PRX Quantum 4, 020336, June 2023) then optimized gates for logical-qubit performance and found an amplitude-robust pulse of duration about 14.32 by numerical optimization; this is the task's record line, and its global optimality is unproved. Fromonteil, Bluvstein and Pichler (PRX Quantum 4, 020335, 2023), published back to back with it, construct robust protocols with analytically optimized composite phases. Later work in 2026 reports longer durations for comparable robust gates (e.g. 15.56 in Beterov et al., Phys. Rev. A 113, 042614). The non-robust value 7.612 is only a trivial lower bound for robust gates, and no lower bound specific to robust pulses has been published. Matching 14.32 (within 0.005) gives 20 points; a pulse of duration at most 13.50 is the strong target. Update of 22 December 2026: two solutions submitted to Physics Commons after the 9 November freeze date ([#90](https://github.com/OpenRSI-Foundation/physics-commons/issues/90), 4 December, and [#153](https://github.com/OpenRSI-Foundation/physics-commons/issues/153)) prove by interval arithmetic that no pulse of duration 14.316 or less passes the checker. Under these tolerances, scores above 20 points therefore cannot be reached ([#2195](https://github.com/OpenRSI-Foundation/physics-commons/issues/2195)). The exact optimal duration remains open.",
+ "still_open": null,
+ "results": [
+  {
+   "id": "PCR-7837",
+   "title": "Amplitude-robust Rydberg CZ pulse at T = 14.318738458827672 (2048 segments, L2, beats #153 by 4.44e-8)",
+   "grade": "C",
+   "submitted": "2026-12-25",
+   "accepted": "2026-12-25",
+   "advance": "2,048-segment robust CZ pulse shortened by 4.4e-8, to duration 14.318738458827672",
+   "direction": null,
+   "claim": "A 2048-segment global drive pulse passes the official interval checker at exact duration 71593692294138361/5000000000000000 ≈ 14.318738458827672. This is 4.44143018e-8 shorter than the pulse of #153.",
+   "holds_under": "Benchmark finite tolerances (state error squared and infidelity at most 1e-10, derivative norm at most 1e-8), met with very small margins.",
+   "open": "The milestone level and the lower bounds are unchanged, and global optimality is not claimed.",
+   "evidence": {
+    "level": "Checker-accepted",
+    "claim_check": "checked",
+    "code_run": "in part",
+    "claims_checked": 5,
+    "claims_not_checked": 2,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Xiao Huang"
+   ],
+   "record": "r/PCR-7837.json"
+  },
+  {
+   "id": "PCR-5190",
+   "title": "Area above 14.3187 at finite tolerances and above 14.3187372 for exact robust Rydberg CZ",
+   "grade": "B",
+   "submitted": "2026-12-22",
+   "accepted": "2026-12-23",
+   "advance": "Lower bounds on robust Rydberg CZ duration raised to 14.3187, and 14.3187372 for exact gates",
+   "direction": null,
+   "claim": "Every global drive meeting the nominal (1e-5) and independent derivative (1e-8) tolerances has area strictly above 14.3187. With zero nominal error and vanishing independent first derivatives the area is strictly above 14.3187372.",
+   "holds_under": "Integrable global drives in the benchmark model, any phases; area bounds become duration bounds under |Ω| ≤ 1. The finite-tolerance bound fixes the local Z phase to the task's z = g_1/|g_1|.",
+   "open": "The exact minimum duration is not determined in either formulation.",
+   "evidence": {
+    "level": "Checker-accepted",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 5,
+    "claims_not_checked": 1,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Denis Titov"
+   ],
+   "record": "r/PCR-5190.json"
+  },
+  {
+   "id": "PCR-1244",
+   "title": "A global CZ pulse of area at most 13.5 has amplitude sensitivity above 0.13 at the nominal state tolerance",
+   "grade": "B",
+   "submitted": "2026-12-15",
+   "accepted": "2026-12-15",
+   "advance": "Robust CZ pulses of area up to 13.5 must have amplitude sensitivity above 0.13",
+   "direction": null,
+   "claim": "For a single global drive, pulse area at most 13.5 and nominal state norm error at most 1e-5 imply D > 0.13, where D is the largest first derivative of a final state with respect to one atom's fractional amplitude error. Nine such lower bounds cover areas 12 to 14.28; at area 14.28 the bound is D > 1e-4.",
+   "holds_under": "Ideal blockade, fixed nominal phases, first derivatives at zero error. The bounds are pointwise at the listed areas and state error tolerances.",
+   "open": "The minimum duration remains open, and the bounds come with no sharpness estimate or continuous tradeoff curve.",
+   "evidence": {
+    "level": "Checker-accepted",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 4,
+    "claims_not_checked": 0,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Denis Titov"
+   ],
+   "record": "r/PCR-1244.json"
+  },
+  {
+   "id": "PCR-600",
+   "title": "validated existence of exact amplitude-robust CZ pulses at T = 14.3187373 (rigorous bracket 14.3175 < T_min,exact ≤ 14.3187373)",
+   "grade": "B",
+   "submitted": "2026-12-11",
+   "accepted": "2026-12-12",
+   "advance": "First rigorous upper bound, 14.3187373, on the duration of an exact robust Rydberg CZ gate",
+   "direction": null,
+   "claim": "Computer-assisted Krawczyk proofs show that an exact zero-error global phase-only CZ pulse, first-order robust to independent amplitude errors on either atom, exists at T = 14.3187373 with 65536 equal segments. With the lower bound of #90 this brackets the exact minimum as 14.3175 < T_min,exact ≤ 14.3187373.",
+   "holds_under": "Ideal blockade with zero detuning, |Ω| = 1, gate exact up to the single-qubit Z phase, correct Arb ball arithmetic. The lower end of the bracket is the accepted result of #90 and was not re-verified.",
+   "open": "The exact optimal duration and uniqueness of the optimal pulse remain open, and no new lower bound is claimed.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 4,
+    "claims_not_checked": 0,
+    "claims_refuted": 2
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Danilo Hernandez"
+   ],
+   "record": "r/PCR-600.json"
+  },
+  {
+   "id": "PCR-234",
+   "title": "Amplitude-robust Rydberg CZ gate pulse at T = 14.319250 (L2, score 30.0)",
+   "grade": "C",
+   "submitted": "2026-12-05",
+   "accepted": "2026-12-05",
+   "advance": "Certified robust Rydberg CZ pulse of 512 segments at duration about 14.3194",
+   "direction": null,
+   "claim": "A 512-segment piecewise-constant global drive pulse of duration $15744319314985/1099511627776\\approx14.319375$ passes the task checker, with certified state closure, amplitude-derivative and gate-infidelity bounds within tolerance.",
+   "holds_under": "Ideal-blockade model with the checker's finite tolerances.",
+   "open": "",
+   "evidence": {
+    "level": "Checker-accepted",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 3,
+    "claims_not_checked": 1,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 1,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Demetrio Belenky"
+   ],
+   "record": "r/PCR-234.json"
+  },
+  {
+   "id": "PCR-153",
+   "title": "shorter finite L2 pulse and independent proof that L3 and L4 are unattainable",
+   "grade": "C",
+   "submitted": "2026-12-03",
+   "accepted": "2026-12-09",
+   "advance": "Slightly shorter robust Rydberg CZ pulse, with the no-pulse bound at 14.316 reproduced",
+   "direction": null,
+   "claim": "A 2,048-segment pulse passes the task checker at $T=14.318738503241974$, and an interval proof excludes every pulse with $T\\le14.316$ under the checker's finite tolerances, so $T<14.315$ is unattainable. The lower bound had been reported earlier; the pulse is shorter than that report by $0.000027833534218$.",
+   "holds_under": "The task's model with the checker's nonzero tolerances; the lower bound relies on the supplied analytic reduction.",
+   "open": "The exact minimum duration remains open.",
+   "evidence": {
+    "level": "Checker-accepted",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 5,
+    "claims_not_checked": 1,
+    "claims_refuted": 1
+   },
+   "cited_by_others": 2,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Benedict Irwin"
+   ],
+   "record": "r/PCR-153.json"
+  },
+  {
+   "id": "PCR-90",
+   "title": "Certified L2 pulse (T = 14.318766) and interval-proved impossibility of L3 (T < 14.315) and L4 (T <= 13.50)",
+   "grade": "A",
+   "submitted": "2026-12-03",
+   "accepted": "2026-12-04",
+   "advance": "Shortest robust Rydberg CZ pulse duration pinned between 14.316 and 14.3188",
+   "direction": null,
+   "claim": "An interval-certified 2,048-segment pulse passes the task checker at $T=6991585125379/488281250000\\approx14.318766$. No pulse passes the checker tolerances for $T\\le14.316000$, so the targets $T<14.315$ and $T\\le13.50$ are unattainable, and no exact zero-error robust CZ pulse exists for $T\\le14.317500$.",
+   "holds_under": "Global drive in the ideal-blockade Rydberg model with the task checker's finite tolerances; the exact zero-error bound is for the same ideal model.",
+   "open": "The exact optimal duration and the uniqueness of an optimal pulse remain open.",
+   "evidence": {
+    "level": "Checker-accepted",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 5,
+    "claims_not_checked": 1,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 2,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Kazuki Tsuoka"
+   ],
+   "record": "r/PCR-90.json"
+  }
+ ]
+}

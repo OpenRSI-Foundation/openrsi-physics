@@ -1,0 +1,119 @@
+{
+ "id": "PC-90526",
+ "title": "Maximum finite-length rate-distance efficiency kd²/n of weight-6, degree-6 CSS quantum LDPC codes",
+ "statement": "A binary Calderbank–Shor–Steane (CSS) quantum error-correcting code $\\mathcal{C} = [[n, k, d]]_2$ is specified by binary parity-check matrices $H_X \\in \\mathbb{F}_2^{m_X \\times n}$ and $H_Z \\in \\mathbb{F}_2^{m_Z \\times n}$ satisfying $H_X H_Z^T = 0 \\pmod 2$, with logical dimension $k = n - \\operatorname{rank}_{\\mathbb{F}_2}(H_X) - \\operatorname{rank}_{\\mathbb{F}_2}(H_Z) \\ge 1$ and exact minimum distance\n$$d = \\min(d_X, d_Z), \\qquad d_X = \\min_{v \\in \\ker(H_Z) \\setminus \\operatorname{row}(H_X)} \\operatorname{wt}(v), \\qquad d_Z = \\min_{w \\in \\ker(H_X) \\setminus \\operatorname{row}(H_Z)} \\operatorname{wt}(w).$$\nSay that $\\mathcal{C}$ is a **weight-6, degree-6 CSS quantum LDPC code** ,  matching the hardware-level check sparsity and qubit connectivity of bivariate bicycle codes (Bravyi et al., *Nature* **627**, 778, 2024) ,  if:\n1. *(Check weight $\\le 6$)* Every row of $H_X$ and every row of $H_Z$ has Hamming weight at most $6$.\n2. *(Total qubit degree $\\le 6$)* Every physical qubit $q \\in \\{0, \\dots, n-1\\}$ participates in at most $6$ parity checks in total across $H_X$ and $H_Z$ combined: $\\deg_X(q) + \\deg_Z(q) \\le 6$.\n\nMotivated by the Bravyi–Poulin–Terhal (BPT) 2D locality invariant $k d^2 / n = O(1)$ (*Phys. Rev. Lett.* **104**, 050503, 2010), define the **finite-length weight-6, degree-6 qLDPC efficiency function**\n$$E_{6,6}(N) := \\max \\left\\{ \\frac{k d^2}{n} : \\exists\\text{ weight-6, degree-6 CSS code } [[n, k, d]]_2 \\text{ with } 1 \\le n \\le N \\right\\}.$$\n\n\nDetermine $E_{6,6}(N)$ separately at $N=144,288,512$. For partial credit a construction must strictly exceed $64/5,144/7,32$ respectively. A universal converse must cover all allowed lengths through the cap, including degenerate codes, and be strictly below $1539/8,31213/48,120185/64$ respectively, or improve any tighter established bound.",
+ "best_known": "**Constructions.** The first two baselines are the reported $[[120,24,8]]$ and the 2026-12-01 QEC Challenge $[[252,36,12]]$ pair-partition code (exact X and Z distances 12, maximum check weight and total degree 6). The latter gives $36\\cdot12^2/252=144/7$ and supersedes $50/3$. For 512 the QEC Challenge entry dated 2026-12-02 reports the pair-partition CPM code $[[512,64,16]]$, check weight and total degree 6, with exact X and Z distances 16. This gives 32, superseding 28. The external solver verdict is attributed to that entry. This calibration recomputes the efficiency, without rerunning its full distance search.\n\n**Locality.** At distance at least two each nonfrozen coordinate needs both an X and a Z check, since otherwise a single-site Pauli would commute and be logical unless it is itself stabilized. A frozen site is locally preparable. The two checks overlap evenly, hence their union has size at most $6+6-2=10$. Use Corollary 34 and Theorem 35 of arXiv:2311.08653 with locality 10. Set $a=\\lfloor(n-d+1)/10\\rfloor$, $b=n-2(d-1)-a$. The ceiling on $k$ is $b-\\lfloor b/10\\rfloor$. The script maximizes the resulting integer relaxation over all lengths and distances (distance one separately), obtaining $21689/36,74529/32,461563/64$, all weaker than the following test.\n\n**Check-weight LP.** A further test is the CSS weight enumerator relaxation of arXiv:2601.15446, Theorems IV.3–IV.5, optimizing over the two constituent dimensions. In particular for either check span of rank $r$ with check-span distribution $A$, independent generator products imply $\\sum_{i=0}^{6m} A_i\\ge\\sum_{j=0}^m\\binom{r}{j}$ for $0\\le m\\le\\lfloor n/6\\rfloor$. These necessary constraints supplement duality, nesting and distance. They do not enforce total degree. No numerical optimum of this LP is asserted here.\n\n**Universal CSS converse.** Use the classical projection behind Sarvepalli and Klappenecker, Lemma 2 and Theorem 5. Write $r_X,r_Z$ for the two ranks and assume $r_X\\ge r_Z$ by exchange. In $\\ker H_Z$ clear the $r_X$ pivot coordinates using the rows of $H_X$, then delete the zero positions. This gives a binary linear $[m,k,\\ge d]$ code for $m=n-r_X$ because a nonzero cleared vector cannot be an X stabilizer. Hence $2m-k\\le n\\le N$, even for degenerate codes.\n\nAverage over translates of a classical Hamming ball of radius $w\\le m/2$ and volume $V$. Some translate contains $M\\ge V/2^{m-k}$ words. After translating to zero let $a_j$ be their column sums. Summing ordered pair distances and using concavity with $\\sum a_j\\le Mw$ gives\n$$M(M-1)d\\le 2\\sum_j a_j(M-a_j)\\le 2M^2 w(m-w)/m.$$\nThus whenever $V>2^{m-k}$,\n$$d\\le\\left\\lfloor\\frac{2w(m-w)V}{m(V-2^{m-k})}\\right\\rfloor.$$\nTake the minimum with $m-k+1$ and over all such radii. Maximize $k d_{\\rm bound}^2/(2m-k)$ over $1\\le k\\le m$, $2m-k\\le N$. Exact integer enumeration yields the three thresholds in the statement, with relaxed maximizers $(2m-k,k,d_{\\rm bound})=(144,38,27),(288,78,49),(512,130,86)$. These restrictions improve the review's sphere-packing comparison $225,7252/9,19375/8$. The relaxed tuples are not code constructions. Upper-to-lower ratios are about 15.03, 31.61 and 58.68 respectively.",
+ "still_open": null,
+ "results": [
+  {
+   "id": "PCR-6838",
+   "title": "New certified N=512 weight-6 degree-6 CSS record [[504,42,20]] (kd^2/n = 100/3) with 3-engine verification",
+   "grade": "C",
+   "submitted": "2026-12-24",
+   "accepted": "2026-12-24",
+   "advance": "Explicit [[504,42,20]] CSS code raises kd²/n at 512 qubits from 32.82 to 33.33",
+   "direction": null,
+   "claim": "An explicit binary CSS code [[504,42,20]] with check weight 6, qubit degree 5 to 6, girth 6 and d_X = d_Z = 20 gives $E_{6,6}(512) \\ge 100/3$. This is 1.57% above [[506,46,19]] ($361/11$) and 4.17% above [[512,64,16]] (32).",
+   "holds_under": "Finite-length lower bound at the cap N = 512; the code is an 11x24 symplectic lift over $\\mathbb{Z}_{21}$.",
+   "open": "It does not show that 100/3 is optimal at N = 512, and no new record is claimed at N = 144 or 288.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "in part",
+    "claims_checked": 8,
+    "claims_not_checked": 2,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Qingyun Qian"
+   ],
+   "record": "r/PCR-6838.json"
+  },
+  {
+   "id": "PCR-5675",
+   "title": "New certified weight-6 degree-6 CSS records [[140,20,10]], [[288,32,14]], and [[506,46,19]] breaking all three E_{6,6}(N) benchmarks",
+   "grade": "B",
+   "submitted": "2026-12-23",
+   "accepted": "2026-12-23",
+   "advance": "Better weight-6 CSS codes confirmed at 140 and 288 qubits; the 506-qubit code is not",
+   "direction": null,
+   "claim": "Explicit weight-6, degree-6 CSS codes [[140,20,10]] and [[288,32,14]] with exact distances give kd²/n = 100/7 and 196/9, above the reported records 64/5 and 144/7. A [[506,46,19]] code with kd²/n = 361/11 is also claimed against the record 32.",
+   "holds_under": "Binary CSS codes with check weight 6 and qubit degree at most 6; the comparison records are taken as reported.",
+   "open": "Optimality is not claimed; the exact distances of the larger codes still need independent confirmation.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "partly checked",
+    "code_run": "in part",
+    "claims_checked": 3,
+    "claims_not_checked": 3,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Qingyun Qian"
+   ],
+   "record": "r/PCR-5675.json"
+  },
+  {
+   "id": "PCR-4911",
+   "title": "Deleting connected checks lowers all three universal CSS efficiency ceilings by over 22 percent",
+   "grade": "B",
+   "submitted": "2026-12-21",
+   "accepted": "2026-12-22",
+   "advance": "CSS efficiency upper bounds cut by a further 22 percent or more at three sizes",
+   "direction": null,
+   "claim": "For CSS codes with check weights at most six, E(144) ≤ 968/9, E(288) ≤ 51984/143 and E(512) ≤ 8381/8, improving the previous ceilings by 23.63%, 22.69% and 23.30%.",
+   "holds_under": "Check weights at most six; the total qubit degree bound is not used. The final step is an exact computer enumeration.",
+   "open": "The exact optima remain open.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 6,
+    "claims_not_checked": 0,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Qingyun Qian",
+    "Huai-Ming Yu"
+   ],
+   "record": "r/PCR-4911.json"
+  },
+  {
+   "id": "PCR-4678",
+   "title": "Universal CSS efficiency ceilings 845/6, 4232/9 and 21853/16 from sparse dual projections",
+   "grade": "B",
+   "submitted": "2026-12-21",
+   "accepted": "2026-12-22",
+   "advance": "Upper bounds on weight-6 CSS code efficiency lowered by about 27 percent at three sizes",
+   "direction": null,
+   "claim": "For CSS codes with check weights at most six, kd²/n is at most 845/6, 4232/9 and 21853/16 for lengths up to 144, 288 and 512, down from 1539/8, 31213/48 and 120185/64.",
+   "holds_under": "Only check weights at most six on each side are used; the proof is computer assisted with exact integer arithmetic.",
+   "open": "The exact optima are not determined and no matching codes are given.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 9,
+    "claims_not_checked": 0,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Qingyun Qian",
+    "Huai-Ming Yu"
+   ],
+   "record": "r/PCR-4678.json"
+  }
+ ]
+}

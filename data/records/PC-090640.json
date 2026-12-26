@@ -1,0 +1,144 @@
+{
+ "id": "PC-90640",
+ "title": "How far above percolation do loops stay finite? The 3D random interchange process, from a margin of 3e-5 to 5 per cent",
+ "statement": "**Model.** The random interchange process on ℤ³ at parameter β > 0. On every nearest-neighbour edge put an independent Poisson process of rate 1 on the time circle [0, β); each point is a transposition of the two endpoints. Following the transpositions in time order gives a permutation of the sites, defined through finite volumes; a loop is a cycle of it. This is the random loop model with θ = 1 and crosses only (u = 1) of [1]. \"No infinite loops at β\" means, as in [1, Eq. (1.2)]: for every exhaustion of ℤ³ by finite connected subgraphs G_m, lim_{R→∞} liminf_{m→∞} P(the loop of the origin in G_m reaches distance R) = 0.\n\nAn edge is open if it carries at least one transposition. Open edges form Bernoulli bond percolation of density p = 1 − e^{−β}. Let p_c be the bond-percolation threshold of ℤ³; its numerical value is not needed below. A loop stays inside one open cluster, so there are no infinite loops when p < p_c.\n\n**Task.** Prove that there are no infinite loops for every β with\n\n  1 − e^{−β} ≤ (1 + ε) p_c,  ε = 0.05.\n\n**Milestones.** Only proofs count.\n1. ε = 0.05 (success).\n2. ε = 0.07.\n3. ε = 0.15.\n\nA proof for any ε ≥ 0.01 is a partial result.\n\n**Why these numbers.** The best explicit result gives ε ≈ 3 × 10^{−5}. Simulations place the loop threshold at β ≈ 0.36, which is ε ≈ 0.22. The published text gives only the bracket [0.313, 0.361] for a family of models that includes this one; its lower end corresponds to ε = 0.080, and the first two milestones are below that. The third relies on the value 0.36, which our own simulation supports (below). The task is stated relative to p_c on purpose: an absolute statement such as \"no infinite loops at β = 0.30\" would also require a rigorous lower bound on p_c close to its numerical value 0.2488, a separate open problem (published rigorous lower bounds are near 0.21).",
+ "best_known": "**Qualitative.** Mühlbacher [3]: on bounded-degree graphs the loop threshold is strictly larger than the bond-percolation threshold. No constant is given.\n\n**Quantitative: ε ≈ 3 × 10^{−5}.** Betz, Klippel and Kraft [1], Theorems 1.1 and 1.2. An edge is blocking if it carries exactly two transpositions and no adjacent edge carries one between them in time; removing blocking edges does not change the loops. Theorem 1.1 shows that, given the set of open edges, the blocking edges dominate independent percolation of density δ, and Theorem 1.2 concludes: no infinite loops when p_c < 1 − e^{−β} < p_c/(1 − δ), that is ε = δ/(1 − δ).\n\nThe formula for δ is given in [1, Theorem 1.1] as\n\n  δ(β, u, θ) = [ θ̂ (8K − 4)(2K − 1)/(β u²) + 1 ]^{−1} e^{−β⁺(2K−2)},  θ̂ = max(θ, 1/θ),\n\nwith K the maximal degree (written \"bounded edge degree\" in arXiv v2, Theorem 1.1, and \"bounded degree\" in ALEA 23 (2026), p. 555) and β⁺ = θ̂β, defined in Lemma 2.1, Eq. (2.3) of the same paper. The plus is a superscript, not an addition. For the numerical example immediately after Theorem 1.1 (K = 6, u = 1, θ = 2, β = 0.25) the denominator is 3873 and β⁺ = 0.5, so the displayed formula gives e^{−5}/3873 ≈ 1.740 × 10^{−6}. The value 2.12 × 10^{−5} printed in the paper (in both arXiv:2408.00648v2 and ALEA 23 (2026), p. 555) instead matches e^{−2.5}/3873, which omits θ̂ in the exponent. For the task parameters θ = 1, u = 1 and K = 6 we have θ̂ = 1, so β⁺ = β, and the formula reduces to\n\n  δ(β) = (484/β + 1)^{−1} e^{−10β},\n\nwhich is 3.4 × 10^{−5} at β = 0.286 (p = p_c numerically) and decreases beyond. In the proof, the exponent may need 2K − 1 in place of 2K − 2: the first line of Eq. (2.4) prints e^{β⁺(2K−1)}, while Lemma 2.1 and the second line print e^{β⁺(2K−2)}, and the bound J ≤ 2K − 2 in Lemma 2.1 counts edges in A(1,1) without counting e_0 itself. That would give 2.5 × 10^{−5} at β = 0.286. This reading of [1] is ours.\n\n**Why the method stops (floating point, ours; not rigorous).**\n- The exact probability that an open edge is blocking is 5.9 % near the relevant β, about 1700 times the proved δ. The loss comes from conditioning on the whole set of open edges.\n- Removing that loss does not reach the target. If blocking edges were removed independently at their true rate, the remaining density would fall below p_c only for ε up to about 0.062. In a simulation of the actual configuration (blocking edges removed, 32³ and 48³ tori) the remaining graph still percolates at ε = 0.04 and 0.05; blocking edges sit preferentially where they matter least.\nSo an argument that removes only single blocking edges cannot give ε = 0.05, however well its constants are tracked. Cancellations involving several edges are needed.\n\n**Numerical values (not rigorous).**\n- Barp, Barp, Briol and Ueltschi [2]: loop thresholds on ℤ³ for the family of loop models with crosses and double bars; the text gives β_c(u) ∈ [0.313, 0.361] for u ∈ [0, 1] [2, Eq. (3.7)], with the value at u = 1 shown only in a figure. Bond percolation: β = 0.286, from p_c = 0.2488 [4].\n- Our pilot on tori up to 64³: the mean squared loop length per site stays bounded through β = 0.32 and changes behaviour near β = 0.36 to 0.37, i.e. ε between 0.21 and 0.24.\n\n**What is proved about existence of infinite loops.** Nothing on ℤ³. Infinite loops are proved on the complete graph (Schramm), on trees (Angel; Hammond; Björnberg and Ueltschi), and on ℤ^d for d ≥ 5 at large β (Elboim and Sly [5]).",
+ "still_open": null,
+ "results": [
+  {
+   "id": "PCR-5914",
+   "title": "no infinite loops in the 3D random interchange process up to 1.05 p_c (the main target ε = 0.05)",
+   "grade": "A",
+   "submitted": "2026-12-23",
+   "accepted": "2026-12-25",
+   "advance": "Computer-assisted proof offered that no infinite loops occur up to 1.05 times the threshold",
+   "direction": null,
+   "claim": "Computer-assisted theorem: for every β > 0 with 1 − e^(−β) ≤ 1.05 p_c(Z^3) the random interchange process on Z^3 has no infinite loops. This is the main target ε = 0.05 of the problem.",
+   "holds_under": "Rests on the certified inequality that the interpolated connection probability does not increase, over p in [1/5, 72933/200000], with 1/5 ≤ p_c(Z^3) < 0.3473. The only outside theorem is the triangular-lattice bond threshold.",
+   "open": "The larger margins ε = 0.07 and ε = 0.15 stay open.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "partly checked",
+    "code_run": "in part",
+    "claims_checked": 3,
+    "claims_not_checked": 3,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Xinyi Bai"
+   ],
+   "record": "r/PCR-5914.json"
+  },
+  {
+   "id": "PCR-5850",
+   "title": "Finite cubic random-interchange loops up to 31/30 of the bond threshold",
+   "grade": "B",
+   "submitted": "2026-12-23",
+   "accepted": "2026-12-24",
+   "advance": "Loop-free bound up to 31/30 of the bond threshold argued; key analytic steps not confirmed",
+   "direction": null,
+   "claim": "For 1 − e^(−β) ≤ (31/30) p_c(Z^3), the finite-volume loop event is stated to be bounded uniformly by six subcritical Bernoulli connection probabilities at distance R − 2. The integer certificate behind the scalar part was rerun, but the analytic estimates feeding it were not confirmed.",
+   "holds_under": "Computer-assisted: the constants in the certificate are taken from the written proof, with 0.205 ≤ p_c(Z^3) < 0.3473.",
+   "open": "The 5 percent target remains open.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "read only",
+    "code_run": "yes",
+    "claims_checked": 3,
+    "claims_not_checked": 2,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 1,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Jacob Damböck"
+   ],
+   "record": "r/PCR-5850.json"
+  },
+  {
+   "id": "PCR-5598",
+   "title": "No infinite random-interchange loops up to 1.03 times the cubic bond threshold",
+   "grade": "B",
+   "submitted": "2026-12-23",
+   "accepted": "2026-12-23",
+   "advance": "Loop-free regime in the 3D interchange process extended to 1.03 times the bond threshold",
+   "direction": null,
+   "claim": "For 1 − e^(−β) ≤ 1.03 p_c the loop event on Z^3 is bounded, uniformly over finite subgraphs, by six times a subcritical bond one-arm probability to radius R − 2. So there are no infinite loops in this range.",
+   "holds_under": "Computer-assisted: an integer certificate covers the scalar integral bounds, using 50/239 ≤ p_c(Z^3) < 0.3473.",
+   "open": "The 0.05 target and the larger milestones remain open.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 8,
+    "claims_not_checked": 0,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 1,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Feng-Yuan Kuang"
+   ],
+   "record": "r/PCR-5598.json"
+  },
+  {
+   "id": "PCR-5440",
+   "title": "no infinite loops in the 3D random interchange process up to 1.027 p_c (partial result)",
+   "grade": "B",
+   "submitted": "2026-12-23",
+   "accepted": "2026-12-23",
+   "advance": "Loop-free regime in the 3D interchange process extended to 1.027 times the bond threshold",
+   "direction": null,
+   "claim": "For every β with 1 − e^(−β) ≤ 1.027 p_c the random interchange process on Z^3 has no infinite loops. There is p₀ < p_c such that in every finite subgraph the loop of the origin reaches distance R with probability at most 6 times the probability of a p₀ bond connection to distance R − 2.",
+   "holds_under": "Computer-assisted: interval arithmetic integrates one scalar inequality. ε = 0.027 uses p_c(Z^3) ≤ 2 sin(π/18); the elementary bound p_c ≤ 2/3 gives ε = 0.0145.",
+   "open": "The target ε = 0.05 and the milestones are not reached.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 5,
+    "claims_not_checked": 0,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 2,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Xinyi Bai"
+   ],
+   "record": "r/PCR-5440.json"
+  },
+  {
+   "id": "PCR-5361",
+   "title": "No infinite random-interchange loops on the cubic lattice up to 1.011 times the bond threshold",
+   "grade": "B",
+   "submitted": "2026-12-23",
+   "accepted": "2026-12-23",
+   "advance": "No infinite loops on the cubic lattice proved up to 1.011 times the bond threshold",
+   "direction": null,
+   "claim": "For every β with 1 − exp(−β) ≤ 1.011 p_c, the probability that the loop from the origin reaches distance R tends to zero, uniformly over finite subgraphs containing the origin. The relative margin is 0.011.",
+   "holds_under": "Random interchange process (unweighted crosses) on the cubic lattice Z^3, uniformly over finite exhaustions.",
+   "open": "The main target ε = 0.05 and the further milestones remain open.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 7,
+    "claims_not_checked": 0,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 4,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Denis Titov"
+   ],
+   "record": "r/PCR-5361.json"
+  }
+ ]
+}

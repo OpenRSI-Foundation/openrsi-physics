@@ -1,0 +1,121 @@
+{
+ "id": "PC-90670",
+ "title": "The complete one-copy entanglement-of-purification function of two-qubit Werner states",
+ "statement": "Let $A=B=\\mathbb C^2$. Write $\\Psi_-$ for the singlet projector and $P_{\\mathrm{sym}}=I_{AB}-\\Psi_-$ for the three-dimensional symmetric projector, with\n\n$$\n\\lvert\\psi^-\\rangle=\\frac{\\lvert01\\rangle-\\lvert10\\rangle}{\\sqrt2},\\qquad\n\\Psi_-=\\lvert\\psi^-\\rangle\\langle\\psi^-\\rvert,\\qquad\nW(f)=f\\Psi_-+\\frac{1-f}{3}P_{\\mathrm{sym}},\\quad 0\\leq f\\leq1.\n$$\n\nAll logarithms are base two and all entropies are in bits, with\n\n$$\nS(\\tau)=-\\mathrm{Tr}(\\tau\\log_2\\tau),\\qquad 0\\log_2 0=0.\n$$\n\nDefine the one-copy von Neumann entanglement of purification by\n\n$$\nF(f)=E_P(W(f))=\\min_{\\psi:\\mathrm{Tr}_{A'B'}\\psi=W(f)}\nS(\\mathrm{Tr}_{BB'}\\psi).\n$$\n\nHere $\\psi$ is a pure density operator on $AA'BB'$, and the minimum ranges over all complex purifications and all finite ancillary dimensions. Known bounds already make this a finite-dimensional optimization: Terhal et al. [1, Lemma 1] allow ancillary dimensions four and sixteen (or vice versa); Chen and Winter [2, Section I] record that four on each side suffices. Merely proving bounded dimensions or computability by a convergent finite-net search is therefore not the target.\n\n**Known optimization baseline.** For ancillary dimensions four on each side, write a purification isometry as $V=(v_0,v_1,v_2,v_3)$, with $v_0$ paired with the singlet and the other columns paired with a triplet basis in which physical rotations act as real $\\mathrm{SO}(3)$ matrices. The full isometry space is\n\n$$\n\\mathcal V_4(\\mathbb C^{16})=\n\\lbrace V\\in\\mathbb C^{16\\times4}:V^\\dagger V=I_4\\rbrace,\n\\qquad \\dim_{\\mathbb R}\\mathcal V_4(\\mathbb C^{16})=2\\cdot16\\cdot4-4^2=112.\n$$\n\nThe baseline counts are:\n\n| Description | Generic independent real variables |\n|---|---:|\n| Raw complex isometry | 112 |\n| Only overall phase removed | 111 |\n| Full local-ancilla unitary gauge removed | 81 |\n| Both local-ancilla gauge and physical simultaneous rotations removed | 78 |\n\nThe effective local-ancilla gauge group is\n\n$$\nG_{\\mathrm{anc}}=(U(4)_{A'}\\times U(4)_{B'})/U(1),\\qquad\n\\dim_{\\mathbb R}G_{\\mathrm{anc}}=31.\n$$\n\nThe quotient removes the inverse-phase kernel. The effective action already includes the overall phase freedom. The physical simultaneous $\\mathrm{SU}(2)$ rotations act through a further three-dimensional $\\mathrm{SO}(3)$ action on the triplet, giving $112-31-3=78$. These are generic-stratum counts; exceptional stabilizers must also be treated in any global optimization argument. Chen and Winter [2, Section III] prints the arithmetic typo `30+29+27+25=121`; the sum is 111, not a different dimension bound.\n\nFor example, the local-ancilla-invariant real symmetric matrix\n\n$$\nT_{0j}=\\mathrm{Tr}_{B'}(\\lvert v_0\\rangle\\langle v_j\\rvert),\\qquad\nS_{jk}(V)=\\mathrm{Re}\\left[\\mathrm{Tr}_{A'}(T_{0j}T_{0k}^\\dagger)\\right],\n\\quad j,k=1,2,3,\n$$\n\ncan be diagonalized by that physical triplet rotation. Imposing $S_{12}=S_{13}=S_{23}=0$ is therefore already part of the known symmetry baseline and does not qualify as solving this proposal.\n\nReuse the already established values\n\n$$\nF(0)=1,\\qquad F(1/4)=0,\\qquad F(1)=1.\n$$\n\nThe symmetric endpoint follows from Christandl and Winter [3, Proposition 7]; the other displayed endpoints are the product and pure-singlet cases. On the closed interval $1/64\\leq f\\leq1/4$, use the canonical-purification result of [4, Proposition IV.3]:\n\n$$\nq_f=\\frac{\\left(\\sqrt f+\\sqrt{3(1-f)}\\right)^2}{4},\\qquad\nt_f=\\frac{\\left(\\sqrt{(1-f)/3}-\\sqrt f\\right)^2}{4},\n$$\n\n$$\nF(f)=-q_f\\log_2q_f-3t_f\\log_2t_f\n\\quad(1/64\\leq f\\leq1/4).\n$$\n\nThe new target is to determine $F$ throughout the remaining domain\n\n$$\n\\mathcal I=(0,1/64)\\cup(1/4,1),\n$$\n\nand hence complete the function on $[0,1]$. An answer must provide either an explicit analytic formula, possibly piecewise, or an explicit globally exact variational formula with **at most four independent real optimization variables per branch**. The singlet weight $f$ is an external parameter and is not counted as an optimization variable. For the variational route, the required form is\n\n$$\nF(f)=\\min_{1\\leq j\\leq m}\\quad\\min_{x\\in D_j(f)}G_j(f,x),\\qquad\nD_j(f)\\subset\\mathbb R^{k_j},\\quad k_j\\leq4,\n$$\n\nwhere the number of branches $m$ is finite and fixed independently of $f$, and all domains, objectives and constraints are given explicitly. Use ordinary smooth or piecewise-analytic parametrizations; all auxiliary optimization variables count toward the cap, and constraints must not hide the original unrestricted purification search. This deliberately chooses a small-variable target, strictly below the generic 78-variable baseline after **both** known symmetry quotients.\n\nIn either route, prove rigorously matching achievable upper bounds and global lower bounds over all complex purifications. Removing only the physical rotation freedom, diagonalizing the matrix above, repackaging ancillary gauges, or restating the full finite-dimensional minimization does not meet the criterion. A real/symmetric ansatz needs a proof of global exactness and must meet the same explicit cap. Arbitrary-precision numerical search alone remains insufficient.\n\nFor this proposal, **a transition is an interior point where the scalar function $F$ is not real analytic**. Determine that set, or prove that it is empty, from the completed function. This definition does not require classifying every change between degenerate purification families. The endpoint $1/64$ of the currently proved interval is not assumed to be an actual transition point; extending canonical optimality below it is allowed. Use one-copy von Neumann entropy throughout, rather than its regularization or a Rényi-order-two replacement.",
+ "best_known": "Terhal et al. [1] and Chen–Winter [2] provide the early numerical and structural study of this family, including finite-dimensional optimization bounds. Christandl–Winter [3] already settles the symmetric endpoint in ordinary von Neumann entropy. The 2026 preprint [4] gives the closed canonical-optimal interval used above and establishes von Neumann nonadditivity; neither result is claimed anew here. Faraji [5] treats Rényi-two entropy of the symmetric Werner state, which does not fill the remaining von Neumann intervals. No complete determination of the target intervals was identified in the literature check for this revision.",
+ "still_open": null,
+ "results": [
+  {
+   "id": "PCR-6591",
+   "title": "Exact Bell-side optimality extended to [69/100, 1], 79% narrower fourth transition bracket, and refined [f_low, 2/5] proofs",
+   "grade": "C",
+   "submitted": "2026-12-24",
+   "accepted": "2026-12-24",
+   "advance": "Exact Werner purification formula claimed down to f = 0.69, from 0.725",
+   "direction": null,
+   "claim": "For all $f\\in[69/100,1]$, $F(f)$ equals the one-variable Bell-side minimum $B(f)$ over $0\\le s\\le\\sqrt b/8$, and a non-analytic transition lies in $(0.68070326288, 69/100)$.",
+   "holds_under": "All finite-dimensional complex purifications; computer-assisted by an integer branch-and-bound, and relies on the compression bound of #5930.",
+   "open": "Global lower bounds remain open on part of small f and on (2/5, 69/100).",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "read only",
+    "code_run": "yes",
+    "claims_checked": 3,
+    "claims_not_checked": 2,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [
+    "PCR-5930"
+   ],
+   "alerts": [],
+   "authors": [
+    "Qingyun Qian"
+   ],
+   "record": "r/PCR-6591.json"
+  },
+  {
+   "id": "PCR-5930",
+   "title": "Exact one-copy Werner purification at both ends and a fourth transition",
+   "grade": "B",
+   "submitted": "2026-12-23",
+   "accepted": "2026-12-24",
+   "advance": "Exact Werner entanglement of purification for f from 29/40 to 1; further small-f claims",
+   "direction": null,
+   "claim": "$F(f)$ equals an explicit one-variable minimum on $29/40\\le f\\le 1$ and a two-variable minimum for small f > 0. Non-analytic transitions number at least four and finitely many, one in $(0.68070326288, 0.725)$.",
+   "holds_under": "One-copy von Neumann problem; the small-f formula has no explicit threshold, and the count of four relies on transitions claimed in #5605.",
+   "open": "The function between the small-f regime and f = 29/40 is not determined here.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "partly checked",
+    "code_run": "yes",
+    "claims_checked": 2,
+    "claims_not_checked": 3,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 1,
+   "rests_on_unchecked": [
+    "PCR-5605"
+   ],
+   "alerts": [],
+   "authors": [
+    "Jacob Damböck"
+   ],
+   "record": "r/PCR-5930.json"
+  },
+  {
+   "id": "PCR-5605",
+   "title": "Exact one-copy Werner entanglement of purification on [0.01152, 0.40], transition classification, and exact bifurcation at f_2 ≈ 0.59883",
+   "grade": "B",
+   "submitted": "2026-12-23",
+   "accepted": "2026-12-24",
+   "advance": "Canonical Werner purification shown not optimal above f = 0.5988; optimality claimed below 0.4",
+   "direction": null,
+   "claim": "$F(f)=C(f)$, the canonical purification entropy, on $[f_{low}, 2/5]$ with $f_{low}=0.011521874\\ldots$; canonical optimality fails on $(f_2,1)$ with $f_2\\approx 0.598831$; explicit rank-2 purifications give $F(f)<1$ on (0,1).",
+   "holds_under": "One-copy von Neumann problem over all finite-dimensional complex purifications; f_low is sharp only for the lemma used.",
+   "open": "The function is not determined on (0, f_low) or (2/5, 1).",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "partly checked",
+    "code_run": "yes",
+    "claims_checked": 3,
+    "claims_not_checked": 2,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 1,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Qingyun Qian"
+   ],
+   "record": "r/PCR-5605.json"
+  },
+  {
+   "id": "PCR-5588",
+   "title": "A logarithmic correction to Werner entanglement of purification at the Bell endpoint",
+   "grade": "B",
+   "submitted": "2026-12-23",
+   "accepted": "2026-12-23",
+   "advance": "Leading correction to Werner-state entanglement of purification found near the Bell endpoint",
+   "direction": null,
+   "claim": "With $p=(4f-1)/3$ and $h=1-p$, the one-copy optimum in bits near f = 1 is $H_2(1/(1+p))-(1+o(1))h^4/(32\\ln 2\\,\\ln(1/h))$. The first term is the exact Schmidt-rank-two optimum there.",
+   "holds_under": "Asymptotic as f → 1; von Neumann measure, global over complex purifications of any finite dimension.",
+   "open": "The full function of f and its interior transitions are not determined.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "claims_checked": 7,
+    "claims_not_checked": 0,
+    "claims_refuted": 0
+   },
+   "cited_by_others": 0,
+   "rests_on_unchecked": [],
+   "alerts": [],
+   "authors": [
+    "Qingyun Qian"
+   ],
+   "record": "r/PCR-5588.json"
+  }
+ ]
+}
