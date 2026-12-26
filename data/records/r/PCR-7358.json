@@ -1,0 +1,65 @@
+{
+ "id": "PCR-7358",
+ "version": 1,
+ "problem": "PC-3928",
+ "title": "Audited discrete 6-dir Metropolis vs BKL benchmark, DB checks, and Fenwick/Verlet fix",
+ "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/7358",
+ "submitted": "2026-12-25",
+ "accepted": "2026-12-25",
+ "grade": "C",
+ "advance": "Cost baseline: rejection-free moves do not beat Metropolis for a soft-sphere glass at T ≥ 0.09",
+ "claim": "For the same six-direction walk of a polydisperse soft-sphere glass former with 125 and 216 particles and the same neighbour list, rejection-free BKL needs more pair evaluations than Metropolis for T from 0.090 to 0.140; it wins clearly only at T = 0.045 and below.",
+ "holds_under": "Fixed-step six-direction walk. At T = 0.065 the two are close to a tie that depends on the neighbour-list margin. Samples at T ≤ 0.045 are not shown to be equilibrated. Large speedup factors are against the author's own unoptimized code.",
+ "open": "Relaxation times near the laboratory glass temperature are not approached and no physical clock or MD comparison is given.",
+ "evidence": {
+  "level": "AI-checked",
+  "claim_check": "checked",
+  "unchecked_part": "",
+  "code_run": "in part",
+  "claims_checked": 7,
+  "claims_not_checked": 2,
+  "claims_refuted": 1,
+  "sources_read": 5,
+  "checked": [
+   "The archived 512-replica table was recomputed from raw shards.",
+   "Pair-evaluation counts were matched exactly on rebuilt kernels for most temperatures.",
+   "The fast kernel was read and passed statistical equivalence tests against Metropolis.",
+   "The 32 relaxation runs with and without centre-of-mass removal were rerun; means match."
+  ],
+  "not_checked": [
+   "Wall-clock gains of 58.8 to 286.3x; own timings gave roughly 39 to 61x.",
+   "Detailed-balance diagnostics and discrete versus continuous equilibrium comparison, not rerun.",
+   "Counts for the original rejection-free kernel at some temperatures, not rerun.",
+   "The long 5221.2-sweep archive runs, checked from stored data only."
+  ],
+  "did_not_hold": [
+   {
+    "claim": "Neighbour-list Metropolis is cheaper than fast BKL for all T of 0.065 and above.",
+    "resolved": "yes"
+   }
+  ],
+  "human_check": "none"
+ },
+ "builds_on": [
+  {
+   "id": "PCR-7334",
+   "problem": "PC-1366",
+   "relation": "compares",
+   "same_author": true,
+   "basis": "author text",
+   "quote": "byte-identical to the multi-problem `Sample` driver used in [PC-1366 #7334]"
+  }
+ ],
+ "cited_by": {
+  "total": 0,
+  "by_others": 0,
+  "results": []
+ },
+ "rests_on_unchecked": [],
+ "alerts": [],
+ "authors": [
+  "Xiao Huang"
+ ],
+ "materials": "https://github.com/xiaohuang-6/pc-3928-glass-equilibrium-relaxation/tree/d454ea3c9d4d76e6447e312a6e9511e044e02230",
+ "record_made_by": "program from the author text and the check report"
+}
