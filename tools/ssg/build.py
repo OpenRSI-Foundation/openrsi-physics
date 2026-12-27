@@ -407,17 +407,38 @@ class Renderer:
                         + opt(credit, " · " + credit))
             return (f'<article class="prose"><h3>{A(s.get("url"), "Submission #" + esc(s["issue"]))}</h3><p>{head}</p>'
                     f'<p class="small"><a href="../../../?app#commons/p/{esc(p.get("id"))}">Full text and verification report</a></p></article>')
-        rep_html = opt(report, "<details><summary>Verification report</summary>" + "".join(
-            "<p data-verbatim><b>" + esc(r.get("checker")) + "</b> " + esc(r.get("checked")) + (("<br>Limits: " + esc(r.get("limits"))) if r.get("limits") else "") + "</p>"
-            for r in report or []) + "</details>")
+        rec = self.record(s["issue"])
+        ev = (rec or {}).get("evidence") or {}
+        txt = lambda v: esc(math_norm(v)) if v else ""
+        li = lambda l: "<ul>" + "".join(f"<li>{txt(i)}</li>" for i in l) + "</ul>" if l else ""
+        row = lambda k, v: f"<div><dt>{k}</dt><dd data-verbatim>{v}</dd></div>" if v else ""
+        fold = lambda k, v: f'<details class="cite-box"><summary>{k}</summary>{v}</details>' if v else ""
+        parts = [re.split(r"\s*Closest related result:\s*", str(r.get("checked") or ""), maxsplit=1) for r in report or []]
+        near = next((i[1] for i in parts if len(i) > 1 and i[1]), "")
+        links = [opt(s.get("materials"), A(s.get("materials"), "Proofs and code") + opt(s.get("materials_original"), " (" + A(s.get("materials_original"), "original repository") + ")")),
+                 A(s.get("url"), "Discussion #" + esc(s["issue"])), opt(s.get("trace"), A(s.get("trace"), "Session record")),
+                 f'<a href="{self.root}data/records/r/{rec["id"]}.json" type="application/json">JSON record</a>' if rec else ""]
+        body = (row("Result", txt(rec.get("claim"))) + row("Conditions", txt(rec.get("holds_under"))) + row("Not part of the result", li(ev.get("did_not_hold")))
+                + row("What we checked", li(ev.get("checked"))) + row("Open from here", txt(rec.get("open")))
+                if rec else row("Result", result) + row("What we checked", "<br>".join(txt(i[0]) for i in parts if i[0])))
+        rep_text = "".join("<p data-verbatim><b>" + esc(r.get("checker")) + "</b> " + esc(r.get("checked"))
+                           + (("<br>Limits: " + esc(r.get("limits"))) if r.get("limits") else "") + "</p>" for r in report or [])
         return (
-            f'<article class="prose"><h3>{A(s.get("url"), "Submission #" + esc(s["issue"]))}</h3><p>{head}</p>'
-            f'<div data-verbatim><p>{result}</p></div>'
-            + opt(s.get("made_with"), '<p class="small muted">Made with ' + esc(s.get("made_with")) + "</p>")
+            f'<article class="prose rr" id="PCR-{esc(s["issue"])}"><p class="small muted">' + esc(s.get("status_label") or s.get("status"))
+            + opt(date_, ' · accepted <time datetime="' + esc(date_) + '">' + esc(date_) + "</time>")
+            + (" · " + credit if len(s.get("contributors") or []) > 1 else "") + f'</p><dl class="rr-dl">{body}</dl>'
+            + f'<p class="rr-links">{" · ".join(i for i in links if i)}</p>'
             + opt(s.get("note"), '<p class="small muted" data-verbatim>' + esc(s.get("note")) + "</p>")
             + self.solution_review_credits(s)
-            + f'<details class="cite-box"><summary>Cite this result</summary><pre class="bib" data-verbatim>{esc(bib)}</pre></details>'
-            + rep_html + "</article>")
+            + (fold("Full statement by the author", f"<div data-verbatim><p>{result}</p></div>") if rec else "")
+            + fold("Closest earlier work", f"<p data-verbatim>{txt(near)}</p>" if near else "")
+            + fold("Cite this result", f'<pre class="bib" data-verbatim>{esc(bib)}</pre>')
+            + fold("Original check report", rep_text + opt(s.get("made_with"), "<p>Made with " + esc(s.get("made_with")) + "</p>")) + "</article>")
+
+    def record(self, issue):
+        """the structured record of an accepted result, when there is one"""
+        f = self.d.dir / f"data/records/r/PCR-{issue}.json"
+        return json.loads(f.read_text()) if f.exists() else None
 
     def community_entries(self, p):
         """commonsCommunityEntries"""
@@ -563,7 +584,10 @@ class Renderer:
                "isPartOf": {"@type": "Dataset", "name": "Physics Commons", "url": SITE_URL + "commons/", "identifier": DOI_COMMONS},
                "dateModified": (max([str(x.get("date") or "") for x in p.get("community_solutions") or []] + [str(p.get("checked") or "")]) or None)},
               self.breadcrumbs(crumbs)]
-        return dict(title=f"{pcn}: {plain(p['title'])} | Physics Commons", description=desc, body=body, jsonld=ld, cur="commons",
+        rj = f"data/records/{pid}.json"
+        head = (f'<link rel="alternate" type="application/json" title="{pcn}: statement and result records" href="{SITE_URL}{rj}">\n'
+                if (D.dir / rj).exists() else "")
+        return dict(title=f"{pcn}: {plain(p['title'])} | Physics Commons", description=desc, body=body, jsonld=ld, cur="commons", extra_head=head,
                     app=self.app("commons/p/" + pid), og_type="article")
 
     def breadcrumbs(self, items):
