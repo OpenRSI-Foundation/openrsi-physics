@@ -2763,6 +2763,10 @@ function commonsActivity(a) {
       <div class="ca-meta"><span class="ca-kind ${r.kind === "problem" ? "p" : "s"}">${r.kind === "problem" ? "New problem" : "Solution"}</span>${r.grade ? `<span class="ca-grade g${esc(r.grade)}">Grade ${esc(r.grade)}</span>` : ""}<span class="ca-id">${esc(r.problem)}</span></div>
       <div class="ca-title">${esc(r.title)}</div>
       ${r.contributors?.length ? `<div class="ca-who">${r.contributors.map(p => esc(p.name) + (p.affiliation ? " (" + esc(p.affiliation) + ")" : "")).join(", ")}</div>` : ""}</a>`;
+  const mcard = r => `<a class="ca-card ca-major" href="${esc(r.url)}"${/^https?:/.test(r.url || "") ? ' target="_blank" rel="noopener"' : ""}>
+      <div class="ca-meta"><span class="ca-kind s">Claims a full solution</span><span class="ca-state ${r.state === "accepted" ? "ok" : r.state === "not accepted" ? "no" : "wait"}">${esc(r.state === "accepted" ? "Accepted" + (r.grade ? " · grade " + r.grade : "") : r.state === "not accepted" ? "Not accepted" : r.state === "revision requested" ? "Revision requested" : "In review")}</span><span class="ca-id">${esc(r.problem)}</span></div>
+      <div class="ca-title">${esc(r.title)}</div>
+      ${r.contributors?.length ? `<div class="ca-who">${r.contributors.map(p => esc(p.name) + (p.affiliation ? " (" + esc(p.affiliation) + ")" : "")).join(", ")}</div>` : ""}</a>`;
   return `<section class="ca home-sec" aria-label="Community activity">
     <style>
     .ca{display:grid;gap:18px}
@@ -2790,6 +2794,10 @@ function commonsActivity(a) {
     .ca-kind,.ca-grade{padding:1px 7px;border-radius:999px;border:1px solid var(--hair)}
     .ca-kind.p{color:var(--accent)}.ca-kind.s{color:var(--l2)}
     .ca-grade.gA{color:var(--l4);border-color:currentColor}.ca-grade.gB{color:var(--l3)}.ca-grade.gC{color:var(--muted)}
+    .ca-state{padding:1px 7px;border-radius:999px;border:1px solid var(--hair)}
+    .ca-state.wait{color:var(--accent);border-color:var(--accent)}
+    .ca-state.ok{color:var(--ok)}.ca-state.no{color:var(--muted)}
+    .ca-major{border-left:3px solid var(--accent)}
     .ca-id{color:var(--muted);margin-left:auto;font-family:var(--f-mono);font-weight:400}
     .ca-title{font:var(--s-md)/1.35 var(--f-text);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
     .ca-who{font:var(--s-xs) var(--f-sans);color:var(--muted)}
@@ -2805,7 +2813,9 @@ function commonsActivity(a) {
         ${caChart(days)}
         <div class="ca-key">${CA_K.map(([, l, c]) => `<span><i style="background:${c}"></i>${l}</span>`).join("")}</div></div>
     </div>
-    ${a.recent?.length ? `<div class="ca-sub"><h3>Fresh results from the community</h3><a class="small" href="https://github.com/OpenRSI-Foundation/physics-commons/issues?q=label%3Aaccepted" target="_blank" rel="noopener">All accepted contributions →</a></div>
+    ${a.major_review?.length ? `<div class="ca-sub"><h3>Major claims: please review these first</h3><a class="small" href="#commons/needs-review">Everything that needs review →</a></div>
+    <p class="small muted" style="margin:0">The newest submissions that claim to settle one of the harder problems in full. Our own check is machine assisted, so an independent reading by a person is worth the most here. You can comment in the issue, post a review, or open a challenge.</p>
+    <div class="ca-grid">${a.major_review.slice(0, 6).map(mcard).join("")}</div>` : a.recent?.length ? `<div class="ca-sub"><h3>Fresh results from the community</h3><a class="small" href="https://github.com/OpenRSI-Foundation/physics-commons/issues?q=label%3Aaccepted" target="_blank" rel="noopener">All accepted contributions →</a></div>
     <div class="ca-grid">${a.recent.slice(0, 6).map(card).join("")}</div>` : ""}
     ${a.leaders?.length ? `<div class="ca-sub"><h3>Top contributors</h3><div class="seg" role="group" aria-label="Rank by">${CA_LB.map(([k, l, t]) => `<button type="button" data-calb="${k}" aria-pressed="${k === caLbKey}" title="${t}">${l}</button>`).join("")}</div></div>
     ${caLb(a)}` : ""}
