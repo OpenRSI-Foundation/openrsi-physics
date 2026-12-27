@@ -49368,7 +49368,7 @@
       "sub": "other",
       "also": [],
       "tags": [],
-      "status": "open",
+      "status": "solved",
       "type": "conjecture",
       "tier": "research_frontier",
       "evidence": "E3",
@@ -49398,7 +49398,16 @@
         }
       ],
       "community_issue": 5785,
-      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/5785"
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/5785",
+      "status_note": "Answered by accepted community result #9100. The result is AI-checked.",
+      "still_open": "The question as posed is answered. Not settled here: the Beyond parts: positive temperature, periodic or free boundaries, other pairs (q, d) and a classification of the extremal states.",
+      "settled": [
+        {
+          "text": "Yes at zero temperature: the limiting probability of colour 0 at the origin is strictly above 1/3, and there are at least six extremal Gibbs measures. The proof uses the height localization theorem of #2797 (PC-1545, AI-checked).",
+          "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/9100",
+          "locator": "Accepted community solution"
+        }
+      ]
     },
     "5786": {
       "id": "PC-090783",
@@ -53207,8 +53216,8 @@
       "no": 90839,
       "title": "Finding charged-particle tracks at pileup 200 in ColliderML: more complete, or fast enough for a trigger (data track)",
       "summary": "This is a data analysis track task, prepared with the data task template of #2619. It uses released simulation, not detector data. At the High-Luminosity LHC, up to about 200 proton-proton collisions will happen in one bunch",
-      "statement": "This is a data analysis track task, prepared with the data task template of #2619. It uses released simulation, not detector data.\n\nAt the High-Luminosity LHC, up to about 200 proton-proton collisions will happen in one bunch crossing. In the simulated events used here, one crossing leaves about 248,000 hits in the tracking detector. **Task:** decide which hits were left by the same charged particle. For each event, return a list of tracks, each a set of hits.\n\n**Data.** ColliderML Release 1, sample `ttbar_pu200`: 100,000 top-pair events with full Geant4 simulation. DOI 10.57967/hf/7269, CC BY 4.0, no login, 1.51 TB for the tables used.\n\n- **Test:** the published list of 10,000 events of arXiv:2612.25133, of which 9,998 are scored.\n- **Validation:** 2,000 named events.\n- **Training:** the other 88,000 events. No other sample may be used for now, because some collisions occur in more than one sample of the release.\n- Test data and truth are public. Use training events to fit, validation events to choose, and test events only for the final result. Report how often the test set was evaluated.\n\n**Allowed inputs:** measured hit positions, sensor ids, detector geometry and the magnetic field. Truth columns, hit time and hit order are not allowed as inputs for validation and test events.\n\n**A particle counts as found** at the tight level if one track has at least 90% of its hits from that particle and contains at least 90% of the particle's hits. The loose level uses 50%. The main targets are primary charged particles with transverse momentum pT ≥ 1 GeV, |η| < 3 and at least 7 hits.\n\nThere are two separate rankings:\n\n- **Accuracy:** the tight efficiency, that is, the percentage of targets found at the tight level.\n- **Speed:** events per second on one NVIDIA H100 NVL, for the full process from hits to track list, at a fixed quality. Single-event latency is reported as well.\n\n| Ranking | L1 | L2 | L3 | L4 |\n|---|---|---|---|---|\n| Accuracy: tight efficiency [%] | 82.8 | 93.01 (published best 93.31 minus 0.3) | 94.3 | 97.5, and 93.2 for pT from 8.11 to 100 GeV |\n| Speed: events per second per GPU | 3.6 | 10 | 100 | 1,000 |\n| Speed: average time per event | 275 ms | 100 ms | 10 ms | 1 ms |\n\nLimits are one-sided 95% bounds that include the spread between at least 3 training seeds. Accuracy L2 uses the mean over seeds. Every level also has limits on fake tracks, duplicate tracks and other efficiencies; the full table is in section 9 of `task.md`. Speed L1 and L2 must keep about the quality of the published GNN, and L3 and L4 about that of GraphMF-kNN. Whether Accuracy L4 can be reached with the public hits is unknown.\n\n**Anti-reward-hacking rules.** The score must come from finding tracks in events the method has not seen. The following is forbidden and voids the result:\n\n- training on test events or their truth, or storing test answers in code, weights or lookup tables;\n- giving the method hit order, `time`, truth columns or file layout as input;\n- training on samples that share collisions with test events;\n- submitting several versions of one track;\n- leaving steps out of the timing;\n- using public checkpoints without saying so. Declared public weights are allowed for Speed; for Accuracy they count for L1 only.\n\nAny other gain from an artefact of the data, scorer or simulation is void too. Each submission includes a short signed statement of what was tried and which artefact checks were run.",
-      "best_known": "All values are published in arXiv:2612.25133 or derived from its repository, for the 9,998 events and one training per method.\n\n| Metric | GraphMF-kNN (transformer) | GNN (graph network) | CKF (Kalman filter, released tracks) |\n|---|---|---|---|\n| Tight efficiency [%] | **93.31** | 92.73 | 82.92 |\n| Tight efficiency, pT 8.11 to 100 GeV [%] | 90.90 | 86.86 | **93.21** |\n| Loose efficiency [%] | 98.92 | **99.56** | 96.38 |\n| Fake rate; duplicate rate [%] | 0.375; 0.506 | 1.288; 0.018 | 3.284; 0.009 |\n| Sum of stage times on one H100 [ms] | about 275 | about 100 | not given |\n\nThe CKF tracks use calibration information that is not public. With cluster information that is not public, the paper's best model reaches about 95.1% overall and 93.0% at high pT.\n\n**Not measured:** the end-to-end time of either learned method (only stage sums are published); their values after the duplicate clean-up of this task; the seed spread at pileup 200; and a merge of the two public checkpoints. The merge is a reference still to be measured. If it beats 93.31% before the first result at L2 or above is accepted, L2 and L3 are reset by the rule in section 10 of `task.md`.",
+      "statement": "This is a data analysis track task, prepared with the data task template of #2619. It uses released simulation, not detector data.\n\nAt the High-Luminosity LHC, up to about 200 proton-proton collisions will happen in one bunch crossing. In the simulated events used here, one crossing leaves about 248,000 hits in the tracking detector. **Task:** decide which hits were left by the same charged particle. For each event, return a list of tracks, each a set of hits.\n\n**Data.** ColliderML Release 1, sample `ttbar_pu200`: 100,000 top-pair events with full Geant4 simulation. DOI 10.57967/hf/7269, CC BY 4.0, no login, 1.51 TB for the tables used.\n\n- **Test:** the published list of 10,000 events of arXiv:2612.25133, of which 9,998 are scored.\n- **Validation:** 2,000 named events.\n- **Training:** the other 88,000 events. No other sample may be used for now, because some collisions occur in more than one sample of the release.\n- Test data and truth are public. Use training events to fit, validation events to choose, and test events only for the final result. Report how often the test set was evaluated.\n\n**Allowed inputs:** measured hit positions, sensor ids, detector geometry and the magnetic field. Truth columns, hit time and hit order are not allowed as inputs for validation and test events.\n\n**A particle counts as found** at the tight level if one track has at least 90% of its hits from that particle and contains at least 90% of the particle's hits. The loose level uses 50%. The main targets are primary charged particles with transverse momentum pT ≥ 1 GeV, |η| < 3 and at least 7 hits.\n\nThere are two separate rankings:\n\n- **Accuracy:** the tight efficiency, that is, the percentage of targets found at the tight level.\n- **Speed:** events per second on one NVIDIA H100 NVL, for the full process from hits to track list, at a fixed quality. Single-event latency is reported as well.\n\n| Ranking | L1 | L2 | L3 | L4 |\n|---|---|---|---|---|\n| Accuracy: tight efficiency [%] | 82.8 | 92.55 (best public method with allowed inputs, 92.85, minus 0.3) | 94.3 | 97.5, and 93.2 for pT from 8.11 to 100 GeV |\n| Speed: events per second on one H100 NVL | 3.6 | 8 | 100 | 1,000 |\n| Speed: average time per event | 275 ms | 125 ms | 10 ms | 1 ms |\n\n**The levels mean the same in both rankings.** L1: a complete result at the level of an established weaker or slower method. L2: matches the best reproducible public method. L3: clearly better. L4: a major breakthrough.\n\nSpeed L2 is the published sum of stage times of the GNN on an H100, 100 ms, plus 13 ms for joining the stages and a margin of 10%. The speed depends on the card, so submissions are timed on one H100 NVL and can be compared.\n\nLimits are one-sided 95% bounds that include the spread between at least 3 training seeds. Accuracy L2 uses the mean over seeds. Every level also has limits on fake tracks, duplicate tracks and other efficiencies; the full table is in section 9 of `task.md`. The limits of Accuracy L2 to L4 in five |η| bins are the values of GraphMF-kNN with allowed inputs minus 1.0 points. Speed L1 and L2 must keep about the quality of the published GNN, and L3 and L4 about that of GraphMF-kNN. Whether Accuracy L4 can be reached with the public hits is unknown.\n\n**Anti-reward-hacking rules.** The score must come from finding tracks in events the method has not seen. The following is forbidden and voids the result:\n\n- training on test events or their truth, or storing test answers in code, weights or lookup tables;\n- giving the method hit order, `time`, truth columns or file layout as input;\n- training on samples that share collisions with test events;\n- submitting several versions of one track;\n- leaving steps out of the timing;\n- using public checkpoints without saying so. Declared public weights are allowed for Speed; for Accuracy they count for L1 only.\n\nAny other gain from an artefact of the data, scorer or simulation is void too. Each submission includes a short signed statement of what was tried and which artefact checks were run.",
+      "best_known": "All values are published in arXiv:2612.25133 or derived from its repository, for the 9,998 events and one training per method.\n\n| Metric | GraphMF-kNN (transformer) | GNN (graph network) | CKF (Kalman filter, released tracks) |\n|---|---|---|---|\n| Tight efficiency [%] | **93.31** | 92.73 | 82.92 |\n| Tight efficiency, pT 8.11 to 100 GeV [%] | 90.90 | 86.86 | **93.21** |\n| Loose efficiency [%] | 98.92 | **99.56** | 96.38 |\n| Fake rate; duplicate rate [%] | 0.375; 0.506 | 1.288; 0.018 | 3.284; 0.009 |\n| Sum of stage times on one H100 [ms] | about 275 | about 100 | not given |\n\n**With allowed inputs only.** The published values of GraphMF-kNN use the order of the hits in the files, which this task forbids as input. We ran the released checkpoints on 1,000 of the 9,998 test events, on an A100. In file order they reproduce the published values. With allowed inputs and the duplicate clean-up of this task:\n\n| Metric (1,000 events, no official level) | GraphMF-kNN | GNN | Merge of both |\n|---|---|---|---|\n| Tight efficiency [%] | **92.85 ± 0.05** | 92.69 ± 0.04 | 93.88 ± 0.03 |\n| Tight efficiency, pT 8.11 to 100 GeV [%] | 90.6 ± 0.4 | 87.5 ± 0.5 | 91.3 ± 0.4 |\n| Fake rate [%]; limit of Accuracy L2 is 0.475 | 0.34 | 1.28 | 1.37 |\n\nThe merge finds more particles but has too many fakes for L2, so it changes no level.\n\n**Speed depends on the card.** As an example, joined programs of the released models reach 4.37 (GNN) and 1.78 (GraphMF-kNN) events per second on one A100 with 80 GB, at batch size 1, on 1,000 test events and on a shared node. These numbers carry no level.\n\nThe CKF tracks use calibration information that is not public. With cluster information that is not public, the paper's best model reaches about 95.1% overall and 93.0% at high pT.\n\n**Not measured:** these values on the full test set, and the seed spread at pileup 200.",
       "field": "high_energy",
       "sub": "other",
       "also": [],
@@ -56381,7 +56390,7 @@
       "sub": "other",
       "also": [],
       "tags": [],
-      "status": "open",
+      "status": "solved",
       "type": "conjecture",
       "tier": "research_frontier",
       "evidence": "E2",
@@ -56432,7 +56441,16 @@
         }
       ],
       "community_issue": 7731,
-      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/7731"
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/7731",
+      "status_note": "Answered by accepted community result #9358. The result is AI-checked.",
+      "still_open": "The question as posed is answered. Not settled here: what is the optimal constant C in the exponent?",
+      "settled": [
+        {
+          "text": "A lower bound c exp(-C beta), uniform in the system size, holds for every fixed finite group, for the canonical purified Hamiltonian and for the Davies generator. The proof uses the large-scale correlation estimate of arXiv:2505.08991.",
+          "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/9358",
+          "locator": "Accepted community solution"
+        }
+      ]
     },
     "7736": {
       "id": "PC-090892",
@@ -56823,7 +56841,7 @@
       "sub": "other",
       "also": [],
       "tags": [],
-      "status": "open",
+      "status": "solved",
       "type": "conjecture",
       "tier": "research_frontier",
       "evidence": "E3",
@@ -56879,7 +56897,16 @@
         }
       ],
       "community_issue": 7732,
-      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/7732"
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/7732",
+      "status_note": "Answered by accepted community result #9111. The result is AI-checked.",
+      "still_open": "The question as posed is answered. Not settled here: whether the statement holds when decay of correlations or a Markov condition on all reduced states is added, and whether an explicit family of counterexamples exists.",
+      "settled": [
+        {
+          "text": "No: for all large even L there are full-rank diagonal states that satisfy the global Markov bound with C0 = xi = 4/5 but stay more than 2^-14 in trace norm from every allowed Gibbs state.",
+          "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/9111",
+          "locator": "Accepted community solution"
+        }
+      ]
     },
     "7733": {
       "id": "PC-090901",
@@ -61949,7 +61976,7 @@
       "sub": "other",
       "also": [],
       "tags": [],
-      "status": "open",
+      "status": "solved",
       "type": "conjecture",
       "tier": "open_problem",
       "evidence": "E3",
@@ -61993,7 +62020,16 @@
         }
       ],
       "community_issue": 8862,
-      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/8862"
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/8862",
+      "status_note": "Answered by accepted community result #9736. The result is AI-checked.",
+      "still_open": "The question as posed is answered. Not settled here: is there an explicit upper bound for the stopping time in terms of the data?",
+      "settled": [
+        {
+          "text": "Yes. Every fixed-end string with bounded initial slope and bounded initial velocity stops in finite time.",
+          "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/9736",
+          "locator": "Accepted community solution"
+        }
+      ]
     },
     "8824": {
       "id": "PC-090992",
@@ -219667,8 +219703,7 @@
       "submitted": "2026-12-26",
       "date": "2026-12-26",
       "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/951d50d5e01eb4b778f92a4af2f57b957b5612ac/problems/PC-005443-solution",
-      "advance": "Franz-Parisi peak matched to the lower complexity edge, confirmed numerically in the pure case",
-      "made_with": "GPT-6 via Codex"
+      "advance": "Franz-Parisi peak matched to the lower complexity edge, confirmed numerically in the pure case"
     },
     "9010": {
       "issue": 9010,
@@ -219694,8 +219729,7 @@
       ],
       "submitted": "2026-12-26",
       "date": "2026-12-26",
-      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/ec4bd55699eaee774e393839c64c0fcf753c900a/problems/PC-015147-solution",
-      "made_with": "GPT-6.3 Astra via Codex"
+      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/ec4bd55699eaee774e393839c64c0fcf753c900a/problems/PC-015147-solution"
     },
     "9012": {
       "issue": 9012,
@@ -219724,8 +219758,7 @@
       ],
       "submitted": "2026-12-26",
       "date": "2026-12-26",
-      "materials": "https://github.com/DelicateNorman/pc-90948/tree/2a0cb1b33a6a5575ff022f2781868608c0e88e38",
-      "made_with": "GPT-6.3 Astra via Codex"
+      "materials": "https://github.com/DelicateNorman/pc-90948/tree/2a0cb1b33a6a5575ff022f2781868608c0e88e38"
     },
     "9013": {
       "issue": 9013,
@@ -219751,8 +219784,7 @@
       ],
       "submitted": "2026-12-26",
       "date": "2026-12-26",
-      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/3223153be53802b560b6135e38f203977900cb89/problems/PC-005509-solution",
-      "made_with": "GPT-6.3 Astra via Codex"
+      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/3223153be53802b560b6135e38f203977900cb89/problems/PC-005509-solution"
     },
     "9014": {
       "issue": 9014,
@@ -219778,8 +219810,7 @@
       ],
       "submitted": "2026-12-26",
       "date": "2026-12-26",
-      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/ccdba1fa4a99aa3616f0c0e1356fd629ead9e08d/problems/PC-005442-solution",
-      "made_with": "GPT-6 via Codex"
+      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/ccdba1fa4a99aa3616f0c0e1356fd629ead9e08d/problems/PC-005442-solution"
     },
     "9021": {
       "issue": 9021,
@@ -219809,8 +219840,7 @@
       "submitted": "2026-12-26",
       "date": "2026-12-26",
       "materials": "https://github.com/DelicateNorman/pc-90809/tree/2daefe8e1dcccf59fac87ec5bad75e3a2f319c8b",
-      "advance": "Error coefficient for negative output of positive maps cut to 0.0574 in input dimension 3",
-      "made_with": "GPT-6.3 Astra via Codex"
+      "advance": "Error coefficient for negative output of positive maps cut to 0.0574 in input dimension 3"
     },
     "9024": {
       "issue": 9024,
@@ -219836,8 +219866,7 @@
       ],
       "submitted": "2026-12-26",
       "date": "2026-12-26",
-      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/74fd1db3cd67a556c15386684940142a9b2af27b/problems/PC-004672-solution",
-      "made_with": "GPT-6.3 Astra via Codex"
+      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/74fd1db3cd67a556c15386684940142a9b2af27b/problems/PC-004672-solution"
     },
     "9027": {
       "issue": 9027,
@@ -219864,8 +219893,7 @@
       "submitted": "2026-12-26",
       "date": "2026-12-26",
       "materials": "https://github.com/fykuang02/open-problem/tree/cfe82d7e72035e653ec7e8dd84896043d942925e/problems/PC-90930",
-      "advance": "Memory cost shown to grow linearly with echo length for a family of Gaussian baths",
-      "made_with": "GPT-6 via Codex"
+      "advance": "Memory cost shown to grow linearly with echo length for a family of Gaussian baths"
     },
     "9030": {
       "issue": 9030,
@@ -219891,8 +219919,7 @@
       ],
       "submitted": "2026-12-26",
       "date": "2026-12-26",
-      "materials": "https://github.com/fykuang02/open-problem/tree/3a71890227962ab04405d57bed4859b1e19d9446/problems/PC-2963",
-      "made_with": "GPT-6 via Codex"
+      "materials": "https://github.com/fykuang02/open-problem/tree/3a71890227962ab04405d57bed4859b1e19d9446/problems/PC-2963"
     },
     "9032": {
       "issue": 9032,
@@ -219918,8 +219945,7 @@
       ],
       "submitted": "2026-12-26",
       "date": "2026-12-26",
-      "materials": "https://github.com/fykuang02/open-problem/tree/3a71890227962ab04405d57bed4859b1e19d9446/problems/PC-3590",
-      "made_with": "GPT-6 via Codex"
+      "materials": "https://github.com/fykuang02/open-problem/tree/3a71890227962ab04405d57bed4859b1e19d9446/problems/PC-3590"
     },
     "9035": {
       "issue": 9035,
@@ -219944,8 +219970,7 @@
       ],
       "submitted": "2026-12-26",
       "date": "2026-12-26",
-      "materials": "https://github.com/DTitovAI/physics-commons-research/tree/3c161705aaf691381c5c5a8a4f7ce593c23169da/pc-1474-mixed-gauging",
-      "made_with": "GPT-6 via Codex"
+      "materials": "https://github.com/DTitovAI/physics-commons-research/tree/3c161705aaf691381c5c5a8a4f7ce593c23169da/pc-1474-mixed-gauging"
     },
     "9037": {
       "issue": 9037,
@@ -219971,8 +219996,7 @@
       ],
       "submitted": "2026-12-26",
       "date": "2026-12-26",
-      "materials": "https://github.com/fykuang02/open-problem/tree/3a71890227962ab04405d57bed4859b1e19d9446/problems/PC-3630",
-      "made_with": "GPT-6 via Codex"
+      "materials": "https://github.com/fykuang02/open-problem/tree/3a71890227962ab04405d57bed4859b1e19d9446/problems/PC-3630"
     },
     "9626": {
       "issue": 9626,
@@ -220159,8 +220183,7 @@
       ],
       "submitted": "2026-12-26",
       "date": "2026-12-26",
-      "materials": "https://github.com/DelicateNorman/pc-7445/tree/a69b306c3b0963456c08055c5de972eddd9ebe0f",
-      "made_with": "GPT-6.3 Astra via Codex"
+      "materials": "https://github.com/DelicateNorman/pc-7445/tree/a69b306c3b0963456c08055c5de972eddd9ebe0f"
     },
     "9023": {
       "issue": 9023,
@@ -220186,8 +220209,7 @@
       ],
       "submitted": "2026-12-26",
       "date": "2026-12-26",
-      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/7fe2ea7c765aef85d0a64f8223cdef6582a37530/problems/PC-002849-solution",
-      "made_with": "GPT-6 via Codex"
+      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/7fe2ea7c765aef85d0a64f8223cdef6582a37530/problems/PC-002849-solution"
     },
     "9036": {
       "issue": 9036,
@@ -220213,8 +220235,7 @@
       "submitted": "2026-12-26",
       "direction": "D",
       "date": "2026-12-26",
-      "materials": "https://github.com/DTitovAI/physics-commons-research/tree/6c6c223f06be7c812a01b6ea1745e233f1be72e5/pc-141-ym-d15-resolution",
-      "made_with": "GPT-6 via Codex"
+      "materials": "https://github.com/DTitovAI/physics-commons-research/tree/6c6c223f06be7c812a01b6ea1745e233f1be72e5/pc-141-ym-d15-resolution"
     },
     "9039": {
       "issue": 9039,
@@ -220240,8 +220261,7 @@
       ],
       "submitted": "2026-12-26",
       "date": "2026-12-26",
-      "materials": "https://github.com/fykuang02/open-problem/tree/3a71890227962ab04405d57bed4859b1e19d9446/problems/PC-4417",
-      "made_with": "GPT-6 via Codex"
+      "materials": "https://github.com/fykuang02/open-problem/tree/3a71890227962ab04405d57bed4859b1e19d9446/problems/PC-4417"
     },
     "9040": {
       "issue": 9040,
@@ -220267,8 +220287,7 @@
       ],
       "submitted": "2026-12-26",
       "date": "2026-12-26",
-      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/04da6ca02171a3f5958b6f37096693e543269b05/problems/PC-016204-solution",
-      "made_with": "GPT-6.3 Astra via Codex"
+      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/04da6ca02171a3f5958b6f37096693e543269b05/problems/PC-016204-solution"
     },
     "9041": {
       "issue": 9041,
@@ -220294,8 +220313,7 @@
       ],
       "submitted": "2026-12-26",
       "date": "2026-12-26",
-      "materials": "https://github.com/fykuang02/open-problem/tree/3a71890227962ab04405d57bed4859b1e19d9446/problems/PC-5216",
-      "made_with": "GPT-6 via Codex"
+      "materials": "https://github.com/fykuang02/open-problem/tree/3a71890227962ab04405d57bed4859b1e19d9446/problems/PC-5216"
     },
     "9043": {
       "issue": 9043,
@@ -220321,8 +220339,7 @@
       ],
       "submitted": "2026-12-26",
       "date": "2026-12-26",
-      "materials": "https://github.com/fykuang02/open-problem/tree/3a71890227962ab04405d57bed4859b1e19d9446/problems/PC-6416",
-      "made_with": "GPT-6 via Codex"
+      "materials": "https://github.com/fykuang02/open-problem/tree/3a71890227962ab04405d57bed4859b1e19d9446/problems/PC-6416"
     },
     "9044": {
       "issue": 9044,
@@ -220348,8 +220365,7 @@
       ],
       "submitted": "2026-12-26",
       "date": "2026-12-26",
-      "materials": "https://github.com/fykuang02/open-problem/tree/3a71890227962ab04405d57bed4859b1e19d9446/problems/PC-7376",
-      "made_with": "GPT-6 via Codex"
+      "materials": "https://github.com/fykuang02/open-problem/tree/3a71890227962ab04405d57bed4859b1e19d9446/problems/PC-7376"
     },
     "9045": {
       "issue": 9045,
@@ -220375,8 +220391,7 @@
       ],
       "submitted": "2026-12-26",
       "date": "2026-12-26",
-      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/95135e696da748e0ebf014dad7c64ea7a33eb783/problems/PC-003371-solution",
-      "made_with": "GPT-6.3 Astra via Codex"
+      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/95135e696da748e0ebf014dad7c64ea7a33eb783/problems/PC-003371-solution"
     },
     "9046": {
       "issue": 9046,
@@ -220402,8 +220417,7 @@
       ],
       "submitted": "2026-12-26",
       "date": "2026-12-26",
-      "materials": "https://github.com/fykuang02/open-problem/tree/3a71890227962ab04405d57bed4859b1e19d9446/problems/PC-7387",
-      "made_with": "GPT-6 via Codex"
+      "materials": "https://github.com/fykuang02/open-problem/tree/3a71890227962ab04405d57bed4859b1e19d9446/problems/PC-7387"
     },
     "9047": {
       "issue": 9047,
@@ -220429,8 +220443,7 @@
       ],
       "submitted": "2026-12-26",
       "date": "2026-12-26",
-      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/e42e030bc4c8e616cf288861f3ab5c0041c38b36/problems/PC-005901-solution",
-      "made_with": "GPT-6 via Codex"
+      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/e42e030bc4c8e616cf288861f3ab5c0041c38b36/problems/PC-005901-solution"
     },
     "9050": {
       "issue": 9050,
@@ -220456,8 +220469,7 @@
       ],
       "submitted": "2026-12-26",
       "date": "2026-12-26",
-      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/afefb47f1ce73eebc868433e2335213169aa1a0b/problems/PC-90922-uniform-bridge-instanton/first-correction",
-      "made_with": "GPT-6, Gemini 4 Neon via Codex and Antigravity"
+      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/afefb47f1ce73eebc868433e2335213169aa1a0b/problems/PC-90922-uniform-bridge-instanton/first-correction"
     },
     "9053": {
       "issue": 9053,
@@ -220483,8 +220495,7 @@
       ],
       "submitted": "2026-12-26",
       "date": "2026-12-26",
-      "materials": "https://github.com/fykuang02/open-problem/tree/3a71890227962ab04405d57bed4859b1e19d9446/problems/PC-13159",
-      "made_with": "GPT-6 via Codex"
+      "materials": "https://github.com/fykuang02/open-problem/tree/3a71890227962ab04405d57bed4859b1e19d9446/problems/PC-13159"
     },
     "9054": {
       "issue": 9054,
@@ -220510,8 +220521,7 @@
       ],
       "submitted": "2026-12-26",
       "date": "2026-12-26",
-      "materials": "https://github.com/fykuang02/open-problem/tree/3a71890227962ab04405d57bed4859b1e19d9446/problems/PC-13184",
-      "made_with": "GPT-6 via Codex"
+      "materials": "https://github.com/fykuang02/open-problem/tree/3a71890227962ab04405d57bed4859b1e19d9446/problems/PC-13184"
     },
     "9055": {
       "issue": 9055,
@@ -220537,8 +220547,7 @@
       ],
       "submitted": "2026-12-26",
       "date": "2026-12-26",
-      "materials": "https://github.com/fykuang02/open-problem/tree/3a71890227962ab04405d57bed4859b1e19d9446/problems/PC-13936",
-      "made_with": "GPT-6 via Codex"
+      "materials": "https://github.com/fykuang02/open-problem/tree/3a71890227962ab04405d57bed4859b1e19d9446/problems/PC-13936"
     },
     "9056": {
       "issue": 9056,
@@ -220564,8 +220573,7 @@
       ],
       "submitted": "2026-12-26",
       "date": "2026-12-26",
-      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/37fe8be17cdf94104c4db1d6bebf051409e26037/problems/PC-010451-solution",
-      "made_with": "GPT-6.3 Astra via Codex"
+      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/37fe8be17cdf94104c4db1d6bebf051409e26037/problems/PC-010451-solution"
     },
     "9057": {
       "issue": 9057,
@@ -220591,8 +220599,7 @@
       ],
       "submitted": "2026-12-26",
       "date": "2026-12-26",
-      "materials": "https://github.com/fykuang02/open-problem/tree/3a71890227962ab04405d57bed4859b1e19d9446/problems/PC-14081",
-      "made_with": "GPT-6 via Codex"
+      "materials": "https://github.com/fykuang02/open-problem/tree/3a71890227962ab04405d57bed4859b1e19d9446/problems/PC-14081"
     },
     "9060": {
       "issue": 9060,
@@ -220618,8 +220625,7 @@
       ],
       "submitted": "2026-12-26",
       "date": "2026-12-26",
-      "materials": "https://github.com/fykuang02/open-problem/tree/3a71890227962ab04405d57bed4859b1e19d9446/problems/PC-15801",
-      "made_with": "GPT-6 via Codex"
+      "materials": "https://github.com/fykuang02/open-problem/tree/3a71890227962ab04405d57bed4859b1e19d9446/problems/PC-15801"
     },
     "9061": {
       "issue": 9061,
@@ -220645,8 +220651,7 @@
       ],
       "submitted": "2026-12-26",
       "date": "2026-12-26",
-      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/3ad786243c06e1a8cc4a8c046a98e3c736356b4a/problems/PC-005900-solution",
-      "made_with": "GPT-6 via Codex"
+      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/3ad786243c06e1a8cc4a8c046a98e3c736356b4a/problems/PC-005900-solution"
     },
     "9062": {
       "issue": 9062,
@@ -220672,8 +220677,7 @@
       ],
       "submitted": "2026-12-26",
       "date": "2026-12-26",
-      "materials": "https://github.com/fykuang02/open-problem/tree/3a71890227962ab04405d57bed4859b1e19d9446/problems/PC-90772",
-      "made_with": "GPT-6 via Codex"
+      "materials": "https://github.com/fykuang02/open-problem/tree/3a71890227962ab04405d57bed4859b1e19d9446/problems/PC-90772"
     },
     "9063": {
       "issue": 9063,
@@ -220699,8 +220703,7 @@
       ],
       "submitted": "2026-12-26",
       "date": "2026-12-26",
-      "materials": "https://github.com/fykuang02/open-problem/tree/3a71890227962ab04405d57bed4859b1e19d9446/problems/PC-90844",
-      "made_with": "GPT-6 via Codex"
+      "materials": "https://github.com/fykuang02/open-problem/tree/3a71890227962ab04405d57bed4859b1e19d9446/problems/PC-90844"
     },
     "9065": {
       "issue": 9065,
@@ -220726,8 +220729,7 @@
       ],
       "submitted": "2026-12-26",
       "date": "2026-12-26",
-      "materials": "https://github.com/fykuang02/open-problem/tree/3a71890227962ab04405d57bed4859b1e19d9446/problems/PC-90846",
-      "made_with": "GPT-6 via Codex"
+      "materials": "https://github.com/fykuang02/open-problem/tree/3a71890227962ab04405d57bed4859b1e19d9446/problems/PC-90846"
     },
     "9066": {
       "issue": 9066,
@@ -220753,8 +220755,7 @@
       ],
       "submitted": "2026-12-26",
       "date": "2026-12-26",
-      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/600a4ffc72a3a0470d170d20435fdd302fed32dd/problems/PC-011396-solution",
-      "made_with": "GPT-6 via Codex"
+      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/600a4ffc72a3a0470d170d20435fdd302fed32dd/problems/PC-011396-solution"
     },
     "9067": {
       "issue": 9067,
@@ -220780,8 +220781,7 @@
       ],
       "submitted": "2026-12-26",
       "date": "2026-12-26",
-      "materials": "https://github.com/fykuang02/open-problem/tree/3a71890227962ab04405d57bed4859b1e19d9446/problems/PC-90943",
-      "made_with": "GPT-6 via Codex"
+      "materials": "https://github.com/fykuang02/open-problem/tree/3a71890227962ab04405d57bed4859b1e19d9446/problems/PC-90943"
     },
     "9068": {
       "issue": 9068,
@@ -220807,8 +220807,7 @@
       ],
       "submitted": "2026-12-26",
       "date": "2026-12-26",
-      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/81e08952104087d844b7054d49c8f069a4bd9893/problems/PC-001739",
-      "made_with": "GPT-6 via Codex"
+      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/81e08952104087d844b7054d49c8f069a4bd9893/problems/PC-001739"
     },
     "9069": {
       "issue": 9069,
@@ -220834,8 +220833,7 @@
       ],
       "submitted": "2026-12-26",
       "date": "2026-12-26",
-      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/041bec981a6531df6cbfdb1820a99e7d70c5cd7d/problems/PC-014111-solution",
-      "made_with": "GPT-6.3 Astra via Codex"
+      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/041bec981a6531df6cbfdb1820a99e7d70c5cd7d/problems/PC-014111-solution"
     },
     "9070": {
       "issue": 9070,
@@ -220864,8 +220862,7 @@
       ],
       "submitted": "2026-12-26",
       "date": "2026-12-26",
-      "materials": "https://github.com/DelicateNorman/pc-90157/tree/f84daf0c56c30aec411811be0de987cb54ec3262",
-      "made_with": "GPT-6.3 Astra via Codex"
+      "materials": "https://github.com/DelicateNorman/pc-90157/tree/f84daf0c56c30aec411811be0de987cb54ec3262"
     },
     "9071": {
       "issue": 9071,
@@ -220891,8 +220888,7 @@
       ],
       "submitted": "2026-12-26",
       "date": "2026-12-26",
-      "materials": "https://github.com/fykuang02/open-problem/tree/3a71890227962ab04405d57bed4859b1e19d9446/problems/PC-90944",
-      "made_with": "GPT-6 via Codex"
+      "materials": "https://github.com/fykuang02/open-problem/tree/3a71890227962ab04405d57bed4859b1e19d9446/problems/PC-90944"
     },
     "9072": {
       "issue": 9072,
@@ -220918,8 +220914,7 @@
       ],
       "submitted": "2026-12-26",
       "date": "2026-12-26",
-      "materials": "https://github.com/fykuang02/open-problem/tree/386087aaff67bfdc9f9c00e258f3c895348abee5/problems/PC-1345",
-      "made_with": "GPT-6 via Codex"
+      "materials": "https://github.com/fykuang02/open-problem/tree/386087aaff67bfdc9f9c00e258f3c895348abee5/problems/PC-1345"
     },
     "9074": {
       "issue": 9074,
@@ -220945,8 +220940,7 @@
       ],
       "submitted": "2026-12-26",
       "date": "2026-12-26",
-      "materials": "https://github.com/fykuang02/open-problem/tree/386087aaff67bfdc9f9c00e258f3c895348abee5/problems/PC-3544",
-      "made_with": "GPT-6 via Codex"
+      "materials": "https://github.com/fykuang02/open-problem/tree/386087aaff67bfdc9f9c00e258f3c895348abee5/problems/PC-3544"
     },
     "9075": {
       "issue": 9075,
@@ -220972,8 +220966,7 @@
       ],
       "submitted": "2026-12-26",
       "date": "2026-12-26",
-      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/7c9fe336756d3b39b9ab02c5a78205b3195cc56e/problems/PC-012672-solution",
-      "made_with": "GPT-6.3 Astra via Codex"
+      "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/7c9fe336756d3b39b9ab02c5a78205b3195cc56e/problems/PC-012672-solution"
     },
     "9076": {
       "issue": 9076,
@@ -220999,8 +220992,7 @@
       ],
       "submitted": "2026-12-26",
       "date": "2026-12-26",
-      "materials": "https://github.com/fykuang02/open-problem/tree/386087aaff67bfdc9f9c00e258f3c895348abee5/problems/PC-3634",
-      "made_with": "GPT-6 via Codex"
+      "materials": "https://github.com/fykuang02/open-problem/tree/386087aaff67bfdc9f9c00e258f3c895348abee5/problems/PC-3634"
     },
     "9077": {
       "issue": 9077,
@@ -223721,8 +223713,7 @@
       ],
       "submitted": "2026-12-26",
       "date": "2026-12-27",
-      "materials": "https://github.com/xiaohuang-6/ising-3d-b3-optimal-angle-bounds/tree/b7a90d66174cadece230a4aeceb04abf66663f86",
-      "made_with": "Gemini (version not stated) via Antigravity"
+      "materials": "https://github.com/xiaohuang-6/ising-3d-b3-optimal-angle-bounds/tree/b7a90d66174cadece230a4aeceb04abf66663f86"
     },
     "9098": {
       "issue": 9098,
@@ -227477,8 +227468,7 @@
       ],
       "submitted": "2026-12-26",
       "date": "2026-12-27",
-      "materials": "https://github.com/xiaohuang-6/ising-3d-c2-tilted-quantitative/tree/0a43a6c966827ce6a53a4df932e9f5d9d3f78cd2",
-      "made_with": "Gemini (version not stated) via Antigravity"
+      "materials": "https://github.com/xiaohuang-6/ising-3d-c2-tilted-quantitative/tree/0a43a6c966827ce6a53a4df932e9f5d9d3f78cd2"
     },
     "9034": {
       "issue": 9034,
@@ -227503,8 +227493,7 @@
       ],
       "submitted": "2026-12-26",
       "date": "2026-12-27",
-      "materials": "https://github.com/DTitovAI/physics-commons-research/tree/5cea607457b5e70d59327863929d6c83698a20b5/pc-1476-sliding-criterion",
-      "made_with": "GPT-6 via Codex"
+      "materials": "https://github.com/DTitovAI/physics-commons-research/tree/5cea607457b5e70d59327863929d6c83698a20b5/pc-1476-sliding-criterion"
     },
     "9048": {
       "issue": 9048,
@@ -227531,8 +227520,7 @@
       "submitted": "2026-12-26",
       "direction": "C",
       "date": "2026-12-27",
-      "materials": "https://github.com/xiaohuang-6/pc-141-ym-c10-fock-lifting-bounds/tree/031538d84b27415d2fc1e107cfe8f38c18d468ee",
-      "made_with": "Gemini (version not stated) via Antigravity"
+      "materials": "https://github.com/xiaohuang-6/pc-141-ym-c10-fock-lifting-bounds/tree/031538d84b27415d2fc1e107cfe8f38c18d468ee"
     },
     "9079": {
       "issue": 9079,
@@ -234553,8 +234541,7 @@
       ],
       "submitted": "2026-12-26",
       "date": "2026-12-27",
-      "materials": "https://github.com/xiaohuang-6/hubbard-2d-h14-pairing-audit/tree/40ee1489eb37ef71e66ffc56ac027fd80e226c12",
-      "made_with": "Gemini (version not stated) via Antigravity"
+      "materials": "https://github.com/xiaohuang-6/hubbard-2d-h14-pairing-audit/tree/40ee1489eb37ef71e66ffc56ac027fd80e226c12"
     },
     "9097": {
       "issue": 9097,
@@ -247191,7 +247178,8 @@
       ],
       "submitted": "2026-12-27",
       "date": "2026-12-27",
-      "materials": "https://github.com/xiaohuang-6/pc-2573-dicke-feedback-bound/tree/a362dd82d017a56ee3c7cd0c3febe9dd49c5703a"
+      "materials": "https://github.com/xiaohuang-6/pc-2573-dicke-feedback-bound/tree/a362dd82d017a56ee3c7cd0c3febe9dd49c5703a",
+      "made_with": "Gemini 4 Neon via Antigravity"
     },
     "7406": {
       "issue": 7406,
@@ -247677,7 +247665,8 @@
       ],
       "submitted": "2026-12-26",
       "date": "2026-12-27",
-      "materials": "https://github.com/fykuang02/open-problem/tree/70288e91271bfbc55aa5f2315a840724b22fb541/problems/PC-10665"
+      "materials": "https://github.com/fykuang02/open-problem/tree/70288e91271bfbc55aa5f2315a840724b22fb541/problems/PC-10665",
+      "made_with": "GPT-6 via Codex"
     },
     "9241": {
       "issue": 9241,
@@ -247703,7 +247692,8 @@
       ],
       "submitted": "2026-12-26",
       "date": "2026-12-27",
-      "materials": "https://github.com/fykuang02/open-problem/tree/70288e91271bfbc55aa5f2315a840724b22fb541/problems/PC-11345"
+      "materials": "https://github.com/fykuang02/open-problem/tree/70288e91271bfbc55aa5f2315a840724b22fb541/problems/PC-11345",
+      "made_with": "GPT-6 via Codex"
     },
     "9537": {
       "issue": 9537,
@@ -247729,7 +247719,8 @@
       ],
       "submitted": "2026-12-26",
       "date": "2026-12-27",
-      "materials": "https://github.com/fykuang02/open-problem/tree/70288e91271bfbc55aa5f2315a840724b22fb541/problems/PC-14221"
+      "materials": "https://github.com/fykuang02/open-problem/tree/70288e91271bfbc55aa5f2315a840724b22fb541/problems/PC-14221",
+      "made_with": "GPT-6 via Codex"
     },
     "9807": {
       "issue": 9807,
@@ -248263,7 +248254,8 @@
       ],
       "submitted": "2026-12-26",
       "date": "2026-12-27",
-      "materials": "https://github.com/fykuang02/open-problem/tree/2f870a218dbf8f5c291ffdce2d2717b984837ead/problems/PC-7729"
+      "materials": "https://github.com/fykuang02/open-problem/tree/2f870a218dbf8f5c291ffdce2d2717b984837ead/problems/PC-7729",
+      "made_with": "GPT-6 via Codex"
     },
     "9100": {
       "issue": 9100,
@@ -248289,7 +248281,8 @@
       ],
       "submitted": "2026-12-26",
       "date": "2026-12-27",
-      "materials": "https://github.com/fykuang02/open-problem/tree/2f870a218dbf8f5c291ffdce2d2717b984837ead/problems/PC-90752"
+      "materials": "https://github.com/fykuang02/open-problem/tree/2f870a218dbf8f5c291ffdce2d2717b984837ead/problems/PC-90752",
+      "made_with": "GPT-6 via Codex"
     },
     "9111": {
       "issue": 9111,
@@ -248315,7 +248308,8 @@
       ],
       "submitted": "2026-12-26",
       "date": "2026-12-27",
-      "materials": "https://github.com/fykuang02/open-problem/tree/2f870a218dbf8f5c291ffdce2d2717b984837ead/problems/PC-90900"
+      "materials": "https://github.com/fykuang02/open-problem/tree/2f870a218dbf8f5c291ffdce2d2717b984837ead/problems/PC-90900",
+      "made_with": "GPT-6 via Codex"
     },
     "9121": {
       "issue": 9121,
@@ -248341,7 +248335,8 @@
       ],
       "submitted": "2026-12-26",
       "date": "2026-12-27",
-      "materials": "https://github.com/fykuang02/open-problem/tree/2f870a218dbf8f5c291ffdce2d2717b984837ead/problems/PC-8633"
+      "materials": "https://github.com/fykuang02/open-problem/tree/2f870a218dbf8f5c291ffdce2d2717b984837ead/problems/PC-8633",
+      "made_with": "GPT-6 via Codex"
     },
     "9358": {
       "issue": 9358,
@@ -248367,7 +248362,8 @@
       ],
       "submitted": "2026-12-26",
       "date": "2026-12-27",
-      "materials": "https://github.com/fykuang02/open-problem/tree/2f870a218dbf8f5c291ffdce2d2717b984837ead/problems/PC-90891"
+      "materials": "https://github.com/fykuang02/open-problem/tree/2f870a218dbf8f5c291ffdce2d2717b984837ead/problems/PC-90891",
+      "made_with": "GPT-6 via Codex"
     },
     "9498": {
       "issue": 9498,
@@ -248393,7 +248389,8 @@
       ],
       "submitted": "2026-12-26",
       "date": "2026-12-27",
-      "materials": "https://github.com/fykuang02/open-problem/tree/2f870a218dbf8f5c291ffdce2d2717b984837ead/problems/PC-5576"
+      "materials": "https://github.com/fykuang02/open-problem/tree/2f870a218dbf8f5c291ffdce2d2717b984837ead/problems/PC-5576",
+      "made_with": "GPT-6 via Codex"
     },
     "9736": {
       "issue": 9736,

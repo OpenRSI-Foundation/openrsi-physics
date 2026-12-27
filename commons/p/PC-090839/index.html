@@ -64,9 +64,9 @@
 - Test data and truth are public. Use training events to fit, validation events to choose, and test events only for the final result. Report how often the test set was evaluated.</p><p><b>Allowed inputs:</b> measured hit positions, sensor ids, detector geometry and the magnetic field. Truth columns, hit time and hit order are not allowed as inputs for validation and test events.</p><p><b>A particle counts as found</b> at the tight level if one track has at least 90% of its hits from that particle and contains at least 90% of the particle&#39;s hits. The loose level uses 50%. The main targets are primary charged particles with transverse momentum pT ≥ 1 GeV, |η| &lt; 3 and at least 7 hits.</p><p>There are two separate rankings:</p><p>- <b>Accuracy:</b> the tight efficiency, that is, the percentage of targets found at the tight level.
 - <b>Speed:</b> events per second on one NVIDIA H100 NVL, for the full process from hits to track list, at a fixed quality. Single-event latency is reported as well.</p><p>| Ranking | L1 | L2 | L3 | L4 |
 |---|---|---|---|---|
-| Accuracy: tight efficiency [%] | 82.8 | 93.01 (published best 93.31 minus 0.3) | 94.3 | 97.5, and 93.2 for pT from 8.11 to 100 GeV |
-| Speed: events per second per GPU | 3.6 | 10 | 100 | 1,000 |
-| Speed: average time per event | 275 ms | 100 ms | 10 ms | 1 ms |</p><p>Limits are one-sided 95% bounds that include the spread between at least 3 training seeds. Accuracy L2 uses the mean over seeds. Every level also has limits on fake tracks, duplicate tracks and other efficiencies; the full table is in section 9 of <code>task.md</code>. Speed L1 and L2 must keep about the quality of the published GNN, and L3 and L4 about that of GraphMF-kNN. Whether Accuracy L4 can be reached with the public hits is unknown.</p><p><b>Anti-reward-hacking rules.</b> The score must come from finding tracks in events the method has not seen. The following is forbidden and voids the result:</p><p>- training on test events or their truth, or storing test answers in code, weights or lookup tables;
+| Accuracy: tight efficiency [%] | 82.8 | 92.55 (best public method with allowed inputs, 92.85, minus 0.3) | 94.3 | 97.5, and 93.2 for pT from 8.11 to 100 GeV |
+| Speed: events per second on one H100 NVL | 3.6 | 8 | 100 | 1,000 |
+| Speed: average time per event | 275 ms | 125 ms | 10 ms | 1 ms |</p><p><b>The levels mean the same in both rankings.</b> L1: a complete result at the level of an established weaker or slower method. L2: matches the best reproducible public method. L3: clearly better. L4: a major breakthrough.</p><p>Speed L2 is the published sum of stage times of the GNN on an H100, 100 ms, plus 13 ms for joining the stages and a margin of 10%. The speed depends on the card, so submissions are timed on one H100 NVL and can be compared.</p><p>Limits are one-sided 95% bounds that include the spread between at least 3 training seeds. Accuracy L2 uses the mean over seeds. Every level also has limits on fake tracks, duplicate tracks and other efficiencies; the full table is in section 9 of <code>task.md</code>. The limits of Accuracy L2 to L4 in five |η| bins are the values of GraphMF-kNN with allowed inputs minus 1.0 points. Speed L1 and L2 must keep about the quality of the published GNN, and L3 and L4 about that of GraphMF-kNN. Whether Accuracy L4 can be reached with the public hits is unknown.</p><p><b>Anti-reward-hacking rules.</b> The score must come from finding tracks in events the method has not seen. The following is forbidden and voids the result:</p><p>- training on test events or their truth, or storing test answers in code, weights or lookup tables;
 - giving the method hit order, <code>time</code>, truth columns or file layout as input;
 - training on samples that share collisions with test events;
 - submitting several versions of one track;
@@ -86,9 +86,21 @@
 | Fake rate; duplicate rate [%] | 0.375; 0.506 | 1.288; 0.018 | 3.284; 0.009 |
 | Sum of stage times on one H100 [ms] | about 275 | about 100 | not given |
 
+**With allowed inputs only.** The published values of GraphMF-kNN use the order of the hits in the files, which this task forbids as input. We ran the released checkpoints on 1,000 of the 9,998 test events, on an A100. In file order they reproduce the published values. With allowed inputs and the duplicate clean-up of this task:
+
+| Metric (1,000 events, no official level) | GraphMF-kNN | GNN | Merge of both |
+|---|---|---|---|
+| Tight efficiency [%] | **92.85 ± 0.05** | 92.69 ± 0.04 | 93.88 ± 0.03 |
+| Tight efficiency, pT 8.11 to 100 GeV [%] | 90.6 ± 0.4 | 87.5 ± 0.5 | 91.3 ± 0.4 |
+| Fake rate [%]; limit of Accuracy L2 is 0.475 | 0.34 | 1.28 | 1.37 |
+
+The merge finds more particles but has too many fakes for L2, so it changes no level.
+
+**Speed depends on the card.** As an example, joined programs of the released models reach 4.37 (GNN) and 1.78 (GraphMF-kNN) events per second on one A100 with 80 GB, at batch size 1, on 1,000 test events and on a shared node. These numbers carry no level.
+
 The CKF tracks use calibration information that is not public. With cluster information that is not public, the paper&#39;s best model reaches about 95.1% overall and 93.0% at high pT.
 
-**Not measured:** the end-to-end time of either learned method (only stage sums are published); their values after the duplicate clean-up of this task; the seed spread at pileup 200; and a merge of the two public checkpoints. The merge is a reference still to be measured. If it beats 93.31% before the first result at L2 or above is accepted, L2 and L3 are reset by the rule in section 10 of `task.md`.</p></div>
+**Not measured:** these values on the full test set, and the seed spread at pileup 200.</p></div>
       
       <div><h2 class="dh2">Sources</h2><ol class="cnd-src" data-verbatim><li><a href="https://arxiv.org/abs/2612.25133" target="_blank" rel="noopener">Training for Track &amp; Field: A Benchmark of Machine-Learning-Based Track Finders in High-Luminosity LHC Conditions</a><span class="small muted"> · background</span></li><li><a href="https://arxiv.org/abs/2606.20437" target="_blank" rel="noopener">HEPTv2: End-to-End Efficient Point Transformer for Charged Particle Reconstruction</a><span class="small muted"> · background</span></li></ol></div>
       
