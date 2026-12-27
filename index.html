@@ -2905,7 +2905,7 @@ function commonsResults(p) {
   const day = s => s.submitted || s.date || "", num = (n, w) => n + " " + w + (n === 1 ? "" : "s");
   const names = l => new Set(l.flatMap(s => (s.contributors || []).map(c => c.name))).size;
   const row = s => { const c = s.contributors || [];
-    return `<details class="cr-row"><summary><span class="cr-adv">${esc(s.advance || cnBrief(s.result))}${s.main_claim ? ` <i>${esc(s.main_claim)}</i>` : ""}</span><span class="cr-who">${esc(c[0]?.name || "")}${c.length > 1 ? " +" + (c.length - 1) : ""}</span><time datetime="${esc(day(s))}">${esc(cnDay(day(s)))}</time><b class="cr-g cr-${esc(s.grade || "")}" title="Grade ${esc(s.grade || "")}">${esc(s.grade || "")}</b></summary>${commonsEntry(p, s)}</details>`; };
+    return `<details class="cr-row"><summary><span class="cr-adv">${esc(s.advance || cnBrief(s.result))}</span><span class="cr-who">${esc(c[0]?.name || "")}${c.length > 1 ? " +" + (c.length - 1) : ""}</span><time datetime="${esc(day(s))}">${esc(cnDay(day(s)))}</time><b class="cr-g cr-${esc(s.grade || "")}" title="Grade ${esc(s.grade || "")}">${esc(s.grade || "")}</b></summary>${commonsEntry(p, s)}</details>`; };
   const sorted = [...sols].sort((a, b) => day(b).localeCompare(day(a)) || b.issue - a.issue);
   const G = p.result_groups || [], known = new Set(G.map(g => g[0]));
   const group = ([k, name, say]) => { const l = sorted.filter(s => s.direction === k); if (!l.length) return "";
@@ -2928,7 +2928,7 @@ function commonsEntry(p, s) {
       ${solutionReviewCredits(s)}
       ${commonsCiteBox("Cite this result", commonsBib("physicscommons:" + String(s.problem || "").replace(/\s+/g, "") + ":" + s.issue, (p?.title ? "Result on \"" + p.title + "\"" : "Result") + " (Physics Commons " + (s.problem || "") + ", submission #" + s.issue + ")", s.contributors, String(s.date || "2026").slice(0, 4), "Physics Commons", s.url))}
       ${report ? `<details><summary>Verification report</summary>
-        ${report.map(r => `<p><b>${esc(r.checker)}</b> ${esc(r.checked)}<br>Limits and open doubts: ${esc(r.limits)}</p>`).join("")}</details>` : ""}
+        ${report.map(r => `<p><b>${esc(r.checker)}</b> ${esc(r.checked)}${r.limits ? `<br>Limits: ${esc(r.limits)}` : ""}</p>`).join("")}</details>` : ""}
     </article>`;
 }
 function commonsCommunityEntries(p) {

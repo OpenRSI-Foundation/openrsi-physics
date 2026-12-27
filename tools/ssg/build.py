@@ -371,7 +371,7 @@ class Renderer:
         def row(s):
             c, g = s.get("contributors") or [], esc(s.get("grade"))
             return (f'<details class="cr-row"><summary><span class="cr-adv" data-verbatim>{esc(s.get("advance") or self.brief(s.get("result")))}'
-                    + opt(s.get("main_claim"), f' <i>{esc(s.get("main_claim"))}</i>') + '</span>'
+                    + '</span>'
                     f'<span class="cr-who">{esc(c[0].get("name") if c else "")}{f" +{len(c) - 1}" if len(c) > 1 else ""}</span>'
                     f'<time datetime="{esc(day(s))}">{show(day(s))}</time><b class="cr-g cr-{g}" title="Grade {g}">{g}</b></summary>'
                     + self.entry(p, s, s["issue"] in full) + "</details>")
@@ -408,7 +408,7 @@ class Renderer:
             return (f'<article class="prose"><h3>{A(s.get("url"), "Submission #" + esc(s["issue"]))}</h3><p>{head}</p>'
                     f'<p class="small"><a href="../../../?app#commons/p/{esc(p.get("id"))}">Full text and verification report</a></p></article>')
         rep_html = opt(report, "<details><summary>Verification report</summary>" + "".join(
-            "<p data-verbatim><b>" + esc(r.get("checker")) + "</b> " + esc(r.get("checked")) + "<br>Limits and open doubts: " + esc(r.get("limits")) + "</p>"
+            "<p data-verbatim><b>" + esc(r.get("checker")) + "</b> " + esc(r.get("checked")) + (("<br>Limits: " + esc(r.get("limits"))) if r.get("limits") else "") + "</p>"
             for r in report or []) + "</details>")
         return (
             f'<article class="prose"><h3>{A(s.get("url"), "Submission #" + esc(s["issue"]))}</h3><p>{head}</p>'
