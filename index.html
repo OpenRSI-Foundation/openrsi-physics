@@ -2597,16 +2597,20 @@ function dlRows() {   // one shape for both sources; g: 0 A, 1 B, 2 C
   const own = S.site.discovery.entries.map(e => ({ own: 1, g: "ABC".indexOf(e.grade), date: e.date || "", line: e.plain || e.title, p: e.source || "", who: foundShort(e).txt, lev: e.new ? e.status : "Rediscovery", f: map[e.tasks[0]] || "", href: "#" + e.did, id: e.did, no: +e.did.slice(1) }));
   const com = (S.dl?.rows || []).map(r => { const p = S.dl.problems[r[1]];
     return { g: r[2], date: r[3], line: r[5], p: p[0] + " · " + p[1], who: r[6] + (r[7] > 1 ? " +" + (r[7] - 1) : ""), lev: S.dl.levels[r[4]], f: p[2], href: p[5] ? "#task-" + p[5] : /^PC-/.test(p[0]) ? "#commons/p/PC-" + p[0].slice(3).padStart(6, "0") : "https://github.com/OpenRSI-Foundation/physics-commons/issues/" + r[0], id: "#" + r[0], no: r[0] }; });
-  const all = own.concat(com.reverse()); all.forEach(r => { r.fn = short[r.f] || ""; r.q = [r.line, r.p, r.who, r.id, r.fn].join(" ").toLowerCase(); });
+  const all = own.concat(com.reverse()); all.forEach(r => { r.fn = short[r.f] || ""; r.q = [r.line, r.p, r.who, r.id, r.fn].join(" ").toLowerCase().replace(/[‐-—]/g, "-"); });
   if (S.dl) S.dlAll = all; return all;
 }
-const dlRow = r => `<a class="dl-row" href="${esc(r.href)}"><span class="dl-g g${"ABC"[r.g]}" title="Grade ${"ABC"[r.g]}">${"ABC"[r.g]}</span><span><b>${mx(r.line)}</b><small>${esc([r.p, r.fn].filter(Boolean).join(" · "))}</small></span><span class="dl-w"><i>${esc(r.who)}</i> ${esc(r.lev)}</span><span class="dl-d">${r.own ? esc(r.id) : esc(cnDay(r.date))}</span></a>`;
+const dlRow = r => `<a class="dl-row" href="${esc(r.href)}"><span class="dl-g g${"ABC"[r.g]}" title="Grade ${"ABC"[r.g]}">${"ABC"[r.g]}</span><span><b>${mx(r.line)}</b><small>${esc([r.p, r.fn, r.own ? "" : "Issue " + r.id].filter(Boolean).join(" · "))}</small></span><span class="dl-w"><i>${esc(r.who)}</i> ${esc(r.lev)}</span><span class="dl-d">${r.own ? esc(r.id) : esc(cnDay(r.date))}</span></a>`;
 function dlDraw(more) {
   const el = document.getElementById("dl-list"); if (!el) return;
-  const F = S.dlF, qs = F.q.trim().toLowerCase().split(/\s+/).filter(Boolean), all = dlRows();
-  const base = all.filter(r => (!F.src || !!r.own === (F.src === "own")) && qs.every(w => r.q.includes(w))), inF = base.filter(r => !F.f || r.f === F.f), R = inF.filter(r => F.g === "" || r.g === +F.g);
+  const F = S.dlF, qs = F.q.trim().toLowerCase().replace(/[‐-—]/g, "-").split(/\s+/).filter(Boolean), all = dlRows();
+  /* 2026-12-28 (user): search by issue number. "10753", "#10753", "issue 10753" or the issue link; an exact number is found whatever the filters say */
+  const im = /^(?:(?:issue\s*)?(#)?\s*|https?:\/\/github\.com\/\S+\/issues\/)(\d{1,6})(?:[?#]\S*)?$/i.exec(F.q.trim()), only = im && !/^\d+$/.test(F.q.trim()), hit = im ? all.filter(r => !r.own && r.no === +im[2]) : all.filter(r => r.own && r.id.toLowerCase() === F.q.trim().toLowerCase());
+  const base = all.filter(r => !hit.includes(r) && !only && (!F.src || !!r.own === (F.src === "own")) && qs.every(w => r.q.includes(w))), inF = base.filter(r => !F.f || r.f === F.f), R = inF.filter(r => F.g === "" || r.g === +F.g);
   if (F.so === "new") R.sort((a, b) => b.date.localeCompare(a.date) || b.no - a.no); else R.sort((a, b) => a.g - b.g);
-  F.n = more ? F.n + 50 : 50; el.innerHTML = R.slice(0, F.n).map(dlRow).join("") || `<p class="muted" style="padding:12px 0">No result matches.</p>`;
+  F.n = more ? F.n + 50 : 50; R.unshift(...hit);
+  el.innerHTML = (im && !hit.length && (only || !R.length) ? `<p class="muted" style="padding:12px 0">Issue #${+im[2]} is not in the list of accepted results. <a href="https://github.com/OpenRSI-Foundation/physics-commons/issues/${+im[2]}" target="_blank" rel="noopener">See its status on GitHub</a></p>` : "")
+    + R.slice(0, F.n).map(dlRow).join("") || `<p class="muted" style="padding:12px 0">No result matches.</p>`;
   document.querySelectorAll("[data-dlg]").forEach(b => { const g = b.dataset.dlg; b.setAttribute("aria-pressed", String(g === F.g)); b.querySelector("span").textContent = (g === "" ? inF.length : inF.filter(r => r.g === +g).length).toLocaleString("en"); });
   const fs = document.getElementById("dl-f"); [...fs.options].forEach(o => { const l = o.dataset.l || (o.dataset.l = o.textContent); o.textContent = `${l} (${base.filter(r => (!o.value || r.f === o.value) && (F.g === "" || r.g === +F.g)).length.toLocaleString("en")})`; });
   const b = document.getElementById("dl-more"); b.hidden = F.n >= R.length; b.textContent = `Show ${Math.min(50, R.length - F.n)} more of ${(R.length - F.n).toLocaleString("en")}`; typeset();
@@ -2631,7 +2635,7 @@ function viewDiscovery() {
       <span class="fl"><label class="small muted" for="dl-f">Field</label><select id="dl-f">${opt("", "All fields", F.f)}${(S.dl?.fields || []).map(f => opt(f.key, f.name, F.f)).join("")}</select></span>
       <span class="fl"><label class="small muted" for="dl-src">Source</label><select id="dl-src">${opt("", "All", F.src)}${opt("own", "Our own runs", F.src)}${opt("com", "Community", F.src)}</select></span>
       <span class="fl"><label class="small muted" for="dl-so">Order</label><select id="dl-so">${opt("grade", "Best grade first", F.so)}${opt("new", "Newest first", F.so)}</select></span>
-      <input type="search" id="dl-q" placeholder="Search results, problems, people" aria-label="Search results" value="${esc(F.q)}"></div>
+      <input type="search" id="dl-q" placeholder="Search results, people, issue number" aria-label="Search results, problems, people or an issue number" value="${esc(F.q)}"></div>
     <div id="dl-list"></div><button type="button" class="cn-more" id="dl-more" hidden></button>
   </section>`;
 }
