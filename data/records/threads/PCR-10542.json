@@ -1,0 +1,59 @@
+{
+ "id": "PCR-10542",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-91130",
+  "title": "How does edge resolution bias the mass inferred for a narrow eccentric planetary ring?",
+  "status": "solved",
+  "statement": "Take the constant eccentricity gradient wire model of [Chiang and Goldreich, (7)–(10)](https://arxiv.org/abs/astro-ph/0004193v1) with zero planetary quadrupole and prescribed linear collisional ramps. The following dimensionless inversion defines the problem completely.\n\nFor even $N\\ge2$, let $0<\\delta\\le1/2$ be the fraction of the ring width occupied by **each** edge layer, $p=N\\delta$, $x_j=(j+1/2)/N$, $0\\le j<N$. Solve\n$$\n \\sum_{k\\ne j}\\frac{\\rho_k}{j-k}\n =\\frac{(x_j-1+\\delta)_+-(\\delta-x_j)_+}{\\delta^2},\n \\qquad z_+=\\max(z,0).\n$$\nUse the unique signed solution without clipping or smoothing. Set\n$$\n S_N(\\delta)=\\frac{\\sqrt\\delta}{N}\\sum_j\\rho_j,\\quad\n C(d)=\\frac2\\pi\\int_0^1\\sqrt{t(1-dt)}\\,dt,\\quad\n A(d)=\\frac{2\\arcsin\\sqrt d}{\\pi^3\\sqrt d}.\n$$\n\n**Does a continuous $B:[0,1/2]\\to\\mathbb R$ exist such that**\n$$\n p[S_N(\\delta)-C(\\delta)]-A(\\delta)\\log p=B(\\delta)+o(1)\n$$\n**uniformly as $p\\to\\infty$? If yes, determine $B$**, e.g. by a convergent integral or series. The log is natural. Uniformity includes any sequence with $p\\to\\infty$, even if $\\delta\\to0$ or $p$ is nonintegral.",
+  "best_known": "[Chiang and Goldreich, §4.2.2 and footnote 1](https://arxiv.org/abs/astro-ph/0004193v1) give empirical scaling and discuss numerical resolution. In their units the mass is $\\pi c_b^2 a S_N/(G\\sqrt\\delta)$, with edge speed dispersion $c_b$, central semimajor axis $a$ and gravitational constant $G$.\n\nThe accompanying derivation for review proves\n$$\n |S_N-C|\\lesssim\\sqrt{\\log(2p)/p}\\quad(p\\ge1),\n$$\nand $p(S_N-C)=A(1/2)\\log p+O(1)$ when the ramps just touch, $\\delta=1/2$. Thus even the bounded remainder in this calibration case is short of the claimed limit.",
+  "settled": [
+   "The uniform limit exists and is explicit: B(delta) = A(delta)(Lambda - log delta) - (2/pi^3) sqrt(1-delta) log((1-delta)/delta), with B(0) = 2 Lambda/pi^3 and Lambda = 3.2792008..., with error O(log^3(2p)/sqrt(p)) uniformly in even N and 0 < delta <= 1/2."
+  ],
+  "still_open": "The question as posed is answered. Not settled here: beyond the question: the next-order oscillating term at fixed delta."
+ },
+ "other_problems": [],
+ "results": [
+  {
+   "id": "PCR-10542",
+   "problem": "PC-91130",
+   "submitted": "2026-12-27",
+   "grade": "A",
+   "result": "Yes, a continuous $`B`$ exists and the limit is uniform over all even $`N`$ and all $`0\\lt \\delta\\le 1/2`$ as $`p=N\\delta\\to\\infty`$, for integral and nonintegral $`p`$. It is $`B(\\delta)=A(\\delta)(\\Lambda-\\log\\delta)-(2/\\pi^3)\\sqrt{1-\\delta}\\log((1-\\delta)/\\delta)`$ with $`B(0)=2\\Lambda/\\pi^3`$. The constant is $`\\Lambda=\\log(8\\pi)+\\gamma_E-1+\\sum_{k\\ge1}\\log(1+1/k)/(2k+1)=3.2792008...`$, where $`\\gamma_E`$ is Euler's constant. This gives $`0.21151851\\lt B(0)\\lt 0.21151853`$ and $`0.28459846\\lt B(1/2)\\lt 0.28459847`$. The proved error is $`O(\\log^3(2p)/\\sqrt p)`$ with an absolute constant. More precisely the remainder is $`tri(p)/\\sqrt p+O(\\log^2(2p)/p+\\sqrt p\\log^3(eN)/N)`$, where tri is the triangle wave of period 2 that vanishes at the integers and equals $`-1/4`$ at $`1/2`$ and $`+1/4`$ at $`3/2`$. So the half-cell oscillation seen in the numerics is real but dies out, and the rate $`p^{-1/2}`$ is sharp when $`\\delta\\log^3N\\to0`$. The proof combines an explicit solution of the half-line edge problem, an explicit trial vector on the whole ring, and a stability bound for the mass functional.",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-10634"
+   ],
+   "materials": "https://github.com/sultan11th/physics-commons-research/tree/0439ad0fb14da44b09384fef632b7f9176e17e02/pc-91130",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/10542",
+   "record": null
+  },
+  {
+   "id": "PCR-10634",
+   "problem": "PC-91130",
+   "submitted": "2026-12-27",
+   "grade": "B",
+   "result": "For all even N and 1 <= p = N delta <= N/2, the remainder after subtracting A(delta) log p + B(delta) from p[S_N - C(delta)] is tri(p)/sqrt(p) + J(delta) log^2(p)/p + O(log(2p)/p), uniformly. Equation (17) gives the explicit positive J. This resolves the all-width refinement and gives the leading error also at integral p, where the wave vanishes.",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [
+    {
+     "id": "PCR-10542",
+     "relation": "improves"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/gawakkyu0603-bit/physics/tree/main/OpenRSI-Physics/physics-commons-pc91130",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/10634",
+   "record": null
+  }
+ ]
+}

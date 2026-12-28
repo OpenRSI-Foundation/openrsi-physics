@@ -1,0 +1,59 @@
+{
+ "id": "PCR-10581",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-91133",
+  "title": "Can opposite Ising coupling signs improve the leading spin squeezing at degree N^(2/3)?",
+  "status": "solved",
+  "statement": "For integers $m\\ge2$ take $N=m^3$ spin-$1/2$ particles. Each starts in the $+1$ eigenstate of Pauli $X$. Apply one commuting Ising pulse\n\n$$\n U=\\exp\\left(-\\frac{i}{2}\\sum_{i<j}\\theta_{ij}Z_i Z_j\\right).\n$$\n\nThe angle matrix is real and symmetric with zero diagonal and $-\\pi/2<\\theta_{ij}<\\pi/2$. Each row has at most $d=m^2$ nonzero entries. The graph and all angles may depend on $m$. There is no spatial constraint.\n\nWrite $P_\\Sigma=\\sum_i P_i$ for each Pauli component. In the output state let\n\n$$\n \\xi^2=\\frac{N\\min_\\phi\\operatorname{Var}(Y_\\Sigma\\cos\\phi+Z_\\Sigma\\sin\\phi)}\n {\\langle X_\\Sigma\\rangle^2}.\n$$\n\nLet $S_m$ be the infimum of this squared Wineland parameter over the stated angle matrices. For $r=0,1$ set\n\n$$\n C_r=\\min_{u>0}\\frac{e^u(e^u-u+r u^3/6)}u.\n$$\n\n**Prove or disprove**\n\n$$\n \\liminf_{m\\to\\infty}m^2 S_m=C_1.\n$$",
+  "best_known": "Let $S_m^+$ be the infimum with all angles nonnegative. Our [nine-page note](https://github.com/DelicateNorman/signed-ising-squeezing/blob/082d3e0040cc864ccf2b6be51088330c861db7c7/proof.pdf) proposes a proof of\n\n$$\n \\lim_{m\\to\\infty}m^2 S_m^+=C_1=3.8130396854\\ldots\n$$\n\nand, for arbitrary signs,\n\n$$\n C_0=3.7113917307\\ldots\\ \\le\\ \\liminf m^2 S_m\\le\\limsup m^2 S_m\\le C_1.\n$$\n\nEarlier work includes inhomogeneous Ising couplings [1], weighted graph states [2], common-neighbor diagrams in power-law systems [3] and the role of graph structure in XXZ squeezing [4].\n\nThe bounds are the proposers' own; the proofs were read, not redone in full. A rank estimate for the amplitudes on triples of flipped neighbors does not depend on the signs and also leads to $C_1$, provided that terms with repeated neighbor labels are negligible. That condition is not proved when many spins share nearly the same partners, so the question is open.",
+  "settled": [
+   "Yes: the limit of m^2 S_m exists and equals C_1 = 3.8130396854... for arbitrary signed angles, so opposite coupling signs do not improve the leading constant at degree N^(2/3)."
+  ],
+  "still_open": "The question as posed is answered. Not settled here: beyond the question: the rate of convergence, bounds at fixed m, and other degrees or several pulses."
+ },
+ "other_problems": [],
+ "results": [
+  {
+   "id": "PCR-10581",
+   "problem": "PC-91133",
+   "submitted": "2026-12-27",
+   "grade": "A",
+   "result": "For $`N=m^3`$ spins, degree at most $`d=m^2`$ and arbitrary signed angles in $`(-\\pi/2,\\pi/2)`$, we prove $`\\lim m^2 S_m = C_1 = 3.8130396854...`$. So the answer to the question is yes, and opposite signs give no gain in the leading constant. The lower bound is uniform in the graph and the angles, including angles near the endpoints. The new step is a lower bound for the order-three noise that needs no sign assumption. Bounded $`m^2\\xi^2`$ forces the polarization-weighted row sums of the tangents to be nearly equal and of one sign for almost all rows. The order-three amplitude tensor is then tested against a fully coherent tensor and against projections on the rows next to each leaf, which span at most $`d`$ dimensions. The two tests are nearly orthogonal, and for flat rows each gives $`u^3/6`$ in units of the squared mean polarization. Triples with a repeated leaf are shown to be negligible, and large angles cost more polarization than they can gain.",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-11051"
+   ],
+   "materials": "https://github.com/sultan11th/physics-commons-research/tree/0ed8ff2854c365e553d3ce4ee6dca296036bdde9/pc-91133",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/10581",
+   "record": null
+  },
+  {
+   "id": "PCR-11051",
+   "problem": "PC-91133",
+   "submitted": "2026-12-27",
+   "grade": "B",
+   "result": "With $N = m^3$, $d = m^2$, $\\Phi(u) = e^u - u + u^3/6$, $F(u) = e^u \\Phi(u)/u$, and $C_1 = F(u_*) = \\min_{u>0} F(u) \\in [3.81303968544634, 3.81303968544635]$ ($u_* \\in [0.56935870218617, 0.56935870218618]$): 1. **Explicit finite-size rate (Theorem, Eq. (1)):** For every integer $m \\ge 1000$, $$C_1 - \\frac{10^{12}}{m} \\le m^2 S_m \\le m^2 S_m^+ \\le C_1 + \\frac{1000}{m},$$ where $S_m^+$ restricts all couplings to $\\theta_{ij} \\ge 0$. Hence the full limit is $C_1$ and any possible unscaled sign advantage is $O(m^{-3})$. 2. **Quantitative coupling-level stability (Eq. (2)):** Writing $t_{ij} = \\tan\\theta_{ij}$, $t_i^{\\mathrm{pad}}$ for the $d$-padded nonzero tangents in row $i$, and $\\Delta = m^2 \\xi^2 - C_1 + 10^{12}/m$, for every $m \\ge 2$ there exists a global sign $\\varepsilon \\in \\{-1, 1\\}$ such that $$\\frac{1}{N} \\sum_{i=1}^N \\min\\!\\left\\{1, \\sum_{k=1}^d \\left(\\varepsilon t^{\\mathrm{pad}}_{ik} - \\frac{\\sqrt{u_*}}{m}\\right)^2\\right\\} \\le 2100\\,\\Delta.$$ In particular, the fraction of the $Nd$ slots that are empty or have the wrong sign is at most $2100\\,\\Delta / u_*$. 3. **Finite-size counterexample to $m^2 \\xi^2 \\ge C_1$:** Exhibits an explicit 8-spin circulant with $t = 12/35$ where $\\det(B - M^2 I/2) < 0$, proving that an $O(1/m)$ error term is genuinely necessary at finite $m$.",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [
+    {
+     "id": "PCR-10581",
+     "relation": "improves"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/hmyuuu/OP/tree/c6b1e828394f12db388e530f1c8f0fbddde4b186/problems/pc-091133-signed-ising-squeezing-rate",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/11051",
+   "record": null
+  }
+ ]
+}

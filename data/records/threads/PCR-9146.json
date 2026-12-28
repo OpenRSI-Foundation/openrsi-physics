@@ -1,0 +1,89 @@
+{
+ "id": "PCR-9146",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-90952",
+  "title": "Is geometric resetting optimal for a Brownian search at unknown distance?",
+  "status": "solved",
+  "statement": "A particle diffuses on the real line starting from zero, with variance $2t$ at time $t$ in a free run. A point target stays at a fixed but unknown distance $x>0$ to the right. Can any schedule beat increasing the duration of each attempt by the same factor, with a random starting scale?\n\nBefore starting, draw a sequence $(t_i)_{i\\ge0}$ of finite positive durations with $\\sum_i t_i=\\infty$ almost surely. Its law $\\mathcal A$ can correlate the entries arbitrarily, is independent of the Brownian motion and must be the same for every $x$. During attempt $i$ use fresh Brownian increments from zero. Stop at the first hit, including during an attempt. On failure after $t_i$, return instantly to zero at no cost and try again. There is no path feedback. Let $T(x)$ be total elapsed time to first contact, infinite on failure.\n\nPut\n$$\n\\rho=\\inf_{\\mathcal A}\\limsup_{x\\to\\infty}\\frac{\\mathbb E_{\\mathcal A}T(x)}{x^2}.\n$$\nThe expectation includes both sources of randomness. The target cannot depend on the realized seed. Define $G$ by the same formula with the infimum restricted to\n$$\n t_i=\\exp((i+U)h),\\qquad i=0,1,\\ldots,\\quad h>0,\n$$\nwhere **one** uniform $U$ on $[0,1)$ is shared by the entire schedule and $h$ is a fixed design choice.\n\n**Prove or disprove $\\rho=G$.** A strict improvement suffices for a negative answer. [Illustration of the timings and the geometric cost curve](https://github.com/DelicateNorman/brownian-reset-schedules/blob/63e94e7707611fb3c108add069a9b026d40a4eea/reset.png).",
+  "best_known": "Our [ten-page paper](https://github.com/DelicateNorman/brownian-reset-schedules/blob/63e94e7707611fb3c108add069a9b026d40a4eea/proof.pdf) gives bounds for review.\n$$\n1.6299\\le \\rho\\le G,\\qquad 1.78891248<G<1.78891249.\n$$\n\nWe also reduce the unrestricted infimum to finite lists. Choose any integer $m\\ge1$, real $a_1,\\ldots,a_m$ and $L>0$. In block $j=0,1,\\ldots$, use durations $\\exp(a_i+(j+U)L)$ in the listed order. The normalized expectation has a limit $W(a,L)$. We prove $\\rho=\\inf_{m,a,L} W(a,L)$. In particular, any strict improvement implies one with a finite list, rational logs and rational positive period. The geometric case has $m=1$.\n\nThe closest physical benchmarks we found use an inverse-time reset rate [1], a known completion law [2] or a prescribed target distribution [3,4]. None of these comparisons settles the equality here.",
+  "settled": [
+   "The equality rho = G holds: the best geometric schedule with one shared random phase is optimal among all admissible randomized schedules, with value 1.78891248291639643 at logarithmic step 0.475250512775996.",
+   "Any schedule has normalized cost at least 1.788912, so the possible gain over the best geometric schedule is below 0.00000049."
+  ],
+  "still_open": "The question as posed is answered. Not settled here: how far a schedule with nearly optimal cost can deviate from geometric steps, in quantitative form."
+ },
+ "other_problems": [],
+ "results": [
+  {
+   "id": "PCR-9146",
+   "problem": "PC-90952",
+   "submitted": "2026-12-26",
+   "grade": "B",
+   "result": "I prove $\\rho\\ge1.636$ for arbitrary correlated randomized plans, using the survival of two independent searches sharing the same seed and a finite integer certificate.",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-9389",
+    "PCR-10947"
+   ],
+   "materials": "https://github.com/fykuang02/open-problem/tree/15ac31cabeabe1738db94836fb65fe7e0c8ed72c/problems/PC-90952",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/9146",
+   "record": null
+  },
+  {
+   "id": "PCR-9389",
+   "problem": "PC-90952",
+   "submitted": "2026-12-26",
+   "grade": "B",
+   "result": "We prove $\\rho\\ge1.788912$ for arbitrary correlated plans. Together with the geometric upper bound this gives $0\\le G-\\rho<0.00000049$. Whether $G=\\rho$ remains open here.",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [
+    {
+     "id": "PCR-9146",
+     "relation": "improves"
+    }
+   ],
+   "used_by": [
+    "PCR-10947"
+   ],
+   "materials": "https://github.com/DelicateNorman/pc-90952/tree/aa29cfc7d19bae895d07a249ae7f6d321e77e540",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/9389",
+   "record": null
+  },
+  {
+   "id": "PCR-10947",
+   "problem": "PC-90952",
+   "submitted": "2026-12-27",
+   "grade": "A",
+   "result": "We prove exact equality $\\rho = G$ for one-dimensional Brownian search at unknown target distance $y > 0$ under arbitrary admissible randomized (including correlated) resetting schedules chosen independently of the target: $$\\rho = G = 1.7889124829163964300 \\pm 3.15 \\times 10^{-20},$$ attained at the stationary logarithmic spacing $$h^* = 0.47525051277599577023 \\pm 4.21 \\times 10^{-21}.$$ The proof constructs a periodic reference survival profile and quadratic potential functional yielding a history-independent step-wise lower bound $\\Delta \\ge F(v, c)$ that telescopes after exponential weighting over arbitrary correlated schedules. Analytic tail estimates cover $c < -3$ (`TAILS.md`) and $c \\ge 12$ (`LARGE.md`), while a rigorous ball-arithmetic certificate (`scripts/tables.py` with `python-flint`, piped into C++17 `scripts/finite.cpp` compiled with `-ffp-model=strict`) verifies the ripple derivative bound (`4.7150286e-06`), short-time margin (`0.52430459`), central half-curvature (`0.018263584 > 0.018`, yielding $I(c) \\ge 0.017 c^2$ on $|c| \\le 1/64$), and positive intermediate margins (`>= 1.3087315e-05`) on $[-3, -1/64] \\cup [1/64, 12]$. We additionally prove quantitative asymptotic rigidity (`RIGIDITY.md`): every near-optimal schedule has log-step distribution concentrating around $h^*$ and normalized cost $m(x) \\to G$.",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [
+    {
+     "id": "PCR-9146",
+     "relation": "improves"
+    },
+    {
+     "id": "PCR-9389",
+     "relation": "improves"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/bochencs/pc90952-geometric-resetting-brownian-search-optimality/tree/a5f4ff27be99b350b4e0ca236d18e97f0d5e04d2",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/10947",
+   "record": null
+  }
+ ]
+}

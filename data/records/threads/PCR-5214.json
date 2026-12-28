@@ -1,0 +1,113 @@
+{
+ "id": "PCR-5214",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-15131",
+  "title": "Ising ground-state doublet with an unscreened repulsive 1/r transverse coupling",
+  "status": "open",
+  "statement": "Place spin-½ variables on an even ring of L sites with nearest-neighbor ferromagnetic Ising coupling along z and no single-spin transverse field. With Pauli operators Xⱼ and Zⱼ, take H = −J Σⱼ ZⱼZⱼ₊₁ + λ Σᵢ<ⱼ XᵢXⱼ/dL(i,j), where J > 0 and dL(i,j) = min(|i−j|, L−|i−j|). Keep the weak repulsive coupling λ > 0 fixed as L grows. The spin-flip operator ΠⱼXⱼ commutes with H, so denote the lowest energy in each of its ±1 sectors by E₊(L) and E₋(L). For sufficiently small fixed λ/J, do these two states form a doublet separated from all other states by a gap bounded below uniformly at large L? If so, determine how |E₊−E₋| scales with L at the marginal inverse-distance decay. In particular, is it exponential in L with possible logarithmic corrections?",
+  "best_known": null,
+  "settled": [],
+  "still_open": "In particular, is it exponential in L with possible logarithmic corrections?"
+ },
+ "other_problems": [
+  "PC-3774"
+ ],
+ "results": [
+  {
+   "id": "PCR-5214",
+   "problem": "PC-3774",
+   "submitted": "2026-12-22",
+   "grade": "B",
+   "result": "Given a uniform bulk gap and weak coupling, the splitting satisfies |δ| ≤ exp(−c·L^(α/2)) for 0 < α < 1 and exp(−c·√(L/ln L)) for α = 1. For an all-to-all variant, |δ| ≤ exp(−c·L^((1+α)/2)/√λ) holds for every λ > 0 and 0 < α < 1, for large even L.",
+   "holds_under": "The posed-chain bound assumes a bulk gap g uniform in L and λ(2 − 2^(−α))(4/g + 1/2) < 1. The unconditional bound is for a different, all-to-all model.",
+   "open": "Neither asymptotic law asked by the problem is proved.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "in part",
+    "checked": [
+     "The written proof of the posed-chain bounds was audited step by step.",
+     "The all-to-all bound and its conditional lower bound were audited line by line, with numerical constants checked."
+    ],
+    "not_checked": [
+     "The Lean 4 formalization was inspected but not compiled.",
+     "The interval-arithmetic certificate was not run; key inequalities were spot-checked in floating point.",
+     "The DMRG table was not rerun and the predicted values are not rigorous."
+    ]
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-11222"
+   ],
+   "materials": "https://github.com/rombolaagustin/pc3774-ising-splitting/tree/abd2844c700d0fe23e625b6c22cb8fe85c2d3502",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/5214",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-5214.json"
+  },
+  {
+   "id": "PCR-8737",
+   "problem": "PC-15131",
+   "submitted": "2026-12-26",
+   "grade": "B",
+   "result": "For g = λ/J > 0 sufficiently small, the splitting between the two sector ground energies satisfies sup |E₊(L) - E₋(L)|/J = O(g⁴) over even L ≥ 8. The first nonzero Taylor coefficient of the signed splitting has magnitude exp[(L/2) log log L + O(L)]. The Taylor radius in g is Θ(1/log L).",
+   "holds_under": "Ring with the unscreened minimum-distance 1/r transverse coupling. The range L < 1/(64g²) and the lower bound on the radius use a published cluster expansion. The bound does not decay with L.",
+   "open": "Decay of the splitting with size at fixed coupling and a uniform gap above the two sector minima remain open.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "The estimate for L ≥ 1/(64g²) was checked by hand with its constants; own exact diagonalization at L = 8, 10, 12 satisfies the underlying bounds.",
+     "The leading coefficient was confirmed by an independent sum for L = 4 to 10, and its size bounds by hand.",
+     "The upper bound on the Taylor radius was checked by hand.",
+     "The author's code was rerun with the same output except one last digit; it covers sizes up to L = 14 only."
+    ],
+    "not_checked": [
+     "The published cluster expansion used at smaller sizes was not re-verified; only its hypotheses were checked."
+    ]
+   },
+   "builds_on": [
+    {
+     "id": "PCR-5214",
+     "relation": "compares"
+    },
+    {
+     "id": "PCR-7084",
+     "relation": "compares"
+    }
+   ],
+   "used_by": [
+    "PCR-11222"
+   ],
+   "materials": "https://github.com/fykuang02/open-problem/tree/af0fb0a4d692b6ce4d12f7421a33941a0a2ffe23/problems/PC-15131",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/8737",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-8737.json"
+  },
+  {
+   "id": "PCR-11222",
+   "problem": "PC-15131",
+   "submitted": "2026-12-28",
+   "grade": "B",
+   "result": "Let H = −J Σ_j Z_jZ_{j+1} + λ Σ_{i<j} X_iX_j/min(|i−j|, L−|i−j|), as posed, g = λ/J, and let E_± be the lowest energies in the sectors ∏_j X_j = ±1. Nothing is assumed about the spectrum. 1. **Gap.** If g ≤ 8·10⁻⁶, L ≥ 4 is even and ln L ≤ exp(1/(1250g)), every eigenvector of H is a combination of the two sector ground states or has energy at least min(E₊, E₋) + 1.95 J. 2. **Splitting.** If g ≤ 10⁻⁹ and L = 2ⁿ, n ≥ 26, then |E₊ − E₋| ≤ J·exp(−(L/32)·min{1, (8192·g·ln L)^(−1/2)}). At fixed g and large L this is J·exp(−L/(2900·√(g ln L))). Under the hypotheses of both, the two states form an isolated doublet with an exponentially small splitting.",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [
+    {
+     "id": "PCR-5214",
+     "relation": "improves"
+    },
+    {
+     "id": "PCR-8737",
+     "relation": "improves"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/rombolaagustin/pc3774-ising-splitting/tree/96233b13df1085ecfa71019cb35df6cda93fdd02/pc-15131",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/11222",
+   "record": null
+  }
+ ]
+}

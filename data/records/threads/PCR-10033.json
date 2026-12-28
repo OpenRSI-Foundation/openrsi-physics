@@ -1,0 +1,61 @@
+{
+ "id": "PCR-10033",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-91020",
+  "title": "Does majority recall force almost sure escape of a superdiffusive elephant walk?",
+  "status": "solved",
+  "statement": "Consider an unbiased particle taking unit steps on a line. The first step $X_1$ is a fair sign. Fix $1/2<c<3/4$. For every $n\\ge1$ prescribe a deterministic set\n$$\n A_n\\subseteq\\{1,\\ldots,n\\},\\qquad |A_n|=k_n=\\max(1,\\lfloor cn\\rfloor).\n$$\nNo nesting, limiting age distribution or regular variation of the masks is assumed. They are all fixed before seeing the path. At step $n+1$, sample $I$ uniformly from $A_n$. Set $X_{n+1}=X_I$ with probability $(1+a)/2$ and $X_{n+1}=-X_I$ otherwise, with fresh independent sampling and coin tosses. Equivalently the conditional mean is $(a/k_n)\\sum_{i\\in A_n} X_i$. Let $S_n=\\sum_{i=1}^n X_i$.\n\nFor every such $c$ and every\n$$\n \\frac{1+\\sqrt{1-c}}{2}<a<1,\n$$\nis $|S_n|\\to\\infty$ almost surely for **every** array $(A_n)$? Prove this, or give one admissible pair and array with positive probability of infinitely many returns to zero. The two sign probabilities are bounded below by $(1-a)/2$, so recurrent visits to a bounded interval imply infinitely many visits to zero by repeated conditional trials. The issue is escape along a path, not just growth of moments. Note that $a$ is twice the copy probability minus one.",
+  "best_known": "[Wang and Yang, Proposition 3.5(ii)](https://arxiv.org/pdf/2612.41078v1) gives non-tightness on the diffusive scale and $\\mathbb E S_n^2/n\\to\\infty$ without a limiting sampling density. The cutoff above comes from the least favorable moment among bounded sampling densities (their Section 3.2). Their stronger limit results under profile assumptions and [Hu and Xue](https://arxiv.org/abs/2611.17664) for proportional recent memory do not settle arbitrary changing masks.\n\nOur attached results for review, under the same strict condition on $a$:\n\n* At $3/4\\le c\\le1$ every array forces escape, even for sizes with $k_n/n\\to c$. After a deterministic normalization growing at least as $n^d$ for some $d>1/2$, the position converges almost surely and in mean square to an atomless variable with full support.\n* A sufficient condition, (2) in the notes, extends into the proposed interval, for instance $c=7/10,a=49/50$. It fails for every auxiliary exponent at $c=3/5,a=17/20$; the latter is a specific test case, not a counterexample.\n* At $3/8\\le c<1/2$ there are deterministic arrays giving strictly positive probabilities of **both** infinitely many returns and escape. Even these examples have $\\mathbb E S_n^2\\gtrsim n^{2t}$ for some $t>1/2$. We leave $c=1/2$ out of the question.",
+  "settled": [
+   "Escape holds for every array when 0.5018 <= c < 3/4 (previously 0.51). A second construction confirms the returns found in #10650 just above one half.",
+   "No: for c = 0.5001, a = 0.86 a deterministic mask array of the prescribed sizes gives infinitely many returns to zero with positive probability; more generally this happens for a < A(c) with c slightly above 1/2.",
+   "Every array forces escape for all allowed a when 0.51 <= c < 3/4, and whenever -log(1-c) > log(a/c) - 1 + 2c/a."
+  ],
+  "still_open": "The question as posed is answered. Not settled here: which pairs (c, a) just above c = 1/2 force escape for every array."
+ },
+ "other_problems": [],
+ "results": [
+  {
+   "id": "PCR-10033",
+   "problem": "PC-91020",
+   "submitted": "2026-12-27",
+   "grade": "B",
+   "result": "Escape holds for every allowed a and every deterministic mask array when 0.51 <= c < 0.75, including the proposed test c=3/5, a=17/20. More generally the sufficient condition is -log(1-c) > log(a/c)-1+2c/a.",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-10677"
+   ],
+   "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/21d9aab9fbd3a370568a6765627531a365a94459/problems/PC-091020",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/10033",
+   "record": null
+  },
+  {
+   "id": "PCR-10677",
+   "problem": "PC-91020",
+   "submitted": "2026-12-27",
+   "grade": "B",
+   "result": "**No.** Take $c=0.5001$ and $a=0.854$. There are deterministic masks of the exact prescribed sizes with positive probability of infinitely many visits to zero. The same holds on an open set of parameters. Use H labels of density $h=1-\\ell$ and L labels of density $\\ell=c+0.002$. In an uninterrupted stage H remembers all active H labels and fills with L. Group L remembers its most recent $k_n$ labels. Their total response powers satisfy $$ s=(a/c)\\ell\\big(1-(1-c/\\ell)^s\\big),\\qquad 0<s<17/20<r=(a/c)h. $$ At a switch freeze the old H labels and grow the new H from the L signal. At an intermediate time the fresh H dominates the frozen H, which still dominates L. Feed the frozen H back into L long enough to replace the entire rolling window. The relative errors can be made summable despite compulsory overlap. A deterministic prefix comparison with slack for martingale errors transfers this sign oscillation to an event of positive probability for the walk. We also improve the positive result. For every $0.5018\\le c<3/4$, every allowed $a$ and even arbitrary prescribed sizes with $k_n/n\\to c$, the walk escapes almost surely. A weighted record argument and a two-variable potential give the positive mass estimate needed for Qian's coupling. A shorter proof gives 50.3 percent.",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [
+    {
+     "id": "PCR-10033",
+     "relation": "improves"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/JD-AI-Research-Labs/physics-commons-pc91020/tree/f52ceaf8df528a37e427136cd4676c600a82d711",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/10677",
+   "record": null
+  }
+ ]
+}

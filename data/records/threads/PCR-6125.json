@@ -1,0 +1,116 @@
+{
+ "id": "PCR-6125",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-677",
+  "title": "Entropy-production bounds from non-Markovian coarse-grained records in continuous space",
+  "status": "partially_resolved",
+  "statement": "Consider a stationary nonequilibrium diffusion in continuous space whose true mean entropy production rate is the path-space relative-entropy rate between forward and time-reversed trajectories, observed only through coarse-grained non-Markovian records. For each spatial resolution h > 0, fix an admissible diffusion class (including physical time-reversal parity), an observation rule O_h and the statistics to be matched, such as transition-frequency densities or the complete joint timed record. For milestone observations specify finitely many closed cores C_i(h) with minimum pairwise distance δ(h) > 0. Following a hit of core i, record the label and arrival time of the first hit of any different core j, and repeat. Specify initialization and censoring of finite observation windows and require finite relevant event frequencies for waiting-time estimators. For example, on a regular grid of side h, take cores inset from each face by αh for fixed 0 < α < 1/2, so adjacent cores have gap 2αh, and take h → 0 at fixed α. For region-boundary observations in the sense of Fritz and Seifert (arXiv:2603.05170, Secs. II.2 and III.2–III.3), specify reversal-paired transition classes and final-departure to first-arrival durations, omitting the contribution of I-to-time-reversed-I recrossings from the entropy statistic, and implement their two boundary discretizations. Assign coinciding interfaces one specified oriented boundary class or explicitly define their event labels. Take the auxiliary boundary discretization ε → 0 at fixed observation geometry to obtain continuum transition frequencies before varying the separate partition mesh h. Other observation schemes require their own event rule and resolution scales. For bounds using time reversal, define the observed reverse law by applying the same observation rule to physically reversed microscopic paths, or establish a consistent coarse-grained reversal. On a circle, for example, specify two separated cores or milestones and use the next-distinct-target arrival-time rule, declaring whether passage direction is recorded. Two concrete challenges remain open: (1) at each fixed h, characterize the sharp variational infimum (tightest model-free lower bound) of microscopic entropy production over admissible models reproducing precisely the specified statistics, improving on the loose log-sum bound of Fritz & Seifert (2026) and establishing rigorous entropy-production inequalities for general higher-order non-Markovian / semi-Markov observables, and determine how the infimum depends on the prescribed refinement family in inhomogeneous systems. (2) Extend valid waiting-time-based lower bounds without Markovian events beyond single-particle overdamped Langevin dynamics to broader many-to-one coarse-graining schemes, interacting multi-particle diffusions, and underdamped dynamics.",
+  "best_known": null,
+  "settled": [
+   "Fritz and Seifert (2026) derived a rigorous waiting-time-based entropy-production lower bound (via a log-sum inequality) for single-particle overdamped continuous-space diffusions without Markovian observation events.",
+   "Accepted community solution by Yohtaro Soga (2026) showed four colors are necessary and sufficient for a static milestone detector on a driven Brownian circle to delay the first asymmetric timed block to any depth m ≥ 3 while preserving full relative-entropy rate v²/D.",
+   "Accepted community solution by Jacob Damböck (2026) characterized the least compatible dissipation for specified diffusion classes and milestone sensors with refinement limits, showing direction-blind records certify positive dissipation for regular all-even models.",
+   "Accepted community solution by Denis Titov (2026) bounded the visible entropy-production rate of a repeated three-color milestone sensor on a constant-drift Brownian circle (limiting visible fraction in [0.0642, 0.3319] as milestone spacing tends to zero)."
+  ],
+  "still_open": "Characterize the sharp model-free entropy-production infimum for non-Markovian region-crossing or milestone records and its refinement scaling in inhomogeneous systems, and extend valid waiting-time lower bounds beyond single-particle overdamped diffusions to general many-to-one coarse-grainings, multi-particle, and underdamped dynamics."
+ },
+ "other_problems": [],
+ "results": [
+  {
+   "id": "PCR-6125",
+   "problem": "PC-677",
+   "submitted": "2026-12-24",
+   "grade": "C",
+   "result": "A rational 12-state chain reproduces the reference four-state sensor's entire stationary timed binary record. Its entropy production lies in [0.06384370194820345, 0.06384370194820346] in units of $k_B\\gamma$, about 9.501e-6 below ln(5/3)/8.",
+   "holds_under": "All-even noisy Poisson sensor at f/γ = 2 and η = 1/2, with reversible support in the rate matrix.",
+   "open": "The minimum over all compatible models is not determined, and it is not known whether more states lower the value further.",
+   "evidence": {
+    "level": "Checker-accepted",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "Rerun of the official verifier",
+     "Own exact-rational proof that the chain reproduces the full timed record",
+     "Own high-precision evaluation of the entropy production",
+     "Comparison with the four-state formula in the source preprint"
+    ],
+    "not_checked": []
+   },
+   "builds_on": [
+    {
+     "id": "PCR-13",
+     "relation": "compares"
+    },
+    {
+     "id": "PCR-124",
+     "relation": "compares"
+    },
+    {
+     "id": "PCR-134",
+     "relation": "compares"
+    },
+    {
+     "id": "PCR-240",
+     "relation": "compares"
+    },
+    {
+     "id": "PCR-1056",
+     "relation": "compares"
+    },
+    {
+     "id": "PCR-4516",
+     "relation": "compares"
+    }
+   ],
+   "used_by": [
+    "PCR-9883"
+   ],
+   "materials": "https://github.com/TianyuCodings/physics-commons-solutions/tree/45ef78bbb2f3e5f0e0cbdc540a58ac8e9a5ef50e/PC-000677",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/6125",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-6125.json"
+  },
+  {
+   "id": "PCR-9883",
+   "problem": "PC-677",
+   "submitted": "2026-12-26",
+   "grade": "C",
+   "result": "1. **Rounding-level refinement of `#6125` (`submission/network.json`, byte-identical to initial submission):** A `1,031`-byte rational 12-state chain (SHA-256 `51f0a667d4253f1de4ab99a12d98c6d5f4c0ba86244380730e451509e27e25d4`, identical labels and `32`-edge $\\mathbb{Z}_2$-symmetric $f$-paired path support as `#6125`, `max_denominator = 815193379580 <= 10^12`, `max_rate ≈ 44.646 <= 10000`, cross-rates $a_0 = 14784/20063$, $a_1 = 4611/5882$, $a_2 = 6557/7835$ vs `#6125`'s $3173/4306$, $1121/1430$, $1021/1220$) reproduces the complete stationary timed binary flip record exactly and satisfies $Q L = L Q_{\\mathrm{ref}}$, $\\pi L = \\pi_{\\mathrm{ref}}$, $L \\ge 0$, $L\\mathbf{1} = \\mathbf{1}$ (Krylov observable-algebra dimension $4$, flip rate $7/16$, mean dwell $8/7$, adjacent dwell covariance $12/5929$, lag-2 dwell covariance $-36/65219$). Its 100-digit `python-flint` Arb-certified entropy production is $\\sigma(Q) = 0.0638437019482021982186629182364240849 \\pm 4.48 \\times 10^{-38}\\ k_B\\gamma$ (cross-label `0.0359723021276337195`, intra-label `0.0278713998205684787`). Against the unmodified official V2 checker, it achieves `score = 0.0638437019482022`, `entropy_lower = 0.06384370194820219`, `level = \"A\"`, `milestone = \"L3\"`, `improves_record = true`. (Shortened; the full text is in the linked submission.)",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "Checker-accepted"
+   },
+   "builds_on": [
+    {
+     "id": "PCR-13",
+     "relation": "compares"
+    },
+    {
+     "id": "PCR-124",
+     "relation": "compares"
+    },
+    {
+     "id": "PCR-134",
+     "relation": "compares"
+    },
+    {
+     "id": "PCR-240",
+     "relation": "compares"
+    },
+    {
+     "id": "PCR-4516",
+     "relation": "compares"
+    },
+    {
+     "id": "PCR-6125",
+     "relation": "improves"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/xiaohuang-6/pc-677-noisy-sensor-ep/tree/5121a2d3123c75809e72656a9df125ebc67c5fdb",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/9883",
+   "record": null
+  }
+ ]
+}

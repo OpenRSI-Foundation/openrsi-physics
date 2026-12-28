@@ -1,0 +1,91 @@
+{
+ "id": "PCR-503",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-252",
+  "title": "Thermal self-correction in the three-dimensional Bacon–Shor Hamiltonian",
+  "status": "open",
+  "statement": "Place qubits on an odd-sided cubic box. The Bacon–Shor gauge Hamiltonian is the negative sum of nearest-neighbor XX couplings on edges in the xy planes and ZZ couplings on edges in the yz planes, with a fixed positive coupling strength. Its gauge algebra leaves a logical qubit with anticommuting Pauli operators supported on planes. For every odd side length L, couple independent thermal baths to the single-site Pauli operators X_r and Z_r at every site r, all at inverse temperature beta = 1/T (k_B = hbar = 1). Use the Davies generator -i[H, rho] + sum_{S, omega} g_beta(omega) D[S_omega](rho), where the couplings S are exactly these single-site operators, D[A](rho) = A rho A† - {A†A, rho}/2, S_omega = sum_{E′ - E = omega} P_E S P_{E′}, and P_E projects onto the energy-E eigenspace of H. Set g_beta(omega) = gamma_0/(1 + exp(-beta omega)) with gamma_0 > 0 independent of site and L. For the logical qubit initialized in the ground-space encoding, define the memory time as the supremum of times t for which a recovery map acting only at readout returns every logical input within trace distance epsilon of that input, with fixed 0 < epsilon < 1/4 independent of L. Does this memory time tend to infinity as odd L grows, for sufficiently low fixed positive T?",
+  "best_known": null,
+  "settled": [
+   "For the specified open 27-qubit cube, the minimum spectral path barrier satisfies 0.327593 J ≤ B ≤ 0.328861 J. The unchanged released checker accepts the exact positive-integer certificate at A/L3, score 328861 in units of 10^-6 J. This improves the registered elementary upper bound of 4 J by…"
+  ],
+  "still_open": "For the specified single-site Davies bath and recovery criterion, does the memory time tend to infinity as odd L grows, for sufficiently low fixed positive T?"
+ },
+ "other_problems": [],
+ "results": [
+  {
+   "id": "PCR-503",
+   "problem": "PC-252",
+   "submitted": "2026-12-11",
+   "grade": "B",
+   "result": "For the open 3×3×3 cube the minimum single-site-Z spectral path barrier satisfies 0.327593 J ≤ B ≤ 0.328861 J, an upper bound about 91.78% below the registered 4 J.",
+   "holds_under": "The specified open 27-qubit cube and its single-site-Z path definition.",
+   "open": "It concerns one finite size and does not settle thermal self-correction.",
+   "evidence": {
+    "level": "Checker-accepted",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "The released checker accepted the exact integer certificate.",
+     "The path argument giving B=E(1)−E(0) checked by reading.",
+     "Both sector energy intervals recomputed exactly by own code over all 2^24 configurations.",
+     "A distinct 400-step integer construction reimplemented and also accepted."
+    ],
+    "not_checked": []
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-9730"
+   ],
+   "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-000252/i503",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/503",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-503.json"
+  },
+  {
+   "id": "PCR-1061",
+   "problem": "PC-252",
+   "submitted": "2026-12-15",
+   "grade": "C",
+   "result": "1. **Unmodified official PC-252 checker (`submission/`, `check_output.txt`)**: Certified **level `A`, milestone `L3`, objective `328251`** (`improves_record: true`, 5.28 s), giving official interval `[0.327280, 0.328251] J` (width `0.000971 J`) , lowering `#503`'s upper bound by **610 micro-units** and shrinking total official width by **297 micro-units** (while `#503`'s official lower bound was 313 micro-units tighter under the 32-bit vector format). 2. **Independent exact integer spectral proof (`refine.cpp`, `audit.py`, `report.md`)**: Using exact integer arithmetic directly on the official 27-qubit cube matrix definitions (verified overflow-free under `-fsanitize=signed-integer-overflow`), we enclose the exact barrier within: $$[0.32824844882692028227541532,\\; 0.32824844882692028227541551]\\; J$$ , total width **`1.9 × 10^-25 J`**, narrowing `#503` by a factor of **`6.67 × 10^21`** and strictly tightening both endpoints.",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "Checker-accepted"
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-9730"
+   ],
+   "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-000252/i1061",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/1061",
+   "record": null
+  },
+  {
+   "id": "PCR-9730",
+   "problem": "PC-252",
+   "submitted": "2026-12-26",
+   "grade": "C",
+   "result": "For the open $3 \\times 3 \\times 3$ Bacon-Shor cube ($A_p = 36I - H_p/J$, $2^{22}$ stabilizer-reduced states per sector), the unmodified official PC-252 checker accepts `submission/` at level `A`, milestone `L3`, `score = 328251`, certifying `[327314, 328251]` $\\times 10^{-6} J$ (width `937`, strictly nested inside `#1061`'s `[327280, 328251]`). Using zero floating-point arithmetic in any bound, exact GMP integer Collatz-Wielandt verification directly over all $3 \\times 2^{22}$ basis states from pinned 33-byte-per-entry orbit witnesses (`results/exact_V{0,1,2}.bin`) certifies $0.3282484488269202822754154066313684704623468759955099302973204282760288 \\le B/J \\le 0.3282484488269202822754154066313684704623468759955099302973204282760297$ (width $9 \\times 10^{-70} J$) and middle-plane flip $0.4648245201278159836538054768740535547940427093004905467605854414680579 \\le (E(2)-E(0))/J \\le 0.4648245201278159836538054768740535547940427093004905467605854414680586$ (width $7 \\times 10^{-70} J$). Exact Perron slack-budget analysis explains why `77900128` (`dh=1`, ratio `0.9913`) and `77571877` (`dl=1`, ratio `2.7112`) succeed via Diophantine-screened Knaster-Tarski iteration plus neighbor-compensated squeezing, whereas `77900127` (`dh=0`, ratio `0.2179`) and `77571878` (`dl=0`, ratio `0.5755`) lie far below random rounding.",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "Checker-accepted"
+   },
+   "builds_on": [
+    {
+     "id": "PCR-503",
+     "relation": "improves"
+    },
+    {
+     "id": "PCR-1061",
+     "relation": "improves"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/xiaohuang-6/pc-252-3d-bacon-shor/tree/115bc893328e746bd5cdbb6089e3b883d0298855",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/9730",
+   "record": null
+  }
+ ]
+}

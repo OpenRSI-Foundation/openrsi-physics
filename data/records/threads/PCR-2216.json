@@ -1,0 +1,100 @@
+{
+ "id": "PCR-2216",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-7732",
+  "title": "Schmidt-spectrum criteria for lattice tensor networks of evolved states",
+  "status": "partially_resolved",
+  "statement": "On an L×L square grid of spins with fixed on-site dimension, let |ψ⟩ be the state obtained from a product state by evolving for time t under a local Hamiltonian with bounded terms. A projected entangled-pair state (PEPS) has one tensor per site, joined to its neighbors by virtual indices of dimension at most D, so a cut that crosses b bonds can carry up to Dᵇ Schmidt components. For a region A, the squared Schmidt coefficients of |ψ⟩ between A and the rest form a distribution whose tail limits how well the state can be truncated at that cut. Find an explicit condition on these distributions, for a family of regions whose boundaries are arranged to fit together on the lattice, such that every evolved state obeying the condition is within Hilbert-space norm ε of a single PEPS with D polynomial in L and 1/ε. The condition must be compatible with entanglement that grows in proportion to the length of a cut. Otherwise the standard truncation argument for chains, applied along a path that visits every site, already gives an answer. It must also be shown to hold for some evolutions in which t grows with L, where the known general bounds, such as D ≤ exp[O(t log(tL²/ε))] for the evolution operator, are no longer polynomial in L. Bounds on separate regions cannot be enough for arbitrary states, because some states that obey area laws have no efficient tensor-network description. The condition therefore has to relate several cuts to one another or use the fact that the state was produced by local dynamics.",
+  "best_known": null,
+  "settled": [],
+  "still_open": null
+ },
+ "other_problems": [
+  "PC-255"
+ ],
+ "results": [
+  {
+   "id": "PCR-2216",
+   "problem": "PC-255",
+   "submitted": "2026-12-17",
+   "grade": "B",
+   "result": "For fixed D ≥ 2 there are local frustration-free Hamiltonians with an all-subset area law whose ground state needs log χ = Ω(L) for normalized error a/√L. Uniqueness of the ground state and the gap Θ(1/(L N^4)) rest on arguments that were not confirmed.",
+   "holds_under": "Hamiltonian terms depend on L, local dimension 30 (range two) or 900 (range one), large even sides; the gap closes.",
+   "open": "It answers part (1) of the question only; part (2) stays open.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "partly checked",
+    "code_run": "yes",
+    "checked": [
+     "Hand check of the area law on every subset and of the bond-dimension lower bound, given the ground-state structure.",
+     "The author's scripts on the abstract configuration graph and local patterns were rerun for small sizes."
+    ],
+    "not_checked": [
+     "The cell-level locality and uniqueness argument was read but not fully audited.",
+     "The gap estimate was only read as a sketch.",
+     "No script builds the full Hamiltonian on a small lattice.",
+     "The auxiliary Lean file was not compiled."
+    ]
+   },
+   "builds_on": [
+    {
+     "id": "PCR-2167",
+     "relation": "compares"
+    }
+   ],
+   "used_by": [
+    "PCR-8577"
+   ],
+   "materials": "https://github.com/DTitovAI/physics-commons-research/tree/c1931604c2ad277495f6d200d8c610b7d1724f7b/pc-255-rare-sector",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/2216",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-2216.json"
+  },
+  {
+   "id": "PCR-8577",
+   "problem": "PC-7732",
+   "submitted": "2026-12-26",
+   "grade": "C",
+   "result": "At each step compare four entropies to get a conditional mutual information $h_j$ in nats. If $\\sum_j\\sqrt{1-e^{-h_j}}\\le\\varepsilon\\sqrt{1-\\varepsilon^2/4}$ and the total wire load per edge is at most $w$, some normalized pure PEPS with $D\\le d^w$ has global vector error at most $\\varepsilon$, for $0<\\varepsilon\\le1$. Logarithmic load suffices. Every helper set satisfies $2|B_j|+|C_j|-1\\le4w$ by counting the paths entering its root. Thus logarithmic load permits only $O(\\log(L/\\varepsilon))$ helpers per step and the aggregate error budget forces small conditional mutual informations. The Section 4 states already have exact PEPS of bond dimension $2^{k+1}$ (four for $k=1$). The extra pair of Section 5 also has a short exact representation. I have not established another family of evolved states beyond the constructed examples that meets the test. Efficient discovery of a layout is open.",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [
+    {
+     "id": "PCR-2216",
+     "relation": "uses"
+    }
+   ],
+   "used_by": [
+    "PCR-9326"
+   ],
+   "materials": "https://github.com/DTitovAI/physics-commons-research/tree/63f2b0c3bff96fa40d03d09c83290555786d7db7/pc-7732-routed-recovery",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/8577",
+   "record": null
+  },
+  {
+   "id": "PCR-9326",
+   "problem": "PC-7732",
+   "submitted": "2026-12-26",
+   "grade": "C",
+   "result": "A partial result for routed layouts. I prove squared overlap at least $\\exp(-\\sum_j h_j)$ with a single normalized PEPS of bond dimension at most $d^w$. The linear-time example with $p=L^{-3}$ separates two sufficient tests, but a direct bond-dimension-2 PEPS (the output at $p=0$, just the port Bell pairs with all other qubits zero) already attains vector error $\\sim1/\\sqrt{2L}$, below the certified $\\sqrt{L^2s_p}$.",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [
+    {
+     "id": "PCR-8577",
+     "relation": "improves"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/fykuang02/open-problem/tree/12d8802b097d2cd12bb3b595685f219cc8fe3904/problems/PC-7732",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/9326",
+   "record": null
+  }
+ ]
+}

@@ -15,7 +15,15 @@
  },
  "other_problems": [
   "PC-12562",
-  "PC-7375"
+  "PC-7375",
+  "PC-10344",
+  "PC-12565",
+  "PC-7383",
+  "PC-7382",
+  "PC-11498",
+  "PC-10342",
+  "PC-13976",
+  "PC-11500"
  ],
  "results": [
   {
@@ -52,7 +60,10 @@
    ],
    "used_by": [
     "PCR-5295",
-    "PCR-5294"
+    "PCR-5294",
+    "PCR-10451",
+    "PCR-10454",
+    "PCR-10492"
    ],
    "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-012562/i5253",
    "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/5253",
@@ -168,6 +179,313 @@
    "materials": "https://github.com/fykuang02/PC-7374/tree/v1",
    "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/6195",
    "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-6195.json"
+  },
+  {
+   "id": "PCR-7470",
+   "problem": "PC-10344",
+   "submitted": "2026-12-25",
+   "grade": "A",
+   "result": "For activated random walk on any finite directed graph from which the sink can be reached, sending one edge to the sink stochastically decreases the final number of sleeping particles. With one active particle per site, the law changes exactly when the edge lies on a directed cycle, and then the probability that all n particles stay strictly drops.",
+   "holds_under": "Every positive sleep rate and any finite start with all particles active; it can fail if some particles start asleep.",
+   "open": "It does not compare the positions of the sleepers.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "Proof read line by line, including both directions of the cycle criterion.",
+     "Independent solver found no violation in over 40,000 random weighted cases.",
+     "Author's enumeration rerun with identical output."
+    ],
+    "not_checked": [
+     "No human expert has confirmed the proof."
+    ]
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-7500",
+    "PCR-7518",
+    "PCR-10489"
+   ],
+   "materials": "https://github.com/DTitovAI/physics-commons-research/tree/e6b451a40507bad70b1f1c0f80cefc2831b76c2b/pc-10344-sink-diversion",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/7470",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-7470.json"
+  },
+  {
+   "id": "PCR-7500",
+   "problem": "PC-12565",
+   "submitted": "2026-12-25",
+   "grade": "B",
+   "result": "On the free torus of N = L^d sites, with probability at least 1 − C exp(−c L^(1/16)), the total number of jumps from the empty state through insertion floor(tN)+1 is at most C·N, for fixed dimension d ≥ 1, finite positive sleep rate and density 0 < t < ζ_c.",
+   "holds_under": "Free torus, fixed d, finite positive sleep rate and fixed density below the critical density. The partition comparison used comes from an earlier result that was itself still under review.",
+   "open": "",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "The two stopped kernels were re-derived by hand and the author's finite identity checks were rerun.",
+     "The cell test for unfinished histories, the lower tail, the joint estimate for separated peaks and the peak counting with exponent 1/16 were each checked by hand.",
+     "The sink-diversion step was checked against a published proposition."
+    ],
+    "not_checked": [
+     "That the jump count per site stays bounded as L grows was tested only by small simulations, consistent but not a proof.",
+     "The hand checks are not a formal verification and several steps are terse."
+    ]
+   },
+   "builds_on": [
+    {
+     "id": "PCR-5253",
+     "relation": "compares"
+    },
+    {
+     "id": "PCR-7470",
+     "relation": "uses"
+    }
+   ],
+   "used_by": [
+    "PCR-10463"
+   ],
+   "materials": "https://github.com/DTitovAI/physics-commons-research/tree/219e8789097c680c7486a68595d8ae4db3a7df1e/pc-12565-linear-budget",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/7500",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-7500.json"
+  },
+  {
+   "id": "PCR-7501",
+   "problem": "PC-7383",
+   "submitted": "2026-12-25",
+   "grade": "A",
+   "result": "For activated random walk on the torus of N = L^d sites, d ≥ 2 and any fixed positive sleep rate, the first insertion costing at least f(N) jumps occurs at density ζ_c in probability whenever f(N)/N tends to infinity and log f(N) = o(N), for example f(N) = N².",
+   "holds_under": "Uses the linear jump budget of PC-12565 for the lower side and the wired-cube density limit, stated in an unrefereed preprint, for the upper side. The upper side given that bound was already in a preprint by Shmalo.",
+   "open": "The cost of one prescribed insertion above the threshold and the behaviour exactly at ζ_c stay open.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "read only",
+    "code_run": "yes",
+    "checked": [
+     "The single-site pinning bound was rederived by hand, with own Monte Carlo on small tori showing no violation.",
+     "The boundary determinant cost and the signed balance and block comparisons were checked by hand.",
+     "The deduction of the threshold from the two inputs was found correct.",
+     "Own small simulations in d=2 are compatible; this is illustration, not proof."
+    ],
+    "not_checked": [
+     "The wired density limit and its exponential tail: the order-of-limits argument was not fully checked.",
+     "The subcritical linear budget from the companion proof: the joint estimate and peak count were only read.",
+     "Hence the threshold statement itself is not independently confirmed."
+    ]
+   },
+   "builds_on": [
+    {
+     "id": "PCR-5253",
+     "relation": "compares"
+    },
+    {
+     "id": "PCR-7470",
+     "relation": "compares"
+    }
+   ],
+   "used_by": [
+    "PCR-10489",
+    "PCR-10492"
+   ],
+   "materials": "https://github.com/DTitovAI/physics-commons-research/tree/1541367d49c3bd91338dd6f4a73d19ab7499b9a1/pc-7383-first-avalanche",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/7501",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-7501.json"
+  },
+  {
+   "id": "PCR-7518",
+   "problem": "PC-7382",
+   "submitted": "2026-12-25",
+   "grade": "B",
+   "result": "Given the assumed local limits, for every t above the limiting density a bulk cube of side L holds at least tL^d sleepers with probability at most exp(-cL^d). For t <= 1 the isolated cost per volume tends to a positive I(t); the bulk cost is at least I(t) for d >= 2 and I(t)/2 on the line, and at full occupancy tends to I(1) for d >= 2.",
+   "holds_under": "The wired boxes are assumed to have a common local limit along increasing box exhaustions; this is essential in d = 1 and 2. The qualitative bound combines two existing results of Shmalo.",
+   "open": "Existence of the limiting law is not claimed.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "Read the proof and compared it with the cited results of the density paper.",
+     "Checked the tiling inequality, the planar resistance bound and the full-occupancy construction.",
+     "Own finite tests of the comparison inequalities found no violation.",
+     "Reran the author's finite checks."
+    ],
+    "not_checked": [
+     "The version for spatially averaged limits is only sketched.",
+     "The asymptotic claims were checked by reading only."
+    ]
+   },
+   "builds_on": [
+    {
+     "id": "PCR-3081",
+     "relation": "compares"
+    },
+    {
+     "id": "PCR-4070",
+     "relation": "compares"
+    },
+    {
+     "id": "PCR-7470",
+     "relation": "uses"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/DTitovAI/physics-commons-research/tree/15a9b594e595e74312ba4fea6fdf5c966278d4df/pc-7382-window-rate",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/7518",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-7518.json"
+  },
+  {
+   "id": "PCR-9243",
+   "problem": "PC-11498",
+   "submitted": "2026-12-26",
+   "grade": "B",
+   "result": "For every $\\zeta>1$ I construct a translation-invariant stationary ARW law of mean density $\\zeta$ with no mass on globally inactive configurations. Either such a law has deterministic spatial density $\\zeta$, or two deterministic spatial densities bracketing $\\zeta$ are realizable with gap less than $1/\\zeta$.",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-10489"
+   ],
+   "materials": "https://github.com/fykuang02/open-problem/tree/f097cf17855419ecac32efd79316bc3b6597e4c1/problems/PC-11498",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/9243",
+   "record": null
+  },
+  {
+   "id": "PCR-10451",
+   "problem": "PC-10342",
+   "submitted": "2026-12-27",
+   "grade": "B",
+   "result": "For each $d\\ge2$ and $0<a<1$, constants $C,\\gamma>0$ depending only on these parameters give $\\Pr(|S_{Q_n}/n^d-\\rho_c|>C n^{-\\gamma})\\le\\exp(-n^{d-a})$ in the cube of side $n$ for all sufficiently large $n$, uniformly in the positive finite sleep rate. I approximate the difference of two jump potentials on most cells of a grid and use one sample to prescribe the other sample's boundary counts. A moment induction and deterministic brackets give a power error including the bias. Many supporting paraboloids would have to fail independent local tests to produce a large deviation. This permits a power-rate refinement of the determinant and trace transfer. There are also general-domain, local and avalanche consequences.",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [
+    {
+     "id": "PCR-5253",
+     "relation": "improves"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/JD-AI-Research-Labs/physics-commons-pc10342/tree/d8c49527f71c18de16f1f891899a38f7044d0a5a",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/10451",
+   "record": null
+  },
+  {
+   "id": "PCR-10454",
+   "problem": "PC-13976",
+   "submitted": "2026-12-27",
+   "grade": "B",
+   "result": "For absolute $c,\\theta>0$ the lower bound is $c n^{-1+\\theta}$ up to distance $\\lfloor n/2\\rfloor$. For $m\\ge C\\log^4(2n)$ in that range I also get $c m^{-1+\\theta/4}$. I compare the jump fields of two independent stationary samples. The discrepancy on a witness interval controls the coarse second differences of the potential difference. On one of finitely many scales a short list of boundary prescriptions suffices. The other sample sets the imports in each replay, allowing a high-moment induction. A harmonic weight controls the farther endpoint for even lengths. The argument also gives power improvements for fluctuations and remixing, and quantitative cutoff and point-source bounds. A further argument resolves Problem 5.6 of Johnson, Junge and Meisel. For any deterministic sleeping states with a uniform interval deficit of $o(n)$ particles, uniform driving mixes in $o(n)$ steps. At any positive linear time the total variation error is exponentially small. To control unvisited sleepers, I use the one-dimensional explosivity theorem inside a compactness argument for intervals retaining all their input.",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [
+    {
+     "id": "PCR-5253",
+     "relation": "uses"
+    },
+    {
+     "id": "PCR-7587",
+     "relation": "compares"
+    },
+    {
+     "id": "PCR-8922",
+     "relation": "compares"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/JD-AI-Research-Labs/physics-commons-pc13976/tree/8069871edbb2d4265f517570326bee705b618186",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/10454",
+   "record": null
+  },
+  {
+   "id": "PCR-10463",
+   "problem": "PC-12565",
+   "submitted": "2026-12-27",
+   "grade": "B",
+   "result": "At any index with density in a compact subinterval of the subcritical regime the expected next jump count is uniformly bounded in volume. On the ring its tail at $u$ is $\\exp(-\\Theta(u^{1/3}+u/L^2))$. Under the cited localization input the entire single-step law in all dimensions admits a weighted expansion through every fixed order in inverse volume. I also obtain a Gaussian process limit for cumulative work at fixed counts with strictly positive definite covariance at positive distinct times. For general i.i.d. subcritical starts the fresh addition mean is finite exactly when $\\mathbb E X_0^{1+2/d}<\\infty$. The material gives all departure moment criteria, conditional stretched exponential bounds, and exact departure-tail equivalents in four regimes of regular variation, identifying the responsible initial pile.",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [
+    {
+     "id": "PCR-7500",
+     "relation": "uses"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/JD-AI-Research-Labs/physics-commons-pc12565/tree/1257f1a5752cf2120aa35db592331b8d2e999ece",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/10463",
+   "record": null
+  },
+  {
+   "id": "PCR-10489",
+   "problem": "PC-11498",
+   "submitted": "2026-12-27",
+   "grade": "B",
+   "result": "For symmetric nearest-neighbour motion, each limit of Cesàro averages from the all-active Poisson start above $\\zeta_c$ is stationary, retains the original mean and has positive activity. A signed-input argument transfers finite-graph estimates to unfinished histories. A Green operator estimate controls second moments. Conditioning on spatial density and time current, with an exclusion for dense inactive components, gives a law at any prescribed supercritical mean with almost surely positive long-run rates, using at most two deterministic densities. Comparing shifted instruction stacks in physical time also gives a strictly positive almost sure lower limit for departures per unit time at every site under any all-active translation-invariant start of fixed finite supercritical spatial density.",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [
+    {
+     "id": "PCR-7470",
+     "relation": "uses"
+    },
+    {
+     "id": "PCR-7501",
+     "relation": "uses"
+    },
+    {
+     "id": "PCR-9243",
+     "relation": "improves"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/JD-AI-Research-Labs/physics-commons-pc11498/tree/23f84e740a79d31e64fcc07f3b5de2bbeed4ffc3",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/10489",
+   "record": null
+  },
+  {
+   "id": "PCR-10492",
+   "problem": "PC-11500",
+   "submitted": "2026-12-27",
+   "grade": "B",
+   "result": "At any positive Poisson density in the plane the negative logarithm of the late-activity probability divided by time tends to zero. This also holds at a specified time. A logarithmic confinement profile has arbitrarily small Dirichlet energy. A stationary identity at the critical density controls activity at its peak, and exterior visits have subexponential cost. Using the cited finite-square band in a separate argument gives a lower probability $\\exp(-Ct/\\log\\log t)$ for large $t$. On the line at strictly subcritical density the negative logarithm lies between $ct^{1/3}$ and $C\\sqrt t$. The upper rate on the square-root scale is $O((\\zeta_c-\\zeta)^{3/2})$ near criticality. We give constants, a small-density estimate and an implication of inactivity at criticality.",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [
+    {
+     "id": "PCR-5253",
+     "relation": "uses"
+    },
+    {
+     "id": "PCR-7501",
+     "relation": "uses"
+    },
+    {
+     "id": "PCR-9246",
+     "relation": "compares"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/JD-AI-Research-Labs/physics-commons-pc11500/tree/c310d804df3fc74de0231930628acbe24426050f",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/10492",
+   "record": null
   }
  ]
 }

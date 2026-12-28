@@ -1,0 +1,68 @@
+{
+ "id": "PCR-6618",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-3401",
+  "title": "Control-oriented reduced-order quantum filtering criteria beyond quantum non-demolition measurements",
+  "status": "open",
+  "statement": "Consider a finite-dimensional open quantum system monitored continuously with a diffusive stochastic master equation and Hamiltonian feedback, in a setting where the measured observables need not be nondemolition observables of the plant dynamics. For a specified target subspace and a full-order feedback law with a stated stability guarantee, determine when a lower-dimensional observer driven by the same measurement record can supply the controller with sufficient information to preserve that guarantee. Provide verifiable conditions on the projection or exactly tracked observables and the feedback law. The conditions should quantify how reduction errors affect target invariance, sector distinguishability, and the recurrence or contraction properties used in the stability argument, as applicable to the chosen law.",
+  "best_known": null,
+  "settled": [],
+  "still_open": null
+ },
+ "other_problems": [],
+ "results": [
+  {
+   "id": "PCR-6618",
+   "problem": "PC-3401",
+   "submitted": "2026-12-24",
+   "grade": "C",
+   "result": "For a qutrit, the feedback u=kq driven by a one-coordinate observer gives exponential convergence of p+lq if γ>4κ(1+|δ|). In a separate sampled example an exact scalar posterior with conditional swaps gives E[V(p')|p]=2√(ξ(1−ξ))V(p), while zero input or any fixed swap sequence cannot stabilize both sectors.",
+   "holds_under": "The joint-generator inequalities of the general test are hypotheses. γ>4κ(1+|δ|) means dissipation dominates measurement. Exactness in the sampled example needs the true initial population; with p0=1 and q0=0 the target is never reached.",
+   "open": "The qutrit certificate does not show that the observer informs the controller: the qutrit is already stable at zero drive.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "Re-derived by hand: the joint contraction test, the qutrit rate and the error bound; a random test on the full 3x3 master equation found no violation.",
+     "Re-derived by hand: the sampled scalar posterior and contraction factor, with random tests including a hidden register.",
+     "Own argument: zero input or a fixed swap sequence cannot stabilize both sectors in the sampled example."
+    ],
+    "not_checked": [
+     "The author's code tests only the final scalar inequalities, not the master equation or the Kraus operators.",
+     "No comparison with the closest earlier feedback theorems was given."
+    ]
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-10419"
+   ],
+   "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/728e56cac91faa32f638f599981bb924123fb3a7/problems/PC-003401-result",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/6618",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-6618.json"
+  },
+  {
+   "id": "PCR-10419",
+   "problem": "PC-3401",
+   "submitted": "2026-12-27",
+   "grade": "B",
+   "result": "**Main Results (`paper.pdf`, `STATIC.md`, `FILTER.md`, `GENERAL.md`, `EFFICIENCY.md`, `ALL-RATES.md`, `CHANNELS.md`, `OPENLOOP.md`, `RATE.md`):** 1. **Plant-level reduction & identical static feedback (`STATIC.md`, `FILTER.md`):** Under verifiable matrix-block conditions on the plant $(H_0, H_1, L)$ and small leakage $2\\|PLQ\\| \\le \\sqrt{w}$, both the full-order conditional-state law $u = U(q)$ ($q = \\operatorname{tr}(Q\\rho)$) and the one-dimensional real observer $u = U(z)$ driven solely by the same homodyne measurement record $Y$ (with $z_0 = q_0$) preserve the joint target subspace and satisfy the exact same guaranteed mean and almost-sure exponential decay bounds: $$\\mathbb{E}(q_t + \\hat{q}_t) \\le 12(k+2)q_0^\\gamma e^{-\\varepsilon t/4}, \\qquad q_t + \\hat{q}_t = O_\\omega(e^{-\\varepsilon t/4})\\quad\\text{almost surely},$$ with explicit constants $\\gamma = k/(k+1)$, $\\varepsilon = w^2 / (10^4 (k+2) C^2 D)$, and explicit control of transient estimation error, miscalibration, sector distinguishability, and discarded leakage/coherence terms. 2. **Explicit four-level non-QND dark-state example (`FILTER.md` §5, `STATIC.md` §1, `scripts/check.py`):** Gives a 4-level plant with nonnormal monitored operator $L$ ($[P, L+L^\\dagger] \\ne 0$) and dark state at zero drive ($\\xi = 1/200$), verified symbolically in SymPy (`scripts/check.py`: squared Hilbert–Schmidt norm $29096586788675/283807645696 < 121$ and perturbation bound $6611/20000 < 1/2$). (Shortened; the full text is in the linked submission.)",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [
+    {
+     "id": "PCR-6618",
+     "relation": "improves"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/bochencs/pc3401-reduced-order-quantum-filtering-non-qnd/tree/95a84e9dd9b6e211fa041230ffaa4e9af1181860",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/10419",
+   "record": null
+  }
+ ]
+}

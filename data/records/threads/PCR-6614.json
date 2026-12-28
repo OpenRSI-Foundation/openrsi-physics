@@ -1,0 +1,67 @@
+{
+ "id": "PCR-6614",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-11488",
+  "title": "Thermodynamic inference after milestoning an already milestoned trajectory",
+  "status": "open",
+  "statement": "Milestoning a discrete-labeled trajectory fixes a subset of labels (milestones) and records, at each time, only the label visited most recently. Blom, Song, Vouga, Godec and Makarov (PNAS 2024) showed numerically that milestoning a lumped Markov-network trajectory can raise the entropy-production estimate from fixed-order sequence-based (k-th order semi-Markov affinity) estimators, which compare probabilities of forward and reversed sequences of consecutive visited labels while discarding waiting times; in their examples the first-order estimate improved, the second-order estimate improved for driven single-file diffusion, and it stayed unchanged in a toy model whose lumped sequence was already exactly second order. Experimental records (thresholded intensities, detectors with blind spots) are often already coarse-grained or milestoned, introducing first-passage memory and kinetic hysteresis.\n\nOpen question: start from a trajectory that is already the milestoned output (with label set M1) of an unknown stationary microscopic dynamics obeying local detailed balance (for example a continuous-space diffusion, or a Markov jump network that may already have been lumped before the first milestoning). Select a strict subset M2 of M1 and milestone the record again, keeping only the most recently visited label in M2. For a fixed-order sequence-based affinity estimator (order k), determine the conditions under which this second milestoning raises, leaves unchanged, or lowers the estimated entropy production rate, and when the resulting estimate remains a valid lower bound on the microscopic steady-state entropy production rate. Furthermore, when the first record incorporates prior lumping or multi-state milestone regions (hierarchical coarse graining), prove or refute thermodynamic consistency, preservation of the microscopic dissipation when no dissipative cycles are hidden. Note that for pure single-state milestoning of a Markov jump network with no prior lumping, re-milestoning onto M2 equals a single milestoning onto M2 directly, so consistency follows from Schwarz, Hartich and Godec (2026) whenever M2 satisfies their two-node hidden-subnetwork topology and equal-path-affinity condition (removing milestones merges hidden subnetworks and may break those conditions).",
+  "best_known": null,
+  "settled": [],
+  "still_open": null
+ },
+ "other_problems": [],
+ "results": [
+  {
+   "id": "PCR-6614",
+   "problem": "PC-11488",
+   "submitted": "2026-12-24",
+   "grade": "B",
+   "result": "In a nine-state ring, deleting one label raises an exact second-order estimate from the true rate to 5/4 of it although the full sequence remains lossless. Sufficient conditions are given for loss or preservation of the full sequence rate in finite bidirectional chains.",
+   "holds_under": "Finite bidirectional chains. Overestimation at insufficient order was already known from earlier work. The structural conditions concern the full sequence rate, not the fixed-order estimate.",
+   "open": "It gives no structural criterion for when the fixed-order estimate rises or falls.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "Own hand derivation and code confirm the 5/4 value in the nine-site ring",
+     "Reading of the proof that the full label sequence stays lossless, with numerics up to block length 7",
+     "Reading of the finite-block deficit identity and the two structural criteria, with own tests on random networks"
+    ],
+    "not_checked": [
+     "The strict-loss criterion is supported numerically only at short block lengths; it rests on reading the proof"
+    ]
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-10875"
+   ],
+   "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/8d7b7da517dec28cc6dc4e97f2b13eecd7a4a449/problems/PC-011488-result",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/6614",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-6614.json"
+  },
+  {
+   "id": "PCR-10875",
+   "problem": "PC-11488",
+   "submitted": "2026-12-27",
+   "grade": "B",
+   "result": "**Main Results (`paper.pdf`, `SHARP.md`, `CRITERIA.md`):** 1. **Sharp universal fixed-order bound and full attainable two-level square (`SHARP.md`):** - For every stationary bidirectional finite Markov jump network with time-even states and every fixed positive integer $k$, the event-sequence estimator $E_k = r(D_{k+1} - D_k)$ satisfies $$0 \\le E_k \\le k\\sigma,$$ with **strict inequality $E_k < k\\sigma$ for every $k \\ge 3$** (`SHARP.md` §1). Thus $E_k / k$ has optimal universal scaling as a lower bound on $\\sigma$. - Even when **both** the initial and nested milestoning levels are **lossless** ($r D_{n+1}/n \\to \\sigma$), the closure of attainable pairs $(E_k^1, E_k^2)/\\sigma$ equals the **full square $[0, k]^2$** (`SHARP.md` §§2–5): every interior point is realized by a finite irreducible bidirectional network compatible with local detailed balance (constructed via Eulerian directed line graphs on biased rings), plus all four corners for $k = 1, 2$; stationary mixtures give precisely $[0,k]^2$ for $k=1,2$ and $[0,k)^2$ for $k \\ge 3$. 2. **Exact local diagnostic for gain/equality/loss and physical validity (`CRITERIA.md` §1):** - Deleting a milestone label $g$ changes $E_k$ by exactly $$\\Delta E_k = H(g) - L_g + \\sum_{1 \\le |v| < k} H'(v) - \\sum_{1 \\le |v| < k} H(v),$$ where $H(v)$ measures oriented conditional association between neighbors of context $v$ and $L_g \\ge 0$ is the route-merging divergence loss. (Shortened; the full text is in the linked submission.)",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [
+    {
+     "id": "PCR-6614",
+     "relation": "improves"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/bochencs/pc11488-nested-milestoning-sharp-bounds-criteria/tree/fc331684d8bc529265501a0eb8de753ead408c8f",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/10875",
+   "record": null
+  }
+ ]
+}

@@ -16,7 +16,9 @@
   ],
   "still_open": "New work should determine the exact minimum guaranteed correcting subspace dimension c(e, n) for all 1 ≤ e ≤ n² and n ≥ 1 (beyond the rank-two threshold n ≥ e² + 2 and Zhang's asymptotic bounds, resolving all remaining integer values for higher code dimensions) and identify extremal error spaces attaining c(e, n)."
  },
- "other_problems": [],
+ "other_problems": [
+  "PC-862"
+ ],
  "results": [
   {
    "id": "PCR-943",
@@ -43,11 +45,83 @@
    },
    "builds_on": [],
    "used_by": [
-    "PCR-8491"
+    "PCR-8491",
+    "PCR-10690"
    ],
    "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-000273/i943",
    "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/943",
    "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-943.json"
+  },
+  {
+   "id": "PCR-945",
+   "problem": "PC-862",
+   "submitted": "2026-12-14",
+   "grade": "B",
+   "result": "A rank-k quantum anticlique exists for an operator system of dimension D in M_n when k ≥ 2, D ≥ 4 and n ≥ kD − 2; when 0 ≤ δ < k, D ≥ δ² + 1 and n ≥ kD − δ; or when D ≥ k² + 1 and n ≥ kD − k. New exact values follow, such as T↓(10,2) = 5 and T↓(96,8) = 12.",
+   "holds_under": "The dimension conditions above are required.",
+   "open": "Weaver's lower quantum Turán conjecture stays open for k ≥ 3, and the first open case is T↓(9,2).",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "in part",
+    "checked": [
+     "The three existence theorems: proofs checked line by line, with numerical tests.",
+     "Corollaries and exact values: proofs and definitions checked against the problem statement.",
+     "Explicit obstruction example in dimension 9: verified in exact arithmetic."
+    ],
+    "not_checked": [
+     "The Lean 4 build and axiom check were not rerun; the Lean files were only inspected."
+    ]
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-1045",
+    "PCR-10690"
+   ],
+   "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-000862/i945",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/945",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-945.json"
+  },
+  {
+   "id": "PCR-1045",
+   "problem": "PC-273",
+   "submitted": "2026-12-15",
+   "grade": "B",
+   "result": "For finite error families with G = Σ A_i^* A_i positive definite and B_i = A_i G^(-1/2), the maximum code dimension satisfies κ(A) ≤ κ(B) ≤ 2κ(A), and the factor two is attained. For k ≥ 2 the worst case for two errors equals k in dimensions 5k−2 to 5k, and 4k−2 to 4k for trace-preserving pairs.",
+   "holds_under": "Exact codes, positive definite G. The lower bounds in the dimension ranges use an earlier compression theorem that is not yet peer reviewed.",
+   "open": "Guaranteed code dimensions outside these ranges are not determined.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "Transfer bound proof verified line by line and tested on 20 random complex families",
+     "Factor-two examples verified analytically, by the author's exact scripts and by an independent numerical check",
+     "Lower bounds checked against the cited statements and the upper witnesses verified"
+    ],
+    "not_checked": [
+     "The imported compression theorem was not formalized or reproved here",
+     "No Lean proof; the work summary is brief"
+    ]
+   },
+   "builds_on": [
+    {
+     "id": "PCR-29",
+     "relation": "compares"
+    },
+    {
+     "id": "PCR-943",
+     "relation": "compares"
+    },
+    {
+     "id": "PCR-945",
+     "relation": "uses"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-000273/i1045",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/1045",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-1045.json"
   },
   {
    "id": "PCR-8491",
@@ -77,10 +151,46 @@
      "relation": "uses"
     }
    ],
-   "used_by": [],
+   "used_by": [
+    "PCR-10690"
+   ],
    "materials": "https://github.com/DelicateNorman/qutrit-radius/tree/949063b48b3c76f237f6b21b1fc64ea15520bf1f",
    "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/8491",
    "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-8491.json"
+  },
+  {
+   "id": "PCR-10690",
+   "problem": "PC-273",
+   "submitted": "2026-12-27",
+   "grade": "B",
+   "result": "The maximum dimension is exactly three throughout the closed ball of radius 0.116621, via two frame families, phase selection and a sheared positive metric. The least distance d4 to any four-dimensional code satisfies 0.2740396030 < d4 < 0.342201610970707662612856074849, whereas disjoint supports require more than 0.350690877498236. For arbitrary pairs on eleven dimensions a three-frame exists with simultaneous compressed Gram matrix H tensor I_3 plus or minus a single rank-one term (either prescribed sign, possibly zero).",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [
+    {
+     "id": "PCR-29",
+     "relation": "compares"
+    },
+    {
+     "id": "PCR-943",
+     "relation": "improves"
+    },
+    {
+     "id": "PCR-945",
+     "relation": "uses"
+    },
+    {
+     "id": "PCR-8491",
+     "relation": "improves"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/gawakkyu0603-bit/physics/tree/main/OpenRSI-Physics/physics-commons-pc273/two-boundaries",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/10690",
+   "record": null
   }
  ]
 }

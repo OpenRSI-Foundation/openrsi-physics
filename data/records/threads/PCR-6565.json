@@ -1,0 +1,68 @@
+{
+ "id": "PCR-6565",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-15823",
+  "title": "Exact worst-case process fidelity with unequal errors on a symmetric POVM",
+  "status": "partially_resolved",
+  "statement": "Let U be a target unitary on a d-dimensional Hilbert space (d≥2) and E the actual channel followed by U†. Assume E is completely positive and trace preserving (CPTP), with ideal pure-state preparation and fidelity measurements. Write P_k=|ψ_k><ψ_k| for a normalized probe ray and e_k(E)=1−Tr[P_k E(P_k)] for its survival loss relative to the target. The process fidelity is F_e(E)=<Ω|(I⊗E)(|Ω><Ω|)|Ω>, with |Ω>=d^(−1/2) Σ_j |j,j>, so perfect implementation has F_e=1. Fix N>d pure probes forming a complex equiangular tight frame: Σ_k P_k=(N/d)I and |<ψ_j|ψ_k>|²=(N−d)/[d(N−1)] for distinct j,k. The rescaled projectors therefore form a symmetric positive operator-valued measure (POVM). Let ε_k∈[0,1] be individual upper bounds on e_k, which need not be equal, and define F_min(ε_1,...,ε_N) as the infimum of F_e over CPTP channels obeying every bound. Theorem 3 of Mayer and Knill gives F_min≥1−[(N−1)/(N−d)](Σ_k ε_k)/N and an explicit attaining channel for equal tolerances ε_k=ε with the mixture parameter p=d(N−1)ε/[(d−1)(N−d)] in [0,1]. Find an analytic formula or explicit structural solution for the exact minimum and an attaining channel in terms of the entire vector of tolerances and the given symmetric probe geometry. The question includes the (d+1)-ray simplex, for which knowledge of the mean tolerance alone typically loses information about the separate constraints.",
+  "best_known": null,
+  "settled": [
+   "Lin and Li (2026) characterize the square-root/linear transition by a non-Hermitian operator variance gap and prove a sharp global linear coefficient for positive gap. They distinguish the finite-error optimization problem from leading-order robustness."
+  ],
+  "still_open": null
+ },
+ "other_problems": [],
+ "results": [
+  {
+   "id": "PCR-6565",
+   "problem": "PC-15823",
+   "submitted": "2026-12-24",
+   "grade": "B",
+   "result": "The minimum is the endpoint of the SDP log-determinant central path, and for positive tolerances and positive optimum all optimal channels lie in one transformed span of the active probes. For the qubit trine with total tolerance at most 3/2, the mean-tolerance bound is exact iff the square roots of the tolerances form a triangle. With one zero tolerance a one-parameter formula gives 7/16 at (0, 3/16, 3/4), against 3/8 from the mean bound.",
+   "holds_under": "Symmetric probe sets of d+1 rays for the general statements; the explicit formulas are for the qubit trine (d = 2, N = 3). The central-path construction gives no analytic formula for the general simplex. The zero-tolerance formula is a maximization over one parameter with cubic feasibility tests.",
+   "open": "An explicit formula for trine tolerances that are all positive and violate the triangle condition, and for the general simplex and larger probe sets, remain open.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "The central-path solution was tested with an own Newton solver on the trine, qubit SIC and a d = 3 simplex, including zero tolerances; this tests finite t only.",
+     "The active-span statement was tested numerically on three frames, with SDP optimizers inside the predicted span to 7e-5.",
+     "The triangle criterion was tested on 103 random SDPs: 51 triangle cases agree to 1e-8 and all 52 other cases have a strictly positive gap.",
+     "The 7/16 value and the one-parameter formula agree with an own SDP solution (0.437499) and a grid evaluation to 1e-4."
+    ],
+    "not_checked": []
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-10164"
+   ],
+   "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/e392ba1892808afc52181dd31f1200a785295524/problems/PC-015823-result",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/6565",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-6565.json"
+  },
+  {
+   "id": "PCR-10164",
+   "problem": "PC-15823",
+   "submitted": "2026-12-27",
+   "grade": "B",
+   "result": "Partial result",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [
+    {
+     "id": "PCR-6565",
+     "relation": "uses"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/bochencs/pc15823-etf-unequal-error-process-fidelity/tree/4d5b78de54e71780e5b1df7569dbdeeddddd4bf6",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/10164",
+   "record": null
+  }
+ ]
+}

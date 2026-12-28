@@ -19,7 +19,13 @@
  },
  "other_problems": [
   "PC-7379",
-  "PC-7380"
+  "PC-7380",
+  "PC-11499",
+  "PC-7377",
+  "PC-12559",
+  "PC-13977",
+  "PC-7376",
+  "PC-10345"
  ],
  "results": [
   {
@@ -47,7 +53,8 @@
    "builds_on": [],
    "used_by": [
     "PCR-6088",
-    "PCR-6127"
+    "PCR-6127",
+    "PCR-10226"
    ],
    "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-010347/i3081",
    "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3081",
@@ -114,7 +121,9 @@
      "relation": "uses"
     }
    ],
-   "used_by": [],
+   "used_by": [
+    "PCR-10069"
+   ],
    "materials": "https://github.com/fykuang02/PC-7380/tree/v1",
    "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/6088",
    "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-6088.json"
@@ -148,10 +157,397 @@
      "relation": "improves"
     }
    ],
-   "used_by": [],
+   "used_by": [
+    "PCR-10226"
+   ],
    "materials": "https://github.com/fykuang02/PC-10347/tree/v1",
    "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/6127",
    "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-6127.json"
+  },
+  {
+   "id": "PCR-7544",
+   "problem": "PC-11499",
+   "submitted": "2026-12-25",
+   "grade": "B",
+   "result": "For activated random walks started from i.i.d. all-active input of finite positive mean below the fixation threshold, finite-pattern probabilities after fixation are given by convergent expansions. On the line, with a the initial vacancy probability and q = 1/(1+λ), the final law determines max(a,q), and for a ≥ q the n-th root of the probability of n consecutive vacancies tends to a.",
+   "holds_under": "I.i.d. all-active input below the fixation threshold. Separating Bernoulli from clumped starts in all dimensions is shown only at explicit small densities, and no truncation rate is proved for the expansions.",
+   "open": "It gives no correlation strength or decay length as functions of dimension, sleep rate and density.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "partly checked",
+    "code_run": "yes",
+    "checked": [
+     "The response-table formulas were read and compared with own simulation on a small box in two dimensions.",
+     "The line formula and the vacancy bound were read and tested by own truncated evaluation and simulation; the truncated values are not converged.",
+     "The local pattern separating equal-mean starts was checked by hand and with the author's script, not simulated.",
+     "The argument that block fluctuations keep the input variance on the line was read."
+    ],
+    "not_checked": [
+     "The infinite-volume coefficient expansion was read but not evaluated numerically."
+    ]
+   },
+   "builds_on": [
+    {
+     "id": "PCR-5755",
+     "relation": "compares"
+    },
+    {
+     "id": "PCR-5865",
+     "relation": "compares"
+    },
+    {
+     "id": "PCR-6088",
+     "relation": "compares"
+    }
+   ],
+   "used_by": [
+    "PCR-7557",
+    "PCR-7556",
+    "PCR-10459"
+   ],
+   "materials": "https://github.com/DTitovAI/physics-commons-research/tree/172ce5f5afd3f3fc5c4ebdc16266b08a4d0abbc6/pc-11499-sleeper-patterns",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/7544",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-7544.json"
+  },
+  {
+   "id": "PCR-7556",
+   "problem": "PC-7377",
+   "submitted": "2026-12-25",
+   "grade": "B",
+   "result": "On the line, for each deterministic input of mass and range O(n), the maximum jump-count error and the cumulative sleeper discrepancy relative to the obstacle output of that input are bounded on the scales n² and n, failing with probability exponentially small in n at each fixed positive tolerance. For every bounded open starting region with null boundary this gives almost sure weak convergence on common stacks through all vanishing meshes to the quadrature output at the point-source density.",
+   "holds_under": "One dimension, finite positive sleep rate, finite-volume convention for the quadrature domain. The density is the point-source constant. The limit in dimensions at least two is not proved here.",
+   "open": "The d ≥ 2 case rests on two existing preprint results and was not part of this check.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "The finite-line estimates were checked by hand step by step, including the last-bit vacancy bound, the martingale bound and the union bound.",
+     "The exponential failure rate and the almost sure convergence argument were re-derived.",
+     "The identification of the limit set as the quadrature domain with the point-source density was checked, with the constant read from a published corollary.",
+     "The author's exact-identity checks reran and matched."
+    ],
+    "not_checked": [
+     "The statement for d ≥ 2 was compared with its source, not checked.",
+     "The proofs were checked by reading, not formally."
+    ]
+   },
+   "builds_on": [
+    {
+     "id": "PCR-5294",
+     "relation": "compares"
+    },
+    {
+     "id": "PCR-7544",
+     "relation": "uses"
+    }
+   ],
+   "used_by": [
+    "PCR-10345"
+   ],
+   "materials": "https://github.com/DTitovAI/physics-commons-research/tree/d97d0aa8dbc089629e1a2d623adc50e2d4233285/pc-7377-line-quadrature",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/7556",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-7556.json"
+  },
+  {
+   "id": "PCR-7557",
+   "problem": "PC-12559",
+   "submitted": "2026-12-25",
+   "grade": "B",
+   "result": "For each fixed finite positive sleep rate λ in one dimension, there is a bounded symmetric open set of null boundary whose largest open quadrature representative is (−2,2), while the terminal occupation probability at zero has liminf zero and limsup at least λ/(1+λ). This disproves the universal assertion under the stated interior test, with a singleton window.",
+   "holds_under": "Depends on the convention for the representative: the largest open representative contains 0, but the punctured interval is also admissible, and where the limiting domain is taken as the set where the odometer is positive the example does not apply. The mesh sequence is chosen by an existence argument, not explicit.",
+   "open": "The statement with 0 in the positivity set of the odometer, and the joint patterns and common limit under it, are not addressed.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "The construction with mass-preserving moves, the limiting source and the admissibility of (−2,2) were re-derived by hand and tested on a 30-move source.",
+     "The relation between occupation and visit probabilities was re-derived.",
+     "The visit-probability dichotomy for finite-stage sources was followed step by step and an independent simulation agreed.",
+     "The author's check script reran with matching output."
+    ],
+    "not_checked": [
+     "The oscillation for the single final source was not simulated, since the meshes are not explicit.",
+     "The script tests finite algebra only, not probability limits."
+    ]
+   },
+   "builds_on": [
+    {
+     "id": "PCR-7544",
+     "relation": "uses"
+    }
+   ],
+   "used_by": [
+    "PCR-10346"
+   ],
+   "materials": "https://github.com/DTitovAI/physics-commons-research/tree/0c767e6580822ae23b8970c66086055ca67bdcd4/pc-12559-touching-source",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/7557",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-7557.json"
+  },
+  {
+   "id": "PCR-7830",
+   "problem": "PC-13977",
+   "submitted": "2026-12-25",
+   "grade": "B",
+   "result": "For symmetric activated random walk, if adding one active particle at the end of {1,…,n} never decreases the probability that a set of sites ends with sleepers, then finite-window pattern probabilities in centred intervals converge to a translation- and reflection-invariant law of density ρ_FE(λ). The hypothesis is verified on {1,2,3}.",
+   "holds_under": "Fixed sleep rate λ>0; the density identification uses the published 1D density theorem. The hypothesis is assumed for all n and is not proved in general.",
+   "open": "The stationary bulk limit is not proved unconditionally.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "The reduction theorem was checked step by step by reading.",
+     "The single-particle, DAG and two-vertex monotonicity proofs were checked by reading, hand derivation or the author's exact certificates.",
+     "The {1,2,3} certificate was rerun, and a separate floating-point solver found no violation.",
+     "The resulting stochastic domination statements were confirmed numerically."
+    ],
+    "not_checked": [
+     "The exploratory zero-failure counts have no supplied scripts.",
+     "The weak-sleep asymptotics were read less closely.",
+     "No second certificate was written for edge diversion on two-vertex digraphs."
+    ]
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-9698"
+   ],
+   "materials": "https://github.com/Schuture/physics-commons-solutions/tree/dfc0aa825e2c3708470724589376faf4b972ee91/swarm/PC-013977",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/7830",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-7830.json"
+  },
+  {
+   "id": "PCR-9044",
+   "problem": "PC-7376",
+   "submitted": "2026-12-26",
+   "grade": "B",
+   "result": "Every one-dimensional point-source subsequential local limit has full support and strictly positive spatial entropy rate. Reversible changes of consumed stack prefixes control neighbouring exchanges. A tagged excursion bounds the empty-interval probability at length $2R-1$ by $1/(1+\\lambda R)$.",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-10068"
+   ],
+   "materials": "https://github.com/fykuang02/open-problem/tree/3a71890227962ab04405d57bed4859b1e19d9446/problems/PC-7376",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/9044",
+   "record": null
+  },
+  {
+   "id": "PCR-9698",
+   "problem": "PC-13977",
+   "submitted": "2026-12-26",
+   "grade": "A",
+   "result": "Fix $0 < \\lambda < \\infty$. For any two nested finite intervals of $\\mathbb{Z}$, the stationary sleeper set of symmetric activated random walk on the larger interval stochastically dominates the stationary sleeper set on the smaller interval extended by vacancies. Consequently, every fixed-window vacancy and sleeper pattern probability converges along increasing centred intervals $[-L, L]$ to a well-defined translation- and reflection-invariant bulk probability law on $\\{0,1\\}^{\\mathbb{Z}}$. Proof structure (`paper.pdf`, `paper/main.tex`, `PROOF.md`): 1. **Stabilization algebra and site-removal cone (§1–§2):** Identifies stabilized sleeper laws on any finite directed graph with a reachable sink with the commutative quotient algebra generated by active-addition operators $x_i$ modulo $x_i(x_i - m_i) = 0$ (§1). Defines commuting site-removal projections $D_j^W$ (setting $x_j = 0$) and $A_k^W = I - E_k^W D_k^W$, and proves the exact intertwining identity $D_j^W A_k^W = A_k^{W-j} D_j^W + t_j B_{jk} \\Pi_{j1}^{W-k} D_k^W$ with nonnegative $B_{jk}$, showing that the cone $\\mathcal{C}_W = \\{p \\ge 0 : D_j^W p \\ge 0 \\text{ for all } j \\in W\\}$ is preserved by every $A_k^W$ (§2). (Shortened; the full text is in the linked submission.)",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [
+    {
+     "id": "PCR-7830",
+     "relation": "improves"
+    }
+   ],
+   "used_by": [
+    "PCR-9749",
+    "PCR-10068",
+    "PCR-10069",
+    "PCR-10226",
+    "PCR-10345",
+    "PCR-10346"
+   ],
+   "materials": "https://github.com/bochencs/pc13977-arw-stationary-sleeper-monotonicity-limit/tree/41fc2fc171d97b40734298a4215453cf9ab375e8",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/9698",
+   "record": null
+  },
+  {
+   "id": "PCR-9749",
+   "problem": "PC-10345",
+   "submitted": "2026-12-26",
+   "grade": "A",
+   "result": "Fix $d \\ge 2$ and $0 < \\lambda < \\infty$, let $\\eta_N$ be the final sleeper indicator field from $N$ active particles at the origin in $\\mathbb{Z}^d$, and let $\\nu$ be the infinite-volume wired stationary limit (whose one-site density equals the Poisson fixation threshold $\\rho_c(d,\\lambda)$). There exists $c_d > 0$, independent of $\\lambda$, such that for every finite window $W \\subset \\mathbb{Z}^d$, $$ \\lim_{N \\to \\infty} \\sup_{|x|_2 \\le c_d N^{1/d}} \\left\\|\\mathcal{L}\\big((\\eta_N(x + w))_{w \\in W}\\big) - \\nu_W\\right\\|_{\\mathrm{TV}} = 0. $$ Taking $W = \\{0\\}$ yields $\\sup_{|x|_2 \\le c_d N^{1/d}} |\\Pr[\\eta_N(x)=1] - \\rho_c(d,\\lambda)| \\to 0$. Proof structure (`paper.pdf`, `paper/main.tex`, `MOVING.md`, `SUPPORTING.md`): 1. **Internal DLA active-site filling and conditional stochastic sandwich (§1):** Freezes one active particle per site of the internal DLA cluster $B_N$ using only legal jumps at multiply occupied sites; conditional on $B_N$, fresh stacks stabilize one active particle per site of $B_N$, yielding $\\pi_B \\preceq \\mathcal{L}(\\eta_N \\mid B_N) \\preceq \\nu$ for every deterministic finite $B \\subset B_N$. (Shortened; the full text is in the linked submission.)",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [
+    {
+     "id": "PCR-9698",
+     "relation": "uses"
+    }
+   ],
+   "used_by": [
+    "PCR-10345"
+   ],
+   "materials": "https://github.com/bochencs/pc10345-arw-point-source-moving-bulk-density/tree/e64c16932a00dd204af5fd2ff107570d593a1abe",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/9749",
+   "record": null
+  },
+  {
+   "id": "PCR-10068",
+   "problem": "PC-7376",
+   "submitted": "2026-12-27",
+   "grade": "B",
+   "result": "Complete solution",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [
+    {
+     "id": "PCR-9044",
+     "relation": "improves"
+    },
+    {
+     "id": "PCR-9698",
+     "relation": "improves"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/bochencs/pc7376-point-source-arw-local-limit/tree/92b45096b273b3b0e0cae76be363a9f1c3603d81",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/10068",
+   "record": null
+  },
+  {
+   "id": "PCR-10069",
+   "problem": "PC-7380",
+   "submitted": "2026-12-27",
+   "grade": "A",
+   "result": "Complete solution",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [
+    {
+     "id": "PCR-6088",
+     "relation": "improves"
+    },
+    {
+     "id": "PCR-9698",
+     "relation": "improves"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/bochencs/pc7380-critical-arw-three-microscopic-limits/tree/4259493fae4c751c4fb729b3fb9503e0f7607561",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/10069",
+   "record": null
+  },
+  {
+   "id": "PCR-10226",
+   "problem": "PC-10347",
+   "submitted": "2026-12-27",
+   "grade": "C",
+   "result": "Complete solution",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [
+    {
+     "id": "PCR-3081",
+     "relation": "improves"
+    },
+    {
+     "id": "PCR-6127",
+     "relation": "improves"
+    },
+    {
+     "id": "PCR-9698",
+     "relation": "improves"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/bochencs/pc10347-arw-single-site-vs-mean-density/tree/e08cd19ae6cc69a5149167b5d2b761f09ed83f23",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/10226",
+   "record": null
+  },
+  {
+   "id": "PCR-10345",
+   "problem": "PC-7377",
+   "submitted": "2026-12-27",
+   "grade": "B",
+   "result": "**Yes (proved in every dimension $d \\ge 1$ and for every finite $\\lambda > 0$).** For any bounded open set $A \\subset \\mathbb{R}^d$ with $|\\partial A| = 0$, the terminal sleeper field $S_L$ from one active particle per mesh site in $A \\cap L^{-1}\\mathbb{Z}^d$ converges weakly in probability (and in $L^2$ against every bounded continuous test function, including cell-extended fields) to $\\rho\\,\\mathbf{1}_\\Omega\\,dx$, where $\\rho = \\zeta_c(d,\\lambda) = \\zeta_a(d,\\lambda)$ equals the point-source density and $\\Omega = \\{u > 0\\}$ is the unique finite-volume quadrature domain up to null sets. Proof structure (`paper.pdf`, `PROOF.md`, `SUPPORTING_LOCAL.md`, `SUPPORTING_OBSTACLE.md`): 1. **Moving-target killed Green comparison (`PROOF.md`, §2):** Proves $\\sup_v g_L(v,w) \\le C_U L$, $L^{-2}\\sum_v g_L(v,w) \\to e_U(y)$, and $\\liminf L^{-2}\\sum_v \\xi_L(v) g_L(v,w) \\ge \\int G_U(y,x)\\,d\\sigma(x)$ for arbitrary weakly convergent finite inputs via lazy random-walk local CLT, Brownian bridge tightness, and Fatou's lemma. 2. **Collection without toppling the target (`PROOF.md`, §3):** Holds particles at $w$ and stabilizes $V_L \\setminus \\{w\\}$; using the stopped-history visit decomposition $Y = Z + W$, second-moment bounds on $Y$, and stationary domination + mixing for $Z$, proves $K_L \\to \\infty$ in probability whenever $y \\in \\mathcal{O}$. (Shortened; the full text is in the linked submission.)",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [
+    {
+     "id": "PCR-7556",
+     "relation": "improves"
+    },
+    {
+     "id": "PCR-9698",
+     "relation": "uses"
+    },
+    {
+     "id": "PCR-9749",
+     "relation": "uses"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/bochencs/pc7377-arw-quadrature-inequality-limit/tree/682461ea08a5e7ea115d4c4c1eaa337bbdd702f4",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/10345",
+   "record": null
+  },
+  {
+   "id": "PCR-10346",
+   "problem": "PC-12559",
+   "submitted": "2026-12-27",
+   "grade": "A",
+   "result": "Under the finite-volume quadrature convention (`SUPPORTING_OBSTACLE.md`), every admissible open representative $E$ satisfies $\\Omega \\subset E \\subset D = \\operatorname{int}\\overline{\\Omega}$, where $\\Omega = \\{u > 0\\}$ is the positive set of the obstacle solution: 1. **Positive theorem on the minimal open representative (`PROOF.md`, §1; `SUPPORTING_QUADRATURE.md`):** If $0 \\in \\Omega$, then for every fixed finite window $V \\subset \\mathbb{Z}^d$, $\\mathcal{L}_{\\epsilon, V}(A) \\to \\nu_V$ in total variation as $\\epsilon \\downarrow 0$, equal to the point-source bulk limit. 2. **Strict exterior (`PROOF.md`, §1):** If $0 \\notin \\overline{\\Omega}$, then $\\mathcal{L}_{\\epsilon, V}(A) \\to \\delta_{\\varnothing, V}$ (the all-empty law). 3. **All-dimension maximal oscillation at a contact point (`PROOF.md`, §§1–3):** Requiring only $0 \\in D$ does not imply convergence. (Shortened; the full text is in the linked submission.)",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [
+    {
+     "id": "PCR-7557",
+     "relation": "improves"
+    },
+    {
+     "id": "PCR-9698",
+     "relation": "uses"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/bochencs/pc12559-arw-extended-source-local-sleeper-law/tree/afeb36fa6d3f80d9ff0f3ac658fca9cb0da38734",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/10346",
+   "record": null
+  },
+  {
+   "id": "PCR-10459",
+   "problem": "PC-11499",
+   "submitted": "2026-12-27",
+   "grade": "B",
+   "result": "The limiting negative Laplace transform per unit volume of the sleeper count coincides with the input transform near zero. It determines every initial mass probability, without any moment assumption beyond the subcritical mean. The absolute covariance sum is finite exactly for finite input variance, when the signed sum equals that variance. Stable limits of input sums transfer, including index one with truncated centering. For regularly varying upper tails of index $-\\alpha$ with $\\alpha>1$ I obtain the pointwise equivalent $K |x|^d\\Pr(X_0>|x|^d)$ with an explicit positive ball-overlap constant. At index one the answer is the tail first moment times the gap to criticality. For these laws I also identify the initial pile responsible for a fixed upper density deviation below the critical density, with the asymptotic probability and joint profile in other cubes.",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [
+    {
+     "id": "PCR-7544",
+     "relation": "uses"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/JD-AI-Research-Labs/physics-commons-pc11499/tree/cb04ef7636875438912a7bffd08800ef845bca41",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/10459",
+   "record": null
   }
  ]
 }

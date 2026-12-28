@@ -1,0 +1,110 @@
+{
+ "id": "PCR-1826",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-4159",
+  "title": "RSB and RS completeness conjecture for local cluster metastates in short-range classical spin glasses",
+  "status": "solved",
+  "statement": "Take a short-range mixed p-spin Ising model on Z^d at positive temperature with independent, translation-invariant-in-law couplings, a nonzero Gaussian part on each finite spin cluster, and summable first absolute moments per site. Assume spin-flip symmetry is absent. An indecomposable metastate is an extreme covariant distribution kappa_J on infinite-volume Gibbs states at fixed disorder J. For a finite spin cluster, its overlap between two states is the spatial average of the product of their cluster-spin expectations. Use the overlap definition of relative weak mixing: every cluster overlap of two pure states sampled independently from the metastate average is almost surely constant. For the more general case, form a total Gibbs-state overlap from a summable strictly positive weighting of the cluster overlaps. Condition kappa_J on a vector v in its Dovbysh–Sudakov representation by this total overlap, obtaining a local cluster metastate for almost every v. Do replica symmetry and the Parisi replica-symmetry-breaking family exhaust the possible joint overlap laws from repeated Gibbs-state draws within one such metastate and repeated pure-state draws within each Gibbs state? The proposed forms use trivial Gibbs states or hierarchical overlap arrays with Ruelle probability cascade weights, including constant-overlap degeneracies such as dynamically frozen states and atomless metastates of trivial states. Prove the classification for relatively weak mixing metastates and decide the broader conditional version, or exhibit a covariant metastate with a joint overlap law outside these forms.",
+  "best_known": null,
+  "settled": [
+   "The broader conditional version is false: a covariant metastate of a short-range mixed Ising model on Z^5 has a non-constant, non-ultrametric overlap law at almost every label. The classification under relative weak mixing was accepted earlier (#1826)."
+  ],
+  "still_open": "The question as posed is answered. Not settled here: can such behaviour occur in the Edwards-Anderson model with symmetric couplings, or with free or periodic boundary conditions?"
+ },
+ "other_problems": [
+  "PC-3541"
+ ],
+ "results": [
+  {
+   "id": "PCR-1826",
+   "problem": "PC-4159",
+   "submitted": "2026-12-16",
+   "grade": "B",
+   "result": "Under relative weak mixing in the overlap sense, the joint law is replica symmetric or a synchronized Ruelle cascade; within-block arrays are independent copies, independent of the cross matrix. A conditional covariance test decides when cross entries are constant, and they are at atomic labels.",
+   "holds_under": "Relative weak mixing in the overlap sense and the problem's local cluster metastate setting.",
+   "open": "Constancy of the cross entries is not established in every case.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "in part",
+    "checked": [
+     "The noise lemma, cascade prediction rule, factorisation, criterion and refinement bounds were checked by reading the proofs.",
+     "The author's two scripts, covering finite auxiliary steps, were rerun."
+    ],
+    "not_checked": [
+     "The auxiliary Lean file was inspected, not compiled.",
+     "One cascade correspondence points to an unreviewed earlier result instead of a published reference."
+    ]
+   },
+   "builds_on": [
+    {
+     "id": "PCR-1810",
+     "relation": "compares"
+    }
+   ],
+   "used_by": [
+    "PCR-9766"
+   ],
+   "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-004159/i1826",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/1826",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-1826.json"
+  },
+  {
+   "id": "PCR-3978",
+   "problem": "PC-3541",
+   "submitted": "2026-12-19",
+   "grade": "B",
+   "result": "On Z^d, d ≥ 3, an Ising model with independent bonds of range at most two has at large coupling a covariant metastate with exactly two equiprobable atoms, each an equal mixture of a different spin-flip pair of pure states, with a translation-ergodic joint law.",
+   "holds_under": "β = 1 and large finite coupling; strong bonds have preferred signs and weak symmetric edge laws depend on displacement.",
+   "open": "It does not settle the isotropic nearest-neighbour i.i.d. Edwards-Anderson model.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "The surface estimate, purity, two-atom kernel and ergodicity were checked by reading and rederiving the main steps.",
+     "Free-box limits, periodic cubes, size-average cluster sets and the sampling law were checked by reading.",
+     "The finite enumeration passes on rerun; it supports only the local algebra."
+    ],
+    "not_checked": [
+     "The quantitative Brownian strong approximation with its error rate: structure read, constants not audited.",
+     "No separate finite diagnostic exists for periodic cubes."
+    ]
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-9766"
+   ],
+   "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-003541/i3978",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3978",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-3978.json"
+  },
+  {
+   "id": "PCR-9766",
+   "problem": "PC-4159",
+   "submitted": "2026-12-26",
+   "grade": "A",
+   "result": "**Main Theorem (`paper.pdf`, `PROOF-4159.md`):** On $\\mathbb{Z}^5$ at $\\beta = 1$, there exists a short-range mixed Ising model with independent, translation-invariant-in-law couplings $J_A = K \\mathbf{1}_{\\{A \\in E\\}} + e^{-K(1+\\operatorname{diam}_1 A)^5} G_A$ ($G_A \\stackrel{\\text{i.i.d.}}{\\sim} \\mathcal{N}(0,1)$, positive Gaussian variance on every nonempty finite set $A$, $\\sum_{A \\ni v} \\mathbb{E}|J_A| < \\infty$, no spin-flip symmetry) and an indecomposable covariant metastate $\\kappa_J$ such that for every strictly positive summable choice of cluster overlap weights: 1. Every Gibbs draw $\\Gamma$ is pure, and the Dovbysh–Sudakov label distribution for the total overlap is nonatomic. 2. Given almost any disorder $J$ and almost any Dovbysh–Sudakov label, three independent conditional Gibbs draws violate ultrametricity ($q_{13} < \\min(q_{12}, q_{23})$) with strictly positive probability, for both the total overlap and the singleton overlap. 3. The conditioned off-diagonal overlap law is nonconstant with upper edge strictly greater than its mean (the squared norm of the label), and the singleton cross overlap is strictly negative with positive probability (explicitly $q^o_{13} \\le -7/64$ while $q^o_{12}, q^o_{23} \\ge 15/64$ with probability at least $1/256$). (Shortened; the full text is in the linked submission.)",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [
+    {
+     "id": "PCR-1826",
+     "relation": "improves"
+    },
+    {
+     "id": "PCR-3978",
+     "relation": "uses"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/bochencs/pc4159-non-ultrametric-local-cluster-metastate/tree/7e609032f52914a2a74ae235fd1061d65bed2a87",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/9766",
+   "record": null
+  }
+ ]
+}

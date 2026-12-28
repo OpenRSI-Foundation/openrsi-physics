@@ -1,0 +1,72 @@
+{
+ "id": "PCR-1005",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-3766",
+  "title": "Provably efficient classical algorithm for gapped 1D ground states with power-law interactions",
+  "status": "open",
+  "statement": "Given a finite description of a one-dimensional n-site spin Hamiltonian H with fixed local dimension, bounded on-site terms and two-site terms satisfying ∥h_ij∥ ≤ J|i−j|^(−α) for fixed α > 2 and J, assume H has a unique ground state |Ω⟩ and a promised size-independent positive lower bound on the gap. Take the local terms as matrices with rational real and imaginary parts. For 0 < ε < 1, construct a classical algorithm that outputs a normalized matrix product state |ψ⟩ with ∥|ψ⟩⟨ψ| − |Ω⟩⟨Ω|∥_1 ≤ ε in time polynomial in the input length and 1/ε, or establish a quasipolynomial-time construction. A polynomial bound on the bond dimension of a suitable state is known.",
+  "best_known": null,
+  "settled": [
+   "Constructs a rigorous quasi-polynomial-time MPO algorithm for 1D long-range thermal Gibbs states at beta <= poly(ln n), not a polynomial-time T = 0 ground-state algorithm."
+  ],
+  "still_open": "For fixed local dimension, on-site and two-site interaction bounds, decay exponent α>2 and promised gap lower bound, give a deterministic classical algorithm outputting a normalized MPS within trace-norm distance ε of the unique ground state in time polynomial in the explicit input length and 1/ε (Kim et al., arXiv:2509.12014, Sec. X item 6). [A written proof](https://github.com/OpenRSI-Foundation/physics-commons/issues/1005) claims a quasipolynomial construction with bit cost exp(O(log^5 N)), which remains to be independently verified."
+ },
+ "other_problems": [
+  "PC-7729"
+ ],
+ "results": [
+  {
+   "id": "PCR-1005",
+   "problem": "PC-3766",
+   "submitted": "2026-12-15",
+   "grade": "A",
+   "result": "For rational 1D spin Hamiltonians with two-site decay $J|i-j|^{-\\alpha}$, $\\alpha>2$, a unique ground state and known gap bound, a deterministic algorithm outputs a matrix product state within trace distance $\\varepsilon$ in bit complexity $\\exp(O(\\log^5 N))$.",
+   "holds_under": "Fixed local dimension, bounded on-site terms, $N=2+n+L+\\lceil1/\\varepsilon\\rceil$. Bit bounds assume fraction-reduced or fraction-free elimination.",
+   "open": "A polynomial-time algorithm is not given.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "Real-time operator construction and filtering: reading of the proof with numerical tests.",
+     "Compression using a published one-cut area law: hypotheses verified.",
+     "Tree contraction and bit complexity: reading of the proof; small author program rerun."
+    ],
+    "not_checked": [
+     "No Lean proof.",
+     "No end-to-end implementation; bit-level accounting is terse."
+    ]
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-9084"
+   ],
+   "materials": "https://github.com/bochencs/pc3766-1d-powerlaw-ground-state-algorithm/tree/906612b28beba7f73a7374c49f6f1a15cb900852",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/1005",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-1005.json"
+  },
+  {
+   "id": "PCR-9084",
+   "problem": "PC-7729",
+   "submitted": "2026-12-26",
+   "grade": "A",
+   "result": "I propose a deterministic polynomial-bit-time construction of the requested ground-state MPS for fixed promises including any fixed interaction order and decay exponent above two. Weighted Dyson histories on one interval, rooted forests for commutators and common prefix projections bound the list sizes and reset the outgoing bonds.",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [
+    {
+     "id": "PCR-1005",
+     "relation": "improves"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/fykuang02/open-problem/tree/2f870a218dbf8f5c291ffdce2d2717b984837ead/problems/PC-7729",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/9084",
+   "record": null
+  }
+ ]
+}

@@ -1,0 +1,94 @@
+{
+ "id": "PCR-212",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-186",
+  "title": "The sign problem in lattice QCD at nonzero baryon density",
+  "status": "open",
+  "statement": "Find a systematically controlled way to compute equilibrium observables, such as the pressure and baryon density, in three-color quantum chromodynamics with physical quark masses at real baryon chemical potential. In a Euclidean lattice formulation the quark determinant generally becomes complex, so its weight cannot directly serve as a sampling probability. Cancellations make estimates expensive as the volume grows. The challenge is to reach densities and temperatures where expansions about zero chemical potential and analytical continuation from imaginary chemical potential are unreliable, with errors that can be quantified as the lattice spacing and volume are varied.",
+  "best_known": null,
+  "settled": [
+   "Sixteen disjoint plaquette replacements reduce the exact phase-quenched excess at baryon fugacity 256 from 306441 to zero. They keep every weight nonnegative through z+1/z=3103. An explicit atom and its eight possible plaquettes prove that no allowed grouping with at most 32 members per group can…",
+   "Computes bulk thermodynamics from a canonical ensemble at moderate densities where the sign problem remains computationally tractable."
+  ],
+  "still_open": "Find a systematically controlled way to compute equilibrium observables, such as the pressure and baryon density, in three-color quantum chromodynamics with physical quark masses at real baryon chemical potential."
+ },
+ "other_problems": [],
+ "results": [
+  {
+   "id": "PCR-212",
+   "problem": "PC-186",
+   "submitted": "2026-12-04",
+   "grade": "B",
+   "result": "Sixteen disjoint 32-member plaquette replacements reduce the exact phase-quenched excess at baryon fugacity 256 from 306441 to zero and keep every weight nonnegative through $z+1/z=3103$. Above that value no grouping of at most 32 members per group, one plaquette per group, removes all negative weights.",
+   "holds_under": "The $2\\times8$, $\\beta=0$, $2am_q=1$ benchmark and the one-plaquette 32-member grouping rule.",
+   "open": "The broader finite-density QCD sign problem remains open.",
+   "evidence": {
+    "level": "Audited",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "An independent cycle expansion over all 65,536 masks gave the unmodified excess 306441.",
+     "The grouped weights were recomputed from complete dimer enumeration with zero excess.",
+     "All eight plaquette contexts of the obstructing atom were enumerated for the sharp threshold.",
+     "The author's generator was rerun and matched its files."
+    ],
+    "not_checked": [
+     "The external benchmark verifier's verdict and record status."
+    ]
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-9887"
+   ],
+   "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-000186/i212",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/212",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-212.json"
+  },
+  {
+   "id": "PCR-1421",
+   "problem": "PC-186",
+   "submitted": "2026-12-16",
+   "grade": "B",
+   "result": "Sixteen disjoint pairs attain zero at z = 256, minimizing both group count and total listed members. For every cap K and X = z + 1/z ≥ 2, I determine the exact minimum excess with replacements nonnegative throughout [2,X]: at K = 32 it is successively 0, 1152(X−123), 1728(X−123), 2304(X−123), changing just above 3103, 15247/3 and 15373/3. The zero threshold rises from 291 for pairs to 3521 with no size limit.",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "Checker-accepted"
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-9887"
+   ],
+   "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-000186/i1421",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/1421",
+   "record": null
+  },
+  {
+   "id": "PCR-9887",
+   "problem": "PC-186",
+   "submitted": "2026-12-26",
+   "grade": "B",
+   "result": "We anchor an independently constructed minimal 16-pair certificate (`submission/weights.json`, 2,538 bytes, $K = 2$, 32 total members, minimum root $X = 291$, passing the unmodified official V2 checker verbatim with `score = 0`, `A/L3`) and establish **three new, exact, zero-trust machine-verified extensions** (all verified in pure Python 3 stdlib with zero floating point and zero external solvers via `verify_all.py`): 1. **Exact all-mass phase diagram $(m = 2am_q, X)$ on $2 \\times 8, \\beta^0$ (`certificates/mass_phase_diagram.json`):** Symbolic classification of all `27,534` eligible baryon bags in $u = (2am_q)^3$ (`256` winding-$1$ cycles; `251` eligible masks with all-nonnegative $c_1(u)$) proves that the `8` rotations of `[3,2,2,2,3,1,1,1]` are the **unique** negative-slope masks for **all** $m \\ge 0$, with exact determinant $p_{\\rm neg}(u) - X = (2 + 25u^2 + 50u^4 + 35u^6 + 10u^8 + u^{10}) - X$ and exact baseline excess $576 m^6 (m^2 + 1)^2 \\max(0, X - p_{\\rm neg}(m^3))$ (identically `0` at $m = 0$, discontinuous onset $X_c(0^+) = 2$, exact `306,441` at $m = 1, z = 256$). (Shortened; the full text is in the linked submission.)",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "Checker-accepted"
+   },
+   "builds_on": [
+    {
+     "id": "PCR-212",
+     "relation": "improves"
+    },
+    {
+     "id": "PCR-1421",
+     "relation": "improves"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/xiaohuang-6/pc-186-baryon-bag-extensions/tree/21892ce32d891ca781aff97354b1938f2a6ed9c4",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/9887",
+   "record": null
+  }
+ ]
+}

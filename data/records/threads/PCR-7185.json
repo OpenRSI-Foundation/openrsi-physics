@@ -1,0 +1,78 @@
+{
+ "id": "PCR-7185",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-4354",
+  "title": "Thermodynamic d-wave pairing and stripe order in the pure square-lattice Hubbard model",
+  "status": "partially_resolved",
+  "statement": "Consider the repulsive spin-½ Hubbard Hamiltonian on the infinite square lattice with nearest-neighbor hopping t > 0, on-site repulsion U, and zero diagonal hopping. At zero temperature and fixed hole doping δ = 1 − n, determine whether its thermodynamic ground state develops long-range d_{x²−y²} singlet pairing for U/t between 8 and 12 and δ between 0.10 and 0.20. Important benchmarks are U/t = 8 at δ = 1/8 and U/t = 10 at δ = 1/6, where charge and spin stripes compete with pairing. Assess pairing using the long-distance two-point function of singlet fields with opposite signs on horizontal and vertical bonds, and test static stripe order independently through the thermodynamic charge and spin structure factors at nonzero stripe wavevectors. Distinguish uniform pairing, pairing coexisting with a stripe, and a stripe without superconducting long-range order by controlling both spatial size and numerical convergence.",
+  "best_known": null,
+  "settled": [
+   "Block H5: for the second-order hole-pair model of weakly linked plaquettes, interval enclosures put the crossing of the anisotropy at U = 2.634704 and the end of pair binding at U = 4.583999, and fourth-order terms of the effective Hamiltonian are tabulated at nine couplings.",
+   "At t' = -0.2, U = 8 and density 7/8 the energy per site lies between -0.978434 and -0.658714, and the uniform d-wave pair amplitude is at most 0.5338 according to submitted certificates.",
+   "H14: normalization factors between the two published pairing measures, a shared open-shell degeneracy on the two clusters used, and a fit-form bias of about 0.003 in the linear zero-field extrapolation at U = 0.",
+   "Block H10: a fixed wave function with sampled energy -0.76072(13) per site on the periodic 16x16 lattice, E + 3 sigma = -0.76034.",
+   "Roth, Chen et al. (2025) used Pfaffian neural quantum states up to 16 × 16 tori for the pure (t' = 0) Hubbard model, confirming an insulating filled stripe at U/t = 8, δ = 1/8 and finding a stripe phase with pairing on 12 × 12 at U/t = 10, δ = 1/6 whose thermodynamic fate remains open.",
+   "A 2026 study of stripe-superconductivity competition in the hole-doped Hubbard model provided further numerical support for a non-superconducting striped ground state."
+  ],
+  "still_open": "Determine whether the zero-temperature thermodynamic ground state of the pure (t' = 0) square-lattice Hubbard model has long-range d-wave (x² - y²) singlet pairing for 8 ≤ U/t ≤ 12 and 0.10 ≤ δ ≤ 0.20 (including U/t = 8, δ = 1/8 and U/t = 10, δ = 1/6), separating uniform pairing, stripe coexistence, and pure stripes."
+ },
+ "other_problems": [],
+ "results": [
+  {
+   "id": "PCR-7185",
+   "problem": "PC-4354",
+   "submitted": "2026-12-25",
+   "grade": "C",
+   "result": "For U = 8, t′ = −0.2, doping 1/8 at T = 0, the connected d-wave pair correlator is tabulated in one normalization for DMRG states on cylinders of width 4 and 6 and for published torus states. On the antiperiodic 16×4 ring at total spin 0, S(8) extrapolates to (10.0 ± 3.4)×10⁻⁵.",
+   "holds_under": "Finite cylinders and tori only. The ± values are heuristic error estimates, not statistical errors. Width 6 is not converged.",
+   "open": "Whether superconducting order exists in the infinite plane stays open.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "in part",
+    "checked": [
+     "The correlator values on the width-4 and width-6 cylinders were recomputed with own code from stored data.",
+     "The torus plateau values and fits were recomputed from the supplied maps.",
+     "Quoted published values at L = 16, 24, 32 were compared with the source text.",
+     "The spin 1 ground state of the small antiperiodic 2×4 cluster was confirmed by own exact diagonalization."
+    ],
+    "not_checked": [
+     "No DMRG run was repeated, so convergence of the stored states is not shown.",
+     "Values read from drawings were not re-digitised.",
+     "The test with 38 altered copies was not rerun.",
+     "The small 3×4 cluster case was not finished."
+    ]
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-9270"
+   ],
+   "materials": "https://github.com/wjw12/hubbard-2d-certificates/tree/v9/H15-pair-table",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/7185",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-7185.json"
+  },
+  {
+   "id": "PCR-9270",
+   "problem": "PC-4354",
+   "submitted": "2026-12-26",
+   "grade": "C",
+   "result": "1. **Theorem 1 (Certified infinite-lattice energy interval & self-contained $\\mu$-bracket; unchanged from revision 1).** - *Weyl-certified lower bound:* Using interior-heavy rational weights $(u_c, u_e, u_r) = (14.6921, 8.8645, 5.462475)$, $(t_{\\mathrm{in}}, t_{\\mathrm{out}}) = (2.1841, 1.15795)$, $(t'_{\\mathrm{in}}, t'_{\\mathrm{out}}) = (-0.4966, -0.4034)$ at $\\mu = 0.9825$, dense `eigh` across all 55 $(n_\\uparrow, n_\\downarrow)$ sectors ($D_4\\times\\mathbb{Z}_2$ complete, `max_rdim = 3960`, `max_weyl = 3.12e-10`) certifies **$e_{\\mathrm{gs}}(7/8) \\ge -0.978433239679$**. (A $4\\times 3$ Lanczos weighted-Anderson estimate gives $-0.938099$, `res <= 0.0282`, clearly separated as non-Weyl-certified context.) - *Corrected MPS + disjoint seam-gate upper bounds & certified $n=1$ $2\\times 2$ Néel HF:* Fixed both bugs caught in review comment `8107587302` (`rdm_to_spin_flip` fermion sign $-1$ on $|\\uparrow\\downarrow\\rangle$, and `rdm_v_bot` ordering interior site `(x,1)` first; alternating odd seams use $S^{\\otimes 2} U_y S^{\\otimes 2}$, matching even seams to $<10^{-12}$). (Shortened; the full text is in the linked submission.)",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [
+    {
+     "id": "PCR-7185",
+     "relation": "improves"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/xiaohuang-6/hubbard-2d-h15-certified-bounds/tree/ce0fc22bf6973da1d6afaea056cd689b9554b8d8",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/9270",
+   "record": null
+  }
+ ]
+}

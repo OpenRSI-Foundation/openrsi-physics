@@ -1,0 +1,57 @@
+{
+ "id": "PCR-9473",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-90919",
+  "title": "What is the sharp quadratic Schmidt rank cost of a homodyne tail at rate five?",
+  "status": "open",
+  "statement": "**Listed question.** For a balanced beam splitter, let r_5(m) be the least input Schmidt rank of a normalized pure two-mode state whose two difference-port homodyne overflow probabilities at threshold m/sqrt(2) add up to at most exp(-5 m^2), with the conventions of the issue. Determine C_- = liminf r_5(m)/m^2 and C_+ = limsup r_5(m)/m^2 as m goes to infinity, and decide whether they are equal. The bounds 0 < C_- <= C_+ <= 15/(4 pi) are claims of the proposers that we have not verified in full, and the question does not depend on them. The earlier comparison of rank one with rank two is not part of this entry. The rate 5 is one representative value between 16G/pi (G is the Catalan constant) and 2 pi.\n\n**Background from the proposal.** The text below is the proposer's wording; \"the issue\" above refers to it. Where the two differ, the listed question above applies.\n\nHow many coherent product terms at the input of a balanced beam splitter are needed to suppress the tails of both output quadratures?\n\nLet $\\Psi\\in L^2(\\mathbb R^2)$ be a normalized pure two-mode state, with $[X_j,P_k]=i\\delta_{jk}/(2\\pi)$ and Fourier transform $\\widehat\\Psi(p,q)=\\iint\\Psi(x,y)e^{-2\\pi i(px+qy)}dx\\,dy$ in the Plancherel sense. Choose the beam splitter phases giving $(X_1-X_2)/\\sqrt2$ and $(P_1-P_2)/\\sqrt2$ on the same output. Both are differences, so they do not commute. Use separate homodyne settings on fresh copies of the same state. At output threshold $m/\\sqrt2$, $m>0$ real, minimize the sum of the two overflow probabilities\n$$\nT_m(\\Psi)=\\iint_{|x-y|\\ge m}|\\Psi(x,y)|^2dx\\,dy+\n             \\iint_{|p-q|\\ge m}|\\widehat\\Psi(p,q)|^2dp\\,dq.\n$$\nIn the input coordinates the Schmidt rank is the least number of products $f_j(x)g_j(y)$ of complex $L^2$ functions whose sum equals $\\Psi$ almost everywhere, or infinity if there is no finite representation. Inputs and factors may depend on $m$; there is no energy, symmetry or parity constraint.\n\nFix the target rate **five**. Define the input cost\n$$\n r_5(m)=\\min\\{\\operatorname{rank}_{\\rm Sch}(\\Psi):\\ \\|\\Psi\\|_2=1,\\quad T_m(\\Psi)\\le e^{-5m^2}\\},\n$$\ntaking $+\\infty$ if no finite rank works. Use actual feasible states, without assuming that a rank-constrained infimum is attained.\n\n**Determine the two sharp coefficients**\n$$\n C_-=\\liminf_{m\\to\\infty}\\frac{r_5(m)}{m^2},\\qquad\n C_+=\\limsup_{m\\to\\infty}\\frac{r_5(m)}{m^2}.\n$$\nIn particular, do they coincide? The threshold runs through all positive real values. Exact values or independently evaluable characterizations with provably convergent two-sided bounds and a resolution of equality would answer the question.",
+  "best_known": "This revision follows the [maintainer's request](https://github.com/OpenRSI-Foundation/physics-commons/issues/3373#issuecomment-7871801336). The former rank-one versus rank-two question has a [proposed negative answer](https://github.com/OpenRSI-Foundation/physics-commons/issues/3373#issuecomment-7859811978); it is no longer the question submitted as open. The remaining issue is the leading coefficient at **quadratic** input rank, as distinguished in [our earlier audit](https://github.com/DelicateNorman/homodyne-input-rank/blob/3176fbe44a0ce76310b492c3d3d21bbb12b1091d/minors/verification.md).\n\nOur [subquadratic converse, pp. 2–14](https://github.com/DelicateNorman/homodyne-input-rank/blob/3176fbe44a0ce76310b492c3d3d21bbb12b1091d/minors/proof.pdf) and [upper construction, pp. 12–17](https://github.com/DelicateNorman/homodyne-input-rank/blob/f6ca4f6b627821e8fde9b18f0918dc2440c0d54c/proof.pdf) give, for review,\n$$\n 0<C_-\\le C_+\\le 15/(4\\pi).\n$$\nIndeed a zero lower coefficient would give a sequence of feasible ranks $o(m^2)$ at rate $5>16G/\\pi$ with $G=\\sum_{j\\ge0}(-1)^j/(2j+1)^2$, contradicting that converse. For the upper bound choose any fixed $5/(2\\pi)<\\theta<1$. Apply the construction at $m'=\\sqrt\\theta\\,m$. Its rank is at most $3\\theta m^2/2+O(1)$ and its overflow at $m'$ is at most $\\exp[-(2\\pi\\theta-o(1))m^2]$. The same state has no larger overflow at $m$. First take the limsup, then decrease $\\theta$ to $5/(2\\pi)$. This improves the unscaled coefficient $3/2$ in (21) for this target, without claiming sharpness.",
+  "settled": [],
+  "still_open": null
+ },
+ "other_problems": [],
+ "results": [
+  {
+   "id": "PCR-9473",
+   "problem": "PC-90919",
+   "submitted": "2026-12-26",
+   "grade": "B",
+   "result": "For all sufficiently large real $m$ there are normalized inputs of Schmidt rank at most $\\lceil5m^2/9\\rceil$ with $T_m\\le e^{-5m^2}$. An exterior-power estimate and a simultaneous maximum principle give the other side, so $1/4000<C_-\\le C_+\\le 5/9$. We do not determine the exact coefficients or decide whether they coincide.",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-10483"
+   ],
+   "materials": "https://github.com/DelicateNorman/pc-90919/tree/2be0b6cfb665286e795cdf3820d4a98d6f41bee5",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/9473",
+   "record": null
+  },
+  {
+   "id": "PCR-10483",
+   "problem": "PC-90919",
+   "submitted": "2026-12-27",
+   "grade": "B",
+   "result": "I obtain $C_-\\le C_+\\le159\\pi/2000=0.2497566\\ldots$. The constructed inputs have rank at most $(159\\pi/2000)m^2+1$ and total overflow $O(\\exp(-1.594\\pi m^2))$. The strict rate margin yields the exact target eventually.",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [
+    {
+     "id": "PCR-9473",
+     "relation": "improves"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/JD-AI-Research-Labs/physics-commons-pc90919/tree/9ca5a58121a31261a0abdf36cd7067c7e09209fe",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/10483",
+   "record": null
+  }
+ ]
+}

@@ -1,0 +1,80 @@
+{
+ "id": "PCR-231",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-250",
+  "title": "Optimal one-way secret-key rate and error threshold of BB84",
+  "status": "partially_resolved",
+  "statement": "In ideal single-qubit BB84, Alice chooses a random eigenstate from the Pauli X and Z bases and sends it to Bob, who measures in one of those bases at random. Retain the outcomes measured in the preparation basis. In the asymptotic symmetric setting, both bases exhibit a bit error rate q between 0 and 1/2. The eavesdropper may hold any quantum side information compatible with these observations. Determine the largest universally secure number of secret bits per sifted raw-key bit when the distillation messages go from Alice to Bob and arbitrary classical block preprocessing is allowed. What is the supremum of q for which this rate is positive?",
+  "best_known": null,
+  "settled": [
+   "At bit and phase error 13.4 percent the ideal independent Bell-diagonal BB84 source has a positive one-way key rate, so (2-sqrt(3))/2 = 13.3975 percent is not the threshold for this source.",
+   "The posing 2006 (PRL 2008) paper proved positive one-way BB84 key rates up to symmetric error rate q ≈ 0.129 via noisy block preprocessing, ruled out a single-letter Devetak-Winter optimum, and gave an upper threshold near 0.1464.",
+   "Kern and Renes improved the achievable symmetric one-way BB84 error threshold to 12.9379% using a length-500 noisy block code and analyzed iterated preprocessing.",
+   "Denis Titov (2026) proved that one round of trusted noisy repetition achieves positive asymptotic one-way BB84 key rates for all symmetric q < (1 - √(1 - b²))/2 ≈ 0.13115101 (where b ∈ (0, 1) solves 1 + b - 3 b² - b³ = 0), plus a certified 2000-bit protocol at q = 0.13005.",
+   "Denis Titov (2026) strengthened this with forward-only correlated preprocessing achieving positive asymptotic one-way BB84 key rates for all symmetric q < (2 - √3)/2 ≈ 0.1339746 (and an explicit asymmetric bit/phase-error criterion), with certified finite protocols up to q = 0.13397459."
+  ],
+  "still_open": "New work should determine the exact maximum universally secure one-way asymptotic secret-key rate per sifted raw-key bit for ideal symmetric single-qubit BB84 with arbitrary Alice-to-Bob classical block preprocessing, and find the exact positivity threshold in q (currently between (2 - √3)/2 ≈ 0.133975 and about 0.1464)."
+ },
+ "other_problems": [],
+ "results": [
+  {
+   "id": "PCR-231",
+   "problem": "PC-250",
+   "submitted": "2026-12-05",
+   "grade": "A",
+   "result": "For ideal single-qubit BB84, forward-only correlated preprocessing gives a positive asymptotic key rate at every symmetric error q < (2−√3)/2 = 0.13397459621556…; for unequal errors, with x=(1−2e_b)² and y=(1−2e_p)², x+y−1 > xy/4 suffices. Finite witnesses are given at q = 0.13397459 and q = 0.1335.",
+   "holds_under": "Ideal single-qubit BB84, asymptotic rate, usual symmetrized collective-attack reduction, one private random bias per inner block. Guaranteed rates can be very small near the endpoint.",
+   "open": "The optimum over all one-way protocols remains open.",
+   "evidence": {
+    "level": "Checker-accepted",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "The correlated-encoder proof, including the unequal-error condition, was confirmed by reading.",
+     "The finite witness at q = 0.13397459 was replayed with rigorous interval arithmetic.",
+     "A positive rate at q = 0.1335 was confirmed by an own recomputation over a narrower sector range; q = 0.132 was reproduced.",
+     "The boundary was confirmed sharp only within the one-mode Gaussian affinity comparison."
+    ],
+    "not_checked": [
+     "A later follow-up with a 13.365% witness and converse claims was outside the reviewed version.",
+     "The optional rerun of the official 2,000-bit certificate at q = 0.13011 timed out; an earlier independent run of it matched.",
+     "The coherent-attack reduction is invoked only briefly in the proof."
+    ]
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-10720"
+   ],
+   "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-000250/i231",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/231",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-231.json"
+  },
+  {
+   "id": "PCR-10720",
+   "problem": "PC-250",
+   "submitted": "2026-12-27",
+   "grade": "B",
+   "result": "Let $q=67/500$ and assume a product of identical Bell-diagonal pairs with weights $(1-2q+p,q-p,q-p,p)$ for one common $p\\in[0,q]$. One sequence of authenticated forward protocols with private randomness and ideal measurements has limiting gross rate strictly above $184389/10^{32}$ bits per sifted pair, uniformly over $p$ and all finite-dimensional global purifications. The trace distance (half the trace norm of the difference) to matching uniform keys tensored with the actual joint marginal of the transcript and quantum side information tends to zero uniformly.",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [
+    {
+     "id": "PCR-228",
+     "relation": "compares"
+    },
+    {
+     "id": "PCR-231",
+     "relation": "improves"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/alirezmota-zo/bb84-one-way-key-distillation/tree/7ce4fbefbf71b475ebb319636218d502b96bbd87",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/10720",
+   "record": null
+  }
+ ]
+}

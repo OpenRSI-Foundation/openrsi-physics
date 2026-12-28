@@ -1,0 +1,69 @@
+{
+ "id": "PCR-6515",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-15824",
+  "title": "Which pure-state fidelity data determine the process fidelity uniquely?",
+  "status": "partially_resolved",
+  "statement": "Let U be a target unitary on a d-dimensional Hilbert space (d≥2) and E the actual channel followed by U†. Assume E is completely positive and trace preserving (CPTP), with ideal pure-state preparation and fidelity measurements. Write P_k=|ψ_k><ψ_k| for a normalized probe ray and e_k(E)=1−Tr[P_k E(P_k)] for its survival loss relative to the target. The process fidelity is F_e(E)=<Ω|(I⊗E)(|Ω><Ω|)|Ω>, with |Ω>=d^(−1/2) Σ_j |j,j>, so perfect implementation has F_e=1. Assume compatible fidelity data are given exactly: the values f_k=1−e_k for a chosen set of pure rays, or specified averages of those values for subsets of rays. Consider the entire nonempty set of CPTP channels yielding those data. For which probe geometries and fidelity values is F_e constant throughout this set? Using the normalized Choi-matrix representation J=(I⊗E)(|Ω><Ω|), the fidelity observables are linear constraints on J and trace preservation fixes its input marginal. For a compatible strictly positive J, exact determination reduces to whether the target projector lies in the real span of those linear constraints, by infinitesimal Hermitian perturbations. Error-free identifying sets and projective 2-designs with a known mean fidelity are also understood. The remaining target is a direct characterization in terms of the rays and observed data, especially nonzero-error boundary data that force rank-deficient Choi matrices and can make the fidelity unique even for incomplete probe geometry. Mayer and Knill exhibit a further nonzero-error example where the two classical fidelities from mutually unbiased bases and the average over simplex probes make the optimized upper and lower fidelity bounds coincide for a particular channel family. A general criterion for such data-dependent exact determination is the unknown.",
+  "best_known": null,
+  "settled": [
+   "For qubits, all possible loss functions are described by nine coefficients and five polynomial inequalities, including boundary data. This turns uniqueness of the process fidelity into an explicit algebraic test, with a linear-algebra test when a real rank-one loss matrix of trace strictly between 0 and 1 fits the data.",
+   "So for this particular channel, the classical fidelities for the Hoffman input states together with the average fidelity for the simplex input states determine the process fidelity exactly."
+  ],
+  "still_open": "For which probe geometries and fidelity values is F_e constant throughout this set?"
+ },
+ "other_problems": [],
+ "results": [
+  {
+   "id": "PCR-6515",
+   "problem": "PC-15824",
+   "submitted": "2026-12-24",
+   "grade": "C",
+   "result": "A facial-reduction and linear-span procedure decides whether any set of exact survival constraints, including singular boundary data, determines the process fidelity uniquely. At full support the criterion reduces to a signed projective two-design in the span of the measured combinations.",
+   "holds_under": "Exact data; boundary cases require nested semidefinite feasibility solves.",
+   "open": "The explicit closed-form ray-and-data criterion on boundary data remains open; noisy near-singular data need a separate conditioning analysis.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "Hand check of each step of the facial-reduction proof.",
+     "Own implementation compared with minimum and maximum fidelity programs on 20 cases.",
+     "Hand check of the full-support two-design criterion and the qubit example.",
+     "Rerun of the author's script, which tests only the qubit example."
+    ],
+    "not_checked": []
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-10157"
+   ],
+   "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/e392ba1892808afc52181dd31f1200a785295524/problems/PC-015824-result",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/6515",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-6515.json"
+  },
+  {
+   "id": "PCR-10157",
+   "problem": "PC-15824",
+   "submitted": "2026-12-27",
+   "grade": "C",
+   "result": "For arbitrary qubit probe directions and specified averages, Theorem 4 and Corollary 5 reduce the compatible loss functions to five polynomial inequalities of degree at most four in nine real coefficients. Linear elimination precedes the sign test. The rank-eight case uses only univariate roots. Given a feasible real rank-one loss matrix of trace strictly between zero and one, Theorem 7 determines uniqueness by a projection and linear span tests. The test covers **all compatible CPTP channels**. For the [six directed rays from the second review](https://github.com/OpenRSI-Foundation/physics-commons/issues/10157#issuecomment-8124471830), the [solver](https://github.com/ZZongzheng0918/OpenRSI-Physics/blob/9ece7c6103a01581bd5644fca02cbcfad89e2b96/qubit.py) derives a rank-two certificate giving $F_e=2/5$. The same rays with changed losses admit both $1/2$ and $3313/5608$. Proposition 8 distinguishes linear and square-root sensitivity under its stated hypotheses. Two statistics can force process fidelity $2/5$ even when every pure-state loss is at least $1/15$. Take mean loss $4/25$ with weights $(3/10,3/10,2/5)$ on the $+y,-y,+z$ rays and loss $9/10$ on $-z$. Proposition 6 gives the full interval for two orthogonal basis means plus a directional difference. In arbitrary dimension Theorem 1 gives an explicit, very large sign formula on the data, including singular cases. Theorem 2 gives a separate contraction limit. (Shortened; the full text is in the linked submission.)",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [
+    {
+     "id": "PCR-6515",
+     "relation": "improves"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/ZZongzheng0918/OpenRSI-Physics/tree/9ece7c6103a01581bd5644fca02cbcfad89e2b96",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/10157",
+   "record": null
+  }
+ ]
+}
