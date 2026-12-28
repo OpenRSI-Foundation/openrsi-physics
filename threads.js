@@ -182,7 +182,7 @@ function mount(el, api, first) {
   load().then(d => { D = d; if (!document.contains(root)) return; V = home();
     $("#rt-sub").textContent = `${D.tot.toLocaleString("en")} accepted results. ${D.joined.toLocaleString("en")} of them build on each other, in ${D.T.filter(t => !t.sample).length} threads.`;
     $("#rt-fd").insertAdjacentHTML("beforeend", D.fields.filter(f => f.key).map(f => `<option value="${f.key}">${esc(f.name)}</option>`).join(""));
-    const h = location.hash.split("/")[2]; route(h); if (!h && !still) { cut = 0; playing = performance.now(); } slider(); ask();
+    const h = hx().split("/")[2]; route(h); if (!h && !still) { cut = 0; playing = performance.now(); } slider(); ask();
   }).catch(e => { console.warn(e); $("#rt-sub").textContent = "The results could not be loaded. Reload the page to try again."; });
 }
 return { mount };

@@ -1350,7 +1350,33 @@ const $app = document.getElementById("app");
     if (typeof go === "function") try { go(); } catch (e) {}   // figures read the theme colours when drawn
   });
 })();
-const EARLY_ROUTE = () => { const h = (location.hash || "#home").slice(1); return h === "home" || h === "" ? "home" : h === "terms" ? "terms" : /^commons(\/|$)/.test(h) ? "commons" : ""; };   // routes that render without runs.json
+/* 2026-12-28: every section has its own short address (/openrsi-physics/commons-threads), because apps that show a card for a shared
+   link never see the part after "#". The routes stay as they are: hx() gives the route of the address, setAddress() shows the short
+   address of the route. The files <name>.html (tools/share/build.py) hold the cards and lead back here. */
+const PAGE = {"leaderboard": "bench-leaderboard", "tasks": "bench-problems", "traces": "bench-logs", "method": "bench-method", "run-bench": "bench-run", "commons": "commons-contribute", "commons/problems": "commons-problems", "discoveries": "commons-discoveries", "commons/threads": "commons-threads", "publications": "publications", "blog": "blog-posts", "about": "about"};
+const PAGE_ROUTE = Object.fromEntries(Object.entries(PAGE).map(([r, p]) => [p, r]));
+const pageNow = () => location.pathname.split("/").pop().replace(/\.html$/, "");
+const hx = () => location.hash || (PAGE_ROUTE[pageNow()] ? "#" + PAGE_ROUTE[pageNow()] : "");
+window.hx = hx;
+function pageOf(h) {
+  if (PAGE[h]) return PAGE[h];
+  if (h === "cite" || h === "bench") return PAGE.leaderboard;
+  if (h === "models" || h === "news" || h.startsWith("model-")) return PAGE.method;
+  if (h.startsWith("task-")) return PAGE.tasks;
+  if (h.startsWith("run-") || h.startsWith("traces/")) return PAGE.traces;
+  if (h.startsWith("commons/threads/")) return PAGE["commons/threads"];
+  if (/^commons\/[ftp]\//.test(h)) return PAGE["commons/problems"];
+  if (h === "discovery" || h === "disc-grading" || /^D\d+$/.test(h)) return PAGE.discoveries;
+  if (h.startsWith("commons/")) return PAGE.commons;
+  if (h.startsWith("blog/")) return PAGE.blog;
+  return h === "contributors" || h === "sponsors" ? PAGE.about : "";
+}
+function setAddress(h) {
+  if (!/^https?:$/.test(location.protocol)) return;
+  const p = pageOf(h), to = "./" + p + location.search + (PAGE[h] || h === "home" || h === "" ? "" : location.hash);
+  if (new URL(to, location.href).href !== location.href) history.replaceState(history.state, "", to);
+}
+const EARLY_ROUTE = () => { const h = (hx() || "#home").slice(1); return h === "home" || h === "" ? "home" : h === "terms" ? "terms" : /^commons(\/|$)/.test(h) ? "commons" : ""; };   // routes that render without runs.json
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const fmt1 = x => x == null ? "–" : Number(x).toFixed(1);
 const msCount = x => x == null ? "–" : (Number.isInteger(x) ? String(x) : x.toFixed(1));   // 2026-11-28: run-averaged counts
@@ -1501,7 +1527,7 @@ function lbTree(st, DSHORT) {
 const lbCtx = () => { const T = S.lbT, f = T.fields.find(x => x.dom === S.lbDom); return { k: "lb", T, sel: { f: f ? f.key : "", s: "" }, L: S.lbL, back: "↑ all subfields" }; };
 function lbRing(st, dom, DSHORT) {
   const T = S.lbT = lbTree(st, DSHORT), f0 = T.fields.find(x => x.dom === dom), sel = { f: f0 ? f0.key : "", s: "" };
-  const L = S.lbL = cnLayout(sel, T, true), here = location.hash || "#";
+  const L = S.lbL = cnLayout(sel, T, true), here = hx() || "#";
   const arc = id => { const v = L[id]; return v[1] - v[0] < 0.01 ? "" : cnArcD(...v); };
   const sw = (g, p) => `<i class="cn-sw" style="background:${cnMix(g, p)}"></i>`;
   const fa = T.fields.map(f => {
@@ -2562,7 +2588,7 @@ function discRow(e) {
     <span class="dvs">${vsBadge(e.status, e.status_note)}</span></a>`;
 }
 function dlLoad() {
-  S.dlP = S.dlP || cnGet("results.json").then(j => { S.dl = j; }, e => { console.warn(e); S.dl = null; }).then(() => { if (location.hash === "#discoveries") go(); });
+  S.dlP = S.dlP || cnGet("results.json").then(j => { S.dl = j; }, e => { console.warn(e); S.dl = null; }).then(() => { if (hx() === "#discoveries") go(); });
 }
 function dlRows() {   // one shape for both sources; g: 0 A, 1 B, 2 C
   if (S.dlAll) return S.dlAll;
@@ -2592,7 +2618,7 @@ function dlMount() {
   document.getElementById("dl-more").onclick = () => dlDraw(true); dlDraw();
 }
 function viewDiscovery() {
-  const h = decodeURIComponent(location.hash.slice(1));
+  const h = decodeURIComponent(hx().slice(1));
   if (/^D\d+$/.test(h)) return viewDiscDetail(h);
   if (h === "disc-grading") return viewDiscGrading();
   dlLoad(); const F = S.dlF || (S.dlF = { g: "0", f: "", src: "", q: "", so: "grade", n: 50 }), all = dlRows(), nA = all.filter(r => r.g === 0).length;
@@ -2986,10 +3012,10 @@ function commonsCommunityEntries(p) {
 }
 /* End Physics Commons community contributions */
 function cnLoad() {
-  if (location.hash.startsWith("#task-")) cnOwnLoad();
+  if (hx().startsWith("#task-")) cnOwnLoad();
   if (S.cf !== undefined || S.cfP) return;
   S.cfP = cnGet("index.json").then(j => { S.cf = cnExpand(j); if (S.cnOwn) S.cf.community_own = S.cnOwn; }, e => { console.warn(e); S.cf = null; })
-    .then(() => { S.cAll = S.cTree = null; const h = location.hash.slice(1); if (h === "commons" || h.startsWith("commons/") || h.startsWith("task-")) go(); if (S.cf) cnTextLoad(); });
+    .then(() => { S.cAll = S.cTree = null; const h = hx().slice(1); if (h === "commons" || h.startsWith("commons/") || h.startsWith("task-")) go(); if (S.cf) cnTextLoad(); });
 }
 /* 2026-12-17: the catalogue arrives in parts (commons/intake/split_catalog.py): index.json draws the map and the list,
    text.json adds the one-line summaries and tags, p/<n>.json holds the full problems, own.json the community entries of
@@ -3018,7 +3044,7 @@ function cnTextLoad() {
   }).catch(e => { S.cnTextP = null; console.warn(e); });
 }
 function cnOwnLoad() {
-  S.cnOwnP = S.cnOwnP || cnGet("own.json").then(j => { S.cnOwn = cnMath(j); if (S.cf) S.cf.community_own = j; if (location.hash.startsWith("#task-")) keepScroll(); })
+  S.cnOwnP = S.cnOwnP || cnGet("own.json").then(j => { S.cnOwn = cnMath(j); if (S.cf) S.cf.community_own = j; if (hx().startsWith("#task-")) keepScroll(); })
     .catch(e => { S.cnOwnP = null; console.warn(e); });
 }
 function cnFull(p) {   // true when the full problem is here; otherwise load its file and draw the page again
@@ -3026,12 +3052,12 @@ function cnFull(p) {   // true when the full problem is here; otherwise load its
   const n = Math.floor(p.no / S.cf.shard), L = S.cnShard = S.cnShard || {};
   L[n] = L[n] || cnGet(`p/${n}.json`).then(j => { Object.entries(j).forEach(([id, x]) => { const q = S.cf.byId.get(id); if (q) Object.assign(q, cnMath(x), { full: true }); }); })
     .catch(e => { delete L[n]; console.warn(e); p.failed = true; })
-    .then(() => { if (location.hash.startsWith("#commons/p/")) go(); });
+    .then(() => { if (hx().startsWith("#commons/p/")) go(); });
   return false;
 }
 function cnSolved() {   // the run line of the "How they were solved" cards needs runs.json, which arrives after the page
   const el = document.getElementById("cn-solved"); if (!el) return;
-  el.innerHTML = solvedRows(commonsRows()).map(solvedCard).join(""); typeset(); if (location.hash.startsWith("#solved")) document.getElementById("solved").scrollIntoView();
+  el.innerHTML = solvedRows(commonsRows()).map(solvedCard).join(""); typeset(); if (hx().startsWith("#solved")) document.getElementById("solved").scrollIntoView();
 }
 /* 2026-12-22 user: topics that cut across the fields (data: commons_founding.json "topics") */
 function cnInTopic(r, k) {
@@ -3353,7 +3379,7 @@ function cnMount() {
   const svg = document.getElementById("cn-svg"); if (!svg || svg.dataset.on) return;
   svg.dataset.on = "1"; S.cnEls = {}; S.cnNow = {};
   svg.querySelectorAll("a[data-id] path").forEach(p => { S.cnEls[p.parentNode.dataset.id] = p; });
-  cnRoute(location.hash.slice(1), false);
+  cnRoute(hx().slice(1), false);
   cnFigEvents(svg, cnCtx0);
   const q = document.getElementById("cn-q"); let tq = 0;
   q.addEventListener("input", () => { clearTimeout(tq); tq = setTimeout(() => { S.cnF.q = q.value; cnList(0); }, 140); });
@@ -3413,8 +3439,8 @@ function commonsNav(cur) {
 function viewCommonsProblems() {
   cnLoad();
   const F = S.cnF || (S.cnF = { q: "", st: "", k: "", so: "notable", y: "", t: "", d: "", i: "", tp: "", e: "" });
-  cnTopicRoute(location.hash.slice(1));
-  const ready = S.cf !== undefined, T = ready ? cnTree() : null, sel = cnParse(location.hash.slice(1));
+  cnTopicRoute(hx().slice(1));
+  const ready = S.cf !== undefined, T = ready ? cnTree() : null, sel = cnParse(hx().slice(1));
   const arcs = T ? T.fields.map(f => `<a data-id="f:${f.key}" href="${cnHash(f.key)}"><path/></a>`).join("") + T.fields.map(f => f.subs.map(s => `<a data-id="s:${f.key}/${s.slug}" href="${cnHash(f.key, s.slug)}" tabindex="-1"><path/></a>`).join("")).join("") : "";
   return `<section class="view">
     <div><h1>${ready ? cnRows().length.toLocaleString("en") + " problems" : "All problems"}</h1><p class="dsub">Choose a field on the map, or search and filter the list below it.</p></div>
@@ -3451,12 +3477,12 @@ function viewThreads() { return `<section class="view"><div id="rt-root"><p clas
 function rtMount() {
   const el = document.getElementById("rt-root"); if (!el) return;
   S.rtP = S.rtP || new Promise((ok, no) => { const s = document.createElement("script"); s.src = "threads.js"; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
-  S.rtP.then(() => RThreads.mount(document.getElementById("rt-root"), { esc, mx, mathNorm, typeset }, location.hash.split("/")[2] || "")).catch(e => { console.warn(e); S.rtP = null; el.innerHTML = `<p class="muted">The map could not be loaded. Reload the page to try again.</p>`; });
+  S.rtP.then(() => RThreads.mount(document.getElementById("rt-root"), { esc, mx, mathNorm, typeset }, hx().split("/")[2] || "")).catch(e => { console.warn(e); S.rtP = null; el.innerHTML = `<p class="muted">The map could not be loaded. Reload the page to try again.</p>`; });
 }
 function viewCommons() {
   cnLoad();
   const F = S.cnF || (S.cnF = { q: "", st: "", k: "", so: "notable", y: "", t: "", d: "", i: "", tp: "", e: "" });
-  cnTopicRoute(location.hash.slice(1));
+  cnTopicRoute(hx().slice(1));
   const ready = S.cf !== undefined;
   const rows = ready ? cnRows() : [], T = ready ? cnTree() : null;
   const cnt = s => rows.filter(r => r.st === s).length;
@@ -3590,7 +3616,7 @@ function viewCommonsProblem(id) {
 function citLoad() {
   if (S.cit || S.citP) return;
   S.citP = fetch("data/citations.json", { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error("data/citations.json " + r.status); return r.json(); })
-    .then(d => { S.cit = d; }).catch(() => { S.cit = { groups: [] }; }).then(() => { if (location.hash === "#publications") go(); });
+    .then(d => { S.cit = d; }).catch(() => { S.cit = { groups: [] }; }).then(() => { if (hx() === "#publications") go(); });
 }
 const citLink = c => /^PC-\d+$/.test(c) ? `<a href="#commons/p/${c}">${c}</a>` : /^#\d+$/.test(c) ? `<a href="https://github.com/OpenRSI-Foundation/physics-commons/issues/${c.slice(1)}" target="_blank" rel="noopener">${c}</a>`
   : /^D\d+$/.test(c) ? `<a href="#${c}">${c}</a>` : c === "OpenPhysics-Bench" ? `<a href="#leaderboard">${c}</a>` : esc(c);
@@ -4277,7 +4303,7 @@ function ymLoad() {
   if (S.ym !== undefined || S.ymP) return;
   S.ymP = fetch("data/yangmills.json", { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error("data/yangmills.json " + r.status); return r.json(); })
     .then(j => { S.ym = j; S.ymById = Object.fromEntries(j.nodes.map(n => [n.id, n])); }, e => { console.warn(e); S.ym = null; })
-    .then(() => { const h = location.hash.slice(1); if (h === "yang-mills" || h.startsWith("yang-mills/")) go(); });
+    .then(() => { const h = hx().slice(1); if (h === "yang-mills" || h.startsWith("yang-mills/")) go(); });
 }
 const ymSolve = id => `${COMMONS_NEW}submit-solution.yml&title=${encodeURIComponent(`[PC-141] Solution: Yang–Mills roadmap ${id}`)}`;
 const ymSubs = id => `https://github.com/OpenRSI-Foundation/physics-commons/issues?q=${encodeURIComponent(`is:issue label:type:solution in:title ${id}`)}`;
@@ -4520,7 +4546,7 @@ function blogLoad() {
   if (S.blog !== undefined || S.blogP) return;
   S.blogP = fetch("data/blog/index.json", { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error("data/blog/index.json " + r.status); return r.json(); })
     .then(j => { S.blog = j; }, e => { console.warn(e); S.blog = null; })
-    .then(() => { const h = location.hash.slice(1); if (h === "blog" || h.startsWith("blog/")) go(); });
+    .then(() => { const h = hx().slice(1); if (h === "blog" || h.startsWith("blog/")) go(); });
 }
 function blogPostLoad(p) {
   S.blogHtml = S.blogHtml || {};
@@ -4528,7 +4554,7 @@ function blogPostLoad(p) {
   S.blogHtml[p.slug] = null;
   fetch(p.file).then(r => { if (!r.ok) throw new Error(p.file + " " + r.status); return r.text(); })
     .then(t => { S.blogHtml[p.slug] = t; }, e => { console.warn(e); S.blogHtml[p.slug] = false; })
-    .then(() => { if (location.hash.slice(1) === "blog/" + p.slug) go(); });
+    .then(() => { if (hx().slice(1) === "blog/" + p.slug) go(); });
 }
 const blogBy = p => p.authors.map(esc).join(", ");
 function viewBlog(slug) {
@@ -4658,7 +4684,7 @@ function bfTime(el, curves) {
 }
 function go() {
   if (!S.site) return;
-  const h = (location.hash || "#home").slice(1);
+  const h = (hx() || "#home").slice(1); S.at = h; setAddress(h);
   if (!S.runs && !EARLY_ROUTE()) { $app.innerHTML = `<p class="loading">Loading benchmark data…</p>`; S.runsP.then(go, e => { $app.innerHTML = `<p class="err">Could not load the data files (${esc(e.message)}). The page needs data/runs.json next to it.</p>`; }); return; }
   if ((h === "commons/problems" || h.startsWith("commons/f/") || h.startsWith("commons/t/")) && document.getElementById("cn-svg") && S.cf !== undefined) { cnRoute(h, true); return; }   // cnav: stay on the page, animate
   let v = h, sub = null, csub = null, html;
@@ -4769,6 +4795,7 @@ function bind() {
   }
 }
 window.addEventListener("hashchange", go);
+window.addEventListener("popstate", () => setTimeout(() => { if ((hx() || "#home").slice(1) !== S.at) go(); }));   // back and forward between two short addresses
 /* 2026-12-01 rv (user): Statcounter (public site only; the script is added before </body> by logs/ux_1130/sync_public.sh).
    Its own history tracking ignores hash changes, so each route change of this hash-routed page is recorded with the
    documented _statcounter.record_pageview(). No-op when the script is absent or blocked. */

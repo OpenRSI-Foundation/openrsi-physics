@@ -36,6 +36,13 @@ HERE = Path(__file__).resolve().parent
 KINDS = ("discoveries", "blog", "tasks", "commons")
 
 
+def card(rel):
+    """2026-12-28: the picture of a shared link, by section (tools/share/build.py)."""
+    n = ("commons-problems" if rel.startswith(("commons/p/", "commons/fields/")) else "commons-contribute" if rel.startswith("commons/") else
+         "commons-discoveries" if rel.startswith("discoveries/") else "bench-problems" if rel.startswith("tasks/") else "blog-posts" if rel.startswith("blog/") else "")
+    return SITE_URL + (f"img/share/{n}.png?v=1" if n else "img/og-card.png")
+
+
 def commons_subnav(rel, cur, root):
     """2026-12-28: the four sections of Physics Commons, the same line as commonsNav() in index.html."""
     if cur not in ("commons", "discoveries"):
@@ -1285,7 +1292,7 @@ def build(site_dir, out_dir=None, only=None, commons="all", today=None, router=T
         cur = spec.get("cur")
         html = tmpl.substitute(
             title=esc(spec["title"]), description=esc(spec["description"]), robots="index, follow, max-image-preview:large" if index else "noindex, follow",
-            canonical=SITE_URL + rel, og_type=spec.get("og_type", "article"), og_title=esc(spec.get("og_title") or spec["title"]), site_url=SITE_URL,
+            canonical=SITE_URL + rel, og_type=spec.get("og_type", "article"), og_title=esc(spec.get("og_title") or spec["title"]), site_url=SITE_URL, og_image=card(rel),
             extra_head=to_app(rel) + spec.get("extra_head", ""), root=R.root or "./", css_v=css_v, js_v=js_v,
             jsonld=jdump(strip_none(spec["jsonld"] if len(spec["jsonld"]) > 1 else spec["jsonld"][0])),
             cur_bench=' aria-current="page"' if cur == "bench" else "", subnav=commons_subnav(rel, cur, R.root or "./"),
@@ -1400,7 +1407,7 @@ def build(site_dir, out_dir=None, only=None, commons="all", today=None, router=T
     R.root = "/openrsi-physics/"     # 404.html is served for any missing path, so its links are absolute
     put("404.html", no_em_dash(tmpl.substitute(
         title="Page not found | OpenRSI-Physics", description="This page does not exist.", robots="noindex, follow", canonical=SITE_URL,
-        og_type="website", og_title="Page not found", site_url=SITE_URL, root=R.root, css_v=css_v, js_v=js_v,
+        og_type="website", og_title="Page not found", site_url=SITE_URL, og_image=card(""), root=R.root, css_v=css_v, js_v=js_v,
         jsonld=jdump({"@context": "https://schema.org", "@type": "WebPage", "name": "Page not found"}),
         extra_head="<script>/* a Commons problem without its own page (not in the catalogue): show the interactive view of it */"
                    "(function(){var m=/\\/commons\\/p\\/(PC-\\d{1,6})\\/?$/i.exec(location.pathname);"
