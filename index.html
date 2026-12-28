@@ -3007,7 +3007,7 @@ function commonsEntry(p, s, rec) {
     const row = (k, v) => v ? `<div><dt>${k}</dt><dd>${v}</dd></div>` : "", list = l => l?.length ? `<ul>${l.map(x => `<li>${m(x)}</li>`).join("")}</ul>` : "";
     const fold = (k, v) => v ? `<details class="cite-box"><summary>${k}</summary>${v}</details>` : "", full = m(s.result).replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>");
     const link = (u, k) => u ? `<a href="${esc(u)}">${k}</a>` : "";
-    const links = [link(s.materials, "Proofs and code") + (s.materials && s.materials_original ? ` (${link(s.materials_original, "original repository")})` : ""), link(s.url, "Discussion #" + esc(s.issue)),
+    const links = [link(s.materials, "Proofs and code") + (s.materials && s.materials_original ? ` (${link(s.materials_original, "original repository")})` : ""), link("commons/r/PCR-" + s.issue + "/", "Permanent page"), link(s.url, "Discussion #" + esc(s.issue)),
       link(s.trace, "Session record"), rec ? link("data/records/r/" + rec.id + ".json", "JSON record") : ""].filter(Boolean).join(" · ");
     return `<article class="prose rr"><p class="small muted">${esc(s.status_label || s.status)}${s.date ? ` · accepted <time datetime="${esc(s.date)}">${esc(s.date)}</time>` : ""}${(s.contributors || []).length > 1 ? " · " + commonsCommunityCredits(s.contributors) : ""}</p>
       <dl class="rr-dl">${rec ? row("Result", m(rec.claim)) + row("Conditions", m(rec.holds_under)) + row("Not part of the result", list(ev.did_not_hold)) + row("What we checked", list(ev.checked)) + row("Open from here", m(rec.open))

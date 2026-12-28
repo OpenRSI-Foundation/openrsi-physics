@@ -8,6 +8,7 @@ without JavaScript, with its own title, description, canonical URL, Open Graph t
   blog/         blog/<slug>/          from data/blog/index.json and data/blog/<slug>.html
   tasks/        tasks/<id>/           from data/tasks.json + data/glance.json (public statement only; packages stay gated)
   commons/      commons/p/PC-xxxxxx/  from data/commons/ (the same files the interactive Commons pages read)
+                commons/r/PCR-<n>/    one page per accepted result, and data/commons/export/ (results.py)
 
 plus assets/ssg/ (CSS taken from index.html, a small script), the sitemap index sitemap.xml -> sitemap-*.xml,
 robots.txt, 404.html, and the table of the legacy-link router inside index.html (between <!--SSG-ROUTER--> markers).
@@ -30,6 +31,7 @@ from string import Template
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from fmt import enc, esc, fmt1, math_norm, md, mx, no_em_dash, paras, plain  # noqa: E402
+import results as RES  # noqa: E402
 
 SITE_URL = "https://openrsi.foundation/openrsi-physics/"   # the one public base URL (canonical, sitemap, Open Graph)
 HERE = Path(__file__).resolve().parent
@@ -38,7 +40,7 @@ KINDS = ("discoveries", "blog", "tasks", "commons")
 
 def card(rel):
     """2026-12-28: the picture of a shared link, by section (tools/share/build.py)."""
-    n = ("commons-problems" if rel.startswith(("commons/p/", "commons/fields/")) else "commons-contribute" if rel.startswith("commons/") else
+    n = ("commons-problems" if rel.startswith(("commons/p/", "commons/fields/")) else "commons-discoveries" if rel.startswith("commons/r/") else "commons-contribute" if rel.startswith("commons/") else
          "commons-discoveries" if rel.startswith("discoveries/") else "bench-problems" if rel.startswith("tasks/") else "blog-posts" if rel.startswith("blog/") else "")
     return SITE_URL + (f"img/share/{n}.png?v=1" if n else "img/og-card.png")
 
@@ -47,7 +49,7 @@ def commons_subnav(rel, cur, root):
     """2026-12-28: the four sections of Physics Commons, the same line as commonsNav() in index.html."""
     if cur not in ("commons", "discoveries"):
         return ""
-    here = "discoveries" if cur == "discoveries" else "problems" if rel.startswith(("commons/p/", "commons/fields/")) else "contribute"
+    here = "discoveries" if cur == "discoveries" or rel.startswith("commons/r/") else "problems" if rel.startswith(("commons/p/", "commons/fields/")) else "contribute"
     items = (("contribute", "#commons", "Contribute"), ("problems", "#commons/problems", "All problems"),
              ("discoveries", "#discoveries", "Discoveries"), ("threads", "#commons/threads", "Research threads"))
     links = "".join(f'<a href="{root}{h}"' + (' aria-current="page"' if k == here else "") + f">{t}</a>" for k, h, t in items)
@@ -406,13 +408,13 @@ class Renderer:
         return (f'<div class="cr"><h2 class="dh2">{"Related community results" if p.get("id") in self.RELATED else "Accepted community results"}</h2>'
                 + (f'<p class="small muted">{num(len(sols), "result")} from {num(names(sols), "contributor")}. Dates are submission dates.</p>' if len(sols) > 1 else "") + out + "</div>")
 
-    def entry(self, p, s, full=True):
-        """commonsEntry"""
+    def entry(self, p, s, full=True, page=False):
+        """commonsEntry; page=True: the body of the result's own page"""
         credit = self.credits(s.get("contributors"))
         report = s.get("verification_report")
         bib = self.bib("physicscommons:" + re.sub(r"\s+", "", str(s.get("problem") or "")) + ":" + str(s["issue"]),
                        ('Result on "' + p["title"] + '"' if p.get("title") else "Result") + " (Physics Commons " + str(s.get("problem") or "")
-                       + ", submission #" + str(s["issue"]) + ")", s.get("contributors"), str(s.get("date") or "2026")[:4], "Physics Commons", s.get("url"))
+                       + ", submission #" + str(s["issue"]) + ")", s.get("contributors"), str(s.get("date") or "2026")[:4], "Physics Commons", f"{SITE_URL}commons/r/PCR-{s['issue']}/" if page else s.get("url"))
         date_ = s.get("date")
         result = re.sub(r"\*\*([^*]+)\*\*", r"<b>\1</b>", esc(math_norm(s.get("result"))))
         head = ("<b>" + esc(s.get("status_label") or s.get("status")) + "</b>" + opt(s.get("grade"), " · Grade " + esc(s.get("grade")))
@@ -425,7 +427,7 @@ class Renderer:
                 head = ("<b>" + esc(s.get("status_label") or s.get("status")) + "</b>" + opt(date_, ' · accepted <time datetime="' + esc(date_) + '">' + esc(date_) + "</time>")
                         + opt(credit, " · " + credit))
             return (f'<article class="prose"><h3>{A(s.get("url"), "Submission #" + esc(s["issue"]))}</h3><p>{head}</p>'
-                    f'<p class="small"><a href="../../../?app#commons/p/{esc(p.get("id"))}">Full text and verification report</a></p></article>')
+                    f'<p class="small"><a href="{self.root}commons/r/PCR-{esc(s["issue"])}/">Full text and verification report</a></p></article>')
         rec = self.record(s["issue"])
         ev = (rec or {}).get("evidence") or {}
         txt = lambda v: esc(math_norm(v)) if v else ""
@@ -435,6 +437,7 @@ class Renderer:
         parts = [re.split(r"\s*Closest related result:\s*", str(r.get("checked") or ""), maxsplit=1) for r in report or []]
         near = next((i[1] for i in parts if len(i) > 1 and i[1]), "")
         links = [opt(s.get("materials"), A(s.get("materials"), "Proofs and code") + opt(s.get("materials_original"), " (" + A(s.get("materials_original"), "original repository") + ")")),
+                 "" if page else f'<a href="{self.root}commons/r/PCR-{esc(s["issue"])}/">Permanent page</a>',
                  A(s.get("url"), "Discussion #" + esc(s["issue"])), opt(s.get("trace"), A(s.get("trace"), "Session record")),
                  f'<a href="{self.root}data/records/r/{rec["id"]}.json" type="application/json">JSON record</a>' if rec else ""]
         body = (row("Result", txt(rec.get("claim"))) + row("Conditions", txt(rec.get("holds_under"))) + row("Not part of the result", li(ev.get("did_not_hold")))
@@ -1404,6 +1407,14 @@ def build(site_dir, out_dir=None, only=None, commons="all", today=None, router=T
                 emit(R.dir_path(fk, n), "commons", "commons", lambda fk=fk, n=n: R.commons_field(fk, n))
         for pid in D.commons_ids:
             emit(f"commons/p/{pid}/", "commons", "commons", lambda pid=pid: R.commons_problem(pid))
+        if commons == "all":     # 2026-12-28: a page of its own for every accepted result, and the bulk files
+            RES.setup(R)
+            for p, s in R.res:
+                emit(f"commons/r/PCR-{s['issue']}/", "results", "results", lambda p=p, s=s: RES.page(R, p, s, SITE_URL))
+            keep = RES.export(R, put, SITE_URL)
+            for f in (out / "data/commons/export").glob("*.json"):
+                if f.name not in keep:
+                    f.unlink()
         # retired ids (data/commons/index.json "redirects") whose target has a page: a small page that forwards to it
         for old, new in sorted(D.redirects.items()):
             if new in D.commons_ids:
@@ -1450,6 +1461,9 @@ def build(site_dir, out_dir=None, only=None, commons="all", today=None, router=T
     cm = urls.get("commons", [])
     for i in range(0, len(cm), SITEMAP_MAX):
         groups[f"commons-{i // SITEMAP_MAX + 1:03d}"] = cm[i:i + SITEMAP_MAX]
+    rs = urls.get("results", [])
+    for i in range(0, len(rs), SITEMAP_MAX):
+        groups[f"results-{i // SITEMAP_MAX + 1:03d}"] = rs[i:i + SITEMAP_MAX]
     files = []
     for g, us in groups.items():
         if not us:
