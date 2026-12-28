@@ -31683,129 +31683,6 @@
       "community_issue": 3764,
       "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3764"
     },
-    "3393": {
-      "id": "PC-090510",
-      "no": 90510,
-      "title": "Top tagging under a simulation shift: train on JetNet labels, score on JetClass (data track)",
-      "summary": "This is a data analysis track task, prepared with the data task template of #2619 (`docs/data-track/task-template.md`). It follows the transfer setup of RINO (Hao, Kansal, Sun, Spiropulu, Gandrakota, Ngadiuba, Duarte,",
-      "statement": "This is a data analysis track task, prepared with the data task template of #2619 (`docs/data-track/task-template.md`). It follows the transfer setup of RINO (Hao, Kansal, Sun, Spiropulu, Gandrakota, Ngadiuba, Duarte, arXiv:2509.07486; follow-up arXiv:2610.15919). The data are released simulated datasets, used as released; no events are generated.\n\nJet taggers are trained on simulation but applied to data that the simulation describes only approximately. This task uses two independently produced public simulations as a stand-in:\n\n- **Training labels:** labelled top-quark and QCD jets from JetNet (about 1 TeV jets, at most 30 constituents) are the only labelled training data.\n- **Score:** top-vs-QCD accuracy on the JetClass test set: 4,000,000 jets, class-balanced, TTBar and ZJetsToNuNu test files, 500–1000 GeV jets with up to about 180 constituents. The model must never see these labels.\n- **Unlabelled pool:** unlabelled JetClass QCD jets from the official training and validation splits may be used for self-supervised pretraining, domain adaptation, or calibrating the working point. They play the role that QCD-dominated collision data would play. A threshold must be fixed from JetNet and this pool only, before the test set is seen, and declared in the manifest.\n- **Metrics (co-primary):** accuracy at the declared working point, as in RINO, and ROC AUC on the same jets. AUC is threshold-free, so working-point calibration cannot change it. **A record needs a significant gain in both** (see below), so a calibration-only gain cannot set one.\n\nThe pool is an idealized, pure-background control sample defined by generator truth. A real QCD-enriched control region contains some signal and has its own systematic uncertainties, so calibration gains here are optimistic compared with a real analysis.",
-      "best_known": "| Result | Accuracy | AUC | Source |\n|---|---|---|---|\n| **Scoring line**, our internal pilot (see below) | **0.8853 ± 0.0007** | 0.9593 ± 0.0004 | this task |\n| Simple reference (see below) | 0.8666 ± 0.0003 | 0.9593 ± 0.0004 | this task |\n| RINO, MLP head (10 seeds; schedule tuned on this JetClass accuracy; 0.839 ± 0.005 untuned) | 0.847 ± 0.003 | not printed | arXiv:2610.15919v1, Table 1 |\n| RINO, earlier versions | 0.748–0.812 | ,  | arXiv:2509.07486v3, Table 1 |\n| Supervised training from scratch | 0.551–0.629 | ,  | arXiv:2509.07486v3, Table 1 |\n| Supervised baseline (newer paper) | 0.786 ± 0.023 | ,  | arXiv:2610.15919v1 |\n\n- **Simple reference:** a gradient-boosted tree on jet mass, τ21 and τ32 computed from the 30 leading constituents, trained on JetNet labels only. It already exceeds the best published accuracy.\n- **Scoring line:** the same model with its threshold calibrated on 200k unlabelled pool QCD jets. Its gain over the simple reference is calibration only, since the AUC is unchanged.\n- **Ineligible upper references** (they use JetClass labels): 0.911 to 0.936, arXiv:2610.15919.\n- Freeze date: 2026-12-18.",
-      "field": "high_energy",
-      "sub": "other",
-      "also": [],
-      "tags": [],
-      "status": "open",
-      "type": "construction",
-      "tier": "open_problem",
-      "evidence": "N",
-      "checked": "2026-12-20",
-      "verification": "expert",
-      "sources": [
-        {
-          "url": "https://arxiv.org/abs/2610.15919",
-          "title": "RINO: Renormalization Group Distillation with No Labels",
-          "role": "background"
-        },
-        {
-          "url": "https://arxiv.org/abs/2509.07486",
-          "title": "RINO: Renormalization Group Invariance with No Labels",
-          "role": "background"
-        },
-        {
-          "url": "https://arxiv.org/abs/2106.11535",
-          "title": "Particle Cloud Generation with Message Passing Generative Adversarial Networks",
-          "role": "background"
-        },
-        {
-          "url": "https://doi.org/10.5281/zenodo.6975118",
-          "title": "JetNet",
-          "role": "background"
-        },
-        {
-          "url": "https://arxiv.org/abs/2202.03772",
-          "title": "Particle Transformer for Jet Tagging",
-          "role": "background"
-        },
-        {
-          "url": "https://doi.org/10.5281/zenodo.6619768",
-          "title": "JetClass: A Large-Scale Dataset for Deep Learning in Jet Physics",
-          "role": "background"
-        },
-        {
-          "url": "https://arxiv.org/abs/2611.15274",
-          "title": "Benchmarking Machine-Learning Top Taggers from JetClass to a Full-Simulation Z' to top-antitop Search: Transfer, Extrapolation, Sensitivity and Inference Cost",
-          "role": "background"
-        },
-        {
-          "url": "https://arxiv.org/abs/2610.36121",
-          "title": "SuperJEPA: Pretraining with a Supervision-Augmented Joint-Embedding Predictive Architecture for High Energy Physics",
-          "role": "background"
-        },
-        {
-          "url": "https://arxiv.org/abs/2606.14813",
-          "title": "JetParticle-JEPA: An Efficient Self-Supervised Representation Learning method for Jet Tagging in High-Energy Physics",
-          "role": "background"
-        },
-        {
-          "url": "https://arxiv.org/abs/2601.11719",
-          "title": "jBOT: Semantic Jet Representation Clustering Emerges from Self-Distillation",
-          "role": "background"
-        },
-        {
-          "url": "https://arxiv.org/abs/2609.17738",
-          "title": "Similarity Pairing with Energy Mover's Distance for Self-Supervised Pre-Training at the LHC",
-          "role": "background"
-        },
-        {
-          "url": "https://arxiv.org/abs/2512.04149",
-          "title": "Enhancing next token prediction based pre-training for jet foundation models",
-          "role": "background"
-        },
-        {
-          "url": "https://arxiv.org/abs/2612.13825",
-          "title": "Jet Charge Classifiers",
-          "role": "background"
-        },
-        {
-          "url": "https://arxiv.org/abs/2408.09343",
-          "title": "Large-Scale Pretraining and Finetuning for Efficient Jet Classification in Particle Physics",
-          "role": "background"
-        },
-        {
-          "url": "https://doi.org/10.1088/2632-2153/ade51b",
-          "title": "Evidential deep learning for uncertainty quantification and out-of-distribution detection in jet identification using deep neural networks",
-          "role": "background"
-        },
-        {
-          "url": "https://arxiv.org/abs/2611.36663",
-          "title": "Borrowed Models & Synthetic Pre-Training: Efficient Alternatives to Domain-Specific Foundation Models",
-          "role": "background"
-        },
-        {
-          "url": "https://arxiv.org/abs/2503.01452",
-          "title": "Reweighting and Analysing Event Generator Systematics by Neural Networks on High-Level Features",
-          "role": "background"
-        },
-        {
-          "url": "https://arxiv.org/abs/2608.18190",
-          "title": "Safe Domain Adaptation for Physics: Overcoming Nuisances, Label Shifts, and Simulation Priors",
-          "role": "background"
-        },
-        {
-          "url": "https://indico.cern.ch/event/1526677/contributions/6530920/attachments/3118797/5535332/ML4Jets%202025%20RINO.pdf",
-          "title": "Representation Learning of Jets with Physics-Informed Self-Distillations",
-          "role": "background"
-        }
-      ],
-      "proposers": [
-        {
-          "name": "Yue Ma",
-          "affiliation": "Halıcıoğlu Data Science Institute, University of California San Diego"
-        }
-      ],
-      "community_issue": 3393,
-      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3393"
-    },
     "3775": {
       "id": "PC-090509",
       "no": 90509,
@@ -72151,6 +72028,250 @@
       ],
       "community_issue": 10593,
       "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/10593"
+    },
+    "10227": {
+      "id": "PC-091175",
+      "no": 91175,
+      "title": "Higgs boson pairs in four b-jets: a better expected limit from CMS Run 2 open data (data track)",
+      "summary": "This is a data analysis track task, prepared with the data task template of #2619. It uses public CMS data as released. No new simulation is part of it. At the LHC two Higgs bosons are sometimes made in one collision, and most",
+      "statement": "This is a data analysis track task, prepared with the data task template of #2619. It uses public CMS data as released. No new simulation is part of it.\n\nAt the LHC two Higgs bosons are sometimes made in one collision, and most often both decay to pairs of b quarks. The detector then sees four jets. Ordinary collisions look alike and are about 1,600 times more frequent in the selected events. **Task:** give each event one number from the momenta of its jets, so that the expected upper limit on the rate of Higgs pairs becomes as low as possible.\n\n- **Data:** CERN Open Data record cms-93965, DOI 10.7483/OPENDATA.CMS.WWHU.D4ON, CC0-1.0. We use 117 files, 3.4 GB. Background: real events with three b-tags, weighted by CMS, plus simulated top-quark pairs. Signal: CMS simulation with the Standard Model self-coupling. The real four-tag data are not public.\n- **Repairs:** half of the 2018 signal simulation is missing in the release (499 of 1,000 blocks); its events are scaled up. Nearly all three-tag events of run period 2016G are missing in the release, about 8% of the background. The task defines an exact replacement from neighbouring periods. Other reasonable choices of this repair change the limit by about 1%. The choice between two released background weights matters more: 13%.\n- **File format:** φ was stored with other digits in the mixed events. All inputs are now on one common grid.\n- **Inputs:** pT, η, φ and mass of up to ten jets, and the number of jets. Nothing else.\n- **Split:** fixed by event identity. 661,576 training, 165,303 validation and 275,334 test events, and 266,712 synthetic \"mixed\" events in the test set for a cross-check.\n- **Score (lower is better):** A, the median expected 95% CLs limit in units of the Standard Model rate, for 138 fb⁻¹, with statistical uncertainties only, as the mean of exactly three training runs with fixed seeds. Bins are made from validation events. Each bin must hold an effective number of at least 60 background events.\n- **Version:** 1.2.2 (2026-12-27). `CHANGES.md` in the materials lists the changes since the first draft. No entry has been submitted yet.\n- **Changed since 1.2.1, with which this issue was opened:** only how the bins are made for very good scores. With the old rule a perfect score got 15.5, worse than Entry, because all bins were joined into one. Now such a bin is closed as soon as it holds an effective number of 80 background events, and a perfect score gets about 0.61. No published value and no level has changed. Scores better than our reference can get a lower limit than before: typically 0.5% between L3 and L4, and up to 14% in one of our artificial tests.\n- **Second background:** at least half of the gain must also appear when the mixed events replace the three-tag data. Otherwise there is no level above Entry. For L3 and L4 the same must hold for the gain over our reference.\n\n| Level | Condition |\n|---|---|\n| Entry | A ≤ 5.5 |\n| L1 | A ≤ 4.9, equal to the classifier score that CMS ships with the data |\n| L2 | A ≤ 4.5, matches our own reference |\n| L3 | upper 95% bound of A ≤ 3.8 |\n| L4 candidate | all conditions of L3, and upper 95% bound of A ≤ 3.1 |\n\n**What this means in data.** With statistical errors only, a method with the limit A is worth about (4.42/A)² times the data that our reference needs for the same limit.\n\n| Result | A | Worth this much of the data, compared with our reference | Data needed by this channel alone to reach A = 1 |\n|---|---|---|---|\n| L1 | 4.9 | 0.8 times | about 3,200 fb⁻¹ |\n| our reference | 4.42 | 1 | about 2,600 fb⁻¹ |\n| L3 | 3.8 | 1.3 times | about 1,900 fb⁻¹ |\n| **L4 candidate** | 3.1 | **2.0 times** | about 1,250 fb⁻¹ |\n\nA = 1 means that this channel could exclude a rate as large as in the Standard Model at 95% confidence. It is not a discovery. The task uses 138 fb⁻¹; the high-luminosity LHC is planned to deliver 3,000 fb⁻¹ to each large experiment. The numbers are calculated with the limit formula. They ignore systematic errors, better triggers and detectors, and other channels; they are an illustration, not a forecast.\n\n**What L4 does not mean.** It is a candidate: the gain is shown on the open background model and must still be confirmed on real four-tag data with systematic uncertainties, which are not public. The published CMS histogram gives 4.36 with statistical uncertainties only (our calculation), but signal, background and selection of the release differ from it, and newer CMS results are already stronger. So neither L3 nor L4 alone shows an improvement over CMS. It is not known whether L3 or L4 can be reached.\n\n**Anti-reward-hacking rules (in brief).** Forbidden are: any use of test events for training or choices; fitting on validation events; choosing the best of more than three runs; any training on mixed events, because their jets are repeated many times; other columns of the files as input, such as event numbers, weights, b-tags or the shipped CMS scores; and edited predictions. **The test labels are effectively public**, because test events can be found in the public files by their jet momenta. So code, weights and training log are submitted, and the evaluator deletes all shipped weights and repeats the training with new random seeds before a level is given. For L3, L4 and records, three new trainings by the evaluator decide. Any gain from an artefact is void even if it is not listed.",
+      "best_known": "- **Our reference:** average of three small attention networks (148,000 parameters each), three runs: 4.42 ± 0.07; 4.89 on the mixed background. Its code is held back and can be given to the maintainers for checking. An earlier study with a slightly different score had a better value, 4.20 in the present units; the difference is only partly explained.\n- **Shipped CMS score:** 4.83 ± 0.08 without the top background, which corresponds to 4.9 to 5.0 with it.\n- **Example boosted trees:** 5.44 ± 0.08.\n- **The shipped score is 11 to 18% weaker than the published CMS analysis** when both are calculated with statistical uncertainties only (depending on the output column). This is not explained; the record names another classifier than the paper. So reaching a level does not mean beating CMS.\n- We found no public analysis of this record (short search, 2026-12-26).",
+      "field": "high_energy",
+      "sub": "other",
+      "also": [],
+      "tags": [],
+      "status": "open",
+      "type": "construction",
+      "tier": "open_problem",
+      "evidence": "N",
+      "checked": "2026-12-27",
+      "verification": "expert",
+      "sources": [
+        {
+          "url": "https://opendata.cern.ch/record/cms-93965",
+          "title": "HH4b reconstructed, mixed and simulated data in Parquet format for multijet background modelling",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2604.27044",
+          "title": "Improved results on Higgs boson pair production in the 4b final state",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2610.40749",
+          "title": "Combinatorial Residual Network: a decay-chain-aware classifier without explicit jet assignment",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2403.20241",
+          "title": "Search for ZZ and ZH production in the bbbb final state using proton-proton collisions at sqrt(s) = 13 TeV",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2202.09617",
+          "title": "Search for Higgs boson pair production in the four b quark final state in proton-proton collisions at sqrt(s) = 13 TeV",
+          "role": "background"
+        },
+        {
+          "url": "https://github.com/cms-cmu/hh4b-benchmark",
+          "title": "cms-cmu/hh4b-benchmark: demo notebook and tools for the CMS HH->4b open-data benchmark",
+          "role": "background"
+        }
+      ],
+      "proposers": [
+        {
+          "name": "Yue Ma",
+          "affiliation": "Halıcıoğlu Data Science Institute, University of California San Diego"
+        }
+      ],
+      "community_issue": 10227,
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/10227"
+    },
+    "10574": {
+      "id": "PC-091176",
+      "no": 91176,
+      "title": "When do four force reversals stop being optimal for a trapped-ion phase gate?",
+      "summary": "Use the two axial harmonic modes of two identical ions in one trap, with center-of-mass angular frequency one and stretch frequency $\\sqrt3$. At duration $T>0$, take a common real measurable spin-dependent force $f$ on $[0,T]$",
+      "statement": "Use the two axial harmonic modes of two identical ions in one trap, with center-of-mass angular frequency one and stretch frequency $\\sqrt3$. At duration $T>0$, take a common real measurable spin-dependent force $f$ on $[0,T]$ with $|f|\\le1$ almost everywhere. Require exact closure:\n$$\n \\int_0^T f(t)e^{i\\omega t}\\,dt=0,\\qquad \\omega=1,\\sqrt3 .\n$$\nWith fixed prefactors removed, the reduced entangling phase is\n$$\n \\Phi_T(f)=\\int_0^T\\!\\int_0^t f(t) f(s)\n \\left[\\sin(t-s)-\\frac{\\sin(\\sqrt3(t-s))}{\\sqrt3}\\right]ds\\,dt .\n$$\nDo not reduce the phase modulo any angle. Impose no extra symmetry, smoothness or bandwidth restriction.\n\nLet $M(T)$ maximize $|\\Phi_T|$ over these controls. Let $M_4(T)$ use only closed pulses taking values $\\pm1$ on at most five successive intervals, with either initial sign and arbitrary switching times. The latter class is nonempty by the [Hobby–Rice theorem](https://arxiv.org/abs/1205.5059v3) on the four real constraints.\n\n**Determine the first loss threshold**\n$$\n T_*=\\inf\\{T>0:M_4(T)<M(T)\\}.\n$$\nDefine the precise endpoint candidate suggested in [review](https://github.com/OpenRSI-Foundation/physics-commons/issues/10574#issuecomment-8124649315). Write $r=\\sqrt3$, $\\tau=T/2$, $G(d)=\\sin d-\\sin(rd)/r$. Let $f$ start positive and switch at $\\tau-b,\\tau-a,\\tau+a,\\tau+b$. Use\n$$\n h(t)=\\int_0^T G(|t-s|) f(s)\\,ds-P(t-\\tau),\\qquad\n P(y)=u\\cos y+v\\cos(ry).\n$$\nThis is the full four-mode sine/cosine interpolant fixed by $h=0$ at the four switches: the odd part in centered coordinates vanishes by symmetry and both blocks are nonsingular locally. Let $T_e$ be the time coordinate of the unique solution of closure, those interpolation conditions and $h(0)=0$ in the closed box of sup radius $10^{-8}$ about\n$$\n (T,a,b,u,v)=(8.504955904303,2.849780743543,3.302645979326,\n -0.642225442696,-0.607450483694).\n$$\n\n**Prove or disprove $T_*=T_e$ and give a rigorous bracket for $T_*$ of width at most $10^{-6}$.** To establish equality, prove global optimality of the restricted class against all measurable controls at every $0<T<T_e$, and exclude every pattern with at most four switches from optimality arbitrarily close above $T_e$. If the proposed value is wrong, certify a bracket separated from $T_e$, with equality of the maxima for all durations below its lower endpoint and strict loss at some duration no later than its upper endpoint. No monotonicity of loss is assumed. Numerical evidence or just a smaller upper bound is insufficient.",
+      "best_known": "**Uncertified numerical evidence, following the review.** Numerics suggest $T_*\\approx8.505$, far below $12\\pi$. The symmetric closed four-switch branch first appears to violate the first-order sign condition $f h\\ge0$ at the endpoints just above $T_e\\approx8.504955904303$. At $T=8.51$ the best four-switch phase magnitude found was $4.212219587394$, versus $4.212224497617$ for a reclosed six-switch pulse. At $T=8.55$ the corresponding values were $4.211964914770$ and $4.212353070599$. These are numerical comparisons, not certified maxima, exact decimal closures or a proof of the first loss.\n\n**Separate local result for review.** The supplemental interval argument isolates the root defining $T_e$ only. There $h(0)$ crosses with negative derivative along the symmetric branch. Flipping two short endpoint intervals and correcting the old switches for closure gives a phase derivative $-4h(0)$ in the common flipped width at zero. This beats that branch immediately above $T_e$ but does not compare with all other four-switch patterns.\n\n[García-Ripoll, Zoller and Cirac (2005), (15)–(17), (29)–(34)](https://arxiv.org/abs/quant-ph/0411103v2) give the two-mode gate equations and consider quadratic optimization and short-time resource scaling. [Blümel et al. (2021), Fig. 3 discussion and supplement S5](https://arxiv.org/abs/1905.09292v2) distinguish average power optimization and peak estimates.\n\nIn the accompanying arguments for review we obtain $0<T_*<12\\pi$. For sufficiently short positive times, an even-about-midpoint four-switch pulse is globally optimal up to sign and null sets, with\n$$\n \\lim_{T\\downarrow0}M(T)/T^5=\\frac18\\left(\\frac{11\\sqrt5}{192}-\\frac{61}{480}\\right).\n$$\nAt six trap periods a closed two-tone pulse gives phase per unit time $561096/451673$, exceeding the entire restricted class's bound $6/5$.",
+      "field": "atomic_molecular",
+      "sub": "other",
+      "also": [],
+      "tags": [],
+      "status": "open",
+      "type": "numerical_bound",
+      "tier": "open_problem",
+      "evidence": "N",
+      "checked": "2026-12-27",
+      "verification": "expert",
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/quant-ph/0411103",
+          "title": "Coherent control of trapped ions using off-resonant lasers",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/1905.09292",
+          "title": "Power-optimal, stabilized entangling gate between trapped-ion qubits",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/1312.5645",
+          "title": "Pulsed force sequences for fast phase-insensitive quantum gates in trapped ions",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2508.07593",
+          "title": "Error-Resilient Fast Entangling Gates for Scalable Ion-Trap Quantum Processors",
+          "role": "background"
+        }
+      ],
+      "proposers": [
+        {
+          "name": "Xinglang Zhang",
+          "affiliation": "Independent Researcher"
+        },
+        {
+          "name": "Zhiqing Cui",
+          "affiliation": "HKUST"
+        }
+      ],
+      "community_issue": 10574,
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/10574"
+    },
+    "10605": {
+      "id": "PC-091177",
+      "no": 91177,
+      "title": "Is the near-horizon photon escape floor universal for stable spherical Kerr orbiters?",
+      "summary": "A timelike geodesic at constant Kerr radius can move in latitude. At one event it emits an instantaneous isotropic flash in its own rest frame. Is the probability $P$ that a photon reaches future null infinity in the same",
+      "statement": "A timelike geodesic at constant Kerr radius can move in latitude. At one event it emits an instantaneous isotropic flash in its own rest frame. Is the probability $P$ that a photon reaches future null infinity in the same exterior always at least\n$$\n P_*=\\frac5{12}+\\frac1{2\\pi}\\sum_{\\pm}\n \\frac{\\arctan(b_\\pm/\\sqrt3)}{b_\\pm},\n \\qquad b_\\pm=\\sqrt{9\\pm4\\sqrt3}\\,?\n$$\nUse this exact number ($0.5396467581267852\\ldots$), not a rounded percentage.\n\nTake vacuum Kerr in Boyer–Lindquist coordinates, $G=c=M=1$, $0\\le a\\le1$. Allow every future-directed spherical timelike geodesic at $r>1+\\sqrt{1-a^2}$ with specific energy $0<E<1$, axial angular momentum $J$ and Carter constant $Q$ in [Teo's convention](https://arxiv.org/abs/2007.04022v2). With $K=Q+(J-aE)^2$ set\n$$\n R(y)=[(y^2+a^2)E-aJ]^2-(y^2-2y+a^2)(y^2+K).\n$$\nRequire $R(r)=R'(r)=0$ and $R''(r)\\le0$ at fixed constants, including marginal stability. Allow both senses of rotation and every event off the coordinate axis, including polar turning points. Thus $p_\\theta^2=K-a^2\\cos^2\\theta-(J/\\sin\\theta-aE\\sin\\theta)^2\\ge0$.\n\nCount uniform solid angle in the rest sky. Include inward photons that turn and escape. There is no obscuration, redshift weight or orbital averaging. Prove the inequality for all these sources or certify a strict violation.",
+      "best_known": "[Igata, Nakashi and Ogasawara (2020), Eq. (51)](https://arxiv.org/abs/1910.12682v2) and [Gates, Hadar and Lupsasca (2021), Eq. (80)](https://arxiv.org/abs/2010.07330v2) give the near-horizon **equatorial circular** benchmark $0.5464548996\\ldots$. [Han et al. (2024), §§2–3](https://doi.org/10.1088/1572-9494/ad3745) treat general isotropic emitters. [Goodchild (2026 preprint), Results 8–9](https://doi.org/10.5281/zenodo.23136851) gives a limiting cone at arbitrary latitude for zero-angular-momentum observers and an equatorial boost.\n\n**Our note for review:** $P_*$ is the sharp limiting floor as $r\\downarrow1$. There is a uniform interval $0<r-1<\\epsilon$ on which $P>P_*$, with no explicit width claimed. At $r\\ge24$ we give $P\\ge4/5$, and everywhere $P\\ge1/4$. A subextremal example has $P<0.54$. The middle region is unresolved.",
+      "field": "gravitation",
+      "sub": "other",
+      "also": [],
+      "tags": [],
+      "status": "open",
+      "type": "conjecture",
+      "tier": "open_problem",
+      "evidence": "N",
+      "checked": "2026-12-27",
+      "verification": "expert",
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/2010.07330",
+          "title": "Photon Emission from Circular Equatorial Kerr Orbiters",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/1910.12682",
+          "title": "Observability of the innermost stable circular orbit in a near-extremal Kerr black hole",
+          "role": "background"
+        },
+        {
+          "url": "https://doi.org/10.5281/zenodo.23136851",
+          "title": "Exact results for Kerr black holes: shadow areas and perimeters, capture of slow particles, and escape from near extremal horizons",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2102.13427",
+          "title": "Photon emission from inside the innermost stable circular orbit",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2007.04022",
+          "title": "Spherical orbits around a Kerr black hole",
+          "role": "background"
+        },
+        {
+          "url": "https://doi.org/10.1088/1572-9494/ad3745",
+          "title": "Escape probability for isotropic emitters near Kerr black hole with astrometric",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2111.03243",
+          "title": "Photon escape in the extremal Kerr black hole spacetime",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2211.09344",
+          "title": "Photon emissions from Kerr equatorial geodesic orbits",
+          "role": "background"
+        }
+      ],
+      "proposers": [
+        {
+          "name": "Xinglang Zhang",
+          "affiliation": "Independent Researcher"
+        },
+        {
+          "name": "Zhiqing Cui",
+          "affiliation": "HKUST"
+        }
+      ],
+      "community_issue": 10605,
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/10605"
+    },
+    "10617": {
+      "id": "PC-091178",
+      "no": 91178,
+      "title": "Can interlacing fast and slow states improve the coherence of a driven Markov ring?",
+      "summary": "A stochastic clock has two prescribed mean holding times. How should one arrange its states and split the exit rates between the two directions? Fix $R>1$. For even $n\\ge4$ take a continuous-time Markov generator on a ring, with",
+      "statement": "A stochastic clock has two prescribed mean holding times. How should one arrange its states and split the exit rates between the two directions?\n\nFix $R>1$. For even $n\\ge4$ take a continuous-time Markov generator on a ring, with transitions from $i$ to $i\\pm1$ modulo $n$ at positive rates $k_i^\\pm$ and no other jumps. Exactly half the exit rates $r_i=k_i^++k_i^-$ equal 1 and half equal $R$. Fix the affinity per circuit by\n$$\n \\sum_i\\log(k_i^+/k_i^-)=2\\pi .\n$$\nLet $Q_n(R)$ be the supremum of $|\\Im\\lambda|/(-\\Re\\lambda)$ over every such ordering and choice of rates and every nonreal generator eigenvalue $\\lambda$, taking the quality to be zero for an all-real spectrum. Allow arbitrary dependence on $n$, with no uniform positive lower bound on directional rates.\n\nPut $s_n=2\\pi/n$, $b=R^{-1/2}$. Prove or disprove that **for every fixed $R>1$**\n$$\n C(R):=\\liminf_{\\substack{n\\to\\infty\\\\ n\\ {\\rm even}}}\\frac{6(1-Q_n(R))}{s_n^2}\n =\n B(R):=\\begin{cases}\n 4(1+b^3)/(1+b)^3,&1<R\\le4,\\\\\n 16(1-b^2)/9,&R>4 .\n \\end{cases}\n$$\nA lower cost means better coherence. No ordinary limit is required.",
+      "best_known": "[Kolchinsky, Ohga and Ito, Theorem 1](https://arxiv.org/abs/2605.15884v4) give the unrestricted sharp upper bound $\\tanh(\\pi/n)\\cot(\\pi/n)$ on quality here, corresponding to cost 1. [Xu and Meng, Theorem 1](https://arxiv.org/abs/2608.22934v2) bound oscillation frequency using directional products, which are not fixed here.\n\n**Our note for review:** $1<C(R)\\le B(R)$ for every $R>1$. The value $B$ is optimal if the fraction of adjacent pairs of unlike exit rates tends to zero. For $1<R\\le100/81$ the equality holds even for arbitrary orderings. The question remains for unrestricted orderings at larger contrast.",
+      "field": "statistical",
+      "sub": "other",
+      "also": [],
+      "tags": [],
+      "status": "open",
+      "type": "conjecture",
+      "tier": "open_problem",
+      "evidence": "N",
+      "checked": "2026-12-28",
+      "verification": "expert",
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/2605.15884",
+          "title": "Cycle affinity and winding localize eigenvalues of Markov generators",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2608.22934",
+          "title": "Kinetic heterogeneity tightens thermodynamic bounds on spectra of Markov cycles",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/1701.05848",
+          "title": "Coherence of Biochemical Oscillations is Bounded by Driving Force and Network Topology",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/1808.04914",
+          "title": "High chemical affinity increases the robustness of biochemical oscillations",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2610.23310",
+          "title": "Fundamental Bounds on the Oscillation Efficiency of Markov Networks",
+          "role": "background"
+        },
+        {
+          "url": "https://arxiv.org/abs/2606.05498",
+          "title": "Dissipation-coherence tradeoff for stochastic oscillations",
+          "role": "background"
+        }
+      ],
+      "proposers": [
+        {
+          "name": "Xinglang Zhang",
+          "affiliation": "Independent Researcher"
+        },
+        {
+          "name": "Zhiqing Cui",
+          "affiliation": "HKUST"
+        }
+      ],
+      "community_issue": 10617,
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/10617"
     }
   },
   "solutions": {
@@ -241274,7 +241395,7 @@
       "problem": "Problem 30",
       "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/10336",
       "result": "At E = 11512563/250000000 = 0.046050252 the checker verified 201 one-return coverings among 200 disjoint regions, implying topological entropy greater than 0.003474429521387210 per section return. The graph and time reversal give at least two distinct section orbits of least period 199, two of least period 200 and at least two of every least period 199a + 200b with positive integers a and b, including all integers from 39801 onward. The improvement is the energy at this point, with no claim of an energy interval or a new covering theorem.",
-      "status": "AI-checked",
+      "status": "Checker-accepted",
       "contributors": [
         {
           "name": "Mamdouh Alramadan",
@@ -248447,6 +248568,746 @@
       "date": "2026-12-27",
       "materials": "https://github.com/bochencs/pc4159-non-ultrametric-local-cluster-metastate/tree/7e609032f52914a2a74ae235fd1061d65bed2a87",
       "made_with": "GPT-6"
+    },
+    "7514": {
+      "issue": 7514,
+      "problem": "PC-15972",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/7514",
+      "result": "In the bulk 18-component GL/TDGL model on R^d (d=1,2,3) with no damping (γ=0), no particle-hole-odd time-derivative term (Γ=0), K1>0 and K2+K3≥0, no non-trivial classical solution has zero energy relative to the initial A state, decays to it at infinity with finite action, and is at rest everywhere at two distinct times. In the Tye–Wohns double-thin-wall construction, exact resonance matching is impossible whenever S_E(A^i→A^j) > (1+2C1√(σ1/σ2))·S_E(A'→B), where C1≈1.2652 (≈1.1081 for growing inner B bubbles), σ1, σ2 are the outer and inner wall tensions and S_E are the single-barrier Euclidean actions.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Yixiong Chen",
+          "affiliation": "Johns Hopkins University"
+        }
+      ],
+      "grade": "C",
+      "verification_report": [
+        {
+          "checker": "claude-sonnet-5-6",
+          "checked": "The system ran part of the code and verified 4 of 7 claims. It consulted 5 literature sources. Closest related result: Cardella, Elitzur & Rabinovici, arXiv:0807.1732, Sec. III.A: the same zero-energy no-go in any dimension, stated to extend straightforwardly to any number of interacting scalar fields.",
+          "limits": "I found no publication applying a no-go to the 3He K1,K2,K3 functional, and arXiv:2401.07878 calls the multicomponent case unclear. But K3 d_k A*_j d_j A_k differs from K3 |div A|^2 by a total derivative, so the equations of motion are those of a pointwise non-negative gradient energy (K1>0, K2+K3>=0) and the extension is routine. The submission's emphasis on pointwise indefiniteness overstates the difficulty. Theorem 1 should say that the K-term gradient energy differs by a total derivative from a positive form, and present itself as a corollary of the multi-field statement in arXiv:0807.1732. Theorem 1 covers only the conservative model (gamma=0, Gamma=0), E=0 and global constant-time turning points."
+        }
+      ],
+      "submitted": "2026-12-25",
+      "date": "2026-12-27",
+      "materials": "https://github.com/Schuture/physics-commons-solutions/tree/8bb22f5fed22db385b1057392e65c575bd4d045e/swarm/PC-015972"
+    },
+    "7515": {
+      "issue": 7515,
+      "problem": "PC-15978",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/7515",
+      "result": "For bulk R-3bar α-RuCl₃ in classical/linear spin-wave theory, when the interlayer terms preserve the zigzag mirror plane (ΔK'=0, ΔΓ^xy=ΔΓ^xz), they act as stacking-dependent shifts of the 2D couplings (s_zz=+1 for ZZ1, -1 for ZZ2; 2-parameter XXZ c1 tensor). Retracting the earlier sign-only no-go claim, the minimal {j_c1, K_c2} model (MB1, J_c2=J_c2'=0) can produce both the ZZ1→ZZ2 transition and the 13.5 T (0,0,L) dispersion sign ω(0,0,0)>ω(0,0,1.5) for both signs of j_c1 (since ω(0,0,1.5) also contains J_perp^{c,eff}). However, replacing the sign condition by the observed 13.5 T bandwidth Δω_c=1.30±0.30 meV in an unconstrained 20×10^6-draw uniform rescan with no cut on K_c2/j_c1 (K∈[-20,-1], Γ∈[0.5,12], Γ'∈[-2,5], j_c1, K_c2∈[-2,2] meV at g_ab=2.5, η_c=0.60) gives 8/102,654 generous-box (3/24,933 Möller-box) points with ZZ1→ZZ2 and ω(0,0,0)>ω(0,0,1.5) but 0/102,654 (0/24,933) reaching Δω_c≥0.7 or ≥1.0 meV; global optimization caps max Δω_c at 0.370/0.187 meV in the Möller box (0.537/0.761 meV in the generous box) for j_c1>0/<0, and under the baseline five-observable scalar likelihood (|j_c1|, |K_c2|≤1.5 meV) MB1 incurs MAP min χ²_tot=17.73 (j_c1>0) and 19.55 (j_c1<0). (Shortened; the full text is in the linked submission.)",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Yixiong Chen",
+          "affiliation": "Johns Hopkins University"
+        }
+      ],
+      "grade": "C",
+      "verification_report": [
+        {
+          "checker": "claude-sonnet-5-6",
+          "checked": "The system ran part of the code and verified 3 of 5 claims. It consulted 5 literature sources. Closest related result: Cen and Kee (arXiv:2504.11458): symmetry-constrained XXZ c1 plus Kitaev-type c2 interlayer model explaining ZZ1 to ZZ2 in R-3; with Janssen et al. (arXiv:2002.11727) R-3 3D models matched to the 1.3 meV bandwidth.",
+          "limits": "I found no earlier joint Bayesian refit with these interlayer terms, but the search was short (web plus forward citations, one search timed out), so novelty of the refit is not established firmly. No earlier Commons submissions. chi2=0.00 for MB1b is not a goodness-of-fit result: 9 free parameters against 5 data and 2 priors. Ask the author to say so. Gamma_tot=8.75+-0.65 is a Gaussian recast of an allowed range (7.5 to 10 meV, Moller et al.) and is combined with a bare-LSWT bandwidth; MB1b then predicts omega(0,0,0)=5.42 meV against 4.3 or 4.90 meV observed. The author discloses the offset."
+        }
+      ],
+      "submitted": "2026-12-25",
+      "date": "2026-12-27",
+      "materials": "https://github.com/Schuture/physics-commons-solutions/tree/4307016c5e6b6dbc324b75f70a6d252f6d88a15b/swarm/PC-015978"
+    },
+    "7778": {
+      "issue": 7778,
+      "problem": "PC-12678",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/7778",
+      "result": "Moving the cut on the same regular continuation preserves the total action while the induced $(b_h,\\chi_h)$ can vary. In pure dS, $Hb=\\cosh(Hy_f)$ allows a continuous range $Hb_h=\\sinh(Hy_h)$ with $0<y_h<y_f$. A scalar example in Theorem 1 shows how the field changes as well. For the quadratic $m^2/H^2=20/9$ saddle with $|\\phi_0|=0.8$ and $Hy_f=6$, the minus ray $x_r-\\pi/(2H)$ connects smoothly via $\\Gamma_-$ to the regular South Pole, whereas the plus ray $x_r+\\pi/(2H)$ is **not** shown to be a regular Euclidean AdS filling: following it down to $y=0$ reaches $|a|\\approx1.25$ instead of a regular origin, $\\Gamma_+$ terminates at a crunch branch point near $H\\tau\\approx2.85+0.31i$, and reaching the plus asymptotics from the South Pole requires the **upper homotopy class** passing above branch points near $H\\tau\\approx2.29+1.23i$ and $2.85+0.31i$ (a connector above $Hy\\approx1.24$; going along the real axis and then up gives a different continuation). Treating $x_r+\\pi/(2H)$ as an asymptotic ray of this continuation rather than a second EAdS leg, the regulated ray actions at $Hy_h=6$ are $-8.996-32.705i$ (minus leg) and $-10.412-41.204i$ (plus ray) in $H=1$ units. Their difference decays as $e^{-Hy_h/3}$, and both tend to $-2.34050-38.09314i$ in the same scheme. Their leading boundary metrics agree. **Only the rescaled scalar sources remain distinct** on the two rays, with phases $e^{\\pm i\\pi\\lambda_-/2}$ relative to the same dS coefficient, $\\lambda_-=4/3$. (Shortened; the full text is in the linked submission.)",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Yixiong Chen",
+          "affiliation": "Johns Hopkins University"
+        }
+      ],
+      "grade": "C",
+      "verification_report": [
+        {
+          "checker": "claude-sonnet-5-6",
+          "checked": "The system ran part of the code and verified 7 of 10 claims. It consulted 6 literature sources. Closest related result: Hertog and Hartle, Holographic No-Boundary Measure (arXiv:1111.6090): contour freedom between dS and EAdS representations, limiting scalar phase independent of the interior (Sec. V, Eq. 5.14) and no finite part from the horizontal branch (Appendix A), for 2<m^2/H^2<9/4.",
+          "limits": "No earlier Commons submissions. I found no source with the explicit two-cut counterexample or the branch-point map of this particular shot, but the searches were brief and not exhaustive. Lehners (2303.08802, 2023) still lists uniqueness of the split as a question, so a clean negative statement about the bulk equations may have some value. result_draft.json is present although several files say it was removed; RESPONSE.md also has an empty link to the revised files. No trajectory supplied (only available on request). Provenance per the issue: Gemini agents, with Claude and GPT used in editing and revision."
+        }
+      ],
+      "submitted": "2026-12-25",
+      "date": "2026-12-27",
+      "materials": "https://github.com/Schuture/physics-commons-solutions/tree/920c2a230b72e21f63c97a1b6cb1eb54da0805c8/swarm/PC-012678"
+    },
+    "7779": {
+      "issue": 7779,
+      "problem": "PC-12739",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/7779",
+      "result": "For n-Si/a-TiO₂/NiFe in 1.0 M KOH at 298.15 K under AM1.5G illumination ($J_L=35$ mA cm$^{-2}$), we use a buried $n$–$p^+$ junction at 1.53 V vs RHE for the intact-film operating map. As OH⁻ deactivates conducting defects, the resistance of the passivated region increases. Subsequent thinning can raise the current even as protection is lost. With a saturated OH⁻ supply, fast irreversible reaction, negligible dissolution, large Péclet number and approximately constant potential drop across that region, the drift model gives $\\ell_p^2=2K_{\\rm drift}\\lambda t$ with $K_{\\rm drift}=D_{\\rm ion}\\Delta\\psi_{\\rm ox}/V_T$. For $\\nu=N_{d,0}/c_{\\max}$ and **assumed per-ion mobility** $b=b_0(1-c/c_{\\max})$, $\\lambda_{\\rm vac}=(\\sqrt{1+\\nu}-\\sqrt{\\nu})^2$. For six $\\nu$ values from 0.05 to 2, the finite-field simulation using this same mobility differs from the drift coefficient by 1.8–9.9% at the original samples and 2.0–11.0% with finer resolution and near-half passivation sampling (§3.3). With constant mobility the corresponding saturated drift balance gives $\\lambda_{\\rm const}=1/(1+\\nu)$. At fixed depth the ratio of vacancy-dependent to constant-mobility times is 1.694 at $\\nu=0.1$ and tends to four as $\\nu$ becomes large. Increasing large $\\nu$ tenfold increases the time about tenfold in either case, other inputs held fixed. **Withdrawal of buried-junction pinhole shunt boundary.** (Shortened; the full text is in the linked submission.)",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Yixiong Chen",
+          "affiliation": "Johns Hopkins University"
+        }
+      ],
+      "grade": "C",
+      "verification_report": [
+        {
+          "checker": "claude-sonnet-5-6",
+          "checked": "The system ran part of the code and verified 4 of 7 claims. It consulted 4 literature sources. Closest related result: Ros et al. 2019 (doi:10.1021/acsami.9b05724) already report, experimentally, self-passivation of ALD TiO2 photoanode coatings and propose field-driven OH- ingress as the cause; I found no published version of this specific front law or operating map.",
+          "limits": "No earlier Commons submissions. Ingredients are standard: exclusion (vacancy-limited) drift flux, trap-limited front, Ohm's law thickness thresholds, pore-plus-access resistance. Literature search was brief (two pc searches timed out; three web searches). The problem asks about composition and microstructure; the final map is intact-film only and pores no longer affect voltage, current or rates. Dissolution rate, Si attack rate and Cl acceleration are imposed inputs, so the chemical degradation rate is largely prescribed, not predicted."
+        }
+      ],
+      "submitted": "2026-12-25",
+      "date": "2026-12-27",
+      "materials": "https://github.com/Schuture/physics-commons-solutions/tree/d91181e7ca9fed1e7c71a962034629d10b376fa7/swarm/PC-012739"
+    },
+    "7783": {
+      "issue": 7783,
+      "problem": "PC-15678",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/7783",
+      "result": "In a clean-limit, kz-warped three-band tight-binding BCS model with self-consistent λ(0) fixed at 134 nm and assumed point-by-point independent errors σᵢ=√(0.005²+(0.05yᵢ)²) on 20 digitized Landaeta et al. data points (T/Tc≤0.50), we define a joint fit by χ²/N≤1.5 (dividing by N=20, not N−k) together with the NishiZaki et al. specific-heat gap window Δ_eff^SH∈[0.174,0.234] meV. Under specular boundaries with independently varied sheet gaps on [0.15,0.40]³ meV (1000-point grid), all three phenomenological band-selective partitions with a horizontal node on γ admit joint fits: VVH (α,β vertical, γ horizontal; 121/1000; equal 0.26 meV gives χ²/N=0.52, D_SH=0.233 meV; 3D best (0.30,0.26,0.24) meV gives χ²/N=0.50, D_SH=0.228 meV), HVH (α,γ horizontal, β vertical; 45/1000; best (0.40,0.26,0.22) meV gives χ²/N=0.71, D_SH=0.230 meV at GL_8×8), and narrowly VHH (α vertical, β,γ horizontal; 3/1000; best (0.26,0.40,0.20) meV gives χ²/N=1.40 at GL_8×8, 1.41 at GL_6×6, D_SH=0.228 meV). (Shortened; the full text is in the linked submission.)",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Yixiong Chen",
+          "affiliation": "Johns Hopkins University"
+        }
+      ],
+      "grade": "B",
+      "verification_report": [
+        {
+          "checker": "claude-sonnet-5-6",
+          "checked": "The system did not run the code and verified 5 of 7 claims. It consulted 6 literature sources. Closest related result: Landaeta et al. (arXiv:2312.05129) computed nonlocal single-band cylindrical vertical-only and horizontal-only curves and left mixed nodes open; Roising et al. (arXiv:2404.19365) did the multiband nonlocal calculation for B1g vertical-node gaps.",
+          "limits": "No earlier Commons submissions. I found no prior mixed-node nonlocal comparison, but the search was limited: Semantic Scholar and OpenAlex returned rate-limit errors, so coverage rests on web search and a partial citation list. No AI trajectory supplied although the work was agent-produced (records offered on request). Band-selective VVH/HVH/VHH are phenomenological, not single irreps (disclosed)."
+        }
+      ],
+      "submitted": "2026-12-25",
+      "date": "2026-12-27",
+      "materials": "https://github.com/Schuture/physics-commons-solutions/tree/d4c120fdcdc39a6ccf2f4832a788d2e5e6b31020/swarm/PC-015678"
+    },
+    "7821": {
+      "issue": 7821,
+      "problem": "PC-12045",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/7821",
+      "result": "In a paramagnetic bilayer e_g Hubbard model of La₃Ni₂O₇ (Luo et al. hoppings, about 29.5 GPa, n=3 per Ni dimer, β=145 eV⁻¹ / about 80 K, U=3.7 eV, J=0.6 eV), two-site slave-boson (RISB) calculations on a 96×96 mesh put the M-point zero-frequency sign diagnostic D_M at -0.035 eV (quasiparticle maximum -0.026 eV; γ absent) without double-counting subtraction and +0.095 eV (quasiparticle maximum +0.065 eV; γ present) with self-consistent Hartree-Fock subtraction. Single-site RISB keeps γ across all ten tested U values up to 5.0 eV at J=(0.6/3.7)U without subtraction, while the Table-1-truncated Sakakibara et al. hoppings give D_M = -0.078 eV (quasiparticle maximum -0.059 eV; γ absent) on the same 96×96 mesh in two-site RISB even with the subtraction. In six-bath-orbital exact-diagonalization cluster DMFT using the (1,2,1,2) layout in (x+, z+, x-, z-) order, D_M is -0.0605 eV without subtraction (impurity filling ≈2.72) and +0.070 eV (impurity filling 2.59 against a lattice target of 3) with self-consistent Hartree-Fock subtraction. (Shortened; the full text is in the linked submission.)",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Yixiong Chen",
+          "affiliation": "Johns Hopkins University"
+        }
+      ],
+      "grade": "C",
+      "verification_report": [
+        {
+          "checker": "claude-sonnet-5-6",
+          "checked": "The system ran part of the code and verified 5 of 7 claims. It consulted 8 literature sources. Closest related result: Ryee, Witt, Wehling (arXiv:2310.17465, PRL 133, 096002): two-site CDMFT at U=3.7, J=0.6 eV, about 80 K, (different Wannier hoppings) where interlayer correlations remove the gamma pocket; for the bulk at 30 GPa, DFT+CDMFT (arXiv:2606.07199) puts gamma below E_F.",
+          "limits": "New only narrowly: I found no earlier publication of these two-site RISB D_M values or of the sign flip between no subtraction and HF subtraction on the Luo hoppings. The search was short and the paper-index searches returned nothing, so this is not exhaustive. The interlayer-correlation effect is known, and two-site RISB on this material exists (arXiv:2503.12412). No prior Commons submissions. ED-CDMFT sign depends on bath layout and impurity filling is 2.48-2.87 against 3; it carries no evidential weight and could be dropped from the Result field. The RISB solver accepts other roots: from R=[.6,.5,.6,.5] with hf_sc it reports convergence at D_M=+11.8 eV (nk=48). Root selection relies on the initial guess; free energies are not compared for hf_sc."
+        }
+      ],
+      "submitted": "2026-12-25",
+      "date": "2026-12-27",
+      "materials": "https://github.com/Schuture/physics-commons-solutions/tree/a7b32472b7422671484c7e43c8f7a91ab3a287c2/swarm/PC-012045"
+    },
+    "7991": {
+      "issue": 7991,
+      "problem": "PC-15722",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/7991",
+      "result": "For 87Rb |1,1⟩ + 40K87Rb (v=0, N=0, m_I = −4, +1/2) at 480 nK and 30 G, exchange-symmetry-resolved RRKM counting with a spin-free baseline τ0 = 3.38 ns and one effective open channel gives 0.0105 μs (3.11×; 0.0202 μs in P_tot = +1) for pure isotropic Fermi-contact mixing at J_r = 0 with total spin F conserved, 0.050 μs (14.75×; 0.0946 μs in P_tot = +1) at J_r = 0 and fixed M_F only with an added F-mixing term such as the Zeeman interaction, and 1.98 μs (585.6×; max sector 4.26 μs; 3.68 μs in P_tot = +1; 6.44 μs at τ0 = 11 ns) as the model-independent RRKM upper bound for all 288 spin states and all J_r with total J conserved, against the measured 0.39(6) ms. In sparse-regime MQDT including exact threshold derivatives dA/dE and dG/dE, the threshold scale τ_thr = 0.90 μs gives median |⟨Q⟩| = 0.85–0.93 μs across spin-free through conserved-J all-spin/all-J_r mixing with P(|⟨Q⟩| > 390 μs) = 0.0000. (Shortened; the full text is in the linked submission.)",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Yixiong Chen",
+          "affiliation": "Johns Hopkins University"
+        }
+      ],
+      "grade": "C",
+      "verification_report": [
+        {
+          "checker": "claude-sonnet-5-6",
+          "checked": "The system ran part of the code and verified 4 of 8 claims. It consulted 6 literature sources. Closest related result: Xu and Bohn (arXiv:2604.12063) argue that spin degrees of freedom raise the KRb+Rb density of states by only a factor of 144, leaving the system sparse with an unchanged predicted time delay (about 0.5 us times the coupling x).",
+          "limits": "No earlier Commons submissions. The explicit F-, J- and exchange-resolved counting for this entrance channel was not found in my limited searches. The sparse-MQDT part extends Xu and Bohn by adding threshold derivatives. Bause et al. (arXiv:2211.10223) already discuss hyperfine enhancement of the phase space at conserved total angular momentum, for tetramers. The Result text calls 1.98 us the model-independent upper bound; solution.md gives 3.68 us as the full bosonic bound (12 us with tau0 = 11 ns). Quote the largest value as the bound and drop 'model-independent', since it depends on RRKM, tau0 and one open channel. The conserved-J condition does not hold in the measurement (B = 30 G, E = 17 V/cm) once J_r is broken; any published summary should keep the condition in the headline."
+        }
+      ],
+      "submitted": "2026-12-25",
+      "date": "2026-12-27",
+      "materials": "https://github.com/Schuture/physics-commons-solutions/tree/cea524e7f2e3cc8d6bf2e22a007bd33e33f5f5c3/swarm/PC-015722"
+    },
+    "8005": {
+      "issue": 8005,
+      "problem": "PC-11682",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/8005",
+      "result": "In the minimal 3+2 seesaw (m_lightest = 0, M̄ = 0.5–70 GeV, ΔM/M̄ ≤ 0.1), decay-time oscillations can resolve the physical splitting ΔM even when the two mass peaks overlap, whereas the CP asymmetries studied in oscillations and meson or W decays give estimated signal-to-noise ratios below one for Re ω on the Im ω ≥ 1 benchmark scans. We find two benchmark sets with projected relative BAU error σ(Y_B)/|Y_B| ≤ 0.5 without fitting the observed BAU, assuming zero-background detector models, independent laboratory inputs, and momentum-averaged kinetics, and excluding kinetic-theory uncertainty. **Phase coverage.** The Majorana phase η multiplies the second PMNS column by exp(iη) (α_21 = 2η, α_31 = 0); quoted phases are central values in radians. Neither window claims a continuous η interval or coverage near zeros of Y_B in either ordering. **(a) SHiP oscillations without measuring Re ω.** The BAU claim covers only passing cells at **η = 1.35 rad (IH, M̄ = 0.5–1.5 GeV)** and **η = 1.00 rad (NH, M̄ = 0.75–1.5 GeV)**, with U² ≤ 10⁻⁷ and an extra NuFIT 6.0 IC19 IH cap U² ≤ 3 × 10⁻⁸ at 1.5 GeV. Under U² ≤ 10⁻⁷ and the detector cuts (≤ 20% Cramér–Rao error, ≥ 3σ vs. both Majorana and Dirac hypotheses), the archived SHiP map (η = 0.50) gives **5.6 × 10⁻⁹ to 1.8 × 10⁻⁵ eV** (IH, 152 cells; lower edge 1.8 × 10⁻⁸ eV, 110 cells, with the IC19 cap) and **1.0 × 10⁻⁸ to 1.8 × 10⁻⁵ eV** (NH, 108 cells; none at 0.5 GeV). (Shortened; the full text is in the linked submission.)",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Yixiong Chen",
+          "affiliation": "Johns Hopkins University"
+        }
+      ],
+      "grade": "C",
+      "verification_report": [
+        {
+          "checker": "claude-sonnet-5-6",
+          "checked": "The system ran part of the code and verified 4 of 7 claims. It consulted 8 literature sources. Closest related result: Sandner, Hernández, López-Pavón, Rius (arXiv:2305.14427): for singlets degenerate above the electroweak transition, δ plus e, μ, τ mixings fix the BAU; with Hernández et al. (arXiv:1606.06719): SHiP plus 0νββ can in principle predict the BAU for inverted ordering.",
+          "limits": "No earlier Commons submissions. I found no source with this error-propagated window (physical ΔM far below the induced splitting, both orderings); the search was short and OpenAlex citation lookup was rate-limited. Ingredients are known: ΔM oscillation reach at SHiP (1912.05520) and FCC-ee (2308.07297), 0νββ constraints on 2Re ω+φ (2407.10560), predictivity in degenerate limits (2305.14427, 1606.06719). The framing (SHiP oscillations resolving ΔM) invites the reading that the measured ΔM feeds the prediction; in window (a) Y_B is nearly independent of it. No discussion of the cancellation (and radiative stability) needed for ΔM far below the induced splitting; cf. arXiv:1609.09069 around Eq. (30)."
+        }
+      ],
+      "submitted": "2026-12-25",
+      "date": "2026-12-27",
+      "materials": "https://github.com/Schuture/physics-commons-solutions/tree/1752b7b36771886c8dafad30290f2b6edd0bc15c/swarm/PC-011682"
+    },
+    "8007": {
+      "issue": 8007,
+      "problem": "PC-15853",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/8007",
+      "result": "For linearized fluctuations on a fixed nondispersive draining-bathtub vortex (vacuum horizon inputs, thermal exterior input of occupation n_env; g = ergoregion gain |R_m|²−1, h = Hawking occupation at |ω−mΩ_H|, Γ_m = 1−|R_m|²), out|dn is entangled in non-superradiant modes iff n_env < Γ_m/(1−Γ_m), and out|down in superradiant modes iff g(1+n_env+h) − n_env·h > 0; numerically, at zero bath temperature the integrated out|down entanglement rate overtakes the out|dn rate at B/A = 0.9893. In a prescribed dispersive Bogoliubov draining-vortex model, the superradiant threshold is set by the horizon rotation rate mΩ(r_H) = 0.30750 (for m = 3, shifted to ω_SR = 0.30283 at ξ = 1.0), and the mismatch with a two-stage cascade at interior readout r_in = 10 already arises in the zero-dispersion limit ξ → 0 from interior Bogoliubov mode mixing S^(int) between r_H = 19.41 and r_in = 10 (at ω = 0.40, m = 3, r_out = 46, anomalous-to-normal ratios are 0.16396 vs 0.04785 and 0.57799 at ξ → 0 versus 0.16527 vs 0.04770 and 0.57617 at ξ = 0.25, with |S_slow,in|² = 0.72926 vs 0.72784); relative to the exact ξ → 0 three-stage cascade S^(int)S^(ext)S^(H), the finite-ξ shift at ω = 0.40, ξ = 0.25 is below 1% (Δr_out/r_out = +0.80%), growing to +15.5% in r_out and +5.9% in LN(out|int) at ξ = 1.0.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Yixiong Chen",
+          "affiliation": "Johns Hopkins University"
+        }
+      ],
+      "grade": "C",
+      "verification_report": [
+        {
+          "checker": "claude-sonnet-5-6",
+          "checked": "The system ran part of the code and verified 5 of 6 claims. It consulted 6 literature sources. Closest related result: Agullo, Brady, Delhom and Kranas (arXiv:2307.06215): the same horizon-squeezer plus ergoregion Gaussian cascade with thermal inputs and LN, for Kerr; for rotating polariton fluids, Delhom et al. (arXiv:2310.16031) treat superradiant entanglement with thermal input.",
+          "limits": "I found no earlier public computation of these draining-bathtub numbers, but the search was short: two 'files/pc search' queries and one citedby call timed out without output. New content is incremental (specific numbers, crossover, three-stage dispersive model). The protocol's +-m difference also changes the Hawking occupation (the author notes this), and the mixing-excess formula (|R|^2-1)h is a product of horizon and ergoregion quantities; it relies on calibration and identities more than on an isolating measurement. Model 2 prescribes constant density with a radial speed going from 1.5 to 0.1, which does not satisfy stationary continuity; this is only partly covered by the stated non-self-consistency caveat."
+        }
+      ],
+      "submitted": "2026-12-25",
+      "date": "2026-12-27",
+      "materials": "https://github.com/Schuture/physics-commons-solutions/tree/19dcd2aa6dc52fedf62f7f532107ccba93d0604f/swarm/PC-015853"
+    },
+    "8016": {
+      "issue": 8016,
+      "problem": "PC-11337",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/8016",
+      "result": "In the sampled single-gluon rcBK plus Pythia 8.319 colour-octet model (with no colour-singlet contribution assumed), showering and fragmentation strongly reduce the normalized low-angle Au/p band ratio R(c_A) at two benchmark points while preserving sensitivity to the nuclear input (with δR = R(0.5) − R(1) for halving the nuclear initial-condition factor c_A from 1 to 0.5). At √s = 89 GeV (x_B = 0.003, Q² = 18 GeV², first band [0.20, 0.35) rad; 60,000 attempts per target), the inclusive matched hard and final Au/p ratios R(1) are 0.7292 ± 0.0108 and 0.9673 ± 0.0032 (0.5701 ± 0.0188 and 0.9591 ± 0.0037 for 2E < Q); halving c_A shifts the final ratio by δR = +0.01741 ± 0.00276 inclusive and +0.01877 ± 0.00329 for 2E < Q (signed secants in ln Q_s(x_B) of −0.04401 ± 0.00697 and −0.04746 ± 0.00831). At the nominal equal-energy √s = 140 GeV comparison (hypothetical for gold; x_B = 10⁻³, Q² = 10 GeV², first band [0.10, 0.25) rad; 300,000 events each for p, Au(1) and Au(0.5)), the inclusive matched hard and final ratios R(1) are 0.8421 ± 0.0054 and 0.9665 ± 0.0009 (0.4991 ± 0.0241 and 0.9664 ± 0.0014 for 2E < Q); halving c_A shifts the final ratio by δR = +0.01701 ± 0.00081 inclusive and +0.01489 ± 0.00146 for 2E < Q, with signed secants of −0.03401 ± 0.00162 and −0.02979 ± 0.00291 per unit c_A and −0.04388 ± 0.00209 and −0.03843 ± 0.00376 per unit ln Q_s(x_B). (Shortened; the full text is in the linked submission.)",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Yixiong Chen",
+          "affiliation": "Johns Hopkins University"
+        }
+      ],
+      "grade": "C",
+      "verification_report": [
+        {
+          "checker": "claude-sonnet-5-6",
+          "checked": "The system ran part of the code and verified 4 of 6 claims. It consulted 5 literature sources. Closest related result: Ke, Liu, Shi, Wang and Zhou, arXiv:2609.04964 (Sep 2026): a fuller eHIJING simulation with nonlinear initial-state radiation, remnants and hadronization already finds the parton-level nuclear signal in the NEC strongly diluted at hadron level (e+p and e+Au nearly indistinguishable). The partonic observable is from Liu et al., arXiv:2301.01788.",
+          "limits": "New only in the narrow sense: the rcBK + Pythia octet estimates of the response to halving c_A and the fixed-reference LL marker were not found elsewhere. The search was limited (pc search/citedby did not return in time; two web searches). No earlier Commons submissions are listed. Headline wording: the 'Result' field says the Au/p 'ratio' is reduced; it should say the contrast |1-R|. Normalization dependence (computed from the shipped replicas, low band): per-event Au/p hard to final is 0.986 to 1.149 at 89 GeV and 1.279 to 1.151 at 140 GeV, against three-band R of 0.73 to 0.97 and 0.84 to 0.97. Per event, Au(0.5) final is 1.095 and 1.081, so halving c_A lowers the ratio. The low/high-band tilt is still diluted and the response is still nonzero."
+        }
+      ],
+      "submitted": "2026-12-25",
+      "date": "2026-12-27",
+      "materials": "https://github.com/Schuture/physics-commons-solutions/tree/c028c34dd4762b0a749babce295147126a445cc1/swarm/PC-011337"
+    },
+    "8181": {
+      "issue": 8181,
+      "problem": "PC-15920",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/8181",
+      "result": "For connected finite-state Markov promoter models with exact detailed balance and mass-action TF binding, a concentration-independent T_C with varying P_ON is impossible for N≤3, for N=4 unless P_min=0 and P_max=1, and for N=5 with 0<P_min<P_max<1, while explicit exact constructions exist at N=4 (P_min=0, P_max=1), 5 and 6. A 30-state, 14-site MWC-squared model gives T_C=1.37 min at all concentrations (V=0.730/min), P_max/P_min=1000, TF residence times 1.0–7.15 s, Hill coefficient 3.198, autocorrelation mismatch 5.0e-3 from a two-state process, and 1.8212 bits information capacity. For two-row M-site ladders with uniform binding rate, unbinding rates within a ratio Ω, and P_min=1/(E+1), P_max=E/(E+1), detailed balance requires Ω^M≥E².",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Yixiong Chen",
+          "affiliation": "Johns Hopkins University"
+        }
+      ],
+      "grade": "B",
+      "verification_report": [
+        {
+          "checker": "claude-sonnet-5-6",
+          "checked": "The system ran part of the code and verified 6 of 7 claims. It consulted 2 literature sources. Closest related result: Zoller, Benichou, Gregor, Tkacik, PNAS 123, e2524855123 (2026), 10.1073/pnas.2524855123 / arXiv:2507.12395: T_C invariance is impossible on the equilibrium manifold of the 4-state cycle model; arbitrarily complex equilibrium models are left open.",
+          "limits": "No accepted or other earlier Commons submissions are listed. Web searches found no earlier equilibrium construction. Forward-citation queries and one literature search timed out, so novelty rests on a limited search. The 4-state chain does not contradict Zoller: their cycle uses a single TF site, the chain uses occupancies 0-2. The conclusion in the summary of solution.md (item 3) says broken detailed balance is 'strictly required' for N<=3, restricted N=4/5 and M<=5 ladders. The theorems only exclude exact invariance (or exact symmetric endpoints with b in the stated window); the data have error bars, so approximate equilibrium fits are not excluded by these statements. The 30-state model needs concentration-independent isomerization rates tuned occupancy by occupancy (spanning about 7e-4 to 0.73 per min) and occupancy-dependent unbinding rates; no robustness analysis of this model is reported."
+        }
+      ],
+      "submitted": "2026-12-26",
+      "date": "2026-12-27",
+      "materials": "https://github.com/Schuture/physics-commons-solutions/tree/3768b9403506366977953a268adb77f672917fa5/swarm/PC-015920"
+    },
+    "8202": {
+      "issue": 8202,
+      "problem": "PC-15697",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/8202",
+      "result": "For rotating Navier–Stokes turbulence in a 2π-periodic cube with only k_z≠0 modes forced, a Lorentzian-broadened helical EDQNM3 equation (slow polarization kept, wave polarization dropped, additive triad damping with a phenomenological rotation-suppressed eddy rate, λ=0.36, no fitted constants) is tested on 9 steady no-condensate runs (Ro=0.025–0.20, k_f=8 and 12, α_S=0.5–4, α_all=0.5; including Ω=20, α_S=0.5, whose energy-budget errors +0.006 and +0.012 lie within the steady-run spread). Taking the measured DNS slow-mode spectra E_2D and E_w as inputs in addition to the measured DNS wave spectrum E_W, and using the measured DNS total 3D energy spectrum E(k)=E_W(k)+E_S(k) in the damping rate, gives transferred fractions P_{W→S}/ε of 0.69–1.29 times DNS (0.79 on Ω=20, α_S=0.5). Solving E_2D and E_w self-consistently from the steady slow-mode balance instead of taking them as inputs, while still using the measured DNS wave spectrum E_W and the measured total energy spectrum E(k) in the damping rate, gives 0.56–1.16 times DNS across all 9 steady runs (0.56 on Ω=20, α_S=0.5; 0.61–1.16 on the 8 runs with α_S≥1 or α_all=0.5); computing the damping rate with no slow-mode spectral input gives 0.60–1.16 times DNS with wave-only E_W(k) and 0.58–1.16 times DNS with self-consistently iterated E_W(k)+E_S^{SC}(k). (Shortened; the full text is in the linked submission.)",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Yixiong Chen",
+          "affiliation": "Johns Hopkins University"
+        }
+      ],
+      "grade": "B",
+      "verification_report": [
+        {
+          "checker": "claude-sonnet-5-6",
+          "checked": "The system ran part of the code and verified 4 of 7 claims. It consulted 3 literature sources. Closest related result: Gome & Frishman, Phys. Rev. X 16, 031013 (2026), doi:10.1103/rjxp-pcy2: near-resonance-broadened quasi-linear kinetic theory for wave-to-2D transfer WITH a condensate, checked against DNS; it leaves the no-condensate case open.",
+          "limits": "No accepted earlier Commons submissions (prior_solutions.json is empty). arXiv:2512.05253 v4 is likewise a mean-wave theory with a large-scale 2D flow. Ingredients (EDQNM, helical basis, rotation-suppressed damping) are standard; the new part is the no-condensate numerical comparison. Search was limited: forward-citation queries timed out, so 'yes' means no prior found, not an exhaustive negative. 'No fitted constants' is literally true, but the combination (rotation-suppressed rate, additive Gamma, Lorentzian kernel) was chosen among about 12 variants evaluated on the same DNS; the headline ranges have no held-out test. Receiving wavenumbers: the closed model matches the DNS peak k_perp in only 3 of 7 runs, and 2D/vertical channels err by -53% to +68%, so the 'which wavenumbers' half of the question is only partly addressed."
+        }
+      ],
+      "submitted": "2026-12-26",
+      "date": "2026-12-27",
+      "materials": "https://github.com/Schuture/physics-commons-solutions/tree/18cc401da6b0a668dd8a7a4d60c56c0e964e7b18/swarm/PC-015697"
+    },
+    "8388": {
+      "issue": 8388,
+      "problem": "PC-15783",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/8388",
+      "result": "For spherical subhalos (10^5-10^6 M_sun, plus 10^8-10^9 M_sun overlap, in a 10^13 M_sun host at z=0.5) under two velocity-dependent SIDM models, using 1D gravothermal-fluid (GTF) runs cross-checked by softening-free kinetic SphDSMC under the same 250-particle-mean central-density definition (rho_bar(<M_250) = 10^3 rho_s), our new results are: (1) in a compact static Hernquist baryonic potential (BM10_c shape, sigma_tilde=0.5), kinetic collapse is systematically slower than the matched-initial-condition NFW-calibrated (alpha=0.5, beta=0.90) fluid model, by +14.3% +/- 2.5% (SE; SD +/-4.9% across 4 seeds at N_p=10^5 with default nshell_max=4096: 180.75 +/- 3.89 vs 158.13 t_0; +16.2% +/- 2.5% vs binned-IC 155.60 t_0), rising to +27.6% at N_p=3x10^5 (199.22 vs 156.17 t_0) and +26.8% to +31.0% at N_p=10^5 once local core scattering shells (nshell_max=32-128) are enforced (also +27.6% on a clean-IC control), whereas the matched-rho_bar_250 projected profile at 0.1 r_s agrees within +0.006 dex in M_2D at N_p=3x10^5. (Shortened; the full text is in the linked submission.)",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Yixiong Chen",
+          "affiliation": "Johns Hopkins University"
+        }
+      ],
+      "grade": "C",
+      "verification_report": [
+        {
+          "checker": "claude-sonnet-5-6",
+          "checked": "The system ran part of the code and verified 3 of 8 claims. It consulted 5 literature sources. Closest related result: For isolated and truncated NFW halos, van den Bosch & Tokayer (arXiv:2610.28890) calibrated the fluid model against SphDSMC at 1e6 particles; with static baryons, Zhong, Yang & Yu (arXiv:2306.08028) calibrated a fluid model against N-body runs.",
+          "limits": "I found no earlier statement of this specific kinetic-vs-(0.5,0.90) offset in a BM10_c-shaped potential; the search was short, so this is not proof of novelty. No earlier Commons submissions are listed. Materials README.md is stale (19.4% offset) and inconsistent with the issue and solution.md. Zhong, Yang & Yu (arXiv:2306.08028) is absent from the references and closest prior result."
+        }
+      ],
+      "submitted": "2026-12-26",
+      "date": "2026-12-27",
+      "materials": "https://github.com/Schuture/physics-commons-solutions/tree/4732a83a8442a77a40a8b401341de12b46ea5a3e/swarm/PC-015783"
+    },
+    "8498": {
+      "issue": 8498,
+      "problem": "PC-15572",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/8498",
+      "result": "With the released BAO covariances and a flat w0-wa prior on the 30x30 grid, we reproduce Kim et al.'s baseline mixed-triple (0.6766, 0.3111, 147.05) values, including Appendix B.2's per-quantity nested value 26.0 (25.95) and the matrix nested rule Sigma_12 = C_DR2 (matched quantities) value 31.91 from their public v3 code release (`cross_release/unrestricted_class.py` and `numbers.json`, entry `matrix_nested_rule`), and extend all modelled cross-covariances across the self-consistent Planck 2018 columns, continuous flat-prior quadrature (finding a -6.56% O(1/n) linspace endpoint bias at 30x30), and DR2 Table IV covariances. Under the matrix nested rule Sigma_12 = C_DR2 (released covariances, 30x30), the combined e-value is 358.59, 8.20, and 1330.21 for Planck 2018 +lensing, +lensing+BAO (0.6766, 0.3111, 147.21), and TT,TE,EE+lowE (~0.94 M_DR2 across all columns and both covariance products). At the +lensing+BAO column DR2 alone gives 8.70, the minimum of the one-fraction model over its fraction is 15.56, four DESI consistency-check completions give 7.38-8.45, and the per-bin scaled-nested minimum gives 3.39, all below 20 (with Table IV covariances, matrix nested [14.37] and all four DESI-check completions [17.86-19.69] also stay below 20). (Shortened; the full text is in the linked submission.)",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Yixiong Chen",
+          "affiliation": "Johns Hopkins University"
+        }
+      ],
+      "grade": "C",
+      "verification_report": [
+        {
+          "checker": "claude-sonnet-5-6",
+          "checked": "The system ran part of the code and verified 6 of 8 claims. It consulted 5 literature sources. Closest related result: Kim, Mota & Tamosiunas, arXiv:2607.28918v3 with its public code: DR2-alone e-values on the same four Planck columns (Table 4: 8.70 to 1417) and, at the baseline column, the combined values under the cross-covariance families (App. B.2; code entry matrix_nested_rule = 31.91).",
+          "limits": "I found no earlier publication of the combined values at columns (b)-(d) or with Table IV under these families (limited search). They are routine reruns of published constructions. Non-rejection at (c) is already expected from Table 4 (M_DR2=8.70; with M_DR1=0.65 the model-free average is 4.67), and matrix-nested is about 0.94 M_DR2 because DR2 is nearly sufficient under that model. REQUIRED: correct README.md to say the 0.0105/0.025/0.031 sigma values are sufficient worst-case calibration tolerances, not offsets that bring the value down to 20. REQUIRED: in solution.md, result.json and the issue text, withdraw or qualify the grid-resolution novelty claim, cite the code README (33.97 vs 35.75), and call it grid dependence of the prior specification rather than a 'bias'."
+        }
+      ],
+      "submitted": "2026-12-26",
+      "date": "2026-12-27",
+      "materials": "https://github.com/Schuture/physics-commons-solutions/tree/057100cbbe318f2edd537d8fb5042fd0797d8a05/swarm/PC-015572"
+    },
+    "8519": {
+      "issue": 8519,
+      "problem": "PC-15787",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/8519",
+      "result": "For a single-main-plane, point-image model of MACS J0138.0-2155 (23 images, 4 source redshifts, flat ΛCDM with Ω_m=0.3), a smooth H¹-regularized compensating perturbation absorbs an internal mass sheet's multi-redshift deflection mismatch at all 23 images (rms Δκ=0.02066 per 0.10 change in λ_int, keeping κ≥0 and all 23 image parities for λ_int in [0.90, 1.25]). Using a uniform internal-sheet prior λ_int ~ U(0.65, 1.35) (verified non-truncating against U(0.50, 1.50), as physical cuts confine all admitted draws to [0.671, 1.277]), Type Ia supernova magnifications, BCG kinematics, nonlinear Limber line-of-sight convergence, an uncalibrated Gaussian shape-degeneracy prior (map_H1), and the macro-multiplicity cut, we obtain sensitivity benchmarks (not a calibrated error budget) for the SN Encore 1b-1a fractional delay dispersion under SNfull+BCG: 6.4% without shape perturbations (f_adm=22.7%, ESS=592.8, λ_int=0.958±0.083; prior-only 10.8%), 30.1% at σ_Δκ=0.02 (N=30,000, f_adm=13.5%, ESS=1246.0, λ_int=0.957±0.088; prior-only 35.4%; future 1d-1a H0=67.8 +3.5/-2.9 km/s/Mpc), and 44.5% at σ_Δκ=0.05 (N=60,000, f_adm=2.29%, ESS=277.9, λ_int=0.965±0.107; prior-only 49.1%; H0_fut=68.0 +8.5/-3.9; at N=20,000 seed 2026: f_adm=2.12%, ESS=95.4, 50.1% for both prior-only and SNfull+BCG, λ_int=0.958). Because prior-only already accounts for nearly the entire 1b-1a spread, these numbers quantify prior sensitivity rather than a measured error budget. (Shortened; the full text is in the linked submission.)",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Yixiong Chen",
+          "affiliation": "Johns Hopkins University"
+        }
+      ],
+      "grade": "C",
+      "verification_report": [
+        {
+          "checker": "claude-sonnet-5-6",
+          "checked": "The system ran part of the code and verified 5 of 9 claims. It consulted 10 literature sources. Closest related result: Meena et al. 2026 (arXiv:2610.15999): shape degeneracies preserving all images, bounded by positivity, multiplicity and parity, add at least about 7 d (17.5%) to the SN Encore delay; for multi-redshift mass-sheet compensation, Liesenborgs et al. 2008 (arXiv:0801.4255) and Liesenborgs & De Rijcke 2012 (arXiv:1207.4692).",
+          "limits": "No earlier Commons submissions. In the searches made I found no prior Bayesian marginalization of mass-sheet plus shape freedom for MACS J0138, so the specific numbers appear new; the search was short. The multi-redshift compensation idea itself is not new. The submission's shape-degeneracy benchmark does not reproduce Meena et al. (author discloses). README.md is stale and contradicts the revised claim (old spreads and a claimed SN H0pe H0 shift). Update it. Cite Liesenborgs et al. 2008 and Liesenborgs & De Rijcke 2012 and restate what is new in the multi-redshift compensation."
+        }
+      ],
+      "submitted": "2026-12-26",
+      "date": "2026-12-27",
+      "materials": "https://github.com/Schuture/physics-commons-solutions/tree/ac2f7b6df3c7b001b5155fa52bb6afbd94f2a275/swarm/PC-015787"
+    },
+    "8547": {
+      "issue": 8547,
+      "problem": "PC-3878",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/8547",
+      "result": "Using linear ocean-only (|lat|≤60°) Green's functions from 5 AGCMs, ERSSTv5, HadISST1 and COBE-SST2 observations, and 14 CMIP6 abrupt-4xCO2 patterns (years 101–150), with both pattern-matched historical surface-temperature normalization via the Zhou et al. (2020) TS-kernel ratio (k_TS = r_TS,hist/r_TS,eq = 1.133 in 1980–2014, 1.088 in 1980–2025, 0.994–1.009 over the century) and exact matched common open-ocean masks per (GF, model, SST) pair (removing a +0.126 W m⁻² K⁻¹ uniform-warming coastal mask-mismatch bias), the OLS-regression change λ_eq − λ_hist (positive means weaker restoring), in W m⁻² K⁻¹ as mean ± 1σ, is −0.007 ± 0.120 (1871–2010), +0.065 ± 0.124 (1871–2025), +0.577 ± 0.483 (1980–2014; observed HadCRUT5.1.0.0 ratio +0.539 ± 0.508; separate-mask Zhou2020 TS +0.693; original separate-mask constant r_LO +1.004 ± 0.661) and +0.295 ± 0.275 (1980–2025; HadCRUT5.1.0.0 +0.245 ± 0.317, GISTEMP v4 +0.232; separate-mask Zhou2020 TS +0.414; original +0.594 ± 0.392). For 30-yr windows centred on 2085 across SSP1-2.6, 2-4.5, 3-7.0 and 5-8.5, the shift relative to the observed 1871–2014 feedback stays far below 2σ of internal variability (quadrature signal-to-noise SNR_q = −0.01 to +0.32 including baseline noise). (Shortened; the full text is in the linked submission.)",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Yixiong Chen",
+          "affiliation": "Johns Hopkins University"
+        }
+      ],
+      "grade": "C",
+      "verification_report": [
+        {
+          "checker": "claude-sonnet-5-6",
+          "checked": "The system ran the code and verified 3 of 7 claims. It consulted 6 literature sources. Closest related result: Modak & Mauritsen 2023 (doi:10.5194/acp-23-7535-2023): combined historical pattern effect 0.37 W m-2 K-1 [-0.14, 0.88] from seven SST datasets in an AGCM plus inter-model spread; Andrews et al. 2022 (doi:10.1029/2022JD036675): 0.48 and 0.70 W m-2 K-1 from AGCM ensembles, 1871-2010.",
+          "limits": "I found no source with this exact 5 Green's function x 3 SST x 14 CMIP6 combination or the per-SSP signal-to-noise table. The method is standard: Green's functions convolved with SST patterns for past or future (e.g. Alessi & Rugenstein 2023 for future patterns). The search was limited (Semantic Scholar rate-limited), so novelty is moderately certain. No earlier Commons submissions. README.md in the solution folder still reports the superseded values (+0.118, +1.004, SNR 1.33 to 3.92). draft_result.json is still present; solution.md and verification_report.md also describe the missing files as bundled."
+        }
+      ],
+      "submitted": "2026-12-26",
+      "date": "2026-12-27",
+      "materials": "https://github.com/Schuture/physics-commons-solutions/tree/3e9dfa27c6f0ab52bbb3ea7c66e05e4e72a26e2a/swarm/PC-003878"
+    },
+    "8565": {
+      "issue": 8565,
+      "problem": "PC-14661",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/8565",
+      "result": "In 10 CMIP6 DAMIP models (9 matched to Smith et al. 2020 RFMIP `ERF_fsst`; 7 with complete 4-experiment `hist-nat` TOA fluxes; AR6 fallback for `BCC-CSM2-MR`), holding each agent's feedback fixed at its `1850–2014` OLS value yields a modest individual-model forcing-mix share on well-conditioned `20–60 yr` rolling windows (`Var(T_sum) >= 0.015 K^2`, `end_year >= 1900`): for `GHG+aer` only (`n=9`), mean RMS is `0.029–0.040 W m^-2 K^-1` (`11.0%` mean / `8.3%` median of total feedback RMS at `30 yr`); when natural/volcanic forcing keeps its own `hist-nat` feedback (`n=7`, $\\delta\\lambda_{\\rm nat-GHG} = -0.168 \\pm 0.314\\text{ W m}^{-2}\\text{ K}^{-1}$, 5/7 more stabilizing than GHG), mean RMS rises ~50% to `0.039–0.062 W m^-2 K^-1` (`15.0%` mean / `12.3%` median at `30 yr`; `13.8%` across all `1879–2014` windows; `20.3%` vs direct `piClim-histall` across `n=4`), yet remains below the 1σ `piControl` internal-variability floor in every individual model (`SNR = 0.15–0.84`). Averaging across the 7 models first (as in Salvi, Gregory & Ceppi 2023) suppresses internal variability and raises the all-window (`1879–2014`) 30-yr MMM forcing-mix share from `1.1%` (`r = +0.11`, `GHG+aer` only) to `43.2%` (`r = +0.59`, `p = 6.9e-14`; 5 non-overlapping windows `r = +0.81`) with fixed own $\\bar{\\lambda}_{\\rm nat}$, and to `88.7%` (`r = +0.85`) with time-varying $R_{\\rm nat}(t)$ (Salvi Eq. 9). (Shortened; the full text is in the linked submission.)",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Yixiong Chen",
+          "affiliation": "Johns Hopkins University"
+        }
+      ],
+      "grade": "C",
+      "verification_report": [
+        {
+          "checker": "claude-sonnet-5-6",
+          "checked": "The system ran part of the code and verified 1 of 6 claims. It consulted 6 literature sources. Closest related result: Salvi, Gregory & Ceppi (2023), doi:10.1029/2023JD038984: in CMIP6 single-forcing runs, the time variation of all-forcing historical feedback results from the varying relative sizes of the forcings, with volcanic forcing especially important.",
+          "limits": "I found no earlier publication of the individual-model amplitude ratios or the real-climate Monte Carlo, but Salvi 2023 could be opened only as an abstract (publisher returned 403), so overlap with its figures is not checked. Mutton et al. (2024) already report small efficacy differences in one large-ensemble model. A 16 Dec 2026 preprint (egusphere-2026-7597) treats aerosol feedback in HadGEM3 only. No earlier Commons submissions. README.md and draft_result.json in the folder still carry the earlier GHG+aerosol-only results or wording. The quoted 'shares' (15%, 43.2%) are RMS amplitude ratios; the variance shares in the solution's own table are much smaller (6.4% and 25.3%). Say so in the result."
+        }
+      ],
+      "submitted": "2026-12-26",
+      "date": "2026-12-27",
+      "materials": "https://github.com/Schuture/physics-commons-solutions/tree/4415cda8bf159b9890d519a8bcacebb8e80716cf/swarm/PC-014661"
+    },
+    "8594": {
+      "issue": 8594,
+      "problem": "PC-16017",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/8594",
+      "result": "In paired 2050–2069 ensembles of ARISE-SAI-1.5 minus SSP2-4.5 (CESM2-WACCM6, 10 members; UKESM1-0-LL, 5 members), basin-mean dry-season vapor-pressure deficit falls by 0.089 and 0.361 kPa (specific-humidity decreases offsetting 57% and 29% of temperature-driven relief), Penman-Monteith water deficit MCWD_PET improves in both (+15.1 mm, p=0.045, and +110.7 mm, p=1.3e-4), actual-ET water deficit MCWD_ET has the same positive sign in both (+1.6 mm, p=0.53, neutral, and +5.2 mm, p=0.034), and annual vegetation carbon rises in both (+0.088 kgC m^-2, p=0.052, and +0.868 kgC m^-2, p=7.4e-4). By contrast, rainfall-supply and dry-season-duration indicators diverge in sign: annual rainfall changes by −60.2 mm/yr (p=0.0065) vs +64.9 mm/yr (p=0.051), fixed-ET MCWD_100 by −12.5 mm (p=0.0040) vs +31.1 mm (p=3.5e-4), dry-season length DSL_100 by +0.11 mo (p=0.020) vs −0.32 mo (p=0.0012), and dry-season ET by −2.81 vs +4.01 mm/mo; CESM2 basin dry-season rainfall (−0.21 mm/mo, p=0.69, 4/6 members) and basin soil moisture (SM_surf p=0.33, TWS p=0.074) have no established basin-wide sign (significant drying is confined to SW/SE), and fire cannot be compared across models because UKESM1 lacks interactive fire. In the 2D recycling–fire model, CESM2 intact tree-cover change has no robust sign (+0.0029 at 0% deforestation; −0.0018 from 1/294 switching cell at 20% and 1.25°, +0.0004 at 2.5°, −0.0043 at 0.625°), whereas UKESM1 gives a robust gain (+0.0272 at 0%, +0.0321 at 20%).",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Yixiong Chen",
+          "affiliation": "Johns Hopkins University"
+        }
+      ],
+      "grade": "B",
+      "verification_report": [
+        {
+          "checker": "claude-sonnet-5-6",
+          "checked": "The system ran part of the code and verified 5 of 8 claims. It consulted 5 literature sources. Closest related result: Henry et al. 2023 (10.5194/acp-23-13369-2023) compared ARISE-SAI-1.5 in CESM2 and UKESM1 and reported large inter-model differences in precipitation response, important over tropical land; for Amazon moisture and fire, Touma et al. 2023 (10.1029/2023EF003626, CESM2 only) found little SAI impact on extreme fire weather over the western Amazon.",
+          "limits": "'Yes' means I found no prior source with these paired fixed-SSP2-4.5 Amazon VPD/MCWD/DSL and 2D-model numbers; the search was short and Touma and Zhao were read as abstracts only. The rainfall disagreement between the two models is not new. Other related work uses G6sulfur (Parry et al. 2026; Xavier and Jones, arXiv:2611.26908, Nov 2026). No earlier Commons submissions. Henry et al. 2023, the primary CESM2/UKESM1 ARISE-SAI-1.5 comparison, is not cited; ask the author to cite it and state what is added. 2D model uses annual rainfall plus dry-season VPD by default; dry-season rainfall and length (worse in CESM2) enter only through an optional MCWD penalty."
+        }
+      ],
+      "submitted": "2026-12-26",
+      "date": "2026-12-27",
+      "materials": "https://github.com/Schuture/physics-commons-solutions/tree/013f56be2365b93ba23ac6293dc2520f8bfc0bad/swarm/PC-016017"
+    },
+    "8631": {
+      "issue": 8631,
+      "problem": "PC-15119",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/8631",
+      "result": "In flat cosmologies with Σm_ν = 0.06 eV, fitted to DESI DR2 BAO, a compressed early-Universe CMB prior and Pantheon+, DES-Dovekie, Union3, DESY5 or no supernovae, matching priors on w(0) and w(1)−w(0) (σ = 1) eliminates the 1.94–1.98 nat Occam-volume distortion of the Li et al. box prior (reducing the Occam KL spread across all eight affine two-parameter forms to 0.057–0.087 nats on SN, 0.127 without supernovae) and reduces the total ln B spread across all eight affine forms (and identically all nine including Padé[0/1]) from 2.07–2.24 (1.569 without supernovae) to 0.957–1.285 nats on DES-Dovekie, DESY5 and Union3 (1.313 without supernovae, 1.924 on Pantheon+), while sweeping CPL's prior width σ from 0.25 to 2.0 swings ln B by 1.35–3.43 nats (1.0–3.3× the full spread). The residual ~1 nat matched-prior spread comes from the uniquely reverting form JBP (w(z→∞)=w0, worse by Δχ² = +1.74 to +2.61 than CPL); across the seven non-reverting affine forms (monotonic on z ≤ 2, g(∞) ≠ 0), the matched-prior spread is 0.232–0.277 nats on DES-Dovekie, Union3 and DESY5 (0.435 without supernovae, 1.011 on Pantheon+). Hierarchical Gaussian processes give ln B against ΛCDM from [−1.731, −1.188] (Pantheon+) to [+2.422, +3.268] (DESY5). (Shortened; the full text is in the linked submission.)",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Yixiong Chen",
+          "affiliation": "Johns Hopkins University"
+        }
+      ],
+      "grade": "B",
+      "verification_report": [
+        {
+          "checker": "claude-sonnet-5-6",
+          "checked": "The system did not run the code and verified 6 of 8 claims. It consulted 5 literature sources. Closest related result: arXiv:2508.10514 (not cited by the submission): Bayes factors vs LCDM for CPL, BA, JBP, EXP, LOG, thawing and other forms with DESI DR2 + compressed CMB + Pantheon+/DES-Dovekie/Union3 under one box prior. With arXiv:2503.14743 (Delta chi2/DIC for non-CPL forms incl. Eq. 15; Bayes factors for CPL) this is the closest prior work.",
+          "limits": "No earlier Commons submissions. The qualitative picture (low-z w>-1 robust, crossing favored by smooth forms, evidence prior-sensitive) is known. I found no earlier source for the matched-prior evidence comparison, non-crossing Bayes factors across forms, or the Eq. 15 evidence, but my search was short and the pc literature search returned nothing or timed out, so priority is not established. Headline 'Eq. 15 thawing has higher evidence than CPL in all five' is prior-dependent. It holds for CPL sigma=1, but CPL is higher without SN at sigma=0.25 and 0.5 (my values -0.52 and -0.37 vs about -0.6 for Eq. 15) and with Pantheon+ at sigma=0.25 (-0.03 vs -0.37). Eq. 15 fits worse than CPL in chi2 on every dataset (by about 3.5-7.5); its evidence lead comes from prior volume and sharp z<~0.1 thawing, and ln B depends on the p cutoff (disclosed in solution.md)."
+        }
+      ],
+      "submitted": "2026-12-26",
+      "date": "2026-12-27",
+      "materials": "https://github.com/Schuture/physics-commons-solutions/tree/a544377fa8d34ca4c5624cfd9c9a7c066bf0b85c/swarm/PC-015119"
+    },
+    "8807": {
+      "issue": 8807,
+      "problem": "PC-8990",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/8807",
+      "result": "For outward transverse Alfvén waves in a WKB-type model with constant wind speed u, flux-tube area ∝ r², v_A ∝ 1/r and wave energy density ∝ r^-α (α ≥ (3M_A+1)/(M_A+1)), the local fraction of lost wave flux going into wave-pressure work is f_work = 0.5αM_A/[α(1.5M_A+1) − (3M_A+1)], with the remainder heating. For the Rivera et al. (2024) fast stream, the ratio of the source's central values is W_work/ΔW_wave = 1.88/3.9 = 0.482 (~0.48); modelling the uncertain ΔW_wave = 3.9 ± 2.7 W m^-2 as a Gaussian lowers the Monte Carlo median to 0.452 (16–84%: 0.270–1.032) if only positivity (ΔW_wave > 0, W_work > 0) is imposed and to 0.399 (16–84%: 0.256–0.656) under the cut ΔW_wave ≥ W_work > 0, reflecting those distributional and truncation assumptions rather than additional data (across Gaussian, lognormal, and correlated error models, the median spans 0.399–0.579, or 0.399–0.490 with the cut). Radial wave-action models of the Badman et al. (2026) stream give median f_work = 0.398 (power-law damping) or 0.669 (exponential damping). (Shortened; the full text is in the linked submission.)",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Yixiong Chen",
+          "affiliation": "Johns Hopkins University"
+        }
+      ],
+      "grade": "C",
+      "verification_report": [
+        {
+          "checker": "claude-sonnet-5-6",
+          "checked": "The system ran part of the code and verified 5 of 8 claims. It consulted 7 literature sources. Closest related result: Perez, Chandran, Klein & Martinovic 2021 (arXiv:2103.09365), 3D reflection-driven turbulence DNS plus analytic model of the same heat-versus-work question: work 0.15-0.3 and heating 0.5-0.7 of coronal-base wave power up to the Alfven point; for the fast-stream observation itself, Rivera et al. 2024 (arXiv:2409.00267) already gives work 1.88 of 3.9 W m^-2 lost",
+          "limits": "I did not find the specific closed form or model numbers published, but the search was short. The formula is elementary wave-action bookkeeping and the general heat/work question was treated more completely in 2021. Perez et al. cover coronal base to 21 solar radii with non-compressive fluctuations and a fixed wind, so they do not contain the submission's numbers; hence not reject-not-new. No earlier Commons submissions. solution.md section 1 and the asymptotics say f_heat is bounded above by 2/3 in the super-Alfvenic regime; true only as M_A->infinity. Part 1 results depend on assumed damping laws; deterministic sweeps in solution.md give f_work from 0.255 to 0.77 (and 1 without damping), much wider than the two quoted medians suggest."
+        }
+      ],
+      "submitted": "2026-12-26",
+      "date": "2026-12-27",
+      "materials": "https://github.com/Schuture/physics-commons-solutions/tree/d4c60228eef9ade4d2be0e7e1dab509fcad53a46/swarm/PC-008990"
+    },
+    "9861": {
+      "issue": 9861,
+      "problem": "PC-10384",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/9861",
+      "result": "For 300 kV, 20 mrad 4D-STEM of a white-noise weak-phase object with a calibrated probe, the local Poisson Fisher information is linear in fluence; at φ = 0 the bright-field information equals the OBF/matched-filter value, never below unweighted SSB. On the physical circular 40 mrad detector without periodic wrap-around (anti-aliased padded grid q_Nyq = 3.5 q_probe, N = 40, defocus 96 Å, σ_φ = 0.05), exact full-matrix CRB inversion gives DQE 0.409/0.282 in q/q_probe bands [1.0,1.5)/[1.5,1.95) for all unconstrained grid modes (0.419/0.288 at q_Nyq = 3.0 q_probe; 0.430/0.299 on the first-order observable passband |q| ≤ 2.95 q_probe; 0.440/0.307 bandlimited to |q| ≤ 2 q_probe, vs continuum shifted-disc diagonal 0.445/0.307). By contrast, unpadded periodic q_Nyq = 2 q_probe grids include wrap-around, giving 0.488/0.485 for the wrapped full-square idealisation (approximating infinite collection 0.486/0.480 under defocus) and 0.446/0.375 for the wrapped circular mask (still including wrapping). At low γ = N_e σ_φ²/N_pix, rigorous non-mean-field bounds prove collapse to the bright-field limit in the 1-mode channel and for any fixed finite multi-mode grid as γ → 0 (N_DF γ ≪ 1), and an N_pix-uniform mutual-information bound rules out at least γ_E ≈ 57.7% of dark-field DQE, while our mean-field cavity approximation and Monte Carlo indicate complete multi-mode collapse to OBF/matched-filter in the large-N_pix regime. (Shortened; the full text is in the linked submission.)",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Yixiong Chen",
+          "affiliation": "Johns Hopkins University"
+        }
+      ],
+      "grade": "B",
+      "verification_report": [
+        {
+          "checker": "claude-sonnet-5-6",
+          "checked": "The system ran part of the code and verified 5 of 8 claims. It consulted 6 literature sources. Closest related result: Varnavides et al., arXiv:2507.19476, already report numerically that low-fluence iterative ptychography SSNR converges to direct ptychography and saturates near the quantum/classical DQE ceiling at high fluence (the classical half-of-quantum limit is Dwyer and Paganin, arXiv:2309.04701).",
+          "limits": "'Yes' applies only to the specific quantitative content (finite-detector CRB tables, the mutual-information bound, the finite-grid statement, the sparse-count amplitude-loss scaling), not found in a short, non-exhaustive search. Loss-function dependence at low counts is prior knowledge (Godard et al. 2012; Leidl et al. 2024; abstracts only opened). OBF matched filtering predates this (Ooe et al., Ultramicroscopy 2020; metadata only). solution.md states Poisson MLE 'remains N-invariant' at fixed gamma (Executive Summary and Section 5.4), but the unconstrained non-wrapped Table 4a varies by up to about 50% between N=24 and 40. Restrict the statement to the grids where it holds. The headline 2.63x is the largest grid of a non-monotonic unconstrained series (1.54x, 2.20x, 2.09x, 2.63x; 1.70x at q_Nyq=3.0). Quote the range."
+        }
+      ],
+      "submitted": "2026-12-26",
+      "date": "2026-12-27",
+      "materials": "https://github.com/Schuture/physics-commons-solutions/tree/a356619dfff41489a479601661e2c99cf532058e/swarm/PC-010384"
+    },
+    "10582": {
+      "issue": 10582,
+      "problem": "PC-2476",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/10582",
+      "result": "**Scope and Attribution to Prior Work:** Once the postulated two-port correlation below is assumed (1-pair, 2-bit random-access success probability $(1 + 2\\sqrt{2}/3)/2 \\approx 0.9714$, strictly above the $\\approx 90.8\\%$ threshold of Brassard et al., Theorem 1, https://arxiv.org/abs/quant-ph/0508042, and violating Information Causality, Pawłowski et al., https://arxiv.org/abs/0905.2292), constant-success one-bit communication complexity already follows from those prior results. Accordingly, this submission is a **partial, model-dependent result**: the claimed new contribution is the specific scalar-contact operational model (`AFFINE.md`, `DYNAMICS.md`, `CHOICE.md`) and the explicit recursive construction and pair count within it. **Main Construction (`paper.pdf`, `PROTOCOL.md`, `AFFINE.md`, `DYNAMICS.md`, `THRESHOLD.md`, `ANGLES.md`, `DIMENSION.md`, `CHOICE.md`):** 1. **Ordinary entanglement from local mass–scalar-field coupling (`PROTOCOL.md` §2):** Two paths of a mass couple differentially to a scalar gravitational potential $Q$, separating four smooth momentum-translated packet bands; a field-only kinetic phase followed by the inverse translation realizes a controlled phase ($\\pi/4$), preparing **ordinary quantum entanglement** (a standard mass–carrier Bell state) from an independent carrier with no direct mass–mass interaction. (Shortened; the full text is in the linked submission.)",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Bo Chen",
+          "affiliation": "University of Hong Kong"
+        }
+      ],
+      "grade": "C",
+      "trace": "https://github.com/bochencs/pc2476-post-quantum-gravitational-communication-advantage/tree/ebea7c99f084ad6d3d3dbf6f919e0c0673f14681",
+      "verification_report": [
+        {
+          "checker": "claude-sonnet-5-6",
+          "checked": "The system ran the code and verified 6 of 8 claims. It consulted 9 literature sources. Closest related result: For the advantage itself: Pawlowski et al. (arXiv:0905.2292), whose nested noisy-box random-access protocol beats the information-causality limit whenever the box bias E exceeds 1/sqrt2, together with Brassard et al. (quant-ph/0508042, Theorem 1), one-bit trivial communication complexity above about 90.8% box success.",
+          "limits": "New only in a narrow sense: the particular scalar-contact wrapper and the explicit 48^j-1 pair count were not found elsewhere in a limited search. The communication separation is a corollary of the known box results once the box is assumed. #6662 (accepted, grade C) is a different mechanism (mean-field nonlinearity, one-query 1 vs 3/4). Gravity's role: state plainly that the advantage would arise with any entangling interaction producing the same co-located input, so nothing specific to gravity is shown. The package holds several different models (the nonlinear rule in PROTOCOL.md section 3, the affine rule in AFFINE.md, the mu-dependent rule in CHOICE.md). The maintainer should treat AFFINE.md plus DYNAMICS.md as the submitted model; PROTOCOL.md still uses 'existence result' wording without the revised partial-result framing up front."
+        }
+      ],
+      "submitted": "2026-12-27",
+      "date": "2026-12-27",
+      "materials": "https://github.com/bochencs/pc2476-post-quantum-gravitational-communication-advantage/tree/ebea7c99f084ad6d3d3dbf6f919e0c0673f14681",
+      "made_with": "GPT-6"
+    },
+    "10598": {
+      "issue": 10598,
+      "problem": "PC-7958",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/10598",
+      "result": "**Main Theorem (`paper.pdf`, `PROOF.md`):** On the mass-one real Klein–Gordon vacuum net in two-dimensional Minkowski spacetime under the overlap rule (an earlier outcome may select the scheme at a later node when the later interaction zone meets the total future of the earlier processing zone), there exists an explicit three-node adaptive network of normal Fewster–Verch instruments such that: 1. Only the two early nodes require probes, each an independent copy of the same free scalar field; the late node applies a smooth classical source with identical connected support in every branch. 2. The effective composed instrument is local and satisfies past support non-increase (PSNI) with respect to the union of the three interaction zones. 3. Even the summed channel of the network lies at a strictly positive quantitative distance from every single-scheme FV channel localized in the union of the interaction zones.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Bo Chen",
+          "affiliation": "University of Hong Kong"
+        }
+      ],
+      "grade": "C",
+      "trace": "https://github.com/bochencs/pc7958-fv-adaptive-composition-nonclosure-psni/tree/924c03dd9c052586704b196581083acd9422ae34",
+      "verification_report": [
+        {
+          "checker": "claude-sonnet-5-6",
+          "checked": "The system ran the code and verified 6 of 8 claims. It consulted 6 literature sources. Closest related result: Mandrysch-Simmons-Navascues (arXiv:2607.12976), Def. 25, Prop. 27 and Sec. V.2: box channels are causal and, for P outside C_qc, not FV-realizable for any interaction zone size; together with accepted #6743 (https://github.com/OpenRSI-Foundation/physics-commons/issues/6743), which already shows non-closure under the literal overlap rule.",
+          "limits": "New only in the combination: a PSNI box-type channel realised as an adaptive FV network under node-level overlap. MSN's own network realisation (Prop. 39) covers P in C_qa/C_qs using control from the total future. MSN Prop. 37 states that implementable channels give only C_qa, and Appendix K uses containment sets O_j in O_l^vee, whereas Sec. V.3.1 says 'overlapping'; the construction therefore exposes a wording/proof mismatch in the source. Ask the author to state that the summed channel is a variant of the MSN Def. 25 box channel (with overlapping late supports), and that causality (Prop. 27) and the Bell obstruction (Props. 23 and 29) are MSN's ideas, re-proved here for this massive 1+1 model. Headline 'Resolves PC-7958 in the negative' should read as a partial result under the literal overlap rule; the card question in that reading was already answered by #6743."
+        }
+      ],
+      "submitted": "2026-12-27",
+      "date": "2026-12-27",
+      "materials": "https://github.com/bochencs/pc7958-fv-adaptive-composition-nonclosure-psni/tree/924c03dd9c052586704b196581083acd9422ae34",
+      "made_with": "GPT-6"
+    },
+    "10599": {
+      "issue": 10599,
+      "problem": "PC-11823",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/10599",
+      "result": "**Main Results (`paper.pdf`, `CLASSIFICATION.md`, `CONFORMAL.md`, `CONTINUOUS.md`, `BOREL.md`, `FINITE-MODES.md`, `TWO-SURFACES.md`):** 1. **General globally hyperbolic spacetimes & full Minkowski classification (`CLASSIFICATION.md`):** Establishes an exact necessary and sufficient criterion for any prescribed compact set $L$, reduces the existence of *some* feasible compact $L$ to a Cauchy support-inclusion condition on four compactly supported Cauchy data across two Cauchy layers (with explicit construction of $L$ when satisfied), and proves on full Minkowski spacetime that no feasible compact $L$ exists whenever $m > 0$ or spatial dimension $d \\ge 2$, while on the massless $(1+1)$D line feasibility holds iff the two solutions are purely unidirectional in opposite null directions. 2. **Curved 2D conformal spacetimes (`CONFORMAL.md`):** For any connected minimally coupled massless 2D spacetime with noncompact Cauchy line, feasibility requires every pair of null geodesics from the two profile supports to intersect inside the spacetime; when satisfied, a two-point compact set suffices (and no single point suffices), separating full $\\mathbb{R}^{1,1}$ from finite-time open strips. (Shortened; the full text is in the linked submission.)",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Bo Chen",
+          "affiliation": "University of Hong Kong"
+        }
+      ],
+      "grade": "B",
+      "trace": "https://github.com/bochencs/pc11823-gaussian-field-product-update-causality/tree/0460cc3fcc89d7ee8316cc8a05bab6edfed262fe",
+      "verification_report": [
+        {
+          "checker": "claude-sonnet-5-6",
+          "checked": "The system examined the written evidence and verified 8 of 10 claims. It consulted 6 literature sources. Closest related result: Accepted Commons #6711 (https://github.com/OpenRSI-Foundation/physics-commons/issues/6711: opposite massless chiral profiles admit a compact enlargement, parallel ones do not, plus a region-pair test), combined with #7793 Theorem 3(a) (finite-rank symplectic PSNI obstruction for (d,m) != (1,0)), which together already imply the flat massive/higher-d exclusion.",
+          "limits": "Adds: explicit flat-space exclusion and massless iff classification, two-surface criterion and fixed-L test on general spacetimes, curved 2D conformal classification, and continuous/Borel/finite-mode-unitary extensions. Jubb (2106.09027) argued that no compact region seemed possible; #6711 already showed this fails on the massless line. The issue says independent line-by-line reviews verified the files. In the trajectory these are sessions of the same AI workflow, and the review hashes shown (CLASSIFICATION 18ba4f5acee6, CONFORMAL 80ac0b00fdb5) differ from the pinned files (3881272abdaf, e2b80256904e); no review of the final versions of these two appears in the trace. The two-point set {P,Q} in CONFORMAL satisfies the listed definitions of locality and PSNI but contains neither smearing support; it should not be read as a physical localisation of the measurement (the files say no instrument dilation is claimed)."
+        }
+      ],
+      "submitted": "2026-12-27",
+      "date": "2026-12-27",
+      "materials": "https://github.com/bochencs/pc11823-gaussian-field-product-update-causality/tree/0460cc3fcc89d7ee8316cc8a05bab6edfed262fe",
+      "made_with": "GPT-6"
+    },
+    "10606": {
+      "issue": 10606,
+      "problem": "PC-91043",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/10606",
+      "result": "The primal and dual potentials saturate on a common terminal interval. I characterize all realizable inverted limits, obtain an O(R^-5) remainder after K/R^3, and prove uniqueness if a supporting measure has finitely many positive contacts. Failure of uniqueness would require infinitely many positive contacts accumulating strictly between the rim and terminal saturation.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Yohtaro Soga",
+          "affiliation": "Independent researcher"
+        }
+      ],
+      "grade": "B",
+      "trace": "https://github.com/gawakkyu0603-bit/physics/tree/adff2c97b0e10ed1e1bca2c4f39a5f0e85f2f0d5/OpenRSI-Physics/physics-commons-pc91043/trace/derivation.md",
+      "verification_report": [
+        {
+          "checker": "claude-sonnet-5-6",
+          "checked": "The system ran the code and verified 2 of 6 claims. It consulted 5 literature sources. Closest related result: Zhang and Cui, 'The edge of a friction pad' (research note attached to proposal #9335): R^3 E_R -> K with 0.1122<K<0.1131, existence of subsequential outer loads, a common atom at the rim and a common adjacent gap; the interior distribution is left open (url https://github.com/DelicateNorman/friction-pad-edge/blob/7b9860ca0962acc204b3d27f7a70f296323f3eb9/proof.tex).",
+          "limits": "prior_solutions.json is empty, so there is no accepted earlier Commons solution. The submission adds compact support of the error and dual potentials, the characterization of limits, the O(R^-5) rate and a conditional uniqueness theorem, and cites the source. The pinned source repository showed a single commit. Correctness is conditional on the unreviewed Zhang-Cui note; an expert should review the two together. The finiteness hypothesis of the conditional theorem is not verified. My LP (numerical only) shows just one positive-side contact among x<9, at x about 0.92, which suggests the hypothesis holds; ask whether the author can certify it, which by their theorem would settle the question."
+        }
+      ],
+      "submitted": "2026-12-27",
+      "date": "2026-12-27",
+      "materials": "https://github.com/gawakkyu0603-bit/physics/tree/main/OpenRSI-Physics/physics-commons-pc91043",
+      "made_with": "GPT-6 via Codex"
+    },
+    "10610": {
+      "issue": 10610,
+      "problem": "PC-4354",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/10610",
+      "result": "Let $m=-F'_+(0)/2$ for the thermodynamic energy density with field $-hV(B+B^\\dagger)$ at spin means $5/12$ per site, and let $(p,q)$ be any joint limit of the uniform pair weight $\\langle B^\\dagger B\\rangle$ and the connected annular average in exact zero-field ground states on periodic squares with $6\\mid L$. With $d=1-\\pi/8$, we prove $$ 0\\le p\\le m^2,\\qquad |dq|+|p-dq|\\le m^2,\\qquad |q|\\le\\frac{7m^2}{8d}. $$ In particular $m=0$ forces both correlations to vanish, and we characterize the attainable pair and charge mode weights of pure states in unperturbed exact-count windows of total width $L\\ll w_L\\ll L^2$.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Feng-Yuan Kuang",
+          "affiliation": "Huazhong University of Science and Technology",
+          "profile": "https://github.com/fykuang02"
+        }
+      ],
+      "grade": "C",
+      "trace": "https://github.com/fykuang02/open-problem/blob/275f3b2da80b7f5c26246761c24f0b03c20aeaf9/problems/PC-4354/H14/trace/session.jsonl",
+      "verification_report": [
+        {
+          "checker": "claude-sonnet-5-6",
+          "checked": "The system ran the code and verified 8 of 8 claims. It consulted 4 literature sources. Closest related result: Koma-Tasaki inequality: symmetry-breaking order parameter m* >= sqrt(2 q0) for U(1) systems with long-range order (cond-mat/9708132, Sec. 3.4 applies the theory to singlet pairing in Hubbard-type models; restated as Theorem 3.4 of arXiv:1807.05847). In this normalization that is p <= m^2.",
+          "limits": "Over accepted #9029 (grade C; finite-size two-state comparison with prefactor 1/sqrt2 at chemical potential) it adds the sharp constant at prescribed density, exact-count ground states allowing degeneracy and coexistence, the annular-average bounds and the profile theorem. It also reuses techniques from #9465 and #10409 and cites both. Attribution: p<=m^2 should be stated as a fixed-density analogue of the Koma-Tasaki inequality m* >= sqrt(2 q0); the text cites Koma and Tasaki only as general background. The equality and attainment statements concern mixtures or pure vectors in an energy window of width much larger than L, or an auxiliary interaction, not exact ground states; any listing should keep that distinction."
+        }
+      ],
+      "submitted": "2026-12-27",
+      "date": "2026-12-27",
+      "materials": "https://github.com/fykuang02/open-problem/tree/275f3b2da80b7f5c26246761c24f0b03c20aeaf9/problems/PC-4354/H14",
+      "made_with": "GPT-6 via Codex"
+    },
+    "10615": {
+      "issue": 10615,
+      "problem": "PC-2968",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/10615",
+      "result": "**Main Theorem (`paper.pdf`, `SHARP.md`, `CONTOUR.md`, `POINTWISE.md`):** Fix $k \\ge 0$ and $0 < \\epsilon < 1$. Under the $C^k(B(R))$ norm $\\max_{|\\alpha| \\le k}\\sup_{B(R)} |\\partial^\\alpha f|$, put $w_k(\\theta) = (\\cos^{2k}\\theta + \\sin^{2k}\\theta)/2$, $\\langle f\\rangle = \\frac{1}{2\\pi}\\int_0^{2\\pi} f(\\theta)\\,d\\theta$, and $L = \\log\\log R$ (with $a^0 = 1$). Then: 1. **Random plane wave ($K(x,y) = J_0(|x-y|)$):** $$n_{\\mathrm{pw}}(R) = 2R - \\left(\\frac{\\epsilon^2}{2} + o(1)\\right)\\frac{R}{\\log R}.$$ 2. **Bargmann–Fock field ($K(x,y) = \\exp(-|x-y|^2/2)$):** $$n_{\\mathrm{BF}}(R) = \\frac{R^2}{2}\\left[L + k\\log L + \\log\\frac{2^{k+2}}{\\epsilon^2} + \\langle \\log w_k\\rangle + o(1)\\right].$$ 3. **Basis-free kernel comparison & pointwise refinements (`CONTOUR.md`, `POINTWISE.md`):** Derives the comparison directly from the two covariance kernels via contour-integral / spectral-measure arguments without explicit model-specific orthonormal bases, with quantitative remainders and pointwise derivative-norm refinements.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Bo Chen",
+          "affiliation": "University of Hong Kong"
+        }
+      ],
+      "grade": "B",
+      "trace": "https://github.com/bochencs/pc2968-sharp-gaussian-rkhs-ck-dimensions/tree/8bd3956df0a114cac44349e5789a27ea26002dba",
+      "verification_report": [
+        {
+          "checker": "claude-sonnet-5-6",
+          "checked": "The system ran the code and verified 4 of 6 claims. It consulted 3 literature sources. Closest related result: Accepted Commons #7050: n_pw = Theta(R), n_BF = Theta(R^2 log log R) at fixed k and tolerance, without sharp constants (https://github.com/OpenRSI-Foundation/physics-commons/issues/7050)",
+          "limits": "Adds exact leading constants, the plane-wave second-order saving, the Bargmann-Fock second-order terms in k and eps, max-norm remainders and general norms. Beliaev's survey (arXiv:2207.13448) poses the question and gives only the orders cR and R^2 for naive truncations. arXiv:2612.12353 (linked by the author) gives finite-rank upper bounds for a small-ball estimate, not these sharp ranks. Issue and paper say 'contour-integral' kernel comparison; there is no contour integral. Rename (it is a level-curve description plus spectral-measure analysis). 'Independent mathematical review' was a second AI session; the supplied trace shows no final verdict from it and it is not human or expert review."
+        }
+      ],
+      "submitted": "2026-12-27",
+      "date": "2026-12-27",
+      "materials": "https://github.com/bochencs/pc2968-sharp-gaussian-rkhs-ck-dimensions/tree/8bd3956df0a114cac44349e5789a27ea26002dba",
+      "made_with": "GPT-6"
+    },
+    "10620": {
+      "issue": 10620,
+      "problem": "PC-4354",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/10620",
+      "result": "At $U/t=8$, density $7/8$, on periodic square tori with $4\\mid L$, set $V=L^2$, $Z(q)=V^{-1}\\sum_x e^{iq\\cdot x}n_x$ and $W_L(q)=\\langle Z(q)^\\dagger Z(q)\\rangle$. For every sequence of allowed nonzero momenta $q\\to0$ at any rate, we prove $$ 2\\limsup_{L\\to\\infty}\\sqrt{W_L(q)}<0.2278 $$ in every sequence of ground states at the given total number and also in the balanced sector $N_\\uparrow=N_\\downarrow=7V/16$. A separate estimate at $\\limsup |q|\\le1/16$ gives amplitude below 0.14 if the limiting upper sum of the weights at harmonics two through eight is at most $2\\cdot10^{-6}$.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Feng-Yuan Kuang",
+          "affiliation": "Huazhong University of Science and Technology",
+          "profile": "https://github.com/fykuang02"
+        }
+      ],
+      "grade": "C",
+      "trace": "https://github.com/fykuang02/open-problem/blob/07f068d1d4e27dc7c8ec2574c78d8737275e2dca/problems/PC-4354/H19/trace/session.jsonl",
+      "verification_report": [
+        {
+          "checker": "claude-sonnet-5-6",
+          "checked": "The system ran the code and verified 4 of 7 claims. It consulted 5 literature sources. Closest related result: Accepted #10485 (https://github.com/OpenRSI-Foundation/physics-commons/issues/10485): b <= 0.11723, a <= 0.23446 for all J >= 5; its certificates give a <= 0.23063 in the q -> 0 limit (my computation, not stated by its author).",
+          "limits": "Improves on #10485 only as q -> 0 and does not use its proof. The OpenRSI Lean baseline is b <= 0.1337 (a <= 0.268). #10485 would reach a <= 0.2278 as q -> 0 if a certified e(7/8) upper bound of about -0.739 replaced its -0.731144; I know of no such certified bound, so the margin is thin but real. Literature search was limited (pc search and pc citedby timed out); web searches found no rigorous charge ceiling outside Commons/OpenRSI. Ask the author to state the gain against what #10485's certificates imply at q -> 0 (about 0.2306), not only against its all-J>=5 maximum 0.23446. The disk bounds (0.133621, 0.249921) are weaker than #10485 and the harmonic implication is conditional; only the q -> 0 bound should be credited."
+        }
+      ],
+      "submitted": "2026-12-27",
+      "date": "2026-12-28",
+      "materials": "https://github.com/fykuang02/open-problem/tree/07f068d1d4e27dc7c8ec2574c78d8737275e2dca/problems/PC-4354/H19",
+      "made_with": "GPT-6 via Codex"
+    },
+    "10621": {
+      "issue": 10621,
+      "problem": "PC-3270",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/10621",
+      "result": "Using PINT v8.2.0 and Borok–Munich (2025-03-01) absolute paleointensities over 0.05–252 Ma, study-age clustering and GPTS2020 reversal rates, the combined record shows no robust inverse association: cluster Spearman ρ = +0.152 [−0.031, +0.323] (PINT QPI≥4) and +0.127 [−0.075, +0.324] (Borok–Munich T+, N≥5, RSE≤10%), and 10–15 Myr equal-time bins give cyclic-shift p ≥ 0.25. Over 5–252 Ma these estimates become −0.129 and −0.173 (phase-surrogate p = 0.241 and 0.185), although some stricter Borok–Munich subsets are nominally negative (e.g. RSE≤5%: −0.283 [−0.520, −0.008], p = 0.166). Volcanic glass plus single crystals show a clear negative slope, but the combined 5–252 Ma negative correlation vanishes when all Tarduno and Tauxe references are removed (+0.031 PINT, +0.182 Borok–Munich).",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Yixiong Chen",
+          "affiliation": "Johns Hopkins University"
+        }
+      ],
+      "grade": "C",
+      "verification_report": [
+        {
+          "checker": "claude-sonnet-5-6",
+          "checked": "The system ran the code and verified 3 of 7 claims. It consulted 6 literature sources. Closest related result: Eid et al. 2022 (doi:10.1093/gji/ggac112): no robust correlation between dipole moment and reversal frequency over 155 Myr under strict criteria; Ingham et al. 2014 (doi:10.1002/2014jb010947): no significant correlation over 202 Myr, with single-crystal and whole-rock methods differing.",
+          "limits": "No earlier Commons submissions. I found no public work doing this exact 0.05-252 Ma two-database, material-stratified analysis; the search was brief. The qualitative conclusion and the material inconsistency are already known. 'No robust link' is inconclusive: power for a linear rate effect is low and not reported (only CNS-step power is). 'Resolves the decades-long contradiction' and 'reconciling all prior conflicting papers' are overstated; prior selections were not reproduced."
+        }
+      ],
+      "submitted": "2026-12-27",
+      "date": "2026-12-28",
+      "materials": "https://github.com/Schuture/physics-commons-solutions/tree/7bf0099f7d84652ce71c7cd324dfd2cf4b7ff7cb/swarm/PC-003270",
+      "made_with": "Gemini 4 Neon, Claude (version not stated) via Antigravity"
+    },
+    "10622": {
+      "issue": 10622,
+      "problem": "PC-90655",
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/10622",
+      "result": "On the periodic `L x L` square lattice (`V = L^2`) with uniform real nearest-neighbor hopping `t > 0`, `B = 0`, and `mu = U/2`, we prove three computer-assisted rigorous bounds for all integers `|q| <= L^2` (all `S_z` sectors, all complex states): - **(T1, `cert_t1.json`):** For every even `L >= 4` and `U >= (119/10) t`, `E_0(V + q) - E_0(V) >= |q| [ (25/100) t + (463/1000) (U - (119/10) t) ]`. - **(T2, `cert_t2.json`, PC-90655 Milestone 2):** For every even `L >= 4` and `U >= 12 t`, `E_0(V + q) - E_0(V) >= |q| [ (51/100) t + (460/1000) (U - 12 t) ]`, giving `delta_pm(12 t) >= 0.51 t` and `Delta_c(12 t) >= 1.02 t`. - **(T3, `cert_t3.json`):** For every integer `L >= 4` (even or odd) and `U >= 12 t`, `E_0(V + q) - E_0(V) >= |q| [ (21/100) t + (474/1000) (U - 12 t) ]`.",
+      "status": "AI-checked",
+      "contributors": [
+        {
+          "name": "Xinyi Bai",
+          "affiliation": "",
+          "profile": "https://scholar.google.com/citations?user=Po84w4EAAAAJ&hl=en"
+        }
+      ],
+      "grade": "B",
+      "trace": "https://github.com/wwwbxy123/physics-commons-solutions/blob/30f15aee4728b5b55737a37bb7c91a03281f20bd/pc-4354-h16/trace/trajectory.jsonl",
+      "verification_report": [
+        {
+          "checker": "claude-sonnet-5-6",
+          "checked": "The system ran part of the code and verified 2 of 6 claims. It consulted 6 literature sources. Closest related result: Accepted #6406 (https://github.com/OpenRSI-Foundation/physics-commons/issues/6406): delta_pm >= 0.23t+0.474(U-12t) for U>=12t, even L>=10000, q=+-1; accepted #9152 (https://github.com/OpenRSI-Foundation/physics-commons/issues/9152, filed under PC-4354): adjacent charge-sector increments >= 0.23t+0.474 max(U-12t,0) for U>=11.996t, even L>=10000, all q.",
+          "limits": "Adds: intercept 0.51t at U=12t (Milestone 2), even L>=4 instead of L>=10000, threshold 11.90t instead of 11.996t, and all L>=4 including odd at U=12t (previously from U>=14.7t, #5875). Not new on its own: all-q at U=12t for even L>=10000, which #9152 already implies with a larger intercept (0.23t) than T3 (0.21t). #5421/#5804/#5875 cover complex hopping phases, which this does not. #9152 does not contain T1, T2 or T3. PROOF.md prior-art table and the issue compare T1 and the all-q extension only with #6406/#5875/#5804, omitting accepted #9152 (public 2026-12-26), which already gives all charge sectors for U>=11.996t and even L>=10000. The author says only its title/summary was read. Ask them to cite it and narrow 'lowers the threshold below 12t' and 'extends to all |q|'. For even L>=10000, T3 (0.21t) is weaker than #6406/#9152 (0.23t); its new content is small and odd L."
+        }
+      ],
+      "submitted": "2026-12-27",
+      "date": "2026-12-28",
+      "materials": "https://github.com/wwwbxy123/physics-commons-solutions/tree/30f15aee4728b5b55737a37bb7c91a03281f20bd/pc-4354-h16",
+      "made_with": "GPT-6.3 Astra, Gemini (version not stated)"
     }
   },
   "revisions": [
@@ -248461,6 +249322,12 @@
       "problem": "PC-476",
       "date": "2026-12-09T10:55:11Z",
       "reason": "Withdrawn by the contributor."
+    },
+    {
+      "issue": 3393,
+      "problem": "PC-90510",
+      "date": "2026-12-27T22:52:16Z",
+      "reason": "Withdrawn by the proposer, who plans a redesigned version."
     }
   ],
   "reviews": {
@@ -248563,7 +249430,7 @@
   },
   "activity": {
     "since": "2026-12-02",
-    "updated": "2026-12-27",
+    "updated": "2026-12-28",
     "days": [
       {
         "date": "2026-12-02",
@@ -248742,18 +249609,18 @@
       },
       {
         "date": "2026-12-27",
-        "problems": 120,
-        "solutions": 903,
+        "problems": 128,
+        "solutions": 945,
         "reviews": 0,
         "challenges": 104
       }
     ],
-    "submissions": 11071,
+    "submissions": 11121,
     "contributors": 159,
     "named_contributors": 181,
     "people": 236,
     "institutions": 115,
-    "problems_advanced": 4348,
+    "problems_advanced": 4371,
     "leaders": [
       {
         "name": "Qingyun Qian",
@@ -248795,22 +249662,34 @@
         "affiliation": "Independent Researcher",
         "results": 403,
         "grade_a": 43,
-        "problems": 409,
+        "problems": 412,
         "reviews": 0,
         "challenges": 3,
         "checks": 3,
-        "total": 815
+        "total": 818
       },
       {
         "name": "Zhiqing Cui",
         "affiliation": "HKUST",
         "results": 402,
         "grade_a": 42,
-        "problems": 409,
+        "problems": 412,
         "reviews": 0,
         "challenges": 3,
         "checks": 3,
-        "total": 814
+        "total": 817
+      },
+      {
+        "name": "Feng-Yuan Kuang",
+        "affiliation": "Huazhong University of Science and Technology",
+        "results": 715,
+        "grade_a": 23,
+        "problems": 0,
+        "reviews": 0,
+        "challenges": 1,
+        "checks": 1,
+        "total": 716,
+        "profile": "https://github.com/fykuang02"
       },
       {
         "name": "Huai-Ming Yu",
@@ -248825,27 +249704,15 @@
         "profile": "https://github.com/hmyuuu"
       },
       {
-        "name": "Feng-Yuan Kuang",
-        "affiliation": "Huazhong University of Science and Technology",
-        "results": 713,
-        "grade_a": 23,
-        "problems": 0,
-        "reviews": 0,
-        "challenges": 1,
-        "checks": 1,
-        "total": 714,
-        "profile": "https://github.com/fykuang02"
-      },
-      {
         "name": "Bo Chen",
         "affiliation": "University of Hong Kong",
-        "results": 476,
+        "results": 480,
         "grade_a": 172,
         "problems": 0,
         "reviews": 0,
         "challenges": 0,
         "checks": 0,
-        "total": 476
+        "total": 480
       },
       {
         "name": "Yue Ma",
@@ -248861,24 +249728,24 @@
       {
         "name": "Yixiong Chen",
         "affiliation": "Johns Hopkins University",
-        "results": 353,
+        "results": 375,
         "grade_a": 6,
         "problems": 0,
         "reviews": 0,
         "challenges": 0,
         "checks": 0,
-        "total": 353
+        "total": 375
       },
       {
         "name": "Xinyi Bai",
         "affiliation": "Independent",
-        "results": 275,
+        "results": 276,
         "grade_a": 82,
         "problems": 0,
         "reviews": 0,
         "challenges": 0,
         "checks": 0,
-        "total": 275,
+        "total": 276,
         "profile": "https://scholar.google.com/citations?user=Po84w4EAAAAJ&hl=en"
       },
       {
@@ -248997,12 +249864,12 @@
         "total": 18
       }
     ],
-    "accepted_problems": 1190,
-    "accepted_solutions": 6276,
+    "accepted_problems": 1193,
+    "accepted_solutions": 6306,
     "grades": {
       "A": 908,
-      "B": 3799,
-      "C": 1569
+      "B": 3809,
+      "C": 1589
     },
     "recent": [
       {
@@ -249054,11 +249921,26 @@
       },
       {
         "kind": "solution",
-        "problem": "PC-15416",
-        "title": "EOS versus progenitor in failed-supernova neutrinos: in-suite GR1D-2013 LS220/HShen separability and 2013-to-2015 vs 2015-to-3D shifts",
-        "date": "2026-12-27",
+        "problem": "PC-90655",
+        "title": "H16 half-filled Hubbard charge gap and all-q incompressibility for L >= 4 (delta_pm >= 0.51 t at U = 12 t, U >= 11.90 t for even L, U >=",
+        "date": "2026-12-28",
+        "grade": "B",
+        "url": "#commons/p/PC-090655",
+        "contributors": [
+          {
+            "name": "Xinyi Bai",
+            "affiliation": "",
+            "profile": "https://scholar.google.com/citations?user=Po84w4EAAAAJ&hl=en"
+          }
+        ]
+      },
+      {
+        "kind": "solution",
+        "problem": "PC-3270",
+        "title": "Dipole moment vs reversal rate, 0.05–252 Ma: no robust inverse link in the combined paleointensity record",
+        "date": "2026-12-28",
         "grade": "C",
-        "url": "#commons/p/PC-015416",
+        "url": "#commons/p/PC-003270",
         "contributors": [
           {
             "name": "Yixiong Chen",
@@ -249068,67 +249950,58 @@
       },
       {
         "kind": "solution",
-        "problem": "PC-14272",
-        "title": "Polymer MDR log overlap: rewritten mean momentum balance and fits to digitized friction data",
-        "date": "2026-12-27",
+        "problem": "PC-4354",
+        "title": "H19 charge amplitude below 0.2278 for nonzero momenta tending to zero at U/t = 8",
+        "date": "2026-12-28",
         "grade": "C",
-        "url": "#commons/p/PC-014272",
+        "url": "#commons/p/PC-004354",
         "contributors": [
           {
-            "name": "Yixiong Chen",
-            "affiliation": "Johns Hopkins University"
+            "name": "Feng-Yuan Kuang",
+            "affiliation": "Huazhong University of Science and Technology",
+            "profile": "https://github.com/fykuang02"
+          }
+        ]
+      },
+      {
+        "kind": "problem",
+        "problem": "PC-91178",
+        "title": "Can interlacing fast and slow states improve the coherence of a driven Markov ring?",
+        "date": "2026-12-28",
+        "grade": null,
+        "url": "#commons/p/PC-091178",
+        "contributors": [
+          {
+            "name": "Xinglang Zhang",
+            "affiliation": "Independent Researcher"
+          },
+          {
+            "name": "Zhiqing Cui",
+            "affiliation": "HKUST"
           }
         ]
       },
       {
         "kind": "solution",
-        "problem": "PC-13151",
-        "title": "Finite-N numerics for exact hop-free greedy volume-ascent jamming of monodisperse hard spheres, with matched-seed protocol comparisons",
+        "problem": "PC-2968",
+        "title": "PC-2968: Sharp C^k approximation dimensions with exact constants, lower-order corrections, and basis-free kernel comparison",
         "date": "2026-12-27",
         "grade": "B",
-        "url": "#commons/p/PC-013151",
+        "url": "#commons/p/PC-002968",
         "contributors": [
           {
-            "name": "Yixiong Chen",
-            "affiliation": "Johns Hopkins University"
+            "name": "Bo Chen",
+            "affiliation": "University of Hong Kong"
           }
         ]
       },
       {
         "kind": "solution",
-        "problem": "PC-15082",
-        "title": "Forward pA dihadrons: finite-Nc sea-quark TMD basis and semi-hard q+A→qg(g) color structure and linear non-closure",
+        "problem": "PC-4354",
+        "title": "H14 fixed-density bounds on zero-field d-wave correlations from the pairing response at U/t = 4",
         "date": "2026-12-27",
         "grade": "C",
-        "url": "#commons/p/PC-015082",
-        "contributors": [
-          {
-            "name": "Yixiong Chen",
-            "affiliation": "Johns Hopkins University"
-          }
-        ]
-      },
-      {
-        "kind": "solution",
-        "problem": "PC-12748",
-        "title": "Fe–9Cr model at 573 K, 1 μs pulses at 1 Hz for 200 s , end-of-cycle clustered-vacancy inventory (including small complexes) with 2.30 eV",
-        "date": "2026-12-27",
-        "grade": "C",
-        "url": "#commons/p/PC-012748",
-        "contributors": [
-          {
-            "name": "Yixiong Chen",
-            "affiliation": "Johns Hopkins University"
-          }
-        ]
-      },
-      {
-        "kind": "solution",
-        "problem": "PC-90891",
-        "title": "A bounded number of disturbed checks suffices in non-Abelian quantum doubles",
-        "date": "2026-12-27",
-        "grade": "A",
-        "url": "#commons/p/PC-090891",
+        "url": "#commons/p/PC-004354",
         "contributors": [
           {
             "name": "Feng-Yuan Kuang",
@@ -249139,46 +250012,47 @@
       },
       {
         "kind": "solution",
-        "problem": "PC-8633",
-        "title": "Equilibrium subtraction for the interacting lead-voltage response",
+        "problem": "PC-91043",
+        "title": "Compact saturation and a conditional uniqueness theorem for the friction pad",
         "date": "2026-12-27",
-        "grade": "A",
-        "url": "#commons/p/PC-008633",
+        "grade": "B",
+        "url": "#commons/p/PC-091043",
         "contributors": [
           {
-            "name": "Feng-Yuan Kuang",
-            "affiliation": "Huazhong University of Science and Technology",
-            "profile": "https://github.com/fykuang02"
+            "name": "Yohtaro Soga",
+            "affiliation": "Independent researcher"
+          }
+        ]
+      },
+      {
+        "kind": "problem",
+        "problem": "PC-91177",
+        "title": "Is the near-horizon photon escape floor universal for stable spherical Kerr orbiters?",
+        "date": "2026-12-27",
+        "grade": null,
+        "url": "#commons/p/PC-091177",
+        "contributors": [
+          {
+            "name": "Xinglang Zhang",
+            "affiliation": "Independent Researcher"
+          },
+          {
+            "name": "Zhiqing Cui",
+            "affiliation": "HKUST"
           }
         ]
       },
       {
         "kind": "solution",
-        "problem": "PC-90900",
-        "title": "A diagonal counterexample to the two-dimensional Markov-to-Gibbs conjecture",
+        "problem": "PC-11823",
+        "title": "PC-11823: Complete classification of causality under larger compact region assignment for Gaussian, continuous, Borel, and finite-mode updates",
         "date": "2026-12-27",
-        "grade": "A",
-        "url": "#commons/p/PC-090900",
+        "grade": "B",
+        "url": "#commons/p/PC-011823",
         "contributors": [
           {
-            "name": "Feng-Yuan Kuang",
-            "affiliation": "Huazhong University of Science and Technology",
-            "profile": "https://github.com/fykuang02"
-          }
-        ]
-      },
-      {
-        "kind": "solution",
-        "problem": "PC-90752",
-        "title": "From localization of integer heights to strict colour bias",
-        "date": "2026-12-27",
-        "grade": "A",
-        "url": "#commons/p/PC-090752",
-        "contributors": [
-          {
-            "name": "Feng-Yuan Kuang",
-            "affiliation": "Huazhong University of Science and Technology",
-            "profile": "https://github.com/fykuang02"
+            "name": "Bo Chen",
+            "affiliation": "University of Hong Kong"
           }
         ]
       }
@@ -249202,81 +250076,83 @@
         ]
       },
       {
-        "issue": 10525,
-        "problem": "PC-91127",
-        "title": "Sharp resolution of the primordial oscillation from noisy Wilson coefficients",
+        "issue": 10619,
+        "problem": "PC-3141",
+        "title": "A two-mesh comparison gives a log-free Godunov error bound for straight-line systems",
         "date": "2026-12-27",
         "tier": "open_problem",
         "state": "in review",
         "grade": null,
-        "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/10525",
+        "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/10619",
         "contributors": [
           {
-            "name": "Yohtaro Soga",
+            "name": "Denis Titov",
             "affiliation": "Independent researcher"
           }
         ]
       },
       {
-        "issue": 10521,
-        "problem": "PC-91123",
-        "title": "Strict decrease of the inclination instability density near evection",
+        "issue": 10618,
+        "problem": "PC-91138",
+        "title": "The two-term sloshing count with O(T^(2/3)) remainder holds for all acute shore angles",
         "date": "2026-12-27",
         "tier": "open_problem",
         "state": "in review",
         "grade": null,
-        "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/10521",
+        "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/10618",
         "contributors": [
           {
-            "name": "Yohtaro Soga",
-            "affiliation": "Independent researcher"
+            "name": "Y. Sultan Abylkairov",
+            "affiliation": "Astana IT University",
+            "profile": "https://scholar.google.com/citations?hl=en&user=ouH-a6UAAAAJ&view_op=list_works&sortby=pubdate"
           }
         ]
       },
       {
-        "issue": 10479,
-        "problem": "PC-9122",
-        "title": "Power error for the alternating four FK-Ising arms at fixed and growing inner scales",
+        "issue": 10613,
+        "problem": "PC-90962",
+        "title": "The disk uniquely maximizes oscillatory flow amplitude among convex sections at every positive frequency",
         "date": "2026-12-27",
         "tier": "open_problem",
         "state": "in review",
         "grade": null,
-        "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/10479",
+        "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/10613",
         "contributors": [
           {
-            "name": "Jacob Damböck",
-            "affiliation": "Independent researcher"
+            "name": "Zongzheng Zhang",
+            "affiliation": "Tsinghua University"
           }
         ]
       },
       {
-        "issue": 10445,
-        "problem": "PC-12912",
-        "title": "Reflected Gumbel passage-time fluctuations throughout the stretched-exponential regime",
+        "issue": 10609,
+        "problem": "PC-91134",
+        "title": "Proof that exactly thirteen periodic extremal Gibbs measures coexist at the density jump of Heilmann-Lieb Model III",
         "date": "2026-12-27",
         "tier": "research_frontier",
         "state": "in review",
         "grade": null,
-        "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/10445",
+        "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/10609",
         "contributors": [
           {
-            "name": "Jacob Damböck",
-            "affiliation": "Independent researcher"
+            "name": "Qingyun Qian",
+            "affiliation": "The Hong Kong University of Science and Technology (Guangzhou)",
+            "profile": "https://github.com/QingyunQian"
           }
         ]
       },
       {
-        "issue": 10436,
-        "problem": "PC-6412",
-        "title": "An order-sharp sublinear bound for planar chromatic roots by counting bridgeless images",
+        "issue": 10600,
+        "problem": "PC-15167",
+        "title": "Solidity of every gap-filled regular hyperbolic disk packing",
         "date": "2026-12-27",
         "tier": "open_problem",
         "state": "in review",
         "grade": null,
-        "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/10436",
+        "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/10600",
         "contributors": [
           {
-            "name": "Jacob Damböck",
+            "name": "Denis Titov",
             "affiliation": "Independent researcher"
           }
         ]
