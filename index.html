@@ -2611,8 +2611,8 @@ function dlDraw(more) {
   F.n = more ? F.n + 50 : 50; R.unshift(...hit);
   el.innerHTML = (im && !hit.length && (only || !R.length) ? `<p class="muted" style="padding:12px 0">Issue #${+im[2]} is not in the list of accepted results. <a href="https://github.com/OpenRSI-Foundation/physics-commons/issues/${+im[2]}" target="_blank" rel="noopener">See its status on GitHub</a></p>` : "")
     + R.slice(0, F.n).map(dlRow).join("") || `<p class="muted" style="padding:12px 0">No result matches.</p>`;
-  document.querySelectorAll("[data-dlg]").forEach(b => { const g = b.dataset.dlg; b.setAttribute("aria-pressed", String(g === F.g)); b.querySelector("span").textContent = (g === "" ? inF.length : inF.filter(r => r.g === +g).length).toLocaleString("en"); });
-  const fs = document.getElementById("dl-f"); [...fs.options].forEach(o => { const l = o.dataset.l || (o.dataset.l = o.textContent); o.textContent = `${l} (${base.filter(r => (!o.value || r.f === o.value) && (F.g === "" || r.g === +F.g)).length.toLocaleString("en")})`; });
+  document.querySelectorAll("[data-dlg]").forEach(b => { const g = b.dataset.dlg; b.setAttribute("aria-pressed", String(g === F.g)); b.querySelector("span").textContent = inF.concat(hit).filter(r => g === "" || r.g === +g).length.toLocaleString("en"); });
+  const fs = document.getElementById("dl-f"); [...fs.options].forEach(o => { const l = o.dataset.l || (o.dataset.l = o.textContent); o.textContent = `${l} (${(base.filter(r => (!o.value || r.f === o.value) && (F.g === "" || r.g === +F.g)).length + hit.filter(r => !o.value || r.f === o.value).length).toLocaleString("en")})`; });
   const b = document.getElementById("dl-more"); b.hidden = F.n >= R.length; b.textContent = `Show ${Math.min(50, R.length - F.n)} more of ${(R.length - F.n).toLocaleString("en")}`; typeset();
 }
 function dlMount() {
