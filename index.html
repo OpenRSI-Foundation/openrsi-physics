@@ -2808,21 +2808,26 @@ function caChart(days) {
 }
 /* 12-14 user: rank contributors by all accepted contributions, solutions, problems, or reviews and upheld challenges */
 const CA_LB = [["total", "All", "Accepted solutions, problems, reviews and upheld challenges"], ["results", "Solutions", "Accepted solutions"], ["problems", "Problems", "Accepted problems the person proposed"], ["checks", "Reviews and challenges", "Published reviews and upheld challenges"]];
-let caLbKey = "total", caLbData = null;
+let caLbKey = "total", caLbData = null, caLbWeek = false, caLbAll = false;   // 12-28 user: all time or the last 7 days; 10 or 30 places
 const caLbVal = (l, k) => k === "total" ? (l.total ?? l.results ?? 0) : (l[k] || 0);
 function caLb(a) {
   caLbData = a;
-  const k = caLbKey, rows = (a.leaders || []).filter(l => caLbVal(l, k) > 0)
-    .sort((x, y) => caLbVal(y, k) - caLbVal(x, k) || (y.grade_a || 0) - (x.grade_a || 0) || x.name.localeCompare(y.name)).slice(0, 10);
+  const k = caLbKey, all = ((caLbWeek ? a.leaders_week : a.leaders) || []).filter(l => caLbVal(l, k) > 0)
+    .sort((x, y) => caLbVal(y, k) - caLbVal(x, k) || (y.grade_a || 0) - (x.grade_a || 0) || x.name.localeCompare(y.name)), rows = all.slice(0, caLbAll ? 30 : 10);
   const detail = l => [l.results ? `Solutions: ${l.results}` + (l.grade_a ? ` (${l.grade_a} grade A)` : "") : "", l.problems ? `Problems: ${l.problems}` : "", l.reviews ? `Reviews: ${l.reviews}` : "", l.challenges ? `Upheld challenges: ${l.challenges}` : ""].filter(Boolean).join(" · ");
-  return `<ol class="ca-lb" id="ca-lb">${rows.map(l => `<li><span>${personLink(l.name, l.profile)}${l.affiliation ? ` <span class="muted">· ${esc(l.affiliation)}</span>` : ""}</span><b>${caLbVal(l, k)}</b><div class="ca-lbd small muted">${detail(l)}</div></li>`).join("")}</ol>`;
+  return `<div id="ca-lb">${caLbWeek ? `<p class="small muted" style="margin:6px 0 0">Contributions submitted since ${esc(a.week_from || "")} (UTC) and accepted.</p>` : ""}${rows.length ? "" : `<p class="small muted">Nothing accepted yet in this period.</p>`}<ol class="ca-lb">${rows.map(l => `<li><span>${personLink(l.name, l.profile)}${l.affiliation ? ` <span class="muted">· ${esc(l.affiliation)}</span>` : ""}</span><b>${caLbVal(l, k)}</b><div class="ca-lbd small muted">${detail(l)}</div></li>`).join("")}</ol>${all.length > 10 ? `<div class="seg" style="margin-top:10px"><button type="button" data-calbn style="color:var(--accent)">${caLbAll ? "Show top 10" : `Show top ${Math.min(30, all.length)}`}</button></div>` : ""}</div>`;
 }
 document.addEventListener("click", e => {
-  const b = e.target.closest?.("[data-calb]"), ol = document.getElementById("ca-lb");
-  if (!b || !ol || !caLbData) return;
-  caLbKey = b.dataset.calb;
-  b.parentElement.querySelectorAll("[data-calb]").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
-  ol.outerHTML = caLb(caLbData);
+  const b = e.target.closest?.("[data-calb],[data-calbw],[data-calbn]"), box = document.getElementById("ca-lb");
+  if (!b || !box || !caLbData) return;
+  const more = "calbn" in b.dataset;
+  if (more) caLbAll = !caLbAll;
+  else {
+    if ("calbw" in b.dataset) caLbWeek = b.dataset.calbw === "1"; else caLbKey = b.dataset.calb;
+    b.parentElement.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+  }
+  box.outerHTML = caLb(caLbData);
+  if (more) document.querySelector("[data-calbn]")?.focus({ preventScroll: caLbAll });
 });
 function commonsActivity(a) {
   if (!a || !a.days?.length) return "";
@@ -2885,7 +2890,7 @@ function commonsActivity(a) {
     <p class="small muted" style="margin:0">The newest submissions that claim to settle one of the harder problems in full. Our own check is machine assisted, so an independent reading by a person is worth the most here. You can comment in the issue, post a review, or open a challenge.</p>
     <div class="ca-grid">${a.major_review.slice(0, 6).map(mcard).join("")}</div>` : a.recent?.length ? `<div class="ca-sub"><h3>Fresh results from the community</h3><a class="small" href="https://github.com/OpenRSI-Foundation/physics-commons/issues?q=label%3Aaccepted" target="_blank" rel="noopener">All accepted contributions →</a></div>
     <div class="ca-grid">${a.recent.slice(0, 6).map(card).join("")}</div>` : ""}
-    ${a.leaders?.length ? `<div class="ca-sub"><h3>Top contributors</h3><div class="seg" role="group" aria-label="Rank by">${CA_LB.map(([k, l, t]) => `<button type="button" data-calb="${k}" aria-pressed="${k === caLbKey}" title="${t}">${l}</button>`).join("")}</div></div>
+    ${a.leaders?.length ? `<div class="ca-sub" style="flex-wrap:wrap;gap:6px 28px"><h3 style="margin-right:auto">Top contributors</h3>${a.leaders_week ? `<div class="seg" role="group" aria-label="Period">${[["0", "All time"], ["1", "Last 7 days"]].map(([k, l]) => `<button type="button" data-calbw="${k}" aria-pressed="${(k === "1") === caLbWeek}">${l}</button>`).join("")}</div>` : ""}<div class="seg" role="group" aria-label="Rank by">${CA_LB.map(([k, l, t]) => `<button type="button" data-calb="${k}" aria-pressed="${k === caLbKey}" title="${t}">${l}</button>`).join("")}</div></div>
     ${caLb(a)}` : ""}
   </section>`;
 }
