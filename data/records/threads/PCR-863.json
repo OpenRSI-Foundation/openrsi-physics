@@ -1,0 +1,78 @@
+{
+ "id": "PCR-863",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-508",
+  "title": "Predicting critical cooling rates across binary metallic alloys",
+  "status": "partially_resolved",
+  "statement": "When a liquid metal alloy is cooled rapidly enough, its atoms can freeze into a disordered glass before crystals nucleate and grow. The critical cooling rate is the threshold for suppressing detectable crystallization for a specified sample size and thermal protocol. For alloys made of two metallic elements, predict how this rate varies with their relative proportions and which composition minimizes it. Test the prediction against measured or independently simulated rates at compositions outside the calibration set.",
+  "best_known": null,
+  "settled": [
+   "Jingzi Zhang et al. (2023, Nanoscale 15, 18511) trained machine-learning models on assembled metallic-glass datasets to predict glass-transition temperature and critical casting diameter, an operational proxy that depends on heat extraction rather than direct critical cooling rates.",
+   "Thin-film deposition experiments and classification modeling (including Cu-Zr-Al measurements) tested glass-formation classification for a specific deposition process rather than bulk binary critical cooling rates.",
+   "An October 2026 preprint connects independently calculated crystal nucleation barriers and growth kinetics to critical cooling rates in model metallic systems and alloys, while identifying further checks needed for continuous cooling."
+  ],
+  "still_open": "Predict quantitatively how the critical cooling rate for glass formation varies with composition across binary metallic alloys and which composition minimizes it for a specified sample size and thermal protocol, tested against measured or independently simulated rates outside the calibration set."
+ },
+ "other_problems": [],
+ "results": [
+  {
+   "id": "PCR-863",
+   "problem": "PC-508",
+   "submitted": "2026-12-13",
+   "grade": "B",
+   "result": "An eight-term ridge regression scores pooled mean squared log10 error 0.030187938 on the frozen 20-fold replay of 232 held-out critical cooling rate predictions, against 0.04988358 for the published kernel-ridge baseline, and improves in all 4 repeats.",
+   "holds_under": "Retrospective replay on 58 scored compositions with terms refined while inspecting it; the recipe uses simulation-derived features that the named baseline does not. Nested cross-validation gives 0.039637 to 0.043575.",
+   "open": "Out-of-sample generalization is not shown: only 3 of 8 alloy systems improve, and leave-one-system-out error is 0.060517.",
+   "evidence": {
+    "level": "Checker-accepted",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "The official checker was rerun with identical output.",
+     "The exact rational score was reproduced by the author's standalone verifier.",
+     "Per-repeat, per-fold and penalty-sweep figures were replayed independently.",
+     "The diagnostics, including nested and leave-system-out scores, were rerun."
+    ],
+    "not_checked": []
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-1015"
+   ],
+   "materials": "https://github.com/bochencs/pc508-metallic-glass-rc/tree/2230764e1574edb8ef96af1c6562feb9fb7e34e1",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/863",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-863.json"
+  },
+  {
+   "id": "PCR-1015",
+   "problem": "PC-508",
+   "submitted": "2026-12-15",
+   "grade": "C",
+   "result": "A fixed 12-term ridge recipe scores pooled mean squared error 0.011650135851082728 on the frozen PC-508 replay, below #863 (0.03018794) and the archived comparator (0.04988358), with all four repeats improving.",
+   "holds_under": "The recipe was selected directly on the pooled test folds of a fixed archive; a nested 5-fold check gives outer error 0.0626. Per-system gains hold for 6 of 8 alloy systems against each baseline.",
+   "open": "Out-of-sample generalization is not demonstrated.",
+   "evidence": {
+    "level": "Checker-accepted",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "The official checker was rerun and gave the stated score.",
+     "Per-repeat, per-fold and penalty-sweep figures were recomputed independently.",
+     "The author's beam search was reproduced and yields the submitted recipe."
+    ],
+    "not_checked": []
+   },
+   "builds_on": [
+    {
+     "id": "PCR-863",
+     "relation": "improves"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://gist.github.com/rgbeast/c04964182a23bd0d7ae7c4b2fb04aeb7",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/1015",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-1015.json"
+  }
+ ]
+}

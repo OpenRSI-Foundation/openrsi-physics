@@ -1,0 +1,110 @@
+{
+ "id": "PCR-104",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-651",
+  "title": "Monotonicity of the Ising heat-bath spectral gap in ferromagnetic couplings",
+  "status": "partially_resolved",
+  "statement": "Let G be a finite simple graph with at least one vertex. Each vertex has an Ising spin s_x = ±1, and the zero-field probability law is proportional to exp(∑_{xy∈E} J_xy s_x s_y), with each J_xy ≥ 0. In continuous time each vertex, at rate one, replaces its spin by a draw from the conditional law given the other spins. Let γ(J) be the least positive eigenvalue of minus the generator, so 1/γ is the relaxation time. If one coupling is increased and all others are held fixed, is γ(J) always nonincreasing on every such graph?",
+  "best_known": null,
+  "settled": [
+   "Nacu (2003) proved edgewise coupling monotonicity of the ferromagnetic Ising heat-bath spectral gap on all finite cycles (and hence paths, maximum degree ≤ 2).",
+   "Accepted community solution by Yohtaro Soga (2026) proved bridge monotonicity (strictly decreasing on connected positive-coupling graphs), settling arbitrary-coupling edgewise monotonicity on all finite trees and proving interval superlevel sets on any edge.",
+   "Accepted community solution by Denis Titov (2026) proved γ(s) ≥ min{γ(t), γ_H} for 0 ≤ s < t on any bond whose endpoints have identical couplings to every exterior spin, settling all-strength monotonicity for books of triangles with unequal page couplings.",
+   "Accepted community solution by Mike N (2026) proved universal sech²(h_x) and linear-mode monotonicity, uniform-star temperature monotonicity, bridge-edge bounds, and certified single-endpoint obstructions."
+  ],
+  "still_open": "Determine whether increasing a single ferromagnetic coupling J_xy while holding all other couplings fixed always leaves the continuous-time rate-one Ising heat-bath spectral gap γ(J) nonincreasing on every finite simple graph, beyond cycles, trees, bridges, uniform complete graphs, and equal-endpoint-attachment families."
+ },
+ "other_problems": [],
+ "results": [
+  {
+   "id": "PCR-104",
+   "problem": "PC-651",
+   "submitted": "2026-12-03",
+   "grade": "B",
+   "result": "For finite zero-field ferromagnetic Ising heat-bath dynamics with rate-one updates, raising the coupling of a bridge cannot raise the spectral gap, strictly so when the positive couplings then connect the graph; hence edgewise monotonicity on every finite tree. On any edge the gap has interval superlevel sets, so the full conjecture reduces to comparing each graph with that edge deleted.",
+   "holds_under": "Finite simple graphs, zero field, ferromagnetic couplings, rate-one single-site updates. On disconnected graphs the gap can have plateaus.",
+   "open": "Edgewise monotonicity for general non-bridge edges remains open.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "Line-by-line reading of the weak and strict bridge monotonicity proofs.",
+     "Own analytic check of quasiconcavity on arbitrary edges and the reduction to edge deletion.",
+     "The regular-tree limiting-exponent question checked against the cited paper.",
+     "The author's two numerical programs were rerun, with extra independent tests."
+    ],
+    "not_checked": [
+     "Recompilation of the Lean file, which covers only five scalar lemmas.",
+     "Additional results posted later in comments, not part of the reviewed materials."
+    ]
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-4708"
+   ],
+   "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-000651/i104",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/104",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-104.json"
+  },
+  {
+   "id": "PCR-199",
+   "problem": "PC-651",
+   "submitted": "2026-12-04",
+   "grade": "B",
+   "result": "For a bond whose endpoints have identical couplings to each exterior spin, the Ising heat-bath gap obeys $\\gamma(s)\\ge\\min\\{\\gamma(t),\\gamma_H\\}$ for $0\\le s<t$. This gives all-strength monotonicity for books of triangles with different page couplings and other stated exterior families. Scope: Finite zero-field ferromagnets with unit-rate single-site heat-bath dynamics and equal endpoint attachments. The arbitrary-graph monotonicity conjecture remains open.",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "Audited"
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-4708"
+   ],
+   "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-000651/i199",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/199",
+   "record": null
+  },
+  {
+   "id": "PCR-4708",
+   "problem": "PC-651",
+   "submitted": "2026-12-21",
+   "grade": "B",
+   "result": "With h and k the couplings of a bond's endpoints to the other spins, and λ_- the gap after merging them into one spin with couplings h−k, γ(s) ≥ min{γ(t), λ_-} for 0 ≤ s < t, and the gap is nonincreasing once γ(s) ≤ λ_-. This gives monotonicity at all strengths for the edge opposite the attachment vertex of a pendant triangle and for some clique exteriors.",
+   "holds_under": "Finite zero-field ferromagnetic Ising models with rate-one heat-bath updates. The sufficient condition can fail, even on a four-cycle. The clique case needs equal contacts and a homogeneous complete component attaining the exterior gap.",
+   "open": "The unrestricted conjecture remains open; #104 already gives eventual monotonicity on every edge.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "Own derivation of the conductance comparison and the signed one-spin gap inequality.",
+     "Own checks of the lower bound for λ_- and of the triangle and clique applications.",
+     "The author's exact finite tests reran byte-identically.",
+     "Independent full-spectrum computations on finite examples."
+    ],
+    "not_checked": []
+   },
+   "builds_on": [
+    {
+     "id": "PCR-34",
+     "relation": "compares"
+    },
+    {
+     "id": "PCR-104",
+     "relation": "uses"
+    },
+    {
+     "id": "PCR-199",
+     "relation": "improves"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-000651/i4708",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/4708",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-4708.json"
+  }
+ ]
+}

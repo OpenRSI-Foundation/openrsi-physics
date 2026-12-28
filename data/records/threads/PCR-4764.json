@@ -1,0 +1,116 @@
+{
+ "id": "PCR-4764",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-90547",
+  "title": "Sharp excess CNOT cost of ancilla-free identity parity networks for LABS",
+  "status": "open",
+  "statement": "For $N\\ge4$ expand\n$$\\sum_{h=1}^{N-1}(\\sum_{j=1}^{N-h}z_j z_{j+h})^2,\\qquad z_i^2=1.$$\nLet $S_N\\subset\\mathbb F_2^N$ consist of the distinct nonempty monomial supports after simplification. A circuit starts with the identity matrix and updates one row by adding another distinct row over $\\mathbb F_2$ at unit cost. Require every vector in $S_N$ to appear as some row at some time and the final matrix to be the identity. No ancillary rows or basis changes are permitted. Denote the minimum length by $C_N$. Determine the sharp asymptotic excess, specifically\n$$\\limsup_{N\\to\\infty}(C_N-|S_N|)/N,$$\nincluding the possibility of infinity.",
+  "best_known": "All targets are even. A new even row is available at most once per operation. Only odd-plus-odd updates can enlarge the span of all even rows ever seen. Each such update decreases the current number of odd rows by one and must be balanced by an even-to-odd update, which produces no target. Thus $C_N\\ge|S_N|+\\operatorname{rank}S_N$. The triples $j,j+1,j+2$ produce all pairs at offset two, spanning dimension $N-2$. Each support has even intersection with each index parity class, so this rank is exact. This extends the graphic lower-bound reasoning of Cao et al., Theorems 1.1 and 1.4, beyond two-body terms. Their graphic upper bounds concern edge sets. Li and Guan, Theorem 4, establish NP-completeness of bounded identity and pointed CNOT parity-network decision. Neither general complexity nor full-Clifford, molecular or ordered network synthesis is posed here.",
+  "settled": [],
+  "still_open": null
+ },
+ "other_problems": [],
+ "results": [
+  {
+   "id": "PCR-4764",
+   "problem": "PC-90547",
+   "submitted": "2026-12-21",
+   "grade": "B",
+   "result": "The ancilla-free identity parity network cost C_N for LABS satisfies |S_N| + N − 2 ≤ C_N ≤ |S_N| + 20N, where S_N is the set of target parities. Hence limsup (C_N − |S_N|)/N lies in [1,20].",
+   "holds_under": "All-to-all CNOT gates only, no ancillas, every target parity visited and the identity restored exactly. The lower bound is a previously known one that the author credits.",
+   "open": "The sharp value of the excess coefficient and optimality of the circuits are not settled.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "Own reading of the proof of the target structure, the rank lower bound, the star transition and the 20N upper bound.",
+     "Rerun of the author's program for all N from 4 to 100.",
+     "Own separate replay passed all N from 2 to 100 and six larger sizes up to 193."
+    ],
+    "not_checked": [
+     "Agreement with the official problem statement, because the problem entry was empty.",
+     "The method behind a smaller finite circuit reported on a public benchmark at N = 64."
+    ]
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-5382",
+    "PCR-4919"
+   ],
+   "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/29f6b36b571ed5c98da52a9d43e5d63a6e7f1353/problems/PC-090547-linear-parity-excess",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/4764",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-4764.json"
+  },
+  {
+   "id": "PCR-4919",
+   "problem": "PC-90547",
+   "submitted": "2026-12-22",
+   "grade": "B",
+   "result": "For LABS ancilla-free identity parity networks, C_N ≤ |S_N| + (21/2)N + O(log N), so limsup (C_N − |S_N|)/N lies in [1,10.5].",
+   "holds_under": "All-to-all CNOT gates on N wires with fixed wire labels. The construction is implemented for N ≥ 6, which does not affect the limsup.",
+   "open": "The sharp excess coefficient between 1 and 10.5 is not settled.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "Own proof check of the decomposition, the sweep invariants, the central transfer and the 21/2 count.",
+     "Rerun of the author's verification for N from 6 to 130 and ten further sizes up to 257.",
+     "Own numerical evaluation of the excess formula up to N = 10^12."
+    ],
+    "not_checked": [
+     "The reported verification run on a second machine, for which no raw logs were supplied.",
+     "The method behind a finite benchmark circuit at N = 64."
+    ]
+   },
+   "builds_on": [
+    {
+     "id": "PCR-4764",
+     "relation": "improves"
+    }
+   ],
+   "used_by": [
+    "PCR-5382"
+   ],
+   "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/0b11ed190f3b4200b8c6d35d608d03411b10bc9d/problems/PC-090547-central-splice",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/4919",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-4919.json"
+  },
+  {
+   "id": "PCR-5382",
+   "problem": "PC-90547",
+   "submitted": "2026-12-23",
+   "grade": "C",
+   "result": "For LABS ancilla-free identity parity networks, C_N − |S_N| ≤ 9.5N + O(log N), so limsup (C_N − |S_N|)/N ≤ 9.5. The construction restores the identity with fixed wire labels.",
+   "holds_under": "Asymptotic bound from a construction valid for N ≥ 12. The O(log N) term is positive, so the ratio can exceed 9.5 at finite N (about 9.506 at N = 514).",
+   "open": "The sharp excess coefficient remains open.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "Own algebraic proof check of the sweep invariant, the central splice, the basis exchange and the 9.5 count.",
+     "Rerun of the author's program on its 36 sizes up to N = 84.",
+     "Own simulations of further sizes and of the exact gate count up to N = 1025."
+    ],
+    "not_checked": []
+   },
+   "builds_on": [
+    {
+     "id": "PCR-4764",
+     "relation": "uses"
+    },
+    {
+     "id": "PCR-4919",
+     "relation": "uses"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/7a931c76a8f1f36aca6bbe597b18e3177358ca81/problems/PC-090547-advance",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/5382",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-5382.json"
+  }
+ ]
+}

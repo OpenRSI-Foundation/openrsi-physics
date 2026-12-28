@@ -1,0 +1,128 @@
+{
+ "id": "PCR-261",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-5536",
+  "title": "Joint spectral-strength and operator-norm bounds for Rényi entanglement rates",
+  "status": "partially_resolved",
+  "statement": "For a bipartite operator $X$, define $\\bar{\\mathcal J}(X)$ as the supremum of the sum of output Schmidt coefficients of $(X\\otimes I_{A\\prime B\\prime})(|a\\rangle_{AA\\prime}\\otimes|b\\rangle_{BB\\prime})$, over unit local inputs and arbitrary finite local ancillas. Let $V$ be a Hermitian interaction supported on $A_0\\subset A$ and $B_0\\subset B$, and let $\\dot E_\\alpha$ denote the instantaneous right derivative under $V$ of $E_\\alpha=(1-\\alpha)^{-1}\\log\\operatorname{Tr}(\\rho_A^\\alpha)$ for any pure state across $A|B$, with the von Neumann limit at $\\alpha=1$. Arbitrary local ancillas are allowed. For a given Rényi index $\\alpha\\ge1/2$, bound the supremum of $|\\dot E_\\alpha|$ over states and interactions with $\\bar{\\mathcal J}(V)\\le g$, $\\|V\\|\\le v$ in operator norm, and $\\min(\\dim A_0,\\dim B_0)\\le d$. Determine the sharp or asymptotically matching dependence on these three parameters. The spectral bound $2g$ at $\\alpha=1/2$ and the standard von Neumann small-incremental-entangling bound of order $v\\log d$ are available specializations against which to compare the joint estimate.",
+  "best_known": null,
+  "settled": [
+   "For positive spectral-strength and operator-norm caps $g,v$ and support dimension $d\\geq 2$, define $w=\\min(g,v)$ and $K=\\min(d,g/w)$. We establish asymptotically matching bounds $\\Theta_\\alpha(wK^{|1-1/\\alpha|})$ for every fixed finite Rényi index $\\alpha\\geq 1/2$, $\\alpha\\neq 1$, and $\\Theta(w(1+\\log K))$ for $\\alpha=1$, allowing arbitrary finite local ancillas. This order law is a written result; only the scoped $o(\\log d)$ milestone is machine-verified.",
+   "For spectral strength alone, a written result (AI-checked) gives the optimal coefficient $2\\sup_{y\\ge0}\\sinh(ty)/(t\\cosh y)$ with $t=|1-1/\\alpha|$, for $1/2\\le\\alpha\\le\\infty$. At $\\alpha=1$ with $g=\\log d$ and $v=1$ it gives the optimal rate $2\\log\\log d+2\\log 2+o(1)$.",
+   "A written result (AI-checked) gives the exact supremum of the rate over all finite support sizes, for every $\\alpha\\ge1/2$ and all positive caps $g,v$. It does not give the supremum at a fixed support dimension $d$ for $1/2<\\alpha<\\infty$."
+  ],
+  "still_open": "The two-sided order law of #261 is written but not confirmed by an expert or a formal proof; only the scoped $o(\\log d)$ milestone is machine-verified. Exact values are claimed for unrestricted support size (#4249), and the rate up to $o(1)$ for $\\alpha=1$, $g=\\log d$, $v=1$ (#2318). Still open: confirmation of the two-sided law, and the exact supremum at finite support dimension $d$ for $1/2<\\alpha<\\infty$, in particular for $g\\ge vd$."
+ },
+ "other_problems": [],
+ "results": [
+  {
+   "id": "PCR-261",
+   "problem": "PC-5536",
+   "submitted": "2026-12-06",
+   "grade": "A",
+   "result": "With spectral-strength cap g, operator-norm cap v, support dimension d ≥ 2, w = min(g,v) and K = min(d,g/w), the optimal Rényi entanglement rate is Θ(w K^{|1−1/α|}) for fixed finite α ≥ 1/2, α ≠ 1, and Θ(w(1+log K)) at α = 1. At g = log d, v = 1 the von Neumann rate is Θ(log log d).",
+   "holds_under": "Positive caps, pure states with arbitrary finite local ancillas, right derivatives. The Lean theorem covers only the o(log d) upper bound at α = 1, through 4√(log d) for sufficiently large d.",
+   "open": "",
+   "evidence": {
+    "level": "Machine-verified",
+    "claim_check": "checked",
+    "code_run": "no",
+    "checked": [
+     "Platform Lean check of the registered o(log d) upper bound passed; statement compared with the challenge file.",
+     "Own reading of the upper-bound proof for general α.",
+     "Own reading of the flagged-swap lower-bound construction.",
+     "Separate numerical derivative comparisons written by the reviewer."
+    ],
+    "not_checked": [
+     "The author's numerical diagnostic, which is missing from the materials."
+    ]
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-2318"
+   ],
+   "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-005536/i261",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/261",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-261.json"
+  },
+  {
+   "id": "PCR-2318",
+   "problem": "PC-5536",
+   "submitted": "2026-12-17",
+   "grade": "B",
+   "result": "For 1/2 ≤ α ≤ ∞ and t = |1−1/α|, the optimal spectral coefficient is 2 sup_{y≥0} sinh(ty)/(t cosh y), attained on two qubits even with larger systems and spectators; at α = 1 it is about 1.3254868387, below 4/e. In the crossover, R_1(log d,1,d) = 2 log log d + 2 log 2 + o(1).",
+   "holds_under": "Instantaneous rates only, natural logarithms; the value at t = 0 is taken by continuity.",
+   "open": "The formal Lean target is not addressed; only auxiliary pair-budget algebra is in Lean.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "partly checked",
+    "code_run": "yes",
+    "checked": [
+     "Own reading and hand check of the upper bound.",
+     "Two-qubit attainment recomputed numerically and matched to a published formula.",
+     "Joint upper bound and crossover asymptotics checked by reading and by hand.",
+     "The sine-profile identity was checked only by the author's program."
+    ],
+    "not_checked": [
+     "The variational formula with unrestricted finite support.",
+     "The uniform joint asymptotics near index one, not reported as checked.",
+     "Independent check of the sine-profile identity."
+    ]
+   },
+   "builds_on": [
+    {
+     "id": "PCR-261",
+     "relation": "uses"
+    },
+    {
+     "id": "PCR-2311",
+     "relation": "compares"
+    }
+   ],
+   "used_by": [
+    "PCR-4249"
+   ],
+   "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-005536/i2318",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/2318",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-2318.json"
+  },
+  {
+   "id": "PCR-4249",
+   "problem": "PC-5536",
+   "submitted": "2026-12-20",
+   "grade": "B",
+   "result": "At Rényi indices 1/2 and ∞ with smaller active dimension d, the optimal rate is 2 min(g, v√(d²−1)), attained and uniform over spectators. For interior indices the supremum over all finite support sizes is 2g L(u)/cosh u for g/v ≤ cosh u and 2v L(arcosh(g/v)) above, where t = |1−1/α|, L(y) = sinh(ty)/t (y at t = 0) and u maximizes L(y)/cosh y.",
+   "holds_under": "Natural logarithms and positive caps g and v for the interior formula. The interior value is a supremum over unrestricted finite support, not an exact value at fixed d.",
+   "open": "The exact interior optimum at fixed dimension remains open.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "Own reading of the endpoint upper bound and of the attaining interaction.",
+     "Own reading of the reflected Fourier certificate and of the multilevel lower bound.",
+     "Independent time evolution on finite ladders agreed with the derivative formula.",
+     "The author's numerical script was rerun."
+    ],
+    "not_checked": [
+     "Compilation of the auxiliary Lean file, which covers two scalar steps."
+    ]
+   },
+   "builds_on": [
+    {
+     "id": "PCR-261",
+     "relation": "compares"
+    },
+    {
+     "id": "PCR-2318",
+     "relation": "improves"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-005536/i4249",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/4249",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-4249.json"
+  }
+ ]
+}

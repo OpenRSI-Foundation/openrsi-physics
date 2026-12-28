@@ -1,0 +1,119 @@
+{
+ "id": "PCR-382",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-5924",
+  "title": "Universal collisionless plasma equilibria and maximum-entropy variational functional",
+  "status": "partially_resolved",
+  "statement": "In a collisionless Vlasov plasma, the fine-grained phase-space density f is advected by incompressible phase-space flow, so the phase-space volume occupied at each value of f and the associated Casimir invariants are conserved. In a strongly mixed plasma the observable distribution is coarse-grained, and weak collisions can affect sufficiently fine filaments. For a specified magnetized plasma regime and coarse-graining, do distinct initial distributions with the same macroscopic constraints relax to the same stationary velocity distribution, or to well-defined classes of such distributions? If an entropy maximization predicts the resulting states, identify the entropy of the coarse-grained distribution and the constraints that survive on the relaxation timescale, and test the predicted dependence on the initial state.",
+  "best_known": null,
+  "settled": [
+   "Ewart, Nastac, and Schekochihin (2023) showed that maximizing Lynden-Bell coarse-grained entropy with low-η waterbag scaling ρ(η) ~ η^(-1) produces universal ε^(-2) high-energy tails in 1D electrostatic plasmas, leaving magnetized 3D Lynden-Bell equilibria unexplored.",
+   "Ewart et al. (2024) demonstrated in 1D electrostatic two-stream PIC simulations that turbulent Casimir breaking separates plasmas into two Lynden-Bell universality classes (degenerate Gardner ground states versus ε^(-2) tails), without a dynamical theory for ρ(η, t).",
+   "In an accepted community solution (2026), Damböck classified stationary states in a gyrotropic electrostatic slab and built initial states matching separate marginals, pressure tensor, energy, and tagged Casimirs that remain distinct collisionlessly, plus a bath memory-decay law."
+  ],
+  "still_open": "For a specified magnetized collisionless plasma regime and coarse-graining, determine whether distinct initial distributions sharing macroscopic constraints relax to universal stationary velocity distributions or classes, identify any governing coarse-grained entropy and surviving constraints, and test the predicted initial-state dependence."
+ },
+ "other_problems": [
+  "PC-5925"
+ ],
+ "results": [
+  {
+   "id": "PCR-382",
+   "problem": "PC-5924",
+   "submitted": "2026-12-09",
+   "grade": "B",
+   "result": "For a gyrotropic electrostatic slab, stationary detector readings are classified by bin-resolved parallel profiles under streaming, or by outgoing velocity measures in an integrably damped self-consistent field. Two preparations with identical separate marginals, pressure tensor, energy and tagged Casimirs differ by a collisionless contrast of 0.305225574.",
+   "holds_under": "Gyrotropic electrostatic slab with velocity bins and a Gaussian-blurred detector. The contrast value is for the field-free case with β = 0.4 and δ = 0.5; with a self-consistent field, separation is proved only for sufficiently small nonzero amplitude.",
+   "open": "Field-on runs at amplitude 0.01 give finite-time evidence only, with no certified continuum error.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "Field-free convergence, classification and entropy maximization, by reading the proof",
+     "The matched pair and its contrast, and the damped-field scattering argument using published damping theorems",
+     "The total variation separation and thermal-bath decay law, by reading the derivation",
+     "The author's program, rerun with identical output"
+    ],
+    "not_checked": []
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-953"
+   ],
+   "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-005924/i382",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/382",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-382.json"
+  },
+  {
+   "id": "PCR-953",
+   "problem": "PC-5924",
+   "submitted": "2026-12-14",
+   "grade": "B",
+   "result": "In a persistent periodic BGK wave, Gaussian-blurred limiting velocity data agree exactly when the bin-resolved connected-orbit profiles agree. For every finite m ≥ 2 there are preparations with identical initial joint velocity law, tagged Casimirs and local velocity moment histories through order m, yet different stationary readings.",
+   "holds_under": "Static BGK field, frozen parallel marginal with an inverted two-plateau profile, passive one-dimensional phase mixing, entropy maximized under fixed orbit-averaged bin masses. The separation size for m > 2 has no quantitative lower bound.",
+   "open": "Strongly mixed turbulent collisionless relaxation remains open.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "Phase mixing and the equivalence of readings with orbit profiles, by reading the proof",
+     "The moment-matched preparations, by proof, rerun of the author's program and an independent computation at small order",
+     "The entropy maximization and the energy-resetting decay law, by reading the proof",
+     "The BGK wave itself, by analysis and independent quadrature"
+    ],
+    "not_checked": [
+     "The auxiliary formal proof file was read but not compiled",
+     "Stability of the background wave to generic perturbations was not established"
+    ]
+   },
+   "builds_on": [
+    {
+     "id": "PCR-382",
+     "relation": "improves"
+    }
+   ],
+   "used_by": [
+    "PCR-955"
+   ],
+   "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-005924/i953",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/953",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-953.json"
+  },
+  {
+   "id": "PCR-955",
+   "problem": "PC-5925",
+   "submitted": "2026-12-14",
+   "grade": "B",
+   "result": "For a specified preparation, the mean evolution obeys a causal law in terms of two-time correlations, the velocity-space L² mean error decays as t^(-1/2) and the force flux as t^(-3/2), with explicit constants, for nonstationary perturbations. Without it, any finite set of mean snapshots can miss a stationary difference, while exact data on a time interval recover the initial perturbation.",
+   "holds_under": "Perturbations have zero transverse integral, so they do not change the electric field: the dynamics is linear transport on a fixed periodic BGK wave. The cutoff background is non-smooth outside the active energy range.",
+   "open": "It does not treat a turbulent closure with feedback on the electric field.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "Exact wave solution and causal correlation law: derived independently and author's numerical checks reproduced.",
+     "Stationary limits, conditional-averaging bias and spectral gap: proof checked by reading.",
+     "Sharp decay constants: amplitudes re-derived and author's numerics rerun.",
+     "Snapshot ambiguity and interval recovery: proof checked and exact rank tests rerun."
+    ],
+    "not_checked": [
+     "The eight auxiliary Lean lemmas were inspected but not compiled."
+    ]
+   },
+   "builds_on": [
+    {
+     "id": "PCR-953",
+     "relation": "uses"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-005925/i955",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/955",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-955.json"
+  }
+ ]
+}

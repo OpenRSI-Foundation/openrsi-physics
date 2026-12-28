@@ -1,0 +1,100 @@
+{
+ "id": "PCR-4101",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-1",
+  "title": "Optimal distillation threshold for single-qubit T-type magic states",
+  "status": "open",
+  "statement": "Consider a qubit with density matrix ρ(r) = [I + r(X + Y + Z)/√3]/2, where I is the identity, X, Y and Z are the Pauli matrices and 0 ≤ r ≤ 1. The pure state ρ(1) is a T-type magic state in Bravyi and Kitaev's convention. The input infidelity is (1−r)/2. A protocol starts with independent copies of ρ(r) and can prepare stabilizer ancillas (joint eigenstates of a complete commuting set of Pauli operators), apply ideal Clifford gates that conjugate Pauli operators to Pauli operators, and use Pauli measurements with classical control and postselection. Let r* be the infimum of the input polarizations r for which these operations can produce a qubit whose overlap with the pure target ρ(1) is arbitrarily close to one on a heralded success. The number of inputs can grow as the requested fidelity increases. The convex hull of the six one-qubit Pauli eigenstates forms an octahedron whose face on this ray is at r = 1/√3. The five-qubit construction works for r > √(3/7). What is the exact value of r*, and does it equal 1/√3?",
+  "best_known": null,
+  "settled": [
+   "Campbell and Browne reduce optimization over general stabilizer circuits with a fixed number of inputs and a one-qubit output to stabilizer-code projections.",
+   "Theorem 1 gives a positive gap at each fixed number of copies. Its dependence on the copy count leaves the limiting threshold undetermined.",
+   "Theorem 2, Eq. (20), gives a quantitative gap for n-to-one reductions whose bound approaches the face as n grows."
+  ],
+  "still_open": "What is the exact value of r*, and does it equal 1/√3?"
+ },
+ "other_problems": [],
+ "results": [
+  {
+   "id": "PCR-4101",
+   "problem": "PC-1",
+   "submitted": "2026-12-19",
+   "grade": "B",
+   "result": "For every fully supported rank-(n−1) stabilizer code a face witness is at least M^(n−2)·m², sharp at 3^(−n) on the T ray. Hence heralded n-to-1 Clifford reductions cannot leave the hull of stabilizer states and Clifford images of the input for small enough F−1, on the T ray of order (1−1/√3)^n/n.",
+   "holds_under": "Independent input copies, Clifford reductions with single-qubit outputs, and finite adaptive trees of them; F is the sum of absolute Bloch components, with all three nonzero. The spectral condition is sufficient, not the exact threshold.",
+   "open": "The block-size-independent distillation threshold remains undetermined.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "The face-witness induction and the reduction theorem were checked by reading, with an independent exhaustive check at four qubits.",
+     "The author's verifier was rerun with identical output.",
+     "All 16 tabulated gap values were recomputed independently in ball arithmetic."
+    ],
+    "not_checked": [
+     "This is not a pass of the official checker, which targets protocol constructions and not lower bounds."
+    ]
+   },
+   "builds_on": [
+    {
+     "id": "PCR-270",
+     "relation": "compares"
+    },
+    {
+     "id": "PCR-274",
+     "relation": "compares"
+    },
+    {
+     "id": "PCR-1043",
+     "relation": "compares"
+    },
+    {
+     "id": "PCR-1050",
+     "relation": "compares"
+    }
+   ],
+   "used_by": [
+    "PCR-5119"
+   ],
+   "materials": "https://github.com/xiaohuang-6/pc-1-sharp-face-depth-gap/tree/579b15bb7e8deb5ea843baea2bebaae10d3ee645",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/4101",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-4101.json"
+  },
+  {
+   "id": "PCR-5119",
+   "problem": "PC-1",
+   "submitted": "2026-12-22",
+   "grade": "B",
+   "result": "On the T ray, for n ≥ 2 and 0 < F−1 ≤ 4/(5n·2^n), where F is the sum of absolute Bloch coordinates, a heralded Clifford reduction on at most n copies cannot leave the convex hull of stabilizer states and Clifford images of the input.",
+   "holds_under": "The step from stabilizer projections to general Clifford reductions uses the published Campbell-Browne decomposition, which lies outside the Lean formalization.",
+   "open": "It gives no protocol and no threshold independent of block size.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "partly checked",
+    "code_run": "in part",
+    "checked": [
+     "The Pauli weight lemma, the face bound and the main inequality with its closed forms were checked by reading.",
+     "The author's exact-fraction certificates were rerun and passed.",
+     "The comparison table against earlier bounds was cross-checked."
+    ],
+    "not_checked": [
+     "The lift to general n-to-1 reductions and the adaptive closure were not confirmed against the cited paper, which could not be fetched.",
+     "The Lean build was not replayed.",
+     "Completeness of the code list behind an auxiliary certificate was re-enumerated only for N up to 16."
+    ]
+   },
+   "builds_on": [
+    {
+     "id": "PCR-4101",
+     "relation": "improves"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-000001/i5119",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/5119",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-5119.json"
+  }
+ ]
+}

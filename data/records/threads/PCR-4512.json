@@ -1,0 +1,78 @@
+{
+ "id": "PCR-4512",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-90515",
+  "title": "Can six phase masks and five fixed Fourier mixers realize every four-mode unitary?",
+  "status": "open",
+  "statement": "Four coherent optical modes carry complex amplitudes in a fixed port order. Each of five identical lossless mixers applies the normalized discrete Fourier transform\n\n```math\nF_{jk}=\\tfrac12\\exp\\!\\left[-2\\pi i(j-1)(k-1)/4\\right],\n\\qquad 1\\le j,k\\le4.\n```\n\nSix independently programmable phase masks, including the input and output masks, have the form $`D_m=\\mathrm{diag}(e^{i\\phi_{m1}},\\ldots,e^{i\\phi_{m4}})`$ with unrestricted real phases. The input encounters $D_1$ first. No extra modes, port permutations or adjustable mixers are available.\n\n**Does every complex $4\\times4$ matrix $U$ with $U^\\dagger U=I_4$ admit the following exact factorization?**\n\n```math\nU=D_6 F D_5 F D_4 F D_3 F D_2 F D_1 .\n```\n\nA common phase can be absorbed into one mask. Count masks at a single fixed depth. A yes answer makes the minimum universal mask count six. A no answer makes it seven.",
+  "best_known": "Álvarez-Vizoso and Barral (3 November 2026, [1], pp. 4 and 8) bound the minimum by $6\\le M_{\\min}\\le7$. Five masks cannot swap ports 3 and 4 while fixing the others. Seven suffice by an exact factorization. The swap itself **is** reachable with six masks ([1], note 74), so the five-mask obstruction does not settle this question.\n\nPereira et al. (2 June 2025, [2], Sec. III) reported high-accuracy numerical fits for the corresponding depth, including four modes. The exact claim quantifies over the entire unitary group.\n\nOne useful check for counterexamples is that **all 24 port permutations work at six masks**. Here is a short verification. Put $\\zeta=e^{i\\pi/4}$ and $H=\\mathrm{diag}(\\zeta^{k^2})_{k=0}^3$. Direct multiplication gives $HFHFH=\\zeta F$ and $H^\\dagger F H^\\dagger F H^\\dagger=\\zeta^{-1}F^\\dagger$. Append $F^3$ with identity masks and absorb the scalar to obtain $I$ and $F^2$. Take these and the swap from [1] as seeds. Cyclic shifts on either side can be absorbed by reindexing the end mask and adding a linear phase ramp to its neighbor. Applying the four shifts independently on each side gives 4, 4 and 16 distinct permutations respectively, disjoint across the three seeds.",
+  "settled": [],
+  "still_open": null
+ },
+ "other_problems": [],
+ "results": [
+  {
+   "id": "PCR-4512",
+   "problem": "PC-90515",
+   "submitted": "2026-12-21",
+   "grade": "B",
+   "result": "Every four-mode unitary within unnormalized Frobenius geodesic radius 1/22 of $D_LX^aPX^bD_R$ (P swaps the last two modes, X shifts cyclically, D are phase masks) needs exactly six phase masks. A perturbed-mixer stability bound also gives six-mask reachability for small mixer errors.",
+   "holds_under": "Six masks and five identical fixed four-mode Fourier mixers. The minimum-count statement is for ideal mixers; the mixer error delta in the stability bound is measured in chordal Frobenius distance.",
+   "open": "Global universality of six masks remains open.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "The exact six-mask setting and the singular-value bound above 21/100 recomputed independently and by rerunning the author's script",
+     "The Lipschitz constant and path-lifting argument confirmed by reading and re-derivation",
+     "The five-mask obstruction re-derived from the earlier paper and extended to all 16 centers"
+    ],
+    "not_checked": [
+     "The exact stored problem statement could not be compared; the model was taken from the cited source paper"
+    ]
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-5203"
+   ],
+   "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/145a9dcf57e6d2932f0adaafbcd8a1764b085214/problems/PC-090515-fourier-neighborhood",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/4512",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-4512.json"
+  },
+  {
+   "id": "PCR-5203",
+   "problem": "PC-90515",
+   "submitted": "2026-12-22",
+   "grade": "C",
+   "result": "The radius within which exactly six phase masks are needed and suffice, around all sixteen rephased swap families, rises from 1/22 to 1221/20000 in Frobenius geodesic distance. A lifting estimate with Lipschitz constant √3 covers arbitrary regular six-mask settings with four-port Fourier mixers.",
+   "holds_under": "Ideal four-port Fourier mixers; unnormalized Frobenius geodesic distance.",
+   "open": "Global universality remains open.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "The stronger singular-value certificate recomputed, including an own finite-difference calculation",
+     "The commutator bound, the constant √3 and the geodesic lifting confirmed by derivation and numerical tests",
+     "The five-mask exclusion on the larger balls confirmed"
+    ],
+    "not_checked": [
+     "The cited source paper on the five-mask obstruction could not be read in full during the check",
+     "The perturbed-mixer corollary of #4512 is not re-derived with the new constant"
+    ]
+   },
+   "builds_on": [
+    {
+     "id": "PCR-4512",
+     "relation": "uses"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/a3c0c27dfad841700ddf124be3995add50d8ac75/problems/PC-090515-extension",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/5203",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-5203.json"
+  }
+ ]
+}

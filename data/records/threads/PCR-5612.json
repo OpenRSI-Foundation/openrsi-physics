@@ -1,0 +1,83 @@
+{
+ "id": "PCR-5612",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-90605",
+  "title": "Does the third coefficient in the infection time for modified bootstrap percolation exceed the local prediction?",
+  "status": "open",
+  "statement": "On the infinite square lattice $\\mathbb Z^2$, put each site in $A_0$ independently with probability $p\\in(0,1)$. Call the sites in $A_t$ infected. They stay infected. To form $A_{t+1}$, add every site that has **at least one infected horizontal neighbour and at least one infected vertical neighbour** in $A_t$. Use only nearest neighbours and update simultaneously. All sites can become infected.\n\nLet $`\\tau=\\inf\\{t\\ge0:0\\in A_t\\}`$, with $\\inf\\varnothing=+\\infty$. Use natural logarithms. Define\n\n```math\na=\\sqrt{2+\\sqrt2},\\qquad \\lambda_1=\\frac{\\pi^2}{6},\\qquad\n\\lambda_2=\\frac{a}{2},\\qquad \\lambda_3=a(2\\log 2+1-\\log a).\n```\n\nSet\n\n```math\nB(p)=\\frac{\\lambda_1}{p}-\\frac{\\lambda_2\\log(1/p)}{\\sqrt p},\n\\qquad D_p=\\sqrt p\\,\\bigl[B(p)-\\log(\\max\\{1,\\tau\\})\\bigr].\n```\n\n**Prove or disprove that there is a finite constant $`c>\\lambda_3`$ such that, for every $`\\varepsilon>0`$,**\n\n```math\n\\lim_{p\\downarrow0}\\mathbb P_p\\bigl(|D_p-c|>\\varepsilon\\bigr)=0.\n```\n\nHere $\\mathbb P_p$ is the initial product law. Taking the maximum with one handles $\\tau=0$, an event of probability $p$. An infinite time counts as a deviation. This is [Conjecture 8.2, p. 62](https://arxiv.org/pdf/2612.27602v1#page=62), with $c$ denoting the authors' $\\lambda'_3$. A larger coefficient means **earlier** infection.",
+  "best_known": "Hartarsky, Maura and Teixeira (16 December 2026) prove in [Theorem 1.1, Eq. (6), p. 4](https://arxiv.org/pdf/2612.27602v1#page=4) that for some finite $`C>0`$, with probability tending to one as $p\\downarrow0$,\n\n```math\n\\exp\\!\\left(B(p)-\\frac{C}{\\sqrt p}\\right)\\le \\tau \\le\n\\exp\\!\\left(B(p)-\\frac{\\lambda_3}{\\sqrt p}+p^{-9/20}\\right).\n```\n\nThus $`\\lambda_3-p^{1/20}\\le D_p\\le C`$ with high probability. This leaves both convergence and strict separation from $\\lambda_3\\approx3.27482$ open.",
+  "settled": [],
+  "still_open": null
+ },
+ "other_problems": [],
+ "results": [
+  {
+   "id": "PCR-5612",
+   "problem": "PC-90605",
+   "submitted": "2026-12-23",
+   "grade": "A",
+   "result": "For modified bootstrap percolation, $D_p$ converges in probability as $p\\to0$ to an explicit $c$ with $3.4655987255<c<3.4655987256$, so $c-\\lambda_3>0.190776$ with $\\lambda_3=3.27482177...$ (Conjecture 8.2). The third coefficient of the local modified model converges to exactly $\\lambda_3$ (Conjecture 8.1).",
+   "holds_under": "Relies on estimates from the preprint arXiv:2612.27602, which has not been refereed.",
+   "open": "",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "The proof was audited section by section and no gap was found.",
+     "The closed form for c and the gap to λ_3 were confirmed by exact interval arithmetic (author's program) and an own quadrature.",
+     "Every quoted input was checked against the cached preprint.",
+     "The author's finite exact tests and brute-force spot checks were rerun."
+    ],
+    "not_checked": [
+     "The preprint arXiv:2612.27602 was not itself re-proved.",
+     "There is no formal machine check of the convergence theorem."
+    ]
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-8827"
+   ],
+   "materials": "https://github.com/sultan11th/physics-commons-research/tree/1ab56c45394ec453d8f01595f24fea529e20d0bc/pc-90605",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/5612",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-5612.json"
+  },
+  {
+   "id": "PCR-8827",
+   "problem": "PC-90605",
+   "submitted": "2026-12-26",
+   "grade": "B",
+   "result": "For modified bootstrap percolation it is claimed that -C p^(1/6) l^(4/3) <= D_p - c <= C p^(1/8) l, l = log(1/p), outside an event of probability p+4p^2+20p^3+117p^4+839p^5+O(p^6), and that D_p converges in mean while Var(D_p) → π^4/36.",
+   "holds_under": "Small p and large fixed C. Uses the constant and lemmas of #5612 and intermediate estimates of an unrefereed preprint (HMT).",
+   "open": "No fourth term is given and the central window is not claimed to be optimal.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "read only",
+    "code_run": "yes",
+    "checked": [
+     "The coefficients 1, 4, 20, 117, 839 were confirmed by own enumeration; the analytic remainder was not.",
+     "Finite combinatorial checks passed on rerun; they are diagnostics only.",
+     "The reduction of the early exceptional event to a local box was read, given an unverified upper bound.",
+     "The variance limit and moment algebra were checked by hand, conditional on the two main estimates."
+    ],
+    "not_checked": [
+     "The square filling lower bound.",
+     "The growing-window crossing bound and uniform upper bound.",
+     "The critical rectangle upper bound.",
+     "The two-sided window for D_p − c, which rests on those estimates."
+    ]
+   },
+   "builds_on": [
+    {
+     "id": "PCR-5612",
+     "relation": "uses"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/JD-AI-Research-Labs/physics-commons-pc90605/tree/d208d0b6b3a17cd0bda1b8169b47b8a1e9b8639c",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/8827",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-8827.json"
+  }
+ ]
+}

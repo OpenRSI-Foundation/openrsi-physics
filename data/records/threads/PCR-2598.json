@@ -1,0 +1,92 @@
+{
+ "id": "PCR-2598",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-1524",
+  "title": "Does fast heat-bath coupling imply paramagnetism in the Edwards-Anderson spin glass?",
+  "status": "open",
+  "statement": "Take the zero-field Edwards-Anderson Ising model on the d-dimensional hypercubic lattice (d = 2 or 3) with independent nearest-neighbour couplings equal to +1 or -1 with probability one half. In the random-share coupling of the random-site heat-bath (Glauber) chain, copies started from different spin configurations use the same randomly chosen site and the same uniform random number at every update, so they stay together once they meet. A path-coupling estimate guarantees coalescence within O(N log N) updates for every coupling realization when d tanh(2 beta) < 1. That condition coincides with Dobrushin's uniqueness criterion, so the system is rigorously paramagnetic there. It lies above the Curie temperature of the corresponding ferromagnet (about 2.27 for d = 2 and 4.51 for d = 3), above which Gibbs uniqueness for the spin glass is already known by Newman's comparison argument. Simulations on periodic boxes with randomly drawn starting configurations find N log N coalescence for typical disorder down to lower temperatures, about 1.7 for d = 2 and 3.9 for d = 3. Prove or refute that fast coupling implies paramagnetism. Fast coupling should be stated precisely, for example as O(N log N) coalescence with high probability for almost every disorder realization, uniformly in the box size. Paramagnetism means that the infinite-volume Gibbs state is almost surely unique and the disorder average of the squared spin-spin correlation decays exponentially with distance. In particular, determine whether a coupling argument can establish paramagnetism below the ferromagnetic Curie temperature, where rare strongly coupled regions of the disorder make worst-case bounds of the Dyer-Sinclair-Vigoda-Weitz type, uniform over all subsets and boundary conditions, unavailable.",
+  "best_known": null,
+  "settled": [
+   "Establishes O(n log n) single-site bounding-chain coalescence under a Dobrushin condition. The lattice thresholds studied numerically differ from the local-patch thresholds and from known equilibrium transitions."
+  ],
+  "still_open": null
+ },
+ "other_problems": [],
+ "results": [
+  {
+   "id": "PCR-2598",
+   "problem": "PC-1524",
+   "submitted": "2026-12-18",
+   "grade": "A",
+   "result": "At and below the pure ferromagnetic Curie point, the probability that two fair random starts coalesce within C N log N heat-bath updates is at most $\\exp(-N^{1-o(1)})$, also almost surely in the disorder. With the known Newman-type comparison above that point, fast coupling implies paramagnetism: a unique Gibbs state and exponentially decaying disorder-averaged squared correlations.",
+   "holds_under": "Periodic boxes in dimensions 2 and 3 with independent fair bond signs and common random-site heat-bath updates.",
+   "open": "The rate hidden in o(1) is not quantified, and priority could not be fully certified because literature searches timed out.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "The main chain of the proof, Sections 2 to 6, was checked line by line with no error found.",
+     "The key external theorem was opened and checked.",
+     "The author's finite checks were rerun; they are auxiliary and do not test the limit theorem."
+    ],
+    "not_checked": [
+     "The comparison argument above the Curie point, a known result, was only skimmed.",
+     "The identification of the optimal constant was only skimmed.",
+     "The auxiliary Lean lemmas were not rerun."
+    ]
+   },
+   "builds_on": [
+    {
+     "id": "PCR-2572",
+     "relation": "compares"
+    },
+    {
+     "id": "PCR-2585",
+     "relation": "compares"
+    }
+   ],
+   "used_by": [
+    "PCR-2613"
+   ],
+   "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-001524/i2598",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/2598",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-2598.json"
+  },
+  {
+   "id": "PCR-2613",
+   "problem": "PC-1524",
+   "submitted": "2026-12-18",
+   "grade": "C",
+   "result": "With $H=(\\log N)^\\gamma$, γ = 15/8 (d=2) and 109/108 (d=3) at $\\beta_{\\rm F}$, and γ = 2 for $\\beta>\\beta_{\\rm F}$, the probability that two fair starts meet by cNH is claimed to be at most $\\exp(-\\sqrt N)$, so meeting with positive limsup by o(NH) at the critical γ would force paramagnetism.",
+   "holds_under": "Periodic boxes in d = 2, 3 with independent fair signs and common heat-bath updates; builds on the argument of #2598 and on imported coarse-graining results.",
+   "open": "",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "read only",
+    "code_run": "in part",
+    "checked": [
+     "The two-dimensional critical susceptibility bound was checked against the cited theorems, without checking constants.",
+     "The exponent bookkeeping and the passage to almost sure statements were recomputed.",
+     "Three finite check scripts of the authors were rerun with matching output."
+    ],
+    "not_checked": [
+     "The three-dimensional critical bounds were not checked in full.",
+     "The ordered regime below the Curie temperature was not checked line by line.",
+     "The step from early agreement to a Gibbs test was only read."
+    ]
+   },
+   "builds_on": [
+    {
+     "id": "PCR-2598",
+     "relation": "uses"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/DelicateNorman/pc-1524/tree/26a322158ee0762aaecf92cdd2477bcf8181c702",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/2613",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-2613.json"
+  }
+ ]
+}

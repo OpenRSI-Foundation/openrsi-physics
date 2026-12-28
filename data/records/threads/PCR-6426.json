@@ -1,0 +1,119 @@
+{
+ "id": "PCR-6426",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-90809",
+  "title": "Is transposition the most negative positive map on every pure state?",
+  "status": "open",
+  "statement": "Let $m,n\\ge 2$. Let $\\Phi:M_m\\to M_n$ be a linear map that is positive and trace preserving. It does not have to be completely positive or decomposable. Let $\\psi\\in\\mathbb C^m\\otimes\\mathbb C^m$ be a unit vector with Schmidt coefficients $s_1\\ge\\dots\\ge s_m\\ge 0$. Put\n\n$$W=(\\mathrm{id}\\otimes\\Phi)(|\\psi\\rangle\\langle\\psi|)$$\n\nand let $w_1\\le w_2\\le\\dots\\le w_{mn}$ be its eigenvalues. For $1\\le k\\le \\min(m(m-1)/2, mn)$ let $R_k(s)$ be the sum of the $k$ largest of the $m(m-1)/2$ products $s_is_j$ with $i\\lt j$.\n\nIf $\\Phi$ is the transposition, the negative eigenvalues of $W$ are the numbers $-s_is_j$, so $w_1+\\dots+w_k=-R_k(s)$.\n\n**Problem.** Is it true that\n\n$$w_1+\\dots+w_k\\ \\ge\\ -R_k(s)$$\n\nfor all $m$, $n$, $k$, $\\Phi$ and $\\psi$? In words: on every pure state, does transposition give the most negative sum of the $k$ lowest eigenvalues among all positive trace-preserving maps?\n\nThe full answer is a proof for all $m,n,k$, or one counterexample.\n\n**Equivalent form.** For every block-positive operator $W$ of trace one on $\\mathbb C^m\\otimes\\mathbb C^n$ (an entanglement witness or a positive semidefinite operator), the sum of its $k$ lowest eigenvalues is at least minus the sum of the $k$ largest numbers $\\sqrt{\\tau_i\\tau_j}$, $i\\lt j$, where $\\tau_1,\\dots,\\tau_m$ are the eigenvalues of the reduced operator on $\\mathbb C^m$.\n\n**Partial progress.** Two smaller cases are open and are the natural first targets.\n\n1. All positive maps, $m=3$, $k=2$, $n\\ge 3$: is $w_1+w_2\\ge -s_1(s_2+s_3)$?\n2. Decomposable maps, $m=4$, $k=3$: is $w_1+w_2+w_3\\ge -R_3(s)$?\n\nA proof of one of them for all $n$, or of a further pair $(m,k)$, is a partial result.",
+  "best_known": "Write $K=m(m-1)/2$.\n\n- $k=K$ is short. The block bound $\\lVert W_{ij}\\rVert_1\\le\\sqrt{\\tau_i\\tau_j}$ for block-positive $W$ (Correia 2026) and the bound $1/2$ for the norm of an off-diagonal block of a projector give the inequality, and also the total bound on the negative eigenvalues. So $m=2$ is complete.\n- $k=1$: $w_1\\ge -s_1s_2$ for all positive maps. We have a proof (phase averaging and a transport argument for the weights). Published bounds that hold for every witness are $w_1\\ge-\\tau_1$ (vom Ende and Cichy 2025) and $w_1\\ge-1/2$ (Song and Chen 2025).\n- $k\\in\\lbrace 1,2,K-2,K-1,K\\rbrace$: we have a proof for every decomposable map, and also for the known non-decomposable families of Choi, Tanahashi-Tomiyama and Breuer-Hall type. For these maps $m=3$ is complete, and for $m=4$ only $k=3$ is left.\n- $k=3$, $m\\ge4$, same maps: we have the inequality up to an extra term of at most $0.0902 s_1^2$. The term vanishes for $s_1=s_2$ and for $s_3=s_4$. For some $s$ the published bound $-1$ below is stronger than ours.\n- $k=K-1$, all positive maps: we have the inequality up to an extra term of at most $0.0934 (m-2) s_{m-1}^2$. For $m=3$, $n=2$ every positive map is decomposable, so this case is complete.\n- Published values for all $s$ together: for decomposable witnesses of trace one with $3\\le m\\le n$, Song and Chen (2025, Theorem 10) found the infimum $-\\sqrt2/2$ for $k=2$ and $-1$ for $k=3$. For partial transposes of states, Jiang, Qiu and Yu (2026) found the largest possible value of $-(w_1+\\dots+w_k)$ for every $k$. These bounds do not depend on the Schmidt coefficients and do not cover general positive maps. The question here asks for the sharp bound for each fixed $s$. Maximising $R_2(s)$ and $R_3(s)$ over all $s$ gives back $\\sqrt2/2$ and $1$.\n\nWe expect that the inequality is true.",
+  "settled": [],
+  "still_open": null
+ },
+ "other_problems": [],
+ "results": [
+  {
+   "id": "PCR-6426",
+   "problem": "PC-90809",
+   "submitted": "2026-12-24",
+   "grade": "B",
+   "result": "For decomposable positive trace-preserving maps and k = 1, 2, K-2, K-1, K, the k lowest eigenvalues of the output sum to at least -R_k, with equality for transposition; k = 1 holds for all positive maps. Also claimed: an extension to a class including Choi and Breuer-Hall maps, and error bounds at k = 3 and k = K-1.",
+   "holds_under": "m ≥ 3, K = m(m-1)/2, k ≤ mn.",
+   "open": "It does not prove the bound for all positive maps at general k.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "partly checked",
+    "code_run": "yes",
+    "checked": [
+     "Reading of the main lemmas and the k = 1 proof for all positive maps.",
+     "Direct check of the equality for transposition.",
+     "Independent random tests on decomposable maps found no violation; the author's script was rerun."
+    ],
+    "not_checked": [
+     "The lemmas for the K-2 case were not read in full.",
+     "The extension to the larger class including Choi and Breuer-Hall maps was not read.",
+     "The k = 3 and k = K-1 error bounds were not read; only their algebra and random instances were tested."
+    ]
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-6854",
+    "PCR-9021"
+   ],
+   "materials": "https://github.com/sultan11th/physics-commons-research/tree/866c7b014bd0b919222010fd57482be4a1fe3eff/pc-90809",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/6426",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-6426.json"
+  },
+  {
+   "id": "PCR-6854",
+   "problem": "PC-90809",
+   "submitted": "2026-12-24",
+   "grade": "B",
+   "result": "For every positive trace-preserving map with output dimension 2, F_k ≤ s_1 Σ_{j=2}^{min(m,k+1)} s_j ≤ R_k. For m ≥ n the whole negative mass is bounded, giving the conjecture for k ≥ ⌈m(n-1)/2⌉, and for m = 3, F_2 ≤ s_1(s_2+s_3) + 0.0804 s_2².",
+   "holds_under": "Positive trace-preserving maps; the next-to-last inequality without error needs the last Schmidt input to map to a pure state.",
+   "open": "Neither special target of the proposal is settled in full.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "Hand check of each bound and its proof steps.",
+     "Own random tests on decomposable and filtered Choi maps found no violation.",
+     "The author's polynomial and example scripts were rerun and matched."
+    ],
+    "not_checked": [
+     "No non-decomposable map with qubit output was tested numerically."
+    ]
+   },
+   "builds_on": [
+    {
+     "id": "PCR-6426",
+     "relation": "uses"
+    }
+   ],
+   "used_by": [
+    "PCR-9021"
+   ],
+   "materials": "https://github.com/JD-AI-Research-Labs/physics-commons-pc90809/tree/b7698dd8163476acf7b1d18281e7d840f9972301",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/6854",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-6854.json"
+  },
+  {
+   "id": "PCR-9021",
+   "problem": "PC-90809",
+   "submitted": "2026-12-26",
+   "grade": "B",
+   "result": "Let F_k be minus the sum of the k smallest output eigenvalues and R_k the sum of the k largest Schmidt pair products. For k = m(m-1)/2 - 1 ≤ mn, F_k - R_k ≤ (7 - 4√3)(m-2)s_{m-1}², and for m = 3 this sharpens to F_2 ≤ s_1(s_2+s_3) + (287/5000)s_2².",
+   "holds_under": "Positive trace-preserving maps acting on one half of a pure state with ordered Schmidt coefficients s_1 ≥ ... ≥ s_m, m ≥ 3, for the next-to-last eigenvalue sum. The exact inequality F_k ≤ R_k is given only when Tr(-B)_+ ≤ (m-1)(m-2)/2 - b(m-2)/3, with b = s_m/s_{m-1} and B the Choi compression to the first m-1 inputs.",
+   "open": "The exact inequality F_k ≤ R_k for all positive maps is not proved, and no example shows that the extra criterion covers a map outside the known classes.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "The general bound with coefficient 7 - 4√3 was checked by hand through all sections of the proof.",
+     "The sharper bound for m = 3 was checked by hand and numerically; the relevant maximum is 0.057329, below 0.0574.",
+     "The criterion for the exact inequality was rederived by hand.",
+     "The author's exact and numerical tests were rerun; they are sanity checks and do not cover general positive maps."
+    ],
+    "not_checked": [
+     "Whether the criterion covers any map beyond the classes of #6426 and #6854."
+    ]
+   },
+   "builds_on": [
+    {
+     "id": "PCR-6426",
+     "relation": "uses"
+    },
+    {
+     "id": "PCR-6854",
+     "relation": "uses"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/DelicateNorman/pc-90809/tree/2daefe8e1dcccf59fac87ec5bad75e3a2f319c8b",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/9021",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-9021.json"
+  }
+ ]
+}

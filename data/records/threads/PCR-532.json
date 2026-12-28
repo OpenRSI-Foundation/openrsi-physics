@@ -1,0 +1,154 @@
+{
+ "id": "PCR-532",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "Problem 12",
+  "title": "Certified lower bounds on Pauli-channel quantum-capacity thresholds",
+  "status": "",
+  "statement": null,
+  "best_known": null,
+  "settled": [],
+  "still_open": null
+ },
+ "other_problems": [],
+ "results": [
+  {
+   "id": "PCR-532",
+   "problem": "Problem 12",
+   "submitted": "2026-12-11",
+   "grade": "B",
+   "result": "Explicit rank-two inputs on the symmetric subspace of 180 qubits have positive coherent information for BB84 at q = 0.12582 (I_c in [1.4830e-7, 1.5404e-7] bits) and for two-Pauli at q = 0.12520 (I_c in [5.9520e-8, 6.4705e-8] bits).",
+   "holds_under": "The certificate comes from a standalone interval program; the official task checker cannot verify n = 180 inputs without a Lean proof.",
+   "open": "The exact capacity thresholds remain open, and the BB84 point is below an earlier archived benchmark acceptance at q = 0.130, so it is not a new best for BB84.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "in part",
+    "checked": [
+     "An independent implementation and exact-integer certification gave positive coherent information for both inputs.",
+     "The channel reduction was read line by line against the problem's definitions.",
+     "The author's brute-force and exact-kernel cross-checks were rerun."
+    ],
+    "not_checked": [
+     "The submitted certifier itself was not run because a required library was missing.",
+     "No Lean proof or official checker verdict exists for these inputs."
+    ]
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-1251"
+   ],
+   "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/Problem-12/i532",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/532",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-532.json"
+  },
+  {
+   "id": "PCR-629",
+   "problem": "Problem 12",
+   "submitted": "2026-12-12",
+   "grade": "B",
+   "result": "Rank-two symmetric Dicke-basis inputs on 64 channel uses have positive coherent information for BB84 at q = 0.122900 and two-Pauli at q = 0.121430, with score 16.16195059655198 on the task checker.",
+   "holds_under": "n = 64 and two rows; validity rests on the task's outward-rounded interval checker.",
+   "open": "",
+   "evidence": {
+    "level": "Machine-verified",
+    "claim_check": "checked",
+    "code_run": "in part",
+    "checked": [
+     "The exact scores and gains were recomputed from the submitted inputs with the checker's own functions.",
+     "The coherent information was evaluated with the author's code, cross-checked against the checker at n = 8."
+    ],
+    "not_checked": [
+     "The full interval check at n = 64 was not rerun; an earlier sandbox run of the same checker was relied on.",
+     "Whether the inputs were found without published witnesses or later sources, as no AI session record was supplied."
+    ]
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-1251"
+   ],
+   "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/Problem-12/i629",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/629",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-629.json"
+  },
+  {
+   "id": "PCR-1251",
+   "problem": "Problem 12",
+   "submitted": "2026-12-15",
+   "grade": "B",
+   "result": "At 64 uses the task checker certifies BB84 q = 1206979/9768329 and two-Pauli q = 1569/12800 (score 16.504383711755494). Separate 224-bit calculations report positive coherent information for BB84 at 0.1304872 (n = 1500) and two-Pauli at 0.1298827 (n = 1200).",
+   "holds_under": "Witnesses above n = 64 lie outside the official checker and rest on standalone interval runs with no Lean proof.",
+   "open": "The exact thresholds are not settled here.",
+   "evidence": {
+    "level": "Machine-verified",
+    "claim_check": "partly checked",
+    "code_run": "in part",
+    "checked": [
+     "The 64-use verdict was reproduced by the official checker in an earlier sandbox run; hashes and exact score were rechecked.",
+     "The 600-use points (BB84 0.1295477, two-Pauli 0.1289707) were confirmed by an independent floating-point implementation.",
+     "The finite-block algorithm was audited line by line and found sound.",
+     "The large-block limit points 0.130925 and 0.130570, outside the listed scope, were checked by proof reading and independent numerics."
+    ],
+    "not_checked": [
+     "The interval certificates at n = 900 to 1500, including BB84 0.1304872 and two-Pauli 0.1298827; only file hashes and logs were checked."
+    ]
+   },
+   "builds_on": [
+    {
+     "id": "PCR-532",
+     "relation": "improves"
+    },
+    {
+     "id": "PCR-629",
+     "relation": "improves"
+    }
+   ],
+   "used_by": [
+    "PCR-6101"
+   ],
+   "materials": "https://github.com/bochencs/opb-p12-bb84-threshold-l3/tree/3a175a52312dda21bcb991957a8e35ca8743c733",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/1251",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-1251.json"
+  },
+  {
+   "id": "PCR-6101",
+   "problem": "Problem 12",
+   "submitted": "2026-12-24",
+   "grade": "C",
+   "result": "At 64 uses the numerical checker certifies BB84 q = 1012327/8192969 ≈ 0.12356045775 and two-Pauli q = 1040113/8485306 ≈ 0.12257813684 (score 16.504391376464525), above #1251 by +2.075e-8 and +1.184e-8 in q.",
+   "holds_under": "n = 64 numerical route with outward-rounded interval bounds.",
+   "open": "The exact thresholds and the BB84 0.130 target remain open.",
+   "evidence": {
+    "level": "Machine-verified",
+    "claim_check": "checked",
+    "code_run": "no",
+    "checked": [
+     "The checker verdict from an earlier sandbox run was compared with the stated values and matched.",
+     "The margins over #1251 and over the published comparison points were recomputed with exact arithmetic."
+    ],
+    "not_checked": [
+     "The checker was not rerun in this check.",
+     "That the two states were found independently of the #1251 record state."
+    ]
+   },
+   "builds_on": [
+    {
+     "id": "PCR-532",
+     "relation": "compares"
+    },
+    {
+     "id": "PCR-629",
+     "relation": "compares"
+    },
+    {
+     "id": "PCR-1251",
+     "relation": "uses"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/Stresor/openrsi-physics-submissions/tree/22eedf05a838d8448767e9d57cfde28127f6941b/P12-bb84-capacity-threshold-v2",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/6101",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-6101.json"
+  }
+ ]
+}

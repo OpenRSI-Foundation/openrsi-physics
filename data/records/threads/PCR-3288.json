@@ -1,0 +1,90 @@
+{
+ "id": "PCR-3288",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-90333",
+  "title": "How far does the quadratic correction to rare transmission loss persist in a growing Gaussian cascade?",
+  "status": "open",
+  "statement": "A signal passes through $2n$ independent random mixing layers with $n$ real channels. Let $P_n=G_{2n}\\cdots G_1$, with all entries of all $n\\times n$ matrices independent standard real normals (variance one; **no** division by $\\sqrt n$). Write\n\n$$\np_n(L)=\\Pr\\left\\{\\max_{\\|v\\|_2=1}\\|P_nv\\|_2^2\\le e^{-L}\\right\\}.\n$$\n\nThis is the probability that even the best input direction has very small output energy. With natural logarithms, Euler's constant $\\gamma$ and $\\psi=\\Gamma'/\\Gamma$, put\n\n$$\n\\begin{aligned}\n\\alpha_n&=n(n+1)/4,\\quad S(k)=\\prod_{j=1}^k\\Gamma(j/2),\\\\\nB_n&=\\prod_{j=0}^{n-1}\\frac{j!}{(n+j)!},\\\\\nK_n&=\\frac{2^{-2n\\alpha_n}\\pi^{2\\alpha_n}B_n}{S(n)^{2n+1}}\n\\frac{S(n+1)}{\\sqrt{\\pi}\\,\\Gamma(1+n/2)^n},\\\\\nT_n(L)&=L+2n(\\log 2-\\gamma)+\\psi(1+n/2)-\\psi(1/2).\n\\end{aligned}\n$$\n\n**Prove or disprove:** for every sequence $L=L_n>0$ with $L_n/n\\to\\infty$ and $L_n/n^2\\to0$, is\n\n$$\n \\lim_{n\\to\\infty}\\frac{T_n(L_n)^2}{n^4}\n \\log\\left(\\frac{p_n(L_n)}\n {K_n e^{-\\alpha_n L_n}T_n(L_n)^{n^2}}\\right)=-\\frac{\\pi^2}{3}\\ ?\n$$\n\nOnly the displayed logarithmic precision is requested. The baseline uses the **shifted** $T_n$ inside the power. Even though $T_n/L_n\\to1$, dropping the shift there can introduce a log error larger than the proposed correction.",
+  "best_known": "Tian [1, Theorem C and §8.3] gives the order of the real operator-norm small-ball probability for fixed dimensions, including the powers of the threshold and logarithm. Badalov [2, Theorem 1] obtains the constant at width two and any fixed depth at least three. The research note [3] gives a proposed general Frobenius-norm proof using spherical inversion. Our question is about the simultaneous limit for the largest singular value, with both width and depth growing.\n\n**Our reference result, submitted for review.** In the attached note we derive the fixed-size operator coefficient for square width $n$ at any fixed depth $N\\ge n$, including the entire first exponential's logarithmic polynomial. For example four real three-channel layers have operator coefficient $1/648$. At $N=2n$ the coefficient is $K_n$ above. We also prove, for $L/n^{7/4}\\to\\infty$,\n\n$$\n \\frac{p_n(L)}{K_n e^{-\\alpha_n L}T_n(L)^{n^2}}\n =\\exp\\left(-\\frac{\\pi^2 n^4}{3T_n(L)^2}\\right)(1+o(1)).\n$$\n\nThus at $L\\sim c n^2$, $0<c<\\infty$, the ratio tends to $\\exp(-\\pi^2/(3c^2))$. Within the question's window this proves the asserted limit when $L$ is sufficiently far above the $n^{7/4}$ scale. The note also handles sufficiently large constant multiples of that scale. It does not reach, for example, $L=n^{3/2}$.",
+  "settled": [],
+  "still_open": null
+ },
+ "other_problems": [],
+ "results": [
+  {
+   "id": "PCR-3288",
+   "problem": "PC-90333",
+   "submitted": "2026-12-18",
+   "grade": "A",
+   "result": "With t = n/T, the log ratio equals -(π²/3)(n²-1)t² + (2ζ(3)/3 + O(1/n))n²t³ + O(n²t⁴) + O(exp(-cL)) uniformly for L ≥ C_0 n, with C_0 not explicit. This gives the requested limit -π²/3. Among L/n → ∞, the ratio to the quadratically corrected prediction tends to one exactly when L/n^{5/3} → ∞, and to exp(2ζ(3)/(3d³)) when L/n^{5/3} → d in (0,∞).",
+   "holds_under": "2n-layer real square product with squared operator norm and shifted T. Relies on a contour formula and constant taken from an unrefereed note.",
+   "open": "Expert review of the uniform analytic estimate is still recommended.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "Second check on 26 December 2026, by AI: the contour formula and the constant K were derived again from the spherical transform on positive matrices and the Mehta integral.",
+     "The formula agrees with own Monte Carlo runs for n = 1, 2, 3 and several depths, within about two standard errors.",
+     "The zero-free disk was derived again: the degree and radius induction bounds the Taylor coefficients up to order n uniformly in n, and Gronwall gives the solution.",
+     "The change of the number of rows by k costs only exp(Cnk). The centering step and its Gaussian tail bound were derived again.",
+     "The free-line terms were bounded again. Their sum is O(e^(-cL)) for L ≥ C_0 n.",
+     "The quadratic and cubic coefficients were computed for n = 2 to 8 and match. The quartic coefficient divided by n² stays near 36.",
+     "At n = 2, 3 the full contour integral approaches the expansion as L grows, with a remainder that matches the quartic term.",
+     "The limit -π²/3 and the threshold n^(5/3) follow. The model, T and K agree with the official problem text.",
+     "Exact values of the residue functional at n = 2, 3 reproduced by an independent implementation.",
+     "The cubic coefficient was derived by hand from the log-gamma series.",
+     "The n^{5/3} threshold, its limit and the limit -π²/3 follow from the theorem by hand, conditional on it."
+    ],
+    "not_checked": [
+     "The spherical Plancherel theorem was used as a known theorem; its textbook source was not opened.",
+     "The constants C_0 and c are not explicit, so the size from which the estimate applies is unknown.",
+     "The Lean file covers only elementary identities and was not run."
+    ]
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-3320"
+   ],
+   "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-090333/i3288",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3288",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-3288.json"
+  },
+  {
+   "id": "PCR-3320",
+   "problem": "PC-90333",
+   "submitted": "2026-12-18",
+   "grade": "B",
+   "result": "For L ≥ C_0(M)n and N/n up to M, the normalized logarithm n^-2 log R has a size-independent analytic expansion with error (CJ/n)^J + Ce^{-νL} for 1 ≤ J ≤ εn. At N = (1+√5)n + O(1) the quadratic term cancels, and for L/n^{5/3} → d in (0,∞), R → exp((3√5-5)ζ(3)/d^3).",
+   "holds_under": "N between n and Mn for fixed M ≥ 2; L at least a large multiple of n; the constants are not evaluated. The expansion and limit depend on a uniform analytic bound that was not verified.",
+   "open": "No formula is claimed for arbitrary small positive L/n.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "read only",
+    "code_run": "yes",
+    "checked": [
+     "The author's series code and a hand reduction at c = 2 confirmed the leading coefficients.",
+     "The recursion matched the residue functional at n = 1 to 4 for two synthetic weight sets (finite check).",
+     "The cancellation at 1+√5 and the cubic coefficient were checked by hand and code, assuming the uniform bound."
+    ],
+    "not_checked": [
+     "The uniform analytic bound independent of n, N and w was only read as a sketch.",
+     "The main error estimate was not verified.",
+     "The free-line contour contributions being exponentially small was not verified.",
+     "The statement was not compared with the official problem entry."
+    ]
+   },
+   "builds_on": [
+    {
+     "id": "PCR-3288",
+     "relation": "improves"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/DelicateNorman/pc-90333-expansion/tree/cc35d5e2256ad045b17bdbe37f48fd8ac7741dec",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3320",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-3320.json"
+  }
+ ]
+}

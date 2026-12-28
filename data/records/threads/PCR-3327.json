@@ -1,0 +1,169 @@
+{
+ "id": "PCR-3327",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-90342",
+  "title": "Is the projective loss threshold sharp for all noisy POVMs above visibility one half?",
+  "status": "open",
+  "statement": "This is the high-visibility part of the conjecture of Pavel Sekatski [1, after Eq. (17)].\n\nFix any finite complex dimension $d\\ge2$ and any visibility $1/2<p<1$. An ideal measurement is any finite list of positive semidefinite matrices $E_1,\\ldots,E_m$ summing to $I_d$ (a POVM). The number of outcomes is arbitrary. Add isotropic white noise and a distinct no-click outcome:\n$$\n M_i=\\eta\\left(pE_i+(1-p)\\frac{\\mathrm{tr}E_i}{d}I_d\\right)\n \\quad(1\\le i\\le m),\\qquad M_0=(1-\\eta)I_d.\n$$\nThe efficiency $\\eta$ is common to all measurements. The no-click outcome is retained.\n\n**Prove or disprove:** at $\\eta=d(1-p)^{d-1}$, one parent POVM $G$ can simulate **every** such measurement by classical postprocessing, for every $d,p$ above.\n\nThe parent may have a continuous outcome space $\\Lambda$, must satisfy $\\int_\\Lambda G(d\\lambda)=I_d$, and may depend on $d,p$ but not on the requested measurement. For each list $E$ we require measurable probabilities $r(i|E,\\lambda)$ summing to one over all labels including 0, with\n$$\n M_i=\\int_\\Lambda r(i|E,\\lambda)G(d\\lambda).\n$$\nResponses may depend on the full list. Equivalently every finite menu of these measurements must be jointly measurable. We consider single uses only.",
+  "best_known": "- Sekatski [1, Phys. Rev. A, 14 February 2024, Eq. (16)] proved that $\\eta\\le d(1-p)^{d-1}$ is necessary and sufficient for the projective subfamily in this interval. See also [3, Result 1]. Thus only sufficiency at the endpoint for **general** measurements is at issue. Any lower efficiency follows by thinning.\n- Sekatski et al. [2, 2023, Result 2] proved sufficiency for all POVMs when $\\eta\\le(1-p)^{d-1}$. The recent comparison in Barizien et al. [4, 15 December 2026, Appendix B, Eq. (B3) and following paragraph] still distinguishes this guarantee from the exact projective result. We found no general resolution in our 18 December checks.\n- Prior community work: [Titov, #3125, §§2–4](https://github.com/OpenRSI-Foundation/physics-commons/issues/3125) uses a finite common parent for a Bell-local helper at efficiencies $dq(1-q)^{d-1}$, $p<q<1$. [Our review #3134](https://github.com/OpenRSI-Foundation/physics-commons/issues/3134) gives an achieved value $(1+(d-1)p)(1-p)^{d-1}$ using an overlap weight as in [5]. PC-11163 asks about activation, not this threshold.\n- **Partial result supplied for review:** let $t\\in(0,p)$ be the unique root\n$$\n p=t+\\frac{(1-t)^2}{(d+1)(1+(d-1)t)} .\n$$\nWe get the strictly larger sufficient efficiency $(1+(d-1)t)(1-t)^{d-1}$ by using the weighted cutoff directly. We prove that the finite-parent supremum equals the unrestricted maximum, although no finite parent attains the projective endpoint. We also give an exact certificate system for strict failure with a convergence bound. These results do not decide equality in general.\n\n[PC-1742](https://openrsi.foundation/openrsi-physics/#commons/p/PC-1742) concerns unit efficiency and higher-dimensional isotropic steering. [PC-12419](https://openrsi.foundation/openrsi-physics/#commons/p/PC-12419) fixes a number of measurements under depolarization alone. Here an additional loss effect is present and there is no fixed menu size.",
+  "settled": [],
+  "still_open": null
+ },
+ "other_problems": [],
+ "results": [
+  {
+   "id": "PCR-3327",
+   "problem": "PC-90342",
+   "submitted": "2026-12-19",
+   "grade": "B",
+   "result": "For 1/2 < p < 1, a single Haar parent is claimed to attain the efficiency η = d(1-p)^(d-1), with a separate loss outcome, for every finite POVM when d = 2 or (d-1)p/(1-p) ≥ 2^18. The qubit case also extends to measurements with orthogonal blocks of dimension at most two.",
+   "holds_under": "Visibility 1/2 < p < 1; d = 2 or (d-1)p/(1-p) at least 262144; in the block extension the decomposition depends on the requested measurement.",
+   "open": "Dimensions d ≥ 3 with (d-1)p/(1-p) below 2^18 are not covered, apart from block-decomposable measurements.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "partly checked",
+    "code_run": "yes",
+    "checked": [
+     "Own re-derivation by hand of the qubit construction for every POVM.",
+     "Reading of the two-cap sufficient test and the cap moment.",
+     "Rerun of the author's program reproduced the saved output, including an example showing the pair test fails at p = 0.51."
+    ],
+    "not_checked": [
+     "The bound (d-1)p/(1-p) ≥ 2^18: argument read, its many analytic constant estimates not checked independently.",
+     "The extension to blocks of dimension at most two: the measurability and support-function step was not checked."
+    ]
+   },
+   "builds_on": [
+    {
+     "id": "PCR-3125",
+     "relation": "compares"
+    }
+   ],
+   "used_by": [
+    "PCR-4004",
+    "PCR-4578",
+    "PCR-3346"
+   ],
+   "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-090342/i3327",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3327",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-3327.json"
+  },
+  {
+   "id": "PCR-3346",
+   "problem": "PC-90342",
+   "submitted": "2026-12-19",
+   "grade": "B",
+   "result": "For 1/2 < p < 1 and (d-1)p/(1-p) ≥ 64, the Haar parent is claimed to attain the optimal common efficiency η = d(1-p)^(d-1) for every finite POVM. The proof ends in an exact rational moment certificate.",
+   "holds_under": "Visibility 1/2 < p < 1 with (d-1)p/(1-p) at least 64; uses the share reduction of an earlier result and a norm constant from the authors' own review.",
+   "open": "With the earlier qubit result, 3 ≤ d ≤ 64 and 1/2 < p < 64/(64+d-1) is left open here.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "read only",
+    "code_run": "in part",
+    "checked": [
+     "Rerun of the author's exact verifier: the signed moment tables satisfy the required identity on all 16 segments.",
+     "Rerun of mutation and interpolation controls.",
+     "Hand check of the share reduction and the separated-cap bound."
+    ],
+    "not_checked": [
+     "The close-cap reduction: read, the conditional-mean formula and uniform density bound were not fully verified.",
+     "The independent high-precision audit was not run because a library was missing.",
+     "The norm constant 5 taken from an earlier review was only partly checked."
+    ]
+   },
+   "builds_on": [
+    {
+     "id": "PCR-3327",
+     "relation": "uses"
+    }
+   ],
+   "used_by": [
+    "PCR-4004"
+   ],
+   "materials": "https://github.com/DelicateNorman/pc-90342-cap/tree/8440b6586452348d5c52b3eceb4d60a8f08f2bac",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3346",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-3346.json"
+  },
+  {
+   "id": "PCR-4004",
+   "problem": "PC-90342",
+   "submitted": "2026-12-19",
+   "grade": "B",
+   "result": "For 1/2 < p < 1 and L = (d-1)p/(1-p) ≥ 12, the same Haar parent realizes every finite POVM at the efficiency η = d(1-p)^(d-1) with a distinct loss outcome. This covers every visibility above one half in every dimension d ≥ 13.",
+   "holds_under": "Visibility above 1/2 with L at least 12; the new certificate is for d ≥ 3, and d = 2 rests on the earlier qubit result. The proof is computer assisted.",
+   "open": "Together with the qubit result, the region 3 ≤ d ≤ 12 with 1/2 < p < 12/(d+11) remains open here.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "Reading and hand checking of the two-cap test, the separated-cap estimate and the close-cap construction.",
+     "Rerun of the author's exact checker: 1,040 signed policies over 260 cases pass.",
+     "An additional arithmetic audit written for the check confirmed all 153,301 retained boxes and the moment identities.",
+     "Rerun of the author's numerical diagnostic on 557,536 samples."
+    ],
+    "not_checked": []
+   },
+   "builds_on": [
+    {
+     "id": "PCR-3327",
+     "relation": "uses"
+    },
+    {
+     "id": "PCR-3346",
+     "relation": "uses"
+    }
+   ],
+   "used_by": [
+    "PCR-4578"
+   ],
+   "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-090342/i4004",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/4004",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-4004.json"
+  },
+  {
+   "id": "PCR-4578",
+   "problem": "PC-90342",
+   "submitted": "2026-12-21",
+   "grade": "B",
+   "result": "For d = 3 and every 1/2 < p < 1, a single Haar parent realizes every finite POVM at the exact efficiency η = 3(1-p)², with loss as a distinct outcome. The result extends to measurements made of orthogonal blocks of size at most three in larger dimensions.",
+   "holds_under": "Visibility above 1/2; the extension to size-two blocks relies on the earlier qubit result.",
+   "open": "General POVMs in dimensions 4 through 12 below the threshold of the earlier dimension bound are not covered.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "Reading and hand checking of the pair-plane identities, the two-cap construction and both angular identities.",
+     "Hand check of the moving-cutoff integral and the separation step, plus optimality from the projective bound in the literature.",
+     "Own numerical quadratures agree with the identities to about 1e-15 (diagnostic only).",
+     "Rerun of the author's exact auxiliary checks reproduced the saved output."
+    ],
+    "not_checked": []
+   },
+   "builds_on": [
+    {
+     "id": "PCR-2346",
+     "relation": "compares"
+    },
+    {
+     "id": "PCR-3327",
+     "relation": "uses"
+    },
+    {
+     "id": "PCR-3346",
+     "relation": "compares"
+    },
+    {
+     "id": "PCR-4004",
+     "relation": "improves"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-090342/i4578",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/4578",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-4578.json"
+  }
+ ]
+}

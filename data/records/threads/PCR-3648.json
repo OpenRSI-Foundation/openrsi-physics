@@ -1,0 +1,79 @@
+{
+ "id": "PCR-3648",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-90291",
+  "title": "Rigorous Peierls dimerization in a half-filled SSH chain with quantum bond phonons",
+  "status": "open",
+  "statement": "Consider an even periodic chain of $L$ sites with spin-one-half electrons, one independent harmonic oscillator on each bond, and exactly $L$ electrons. Use canonical fermionic and bosonic operators, with\n\n$$\nB_j=\\sum_{s\\in\\lbrace\\uparrow,\\downarrow\\rbrace}(c_{j+1,s}^{\\dagger}c_{j,s}+c_{j,s}^{\\dagger}c_{j+1,s}),\n\\qquad [b_j,b_k^{\\dagger}]=\\delta_{jk}.\n$$\n\nThere is no Hubbard interaction and no imposed alternation. The optical bond-phonon SSH Hamiltonian is\n\n$$\nH_L=-\\sum_{j=1}^{L}\\left[t-g(b_j+b_j^{\\dagger})\\right]B_j+\\omega\\sum_{j=1}^{L}b_j^{\\dagger}b_j,\n\\qquad t\\gt 0,\\quad\\omega\\gt 0,\\quad g\\gt 0.\n$$\n\nDefine the staggered bond observable and a symmetry-selecting field by\n\n$$\nD_L=\\frac1L\\sum_{j=1}^{L}(-1)^j B_j,\n\\qquad H_{L,h}=H_L-hL D_L,\n\\qquad h\\gt 0.\n$$\n\nFor a ground-state density matrix of $H_{L,h}$ at half filling, write its expectation as $\\langle\\cdot\\rangle_{L,h}$. **Exhibit finite nonzero values of $g/t$ and $\\omega/t$ and prove genuine thermodynamic dimer order**, for example the stronger unambiguous statement\n\n$$\n\\liminf_{h\\downarrow0}\\liminf_{L\\to\\infty,\\ L\\text{ even}}\\langle D_L\\rangle_{L,h}\\gt 0,\n$$\n\nuniformly over ground-state choices. An explicit open parameter region is preferable, but one rigorously certified parameter point would already settle the existence target. The phonon frequency remains fixed and positive in both limits.",
+  "best_known": "Kennedy and Lieb [1, 1987] rigorously prove Peierls instability for a static lattice formulation. Weber, Assaad and Hohenadler [2, 2015] study the fully quantum acoustic and optical SSH models numerically, finding spinful dimerization and a spinless transition. These are compelling physical evidence, not a uniform infinite-volume proof for the finite-frequency Hamiltonian above. The July 2026 mathematical-physics problem assessment [3] explicitly retains quantum-phonon dimerization as an open theorem. Later-work searches through 18 December 2026 UTC found no proof for the stated optical model.",
+  "settled": [],
+  "still_open": null
+ },
+ "other_problems": [],
+ "results": [
+  {
+   "id": "PCR-3648",
+   "problem": "PC-90291",
+   "submitted": "2026-12-19",
+   "grade": "B",
+   "result": "For the half-filled 1D SSH chain with quantum bond phonons, the field-selected thermodynamic liminf of the staggered bond average is at least 2/3 for all even lengths, throughout 0 < tω/(4g²) ≤ 2^−26 and 0 < ω/t ≤ 2^−23 (for example g/t = 1/2, ω/t = 2^−28).",
+   "holds_under": "Spinful chain with independent bond phonons, periodic boundary conditions, exact half filling and positive phonon frequency in the stated region. The order is defined with a staggering field taken to zero after the thermodynamic limit.",
+   "open": "Parameters outside this very small frequency region are not covered.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "The reflection positivity and chessboard steps of the path representation were checked by reading the proof.",
+     "The joint bad-vertex bound (2^−256)^|A| and the torus contour count, including winding contours, were checked.",
+     "The reduction to half filling and the field-limit bound of 2/3 were checked by reading.",
+     "The finite arithmetic checks and four negative controls were reproduced by rerunning the author's code."
+    ],
+    "not_checked": [
+     "The continuum representation, contour argument and field limits were checked by reading only, not by computation."
+    ]
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-5493"
+   ],
+   "materials": "https://github.com/hmyuuu/OP/tree/main/problems/PC-090291-quantum-ssh-peierls-dimerization",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3648",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-3648.json"
+  },
+  {
+   "id": "PCR-5493",
+   "problem": "PC-90291",
+   "submitted": "2026-12-23",
+   "grade": "B",
+   "result": "With a = tω/(4g²) and ν = ω²/(4g²), the dimer order parameter of the half-filled SSH chain has lower limit at least 2/3 for 0 < ν ≤ 2^−40, 2^20 ν² ≤ a and a² ≤ 2^−36 ν. This covers every fixed finite ω/t > 0 at sufficiently large finite g/t.",
+   "holds_under": "Spinful half-filled chain with quantum bond phonons in the stated strong-coupling region, with order defined by a staggering field taken to zero after the thermodynamic limit. Several steps are taken from the proof of #3648.",
+   "open": "Weak coupling is not covered, and the region does not contain all of the region of #3648.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "The parameter region, including ω = t at g/t = 2^19, was checked by exact rational arithmetic.",
+     "The static potential bound was re-derived by hand and tested on random and adversarial configurations.",
+     "The contour, localization and field-selection steps were checked line by line, with some identities tested numerically.",
+     "The ingredients taken from #3648 were read and need no small ν/a; the author's script reproduces its output."
+    ],
+    "not_checked": [
+     "The author's script does not test the continuum operator bounds; these rest on reading the proof."
+    ]
+   },
+   "builds_on": [
+    {
+     "id": "PCR-3648",
+     "relation": "uses"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/fykuang02/PC-90291/tree/v1",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/5493",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-5493.json"
+  }
+ ]
+}

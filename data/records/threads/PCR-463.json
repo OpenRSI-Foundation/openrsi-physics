@@ -1,0 +1,123 @@
+{
+ "id": "PCR-463",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-3064",
+  "title": "Analytical characterization of active sectors in finite-range dipole-conserving models",
+  "status": "partially_resolved",
+  "statement": "On an open chain with sites i = 0,…,L−1 and occupations 0 through d−1, conserve particle number N = Σ_i n_i and dipole moment X = Σ_i i n_i. For finite d ≥ 2 and range k ≥ 3, allow every rearrangement inside at most k consecutive sites that preserves N and X and respects the occupancy bound. A Krylov sector is the span of a connected component of the resulting configuration graph. At fixed nonzero filling ν = N/L and in typical dipole sectors with X/(NL) tending to 1/2, derive an analytical characterization of active components, including the largest component dimension D_max. With D the dimension of the fixed-(N,X) sector, determine where D_max/D tends to 0 (strong fragmentation) or 1 (weak fragmentation) as L grows. In cases with a filling-driven transition, test ν_c = 1/(k−2) on the low-filling side of the particle–hole symmetry point. For a higher-dimensional benchmark, use an open L-by-L square lattice with the same occupancy bound. Allow every rearrangement in a k-by-k block that preserves N and the two components of X = Σ_r r n_r. At fixed filling N/L² and centered dipole sector X/(NL) tending to (1/2,1/2), derive analytic connectivity criteria and the leading size dependence of the largest active component.",
+  "best_known": null,
+  "settled": [
+   "Analytically proves strong fragmentation below nu_c = (k-2)^{-1} for range-k 1D dipole chains at arbitrary d, while leaving weak fragmentation at finite d to numerics and restating maximal Krylov sector dimensions and higher-D extensions as open.",
+   "These quantum drums come in many shapes and sizes and specifying the plaquettes that belong to a drum fixes its spectrum."
+  ],
+  "still_open": null
+ },
+ "other_problems": [
+  "PC-3768"
+ ],
+ "results": [
+  {
+   "id": "PCR-463",
+   "problem": "PC-3768",
+   "submitted": "2026-12-10",
+   "grade": "A",
+   "result": "For every parameter triple and every central sector sequence in the registered statement, the ratio of the largest Krylov component to the sector dimension tends to one.",
+   "holds_under": "The registered statement: finite occupations, open chain, interval moves and central charge sectors.",
+   "open": "",
+   "evidence": {
+    "level": "Machine-verified",
+    "claim_check": "checked",
+    "code_run": "no",
+    "checked": [
+     "The formal checker was run at the pinned commit and the submitted theorem was compared with the registered statement.",
+     "Reading of the proof structure: connectivity of successful states and the conditioning bound on each sector."
+    ],
+    "not_checked": [
+     "An auxiliary binary-move audit of 2,560 instances lacks its script; the formal proof does not need it."
+    ]
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-3796"
+   ],
+   "materials": "https://github.com/youn34756-ship-it/PC-003768",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/463",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-463.json"
+  },
+  {
+   "id": "PCR-3796",
+   "problem": "PC-3064",
+   "submitted": "2026-12-19",
+   "grade": "A",
+   "result": "For finite-range dipole-conserving models with $u=\\min(\\nu,d-1-\\nu)$, the largest component fraction $D_{max}/D$ on the chain tends to 0 for $u\\le1/(k-2)$ and to 1 above it. On the square lattice it tends to 1 for every interior filling, already with only the 3×3 moves.",
+   "holds_under": "Centered dipole sectors; on the chain, fixed filling with bounded integer rounding. If filling only converges to the critical value, the limit can differ. The strict weak side on the chain uses an earlier machine-checked theorem.",
+   "open": "The explicit critical crossover and critical power law are not determined, and the chain variational exponent is not given in closed form.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "Read and checked the chain proof, including the critical-filling argument, and the square dominant-component argument",
+     "Reran the author's finite seed enumerations, which matched exactly",
+     "Own binomial normal forms agreed with explicit graph components, and own exact square counts matched",
+     "Checked that the cited earlier theorem matches this setting"
+    ],
+    "not_checked": [
+     "The thermodynamic results have no machine-checked proof; finite tests only support them",
+     "The cited earlier Lean proof was not rerun",
+     "The recorded development history is selective"
+    ]
+   },
+   "builds_on": [
+    {
+     "id": "PCR-463",
+     "relation": "uses"
+    },
+    {
+     "id": "PCR-2319",
+     "relation": "compares"
+    }
+   ],
+   "used_by": [
+    "PCR-5608"
+   ],
+   "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-003064/i3796",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3796",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-3796.json"
+  },
+  {
+   "id": "PCR-5608",
+   "problem": "PC-3064",
+   "submitted": "2026-12-23",
+   "grade": "B",
+   "result": "With $b=k-2$, $(N-L/b)/\\sqrt L\\to\\delta$ and $(X-N(L-1)/2)/L^{3/2}\\to\\theta$, the largest component fraction has limsup strictly below 1 and tends to 0 if $\\delta\\le2|\\theta|$. The limiting size of the largest common invariant fiber equals a persistence probability for an integrated bridge.",
+   "holds_under": "Open chain in the square-root window around critical filling.",
+   "open": "Connectivity inside a common invariant fiber is not determined, so the persistence probability is only an upper bound on the largest component fraction.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "Checked the invariant, the quantile process convergence and the persistence-probability properties analytically",
+     "Own exact dynamic-programming sampling and Monte Carlo checks showed consistent trends",
+     "Reran the author's six small finite-sector checks"
+    ],
+    "not_checked": [
+     "Finite sizes converge slowly; no direct numerical comparison with the limiting probability at large size",
+     "Only a selective record of the derivation was supplied"
+    ]
+   },
+   "builds_on": [
+    {
+     "id": "PCR-3796",
+     "relation": "uses"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/fykuang02/PC-3064/tree/v1",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/5608",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-5608.json"
+  }
+ ]
+}

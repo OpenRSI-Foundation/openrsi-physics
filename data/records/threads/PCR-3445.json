@@ -1,0 +1,120 @@
+{
+ "id": "PCR-3445",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-90386",
+  "title": "How precisely can rheometry resolve a temperature shift after losing half the paired readings?",
+  "status": "open",
+  "statement": "How well can a rheometer distinguish two horizontal shifts of a common storage-modulus curve if any half of its planned pairs of measurements can be lost? The two reduced frequency bands do not overlap.\n\nConsider thermorheologically simple generalized Maxwell liquids with zero static modulus, unit high-frequency modulus and horizontal shifting only. In fixed units write $x=\\omega^2$ and $r=\\tau^{-2}$, where $\\omega$ is angular frequency and $\\tau$ a relaxation time. A spectrum is **any probability measure** $\\mu$ on $[1,16]$ in $r$. The observed storage modulus at squared reduced frequency $x$ is\n\n$$\n                 F_\\mu(x)=\\int_{[1,16]}\\frac{x}{x+r}\\,d\\mu(r).\n$$\n\nFor each positive even $n$, choose $x_1,\\ldots,x_n\\in[1,2]$ in advance, with repetition allowed. Pair $j$ uses squared **laboratory** frequencies $x_j$ at the reference temperature and $2/x_j$ at the second. A horizontal frequency shift $a$ multiplies squared frequency by $a^2$. Compare the nominal $a^2=8$ to the alternative $a^2=8e^\\delta$, with $|\\delta|\\le 1/10$. The corresponding pairs of predictions are\n\n$$\n (F_\\mu(x_j), F_\\mu(16/x_j)),\\qquad\n (F_\\nu(x_j), F_\\nu(e^\\delta\\,16/x_j)).\n$$\n\nEach hypothesis must use the same spectrum at both temperatures, but $\\mu$ and $\\nu$ may differ. There are no loss-modulus data. Say the hypotheses can be confused if there exists a subset $S$ of **exactly** $n/2$ indices such that on every $j\\in S$ both absolute component differences are at most $e^{-n}$. This is adversarial loss of whole pairs, with surviving indices known. The exponent in the tolerance uses the original $n$.\n\nDefine\n\n$$\n W_n=\\inf_{(x_1,\\ldots,x_n)\\in[1,2]^n}\n           \\sup\\{|\\delta|:\\ \\exists\\,\\mu,\\nu,S\\text{ as above giving confusion}\\}.\n$$\n\n**Determine the limiting resolution exponent**\n\n$$\n                 V_{1/2}=\\lim_{n\\to\\infty,\\ n\\ {\\rm even}}-\\frac{\\log W_n}{n}\n$$\n\n**to a certified interval of width at most 0.001** (natural logarithms). A proof bounding the lower and upper limits inside one such interval suffices, without relying on our existence proof. An exact value also suffices. This is a deterministic joint precision and sample-count limit. It does not assume a physical law of exponential noise decay with measurement time.",
+  "best_known": "Lennon et al. [1] study statistical alignment, Sheridan et al. [2] broadband measurements, and Miranda-Valdez et al. [3] discuss weak identifiability of shifts on a glassy plateau. Passive response reconstruction [4] and analytic continuation bounds [5–7] are closely related. We found no earlier statement or solution of the specific worst-case two-temperature design problem in searches through 19 December 2026 UTC.\n\n**New results for review.** We obtain existence, a continuous optimization formula and\n\n$$\n   0.64000\\le V_{1/2}<0.67814,\\qquad 0.76155<V_1<0.76174,\n$$\n\nwhere $V_1$ uses all pairs with exactly the same tolerance. Thus even redesigning the measurements cannot restore the no-loss exponent. The present bracket for $V_{1/2}$ is over 38 times the requested width.",
+  "settled": [],
+  "still_open": null
+ },
+ "other_problems": [],
+ "results": [
+  {
+   "id": "PCR-3445",
+   "problem": "PC-90386",
+   "submitted": "2026-12-19",
+   "grade": "B",
+   "result": "$0.67545\\le V_{1/2}<0.67814$, with the interval [0.67545, 0.67627) for densities nondecreasing in $t=1/\\sqrt{y}$. When only the two extreme halves may be retained, the continuum optimum lies between 0.67804 and 0.67814.",
+   "holds_under": "Relies on the reduction proposed in #3379, which has not been independently reviewed. The 0.67627 bound covers only nondecreasing densities and does not bound $V_{1/2}$.",
+   "open": "The exact value of the unrestricted exponent is not determined.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "read only",
+    "code_run": "yes",
+    "checked": [
+     "The upper bound 0.67814 was confirmed by rerunning the author's code and matching the formula of the reduction paper.",
+     "The extreme-halves interval was confirmed by the rerun and standard closed forms.",
+     "The rational certificate assertions passed on rerun; its derivative bounds were not re-derived."
+    ],
+    "not_checked": [
+     "The lower bound 0.67545 was read, but not every inequality in it was checked.",
+     "The monotone-density bound 0.67627 passes numerically but its argument was not checked."
+    ]
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-3456",
+    "PCR-3588"
+   ],
+   "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-090386/i3445",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3445",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-3445.json"
+  },
+  {
+   "id": "PCR-3456",
+   "problem": "PC-90386",
+   "submitted": "2026-12-19",
+   "grade": "B",
+   "result": "$0.67620\\le V_{1/2}<0.678106$, with the lower bound guaranteed by one explicit design. Densities nondecreasing in $t=1/\\sqrt{y}$ give an optimum below 0.676094 and nonincreasing ones below 0.67618, so neither monotone class suffices.",
+   "holds_under": "Continuum limit, probability densities on the full physical interval in the coordinate $t$; the monotone separation is not shown at finite sizes. Numerical margins are very thin (objective margin 5.3e-05).",
+   "open": "The bracket has width 0.001906, above the target of 0.001.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "The lower bound's computer-assisted part was reproduced by rerunning the author's code; the transport argument was read.",
+     "The three upper bounds were reproduced by rerunning the author's interval code.",
+     "The mass-budget argument for nonincreasing designs was read."
+    ],
+    "not_checked": [
+     "The analytic transport lemma was checked only at reading level.",
+     "Rounding directions were not independently rechecked."
+    ]
+   },
+   "builds_on": [
+    {
+     "id": "PCR-3445",
+     "relation": "improves"
+    }
+   ],
+   "used_by": [
+    "PCR-3588"
+   ],
+   "materials": "https://github.com/DelicateNorman/rheometry-half-loss/tree/6fae2f0f2737e7dabfae34cde3652929f4ee8cfb",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3456",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-3456.json"
+  },
+  {
+   "id": "PCR-3588",
+   "problem": "PC-90386",
+   "submitted": "2026-12-19",
+   "grade": "A",
+   "result": "The limiting temperature-shift resolution exponent under arbitrary erasure of half the paired readings satisfies $0.67715\\le V_{1/2}<0.67813$. The lower bound uses one explicit monotone design and a finite certificate of 687 density and 126,796,436 integer row inequalities.",
+   "holds_under": "Relies on the variational formula from the problem proposers' reduction, which was only skimmed. The margin is thin: a loss of about 2e-5 to 4e-5 in the lower bound would miss the target width.",
+   "open": "The exact value of the exponent is not determined.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "in part",
+    "checked": [
+     "The full integer certificate was reproduced exactly by compiling and running the author's C++ verifier.",
+     "The derivative bounds, curvature budget and upper scores were reproduced by the author's constants script.",
+     "The argument that the finite tests imply the lower bound was read and no gap was found."
+    ],
+    "not_checked": [
+     "The second verification route with ball arithmetic was not rerun.",
+     "The transfer to finite numbers of readings and the variational formula were only skimmed.",
+     "Curvature constants were not all re-derived independently."
+    ]
+   },
+   "builds_on": [
+    {
+     "id": "PCR-3445",
+     "relation": "improves"
+    },
+    {
+     "id": "PCR-3456",
+     "relation": "improves"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-090386/i3588",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3588",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-3588.json"
+  }
+ ]
+}

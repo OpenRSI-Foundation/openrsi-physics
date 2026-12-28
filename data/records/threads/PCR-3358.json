@@ -1,0 +1,80 @@
+{
+ "id": "PCR-3358",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-90311",
+  "title": "What are the sharp collinear image counts for gravitational lenses with profiles (3,2) and (2,2,2)?",
+  "status": "open",
+  "statement": "Determine the two sharp collinear image counts\n$$\n N_{\\rm col}(3,2)\\qquad\\text{and}\\qquad N_{\\rm col}(2,2,2).\n$$\nThis is the sharp-ceiling problem of Henry Chan Jung [1, §5, item 3]. In the first profile there are three point masses on the first plane and two on the second. In the second there are two point masses on each of three planes. The source and all lens positions are on one line, with no external shear or continuous matter sheet. The images may be off the line.\n\nFor clarity use the three-term recursion [2, Eq. (1.2)] with the line real and the source translated to zero. For $k$ planes with profile $(g_1,\\ldots,g_k)$ and initial $z_1\\in\\mathbb C$, iterate\n$$\n z_{i+1}=(1+\\epsilon_i)z_i-\\epsilon_i z_{i-1}\n     -\\sum_{j=1}^{g_i}\\frac{m_{ij}}{\\bar z_i-a_{ij}},\n       \\qquad i=1,\\ldots,k .\n$$\nHere $\\epsilon_1=0$ (omit the preceding-ray term), $\\epsilon_i>0$ for $i>1$, the $a_{ij}$ are real and distinct within each plane, and all $m_{ij}>0$ absorb the positive plane factors. All positive choices of the $\\epsilon_i$ can be realized by increasing flat distances [2, Appendix V.A; materials p. 11].\n\nCount distinct initial positions giving $z_{k+1}=0$, avoiding all poles and having nonzero real two-by-two Jacobian determinant of $z_1\\mapsto z_{k+1}$. Include both images of each nonreal conjugate pair. $N_{\\rm col}$ is the maximum of this count over the indicated parameters. Find the exact pair of integers, with attaining configurations and matching universal upper bounds.",
+  "best_known": "Jung [1, 17 December 2026] established the sharp value 31 for the smaller collinear profile $(2,2)$ and asked for sharp bounds strictly below the tridiagonal transfer for the two profiles here. The corresponding complex benchmarks are 62 and 213 by [3, Eq. (18)] and [4, §3]. A complex root need not be a physical image.\n\nWe submit these **partial results** for review:\n$$\n 40\\le N_{\\rm col}(3,2)\\le52,\\qquad\n 155\\le N_{\\rm col}(2,2,2)\\le189 .\n$$\nThe proof doubles the ray variables, scales all masses toward zero and computes real Brouwer degrees [7] separately in ordered pairs of boxes cut out by the poles. Different boxes on the two sides cannot contain a physical point of the real doubled system. The absolute degrees there consume at least 10 and 24 slots respectively. A perturbation argument treats multiple roots and exceptional pole data. This gives strict deficits, not sharpness.\n\nThe lower certificates use two explicit rational configurations. The second combines a reversal-fixed 31-image lens from [6] with a scaled five-image lens in the spirit of [2,5]. Both are checked at finite positive distances. For the particular two-plane example a separate Sturm calculation also proves that 40 is its full count.",
+  "settled": [],
+  "still_open": null
+ },
+ "other_problems": [],
+ "results": [
+  {
+   "id": "PCR-3358",
+   "problem": "PC-90311",
+   "submitted": "2026-12-19",
+   "grade": "B",
+   "result": "For small coupling at stated data, lenses have 34 regular images for $(3,2)$, 155 for $(2,2,2)$ and 125 when both couplings are small. These are claimed to be sharp uniform upper bounds on the stated families, with 159 claimed as an upper bound when $\\epsilon_3$ alone tends to zero.",
+   "holds_under": "Sufficiently small positive couplings. The downstream ring is excluded for $(2,2,2)$, and no explicit coupling threshold is given for the upper bounds.",
+   "open": "The unrestricted maxima remain open and the bound 159 is not claimed sharp.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "partly checked",
+    "code_run": "yes",
+    "checked": [
+     "The image counts 34, 155 and 125 were certified by a rerun of the author's box program in exact arithmetic.",
+     "A rerun confirmed that the stated ring family gives a pole-free solution curve."
+    ],
+    "not_checked": [
+     "The uniform upper bounds, including 159, were read but not independently verified.",
+     "The completeness of the ring classification rests on a written proof not checked by computer.",
+     "One length bound depends on a resultant from an unrefereed preprint."
+    ]
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-3422"
+   ],
+   "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-090311/i3358",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3358",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-3358.json"
+  },
+  {
+   "id": "PCR-3422",
+   "problem": "PC-90311",
+   "submitted": "2026-12-19",
+   "grade": "B",
+   "result": "For every fixed choice of retained admissible parameters, with no ring exclusion, it is claimed that there are at most 155 regular images for small positive $\\epsilon_2$ and at most 159 in the $\\epsilon_3$ limit, improving to 107 and 151 when the limiting binary pair has a ring.",
+   "holds_under": "Fixed data with sufficiently small coupling; thresholds depend on the data. The ring classification and length bounds are taken from #3358, which were not confirmed there.",
+   "open": "The unrestricted maxima remain open and only the bound 155 is claimed sharp.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "read only",
+    "code_run": "in part",
+    "checked": [
+     "The pulled-back ring identities and determinant were verified with symbolic and independent exact programs.",
+     "The residual length bound and the length formula were checked by reading, with a few specialized examples computed."
+    ],
+    "not_checked": [
+     "The bound 107 for a ring in the final pair was read and needs expert review.",
+     "The bound 151 and its counts per real ring target were read in part.",
+     "One set of local algebra controls could not be run.",
+     "Sharpness of 155 rests on the example in #3358."
+    ]
+   },
+   "builds_on": [
+    {
+     "id": "PCR-3358",
+     "relation": "uses"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/DelicateNorman/lens-ring-splitting/tree/5167833b20971ea522250dd2faec41db9e7f1b03",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3422",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-3422.json"
+  }
+ ]
+}

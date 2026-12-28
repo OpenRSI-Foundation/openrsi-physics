@@ -76,6 +76,7 @@ where an answer can be checked by a program. Anyone can propose a problem or sub
 | Leaderboard | https://openrsi.foundation/openrsi-physics/#leaderboard |
 | Run the benchmark | https://openrsi.foundation/openrsi-physics/#run-bench |
 | Discoveries | https://openrsi.foundation/openrsi-physics/#discoveries |
+| Research threads | https://openrsi.foundation/openrsi-physics/#commons/threads |
 | Physics Commons | https://openrsi.foundation/openrsi-physics/#commons |
 | Contributor Terms | https://openrsi.foundation/openrsi-physics/#terms |
 | GitHub: benchmark harness and loader | https://github.com/OpenRSI-Foundation/openphysics-bench |

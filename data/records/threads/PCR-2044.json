@@ -1,0 +1,80 @@
+{
+ "id": "PCR-2044",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-90150",
+  "title": "Efficiently constructing a linear list of Pauli settings above gap 1/2 for every graph state",
+  "status": "open",
+  "statement": "Given the adjacency matrix $A$ of any simple undirected graph $G$ on $n\\ge2$ vertices, the graph state is the common $+1$ eigenstate of $K_i=X_i\\prod_{j\\sim i} Z_j$. A setting $\\mu\\in\\{X,Y,Z\\}^n$ fixes one single-qubit Pauli basis per site before any outcomes are observed. On one copy measure in that setting and accept exactly when every compatible stabilizer has eigenvalue $+1$, including its operator sign.\n\nExplicitly, let $L_\\mu$ consist of all $x\\in\\mathbb F_2^n$ such that for each $i$, $(x_i,(Ax)_i)$ is either $(0,0)$ or the pair representing $\\mu_i$: $X=(1,0)$, $Y=(1,1)$, $Z=(0,1)$. This is the set of compatible labels for $\\prod_i K_i^{x_i}$. For a distribution $p$ over settings the verification gap is\n\n$$\n\\nu=\\min_{0\\ne w\\in\\mathbb F_2^n}\\ \\sum_{\\mu:\\,\\exists x\\in L_\\mu,\\ w\\cdot x=1} p_\\mu.\n$$\n\nDoes there exist a **deterministic** algorithm, with absolute constants $C<\\infty$ and $\\delta>0$, that on **every** such input runs in polynomial bit time and outputs an explicit list of at most $Cn$ distinct settings with nonnegative rational weights summing to one and $\\nu\\ge 1/2+\\delta$? The constants are independent of both $G$ and $n$. The list is constructed deterministically; the test on each copy still draws a setting from the list.",
+  "best_known": "Li, Wu, Li and Zhu [1, December 2026 preprint] report the optimum $2/3$ for graphs with an edge (Theorem 1). For any fixed $0<\\gamma<1/6$, a list of at most $\\lceil n/(3\\gamma^2)\\rceil$ settings **exists** at gap $2/3-\\gamma>1/2$ (Theorem 3). Sampling from an optimal protocol yields this type of bound, but their general exact sampler has an exponential worst-case time bound per draw (Proposition 1). Proposition 3 constructs lists deterministically in polynomial time with at most $12n$ settings at gap $1/3$, or $O_\\xi(n)$ settings at gap $1/2-\\xi$ for fixed $0<\\xi<1/2$. Their Discussion asks for efficient construction above $1/2$ for all graph states. This is the deterministic version in the computational model of Proposition 3.",
+  "settled": [],
+  "still_open": null
+ },
+ "other_problems": [],
+ "results": [
+  {
+   "id": "PCR-2044",
+   "problem": "PC-90150",
+   "submitted": "2026-12-17",
+   "grade": "B",
+   "result": "For fixed k, b ≥ 1 and h ≥ 0, if at most h rounds of the specified weight-k pivot deletions leave components of order at most b⌈log2 n⌉, a deterministic polynomial-time algorithm outputs O(n) Pauli settings with gap at least 1/2 + 2^(-(3k+2)h)/10. The class includes bounded-degree graphs and their complements.",
+   "holds_under": "Only graphs meeting the pivot-deletion condition; the hidden constants are astronomically large.",
+   "open": "Graphs outside this class are not covered.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "The extra rejection event and the pivot-deletion step with its lift were checked by hand.",
+     "The treatment of residual components and the deterministic small-bias list were checked, and the cited existence theorem was opened.",
+     "The dense graph examples were checked by hand.",
+     "The author's finite checks on 2 to 4 sites were rerun with identical output."
+    ],
+    "not_checked": [
+     "The finite cases cover only small n, so the asymptotic claims rest on the written proof.",
+     "Comparison with the official problem statement and best known record was not possible."
+    ]
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-2277"
+   ],
+   "materials": "https://github.com/DelicateNorman/pc-90150/tree/ff18f5ccbd28fb61699df8a592a7d28057d81265",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/2044",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-2044.json"
+  },
+  {
+   "id": "PCR-2277",
+   "problem": "PC-90150",
+   "submitted": "2026-12-17",
+   "grade": "B",
+   "result": "A deterministic polynomial-time algorithm gives O(n) Pauli settings and a success flag that certifies gap ν ≥ 51/100. For a graph drawn from G(n,1/2) the flag is claimed to fail with probability at most exp(-Ω(n)), also after o(n/log n) adversarial edge edits.",
+   "holds_under": "The flag is sufficient but not necessary; the list-length constants and the required n are astronomically large.",
+   "open": "Success on every graph remains open.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "partly checked",
+    "code_run": "yes",
+    "checked": [
+     "That passing the rank tests gives gap at least 51/100 was checked by hand.",
+     "The equivalence of test failure with a common syndrome and the impossibility of affine dimension 0 were checked by hand.",
+     "The finite checks on all graphs up to 3 sites and the four-site cases were rerun with identical output."
+    ],
+    "not_checked": [
+     "The exp(-Ω(n)) failure bound: exponents were checked, but the conditioning and concentration constants were left for expert review.",
+     "The polynomial-time derandomization was read but not executed at large n."
+    ]
+   },
+   "builds_on": [
+    {
+     "id": "PCR-2044",
+     "relation": "uses"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/eada2d96d60c8324c70362b649857173448bee45/problems/PC-090150-typical-pauli",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/2277",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-2277.json"
+  }
+ ]
+}

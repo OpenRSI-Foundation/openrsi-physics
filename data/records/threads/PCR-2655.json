@@ -1,0 +1,81 @@
+{
+ "id": "PCR-2655",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-90256",
+  "title": "Can the lowest energies of a ferromagnetic swap Hamiltonian invert by more than a factor of 3/2?",
+  "status": "open",
+  "statement": "Resolve Gil Alon's Conjecture 1.5 [1] in its full weighted form.\n\nTake $n\\ge2$ sites with local space $\\mathbb C^n$. Write $P_{ij}$ for the unitary that swaps the two tensor factors at sites $i,j$ and set\n$$\n H=\\sum_{1\\le i<j\\le n} w_{ij}(I-P_{ij}),\\qquad w_{ij}\\ge0.\n$$\nWeights are arbitrary real numbers, including zeros, with no connectivity assumption. A partition $\\lambda$ of $n$ is a nonincreasing list of positive integers summing to $n$. In the action of the symmetric group $S_n$ by permuting the sites, take the sector consisting of all copies of the irreducible representation indexed by $\\lambda$ (the Specht module). This choice of local dimension contains every sector: tensors using each basis vector once already span a regular representation. Denote the lowest eigenvalue of $H$ in this sector by $E_\\lambda$. Equivalently take the smallest eigenvalue of the same sum with $P_{ij}$ replaced by the transposition matrix in just one such irreducible representation.\n\nLet $\\sigma\\ne(n)$ and $\\tau$ be partitions of $n$ with $\\sigma$ dominating $\\tau$: for every $k$, $\\sum_{i\\le k}\\sigma_i\\ge\\sum_{i\\le k}\\tau_i$, padding with zeros. Is it always true that\n$$\n 3 E_\\tau\\ \\ge\\ 2 E_\\sigma\\,?\n$$\nProve the universal inequality or exhibit a strict violation. The comparison uses the sector minima, even if one is zero; it does not discard ground states.",
+  "best_known": "Alon [1, October 2026, Theorems 1.4, 4.4 and 4.5] proves the ratio bound with $1/n^3$ in place of $2/3$ in general, proves $2/3$ when after relabelling $w_{ij}$ depends only on $j$ for $i<j$, and exhibits equality on stars of all even orders at least four. Morimasa [2] reports a proof for $\\sigma=(n-2,2)$, $\\tau=(n-2,1,1)$. Public Lean submissions [3] address reductions and another special case. We found no general resolution as of 17 December 2026 UTC.\n\nIn the attached notes we submit for review a bound of $2/[n(n-1)]$ for arbitrary weights. We also obtain $2/3$ on networks built recursively from single sites by disjoint unions, uniform nonnegative increments on all edges, and adding one or two sites at a common rate to all old sites (with an arbitrary nonnegative internal rate for a new pair). For two-row sectors, joining any two networks by a common nonnegative cross rate preserves full ordering if both networks had it. None of these arguments settles all weighted networks.",
+  "settled": [],
+  "still_open": null
+ },
+ "other_problems": [],
+ "results": [
+  {
+   "id": "PCR-2655",
+   "problem": "PC-90256",
+   "submitted": "2026-12-18",
+   "grade": "B",
+   "result": "If E_σ ≤ K E_τ holds for every dominance pair on a graph with K ≥ 3/2, the same K is claimed after adding sites with a common cross rate and uniform (or suitably bounded) internal rates, so that 3E_τ ≥ 2E_σ on every complete multipartite graph.",
+   "holds_under": "Nonnegative rates; the trivial shape with zero energy is included. A later issue of the authors cites a correction to §3 of this proof.",
+   "open": "The comparison for unrestricted weighted graphs remains open.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "read only",
+    "code_run": "in part",
+    "checked": [
+     "The exact sector formula for block additions was derived by hand.",
+     "The extremal constituents and lifting cases were confirmed up to small sizes by rerunning the author's code.",
+     "The 3/2 bound was confirmed by own exact diagonalization for complete multipartite graphs on 3 to 7 vertices."
+    ],
+    "not_checked": [
+     "The general block theorem for all sizes: proof read, no counterexample in small tests.",
+     "Compressed steps in Sections 5 and 6.",
+     "The comparison of 190 minima needs an outside script and was not run."
+    ]
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-2909"
+   ],
+   "materials": "https://github.com/DelicateNorman/pc-90256/tree/fe15bc0b480afaa2977a2e57dfdcd0352ebb2812",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/2655",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-2655.json"
+  },
+  {
+   "id": "PCR-2909",
+   "problem": "PC-90256",
+   "submitted": "2026-12-18",
+   "grade": "B",
+   "result": "Joining two graphs on a ≥ b sites with loss ≤ K by one common cross rate gives loss at most max(K, 3/2) if a ≥ 3b+3, b ≤ 6 or a+b ≤ 18, and at most max(K, 2) for all sizes, hence loss two on all cographs.",
+   "holds_under": "Loss ≤ K means E_σ ≤ K E_τ for every dominance pair, K ≥ 1; nonnegative rates. Reuses a lifting step from the authors' earlier block theorem and its correction.",
+   "open": "The conjectured 3/2 comparison for unrestricted weighted graphs remains open.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "partly checked",
+    "code_run": "yes",
+    "checked": [
+     "The exact reduction of join energies was checked by hand.",
+     "The finite ranges b ≤ 6 and a+b ≤ 18 were confirmed by rerunning the author's exact program.",
+     "An own numerical test of 550 random joins up to 7 sites found no violation; this is not a proof."
+    ],
+    "not_checked": [
+     "The bound max(K, 2) for all sizes, and hence loss two on cographs: read, estimates not checked line by line.",
+     "The case a ≥ 3b+3: long case analysis read, not checked.",
+     "The other author scripts were not rerun."
+    ]
+   },
+   "builds_on": [
+    {
+     "id": "PCR-2655",
+     "relation": "uses"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/DelicateNorman/pc-90256-join/tree/ae21ce734e0703035ad4b6389c897208ace39d71",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/2909",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-2909.json"
+  }
+ ]
+}

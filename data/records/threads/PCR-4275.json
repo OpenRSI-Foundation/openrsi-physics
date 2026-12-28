@@ -1,0 +1,230 @@
+{
+ "id": "PCR-4275",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-141",
+  "title": "Yang–Mills existence and mass gap",
+  "status": "open",
+  "statement": "For every compact simple Lie group G, construct nontrivial pure quantum Yang–Mills theory on ℝ⁴ obeying the Gårding–Wightman or Osterwalder–Schrader axioms (or stronger), with renormalized local fields, allowing operator mixing, for gauge-invariant polynomials in the curvature and its covariant derivatives, including the stress tensor, and short-distance and operator product behavior predicted by asymptotic freedom and perturbative renormalization. In that same vacuum theory, prove that the physical Hamiltonian has the vacuum line as kernel and a finite, strictly positive spectral gap.",
+  "best_known": null,
+  "settled": [],
+  "still_open": "None of the accepted community results listed above constructs the continuum theory or proves its mass gap: they are fixed-spacing lattice bounds and a conditional continuum criterion, with no expert confirmation. The full Clay problem remains open."
+ },
+ "other_problems": [],
+ "results": [
+  {
+   "id": "PCR-4275",
+   "problem": "PC-141",
+   "submitted": "2026-12-20",
+   "grade": "C",
+   "result": "In Landau-gauge MS-bar, the projected ghost box at momenta $(p,p,p,-3p)$ with $e\\cdot p=0$ has finite part $-3\\,\\mathrm{tr_{ad}}(F_h^4)[\\log(\\bar\\mu^2/p^2)+c_\\square]/(64\\pi^2)$, where $c_\\square=46/15+(32/15)\\log 2-(81/20)\\log 3\\approx 0.0960008828$. For the stated scalar cutoff at $p^2=1$, the cutoff error is $E(\\rho)=(40/9)\\rho^{-6}+O(\\rho^{-8})$.",
+   "holds_under": "One-loop conventional integral in the subtraction scheme of the referenced matching assessment, with unit $e$, log-density sign, and $g^4$ and the momentum delta stripped.",
+   "open": "It does not show that the submitted Lean evaluator equals this conventional integral, and it gives no machine-checked exhaustion of the ghost-only sector.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "Rerun of the author's programs, including the momentum-space evaluation, the simplex integral and a rigorous interval enclosure of $c_\\square$.",
+     "Own integration and own expansion of the weighted bubbles recovered the closed form exactly.",
+     "Own combinatorial argument and the author's enumeration confirmed the six cyclic orders times 24 scale orders, given the transcribed source rules.",
+     "Reading of the derivation of the $40/9$ cutoff coefficient, supported by numerical values."
+    ],
+    "not_checked": [
+     "Identification of the Lean evaluator with the conventional integral, and exhaustion of the ghost-only sector.",
+     "The Lean dependencies behind the dimensional continuation and subtraction were not audited.",
+     "The cutoff table agrees only numerically (about $3\\times10^{-11}$), with no certified error bound."
+    ]
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-4435",
+    "PCR-4998",
+    "PCR-7318",
+    "PCR-4807"
+   ],
+   "materials": "https://github.com/itsalissonsilva/pc141-ym-d12/tree/5e02a7aaeae9cdf934b199d7befbf6cbd021db90",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/4275",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-4275.json"
+  },
+  {
+   "id": "PCR-4435",
+   "problem": "PC-141",
+   "submitted": "2026-12-21",
+   "grade": "B",
+   "result": "A Lean 4 (v4.32.0) proof is supplied of the fixed ghost-box finite-part evaluator for every gauge input, with the list of five contributing ghost-line histories; the projected finite part is $-\\frac{3\\operatorname{tr}(F_h^4)}{64\\pi^2}\\left[\\log\\frac{\\mu^2}{p^2}+\\frac{46}{15}+\\frac{32}{15}\\log 2-\\frac{81}{20}\\log 3\\right]$. The Lean proof has not yet been independently replayed.",
+   "holds_under": "Projected four-leg ghost box in the Landau-gauge MS-bar log density, before scheme-X conversion, at momenta $(p,p,p,-3p)$ with $p^2>0$ and $\\mu>0$; one loop. The statement is the unmodified frozen Lean interface SubmittedFinitePartTest, also specialized to SU(2).",
+   "open": "An independent Lean replay of the full build and a Comparator audit against the frozen target remain to be done.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "partly checked",
+    "code_run": "in part",
+    "checked": [
+     "Own calculation: independent numerical quadrature reproduced the scalar constant to within 1.3e-13, and the author's script and written derivation agreed.",
+     "Own calculation: an independent enumeration of source tags found exactly five compatible order-four histories, each once; this checks species support, not the kernels.",
+     "Byte comparison: the frozen source file and its nine direct project inputs match the stated release."
+    ],
+    "not_checked": [
+     "The Lean proof of the evaluator limit was read but not compiled or kernel-checked independently.",
+     "The Lean proof of the full source-list result, including poles and the infrared limit, was not run.",
+     "The report that all 34 modules build with only standard axioms rests on the author's log, which does not include the final module.",
+     "The auxiliary definitional-agreement module was read but not compiled.",
+     "The compiled libraries the proof depends on were not verified."
+    ]
+   },
+   "builds_on": [
+    {
+     "id": "PCR-4275",
+     "relation": "improves"
+    }
+   ],
+   "used_by": [
+    "PCR-4998",
+    "PCR-4807"
+   ],
+   "materials": "https://github.com/bochencs/pc141-ym-d12-ghost-box-lean4/tree/7e0c101419624324c1672da96decc8d8cf3ff4eb",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/4435",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-4435.json"
+  },
+  {
+   "id": "PCR-4807",
+   "problem": "PC-141",
+   "submitted": "2026-12-21",
+   "grade": "B",
+   "result": "For the scalar ghost-box integral at momenta $(p,p,p,-3p)$ the normalized cutoff deficit is $\\Delta(R)=40/(9R^6)-2665/(108R^8)+O(R^{-10})$, $R=\\rho|p|$, and rational enclosures at $R=16,32$ place the finite values $3.04\\times10^{-11}$ to $3.05\\times10^{-11}$ above earlier 768-node estimates. Lean proofs show that the modeled order-four field-count rules give exactly five ghost-box shapes, weight $-1/16$ per compatible scalar contraction and 16 ordered choices per strict scale cell.",
+   "holds_under": "The reduced scalar integral of the referenced matching assessment (before scheme X) with its cutoff. The Lean results concern a discrete model of the port, sign and rank rules.",
+   "open": "It does not prove the frozen Lean finite-part statement or the mass gap, and the wider roadmap block stays open.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "in part",
+    "checked": [
+     "Own series calculation reproduced both cutoff coefficients and gave values inside the claimed enclosures at $R=16,32$.",
+     "Rerun of the author's exact verification script reproduced the recorded rational outputs.",
+     "Reading of the reduction of the limiting constant and of the remainder bounds.",
+     "The Lean modules were built on Lean 4.35.0, not the stated 4.32.0, one with warnings allowed; tampered versions failed."
+    ],
+    "not_checked": [
+     "The written correspondence from the port and rank rules to the actual source, including renormalized-page support and occurrence counting, was only desk checked in part.",
+     "The full upstream Lean evaluator and Comparator were not run."
+    ]
+   },
+   "builds_on": [
+    {
+     "id": "PCR-693",
+     "relation": "compares"
+    },
+    {
+     "id": "PCR-1760",
+     "relation": "compares"
+    },
+    {
+     "id": "PCR-4275",
+     "relation": "improves"
+    },
+    {
+     "id": "PCR-4435",
+     "relation": "improves"
+    }
+   ],
+   "used_by": [
+    "PCR-4998",
+    "PCR-7318"
+   ],
+   "materials": "https://github.com/Greyyy-HJC/PC-141/tree/v1",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/4807",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-4807.json"
+  },
+  {
+   "id": "PCR-4998",
+   "problem": "PC-141",
+   "submitted": "2026-12-22",
+   "grade": "B",
+   "result": "For a non-collinear one-loop ghost box with su(2) colours whose projection removes the ghost-loop pole and the local quartic vertex, the normalized finite coefficient W lies in [-8.12304256663499, -8.12304256663498], with W ≤ -121/20 proved analytically. The infrared difference is W - W_ρ = -12ρ^-4 - (32/3)ρ^-6 + (75/2)ρ^-8 + O(ρ^-10).",
+   "holds_under": "A single gauge-fixed diagram with four distinct transverse polarizations; W is the ghost-loop log-density coefficient times 128π² with g⁴ and the momentum delta removed. The ordered-scale reading rests on a written comparison with the scalar antighost rules.",
+   "open": "The full YM-D8 block stays open, including the full amplitude, gauge-invariant correlation functions and all-order conversion.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "The author's program was rerun and matched the recorded output.",
+     "Kinematics, colour traces and the bound W ≤ -121/20 were checked by own computation.",
+     "The value of W was cross-checked by independent quadrature and Monte Carlo.",
+     "The infrared coefficients were recomputed independently and the error bounds checked analytically."
+    ],
+    "not_checked": [
+     "Agreement with a generalized Lean evaluator was not executed or formalized."
+    ]
+   },
+   "builds_on": [
+    {
+     "id": "PCR-4275",
+     "relation": "improves"
+    },
+    {
+     "id": "PCR-4435",
+     "relation": "improves"
+    },
+    {
+     "id": "PCR-4807",
+     "relation": "improves"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/Greyyy-HJC/PC-141-D8/tree/6b77afec8c36de9be51852a24f0206dc52dde12c",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/4998",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-4998.json"
+  },
+  {
+   "id": "PCR-7318",
+   "problem": "PC-141",
+   "submitted": "2026-12-25",
+   "grade": "B",
+   "result": "For the scalar one-loop projected ghost box with distinct collinear momenta, the finite part is given in closed form for arbitrary momenta and polarization, the first two cutoff coefficients satisfy d₀ > 0 and d₁ < 0, and sup g = 1/16. An all-order cutoff series at knots (0,1,2,3) and tighter rational enclosures at R = 8, 16, 32, 64 largely follow from formulas of #4807.",
+   "holds_under": "One scalar integral in conventional Landau-gauge MS-bar; finite-cutoff statements hold for transverse polarization only, and the all-order series and enclosures only for knots (0,1,2,3).",
+   "open": "Nothing is implied for the mass gap, and no new comparison with the Lean evaluator is made.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "The knot identities, finite-part formulas and polarization law were confirmed symbolically and by own numerical quadrature.",
+     "The all-order coefficients were matched against an own expansion for the first six terms, with the general argument read.",
+     "The signs of d₀ and d₁ and the sharp bound 1/16 were checked by hand and on sample points.",
+     "The enclosures contain the values from an own high-precision integration."
+    ],
+    "not_checked": [
+     "The Catalan history count for general n-leg polygons and its link to the Lean grammar were not proved.",
+     "The refusal of the author's verifier to run with -O was not tested."
+    ]
+   },
+   "builds_on": [
+    {
+     "id": "PCR-4275",
+     "relation": "improves"
+    },
+    {
+     "id": "PCR-4435",
+     "relation": "compares"
+    },
+    {
+     "id": "PCR-4807",
+     "relation": "uses"
+    },
+    {
+     "id": "PCR-4998",
+     "relation": "compares"
+    },
+    {
+     "id": "PCR-7308",
+     "relation": "compares"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/DavetheSlayer/pc-141-yang-mills/tree/cc5af0af8ea481dd4dd5feebcde4332d11b05815/ym-d12",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/7318",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-7318.json"
+  }
+ ]
+}

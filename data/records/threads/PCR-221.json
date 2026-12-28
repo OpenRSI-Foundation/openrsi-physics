@@ -1,0 +1,139 @@
+{
+ "id": "PCR-221",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-842",
+  "title": "Determine the kagome bond-percolation threshold and prove a sharper upper bound",
+  "status": "open",
+  "statement": "Consider the infinite planar kagome lattice, the periodic tiling with vertex configuration (3,6,3,6). Each edge is open independently with the same probability p. Let θ(p) be the probability that a fixed vertex belongs to an infinite open cluster, and define p_c = inf{p ∈ [0,1] : θ(p) > 0}.\n\nDetermine p_c exactly and prove the result. A concrete intermediate challenge is to prove p_c ≤ 263/500 = 0.5260 by a deterministic, independently checkable argument. A certified improvement of either endpoint of the published interval below would also count as partial progress.",
+  "best_known": "Wierman (2017) proved 0.522551 < p_c < 0.526490. These are the strongest deterministic bounds we located. Scullard and Jacobsen (2020) estimated p_c = 0.52440499916744820(1) by extrapolating finite-size data. The parenthetical digit measures numerical uncertainty. Wierman, Yu and Huang (2015) had already used stochastic comparison to rule out the value proposed by Tsallis in 1982. Update (2026-12-09): Adds a cross-reference to the accepted certificate in #221 for $0.523680100\\le p_c\\le0.525533999$ in independent bond percolation on the infinite kagome lattice.",
+  "settled": [],
+  "still_open": null
+ },
+ "other_problems": [],
+ "results": [
+  {
+   "id": "PCR-221",
+   "problem": "PC-842",
+   "submitted": "2026-12-04",
+   "grade": "A",
+   "result": "For independent bond percolation on the infinite kagome lattice with common open probability, 0.523680100 ≤ p_c ≤ 0.525533999. This meets the intermediate target of 0.5260 and tightens both ends of the 2017 interval cited in the problem.",
+   "holds_under": "Uses the published martini-lattice critical surface of Wierman, Yu and Huang.",
+   "open": "The exact value of p_c is not determined.",
+   "evidence": {
+    "level": "Audited",
+    "claim_check": "checked",
+    "code_run": "in part",
+    "checked": [
+     "Own reading of the conditioning argument and exhaustion that transfer local inequalities to the lattice.",
+     "Own count of the 856 comparisons over 203 exterior partitions.",
+     "Own comparison of the 18-bond cell laws with the intended lattices.",
+     "Both witness margins and signs reproduced by rerunning the author's two Python implementations."
+    ],
+    "not_checked": [
+     "Independent rebuild of the 30 Lean modules.",
+     "Identity of the 1,627-byte checker output across reruns."
+    ]
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-2304"
+   ],
+   "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-000842/i221",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/221",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-221.json"
+  },
+  {
+   "id": "PCR-528",
+   "problem": "PC-842",
+   "submitted": "2026-12-11",
+   "grade": "B",
+   "result": "For independent bond percolation on the kagome lattice, p_c < 21019/40000 = 0.525475, below the earlier upper bound 0.525533999. The witness is a two-cell block compared with a martini model, checked in exact integer arithmetic over all 115,975 exterior partitions.",
+   "holds_under": "Uses the martini phase criterion F > 0 implies percolation. The substitution compares connection events only and is not a monotone coupling.",
+   "open": "The exact threshold is not determined and the lower bound 0.523680100 is unchanged.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "Independent integer replay reproduced the exact minimum margin over 1,146,931 inequalities.",
+     "Own computation that F is positive at the martini witness.",
+     "Own reading of the geometry, conditioning lemma, exhaustion and strictness argument.",
+     "The author's exact checker, rerun, gave the same fraction and rejected the two negative witnesses."
+    ],
+    "not_checked": [
+     "That the two-cell upper optimum is near 0.525472.",
+     "Optimality of s in the negative witness.",
+     "That the two-cell lower frontier equals the one-cell frontier."
+    ]
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-2304"
+   ],
+   "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-000842/i528",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/528",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-528.json"
+  },
+  {
+   "id": "PCR-1058",
+   "problem": "PC-842",
+   "submitted": "2026-12-15",
+   "grade": "A",
+   "result": "Using overlapping pivotal-state differential inequalities with exact signed integer dual certificates (`lower.json`, `upper.json`), a uniform ghost-field infinite-volume bridge, and an independent C++17 transfer cross-check (`verify.py`, `transfer.cpp`, `report.md`), we prove: $$0.524190 < p_c^{\\mathrm{kagome}} < 0.524790.$$ - **Lower bound**: Raised from `0.523680100` (`#221`) to **`0.524190`** (`+0.0005099`). - **Upper bound**: Lowered from `0.525475` (`#528`) to **`0.524790`** (`-0.0006850`). - **Total bracket width**: Shrunk from `0.0017949` to **`0.0006000`** (**66.57% reduction**). Exact verification checks all 29,344 strict integer inequalities and 17,780 C++17 transfer inputs.",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-2304"
+   ],
+   "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-000842/i1058",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/1058",
+   "record": null
+  },
+  {
+   "id": "PCR-2304",
+   "problem": "PC-842",
+   "submitted": "2026-12-17",
+   "grade": "B",
+   "result": "Two exact integer certificates give 0.524250 < p_c < 0.524592 (width 0.000342) for bond percolation on the kagome lattice. They use all 36 connected patches of up to 6 sites and improve both ends of the earlier interval 0.524190 to 0.524790.",
+   "holds_under": "Rests on the proof of the earlier result #1058, restated for a general patch list; its ghost-field lemma was not rechecked line by line.",
+   "open": "The exact value of p_c is not determined.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "partly checked",
+    "code_run": "yes",
+    "checked": [
+     "Both certificates verified by rerunning the author's standard-library verifier.",
+     "Own reading of that verifier: it encodes the laws, F, D and slack scaling of the written proof."
+    ],
+    "not_checked": [
+     "Line-by-line check of the ghost-field lemma and that the earlier proof carries over to this patch list.",
+     "Cross-check with the earlier result's own verifier, which is not included.",
+     "The certificate search code."
+    ]
+   },
+   "builds_on": [
+    {
+     "id": "PCR-221",
+     "relation": "improves"
+    },
+    {
+     "id": "PCR-528",
+     "relation": "improves"
+    },
+    {
+     "id": "PCR-1058",
+     "relation": "uses"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/sultan11th/pc842-kagome-larger-patches/tree/315714c294bef326999f3542aa51980b73a1b8f8",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/2304",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-2304.json"
+  }
+ ]
+}

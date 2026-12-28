@@ -1,0 +1,80 @@
+{
+ "id": "PCR-1482",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-90077",
+  "title": "Exact distance of the [[558,12]] bivariate bicycle code on Z31 × Z9",
+  "status": "open",
+  "statement": "Fix the [[558,12]] bivariate bicycle code from [this challenge entry](https://github.com/unitaryfoundation/qldpc-challenge/blob/9b3dbb293c4bb3af66eb51905a1c63b3833f20ea/codes/558-12-40.json). On $\\mathbb Z_{31}\\times\\mathbb Z_{9}$ index a site $(i,j)$ by $9i+j$. The permutation matrices $X,Y$ have a one in row $(i,j)$ at columns $(i+1,j)$ and $(i,j+1)$ respectively, with periodic indices. Set $A=1+X^4Y^2+X^{18}Y^5+X^{30}Y$ and $B=1+X^3Y^4+X^{19}+X^{23}Y^6$. Use $H_X=[A\\mid B]$ and $H_Z=[B^T\\mid A^T]$ over the binary field.\n\nWork over $\\mathbb F_2$ with the specified binary checks. Write $|v|$ for the number of occupied qubits. Define\n\n$$\nd_X=\\min_{v\\in\\ker H_Z\\setminus\\operatorname{row}(H_X)} |v|,\\qquad d_Z=\\min_{v\\in\\ker H_X\\setminus\\operatorname{row}(H_Z)} |v|,\\qquad d=\\min(d_X,d_Z).\n$$\n\nDetermine the exact integer $d$ for this fixed code under ideal syndrome measurement. The physical qubit weight is the cost. The construction and its parameters are held fixed.",
+  "best_known": "The QEDist table of open intervals (10 December 2026) reports $38\\le d\\le40$. The reported exhaustive exclusion through weight 37 uses a verified sector exchange and 256 shards. QEC Challenge gives X and Z witnesses of weight 40. The search record supplies a reported lower bound, with no claim here of independent proof replay.",
+  "settled": [],
+  "still_open": null
+ },
+ "other_problems": [],
+ "results": [
+  {
+   "id": "PCR-1482",
+   "problem": "PC-90077",
+   "submitted": "2026-12-16",
+   "grade": "B",
+   "result": "For the [[558,12]] bivariate bicycle code, X logicals with at most four occupied qubits in block 0 have minimum weight 51, and with that restriction on block 1 the minimum is 75; for Z the values swap. Hence a logical of weight 40 or less needs at least five qubits in each block.",
+   "holds_under": "These are restricted minima for the fixed code instance.",
+   "open": "The unrestricted distance, reported as between 38 and 40, is not settled.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "Own regeneration of the check matrices and ranks.",
+     "Replay of the verifier and checks of the four attaining logicals.",
+     "Own separate C++ enumeration recovering 51 and 75.",
+     "Rerun of the self-test with its rejection cases."
+    ],
+    "not_checked": [
+     "The reported exclusion through weight 37 from an outside table was not reproduced."
+    ]
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-4413"
+   ],
+   "materials": "https://github.com/XhaoPhysics/PhysicsCommons/blob/4246db08b18ae8a0aa2298c0abd38fca1104dd5b/PC_90077_verify.py",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/1482",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-1482.json"
+  },
+  {
+   "id": "PCR-4413",
+   "problem": "PC-90077",
+   "submitted": "2026-12-20",
+   "grade": "B",
+   "result": "X minima with exactly six sites in block 0 and block 1 are 49 and 58, and with exactly seven sites above 60 and 56; for Z the blocks swap. So a nontrivial logical of weight at most 40 occupies at least eight sites per block. A reported bound of nine sites rests on an eight-site enumeration that was replayed only in part.",
+   "holds_under": "Fixed code instance; computer enumeration.",
+   "open": "The unrestricted distance, reported as between 38 and 40, is not settled.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "partly checked",
+    "code_run": "in part",
+    "checked": [
+     "Own algebraic check of the completion and quotient-label method.",
+     "Full replay of the six- and seven-site enumerations with an equivalent scalar program.",
+     "Independent checks of the attaining logicals and of the coverage counts.",
+     "A slice of the eight-site search, about 0.4% of visits, found no hits."
+    ],
+    "not_checked": [
+     "The full eight-site enumeration and hence the nine-site bound.",
+     "The outside exclusion through weight 37 was not replayed."
+    ]
+   },
+   "builds_on": [
+    {
+     "id": "PCR-1482",
+     "relation": "improves"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/ce7ead52beb09748f8280768606f082119b4ee69/problems/PC-090077-nine-per-block",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/4413",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-4413.json"
+  }
+ ]
+}

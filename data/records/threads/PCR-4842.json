@@ -1,0 +1,154 @@
+{
+ "id": "PCR-4842",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-90578",
+  "title": "What is the exact two-way LOCC distillable entanglement of the rank-three antisymmetric two-qutrit state?",
+  "status": "open",
+  "statement": "Let $F|i\\rangle|j\\rangle=|j\\rangle|i\\rangle$ on $\\mathbb C^3\\otimes\\mathbb C^3$ and let $\\alpha=(I-F)/6$. This is the **normalized rank-three** projector state on the full antisymmetric subspace. Determine its two-way LOCC distillable entanglement, in ebits per copy,\n\n$$\nD=\\sup\\left\\{R:\\ \\frac12\\left\\|\\Lambda_n(\\alpha^{\\otimes n})-\n\\Phi_2^{\\otimes\\lfloor nR\\rfloor}\\right\\|_1\\longrightarrow0\\right\\},\n$$\n\nwhere $R\\ge0$, $\\Phi_2$ is a Bell-pair projector, and the supremum ranges over achievable rates using a sequence of trace-preserving local protocols with unlimited two-way classical communication. Allow joint operations on all of a party's local copies. No entanglement is supplied for free, and an abort counts in the total error.\n\nThe local dimension is fixed at three throughout. PC-90045 asks instead for the limit of $dD_d$ as the local dimension grows. Knowing that limit alone would not determine $D_3$.",
+  "best_known": "The bounds I find for this fixed state are\n$$\n\\tfrac12\\ \\le D\\le\\log_2(5/3).\n$$\n\nFor the lower bound use the matched-plane construction [2]. For each of the three coordinate planes $S$, Alice uses Kraus operator $P_S/\\sqrt2$. These operators form a complete instrument because every coordinate lies in two planes. Bob projects onto the announced plane. Each joint success branch has probability $1/6$ and yields the singlet in that plane. Repetition and concentration achieve every rate below $1/2$.\n\nFor the upper bound, $\\alpha^{T_B}=(I-3\\Phi_3)/6$ with $\\Phi_3$ the normalized maximally entangled qutrit projector. Its trace norm is $5/3$. Apply the logarithmic negativity converse [3]. The exact PPT distillation rate at the antisymmetric endpoint discussed in [4] does not establish LOCC achievability. Wang [1] explicitly lists the dimension-three value among the open residuals.",
+  "settled": [],
+  "still_open": null
+ },
+ "other_problems": [
+  "PC-90045"
+ ],
+ "results": [
+  {
+   "id": "PCR-4842",
+   "problem": "PC-90578",
+   "submitted": "2026-12-21",
+   "grade": "B",
+   "result": "If a protocol reaches a stage where one side has factored local filters of rank at most two per input, then any joint filter on the other side and later two-way LOCC yield at most 1/2 ebit per copy, and this is tight. Without the cap, rate 1/2+δ needs weakest-direction weight at least δ²/4 per input.",
+   "holds_under": "Rank-three antisymmetric two-qutrit state, vanishing-error distillation, filters factored across copies on one side; δ ≥ 0.",
+   "open": "Joint filters on both sides and general full-rank protocols are not ruled out.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "Entropy argument checked step by step, with numerical tests on random small protocols.",
+     "Tightness confirmed with an explicit matched-plane protocol.",
+     "Author's short script rerun; it tests only a weaker algebraic inequality."
+    ],
+    "not_checked": []
+   },
+   "builds_on": [
+    {
+     "id": "PCR-1279",
+     "relation": "compares"
+    }
+   ],
+   "used_by": [
+    "PCR-5350"
+   ],
+   "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/843d6e5bff331b3c1cb1a919db848a4c46eea09d/problems/PC-090578-qutrit-filters",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/4842",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-4842.json"
+  },
+  {
+   "id": "PCR-4843",
+   "problem": "PC-90045",
+   "submitted": "2026-12-21",
+   "grade": "B",
+   "result": "For complete filters factoring across copies on both sides with rank$(A_iB_i^*)\\le2$ on each leaf, followed by unrestricted joint LOCC, the rescaled constant is exactly one. For target $m/C\\to R>1$, the optimal squared Bell overlap decays per C with exponent $R\\ln R-R+1$ up to R = 2 and $R\\ln2-1$ beyond.",
+   "holds_under": "Filter class above; $p_i=1/(d_i-1)$, $C=\\sum p_i\\to\\infty$ and $\\sum p_i^2=o(C)$.",
+   "open": "The unrestricted constant L remains open.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "The multiplicative monotone and the per-leaf bound for rank at most two were verified analytically and tested numerically.",
+     "The matched-plane protocol was checked with explicit matrices for d = 2 to 5.",
+     "Both branches of the exponent were verified analytically.",
+     "The author's script was rerun; it checks only the classical bounds on lists of at most five."
+    ],
+    "not_checked": []
+   },
+   "builds_on": [
+    {
+     "id": "PCR-1279",
+     "relation": "compares"
+    }
+   ],
+   "used_by": [
+    "PCR-5414"
+   ],
+   "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/843d6e5bff331b3c1cb1a919db848a4c46eea09d/problems/PC-090045-filter-exponent",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/4843",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-4843.json"
+  },
+  {
+   "id": "PCR-5350",
+   "problem": "PC-90578",
+   "submitted": "2026-12-23",
+   "grade": "B",
+   "result": "In the one-sided rank-two filter class, the Bell overlap for m output pairs from n copies is at most 2^(−sm)((1+2^s)/2)^n for every 0 < s ≤ 1, so it decays exponentially at every rate above 1/2, even with arbitrary joint LOCC after filtering. Allowing o(n) unrestricted single-copy factors per leaf keeps the threshold.",
+   "holds_under": "Antisymmetric two-qutrit state; factored local filters of rank at most two per input on one side.",
+   "open": "Unrestricted distillable entanglement is still not determined.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "Variational bound, scalar inequality and tensorisation over adaptive branches checked line by line.",
+     "Random complex two-copy protocols tested numerically, including party switching and a rank-three factor.",
+     "Author's scalar checks rerun."
+    ],
+    "not_checked": []
+   },
+   "builds_on": [
+    {
+     "id": "PCR-4842",
+     "relation": "improves"
+    }
+   ],
+   "used_by": [
+    "PCR-5414"
+   ],
+   "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/f79c4d58cbc603604f9ea0d8bc7d77bfcd328a3f/problems/PC-090578-advance",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/5350",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-5350.json"
+  },
+  {
+   "id": "PCR-5414",
+   "problem": "PC-90045",
+   "submitted": "2026-12-23",
+   "grade": "B",
+   "result": "For heterogeneous antisymmetric inputs, one joint local filter opposite product filters of rank at most two has the same dilute-limit squared Bell overlap exponent as the two-product case of #4843. A finite-size two-sided bound in the tilted variance holds, and b = o(C) exceptional sites per leaf keep the exponent.",
+   "holds_under": "The other side uses rank-two product filters except at b exceptional sites; the dilute limit needs C → ∞, $\\sum p_i^2=o(C)$ and m/C → R > 1.",
+   "open": "Unrestricted LOCC remains open.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "The monotone, the scalar inequality and the leaf bound were verified analytically and tested numerically.",
+     "The matched-plane protocol and the finite-size two-sided bound were verified.",
+     "The asymptotic exponent and fixed-d rate were verified analytically.",
+     "The author's script was rerun; it tests only the classical bound on three small lists."
+    ],
+    "not_checked": []
+   },
+   "builds_on": [
+    {
+     "id": "PCR-1279",
+     "relation": "compares"
+    },
+    {
+     "id": "PCR-4843",
+     "relation": "improves"
+    },
+    {
+     "id": "PCR-5350",
+     "relation": "uses"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/4f706935d4d16b7b6d081d62b1ac472f013bbe84/problems/PC-090045-advance",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/5414",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-5414.json"
+  }
+ ]
+}

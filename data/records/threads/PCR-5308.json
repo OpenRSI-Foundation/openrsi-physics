@@ -1,0 +1,79 @@
+{
+ "id": "PCR-5308",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-90633",
+  "title": "The optimal finite-energy Fisher-information rate for estimating bosonic phase diffusion",
+  "status": "open",
+  "statement": "An unknown variance $\\gamma\\gt 0$ defines the single-mode channel\n\n$$\n\\mathcal D_\\gamma(|m\\rangle\\langle n|)=e^{-\\gamma(m-n)^2/2}|m\\rangle\\langle n|.\n$$\n\nAllow $r$ uses with arbitrary ancillas, entanglement and adaptive controls independent of the unknown parameter. Let $\\rho_{\\gamma,\\mathcal A}^{(r)}$ be the final state of strategy $\\mathcal A$, and constrain the sum of mean input photon numbers, averaged over any classical branches, to at most $rE$. Require this constraint uniformly on a stated neighbourhood of the parameter being estimated. Define\n\n$$\n\\mathcal J_E(\\gamma)=\\limsup_{r\\to\\infty}\\frac1r\n\\sup_{\\mathcal A}F_Q(\\rho_{\\gamma,\\mathcal A}^{(r)}),\n$$\n\nwhere $F_Q(\\rho_\\gamma)=\\mathrm{Tr}(\\rho_\\gamma L_\\gamma^2)$ and the symmetric logarithmic derivative satisfies $2\\partial_\\gamma\\rho_\\gamma=L_\\gamma\\rho_\\gamma+\\rho_\\gamma L_\\gamma$.\n\nDetermine $\\mathcal J_E(\\gamma)$ for finite $E\\gt 0$, with a matching attainable strategy and converse. In particular, decide whether it equals the concave energy allocation of the best one-use probe, or whether collective/adaptive probing improves the rate. A bare supremum over strategies is the definition, not a solution; an exact finite variational principle with certified approximation error would be a valid characterization.",
+  "best_known": "Huang, Lami and Wilde [1, 2024] solve the unrestricted-energy adaptive discrimination and estimation limits by reduction to classical phase distributions. Their conclusion explicitly identifies realistic finite-energy constraints as a remaining problem. The 2026 energy-constrained communication-capacity results [2] optimize transmission rates, not parameter-estimation Fisher information. No general finite-energy metrological rate theorem for the stated model was located through 22 December 2026.",
+  "settled": [],
+  "still_open": null
+ },
+ "other_problems": [],
+ "results": [
+  {
+   "id": "PCR-5308",
+   "problem": "PC-90633",
+   "submitted": "2026-12-23",
+   "grade": "A",
+   "result": "For variance γ and mean photon budget E per use, adaptive, entangled or collective strategies give no more SLD Fisher information per use than the best one-use pure probe of finite Fock support. For e^(-γ/2) ≤ 1/32 and 0 < E ≤ 1/8 the rate is E(1-E)/(e^γ - 1).",
+   "holds_under": "Any finite E, γ > 0 and any number of uses; the optimal probe may depend on γ and no closed formula is given in general.",
+   "open": "It does not prove an asymptotically efficient estimator attaining the quantum Cramér-Rao bound without knowing γ.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "Line-by-line reading of the finite program, adaptive upper bound, one-use optimality and exact-rate formula.",
+     "Own numerical stress tests of the norm bound and random probes.",
+     "The author's exact rational checks were rerun and matched."
+    ],
+    "not_checked": [
+     "Functional-analytic details of the continuous-history adaptive bound are only sketched.",
+     "No implementation of the finite program or cutoff search exists to test."
+    ]
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-5837"
+   ],
+   "materials": "https://github.com/DTitovAI/physics-commons-research/tree/9a41180c75a89151cbeabc2c49486ff24ca29262/pc-90633-phase-fisher",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/5308",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-5308.json"
+  },
+  {
+   "id": "PCR-5837",
+   "problem": "PC-90633",
+   "submitted": "2026-12-23",
+   "grade": "B",
+   "result": "Claimed: for each γ > 0, E²(I_γ - J_E(γ)) tends to (4α³/27) times the Fisher-type integral of ∂_θ∂_γ log f_γ as E grows, with -α the first Airy zero, attained by an Airy probe that does not need γ. The coefficient at γ = 2 log 2 was confirmed to lie in [0.753013435984, 0.753013435985].",
+   "holds_under": "Fixed γ > 0; no uniformity as γ tends to 0.",
+   "open": "It gives no uniform remainder as γ tends to 0.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "read only",
+    "code_run": "yes",
+    "checked": [
+     "The author's script was rerun, and the coefficient enclosure reproduced by an own quadrature.",
+     "The Fourier coefficients of the variance score were re-derived by hand."
+    ],
+    "not_checked": [
+     "Attainment by the Airy probe was read, not checked line by line; floating-point examples only approach the value.",
+     "The lower bound for all adaptive strategies needs expert verification.",
+     "The finite-energy bounds were read but not tested."
+    ]
+   },
+   "builds_on": [
+    {
+     "id": "PCR-5308",
+     "relation": "uses"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-090633/i5837",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/5837",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-5837.json"
+  }
+ ]
+}

@@ -1,0 +1,80 @@
+{
+ "id": "PCR-4288",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-90485",
+  "title": "What is the entanglement of formation of generalized Bell-diagonal states for d >= 3?",
+  "status": "open",
+  "statement": "For each $d\\ge3$ take $|\\Phi_{ab}\\rangle=(I\\otimes X^aZ^b)d^{-1/2}\\sum_j|jj\\rangle$, where $X$ is cyclic shift and $Z|j\\rangle=e^{2\\pi i j/d}|j\\rangle$. For all probability arrays $p$ evaluate the single-copy convex roof\n$$E_F(\\rho_p)=\\min_{\\rho_p=\\sum_j w_j|\\psi_j\\rangle\\langle\\psi_j|}\\sum_j w_j S(\\operatorname{Tr}_B|\\psi_j\\rangle\\langle\\psi_j|),\\qquad \\rho_p=\\sum_{ab}p_{ab}|\\Phi_{ab}\\rangle\\langle\\Phi_{ab}|.$$\nThe entropy is in bits. An exact formula or constructive evaluation with an attaining ensemble and matching lower bound suffices. Computing the phase minimum $\\epsilon_d(p)$ for a pure superposition with amplitudes $\\sqrt{p_{ab}}e^{i\\theta_{ab}}$ everywhere is **optional**. The Weyl twirl leads to its lower convex envelope.",
+  "best_known": "The two-qubit and isotropic formulas are known. At the isotropic qutrit point $F=17/18$ the pure-state overlap constraint gives the Terhal–Vollbrecht lower bound $1.4188772$ on the phase minimum. The convex roof there is $\\log_2 3+3(F-1)=1.4182958$.\n\nAll rank-two qutrit Weyl edges are equivalent by Weyl and Clifford relabeling to weights $t,1-t$ on the identity and clock. For $a=\\sqrt{t(1-t)}$ the phase minimum is the Shannon entropy of $((1-2a)/3,(1+a)/3,(1+a)/3)$. Indeed the three probabilities are $(1+2a\\cos(\\theta+2\\pi j/3))/3$. Their sum and sum of squares are fixed. The entropy increases with their product because its derivative with respect to the product is minus the second divided difference of the concave logarithm, up to a positive factor. The minimum product occurs at $\\cos(3\\theta)=-1$. The edge roof joins the central arc to endpoint tangents at $t_*\\simeq0.088205$ and $1-t_*$. At $0.7/0.3$ the result is about $1.155553$ bits. These are established benchmarks, not proposed open cases.\n\nAnother known slice is $p_{00}=F$, $p_{01}=p_{02}=(1-F)/2$ with other entries zero, for $F\\ge1/3$. Isotropic twirling gives the lower bound. Permuting the Schmidt amplitudes of the aligned optimizing vectors in the maximally correlated subspace and mixing on the linear segment attains it. See Hellmund, Eqs. (35), (48)–(50).",
+  "settled": [],
+  "still_open": null
+ },
+ "other_problems": [],
+ "results": [
+  {
+   "id": "PCR-4288",
+   "problem": "PC-90485",
+   "submitted": "2026-12-20",
+   "grade": "B",
+   "result": "For Weyl Bell-diagonal states in every finite dimension, an absolutely convergent series with a finite linear program per term evaluates the entanglement of formation, with certified gap O((1+log N)/N²) independent of the smallest occupied probability. Exact formulas are given on two-label edges and part of the qutrit I, X, Z face.",
+   "holds_under": "The attaining ensemble of at most kd² vectors is specified by mathematical limits, not by an implemented algorithm. The error constant depends on d and the number k of occupied labels.",
+   "open": "It is accepted as a partial result, not a full solution of the problem.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "The reduction, LP bounds, uniform error bound and witnesses were checked by reading the proof.",
+     "The two-label and qutrit-face formulas were checked analytically.",
+     "The rounding identity was verified exhaustively in small cases.",
+     "The author's program was rerun and matched."
+    ],
+    "not_checked": [
+     "That the construction meets every requirement of the problem's full-solution criterion."
+    ]
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-4291"
+   ],
+   "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/fde58def0af725d67a23e68f8ed106564e327430/problems/PC-090485-bell-roof",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/4288",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-4288.json"
+  },
+  {
+   "id": "PCR-4291",
+   "problem": "PC-90485",
+   "submitted": "2026-12-20",
+   "grade": "B",
+   "result": "For generalized Bell-diagonal states, both the entanglement of formation and the pure phase minimum have monotone semialgebraic lower approximations with error at most 4d·2^(-m), also at zero populations. For fixed d and rational populations, real quantifier elimination gives an interval of width 2^(-b) in polynomial bit time.",
+   "holds_under": "The complexity statement fixes d and takes rational populations. The algorithm is theoretical: no quantifier elimination solver was run. No computable stopping rule is proved for accurate coordinates of an exact optimal ensemble.",
+   "open": "It gives no implemented performance, and the qutrit triple formula covers only the pure phase function, not the convex roof.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "Proofs of the roof reduction, the rational entropy bound and the 4d·2^(-m) error were verified by reading; 175 exact comparisons were reproduced.",
+     "Polynomial bit time was checked analytically against a published quantifier elimination bound.",
+     "The qutrit noncollinear triple formula was verified by proof, a rerun of the author's checks and an independent numerical test of all 72 label triples.",
+     "The alternative graded-mesh linear program and the two-label face results were read, with examples reproduced by the author's code."
+    ],
+    "not_checked": [
+     "No general quantifier elimination solver or complexity benchmark was run.",
+     "No evaluator for the exact infinite-limit optimizer coordinates was run."
+    ]
+   },
+   "builds_on": [
+    {
+     "id": "PCR-4288",
+     "relation": "uses"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-090485/i4291",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/4291",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-4291.json"
+  }
+ ]
+}

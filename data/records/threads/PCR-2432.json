@@ -1,0 +1,78 @@
+{
+ "id": "PCR-2432",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-90224",
+  "title": "Does the entropy growth rate at a pure–thermal XXZ junction exceed 3/8 in the long-time liminf?",
+  "status": "open",
+  "statement": "Join a product of two-site triplets to an infinite-temperature chain. Does the originally pure half gain entropy at a long-time lower rate strictly above $3/8$ nats per unit time?\n\nFor each positive even $L$ take an **open** chain of $2L$ spin-$1/2$ sites numbered $1,\\ldots,2L$. Set $\\hbar=1$, exchange coupling one and anisotropy $\\Delta=3$:\n$$\nH_L=\\frac14\\sum_{j=1}^{2L-1}(X_jX_{j+1}+Y_jY_{j+1}+3Z_jZ_{j+1}).\n$$\nHere $X,Y,Z$ are Pauli matrices, $|0\\rangle,|1\\rangle$ the $+1,-1$ eigenstates of $Z$, respectively. The initial state is\n$$\n\\rho_L(0)=(|b\\rangle\\langle b|)^{\\otimes L/2}\\otimes I_{2^L}/2^L,\\qquad\n|b\\rangle=(|01\\rangle+|10\\rangle)/\\sqrt2 .\n$$\nThe pairs are $(1,2),(3,4),\\ldots,(L-1,L)$. There is one interface, between $L$ and $L+1$. Define\n$$\n A_L(t)=\\operatorname{tr}_{L+1,\\ldots,2L}\n \\left(e^{-itH_L}\\rho_L(0)e^{itH_L}\\right),\\qquad\n S(t)=\\lim_{\\substack{L\\to\\infty\\\\L\\ {\\rm even}}}\n -\\operatorname{tr}[A_L(t)\\log A_L(t)] ,\n$$\nwith natural logarithms and $0\\log0=0$. Take this limit at each fixed time first; a proof of its existence is supplied for review.\n\n**Prove or disprove**\n$$\n\\liminf_{t\\to+\\infty}\\frac{S(t)}{t}>\\frac38 .\n$$\nNo ordinary slope limit is assumed. This is a subsystem entropy of a mixed state. In a purification it is the entanglement entropy of the left versus the right **including all inert ancillas**, not just the physical right spins.",
+  "best_known": "Sabadini and Alba [1, §X, Eqs. (79)–(81), Table II and Fig. 11] study precisely this preparation as the 1-rainbow case. Their conjecture counts shared quasiparticle pairs from the pure side and the thermodynamic entropy transported from the thermal side. At $\\Delta=3$ their predicted rate is about $0.15865+0.23336=0.39201$; applying a shared-pair prescription to both sides would give about $0.36366$ (reported total). The threshold $0.375$ is chosen here to distinguish these predictions. The derivation in [2, §5] assumes two pure reservoirs.\n\nThe finite-time simulations in [1] favor the former rule. The rates in Table II are numerical predictions, not certified bounds; see Appendix E for the cutoffs. We found no proof of either side of this threshold test as of 17 December 2026 UTC. The test is weaker than determining a rate or deriving Eq. (81).",
+  "settled": [],
+  "still_open": null
+ },
+ "other_problems": [],
+ "results": [
+  {
+   "id": "PCR-2432",
+   "problem": "PC-90224",
+   "submitted": "2026-12-17",
+   "grade": "B",
+   "result": "For all s, t, |S(t) − S(s)| ≤ K|t−s| + ln 2 with K < 1.273115374336685, for arbitrary initial states and any longitudinal coupling. For the stated quench, along times with thermal-half energy gain per time tending to j, the liminf of the entropy rate is at least j²/(4e).",
+   "holds_under": "Natural logarithms, transverse interaction fixed. The lower bound needs a nonzero asymptotic energy current, which is not established, so no unconditional positive rate follows.",
+   "open": "Whether the long-time liminf of the entropy rate exceeds 3/8 is not decided.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "read only",
+    "code_run": "yes",
+    "checked": [
+     "The value of K was confirmed by independent root finding and interval output.",
+     "The bound on the optimized function was certified by rerunning the author's exact rational program.",
+     "The bare-bond instantaneous speed above K was checked by hand."
+    ],
+    "not_checked": [
+     "The inequality bounding the entropy derivative by that function: plausible and matched numerically, not verified in full.",
+     "The relative-entropy lower bound on S(t): standard chain, read only.",
+     "The transport lower bound j²/(4e): read, not checked in detail.",
+     "Optimality of K within the estimate was only spot-checked."
+    ]
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-5461"
+   ],
+   "materials": "https://github.com/DelicateNorman/pc-90224/tree/96ee8d2e7a924d714f5c2295690f0a5fb8869eb6",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/2432",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-2432.json"
+  },
+  {
+   "id": "PCR-5461",
+   "problem": "PC-90224",
+   "submitted": "2026-12-23",
+   "grade": "B",
+   "result": "On time subsequences with mean energy transfer rate j into the right half, the entropy slope is at least v I(j/v) ≥ j²/(2v), with certified speed v < 2.455 and I the bulk pressure transform.",
+   "holds_under": "Bound conditional on the value of j, which is not established to be nonzero; the statement concerns subsequences with that rate.",
+   "open": "The 3/8 question is not decided; the quadratic bound reaches at most about 0.2419.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "The operator-norm and weighted-forest estimates were re-derived and tested numerically.",
+     "The speed v < 2.455 was checked with the author's rational program and evaluated independently.",
+     "The pressure existence and entropy bound were verified by reading and small-size numerics."
+    ],
+    "not_checked": []
+   },
+   "builds_on": [
+    {
+     "id": "PCR-2432",
+     "relation": "improves"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/fykuang02/PC-90224/tree/v1",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/5461",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-5461.json"
+  }
+ ]
+}

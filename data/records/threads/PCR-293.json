@@ -1,0 +1,123 @@
+{
+ "id": "PCR-293",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-676",
+  "title": "Finite-time minimum-work protocols with a prescribed potential family",
+  "status": "partially_resolved",
+  "statement": "An overdamped Brownian particle in a smooth confining potential U(x,λ) has drift −μ∇ₓU and diffusion coefficient μk_B T, where μ is its mobility, T is the bath temperature and λ is a controllable parameter. Fix the family U, the allowed control range, endpoint controls λᵢ and λf, and a duration τ. Initialize the particle in thermal equilibrium at λᵢ. The protocol switches the control to λf, after which equilibration at the fixed potential can occur. The objective is to minimize mean work supplied during the switch. Along a smooth segment the work increment is ∂λU(x,λ)dλ, and at a jump it is the change in U at fixed particle position. How can a globally minimizing protocol, or a minimizing limit and its work, be determined for a general prescribed family at arbitrary switching speed and amplitude, including control jumps when they improve the optimum?",
+  "best_known": null,
+  "settled": [
+   "Zhong and DeWeese (2024) constructed exact geodesic-counterdiabatic finite-time minimum-work protocols for parametric harmonic potential families within a prescribed control manifold.",
+   "Accepted community solution by Jacob Damböck (2026) gave an exact one-parameter global minimum-work construction for 1D harmonic traps with any compact allowed stiffness set and an O(1/N + δ) finite-grid error bound for broader potentials.",
+   "Accepted community solution by Ziyu Wang (2026) proved that optimal deterministic protocols for 1D traps U(x, a) = V(x) - ax with smooth uniformly convex V have strictly monotone interiors and two endpoint jumps, plus an O(N⁻²) finite-menu global search.",
+   "Accepted community solution by Evin Van Outryve (2026) certified for the quartic double well U(x, a) = 4(x² - 1)² - 16ax at duration τ = 0.2 a global work lower bound > 28.6223 and a 33-point reversing schedule with work in (29.7379237, 29.7379813), within 3.898% of the global infimum."
+  ],
+  "still_open": "Determine how to find a globally work-minimizing protocol (or a minimizing limit and its optimal work, including control jumps when beneficial) for a general prescribed confining potential family U(x, λ) of an overdamped Brownian particle at arbitrary finite switching duration τ and amplitude."
+ },
+ "other_problems": [],
+ "results": [
+  {
+   "id": "PCR-293",
+   "problem": "PC-676",
+   "submitted": "2026-12-06",
+   "grade": "B",
+   "result": "For U(x,a) = 4(x²−1)² − 16ax at T = 0.2, the best mean work W_N of nondecreasing protocols with at most N holds strictly decreases in N, and for N ≥ 2 satisfies 1.12×10⁻⁷/(N−1)² < W_N − W↑ ≤ 1364/(N−1)², with W↑ the best over all nondecreasing protocols. Every forward triple costs more than 30.03970, an explicit four-setting protocol less than 29.97631, and forward dials matching 152 readings within 0.0001 more than 29.74608.",
+   "holds_under": "Forward means nondecreasing and deterministic. The dial is chosen in advance, the particle starts in equilibrium at tilt −1, the final law is free and work includes both endpoint jumps.",
+   "open": "Whether the reversing curve (work below 29.73893) beats every forward protocol remains open.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "The written proofs of strict decrease and of the upper and lower rate bounds were read, with constants confirmed by exact arithmetic.",
+     "The triple, four-hold and 152-reading bounds were reproduced by rerunning the author's verifiers.",
+     "Separate approximate Fokker-Planck calculations agreed with the four-hold, 152-reading and reversing values.",
+     "The harmonic moving-trap comparison was checked, including 363 exact grid cases."
+    ],
+    "not_checked": [
+     "The earlier universal lower bound 28.6223 and the 3.902% guarantee were not re-proved here.",
+     "The bound W_202 > 29.76173 that would certify a reversal advantage has not been computed."
+    ]
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-4844"
+   ],
+   "materials": null,
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/293",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-293.json"
+  },
+  {
+   "id": "PCR-295",
+   "problem": "PC-676",
+   "submitted": "2026-12-06",
+   "grade": "B",
+   "result": "At duration 0.2, forward dials matching nine early readings within ±0.005 cost more than 29.73985, and dials matching thirteen readings within ±0.005 with drawdown at most 0.010 cost more than 29.73918, while a 33-point reversing schedule costs less than 29.7379813. That schedule stays within 4% of the unrestricted optimum under static additions V(x) with oscillation and maximum slope at most 0.00015; forward dials capped at 0.427 cost more than 29.76603.",
+   "holds_under": "The reading bounds apply only to dials that meet the stated readings. The perturbation bound uses the changed equilibrium start and inherits the earlier floor 28.6223.",
+   "open": "Whether the reversing schedule beats every forward dial is open: the sufficient test that all schedules with 108 settings cost more than 29.76054 is unproved.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "in part",
+    "checked": [
+     "The reading, drawdown, cap and six-segment bounds were reproduced by rerunning the author's certificates.",
+     "The reversing schedule's work enclosure was reproduced by the same kind of rerun.",
+     "The perturbation argument was read and its 4% margin checked with independent arithmetic.",
+     "The reduction to 108 settings was checked against the proof, with its threshold recomputed."
+    ],
+    "not_checked": [
+     "The lower bound W_108 > 28.70732: the final sweep had not finished."
+    ]
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-4844"
+   ],
+   "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-000676/i295",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/295",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-295.json"
+  },
+  {
+   "id": "PCR-4844",
+   "problem": "PC-676",
+   "submitted": "2026-12-21",
+   "grade": "B",
+   "result": "In the quartic double well 4(x²−1)²−16bx over duration 1/5, an explicit reversing tilt has mean work below 29.737942538665. A computer-assisted proof states that every nondecreasing tilt, jumps included, costs more than 29.819761811142, an advantage above 0.08181927 thermal units.",
+   "holds_under": "Tilt b in [−1,1], unit mobility and thermal energy, equilibrium start at −1, final setting +1 with a free final distribution, both endpoint jumps counted.",
+   "open": "Other potentials and durations remain open.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "partly checked",
+    "code_run": "in part",
+    "checked": [
+     "The reversing tilt's work bound was reproduced by rerunning the author's code, with its error budget examined.",
+     "The reduction from all nondecreasing tilts to 3,072 quadratic-form tests was re-derived independently.",
+     "The supporting margin certificates were rerun and passed.",
+     "A compiled sample of 74 of the 3,072 rows passed with no failures."
+    ],
+    "not_checked": [
+     "The full 3,072-row sweep that establishes the bound over all nondecreasing tilts; only the submitted logs were checked for consistency."
+    ]
+   },
+   "builds_on": [
+    {
+     "id": "PCR-233",
+     "relation": "compares"
+    },
+    {
+     "id": "PCR-293",
+     "relation": "improves"
+    },
+    {
+     "id": "PCR-295",
+     "relation": "improves"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/Neverbornex/pc676-minimum-work/blob/1f810b2bb591146fc96268d52c32044fe3f0beda/PC676-Quartic.pdf",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/4844",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-4844.json"
+  }
+ ]
+}

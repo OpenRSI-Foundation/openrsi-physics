@@ -1,0 +1,80 @@
+{
+ "id": "PCR-2243",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-90183",
+  "title": "What is the sharp escape-rate spectral disk for purely dissipative quantum Markov generators in dimensions 3 to 8?",
+  "status": "open",
+  "statement": "Determine the optimal dimension-dependent coefficient asked for in [1, §6], for each $n\\in\\{3,4,5,6,7,8\\}$.\n\nOn complex $n\\times n$ matrices take any finite list of traceless jumps $V_j$ with rates absorbed into them and **no Hamiltonian term**:\n$$\n G=\\sum_j V_j^\\dagger V_j,\\qquad\n \\mathcal L(X)=\\sum_j V_j X V_j^\\dagger-\\tfrac12(GX+XG).\n$$\nThere is no normality, commutation or unitality assumption. Write\n$$\n \\nu=\\max_{\\|\\psi\\|=1}\\left(\\psi^\\dagger G\\psi-\\sum_j|\\psi^\\dagger V_j\\psi|^2\\right)\n$$\nfor the fastest initial loss of pure-state survival probability. For $\\nu>0$, how small can the universal constant $c_n$ be such that\n$$\n |\\lambda+c_n\\nu|\\le c_n\\nu\n \\quad\\text{for every eigenvalue of every such }\\mathcal L?\n$$\nEquivalently, find the supremum of $R/\\nu$, where $R$ is the smallest radius of a disk centered at minus its radius enclosing the spectrum. By [1, §2], $R=\\max_{\\lambda\\ne0}|\\lambda|^2/(-2\\Re\\lambda)$, with empty maximum zero. A supremum need not be attained.",
+  "best_known": "Chruściński et al. [1, November 2026 preprint, Theorems 3.3–3.4 and Appendix B] establish $c_2=1$, a sharp **dimension-independent** bound of 4, and a qutrit example with ratio $9/8$. Section 6 explicitly asks for the fixed-dimension optimum. He [2, December 2026] studies equality for maximal real decay and for a disk optimized over jump representations, different questions from optimizing $R/\\nu$.\n\nIn the attached partial results for review, put $H=(n/(n-2))^2$. We obtain the sharp ratio for simultaneously unitarily diagonalizable jumps, using the family in [1, Eq. (29)] for the lower bound:\n$$\n L_n=\\begin{cases}\n H/(H-1),&3\\le n\\le6,\\\\\n 4/H,& n\\ge7 .\n \\end{cases}\n$$\nWe also derive $c_n=4/H$ for all $n\\ge9$ by centering an adjoint eigenmatrix and averaging escape over a two-dimensional subspace and its complement. In the six dimensions asked about here our bounds are\n$$\n L_n\\le c_n\\le\\frac{1}{Ht(1-t)},\\qquad t=\\frac{H-1}{H-19/60}.\n$$\nFor example $9/4\\le c_8\\le207507/91840$. We found no resolution of the remaining gap as of 17 December 2026 UTC.",
+  "settled": [],
+  "still_open": null
+ },
+ "other_problems": [],
+ "results": [
+  {
+   "id": "PCR-2243",
+   "problem": "PC-90183",
+   "submitted": "2026-12-17",
+   "grade": "B",
+   "result": "For purely dissipative quantum Markov generators in dimensions 3 to 8 the spectral-disk constants are claimed to be below 1.426292, 1.576942, 1.738900, 1.906777, 2.078241 and 2.252068, using the jump-space inequality √δ ≤ √C + √(2ℓ).",
+   "holds_under": "Relies on the pair construction and escape-average framework of an earlier proposal, which were not checked.",
+   "open": "The exact suprema remain open.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "partly checked",
+    "code_run": "yes",
+    "checked": [
+     "The jump-space inequality was checked by reading the proof and by large random tests.",
+     "The six exact rational bounds follow from the chosen parameters on rerunning the author's exact check.",
+     "The margin over 78% of the dimension-8 gap was confirmed."
+    ],
+    "not_checked": [
+     "The averaged escape lower bound and the reduction to a disk radius were not verified, apart from the new equator-state term.",
+     "The comparison with the official problem entry was not possible."
+    ]
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-2289"
+   ],
+   "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/f8d016d10157f24bafa1a3f6f1878d7d121721a5/problems/PC-090183-spectral-disks",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/2243",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-2243.json"
+  },
+  {
+   "id": "PCR-2289",
+   "problem": "PC-90183",
+   "submitted": "2026-12-17",
+   "grade": "B",
+   "result": "The spectral-disk constant is claimed to be c8 = 9/4, with rational upper bounds c3 to c7 ≤ 62500/43281, 62500/39699, 40000/23199, 1000000/529011 and 405/196. A single-entry contraction relaxation is shown to stay strictly above the diagonal bound L_n for n = 3 to 7.",
+   "holds_under": "Traceless jump operators; the extension to all n ≥ 8 depends on an earlier proof for n ≥ 9 that is not re-proved. The barrier concerns a relaxation, not c_n itself.",
+   "open": "Whether c_n equals L_n for n = 3 to 7 remains open.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "partly checked",
+    "code_run": "yes",
+    "checked": [
+     "The lower bound c8 ≥ 9/4 was checked by hand on the diagonal family.",
+     "The four supporting identities and inequalities were read line by line.",
+     "The explicit witnesses of the barrier theorem were read and pass the author's exact checks."
+    ],
+    "not_checked": [
+     "The interval branch-and-bound proving c8 ≤ 9/4 was rerun, but whether the code encodes the stated inequalities was not audited.",
+     "The upper bounds for n = 3 to 7 come from the same unaudited pipeline.",
+     "The n ≥ 9 result it relies on was not rechecked."
+    ]
+   },
+   "builds_on": [
+    {
+     "id": "PCR-2243",
+     "relation": "improves"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/3d23b6818443c81463b7ccd7a202460ffec99068/problems/PC-090183-spectral-disk-exact-c8",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/2289",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-2289.json"
+  }
+ ]
+}

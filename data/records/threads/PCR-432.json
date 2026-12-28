@@ -1,0 +1,83 @@
+{
+ "id": "PCR-432",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-1557",
+  "title": "Scalable Wigner-function shaping of non-Gaussian many-photon optical states",
+  "status": "partially_resolved",
+  "statement": "Can a reprogrammable optical source prepare a specified family of non-Gaussian states with growing intrinsic quantum structure? As a single-mode benchmark use |C(A,θ)⟩ = (|A⟩ + exp(iθ)|−A⟩)/√(2 + 2 exp(−2A²) cos θ), with real A ≥ 2 tending to infinity and programmable θ. Both coherent components have fixed vacuum widths and equal weights, and their separation 2A grows. Use the centered mean photon number N_c = ⟨a†a⟩ − |⟨a⟩|² (asymptotic to A² for these cats) or the component separation as the size parameter. Fix a tolerance that resolves the non-Gaussian features, for example trace distance at most 1/4 (or squared fidelity at least 15/16) for this benchmark. Measure or model the state error, losses, and useful preparation rate or heralding probability as functions of size under declared device and resource assumptions. For other families, specify the target density operators or equivalently their Wigner functions, state how the intrinsic quantum structure grows (such as the separation of coherent components relative to their widths), and require a uniform distance from Gaussian outputs larger than the allowed trace-distance error, or a corresponding fidelity bound. Existing approximate cat and grid state preparations give benchmarks at finite resources.",
+  "best_known": null,
+  "settled": [
+   "Denis Titov (2026) proved that for Σ_j c_j |a x_j⟩ under pure loss η as a → ∞ with (1 - η)a^2 → ℓ, maximum output fidelity tends to the top eigenvalue of [c_i c̄_j ⟨√ℓ x_i|√ℓ x_j⟩] (with ideal herald rate → 1/m), bracketing η in [99.8883%, 99.8886%] for a 100-photon even cat at F = 0.9.",
+   "A 2026 Nature Photonics study demonstrated quasi-deterministic generation of optical Gottesman-Kitaev-Preskill (GKP) grid states using optical nonlinearity, providing a finite-resource non-Gaussian benchmark."
+  ],
+  "still_open": "Determine whether a reprogrammable optical source can prepare a specified family of non-Gaussian states with growing intrinsic quantum structure (e.g., balanced cat states of increasing component separation and programmable phase) within a fixed tolerance that resolves the non-Gaussian features, and quantify how state error, loss, and heralding or preparation rate scale with the centered mean photon number or component separation."
+ },
+ "other_problems": [],
+ "results": [
+  {
+   "id": "PCR-432",
+   "problem": "PC-1557",
+   "submitted": "2026-12-10",
+   "grade": "B",
+   "result": "For a normalized superposition of finitely many coherent states a·x_j with transmission η, a → ∞ and (1−η)a² → ℓ, the best output fidelity over all incident states tends to the top eigenvalue of an explicit weighted Gram matrix, attained with herald probability tending to 1/m. For the even cat at intensity 100 the fidelity 0.9 threshold lies between 99.8883% and 99.8886% transmission.",
+   "holds_under": "Fixed distinct branches and coefficients, finitely many modes, a single final unobserved pure-loss channel; attainment assumes ideal controlled displacements and one selected label outcome.",
+   "open": "Loss elsewhere than the final channel is not treated.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "The unrestricted optimum at finite ℓ and in the limit of large ℓ, by reading the operator proof with an independent duality check.",
+     "The attaining program and the two-branch and four-branch values, by own recomputation.",
+     "The cat threshold bracket, by rerunning an exact certificate and an independent series bound.",
+     "Complex four-branch and two-mode checks, by rerun at a finite input cutoff."
+    ],
+    "not_checked": [
+     "The numerical eigenvalues optimize only over a finite input cutoff.",
+     "The two-branch asymptotic was already achievable in prior work (arXiv:2603.22068)."
+    ]
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-4813"
+   ],
+   "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-001557/i432",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/432",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-432.json"
+  },
+  {
+   "id": "PCR-4813",
+   "problem": "PC-1557",
+   "submitted": "2026-12-21",
+   "grade": "B",
+   "result": "Using every label outcome, the output has squared fidelity F ≥ z e^(−2d(d+2)/Δ²) [e^(−KR²/2)−δ]₊²/(1+δ), K = κ(T/3+τ)+1−η, with a sharper matrix bound matching the final-loss optimum of #432. Conditional forces on opposite endpoints need bounded κR³/G and (1−η)R² for an advantage over fidelity 1/2. A four-branch model example at mean 499.995 gives 0.985996.",
+   "holds_under": "Declared ideal model: calibrated label-controlled forces bounded by G, label measurement and feedback, vacuum Markov leakage; scaling at rate of order G/√n̄ needs fixed branch count, separated rays and improving loss and coherence.",
+   "open": "No optical platform, calibration, measured rate or compilation cost for the general measurement is given.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "The completeness of the all-outcome measurement and the fidelity lower bounds, by reading the proof, with an independent one-mode quadrature.",
+     "The 500-photon example value, by rerun and an independent Fock-space reconstruction.",
+     "The throughput scaling, the link to the final-loss limit of #432 and the drive-leakage converse, by checking the arguments."
+    ],
+    "not_checked": [
+     "Optical implementation of the assumed label-dependent force, readout and bounded overhead.",
+     "The unrestricted final-loss upper bound taken from #432 was not reproved."
+    ]
+   },
+   "builds_on": [
+    {
+     "id": "PCR-432",
+     "relation": "uses"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-001557/i4813",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/4813",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-4813.json"
+  }
+ ]
+}

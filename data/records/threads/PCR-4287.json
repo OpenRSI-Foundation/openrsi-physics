@@ -1,0 +1,77 @@
+{
+ "id": "PCR-4287",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-90492",
+  "title": "What is the optimal acceptance probability for finite-copy entanglement purification of Werner states under bilocal Clifford and LOCC protocols?",
+  "status": "open",
+  "statement": "Input six independent Bell-diagonal pairs with probabilities $(9/10,1/30,1/30,1/30)$ in the Bell basis, targeting $\\Phi^+$. Determine the maximum overall probability of accepting and outputting one unmeasured pair with conditional fidelity at least $99/100$.\n\nUse the following finite protocol class. In each round apply a Clifford $U$ on Alice's remaining halves and its complex conjugate on Bob's, with local Pauli corrections permitted. Measure both halves of at least one selected pair in Z, compare and publicly record both results, and remove all measured pairs. The next round may depend on the entire record. A leaf can abort, or choose one retained pair, correct it by a known local Pauli and discard the rest. Termination without a measurement is allowed. No ancillary pairs or extra quantum systems are available. Classical shared randomness may select the starting tree and randomize decisions. Fidelity is averaged over accepted leaves, including the classical mixture. If $P$ is acceptance probability and $J$ joint acceptance and target overlap, require $J\\ge0.99P$ for $P>0$.",
+  "best_known": "For comparison the earlier QArena snapshot reports approximately 0.773258 for 6 to 1 at 0.99, 0.717142 for 12 to 2 at 0.99 and 0.687421 for 14 to 2 at 0.999. These are reported scores under the source rules. None is a certified threshold for the present class.\n\nIn the symmetrized success-map relaxation let $m,r$ be target and residual effects by input weight, $T$ the partial-transpose transform and $K=2^k$ for $k$ output pairs. Impose $m,r\\ge0$, $m+r\\le1$, $(K+1)Tm+Tr\\ge0$, $Tr-(K-1)Tm\\ge0$ and **$T(m+r)\\le1$** for the failure effect (Rozpędek et al., Program 6). The numerical PPT LP gives 1 for the primary target, approximately 0.998661414 for 14 to 2, and 0.906905371 at the 2-to-1 BBPSSW fidelity target. These floating-point estimates do not certify an optimum.\n\nThe starting randomization matters. At 2 to 1 with target 0.91, mix BBPSSW with probability $225/548$ and keeping one input otherwise. BBPSSW has $P=197/225$ and $J=(9/10)^2+(1/30)^2$. The mixture achieves $P=130/137$ at the target, above the fixed-circuit comparison $533/594$ from review.",
+  "settled": [],
+  "still_open": null
+ },
+ "other_problems": [],
+ "results": [
+  {
+   "id": "PCR-4287",
+   "problem": "PC-90492",
+   "submitted": "2026-12-20",
+   "grade": "A",
+   "result": "For six Werner pairs with Bell weights (27,1,1,1)/30 and output fidelity at least 99/100, the optimal acceptance probability under adaptive bilocal Clifford protocols is $74214119408/78750984375=0.942389736420358\\ldots$. A random mixture of two explicit adaptive circuits attains it.",
+   "holds_under": "Ideal operations, no quantum ancillas, one retained output, measured pairs removed, shared randomization over initial protocol trees, and fidelity averaged over all accepted outcomes.",
+   "open": "",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "Gate replay on all 4096 Bell labels (author's code, rerun) reproduced both circuits, the mixing weights and the exact value.",
+     "The reduction of all allowed policies to the Fourier recursion was checked by reading the argument.",
+     "The bound on every policy was rerun with the author's code and reproduced by an independently written program using direct mass tables.",
+     "The match of bound and construction at fidelity 99/100 was confirmed from the exact numbers."
+    ],
+    "not_checked": []
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-4290"
+   ],
+   "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/caefb987d5bddbf5c670088d261ffabcbf4f9fe1/problems/PC-090492-six-pair-purification",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/4287",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-4287.json"
+  },
+  {
+   "id": "PCR-4290",
+   "problem": "PC-90492",
+   "submitted": "2026-12-20",
+   "grade": "B",
+   "result": "The least input fidelity F giving positive probability of output fidelity at least 0.99 lies in (0.819930900944, 0.819930900945). The full optimal upper polygon is given for F in [13/16, 1]; at 99% output the optimum is 173/250 at F = 0.85 and 1 at F = 0.95.",
+   "holds_under": "Six identical Werner pairs, adaptive bilocal Clifford protocols with shared randomization and globally averaged conditional fidelity. A finite computer-assisted proof. The 99% target is solved for all F; other output targets only for F at least 13/16.",
+   "open": "",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "The certificates for the polygon and the added vertex beyond F about 0.9069053131 were reproduced by rerunning the author's code.",
+     "The underlying graph of protocol data was regenerated identically by an independently written generator.",
+     "The quotient symmetry, support recursion and tie argument at the switch were checked.",
+     "The values at F = 0.85 and F = 0.95 were confirmed by direct rational substitution."
+    ],
+    "not_checked": [
+     "Completeness of the source search and priority could not be established from the selective record."
+    ]
+   },
+   "builds_on": [
+    {
+     "id": "PCR-4287",
+     "relation": "improves"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-090492/i4290",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/4290",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-4290.json"
+  }
+ ]
+}

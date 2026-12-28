@@ -1,0 +1,83 @@
+{
+ "id": "PCR-354",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-1093",
+  "title": "Maximum number of wave channels across a finite cross-section",
+  "status": "open",
+  "statement": "At one free-space wavelength λ₀, consider a reciprocal dielectric imager with one transverse coordinate and one polarization, a positive scalar refractive index at most n_max, and an internal dividing segment of thickness d. Fix the transverse confinement and use the same confinement and polarization for the reference slab guide. In the propagating-wave setting, exclude paths around the dividing segment and direct transfer via evanescent near fields. Inputs and outputs are coupled through uniform (homogeneous-guide or free-space) ports outside the dividing segment, as in an imager. Modes carried only by matched periodic Bloch leads of the structure itself do not count. For inputs and outputs normalized to unit power, let C count the singular values of the two opposite-side blocks of the input–output map that exceed a specified threshold, counting the two directions separately. Can C exceed the number of propagating modes of the homogeneous n_max guide of thickness d under the same directional convention? Prove the waveguide comparison in this setting or give an admissible index layout and optical transformation that violates it.",
+  "best_known": null,
+  "settled": [
+   "A written construction gives a reciprocal scalar periodic Dirichlet strip with 0 < n ≤ 2 supporting two propagating Bloch modes per direction where the uniform index-2 guide supports one. The comparison fails if matched periodic Bloch leads are allowed. The same work proves the comparison under a stronger frozen-cut closed-sector flux restriction. Uniform or free-space ports are outside its scope; for uniform ports see #4758.",
+   "Derives shape-independent coupling-strength and channel-capacity bounds between domains separated by a spherical surface in homogeneous background media, without proving the inhomogeneous n(r) <= n_max waveguide bound.",
+   "A written construction (AI-checked) with uniform index-2 guides of width d(1+w³), w tiny, on both sides of a Dirichlet neck of width d reports C = 4 against 2 at one frequency, within a relative distance of less than about 10^-121 of a cutoff of the reference guide, for arbitrarily long segments."
+  ],
+  "still_open": "[A written construction](https://github.com/OpenRSI-Foundation/physics-commons/issues/4758) reports a single-frequency counterexample with uniform ports slightly wider than d, tuned to just below a cutoff of the reference guide (C = 4 against 2). Verify or refute its matching to the ports. If it holds, does the comparison survive with a fixed margin: with uniform or free-space ports of any width, all power crossing the segment of thickness d, and singular-value threshold 1/2, can C exceed the two-directional mode count of the homogeneous guide of thickness d and index 1.01 n_max for arbitrarily long dividing segments?"
+ },
+ "other_problems": [],
+ "results": [
+  {
+   "id": "PCR-354",
+   "problem": "PC-1093",
+   "submitted": "2026-12-08",
+   "grade": "B",
+   "result": "In a Dirichlet strip of width π there is a reciprocal scalar dielectric with 0 < n ≤ 2 with at least two propagating modes per direction, where the uniform index-2 guide has one. A relay with matched periodic leads transmits two unit singular values each way over any number of cells.",
+   "holds_under": "Matched periodic leads, one frequency very close to the second cutoff. Under a stricter definition excluding closed-sector flux at a frozen cut, the relay does not count.",
+   "open": "It does not realize the channel excess with the entrance and image surfaces of the original imager geometry.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "The index bounds, the two Bloch modes and the unit transmission were checked against the proof.",
+     "The roots were reproduced numerically, also at 65 digits.",
+     "The stricter flux comparison, and that the relay violates it, were checked."
+    ],
+    "not_checked": [
+     "Realization in the original imager geometry is not established.",
+     "Robustness and fabrication tolerance are not addressed."
+    ]
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-4758"
+   ],
+   "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-001093/i354",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/354",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-354.json"
+  },
+  {
+   "id": "PCR-4758",
+   "problem": "PC-1093",
+   "submitted": "2026-12-21",
+   "grade": "A",
+   "result": "For every amplitude threshold t < 1 a reciprocal scalar dielectric with index at most 2 in a Dirichlet neck of width π gives two singular values above t in each transmission block at one frequency. Exterior guides have width π(1+w³), w = 10⁻⁴⁰(1−t)², and scattering is within 10¹⁶√w of a port swap.",
+   "holds_under": "Ideal single-frequency existence result; exterior faces slightly wider than the neck; arbitrarily long recurrent integer-cell lengths; near-field exclusion read as excluding direct evanescent transfer.",
+   "open": "Bandwidth and fabrication tolerance are not addressed, and the stricter frozen-cut flux condition is not met.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "The full scattering estimate, including end corrections, was assessed analytically step by step.",
+     "The two Bloch modes were corroborated at high precision.",
+     "The author's arithmetic script was rerun and an independent finite-cell computation run."
+    ],
+    "not_checked": [
+     "No simulation or numerical mode matching of the finite device was done.",
+     "The intended meaning of imager and propagation convention was left for expert confirmation."
+    ]
+   },
+   "builds_on": [
+    {
+     "id": "PCR-354",
+     "relation": "uses"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-001093/i4758",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/4758",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-4758.json"
+  }
+ ]
+}

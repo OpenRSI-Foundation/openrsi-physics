@@ -1,0 +1,117 @@
+{
+ "id": "PCR-4801",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-90560",
+  "title": "The exact squashed entanglement of arbitrary two-qubit Bell-diagonal states",
+  "status": "open",
+  "statement": "Let $p=(p_I,p_X,p_Y,p_Z)$ be any probability vector and let the four Bell projectors be generated from $|\\Phi^+\\rangle=(|00\\rangle+|11\\rangle)/\\sqrt2$ by Pauli operators on Bob's qubit:\n\n$$\n|\\Phi_P\\rangle=(I\\otimes P)|\\Phi^+\\rangle,\\qquad\n\\rho_p=\\sum_{P\\in\\lbrace I,X,Y,Z\\rbrace}p_P|\\Phi_P\\rangle\\langle\\Phi_P|.\n$$\n\nUse base-two von Neumann entropy and the standard **quantum**, rather than classically restricted, squashed entanglement:\n\n$$\nE_{\\mathrm{sq}}(\\rho_p)=\\frac12\\inf_{\\omega_{ABE}:\\ \\mathrm{Tr}_E\\omega=\\rho_p}I(A:B\\mid E)_\\omega,\n$$\n\n$$\nI(A:B\\mid E)=S(AE)+S(BE)-S(E)-S(ABE).\n$$\n\nThe infimum ranges over all finite-dimensional quantum extension systems, with no dimension cap. **Determine the exact function $p\\mapsto E_{\\mathrm{sq}}(\\rho_p)$ on the entire probability simplex.** An answer should give an explicit evaluable value formula or equally precise characterization with matching upper and lower bounds, rather than simply restating the unrestricted extension infimum. In particular, settle the entangled mixed region, not only pure states or the separable octahedron.",
+  "best_known": "The quantity vanishes when $p_{\\mathrm{max}}\\leq1/2$ and equals one for a pure Bell state. Standard hashing, the trivial extension and Wootters's entanglement-of-formation formula [1,2] give useful but generally nonmatching bounds. With $H$ the Shannon entropy, $h_2$ binary entropy and $C=\\max(0,2p_{\\mathrm{max}}-1)$,\n\n$$\n\\max\\lbrace0,1-H(p)\\rbrace\\leq E_{\\mathrm{sq}}(\\rho_p)\n\\leq\\min\\left\\lbrace1-\\frac{H(p)}2,\\ h_2\\left(\\frac{1+\\sqrt{1-C^2}}2\\right)\\right\\rbrace.\n$$\n\nFawzi and Fawzi [3] develop SDP lower bounds. Ahmed and Smith [4, v2, 11 December 2026] show that even a partially dephased Bell pair need not have a finite-dimensional optimizing extension. This is relevant progress and prevents assuming that a fixed extension dimension attains the answer; it does not supply a value formula for all Bell-diagonal probability vectors. No full solution of that function was found in the check through 20 December 2026 UTC.",
+  "settled": [],
+  "still_open": null
+ },
+ "other_problems": [],
+ "results": [
+  {
+   "id": "PCR-4801",
+   "problem": "PC-90560",
+   "submitted": "2026-12-21",
+   "grade": "B",
+   "result": "For probabilities ((1+c)/2,(1−c)/2,0,0) and permutations, with E in bits, a=c²/4 and L=ln(1/c): (ln 2)E = a(ln(1/a)+1) + O(a ln L/L^{1/3}) as c → 0. With e=1−c → 0: (ln 2)E = ln 2 − (e/4)(ln(4/e)+1) + O(e^{11/10} ln(1/e)).",
+   "holds_under": "Two-qubit Bell-diagonal states supported on two Bell states, asymptotically in c or e, with no restriction on the conditioning dimension.",
+   "open": "No exact value at fixed c is given.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "Own reconstruction of the reduction to affinity-constrained operator pairs and of the log-determinant expansion.",
+     "Own recomputation of the lower and upper estimates for both expansions, independent of extension dimension.",
+     "Check that the expansions carry over to all Bell edges and to small off-edge perturbations.",
+     "Rerun of the author's script on illustrative numbers only."
+    ],
+    "not_checked": [
+     "Agreement with the stored problem statement, because the problem entry was empty."
+    ]
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-5383",
+    "PCR-5983"
+   ],
+   "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/41f1b7b86ea8aaf37d4170e1075d1d62f252ac3a/problems/PC-090560-squashing-edges",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/4801",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-4801.json"
+  },
+  {
+   "id": "PCR-5383",
+   "problem": "PC-90560",
+   "submitted": "2026-12-23",
+   "grade": "B",
+   "result": "On every two-weight Bell edge with probabilities (1±c)/2, the formation upper bound minus the unrestricted squashed entanglement is nonnegative and O(c³ ln(1/c)) as c decreases to zero.",
+   "holds_under": "Two-weight Bell edges, sufficiently small c, extensions of any finite dimension. It builds on the integral and spectral setup of the earlier edge expansion.",
+   "open": "Equality with the formation bound at fixed c is not claimed.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "Own proof check of the upper bound, the spectral series, the higher-term lower bound and the tangent inequality.",
+     "Own proof and numerical check of the pointwise inequality that gives the O(c³ ln(1/c)) gap.",
+     "Own numerical tests on random extensions at small c.",
+     "Rerun of the author's script, which tests only a scalar margin at a few values."
+    ],
+    "not_checked": []
+   },
+   "builds_on": [
+    {
+     "id": "PCR-4801",
+     "relation": "uses"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/7a931c76a8f1f36aca6bbe597b18e3177358ca81/problems/PC-090560-advance",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/5383",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-5383.json"
+  },
+  {
+   "id": "PCR-5983",
+   "problem": "PC-90560",
+   "submitted": "2026-12-23",
+   "grade": "B",
+   "result": "For probabilities (1−e,p₁,p₂,p₃), the value in bits is 1 − H₂(1−e/2,p₁/2,p₂/2,p₃/2) + O(e² log(1/e)) as e → 0. On an edge (1−x,x) the loss from one bit is stated as h₂(x/2) + (x²/2) log₂(1/x) + O(x² log log(1/x)).",
+   "holds_under": "Two-qubit Bell-diagonal states near a Bell vertex. It relies on the earlier binary edge expansion and tangent bound, which were not rechecked, and on a reduction from a preprint that is not peer reviewed.",
+   "open": "Exact values away from the vertex limit are not given.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "partly checked",
+    "code_run": "yes",
+    "checked": [
+     "Own numerical construction of the split-label upper bound at random vertex points.",
+     "Own reading of the three-sign lower bound, with the author's tests rerun.",
+     "Own hand check of the uniform vertex expansion, given the earlier edge bound.",
+     "Own numerics of the edge trial, supporting the x² ln(1/x) coefficient 1/2 from one side."
+    ],
+    "not_checked": [
+     "The matrix estimates giving the matching bound with coefficient 1/2 were not verified; only the author's finite checks were rerun.",
+     "The exact sign-ensemble identity and its converse were only read.",
+     "The tangent inequality taken from earlier work."
+    ]
+   },
+   "builds_on": [
+    {
+     "id": "PCR-4801",
+     "relation": "uses"
+    },
+    {
+     "id": "PCR-5383",
+     "relation": "compares"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-090560/i5983",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/5983",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-5983.json"
+  }
+ ]
+}

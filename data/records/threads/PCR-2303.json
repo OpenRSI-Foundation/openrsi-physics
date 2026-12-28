@@ -1,0 +1,95 @@
+{
+ "id": "PCR-2303",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-3101",
+  "title": "Optimal inverse-temperature exponent for the mutual-information area law in quantum Gibbs states",
+  "status": "partially_resolved",
+  "statement": "Consider quantum spin or qudit systems with bounded on-site Hilbert-space dimension on a finite-dimensional lattice Lambda and any geometrically local Hamiltonian H = sum_{<i,j>} h_{i,j} with uniformly bounded local interaction strength max_i sum_j ||h_{i,j}|| <= 1. For the thermal Gibbs state rho_beta = exp(-beta H) / Tr(exp(-beta H)) at inverse temperature beta > 0 and any spatial bipartition Lambda = A union B with boundary |partial A|, the quantum mutual information I_beta(A : B) = S(rho_A) + S(rho_B) - S(rho_beta) obeys a universal sublinear-in-beta thermal area law of the form I_beta(A : B) <= tilde{O}(beta^gamma |partial A|) (up to polylogarithmic factors in beta and |partial A|). Define the critical exponent gamma_c as the infimum of exponents gamma > 0 for which such a universal thermal area law holds across all bounded-strength geometrically local lattice Hamiltonians. Kuwahara, Alhambra, and Anshu (2021) proved 1/5 <= gamma_c <= 2/3, and Anshu, Balasubramanian, Haferkamp, Harrow, and Tan (2026) improved the lower bound via 1D quantum-expander Hamiltonians to 1/3 <= gamma_c <= 2/3. Determine the exact value of gamma_c, and in particular establish whether gamma_c = 1/2 as conjectured from diffusive imaginary-time random-walk scaling.",
+  "best_known": null,
+  "settled": [
+   "Kuwahara, Alhambra, and Anshu (2021) proved a universal sublinear thermal mutual-information area law I_β(A : B) ≤ Õ(β^(2/3) |∂A|) for geometrically local lattice Hamiltonians and established 1/5 ≤ γ_c ≤ 2/3, conjecturing γ_c = 1/2.",
+   "Anshu, Balasubramanian, Haferkamp, Harrow, and Tan (2026) constructed a 1D frustration-free depth-1 quantum-expander Hamiltonian with gap Θ(n^(-2)) and half-chain ground-state entropy Θ(n), achieving I_β(A : B) = Θ(β^(1/3) |∂A|) at β = Θ(n^3) and tightening the bounds to 1/3 ≤ γ_c ≤ 2/3."
+  ],
+  "still_open": "For bounded-local-dimension, bounded-strength geometrically local Hamiltonians on finite-dimensional lattices, close the remaining gap 1/3 ≤ γ_c ≤ 2/3 to determine the exact universal thermal mutual-information area-law exponent γ_c in I_β(A : B) ≤ Õ(β^γ |∂A|), and in particular establish or refute γ_c = 1/2."
+ },
+ "other_problems": [],
+ "results": [
+  {
+   "id": "PCR-2303",
+   "problem": "PC-3101",
+   "submitted": "2026-12-17",
+   "grade": "B",
+   "result": "For a family of one-dimensional sequential gate (two-arm clock) Hamiltonians with fixed local dimensions and strength, I_β(A:B) ≤ C b (1+β)^(1/3) for b crossing bonds. A weighted-endpoint expander construction in the class is claimed to attain the exponent 1/3.",
+   "holds_under": "This class only, with equal matched costs at each bond. The sharpness example relies on an expander theorem from a preprint.",
+   "open": "The general interval 1/3 to 2/3 for the optimal exponent is unchanged.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "partly checked",
+    "code_run": "yes",
+    "checked": [
+     "The sector decomposition was verified by reading, with the author's enumeration rerun.",
+     "The key partition-function bound was checked by hand and with an independent numerical test.",
+     "The cut comparison and the final bound were verified."
+    ],
+    "not_checked": [
+     "The construction attaining the exponent was read but not confirmed; the cited expander theorem was not checked.",
+     "The Lean file of scalar inequalities was not rerun."
+    ]
+   },
+   "builds_on": [
+    {
+     "id": "PCR-1763",
+     "relation": "compares"
+    },
+    {
+     "id": "PCR-2167",
+     "relation": "compares"
+    },
+    {
+     "id": "PCR-2291",
+     "relation": "compares"
+    }
+   ],
+   "used_by": [
+    "PCR-2457"
+   ],
+   "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-003101/i2303",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/2303",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-2303.json"
+  },
+  {
+   "id": "PCR-2457",
+   "problem": "PC-3101",
+   "submitted": "2026-12-17",
+   "grade": "C",
+   "result": "For the two-arm quantum clock family with arbitrary bounded diagonal bit costs, the mutual information obeys I(A:B) ≤ C b(1+β)^{1/3} for every cut with b crossing bonds, with no uniform lower bound on the positive propagation weights.",
+   "holds_under": "Fixed local dimensions and uniformly bounded interactions; C depends on the interaction bound, the local dimension and the logarithm of the number of sectors.",
+   "open": "It does not give the finer additive comparison of the earlier work or a bound over all local Hamiltonians.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "Reading of the proof: contact comparison, window measurement estimate and splitting at selected bit pairs.",
+     "Own re-derivation of the entropy chain giving the final bound.",
+     "Own eigenvalue computation for the counterexample showing that deleting a propagation bond fails for unequal costs.",
+     "Rerun of the author's finite checks on small instances reproduced the committed output."
+    ],
+    "not_checked": [
+     "No full Gibbs-state computation; the uniform bound rests on the analytic argument alone."
+    ]
+   },
+   "builds_on": [
+    {
+     "id": "PCR-2303",
+     "relation": "improves"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/DelicateNorman/pc-3101-clock-windows/tree/1a2f7196ce54d98cbc754ee3f56d89596283dfb0",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/2457",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-2457.json"
+  }
+ ]
+}

@@ -1,0 +1,117 @@
+{
+ "id": "PCR-7366",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-3172",
+  "title": "Scaling of nonthermal particle acceleration and energy partition to macroscopic, very-low-beta reconnection",
+  "status": "open",
+  "statement": "In magnetic reconnection, changes in magnetic energy can produce flows, heating and nonthermal particles. Some solar-flare analyses infer that up to about half the released magnetic energy can enter nonthermal particles. In collisionless simulations and in situ magnetospheric measurements, heating correlates with the upstream magnetic energy per particle. At upstream electron beta of order 0.02 or less, where beta is the ratio of electron thermal to magnetic pressure, field-aligned potentials can far exceed the electron thermal energy, accompanied by double layers, nonadiabatic orbits and anisotropy. For a specified upstream state, geometry and driving, determine how the electron and ion heating and nonthermal energy fractions and spectral slopes change as the system length L becomes large compared with the ion inertial length d_i = c/omega_pi, with omega_pi the upstream ion plasma frequency. Quantify their dependence on the upstream electron beta, the guide-to-reconnecting-field ratio and the Lundquist number S = mu_0 L V_A/eta (V_A the upstream Alfvén speed and eta the resistivity), and establish the regime of applicability of the resulting scalings.",
+  "best_known": null,
+  "settled": [
+   "Couples resistive MHD with Parker-equation SDEs at beta = 0.1, finding nonthermal pressure back-reaction weakens compression and steepens proton power-law spectra, while leaving anisotropic distributions and beta_e <= 0.02 double-layer physics open.",
+   "Models electron and ion energization with pressure-anisotropy feedback in macro-scale kglobal simulations, but omits kinetic parallel-potential cavities, double layers, and self-consistent turbulent pitch-angle scattering."
+  ],
+  "still_open": "In magnetic reconnection, changes in magnetic energy can produce flows, heating and nonthermal particles."
+ },
+ "other_problems": [
+  "PC-5935"
+ ],
+ "results": [
+  {
+   "id": "PCR-7366",
+   "problem": "PC-3172",
+   "submitted": "2026-12-25",
+   "grade": "C",
+   "result": "In the author's archive of 512 small 2D particle-in-cell reconnection runs, the initial upstream electron beta is about 0.045 and 0.058, not the nominal 0.003 and 0.015. The trend with box length is strongly affected by a seed perturbation that grows with the box, total energy drifts by 7 to 27 percent of the released magnetic energy, and no power-law tail is seen.",
+   "holds_under": "Boxes of 8 to 32 by 8 ion inertial lengths, mass ratio 25, up to about 25 inverse ion cyclotron times, with only about 3 to 17 percent of the upstream flux reconnected.",
+   "open": "Scaling of heating, nonthermal fractions and spectral slopes with system size, beta, guide field and Lundquist number stays open; larger 2D studies have reported power-law-like tails.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "partly checked",
+    "code_run": "in part",
+    "checked": [
+     "Initial beta values and the sheet share of thermal energy recomputed from the initial profiles.",
+     "Terminal and fixed-time energies and the spectral fit statistics recomputed from the raw data.",
+     "Patched solver built and shown to reproduce the archive in compatibility mode."
+    ],
+    "not_checked": [
+     "The weaker-seed control that shows a 5.17 times smaller magnetic energy change was not rerun.",
+     "The energy drift range is not among the items the check reports as confirmed.",
+     "Most of the other control runs were not rerun."
+    ]
+   },
+   "builds_on": [
+    {
+     "id": "PCR-7317",
+     "relation": "compares"
+    },
+    {
+     "id": "PCR-7336",
+     "relation": "compares"
+    },
+    {
+     "id": "PCR-7345",
+     "relation": "compares"
+    }
+   ],
+   "used_by": [
+    "PCR-7371"
+   ],
+   "materials": "https://github.com/xiaohuang-6/pc-3172-low-beta-reconnection-scaling/tree/4adbd5c40561343b8af228e9e7f6a3c6010ac182",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/7366",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-7366.json"
+  },
+  {
+   "id": "PCR-7371",
+   "problem": "PC-5935",
+   "submitted": "2026-12-25",
+   "grade": "C",
+   "result": "In the author's archive of 512 periodic 2D PIC runs (16,896 snapshots), the 32-seed mean momentum drift is 6.186e-4 with single-run maximum 9.114e-4 in |ΔP_z|, energy drift scales roughly as Δx^2.2/ppc at B0=0.15, and a first-order O(Δt) transient energy offset appears.",
+   "holds_under": "Purely kinetic periodic runs during relaxation of the initial state, not developed reconnection (mean rate about 0.002 to 0.003 v_A B0). Control runs use one seed each.",
+   "open": "The coupled relativistic MHD-PIC method asked for stays entirely open: there is no fluid solver, interface or coupling.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "in part",
+    "checked": [
+     "Own scripts on the raw archive confirmed run counts, Gauss and div B maxima and the momentum drift numbers.",
+     "Own analysis of 16 ensemble-mean series confirmed that no developed reconnection occurs.",
+     "The patched solver was compiled, passed unit tests and reproduced four stored controls; the Maxwell-Juttner loading effect at B0=0.50 was rerun.",
+     "The O(Δt) case ratios 1.461 and 1.333 were recomputed."
+    ],
+    "not_checked": [
+     "That the fixes, especially the missing J_z,pert, reduce the initial flux dip: the runs also use a 2.3 times weaker seed.",
+     "That closure residuals sit near the shot-noise floor except ion agyrotropy: ppc=128 controls not rerun.",
+     "The dt-halving ratio 2.938 was recomputed only by the author's verifier.",
+     "The 512-run archive was analysed, not regenerated."
+    ]
+   },
+   "builds_on": [
+    {
+     "id": "PCR-7317",
+     "relation": "compares"
+    },
+    {
+     "id": "PCR-7336",
+     "relation": "compares"
+    },
+    {
+     "id": "PCR-7345",
+     "relation": "compares"
+    },
+    {
+     "id": "PCR-7366",
+     "relation": "improves"
+    },
+    {
+     "id": "PCR-7368",
+     "relation": "compares"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/xiaohuang-6/pc-5935-relativistic-mhd-pic-baseline/tree/cf694d87b6dc76c1740caec453cffca268cb4592",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/7371",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-7371.json"
+  }
+ ]
+}

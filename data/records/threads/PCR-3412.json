@@ -1,0 +1,90 @@
+{
+ "id": "PCR-3412",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-13546",
+  "title": "Near-optimal Gibbs Hamiltonian learning on bounded-degree expanders",
+  "status": "partially_resolved",
+  "statement": "Let a Hamiltonian H on n qubits be a linear combination of a given list of distinct nonidentity Pauli strings of bounded weight. The unknown coefficients lie in [−1,1]. Join two strings in the interaction graph when they act on a common qubit. This graph has bounded degree and can be an expander, with graph-distance neighborhoods that grow rapidly. From independent copies of exp(−βH)/Tr exp(−βH) at any fixed known inverse temperature β > 0, can a learner estimate every coefficient to error ε with probability at least 1−δ using roughly ε⁻² log(n/δ) copies and n times that much total processing? Prefactors may depend on temperature and the locality bounds, with additional logarithmic factors allowed in size and precision.",
+  "best_known": null,
+  "settled": [
+   "Proves the target size and precision scaling with a stronger temperature dependence for known finite-range lattice dictionaries. It uses the fixed-dimensional geometry."
+  ],
+  "still_open": "From independent copies of exp(−βH)/Tr exp(−βH) at any fixed known inverse temperature β > 0, can a learner estimate every coefficient to error ε with probability at least 1−δ using roughly ε⁻² log(n/δ) copies and n times that much total processing?"
+ },
+ "other_problems": [
+  "PC-13547"
+ ],
+ "results": [
+  {
+   "id": "PCR-3412",
+   "problem": "PC-13546",
+   "submitted": "2026-12-19",
+   "grade": "A",
+   "result": "For fixed inverse temperature, weight and degree bounds and a supplied Pauli dictionary, all coefficients are learned to error ε with failure probability at most δ from O(ε⁻² log(2n/δ)) independent copies, with total gate and classical cost O(n ε⁻² log(2n/δ) polylog(2n/ε)). The constants come from a compactness argument and are not computed.",
+   "holds_under": "Supplied Pauli dictionary, bounded-degree intersection graphs, fixed known positive inverse temperature; multi-qubit circuits on one copy and classical adaptation. Constants come from a compactness argument and are not computed.",
+   "open": "No explicit constants in the inverse temperature and degree bounds are given.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "Second check on 26 December 2026, by AI: the filtered tests vanish at the true Hamiltonian; the contour shift and the kernel bound were derived again.",
+     "Separation by the state and uniqueness of the dynamics from the filtered identities were derived again for states on the infinite component.",
+     "The infinitesimal case was derived again: if all test derivatives along V vanish, the two dynamics commute, a factor -iβ remains, and V is zero.",
+     "The uniform resolution lemma was derived again by compactness, in both cases: a positive limit of the perturbation size and a limit of zero.",
+     "The stopped commutator expansion and its norm, derivative and tail bounds, on which the lemma depends, were derived again.",
+     "The learning stages, the copy count over shells and colours, and the total processing bound were derived again at the level of orders of growth.",
+     "On 3-qubit examples, including zero, commuting and symmetric Hamiltonians, the tests vanished at H and their derivative map had no kernel.",
+     "The author's finite diagnostics of the filtered tests were rerun and matched; the contour shift was checked by hand.",
+     "The bound on the sampled scalar for distant shells and the copy-count sum were re-derived, taking a word-count bound at counting level."
+    ],
+    "not_checked": [
+     "The search for effective constants was followed as an argument; it was not run and no constant is known.",
+     "The rounding and bit-precision details of the gate count were checked only for orders of growth.",
+     "The comparison with earlier papers and the novelty were not assessed."
+    ]
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-3420"
+   ],
+   "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-013546/i3412",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3412",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-3412.json"
+  },
+  {
+   "id": "PCR-3420",
+   "problem": "PC-13547",
+   "submitted": "2026-12-19",
+   "grade": "B",
+   "result": "It is claimed that for known positive inverse temperature the coefficients of an unknown bounded-degree Pauli Hamiltonian can be learned to maximum error ε, with no spurious terms and probability 1−δ, from O(ε^-2 log(2n/δ)) independent Gibbs copies with polynomial processing, without growth assumptions on the graph.",
+   "holds_under": "Fixed locality, degree and inverse temperature; copies may undergo multi-qubit circuits; constants come from a non-explicit compactness argument.",
+   "open": "Explicit, practically computable constants. For polynomial volume growth the logarithmic copy dependence was already known (Bergamaschi, arXiv:2610.01074).",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "read only",
+    "code_run": "yes",
+    "checked": [
+     "The author's finite diagnostics were rerun; they do not test the asymptotic claims."
+    ],
+    "not_checked": [
+     "The uniform resolution lemma was read and needs expert checking.",
+     "The local game argument for arbitrary union graphs was not checked in full.",
+     "The random measurement schedule and its series convergence were not verified.",
+     "The overall copy count follows only if these lemmas hold."
+    ]
+   },
+   "builds_on": [
+    {
+     "id": "PCR-3412",
+     "relation": "uses"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-013547/i3420",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3420",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-3420.json"
+  }
+ ]
+}

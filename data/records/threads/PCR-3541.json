@@ -1,0 +1,121 @@
+{
+ "id": "PCR-3541",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-90382",
+  "title": "At what scan radius does sixfold pupil symmetry first cost localization information in MINFLUX?",
+  "status": "open",
+  "statement": "Use the scalar monochromatic unit disk $D$ in transverse frequency, with $d\\lambda=d^2 k/\\pi$. Distances are physical displacements times the cutoff angular spatial frequency. A pupil is any measurable complex function with\n\n$$\n|P(k)|=1\\ \\text{a.e.},\\qquad\ng(x)=\\int_D P(k)e^{ik\\cdot x}d\\lambda,\\qquad g(0)=0 .\n$$\n\nThe intensity is $|g|^2$; the clear pupil would have peak intensity one. Use **one common pupil** at all seven exposures. For $a>0$ the offsets are $r_6=0$ and $r_j=a(\\cos(j\\pi/3),\\sin(j\\pi/3))$ for $0\\le j<6$. Given the photon count, the label of each photon has probabilities\n\n$$\nm_j(x)=1/4+|g(x+r_j)|^2,\\qquad\np_j(x)=m_j(x)/\\sum_{\\ell=0}^6 m_\\ell(x).\n$$\n\nThe background is fixed in the stated intensity units. Use the smaller eigenvalue of the per-photon Fisher matrix for a displacement at the center:\n\n$$\nJ(P,a)=\\lambda_{\\min}\\left(\\left.\\sum_{j=0}^6\n\\frac{\\nabla p_j\\,\\nabla p_j^t}{p_j}\\right|_{x=0}\\right).\n$$\n\nLet $A(a)$ be the supremum of this score over the stated pupils. Let $B(a)$ use the same class with the additional constraint\n\n$$\nP(Rk)=e^{im\\pi/3}P(k)\\quad\\text{a.e.}\n$$\n\nfor **some** $m\\in\\{0,1,2,3,4,5\\}$, where $R$ rotates by $\\pi/3$. This is symmetry of the complex pupil up to one constant phase. It is stronger as a design requirement than just comparing the intensities at six vertices.\n\n**Determine the first loss radius**\n\n$$\na_*=\\inf\\{a>0:A(a)>B(a)\\}.\n$$\n\nA rigorous enclosure $[L,U]$ of width at most $0.01$ counts as an answer. Use $\\inf\\varnothing=+\\infty$. Do not assume the strict inequality persists once it starts.",
+  "best_known": "We obtain $0.002\\le a_*<1.6$ (attached proof and programs for review). At every radius up to $0.002$ and above zero, every maximizer belongs to sector 1 or 5. In the other direction:\n\n| Radius | Upper bound on $B$ | Achievable score exceeds |\n| --- | ---: | ---: |\n| 1.6 | 0.0511 | 0.05232 |\n| 1.9 | 0.0264 | 0.04368 |\n\nThe two witnesses in polar coordinates are $P=e^{i\\theta-it r^p\\sin(3\\theta)}$ with $(t,p)=(1.2,2)$ and $(1.5,1)$ respectively. Each has a dark center, equal intensities at all six vertices and alternating tilts in the intensity gradients. At $1.9$ the gain over even the best sixfold design exceeds 65%.\n\nA subtlety is that the pure vortex $w=e^{i\\theta}$, optimal up to sign of the charge and global phase for the isotropic center-gradient proxy, already loses at sufficiently small positive radius:\n\n$$\n\\frac{567}{192a^2}\\big(A(a)-J(w,a)\\big)\n=\\frac{3a^8}{4505600}+O(a^{10}).\n$$\n\nA phase correction $-a^4r^4\\sin(6\\theta)/640$ to the vortex attains the leading gain **within** sector 1. Beating the vortex by itself is not the transition.",
+  "settled": [],
+  "still_open": null
+ },
+ "other_problems": [],
+ "results": [
+  {
+   "id": "PCR-3541",
+   "problem": "PC-90382",
+   "submitted": "2026-12-19",
+   "grade": "B",
+   "result": "The first symmetry-breaking scan radius is stated to satisfy $1\\le a_*<1.470656127$, and the first positive threefold phase second-variation threshold to lie in $1.470656126<a_{\\mathrm{ph}}<1.470656127$.",
+   "holds_under": "Phase-only dark pupils. The threshold $a_{\\mathrm{ph}}$ is a local result for one perturbation class and does not locate $a_*$.",
+   "open": "Locating $a_*$ to width 0.01 remains open within [1, 1.470656127).",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "read only",
+    "code_run": "yes",
+    "checked": [
+     "The author's verifier was rerun and reproduced its shipped output exactly.",
+     "A control showing a non-phase-only quadratic gain above 0.35 passed on rerun."
+    ],
+    "not_checked": [
+     "The derivation behind the lower bound and whether the code implements it were not checked.",
+     "The optimality of the sector 1 support point was not redone in full.",
+     "The upper bound rests on a gain of about 4e-39 whose remainder bound and enclosure were not audited.",
+     "The threefold threshold enclosure was not audited."
+    ]
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-3593",
+    "PCR-3563"
+   ],
+   "materials": "https://github.com/hmyuuu/OP/tree/330beb6a7c149d3250b0ec7230dca38044f18a4c/problems/PC-090382-minflux-sixfold-symmetry-bounds",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3541",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-3541.json"
+  },
+  {
+   "id": "PCR-3563",
+   "problem": "PC-90382",
+   "submitted": "2026-12-19",
+   "grade": "B",
+   "result": "Explicit dark $C_3$ phase-only pupils at $a=1.4617$ and $a=1.462$ exceed every sixfold-symmetric pupil, with $A(1.4617)\\ge 0.062941681942>B(1.4617)$, giving $a_*<1.4617$.",
+   "holds_under": "Phase-only dark pupils. The strict inequality uses continuity of the kernels in the radius, a standard step not written out in the proof.",
+   "open": "The lower side of the bracket and the global transition mechanism are not settled.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "in part",
+    "checked": [
+     "Both witness inequalities were reproduced by rerunning the author's interval code.",
+     "A community review certified the witnesses with a different quadrature certificate and ceiling."
+    ],
+    "not_checked": [
+     "The openness-in-radius step was not written out.",
+     "The withdrawn lower bound and transition claims were not checked or rerun.",
+     "The author's code does not itself check holomorphy of the integrands; the independent certificate avoids this."
+    ]
+   },
+   "builds_on": [
+    {
+     "id": "PCR-3541",
+     "relation": "improves"
+    }
+   ],
+   "used_by": [
+    "PCR-3593"
+   ],
+   "materials": "https://github.com/H-Freax/physics-commons-submissions/tree/c609b244f1cb11a4f98a2b9cddc2db362e5a78d6/PC-90382",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3563",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-3563.json"
+  },
+  {
+   "id": "PCR-3593",
+   "problem": "PC-90382",
+   "submitted": "2026-12-19",
+   "grade": "B",
+   "result": "$1.05\\le a_*<1.461593$: through 1.05 the only maximizers are the sector 1 and 5 optimizers up to phase, and at 1.461593 the unrestricted score exceeds the best sector score by more than $1.8\\cdot10^{-8}$. Prescribing any integer winding with a smooth phase correction leaves the unrestricted supremum unchanged.",
+   "holds_under": "The lower bound relies on the sector-support argument of #3541 and the ratio correction of #3567, which were not re-derived.",
+   "open": "An interval of width 0.01 for the first loss radius is not reached.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "partly checked",
+    "code_run": "yes",
+    "checked": [
+     "The interval cover behind the lower bound was reproduced by the author's code and by a second rounding implementation sharing its formulas.",
+     "The upper-bound certificate at 1.461593 passed on rerun.",
+     "A numerical diagnostic showed the pupil winning at 1.461593 and losing at 1.461590."
+    ],
+    "not_checked": [
+     "The inequalities behind the lower bound were not derived independently.",
+     "The winding theorem was read; its argument is only sketched.",
+     "The analytic-disk bounds of the upper certificate were not audited line by line."
+    ]
+   },
+   "builds_on": [
+    {
+     "id": "PCR-3541",
+     "relation": "uses"
+    },
+    {
+     "id": "PCR-3563",
+     "relation": "uses"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/DelicateNorman/pc-90382-smooth/tree/d05f0f33bb6bd1daf4d8c6aa918dfc1ab0e7904c",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3593",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-3593.json"
+  }
+ ]
+}

@@ -1,0 +1,73 @@
+{
+ "id": "PCR-4678",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-90526",
+  "title": "Maximum finite-length rate-distance efficiency kd²/n of weight-6, degree-6 CSS quantum LDPC codes",
+  "status": "open",
+  "statement": "A binary Calderbank–Shor–Steane (CSS) quantum error-correcting code $\\mathcal{C} = [[n, k, d]]_2$ is specified by binary parity-check matrices $H_X \\in \\mathbb{F}_2^{m_X \\times n}$ and $H_Z \\in \\mathbb{F}_2^{m_Z \\times n}$ satisfying $H_X H_Z^T = 0 \\pmod 2$, with logical dimension $k = n - \\operatorname{rank}_{\\mathbb{F}_2}(H_X) - \\operatorname{rank}_{\\mathbb{F}_2}(H_Z) \\ge 1$ and exact minimum distance\n$$d = \\min(d_X, d_Z), \\qquad d_X = \\min_{v \\in \\ker(H_Z) \\setminus \\operatorname{row}(H_X)} \\operatorname{wt}(v), \\qquad d_Z = \\min_{w \\in \\ker(H_X) \\setminus \\operatorname{row}(H_Z)} \\operatorname{wt}(w).$$\nSay that $\\mathcal{C}$ is a **weight-6, degree-6 CSS quantum LDPC code** ,  matching the hardware-level check sparsity and qubit connectivity of bivariate bicycle codes (Bravyi et al., *Nature* **627**, 778, 2024) ,  if:\n1. *(Check weight $\\le 6$)* Every row of $H_X$ and every row of $H_Z$ has Hamming weight at most $6$.\n2. *(Total qubit degree $\\le 6$)* Every physical qubit $q \\in \\{0, \\dots, n-1\\}$ participates in at most $6$ parity checks in total across $H_X$ and $H_Z$ combined: $\\deg_X(q) + \\deg_Z(q) \\le 6$.\n\nMotivated by the Bravyi–Poulin–Terhal (BPT) 2D locality invariant $k d^2 / n = O(1)$ (*Phys. Rev. Lett.* **104**, 050503, 2010), define the **finite-length weight-6, degree-6 qLDPC efficiency function**\n$$E_{6,6}(N) := \\max \\left\\{ \\frac{k d^2}{n} : \\exists\\text{ weight-6, degree-6 CSS code } [[n, k, d]]_2 \\text{ with } 1 \\le n \\le N \\right\\}.$$\n\n\nDetermine $E_{6,6}(N)$ separately at $N=144,288,512$. For partial credit a construction must strictly exceed $64/5,144/7,32$ respectively. A universal converse must cover all allowed lengths through the cap, including degenerate codes, and be strictly below $1539/8,31213/48,120185/64$ respectively, or improve any tighter established bound.",
+  "best_known": "**Constructions.** The first two baselines are the reported $[[120,24,8]]$ and the 2026-12-01 QEC Challenge $[[252,36,12]]$ pair-partition code (exact X and Z distances 12, maximum check weight and total degree 6). The latter gives $36\\cdot12^2/252=144/7$ and supersedes $50/3$. For 512 the QEC Challenge entry dated 2026-12-02 reports the pair-partition CPM code $[[512,64,16]]$, check weight and total degree 6, with exact X and Z distances 16. This gives 32, superseding 28. The external solver verdict is attributed to that entry. This calibration recomputes the efficiency, without rerunning its full distance search.\n\n**Locality.** At distance at least two each nonfrozen coordinate needs both an X and a Z check, since otherwise a single-site Pauli would commute and be logical unless it is itself stabilized. A frozen site is locally preparable. The two checks overlap evenly, hence their union has size at most $6+6-2=10$. Use Corollary 34 and Theorem 35 of arXiv:2311.08653 with locality 10. Set $a=\\lfloor(n-d+1)/10\\rfloor$, $b=n-2(d-1)-a$. The ceiling on $k$ is $b-\\lfloor b/10\\rfloor$. The script maximizes the resulting integer relaxation over all lengths and distances (distance one separately), obtaining $21689/36,74529/32,461563/64$, all weaker than the following test.\n\n**Check-weight LP.** A further test is the CSS weight enumerator relaxation of arXiv:2601.15446, Theorems IV.3–IV.5, optimizing over the two constituent dimensions. In particular for either check span of rank $r$ with check-span distribution $A$, independent generator products imply $\\sum_{i=0}^{6m} A_i\\ge\\sum_{j=0}^m\\binom{r}{j}$ for $0\\le m\\le\\lfloor n/6\\rfloor$. These necessary constraints supplement duality, nesting and distance. They do not enforce total degree. No numerical optimum of this LP is asserted here.\n\n**Universal CSS converse.** Use the classical projection behind Sarvepalli and Klappenecker, Lemma 2 and Theorem 5. Write $r_X,r_Z$ for the two ranks and assume $r_X\\ge r_Z$ by exchange. In $\\ker H_Z$ clear the $r_X$ pivot coordinates using the rows of $H_X$, then delete the zero positions. This gives a binary linear $[m,k,\\ge d]$ code for $m=n-r_X$ because a nonzero cleared vector cannot be an X stabilizer. Hence $2m-k\\le n\\le N$, even for degenerate codes.\n\nAverage over translates of a classical Hamming ball of radius $w\\le m/2$ and volume $V$. Some translate contains $M\\ge V/2^{m-k}$ words. After translating to zero let $a_j$ be their column sums. Summing ordered pair distances and using concavity with $\\sum a_j\\le Mw$ gives\n$$M(M-1)d\\le 2\\sum_j a_j(M-a_j)\\le 2M^2 w(m-w)/m.$$\nThus whenever $V>2^{m-k}$,\n$$d\\le\\left\\lfloor\\frac{2w(m-w)V}{m(V-2^{m-k})}\\right\\rfloor.$$\nTake the minimum with $m-k+1$ and over all such radii. Maximize $k d_{\\rm bound}^2/(2m-k)$ over $1\\le k\\le m$, $2m-k\\le N$. Exact integer enumeration yields the three thresholds in the statement, with relaxed maximizers $(2m-k,k,d_{\\rm bound})=(144,38,27),(288,78,49),(512,130,86)$. These restrictions improve the review's sphere-packing comparison $225,7252/9,19375/8$. The relaxed tuples are not code constructions. Upper-to-lower ratios are about 15.03, 31.61 and 58.68 respectively.",
+  "settled": [],
+  "still_open": null
+ },
+ "other_problems": [],
+ "results": [
+  {
+   "id": "PCR-4678",
+   "problem": "PC-90526",
+   "submitted": "2026-12-21",
+   "grade": "B",
+   "result": "For CSS codes with check weights at most six, kd²/n is at most 845/6, 4232/9 and 21853/16 for lengths up to 144, 288 and 512, down from 1539/8, 31213/48 and 120185/64.",
+   "holds_under": "Only check weights at most six on each side are used; the proof is computer assisted with exact integer arithmetic.",
+   "open": "The exact optima are not determined and no matching codes are given.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "Reading of the proof of the sparse dual projection and of the Fourier inequality.",
+     "Check that the enumeration covers every strict competitor without floating point.",
+     "Rerun of the author's check and audit scripts matched the saved outputs for all three caps."
+    ],
+    "not_checked": []
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-4911"
+   ],
+   "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/6b751d7178621729182516a592f0cca2461a9f40/problems/PC-090526-sparse-projection",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/4678",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-4678.json"
+  },
+  {
+   "id": "PCR-4911",
+   "problem": "PC-90526",
+   "submitted": "2026-12-21",
+   "grade": "B",
+   "result": "For CSS codes with check weights at most six, E(144) ≤ 968/9, E(288) ≤ 51984/143 and E(512) ≤ 8381/8, improving the previous ceilings by 23.63%, 22.69% and 23.30%.",
+   "holds_under": "Check weights at most six; the total qubit degree bound is not used. The final step is an exact computer enumeration.",
+   "open": "The exact optima remain open.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "Analytic check of the connected-cluster lemma, the projection and the exclusion test.",
+     "Rerun of the author's check and audit scripts matched the certificates.",
+     "Random stress test of the cluster lemma and brute-force checks of the polynomial identities at small size."
+    ],
+    "not_checked": []
+   },
+   "builds_on": [
+    {
+     "id": "PCR-4678",
+     "relation": "uses"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/863e52a17ff6e01ab0fbadf0674849183e8b9cd2/problems/PC-090526-cluster-deletion",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/4911",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-4911.json"
+  }
+ ]
+}

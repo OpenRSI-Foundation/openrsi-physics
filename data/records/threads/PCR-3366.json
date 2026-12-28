@@ -1,0 +1,165 @@
+{
+ "id": "PCR-3366",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-90394",
+  "title": "Can extra orbitals improve the two-orbital flatness benchmark for a single Chern band?",
+  "status": "open",
+  "statement": "Take a square lattice with hopping within a cell and to the eight neighboring cells. In a fixed periodic orbital basis, let\n$$\n H(x,y)=\\sum_{a,b=-1}^1 H_{ab}e^{i(ax+by)},\\qquad H_{-a,-b}=H_{ab}^*,\n$$\nwhere the matrices are $N\\times N$, $3\\le N<\\infty$, and both momenta are modulo $2\\pi$. List the eigenvalues in descending order and put\n$$\n E(H)=\\max_{x,y}\\max\\{|\\lambda_1-1|,|\\lambda_2|,\\ldots,|\\lambda_N|\\}.\n$$\nWhen $E(H)<1/2$ the projector $P$ onto the top eigenline is smooth. Require\n$$\n \\frac{1}{2\\pi i}\\int_{[0,2\\pi]^2}\\operatorname{tr}P[\\partial_xP,\\partial_yP]\\,dx\\,dy=1.\n$$\nThe lower bands may cross one another. There are no symmetry constraints.\n\n**Does any such finite model satisfy**\n$$\n             E(H)<\\varepsilon_*=\\frac{49-20\\sqrt6}{2}=0.005102572168\\ldots\\ ?\n$$\nA yes answer needs a construction or existence proof with strict inequality on the whole torus. A no answer needs the lower bound for all finite $N$. The upper rank remains exactly one.",
+  "best_known": "Equality is attainable for every $N$ by padding a two-orbital model with zeros. Write $u=\\cos x,\\ v=\\cos y$, let $\\sigma$ denote the Pauli matrices and take\n$$\n A_*=\\tfrac12 I+\\frac{d\\cdot\\sigma}{5+\\sqrt{24}},\\qquad\n d=\\big(-(3+2v)\\sin x,(3+2u)\\sin y,\\sqrt6(1-u-v-uv)\\big).\n$$\nIndeed $|d|^2=(49-\\cos(2x)\\cos(2y))/2$ and the only south preimage is a regular point of positive local degree. Our [two-orbital submission #3404](https://github.com/OpenRSI-Foundation/physics-commons/issues/3404), under review, claims optimality and classifies equality for $N=2$. The question above makes sense independently of that claim. For unrestricted orbital count our [area bound #3366](https://github.com/OpenRSI-Foundation/physics-commons/issues/3366) gives $E(H)\\ge \\exp(-1-2\\sqrt2\\,\\pi)/4\\approx 0.00001272$ at rank one.\n\nWe include a new [16-page note](https://github.com/DelicateNorman/chern-spectator-orbitals/blob/9e89bf739d983a9e8ed1e061ef833299a873ca69/proof.pdf). Let $\\mu_1,\\mu_2$ be the two largest eigenvalues of the normalized torus average of $P$. Then $L=1-\\mu_1-\\mu_2$ is the least mean weight outside a constant two-dimensional orbital subspace. **Using the classification in #3404**, we obtain some $\\delta>0$ independent of $N$ such that\n$$\n                L<\\delta\\quad\\Longrightarrow\\quad E(H)\\ge\\varepsilon_*+L/57 .\n$$\nWe have no numerical value of $\\delta$. The [local estimate](https://github.com/DelicateNorman/chern-spectator-orbitals/blob/9e89bf739d983a9e8ed1e061ef833299a873ca69/cost.md) near $A_*$ with extra lower bands and the [slice result](https://github.com/DelicateNorman/chern-spectator-orbitals/blob/9e89bf739d983a9e8ed1e061ef833299a873ca69/slices.md) do not use the classification.",
+  "settled": [],
+  "still_open": null
+ },
+ "other_problems": [
+  "PC-90317",
+  "PC-90377"
+ ],
+ "results": [
+  {
+   "id": "PCR-3366",
+   "problem": "PC-90317",
+   "submitted": "2026-12-19",
+   "grade": "B",
+   "result": "For all $k\\ge1$, $\\varepsilon_k\\ge e^{-2\\sqrt2\\,\\pi k}/(4e)$, so the limsup of $\\log(1/\\varepsilon_k)/k$ is at most $2\\sqrt2\\,\\pi$. For frequencies in a centrally symmetric polygon $S$ with polar $S^\\circ$, Chern number $c\\ne0$ and $r=\\min(k,N-k)$, every feasible model satisfies $\\log\\frac{1+4\\varepsilon^2}{4\\varepsilon}\\le1+\\frac{2\\pi r}{|c|}\\sqrt{|S|/|S^\\circ|}$.",
+   "holds_under": "Finite-range models with Fourier support in a centrally symmetric polygon of positive area and nonzero upper Chern number; any finite number of orbitals.",
+   "open": "The exact liminf, exact limsup and their equality remain open.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "The analytic continuation, rank gap, Chern line, convexity and area steps were checked by hand from the full proof.",
+     "The key second-order identity was re-derived and tested with an independent numerical script.",
+     "A rerun of the author's diagnostic programs matched their output."
+    ],
+    "not_checked": [
+     "A stated consequence for a related problem relies on other documents that were not re-checked."
+    ]
+   },
+   "builds_on": [
+    {
+     "id": "PCR-3219",
+     "relation": "compares"
+    }
+   ],
+   "used_by": [
+    "PCR-3534",
+    "PCR-3506"
+   ],
+   "materials": "https://github.com/DelicateNorman/chern-flatness-rate/tree/35c41f5d6d763ebd108be170a6743aa4c9c69f0c/gradient",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3366",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-3366.json"
+  },
+  {
+   "id": "PCR-3404",
+   "problem": "PC-90377",
+   "submitted": "2026-12-19",
+   "grade": "B",
+   "result": "Stated: the sharp worst flatness error of two-orbital range-one Chern bands is (49−20√6)/2, with all minimizers equal to one explicit model up to momentum translation and rotation. The witness, lying in the shell 24 ≤ |D|² ≤ 25 with degree +1, attains this value.",
+   "holds_under": "Global optimality rests on five rational certificates and an analytic reduction that were not confirmed.",
+   "open": "That no other model beats or ties the witness has not been independently confirmed.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "read only",
+    "code_run": "in part",
+    "checked": [
+     "Own grid computation: the witness has degree one and |D|² between 24 and 25.",
+     "Reading of the homotopy argument forcing small and large cuts.",
+     "Rerun of the author's certificate programs exited successfully; local searches found no better model."
+    ],
+    "not_checked": [
+     "The match between the certificate constraints and the inequalities in the paper.",
+     "Parts of the analytic reduction.",
+     "The second implementation of the certificates was not run."
+    ]
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-3506"
+   ],
+   "materials": "https://github.com/DelicateNorman/chern-two-orbitals/tree/25b28ae1bc18de57714ba98d19e228450ecaf607",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3404",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-3404.json"
+  },
+  {
+   "id": "PCR-3506",
+   "problem": "PC-90394",
+   "submitted": "2026-12-19",
+   "grade": "B",
+   "result": "For every finite orbital count N ≥ 2, range-one Hamiltonian with E < 1/4 and nonzero Chern number, the top eigenline is globally confined near two planes, with mean leakage at most 8E − 8E², and E ≥ 0.000905823873… for all such N.",
+   "holds_under": "Range-one Hermitian Hamiltonians. The final bound relies on the earlier two-orbital lower bound, which is an input here.",
+   "open": "Whether extra orbitals can beat the two-orbital value (49 − 20√6)/2 remains open.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "The antipodal cut theorem was checked by reading each step.",
+     "The three-plane and two-plane confinement bounds were checked by hand.",
+     "The final lower bound was checked by hand and the constant solved independently.",
+     "The improvement factor 71.19 was recomputed."
+    ],
+    "not_checked": [
+     "The 104 numerical optimization runs: search scripts are missing, so the numbers cannot be reproduced; the theorems do not depend on them.",
+     "The imported two-orbital lower bound was not re-proved here."
+    ]
+   },
+   "builds_on": [
+    {
+     "id": "PCR-3366",
+     "relation": "improves"
+    },
+    {
+     "id": "PCR-3404",
+     "relation": "uses"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/H-Freax/physics-commons-submissions/tree/1bb37b67d35984ec7df3c5f9e1018385acba4544/PC-90394",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3506",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-3506.json"
+  },
+  {
+   "id": "PCR-3534",
+   "problem": "PC-90394",
+   "submitted": "2026-12-19",
+   "grade": "B",
+   "result": "For every finite Hermitian matrix trigonometric polynomial with frequencies in {−1,0,1}² and N ≥ 2 orbitals whose top eigenline has odd Chern number, E(H) > 7/2000 = 0.0035 is claimed, by an analytic reduction and exact interval exclusion of 1,096 boxes.",
+   "holds_under": "Odd Chern number only.",
+   "open": "The window between 7/2000 and (49 − 20√6)/2 ≈ 0.005102572168 remains open.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "read only",
+    "code_run": "yes",
+    "checked": [
+     "The exact rational box exclusion was rerun with identical output.",
+     "A control run at a higher threshold failed as expected.",
+     "The existence of the two special circles for odd Chern number was checked by reading."
+    ],
+    "not_checked": [
+     "The analytic inequalities that reduce the problem to two real parameters were only spot-read.",
+     "The lower bound itself therefore was not confirmed.",
+     "The match between the interval directions in the code and the proof was not audited."
+    ]
+   },
+   "builds_on": [
+    {
+     "id": "PCR-3366",
+     "relation": "improves"
+    },
+    {
+     "id": "PCR-3404",
+     "relation": "compares"
+    },
+    {
+     "id": "PCR-3506",
+     "relation": "compares"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/hmyuuu/OP/tree/ab3c43e0d453f5f3c39448506868776a531a3608/problems/PC-090394-chern-band-universal-lower-bound",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3534",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-3534.json"
+  }
+ ]
+}

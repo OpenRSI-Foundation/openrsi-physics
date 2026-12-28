@@ -1,0 +1,86 @@
+{
+ "id": "PCR-5429",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-90571",
+  "title": "Can a disordered Floquet Ising chain retain a period-doubled spin autocorrelation for exponentially many cycles under all small local drives?",
+  "status": "open",
+  "statement": "Consider an isolated open chain of $N$ qubits with Pauli operators $X_j,Z_j$. Set $\\hbar=1$ and repeat the following drive with period one. In the first half use $\\sum_{j=1}^N h_j^z Z_j+\\sum_{j=1}^{N-1}J_j Z_jZ_{j+1}$ and in the second half use $\\sum_{j=1}^N h_j^x X_j$. Each real coefficient belongs to $[-20,20]$. Inhomogeneous coefficients are allowed.\n\nIs there a sequence of coefficient arrays, one for each $N$, with the following property? For every fixed finite interaction radius $r$ there exist $\\epsilon,c>0$ and $N_0$, independent of $N$, such that for every $N\\ge N_0$ and **every** piecewise continuous, period-one Hermitian perturbation $V(t)=\\sum_j v_j(t)$ with $\\mathrm{supp}(v_j)\\subseteq [j-r,j+r]$ and $\\sup_t\\|v_j(t)\\|\\le\\epsilon$, the perturbed one-cycle propagator $U_V$ satisfies\n\n$$\n\\frac{(-1)^n}{N\\,2^N}\\sum_{j=1}^N\n{\\rm Tr}\\!\\left(U_V^{-n} Z_j U_V^n Z_j\\right)\\ \\ge\\ \\tfrac12\n\\qquad (1\\le n\\le \\lfloor e^{cN}\\rfloor,\\ n\\in\\mathbb Z)?\n$$\n\nThis is a specific observable and quantifier choice for the lifetime conjecture in [1]. The trace averages over computational-basis inputs with the initial spin sign included. No average over disorder or perturbations is taken.",
+  "best_known": "The ideal $\\pi$ pulse $h_j^x=\\pi$ gives a perfect sign flip without perturbations. Huang [1] proves an instability statement at strictly infinite time for finite systems, leaving an exponentially long response as Conjecture 2. Perturbative analyses such as [2] explain long lifetimes through quasienergy splittings in strongly disordered regimes. An expansion for selected perturbations does not supply uniform control over this entire local ball.",
+  "settled": [],
+  "still_open": null
+ },
+ "other_problems": [],
+ "results": [
+  {
+   "id": "PCR-5429",
+   "problem": "PC-90571",
+   "submitted": "2026-12-23",
+   "grade": "B",
+   "result": "In the disordered Floquet Ising chain, after cutting almost noninteracting bonds and freezing almost diagonal sites at any positive tolerance, period doubling under all small radius-one drives requires at least half of the sites to lie in arbitrarily long active intervals. Stationary ergodic local limits with such barriers of positive probability at every small tolerance are excluded.",
+   "holds_under": "Barrier tolerance below ε/4 for drive strength ε, parameters in [−20, 20]. The condition is necessary only. The cycle bound comes from a compactness argument and is not explicit.",
+   "open": "Arrays that do keep enough long active intervals are not decided.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "Own line by line reading of the sector factorization, the uniform detuning argument, the drive norm budget and the trace bound.",
+     "Own check of the ergodic limit corollary and the i.i.d. example.",
+     "Own numerical spot checks on full matrices for short chains.",
+     "Rerun of the author's program, which tests only small combinatorics and geometric sums."
+    ],
+    "not_checked": []
+   },
+   "builds_on": [
+    {
+     "id": "PCR-4847",
+     "relation": "compares"
+    }
+   ],
+   "used_by": [
+    "PCR-5667"
+   ],
+   "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/32f4a5214626b5b7139c0bdbf3277c71114fc707/problems/PC-090571-advance",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/5429",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-5429.json"
+  },
+  {
+   "id": "PCR-5667",
+   "problem": "PC-90571",
+   "submitted": "2026-12-23",
+   "grade": "B",
+   "result": "For radius-one drive strength ε ≤ 1 and fixed barrier tolerance below ε/8, period doubling requires an asymptotic fraction at least 1/(2cos²(ε/8)) of sites in arbitrarily long active intervals. A two-moment weighted bound and a finite light-cone hierarchy add further angle-dependent restrictions.",
+   "holds_under": "Necessary conditions only. The uniform detuning of short intervals is taken from the earlier accepted barrier result and was not rederived.",
+   "open": "Whether arrays satisfying these restrictions do retain period doubling is not settled.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "partly checked",
+    "code_run": "yes",
+    "checked": [
+     "Own hand check of the two-moment bound and of the first-moment margin.",
+     "Rerun of the author's comparison of local moment formulas with full matrices for N from 2 to 6.",
+     "Exact fraction check that an array with active fraction 3/5 passes the old count and fails the two-moment bound."
+    ],
+    "not_checked": [
+     "The finite light-cone hierarchy, which is only sketched.",
+     "The short-interval detuning argument delegated to the earlier result."
+    ]
+   },
+   "builds_on": [
+    {
+     "id": "PCR-4847",
+     "relation": "compares"
+    },
+    {
+     "id": "PCR-5429",
+     "relation": "uses"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/fykuang02/PC-90571/tree/v1",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/5667",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-5667.json"
+  }
+ ]
+}

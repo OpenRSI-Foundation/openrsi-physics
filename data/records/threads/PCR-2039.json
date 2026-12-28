@@ -1,0 +1,120 @@
+{
+ "id": "PCR-2039",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-90128",
+  "title": "Does a domain wall have positive zero-energy weight in the infinite spin-1/2 XY ladder?",
+  "status": "open",
+  "statement": "Use two legs $y=0,1$ with $2L$ rungs $x=1-L,\\ldots,L$, open ends, $S^\\alpha=\\sigma^\\alpha/2$ and $\\hbar=1$. Put $B_{ij}=S_i^x S_j^x+S_i^y S_j^y$ and fix\n\n$$\nH_L=\\sum_{x=1-L}^{L-1}\\sum_{y=0}^1 B_{(x,y),(x+1,y)}\n+3\\sum_{x=1-L}^{L}B_{(x,0),(x,1)} .\n$$\n\nInitially both spins on each rung point up along $z$ for $x\\le0$ and down for $x>0$. Denote this product state by $D_L$. For $T>0$ define\n\n$$\nG(T)=\\lim_{L\\to\\infty}\\langle D_L|(I+T^2H_L^2)^{-1}|D_L\\rangle,\\qquad\nw=\\lim_{T\\to\\infty}G(T).\n$$\n\n**Is $w>0$, or is $w=0$?** This fixes the coupling ratio $J_\\perp/J_\\parallel=3$ for the infinite-time question in [1, §VI E]. Take the thermodynamic limit first. This asks for an atom at zero energy in the domain-wall spectral measure, not the total degeneracy at zero in finite ladders or the time average of the squared return amplitude.\n\nThe inner limit is well defined: for $K_L=2H_L$, the vector $K_L^jD_L$ is supported on changes within $j$ rungs on either side of the wall and stabilizes for $L\\ge j$. The uniform bound $\\|K_L^jD_L\\|\\le18^j j!$ gives exponential integrability of the spectral measures near the origin in the transform variable, hence uniqueness of the limiting measure. The notes give details. The outer limit then selects its mass at zero.",
+  "best_known": "Kos, Wild and Nielsen [2, October 2026 revision] gave evidence for localization based on finite ladders and the initial Lanczos coefficients. Kos and Nielsen [1, 11 December 2026 preprint, §§VI B–E] report departures from the early power law at greater depth. For the above coupling their variational calculation reports $G(10^6)\\ge0.17$ [1, Table I and Eq. (42)]. The fixed trial states have nonzero energy residuals, so their lower bounds vanish as $T\\to\\infty$. The authors explicitly leave survival in that limit open.\n\nThe supplied small integer certificates give $G(1000)>0.79455209$ and $w<0.94063787$. They independently check the conventions and boundary terms, without reproducing the large matrix-product-state calculation of [1].",
+  "settled": [],
+  "still_open": null
+ },
+ "other_problems": [],
+ "results": [
+  {
+   "id": "PCR-2039",
+   "problem": "PC-90128",
+   "submitted": "2026-12-17",
+   "grade": "C",
+   "result": "For every $\\delta_L\\to0$ with $\\liminf L\\delta_L>0$ the wall weight of $H_L$ in $[-\\delta_L,\\delta_L]$ converges to $w$, and $G_L(T_L)\\to w$ for $T_L\\to\\infty$ with $T_L=O(L)$. Finite certificates give $w\\le 4547150992619878301493433/4835703278458516698824704<0.940328786$ and $0.8353073617<G(1000)<0.940328815$.",
+   "holds_under": "Spin-1/2 XY ladder at coupling ratio three (leg 1, rung 3), with the normalization used by Kos and Nielsen.",
+   "open": "It does not settle whether the zero-energy weight $w$ is positive.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "The four certificate integers were reproduced by the author's verifier and by an independent orbit count over an explicit bond list.",
+     "The exact rational bounds follow from these integers.",
+     "The finite-size window and time-scaling limits were confirmed by reading the proof.",
+     "The value 0.830 in Table I of Kos and Nielsen was looked up; the new lower bound at T = 1000 exceeds it."
+    ],
+    "not_checked": [
+     "The floating-point searches that produced the trial vectors were not rerun; the claims do not depend on them.",
+     "The match of the normalization with the official problem statement could not be confirmed.",
+     "The limit theorems were checked at referee-sketch level only."
+    ]
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-5185",
+    "PCR-5579"
+   ],
+   "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/057cfcb2576b9a8b34b238820aa67bb5b32db7f6/problems/PC-090128-xy-ladder",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/2039",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-2039.json"
+  },
+  {
+   "id": "PCR-5185",
+   "problem": "PC-90128",
+   "submitted": "2026-12-22",
+   "grade": "C",
+   "result": "The wall mass in dyadic windows $L_j=2^j$ of half-width $1/(2^j\\sqrt{j})$ converges to $w$ outside a set of indices $j$ of finite harmonic weight. Every zero mode with wall overlap obeys a quantitative tail lower bound, and an exact integer calculation gives $w<0.94032$.",
+   "holds_under": "Spin-1/2 XY ladder with the wall operator of the earlier work. The exceptional set of window indices is not explicit and depends on an unknown vector; the tail bound is only a necessary condition.",
+   "open": "Positivity of the zero-energy wall weight remains undecided.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "Outward injectivity and the tail obstruction were derived again analytically, with small shells also checked numerically.",
+     "The dyadic window convergence was verified by reading and re-deriving the proof.",
+     "The integer descent was rerun, and the final vector was checked with an independent explicit bond-list operator."
+    ],
+    "not_checked": [
+     "The author's own test covers injectivity only for shells 1 to 3 and does not test the tail inequality; the general case rests on the written argument."
+    ]
+   },
+   "builds_on": [
+    {
+     "id": "PCR-2039",
+     "relation": "uses"
+    }
+   ],
+   "used_by": [
+    "PCR-5579"
+   ],
+   "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/488628aadae32ccd0263b72f2ce4106f0d533ee2/problems/PC-090128-extension",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/5185",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-5185.json"
+  },
+  {
+   "id": "PCR-5579",
+   "problem": "PC-90128",
+   "submitted": "2026-12-23",
+   "grade": "B",
+   "result": "Every normalizable eigenvector in the wall representation has, on either side, defect counts $d_r$ with $\\liminf[r!(d_r+d_{r+1})]^{1/r}\\ge1/1024$. An inequality bounds the zero-energy wall overlap, and under summable conditional neighboring-defect probabilities the lower bound becomes exponential.",
+   "holds_under": "Spin-1/2 XY ladder with leg coupling 1 and rung coupling 3. The exponential bound needs the stated summability condition.",
+   "open": "The zero-energy atom may still vanish or be positive, and the published upper bound on the overlap is not improved numerically.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "The spin-lowering recurrence, the weighted commutator estimate and the tail bound were re-derived.",
+     "The overlap inequality and the variable-weight estimate with its consequences were checked analytically.",
+     "The author's program was rerun, and an independent exact diagonalization on small ladders agreed."
+    ],
+    "not_checked": [
+     "The exact exponent and constant of the earlier obstruction used for comparison were not checked against its proof.",
+     "The overlap inequality is numerically vacuous at present, as the author states."
+    ]
+   },
+   "builds_on": [
+    {
+     "id": "PCR-2039",
+     "relation": "uses"
+    },
+    {
+     "id": "PCR-5185",
+     "relation": "improves"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/fykuang02/PC-90128/tree/v1",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/5579",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-5579.json"
+  }
+ ]
+}

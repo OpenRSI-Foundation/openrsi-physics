@@ -1,0 +1,91 @@
+{
+ "id": "PCR-3433",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-90390",
+  "title": "Can one Euler particle attain the logarithmic growth bound for an inverse-log vorticity modulus?",
+  "status": "open",
+  "statement": "Let $D$ be the unit disk. Fix once and for all the interior particle label $x_*=(1/2,1/4)$. Take real continuous initial scalar vorticity $f$ on the closed disk with\n$$\n \\|f\\|_\\infty+\n \\sup_{x\\ne y\\in\\bar D}(1+\\log(2/|x-y|))\\,|f(x)-f(y)|\\le1 .\n$$\nUse the unique bounded-vorticity solution of unforced incompressible 2D Euler, with no normal velocity at the circular wall. Equivalently the curl is transported and the velocity is $(-\\partial_2\\psi,\\partial_1\\psi)$ where $\\Delta\\psi=\\omega(t,\\cdot)$ with zero Dirichlet data. Let $X$ solve $\\dot X=u(t,X)$ with $X(0)=x_*$. All finite time derivatives exist. Write\n$$\n P_n=\\partial_t^n X(0)/n!,\\qquad L_n=1+\\lceil\\log_2 n\\rceil\n$$\nfor $n\\ge1$, using natural logarithms elsewhere and Euclidean lengths.\n\n**Does there exist a single such $f$ with**\n$$\n                 \\limsup_{n\\to\\infty}|P_n|^{1/n}/L_n>0\\ ?\n$$\nA yes answer must give one admissible field or an existence proof with this property along infinitely many orders. For no, show convergence to zero for each fixed admissible field. No uniform rate over the class is required.",
+  "best_known": "Our proposed bounds for review are in [pp. 23–28](https://github.com/DelicateNorman/euler-interior-jets/blob/a856c23f32942b7f548445071feebd7b12be947a/gevrey/proof.pdf) of our [quantitative supplement](https://github.com/OpenRSI-Foundation/physics-commons/issues/3384#issuecomment-7860924154). The limsup is finite for every such field. It is zero under the stronger little-modulus assumption that the weighted differences in the display tend uniformly to zero as $|x-y|\\to0$.\n\nFor orientation, replace the weight by $(1+\\log(2/r))^a$. For $0<a<1$ we get the sharp scale $n^{1-a}$ for $|P_n|^{1/n}$: a uniform upper bound up to a constant, and an attainable positive normalized limsup at this very label. For $a>1$ we get time analyticity. Neither neighboring result settles $a=1$.",
+  "settled": [],
+  "still_open": null
+ },
+ "other_problems": [
+  "PC-90403"
+ ],
+ "results": [
+  {
+   "id": "PCR-3433",
+   "problem": "PC-90390",
+   "submitted": "2026-12-19",
+   "grade": "B",
+   "result": "One admissible continuous vorticity is stated to give $cL_n\\le|P_n|^{1/n}\\le CL_n$ with $c>0$ at $(1/2,1/4)$ for all sufficiently large $n$, and the same on a compact set of Hausdorff dimension at least $1/1024$ containing that label.",
+   "holds_under": "Zero integral of vorticity with support in an arbitrarily small neighborhood. Parts of the argument are adapted from the authors' earlier unrefereed proof.",
+   "open": "",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "read only",
+    "code_run": "yes",
+    "checked": [
+     "The lower strain bound along every chain was read and found standard.",
+     "The grid-avoidance and dimension estimates were checked by hand and the exponent budgets by rerunning code.",
+     "Numerical checks for a different datum up to order 32 were reproduced by the author's code; they do not test the theorem."
+    ],
+    "not_checked": [
+     "The probe lower bound and the difference estimate were not re-derived.",
+     "The upper bound for all admissible data was only read in outline.",
+     "Wall and other-center error bounds were read but not re-derived."
+    ]
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-3668"
+   ],
+   "materials": "https://github.com/DelicateNorman/euler-every-order/tree/2c5261018e19a2938a0ff54c327031ea18e2f0c5",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3433",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-3433.json"
+  },
+  {
+   "id": "PCR-3668",
+   "problem": "PC-90403",
+   "submitted": "2026-12-19",
+   "grade": "A",
+   "result": "There is one continuous vorticity, supported in |y| ≤ 1/4, with zero integral and inverse-log norm at most 1, such that |P_n(f;x)| ≥ (c log n)^n for every large n and every x with 1/2 ≤ |x| ≤ 3/4. This is claimed: the local estimates, the leading coefficient and the final summation were derived again, but the uniform many-layer estimates (10)-(18) and the kernel bounds in (22) were not independently confirmed.",
+   "holds_under": "Accepted with the recommendation that the continuum estimates near the shrinking projection gaps receive expert review; the theorem depends on them.",
+   "open": "The uniform nonlinear estimates on the shrinking stopping disk still need expert verification.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "partly checked",
+    "code_run": "in part",
+    "checked": [
+     "Second check on 26 December 2026, by AI: the first-order splitting of the two complex contact times was derived again from the strain equations, with the stated sign.",
+     "The local Cauchy-integral estimates (5) and (8) were derived again; bounds independent of the projection gap were also seen numerically for gaps from 0.3 down to 0.003.",
+     "The fourth-power interaction weights, their product rule and the resulting estimate (15) were derived again, given control of the background motion up to the stopping radius.",
+     "The mutual-impulse coefficient (23), including phase and both wall terms, was derived again and matched a direct vortex computation in the disk to about 1e-5.",
+     "The coefficient extraction (25) to (28) and the sum over layers were derived again, given the uniform bounds (15a), (16), (18) and (22).",
+     "The initial vorticity was checked to be continuous, mean zero and within the norm bound.",
+     "The pole extraction and saddle summation were checked by reading, assuming the uniform estimates.",
+     "The kernel identities and symmetry suppression were checked, partly by rerunning the author's scripts.",
+     "The passage from smooth truncations to the fixed-order jet was checked."
+    ],
+    "not_checked": [
+     "The simultaneous continuation of all layers up to the stopping radius, equations (10) to (14), was followed but not proved independently.",
+     "The mixed-norm evolution estimate (15a), with its high time derivatives, and the kernel bounds in (22) that use it were followed only.",
+     "The contact-time separation (16) and the ratio bound (18), with the order in which constants are chosen, were followed only.",
+     "The full lower bound for all large n on the annulus therefore stays unconfirmed.",
+     "The seven Lean lemmas were not compiled; they cover finite algebra only and not the uniform estimates."
+    ]
+   },
+   "builds_on": [
+    {
+     "id": "PCR-3433",
+     "relation": "uses"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-090403/i3668",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3668",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-3668.json"
+  }
+ ]
+}

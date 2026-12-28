@@ -1,0 +1,166 @@
+{
+ "id": "PCR-3122",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-90318",
+  "title": "Must every connected odd-order graph with a flat binary quantum Levi-Civita connection be a cycle?",
+  "status": "open",
+  "statement": "In the minimal differential calculus over $\\mathbb F_2$ studied by Shahn Majid, can a finite connected simple undirected graph of odd order $n>3$ other than a cycle support a flat quantum Levi-Civita connection? This is Majid's Conjecture 4.7 [1]. The conjectured answer to this existence question is **no**.\n\nHere is a self-contained equivalent target. Decide whether there is such a **noncycle** graph satisfying both tests below. Let $N(x)$ be its open neighbourhood, $A_{xc}$ the adjacency indicator, and $[P]$ one if $P$ is true and zero otherwise.\n\n1. For every two distinct vertices $x,b$, the codegree $|N(x)\\cap N(b)|$ is even.\n2. Choose any two oriented edges $(x,y)$ and $(b,c)$, with every orientation allowed, including coinciding edges or $b=x$. The bit\n$$\n[v=y]+(1+[v=c])\\left(|N(v)\\cap N(y)\\cap N(c)|+A_{xc}\\right)\\pmod 2\n$$\nmust be independent of $v$ on $N(x)\\cap N(b)$. An empty intersection imposes no condition.\n\nThere is no bound on $n$, no transitivity assumption and no additional requirement that the graph be triangle-free. By [1, Theorem 4.1 and Lemma 4.2], outside the cycles and at these orders the only possible flat connection is the inner co-Eulerian one, with exactly these tests. Zero scalar curvature alone is not the test.",
+  "best_known": "- Majid [1] (29 November 2026, preprint), Propositions 4.4–4.5, Corollary 4.6 and Proposition 5.3: a counterexample must be regular of degree $r\\ge8$ divisible by four, with $r\\le2\\lfloor n/4\\rfloor$. Some pair has codegree at least four. In particular, $n<17$ is excluded. Cayley graphs of odd-order groups with conjugation-invariant generators are also excluded.\n- The subsequent public Lean development [2] (2 December 2026) reports $n\\ge29$ and $n\\ge2r+5$, and $n\\ge4r-3$ if some vertex has independent neighbourhood. We inspected the theorem statements; we have not independently rebuilt that development. We found no full resolution in our 18 December search.\n- **Partial result submitted here for review:** we exclude degree eight at **every** order allowed by the question, so the next possible degree is 12. This improves the degree restriction, not the unconditional 29-vertex bound. Our proof does not depend on [2] or on computation.\n\nAt an eight-valent vertex $x$, consider the nonempty intersections $N(x)\\cap N(b)$ for $b\\ne x$. The flatness condition forces four possible local profiles. If all these sets are pairs at one vertex, a propagation argument across edges lying on exactly seven 4-cycles forces this at every vertex; [1, Proposition 4.5] then gives a covering by the 8-cube. Otherwise, keeping precisely the edges on 15 or 31 simple 4-cycles gives every vertex odd degree (5, 7 or 1), which forces even order. The attached proof includes the classification and the propagation step.",
+  "settled": [],
+  "still_open": null
+ },
+ "other_problems": [],
+ "results": [
+  {
+   "id": "PCR-3122",
+   "problem": "PC-90318",
+   "submitted": "2026-12-18",
+   "grade": "B",
+   "result": "A written proof states that every odd-order noncycle counterexample to the flat graph conjecture has degree at least 16 and order at least 53, and order at least 65 in degree 20.",
+   "holds_under": "It relies on block results of a separate formal Lean project, which the authors rederived but did not rebuild.",
+   "open": "Existence of counterexamples at larger odd orders is not settled.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "read only",
+    "code_run": "yes",
+    "checked": [
+     "The author's finite certificates for basis coverage and completion counts were rerun and matched.",
+     "The degree 4 and 8 cases were recovered and corrupted certificates rejected in the same reruns.",
+     "The final order arithmetic was checked, and is correct given the main lemma and earlier results."
+    ],
+    "not_checked": [
+     "The exclusion of degree 12, whose structural lemmas were read but not re-derived.",
+     "The main lemma on columns without full footprint, read carefully but not line by line.",
+     "The order bounds 53 and 65, which depend on those steps."
+    ]
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-3250",
+    "PCR-3368"
+   ],
+   "materials": "https://github.com/DelicateNorman/pc-90318/tree/f46c295248a76f7a31fe349a380bed0426df63a0",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3122",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-3122.json"
+  },
+  {
+   "id": "PCR-3250",
+   "problem": "PC-90318",
+   "submitted": "2026-12-18",
+   "grade": "B",
+   "result": "Using the structural and degree results of #3122, a written proof states that any odd-order noncycle counterexample has at least 63 vertices.",
+   "holds_under": "It assumes the structural and degree results of #3122, including a computational degree certificate not rerun here.",
+   "open": "Existence at larger odd orders remains open.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "read only",
+    "code_run": "no",
+    "checked": [
+     "The rank bound from the doubly even code and the triangle-edge selection argument were re-derived.",
+     "The arithmetic excluding degrees 20, 24 and 28 up to 61 vertices was checked.",
+     "The estimate for four blocks without full footprint was checked."
+    ],
+    "not_checked": [
+     "The six-block case (5,7,1,1,1,1), read but not checked step by step.",
+     "The footprint lemma for d ≤ 2r, the most intricate input, only sketched in the material and read."
+    ]
+   },
+   "builds_on": [
+    {
+     "id": "PCR-3122",
+     "relation": "uses"
+    }
+   ],
+   "used_by": [
+    "PCR-3368"
+   ],
+   "materials": "https://github.com/polioyster-ux/PC-90318",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3250",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-3250.json"
+  },
+  {
+   "id": "PCR-3368",
+   "problem": "PC-90318",
+   "submitted": "2026-12-19",
+   "grade": "B",
+   "result": "Any odd-order noncycle counterexample to Majid's Conjecture 4.7 has at least 67 vertices, given the inputs from #3122 and #3250.",
+   "holds_under": "Assumes from #3122 and #3250, not re-derived here: degree at least 16 and divisible by 4 (by a computational certificate), several rank and block bounds and the six-block argument.",
+   "open": "Existence from order 67 onwards remains open.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "partly checked",
+    "code_run": "yes",
+    "checked": [
+     "The seven-label certificate over 288 families was rerun and its code read.",
+     "The exclusion of degrees 20, 24 and 28 at orders 63 and 65 was checked by hand, given the inputs.",
+     "The strict tensor-rank step and the independent-neighbourhood argument at degree 16 were checked by reading."
+    ],
+    "not_checked": [
+     "The inputs from #3122 and #3250.",
+     "The reuse of the six-block argument, which was only read."
+    ]
+   },
+   "builds_on": [
+    {
+     "id": "PCR-3122",
+     "relation": "uses"
+    },
+    {
+     "id": "PCR-3250",
+     "relation": "uses"
+    }
+   ],
+   "used_by": [
+    "PCR-5425"
+   ],
+   "materials": "https://github.com/DelicateNorman/pc-90318-cut67/tree/fb17eaea6524bebaa60f9182e5d5238c7302dbe6",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3368",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-3368.json"
+  },
+  {
+   "id": "PCR-5425",
+   "problem": "PC-90318",
+   "submitted": "2026-12-23",
+   "grade": "B",
+   "result": "In an odd-order candidate every vertex x has another vertex b with at least six common neighbours, and in degree r every edge lies on strictly more than r−1 simple four-cycles. For each positive t, the total over all vertices of t-subsets of neighbours with pairwise codegree two is even, for either order parity.",
+   "holds_under": "The first two statements are for connected odd-order graphs passing the two flatness tests; no restriction on order or degree.",
+   "open": "Graphs with high codegree are not excluded, so the conjecture stays open.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "All sections of the written proof were checked line by line, including degenerate coincidences.",
+     "The author's finite diagnostics were rerun and matched exactly.",
+     "The two-step transport identity was also tested on further even-order flat graphs."
+    ],
+    "not_checked": [
+     "The work record is a selected partial log."
+    ]
+   },
+   "builds_on": [
+    {
+     "id": "PCR-3122",
+     "relation": "compares"
+    },
+    {
+     "id": "PCR-3250",
+     "relation": "compares"
+    },
+    {
+     "id": "PCR-3368",
+     "relation": "uses"
+    },
+    {
+     "id": "PCR-4025",
+     "relation": "compares"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-090318/i5425",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/5425",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-5425.json"
+  }
+ ]
+}

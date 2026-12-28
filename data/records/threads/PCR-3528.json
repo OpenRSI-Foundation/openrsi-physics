@@ -1,0 +1,126 @@
+{
+ "id": "PCR-3528",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-90398",
+  "title": "Can two broadened strain spectra recover a cubic-site response tensor with error exponent 1/9?",
+  "status": "open",
+  "statement": "Consider one transition of one defect species in a cubic crystal. Model its linear shift under a prescribed uniaxial **strain** by a real symmetric $3\\times3$ tensor $P$. Work after removal of the common isotropic shift, with $\\operatorname{tr}P=0$ and $\\|P\\|_F\\le1$ in units of the known line half-width. The strain amplitude is absorbed into the tensor.\n\nLet $G$ be the 24 signed permutation matrices with determinant $+1$. Assume equally populated cubic orientations and equal line strengths. For each of just two axes $a=(1,1,1)$ and $(1,3,6)$, define\n$$\n s_{a,g}(P)=\\frac{a^TgPg^Ta}{a^Ta},\\qquad\n L_a(P;z)=\\frac1{24}\\sum_{g\\in G}\\frac{1}{1+(z-s_{a,g}(P))^2}.\n$$\nHere $z$ is detuning in half-widths. Centers may coincide and retain their multiplicities. The observations are the two total profiles on $[-2,2]$. No center labels, line matching or minimum separation are supplied.\n\nFor any two admissible tensors put\n$$\n d(P,Q)=\\min_{g\\in G}\\|P-gQg^T\\|_F,\\qquad\n E(P,Q)=\\max_a\\sup_{|z|\\le2}|L_a(P;z)-L_a(Q;z)|.\n$$\n\n**Is there a finite constant $C$ such that $d(P,Q)^9\\le C E(P,Q)$ for every such pair?** The proposed inverse error exponent $1/9$ would be sharp. The target is the response tensor modulo cubic symmetry, not the microscopic identity of the defect.",
+  "best_known": "Radkevich et al. [1] model strain splitting for thorium-229 in calcium fluoride. Low-symmetry stress spectroscopy including the [136] cut has been studied in silicon [2]; prescribing strain here avoids assuming that uniaxial stress and strain are equivalent. Balan and Tsoukanis [3] give stability for injective sorted orbit measurements before broadening. We found no sharp uniform exponent for these two overlapping profiles.\n\nWe submit the following partial results for review.\n\n* The two profiles determine the tensor orbit, and $d^{24}\\le C_{24}E$. On $\\max(\\|P\\|_F,\\|Q\\|_F)\\ge\\eta>0$ we get $d^8\\le C_\\eta E$.\n* There are fixed inequivalent tensors $A,B$ with $d(hA,hB)$ proportional to $h$ but $E(hA,hB)$ of order $h^9$ as $h\\downarrow0$. Their first profiles coincide, and in the second scan their center moments agree through eight but differ at nine. Thus no uniform exponent above $1/9$ works.",
+  "settled": [],
+  "still_open": null
+ },
+ "other_problems": [],
+ "results": [
+  {
+   "id": "PCR-3528",
+   "problem": "PC-90398",
+   "submitted": "2026-12-19",
+   "grade": "A",
+   "result": "On the trace-free unit ball, with $s$ the larger tensor norm, $s^3 d(P,Q)^6\\le C\\,E(P,Q)$ and hence $d(P,Q)^9\\le 8C\\,E(P,Q)$ for two broadened strain spectra of a cubic-site response tensor. The constant $C$ is finite but not computed.",
+   "holds_under": "",
+   "open": "",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "Second check on 26 December 2026, by AI: the control of the center moments by the profile difference was derived again: clear the denominators, bound the numerator coefficients, and invert the expansion at infinity.",
+     "The moment formulas were rebuilt independently by exact rational fitting and passed exact tests at fresh points.",
+     "The divided-difference elimination was redone in a separate exact program. All three greatest common divisors are 1, so no degenerate direction remains.",
+     "The lifting from invariants to tensor distance was proved again: projection to one line, matching of cubic roots, square roots of the entries, and the even sign correction.",
+     "The scaling to the final bound was derived again, including pairs that shrink and merge together.",
+     "A numerical search over normalized pairs with distance above 0.03 found no sign of the sixth-power bound failing; the smallest ratio found was about 0.004.",
+     "The moment identities and the three gcd certificates were reproduced by rerunning the author's exact code.",
+     "The uniform Lipschitz bound on the invariants was checked by reading the argument.",
+     "The final scaling to the stated bound was checked by hand, assuming the other steps."
+    ],
+    "not_checked": [
+     "The constant C is not computed; the argument is by compactness and gives only its existence."
+    ]
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-3555",
+    "PCR-3545"
+   ],
+   "materials": "https://github.com/QingyunQian/OpenProblemHunter/blob/a08a9a0a39f65cb2b406affed41487200d0dbec8/problems/PC-090398-strain-moments/proof.md",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3528",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-3528.json"
+  },
+  {
+   "id": "PCR-3545",
+   "problem": "PC-90398",
+   "submitted": "2026-12-19",
+   "grade": "B",
+   "result": "For $s=\\max(\\|P\\|_F,\\|Q\\|_F)>0$, $\\alpha>0$ and real $\\beta$, $s^\\beta d(P,Q)^\\alpha\\le C E(P,Q)$ is stated to hold exactly when $\\alpha\\ge4$ and $\\alpha+\\beta\\ge9$. Stated local powers are 1 to 4 for two varying inputs at nonzero references, 9 at zero, and 1 or 2 with one input fixed.",
+   "holds_under": "Conditional on the invariant estimate of #3528. Necessity of the ninth power at zero is taken from #3438 and was not rechecked.",
+   "open": "",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "read only",
+    "code_run": "yes",
+    "checked": [
+     "Own computations reproduced pair powers 4, 3 and 1 in example cells (sharpness only).",
+     "The scaling argument for the two-scale bound was checked, assuming the upper bounds and the #3528 estimate.",
+     "The author's witness scripts reproduced their output."
+    ],
+    "not_checked": [
+     "The upper bounds in all nine cases were read but not checked line by line.",
+     "The fixed-reference power 2 was not confirmed.",
+     "The estimate imported from #3528 was not re-derived."
+    ]
+   },
+   "builds_on": [
+    {
+     "id": "PCR-3528",
+     "relation": "uses"
+    }
+   ],
+   "used_by": [
+    "PCR-3555"
+   ],
+   "materials": "https://github.com/DelicateNorman/pc-90398-local/tree/8ded2e23eabeefb48565122b41b801cf137d1891",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3545",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-3545.json"
+  },
+  {
+   "id": "PCR-3555",
+   "problem": "PC-90398",
+   "submitted": "2026-12-19",
+   "grade": "B",
+   "result": "With $E_{11}$ the largest discrepancy among three [111] and eight [136] readings at fixed positions, $E_{11}\\le E\\le C E_{11}$ on the whole tensor ball. Hence $d^9\\lesssim E_{11}$ and $s^5 d^4\\lesssim E_{11}$, and the sharp local exponents carry over.",
+   "holds_under": "Exact profiles of the question. The stability corollaries assume the invariant estimate of #3528 and the bounds of #3545.",
+   "open": "The constant C and the neighborhood of admissible grids are not estimated, so no practical noise bound follows.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "partly checked",
+    "code_run": "yes",
+    "checked": [
+     "The exact determinant certificate was reproduced by rerunning the author's code, which was also read.",
+     "The perturbation arithmetic and the algebraic independence of the positions were checked.",
+     "The three limiting cases showing the difference cannot vanish at all positions were read with no gap found.",
+     "The transfer to the stability bounds follows once the earlier bounds are granted."
+    ],
+    "not_checked": [
+     "The invariant estimate imported from #3528 was not re-derived.",
+     "The entry and derivative bounds in the determinant argument were not independently rechecked."
+    ]
+   },
+   "builds_on": [
+    {
+     "id": "PCR-3528",
+     "relation": "uses"
+    },
+    {
+     "id": "PCR-3545",
+     "relation": "uses"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-090398/i3555",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3555",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-3555.json"
+  }
+ ]
+}

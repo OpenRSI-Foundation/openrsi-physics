@@ -1,0 +1,89 @@
+{
+ "id": "PCR-7336",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-755",
+  "title": "Ion versus electron heating by weakly collisional plasma turbulence",
+  "status": "partially_resolved",
+  "statement": "Consider a magnetized, nonrelativistic plasma of electrons and one ion species in which binary collisions are rare. Large-scale velocity and field fluctuations feed a cascade that reaches scales where the species interact differently with the fields. What determines the ratio of the rates at which the turbulent power ultimately heats ions and electrons? The goal is to predict that ratio from measurable plasma and turbulence parameters and determine which kinetic energy-transfer channels, including wave–particle resonances, stochastic motion and reconnection, contribute in a given regime. Weak collisions can still be required for irreversible thermalization after these transfers.",
+  "best_known": null,
+  "settled": [
+   "Afshari et al. (2024, Nature Communications) used field-particle correlations in one Earth magnetosheath interval to directly identify ion cyclotron damping, distinguish it from electron Landau damping, and estimate the ion-to-electron heating partition.",
+   "Adkins et al. (2025, Astrophys. J.) combined theory and reduced kinetic simulations in the low-beta limit to predict a sharp dependence of the ion-to-electron heating ratio on turbulence imbalance and plasma beta.",
+   "Kawazura, Barnes, and Schekochihin used gyrokinetic simulations of a proton–electron plasma and found that the ion-to-electron heating ratio varies strongly with plasma beta and only weakly with the temperature ratio.",
+   "Xu et al. analyzed MMS spacecraft data to estimate ion energization pathways and infer a diamagnetic-drift contribution in their observational sample, while leaving the role of coherent structures open."
+  ],
+  "still_open": "Determine from measurable large-scale plasma and turbulence parameters the ratio of turbulent ion-to-electron heating rates in a magnetized, nonrelativistic, weakly collisional electron-ion plasma, and identify which kinetic energy-transfer channels (resonances, stochastic motion, reconnection) contribute in each regime."
+ },
+ "other_problems": [
+  "PC-4227"
+ ],
+ "results": [
+  {
+   "id": "PCR-7336",
+   "problem": "PC-755",
+   "submitted": "2026-12-25",
+   "grade": "C",
+   "result": "The 2D PIC archive omits the initial Alfvén current, removes 90.47% of the motional electric-field energy at t = 0, and has 1/ppc inter-species equilibration of 75 to 89 standard errors. A patched initialization cuts the start-up burst about 12 to 14 times.",
+   "holds_under": "2D relativistic PIC, $m_i/m_e=25$; the patched solver was shown for one case, one seed and t ≤ 16.",
+   "open": "The physical ion-to-electron heating ratio at realistic mass ratio and scale separation is not determined.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "Run completeness and the ppc 16 to 32 energy shifts were recomputed from the raw data.",
+     "Both initialization defects and the effect of the patch were reproduced by compiling the supplied solvers.",
+     "A rebuilt zero-wave control reproduced the 1/ppc ion cooling."
+    ],
+    "not_checked": [
+     "That the ratios extrapolated to 1/ppc = 0 are converged values; only partial support.",
+     "Other control cases and ablations were not rerun, and the 512-run archive was not regenerated."
+    ]
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-7345"
+   ],
+   "materials": "https://github.com/xiaohuang-6/pc-755-alfven-pic-heating-partition/tree/a70c9565e3d731a110984f811c342ef621e3b104",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/7336",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-7336.json"
+  },
+  {
+   "id": "PCR-7345",
+   "problem": "PC-4227",
+   "submitted": "2026-12-25",
+   "grade": "C",
+   "result": "In 512 two-dimensional particle-in-cell runs of decaying imbalanced Alfvénic fluctuations, all start without the electron current the initial wave field requires. In four repaired single runs the ion to electron kinetic-energy gain ratio, measured from the same initial state, rises from 0.24 to 0.42 to about 0.40 to 0.65, a factor of 1.3 to 1.7.",
+   "holds_under": "Decaying fluctuations in 2D, mass ratio 25, equal temperatures, electron beta 0.025 and 0.1, four imbalances. The end-point ratios oscillate and are not steady heating rates.",
+   "open": "The forced steady state, the heating ratio Qi/Qe and the transition to the helicity-barrier regime stay open.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "partly checked",
+    "code_run": "in part",
+    "checked": [
+     "Rerun of the author's analysis, plus a separate script for the 16 group means, confirmed the archive statistics.",
+     "Recompiled and rerun solvers reproduced one full repaired run and the early-time wave-energy changes."
+    ],
+    "not_checked": [
+     "Three of the four full repaired runs were not rerun past early times, and their raw output is not archived.",
+     "The thermal control runs were only partly checked and differed from the submitted values at one beta."
+    ]
+   },
+   "builds_on": [
+    {
+     "id": "PCR-7317",
+     "relation": "compares"
+    },
+    {
+     "id": "PCR-7336",
+     "relation": "uses"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/xiaohuang-6/pc-4227-imbalanced-alfven-heating/tree/2dc5b9a9206d7f04c0e085f23174c940abc4f12f",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/7345",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-7345.json"
+  }
+ ]
+}

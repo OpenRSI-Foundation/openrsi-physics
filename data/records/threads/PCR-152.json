@@ -1,0 +1,84 @@
+{
+ "id": "PCR-152",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-385",
+  "title": "Optimal symmetric error exponent of adaptive quantum illumination",
+  "status": "partially_resolved",
+  "statement": "Consider binary symmetric hypothesis testing over n uses of a single-mode bosonic channel modeling optical target detection in thermal background noise of fixed mean photon number N_B > 0. Under hypothesis H_0 (target absent), each use is the thermal replacer channel E_{0, N_B} outputting a thermal state of mean photon number N_B independent of the input; under H_1 (target present) with fixed reflectivity eta in (0, 1), each use is the thermal-loss channel E_{eta, N_B / (1 - eta)} so vacuum input yields the same background under both hypotheses. Allow general adaptive protocols with unlimited noiseless quantum memory and retained idlers, where the k-th input state is prepared conditioned on the previous k - 1 returns, subject to the local per-use mean signal-photon constraint E_{H_i}[a_k^dagger a_k] <= N for every k = 1, ..., n and both hypotheses i = 0, 1 (with fixed N > 0). For equal prior probabilities, determine the exact asymptotic symmetric error exponent lim_{n -> infinity} -(1/n) ln P_{e, min}^{(n)}(eta, N_B, N) as an explicit function or variational formula of (eta, N_B, N), and establish whether non-adaptive parallel ancilla-assisted strategies attain the same exponent.",
+  "best_known": null,
+  "settled": [
+   "Pirandola et al. (2019) bounded adaptive finite-dimensional single-photon quantum illumination via port-based teleportation, leaving a gap to achievable bosonic thermal-channel performance.",
+   "Nair and Gu (2020) proved a converse lower bound on Bayesian error probability for arbitrary energy-constrained non-adaptive parallel transmitters in the thermal quantum illumination channel.",
+   "Pannu, Helmy and El Gamal (2024) attained the leading weak-reflectivity parallel exponent in an asymptotic high-dimensional block construction and analyzed a variable-stopping sequential strategy under a prior-averaged photon budget.",
+   "Jing-Hong Han (2026) gave a Lean-verified proof that adaptive protocols strictly beat non-adaptive parallel ones under the fixed-length per-use energy bound: at η = 1/4, N_B = 1/100, N = 1/256, an adaptive protocol gives error ≤ exp(-M/768) for M ≥ 10⁶, beating the Nair-Gu parallel converse log(101/76)/256.",
+   "Kangqiao Liu (2026) claims that for N_B=B>0, N>0 and 0<η<1 the exact adaptive equal-prior exponent is F(N)=η N log(1+1/B) − ∫_0^1 log(1 − η N t/((B+t)(N+1−t))) dt, and every parallel strategy has exponent at most −N log(1−η/(1+B)) < F(N)."
+  ],
+  "still_open": "Verify or refute the claimed all-parameter exact adaptive exponent and strict separation. Determine the exact optimal exponent of non-adaptive parallel strategies (the Nair-Gu upper bound is known) and the exponent under stricter conditional per-record or peak photon-number constraints, which exclude rare high-energy final uses."
+ },
+ "other_problems": [],
+ "results": [
+  {
+   "id": "PCR-152",
+   "problem": "PC-385",
+   "submitted": "2026-12-03",
+   "grade": "B",
+   "result": "At reflectivity 1/4, return background 1/100 and per-use mean signal budget 1/256, a fixed-length adaptive protocol has equal-prior error at most exp(−M/768) for every M ≥ 1,000,000. This exponent exceeds the Nair-Gu parallel converse log(101/76)/256.",
+   "holds_under": "This single parameter point; the energy cap holds under each hypothesis at every use.",
+   "open": "The exact optimal exponent over the full parameter range remains open.",
+   "evidence": {
+    "level": "Machine-verified",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "The submitted Lean theorem and witnesses were matched; the Lean replay relies on the recorded sandbox checker run.",
+     "The detector probabilities, energy bound and error tail were recomputed independently.",
+     "The published parallel converse was checked to apply to the same channel pair and energy limit."
+    ],
+    "not_checked": [
+     "The Lean proof was not recompiled by the reviewer."
+    ]
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-1049"
+   ],
+   "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-000385/i152",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/152",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-152.json"
+  },
+  {
+   "id": "PCR-1049",
+   "problem": "PC-385",
+   "submitted": "2026-12-15",
+   "grade": "A",
+   "result": "For return background B > 0, per-use mean signal budget N > 0 and reflectivity 0 < η < 1, the adaptive equal-prior error exponent is F(N) = ηN log(1+1/B) − ∫₀¹ log(1 − ηNt/[(B+t)(N+1−t)]) dt. Every parallel strategy has exponent at most −N log(1 − η/(1+B)), strictly below F(N).",
+   "holds_under": "The mean photon budget holds at every use under each hypothesis separately. It is a written proof with no official checker run.",
+   "open": "",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "The integral formula and its ordering were verified analytically, with high-precision and independent Fock-space checks.",
+     "The adaptive converse and the matching fixed-length protocol were audited in the proof.",
+     "The strict separation from parallel strategies was checked.",
+     "The author's diagnostic script was rerun and reproduced its log."
+    ],
+    "not_checked": [
+     "No formal verification; an expert reading is suggested."
+    ]
+   },
+   "builds_on": [
+    {
+     "id": "PCR-152",
+     "relation": "improves"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/KangqiaoLiu/physics-commons-solutions/tree/f46f7ebf9d3289b14e843a23417c071b4c4ed897/PC-385",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/1049",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-1049.json"
+  }
+ ]
+}

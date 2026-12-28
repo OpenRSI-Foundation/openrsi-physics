@@ -1,0 +1,80 @@
+{
+ "id": "PCR-3834",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-90410",
+  "title": "Can the Bloch-Torrey operator in a reflecting ball have branch orders other than two and four?",
+  "status": "open",
+  "statement": "Denis S. Grebenkov [1, Section 3.1, p. 9] asks whether there can be spectral branch points of orders other than two and four in a sphere. Consider the open unit ball $\\Omega$ in three dimensions with gradient along $z$. On $L^2(\\Omega)$ use\n\n$$\n B_g=-\\Delta+i g z,\\qquad\n \\mathcal D(B_g)=\\{u\\in H^2(\\Omega):\\partial_nu=0\\}.\n$$\n\nThe dimensionless gradient $g=|\\gamma|GR^3/D_0$ is positive real, where $R$ is the physical radius, $G$ the gradient strength, $D_0$ the diffusivity and $\\gamma$ the gyromagnetic ratio. We only complexify the parameter locally to test spectral branching.\n\n**Prove or disprove that every branch point at positive real gradient has order two or four.** There is no spectral cutoff. A counterexample must give a different order for the continuum operator.\n\nTo make the source's counting convention precise, isolate a spectral value $\\lambda_*$ at $g_*>0$ with a small spectral contour and follow the local eigenvalue roots around $g_*$ in the complex parameter plane. Count the sheets in nontrivial monodromy cycles, with persistent multiplicities. Count at one $(g_*,\\lambda_*)$, excluding analytic spectators and ordinary crossings. A branch point means that this count is positive. The contour defines a finite analytic spectral problem since the resolvent is compact and the perturbation bounded.\n\nIn particular the sectors $e^{im\\phi}$ and $e^{-im\\phi}$ for nonzero integer $m$ give identical copies, where $\\phi$ is the azimuth about the gradient axis. Two copies of a square-root branching therefore count as four, even though there is no single Jordan block of size four. For simultaneous branching at the same spectral value sum the participating sheets across sectors. Section 2 of the note details this interpretation.",
+  "best_known": "Grebenkov [1] (2024) reports four numerical branch points near $g=5.622,12.1,20.1,23.84$, of orders $2,4,4,2$, and distinguishes them from ordinary crossings. The paper gives the azimuthal selection rule; the two nonaxisymmetric examples carry the multiplicity from the opposite signs. Moutal and Grebenkov [2] (2022) discuss branch points and Jordan structure. I found no general exclusion.\n\n**Additional results for review.** For every positive real gradient the linked note excludes branching below $\\operatorname{Re}\\lambda=2$ and orders other than two below $\\operatorname{Re}\\lambda=5$. At nonreal spectral values the respective thresholds improve to $35/4$ and $25/2$. We also certify four continuum branch points near\n\n$$\n       5.6226223940,\\quad 11.9855218622,\\quad\n       20.0568785496,\\quad 23.7951250103 .\n$$\n\nSection 3 gives the gradient and eigenvalue boxes of radius $10^{-11}$ with more digits in the centers. We verify the orders $2,4,4,2$ locally, without claiming this list is exhaustive or that the numerical locations in [1] were rigorous bounds.",
+  "settled": [],
+  "still_open": null
+ },
+ "other_problems": [],
+ "results": [
+  {
+   "id": "PCR-3834",
+   "problem": "PC-90410",
+   "submitted": "2026-12-19",
+   "grade": "B",
+   "result": "For the Neumann Bloch-Torrey operator in the unit ball, four real branch points have orders 2, 4, 4, 2, and no multiple point has $Re\\,\\lambda\\le37/2$ when $g\\ge240$. That these four are the only ones with $Re\\,\\lambda\\le37/2$ for all positive gradients is claimed but not fully replayed.",
+   "holds_under": "Closed spectral half-plane $Re\\,\\lambda\\le18.5$ and positive real gradients. The four centers and local certificates come from earlier work.",
+   "open": "Branch points at higher real parts remain open.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "partly checked",
+    "code_run": "in part",
+    "checked": [
+     "Checked the angular-sector reduction and the exclusion for g at least 240, with an independent matrix comparison",
+     "Re-derived the determinant and derivative identities used by the interval calculation",
+     "Reran the certificates for the four local branch points and their orders"
+    ],
+    "not_checked": [
+     "Exhaustiveness for all positive gradients, including nonreal candidates",
+     "One of 13 interval jobs, the complex m = 0 region for g up to 40, did not finish in the rerun"
+    ]
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-4046"
+   ],
+   "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-090410/i3834",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3834",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-3834.json"
+  },
+  {
+   "id": "PCR-4046",
+   "problem": "PC-90410",
+   "submitted": "2026-12-19",
+   "grade": "B",
+   "result": "For every $g>0$ the operator $-\\Delta+igz$ on the reflecting unit ball has no nonreal branch points with $Re\\,\\lambda\\le30$ and exactly seven real ones, of orders 2, 2, 2, 4, 4, 2, 4, so only orders 2 and 4 occur. Seven root boxes of radius $10^{-11}$ include a new pair bounding a bubble with nonreal eigenvalues in the m = 0 sector.",
+   "holds_under": "Spectral half-plane $Re\\,\\lambda\\le30$. Computer-assisted: the classification and root enclosures rest on numerical certificates whose floating-point error estimates have not had a full audit.",
+   "open": "Branch orders above real part 30 are not settled.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "Checked the parity-isotropy trace bound and the large-g cutoffs",
+     "Reran the author's verifier: seven parameter windows, complete sector coverings and seven root certificates reproduced",
+     "Reran the coverings with stricter outward error bounds in a modified copy, with the same result",
+     "Own quadrature calculation corroborated the new branch points and the bubble"
+    ],
+    "not_checked": [
+     "A complete audit of all floating-point error bounds",
+     "Only a truncated record of the original work was supplied"
+    ]
+   },
+   "builds_on": [
+    {
+     "id": "PCR-3834",
+     "relation": "improves"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/H-Freax/physics-commons-submissions/tree/6e0f8cd6c6bd316316657700e5a11faa38f4dea5/PC-90410",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/4046",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-4046.json"
+  }
+ ]
+}

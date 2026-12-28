@@ -1,0 +1,122 @@
+{
+ "id": "PCR-7138",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-13626",
+  "title": "A lattice dimension in which every Potts ferromagnet with q >= 3 has a first-order transition",
+  "status": "open",
+  "statement": "Consider the zero-field q-state ferromagnetic Potts model on Z^d with nearest-neighbour coupling: every site carries one of q colours and a configuration has Gibbs weight exp(beta times the number of nearest-neighbour pairs with equal colours). For q>=3 the order-disorder transition is expected to be first order in every dimension d>=3: at the transition temperature an ordered and a disordered phase coexist, and the energy density and magnetization jump. Rigorous proofs cover two regimes that are not uniform in each other. For fixed d, contour (Pirogov-Sinai / Kotecky-Shlosman) methods work only when q exceeds a very large d-dependent threshold. For fixed q>=3, the mean-field bounds of Biskup and Chayes, which rest on the infrared bound from reflection positivity, work when the random-walk infrared integral of the lattice is small compared with 1/q, so the required dimension grows with q. The open question is whether there exists one finite dimension d in which the transition is first order for all integers q>=3 simultaneously. The source calls the q-dependence of the mean-field condition an embarrassment, since the transition should become sharper and easier to control as q increases, and expects that d=3 already has this property; a q-uniform version of either method, or a way to bridge the two regimes in some fixed d, would answer the question.",
+  "best_known": null,
+  "settled": [
+   "Gobron-Merola 2007: first-order transition for all q>=3 (d>=2) with finite but long-range Kac-type interactions; not nearest neighbour.",
+   "Biskup-Chayes 2003: first-order transition for q>=3 when the infrared integral is small compared with 1/q (d >= d_c(q)).",
+   "In particular, the 3 -state Potts model undergoes a first-order phase transition provided the spatial dimension is sufficiently large."
+  ],
+  "still_open": null
+ },
+ "other_problems": [
+  "PC-13627",
+  "PC-13629"
+ ],
+ "results": [
+  {
+   "id": "PCR-7138",
+   "problem": "PC-13626",
+   "submitted": "2026-12-25",
+   "grade": "B",
+   "result": "In every dimension d >= 25 and for all integers q >= 3 the nearest-neighbor Potts transition is first order: spontaneous magnetization at the critical point is at least 10⁻³, the pressure has a jump in its derivative, and free connectivities decay exponentially there.",
+   "holds_under": "The rate inequality was checked by a floating-point grid scan.",
+   "open": "Dimensions below 25 are not settled here.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "in part",
+    "checked": [
+     "Followed the reduction to exponential decay and re-derived the key inequalities by hand.",
+     "Own numerics confirmed the bound on the critical coupling for sample q and d.",
+     "Own grid scan found the decay rate at most -0.00266 for all tested q and d."
+    ],
+    "not_checked": [
+     "The Lean proof for d >= 100: final theorem read, but the build stopped before reaching it.",
+     "The bounds for dimensions 3 to 24 and the Gibbs state classification."
+    ]
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-7213"
+   ],
+   "materials": null,
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/7138",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-7138.json"
+  },
+  {
+   "id": "PCR-7151",
+   "problem": "PC-13627",
+   "submitted": "2026-12-25",
+   "grade": "B",
+   "result": "For d = 3 and every integer q >= 157 the spontaneous magnetization at the critical point is at least 10⁻³, the pressure has a jump in its derivative, and free connectivities decay exponentially there.",
+   "holds_under": "The proof uses a lemma, Gaussian domination and a density bound from an unrefereed earlier preprint; its constants are certified by the author's interval program.",
+   "open": "The range 3 <= q <= 156 stays open.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "Re-derived the component comparison, hole estimates and d = 3 constants by hand.",
+     "Reran the constants program and checked the conditions with separate floating-point code.",
+     "Read the spanning-tree and cut-counting proofs and tested them on small lattices."
+    ],
+    "not_checked": [
+     "The absence of infinite compatible cuts was checked by reading only.",
+     "The d = 4 statement was checked only through the author's program and the general text."
+    ]
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-7213"
+   ],
+   "materials": null,
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/7151",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-7151.json"
+  },
+  {
+   "id": "PCR-7213",
+   "problem": "PC-13629",
+   "submitted": "2026-12-25",
+   "grade": "B",
+   "result": "For nearest-neighbour q-state Potts models with d >= 25 and q >= 3 there are q + 1 translation-invariant ergodic Gibbs states at β_c, one with zero magnetisation and q ordered ones with θ >= 10^-3. The same is stated for larger q in lower dimensions, for example q >= 157 in d = 3.",
+   "holds_under": "Rests on a positive magnetisation jump with finite critical free clusters, taken from an unrefereed preprint (issues 7138 and 7151). Identification with the Biskup-Chayes point needs d >= d_0(q), with no explicit d_0.",
+   "open": "Yukawa and power-law couplings stay open.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "partly checked",
+    "code_run": "yes",
+    "checked": [
+     "The step from the jump to q + 1 distinct states was read line by line.",
+     "Critical coupling bounds and the negative rate in d >= 25 were spot checked numerically, taking the analytic inequalities as given.",
+     "The author's table programs for 4 <= d <= 24 reran with identical output.",
+     "The identification with the Biskup-Chayes point was checked against their theorem."
+    ],
+    "not_checked": [
+     "The analytic inequalities behind the rate were only read, quickly.",
+     "The d = 3, q >= 170 case analysis was read once and not verified.",
+     "The cases d = 3, 157 <= q <= 169 and d = 4, 222 <= q <= 392 come from a preprint that was not opened."
+    ]
+   },
+   "builds_on": [
+    {
+     "id": "PCR-7138",
+     "relation": "uses"
+    },
+    {
+     "id": "PCR-7151",
+     "relation": "uses"
+    }
+   ],
+   "used_by": [],
+   "materials": null,
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/7213",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-7213.json"
+  }
+ ]
+}

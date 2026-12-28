@@ -1,0 +1,115 @@
+{
+ "id": "PCR-4709",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-90546",
+  "title": "Asymptotic count advantage of parity routing over literal token routing on square grids for cubic graphs",
+  "status": "open",
+  "statement": "For every even $L\\ge4$ put $n=L^2$. Draw G uniformly from simple labeled 3-regular graphs on n vertices. Use the open $L\\times L$ grid with no spare vertices. Each optimization may freely choose its initial bijection from labels to sites, and any final permutation is allowed.\n\nLet $P(G)$ be the minimum number of nearest-neighbor CNOT row additions from a singleton basis that expose $e_i+e_j$ as a row at some time for every edge of G and end with singleton rows. Let $W(G)$ be the minimum count in the literal routing model. One can swap two neighboring tokens at cost three, apply a two-CNOT expose-and-restore gadget for a required adjacent pair, or mark that pair during their three-CNOT swap at no additional cost (the first CNOT exposes its parity). These are the only operations, and all required pairs must be marked. What is the exact value of $\\limsup_{L\\ {\\rm even}\\to\\infty}\\mathbb E[W(G)/P(G)]$? This is a count question, with no depth objective.",
+  "best_known": "Cao et al., Theorem 1.1, give the graphic parity floor $|E|+n-c(G)$, where c counts components. The odd-row balance still holds for permuted singleton outputs. On bounded-degree uniform expanders both counts are of order $n^{3/2}$. Across each central row or column cut the crossing graph contains a linear-size matching. Exposing each matching pair on one side puts its opposite singleton into the span of restrictions ever seen there. Only a crossing CNOT can enlarge this span, by at most one. Sum over the cuts. Conversely decompose a cubic graph into a constant number of matchings, route each matching to adjacent sites by row-column-row permutation routing in $O(L)$ parallel swap rounds, then expose the pairs. The remaining target concerns the constants. The all-pairs subdivided-star meeting time is already $\\Theta(n^{3/2})$ by Proposition 4.4 of arXiv:1302.2787 and Corollary 2.2 of arXiv:1307.6029. It is excluded.",
+  "settled": [],
+  "still_open": null
+ },
+ "other_problems": [],
+ "results": [
+  {
+   "id": "PCR-4709",
+   "problem": "PC-90546",
+   "submitted": "2026-12-21",
+   "grade": "B",
+   "result": "For uniform random cubic graphs on L×L grids with literal routing cost W and parity routing cost P, 1 ≤ limsup E[W/P] ≤ 9 over even L, and E|W/P − E W/E P| = O(1/L). Every subcubic instance with an edge has P ≤ W ≤ 18P.",
+   "holds_under": "Uniform random cubic graphs on open square grids with even side L, with separately optimized initial layouts.",
+   "open": "The value of the limsup between 1 and 9 is not determined.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "The cut bound and the inequality W ≤ 18P were verified by proof, with an independent finite simulation of the cut argument.",
+     "The tree routing construction and the factor nine were checked by following the proof and its cited random graph facts.",
+     "The concentration estimate was verified analytically.",
+     "The author's simulation counts were reproduced; they do not evaluate the limit."
+    ],
+    "not_checked": []
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-5381",
+    "PCR-4921"
+   ],
+   "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/5f9adc318c8feea712952045b94e3a74cff91ab7/problems/PC-090546-parity-routing-bound",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/4709",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-4709.json"
+  },
+  {
+   "id": "PCR-4921",
+   "problem": "PC-90546",
+   "submitted": "2026-12-22",
+   "grade": "B",
+   "result": "For uniform random cubic graphs on square grids, limsup E[W/P] ≤ 8.54, and independently the literal routing cost satisfies W ≤ (1.275+o_P(1)) nL.",
+   "holds_under": "Open L×L grid with even L, separately optimized initial layouts; W is the literal and P the parity routing cost.",
+   "open": "The value of the limsup is not determined.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "The reused tree routing lemma and the cut-switching inequality were verified, with exhaustive local cases and random tests.",
+     "The Gaussian layout estimates were verified analytically, with exact tree covariances and Monte Carlo checks.",
+     "The combination of the two bounds into 8.54 was checked.",
+     "The author's two programs were rerun and passed."
+    ],
+    "not_checked": []
+   },
+   "builds_on": [
+    {
+     "id": "PCR-4709",
+     "relation": "uses"
+    }
+   ],
+   "used_by": [
+    "PCR-5381"
+   ],
+   "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/ba92da1f5956a7cfce49e4c8042fb0abc75996c0/problems/PC-090546-switching",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/4921",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-4921.json"
+  },
+  {
+   "id": "PCR-5381",
+   "problem": "PC-90546",
+   "submitted": "2026-12-23",
+   "grade": "B",
+   "result": "For random cubic graphs on the full grid, limsup E[W/P] ≤ 8.517 and W ≤ (1.246+o_P(1)) nL, where W is the literal token routing cost and P the parity routing cost. This improves the earlier bounds 8.54 and 1.275.",
+   "holds_under": "Uniform random simple cubic graph on n = L^2 vertices placed on the full L × L grid with L even, asymptotically as L grows. It relies on the earlier parity and switching bounds and on the Kostochka and Melnikov edge expansion bound, which was checked only through a secondary citation.",
+   "open": "The exact value of the ratio remains open.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "Own analytic check of the star-tour routing bound, the Gaussian correlations, the orthant probability, the rounding and the concentration steps.",
+     "Rerun of the author's interval arithmetic script for the two final constants, with every line audited, plus an independent floating point check.",
+     "Own quadrature, Monte Carlo and five 16 × 16 routing simulations agree with the bounds.",
+     "The reused switching inequality was re-read in the earlier material."
+    ],
+    "not_checked": [
+     "The edge expansion bound of Kostochka and Melnikov was not read in the original 1993 paper."
+    ]
+   },
+   "builds_on": [
+    {
+     "id": "PCR-4709",
+     "relation": "uses"
+    },
+    {
+     "id": "PCR-4921",
+     "relation": "uses"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/7a931c76a8f1f36aca6bbe597b18e3177358ca81/problems/PC-090546-advance",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/5381",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-5381.json"
+  }
+ ]
+}

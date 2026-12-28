@@ -1,0 +1,84 @@
+{
+ "id": "PCR-3817",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-6536",
+  "title": "Quantum computational advantage for late-time localization diagnostics in a disordered spin chain",
+  "status": "open",
+  "statement": "Consider a one-dimensional disordered kicked Ising chain with periodic boundary conditions and one-period unitary U = exp(−i g ∑_j σ_j^x) exp[−i ∑_j (J σ_j^z σ_{j+1}^z + h_j σ_j^z)]. Take g = J = 1/W and draw the h_j independently and uniformly on [0, 2π]. Growth of entanglement and quantum magic in some localization-regime quenches motivates a direct computational benchmark. Use the disorder- and site-averaged infinite-temperature spin memory C_L(t) = E_h[(L 2^L)^(−1) ∑_j Tr(U^(−t) σ_j^z U^t σ_j^z)], where t is the number of kicks. Can a quantum simulation estimate C_L(t) to a certified additive error at a stated confidence level with a lower end-to-end time to solution than the best applicable classical methods at the same precision as L and t increase? Include state preparation, execution, sampling and error control. Identify a regime near the putative localization transition in which the size and time scaling of C_L(t) discriminates persistent local memory from a long transient, taking large L before the late-time limit.",
+  "best_known": null,
+  "settled": [
+   "Establishes power-law growth of stabilizer Renyi entropy and universal scaling between magic and entanglement entropy in MBL systems.",
+   "Probes finite-time MBL crossover dynamics on error-mitigated superconducting quantum hardware, still limited by circuit noise at late times.",
+   "Reaches 144 qubits and 5000 Floquet cycles in quasiperiodic Ising circuits on a superconducting processor without resolving the thermodynamic limit."
+  ],
+  "still_open": "Can a quantum simulation estimate C_L(t) to a certified additive error at a stated confidence level with a lower end-to-end time to solution than the best applicable classical methods at the same precision as L and t increase?"
+ },
+ "other_problems": [],
+ "results": [
+  {
+   "id": "PCR-3817",
+   "problem": "PC-6536",
+   "submitted": "2026-12-19",
+   "grade": "C",
+   "result": "For the disordered kicked Ising chain, exact influence-matrix representation at 12 to 14 time slices needs bond dimension at least 2,242. The author also states finite-size error bounds for $C_L(t)$ up to t = 10,000 and a stationary memory bound p < 0.7275477, which were not confirmed.",
+   "holds_under": "A single disorder value W = 1/arctan(1/4). The rank obstruction applies only to exact representations, not approximate ones.",
+   "open": "Quantum advantage and asymptotic localization remain open.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "partly checked",
+    "code_run": "yes",
+    "checked": [
+     "Exact rational pivot ranks, by rerunning the author's verifier",
+     "Exact C(t) up to 14 kicks, by rerun; own Monte Carlo agrees up to 7 kicks",
+     "Numeric rows of the bound table, by rerun and one hand spot check"
+    ],
+    "not_checked": [
+     "Proof of the finite-size boundary error bound (read, not checked line by line)",
+     "Stationary memory bound p < 0.7275477 and the two spectral completions",
+     "Resource estimate of 6625 shots, only its arithmetic reproduced"
+    ]
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-5669"
+   ],
+   "materials": "https://github.com/hmyuuu/OP/tree/main/problems/PC-006536-kicked-ising-correlations-bond-rank",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3817",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-3817.json"
+  },
+  {
+   "id": "PCR-5669",
+   "problem": "PC-6536",
+   "submitted": "2026-12-23",
+   "grade": "C",
+   "result": "At g = J = arctan(1/4), for a fixed positive boundary tolerance, the sufficient large-ring width for disorder-averaged spin memory is $vt+O(\\sqrt{t\\log t})$ with $v=0.46753573\\ldots<0.4676$, below the earlier 8/17.",
+   "holds_under": "Static spatial disorder only; disorder-averaged difference between ring memory and the central return of an odd open chain.",
+   "open": "The gain is asymptotic only; the earlier bound can be better at accessible times.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "Block estimates for the weighted bound, re-derived by hand",
+     "Average field increment and the value of v, recomputed",
+     "Final bound with the concentration step, by checking the exponents",
+     "Author's numerical checks rerun"
+    ],
+    "not_checked": [
+     "Sampling, gate-error and field-grid budgets for the comparison"
+    ]
+   },
+   "builds_on": [
+    {
+     "id": "PCR-3817",
+     "relation": "improves"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/fykuang02/PC-6536/tree/v1",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/5669",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-5669.json"
+  }
+ ]
+}

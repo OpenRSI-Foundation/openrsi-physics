@@ -1,0 +1,79 @@
+{
+ "id": "PCR-2035",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-90153",
+  "title": "Can finite spin glasses beat the thermodynamic QAOA energy at infinite-size optimal angles?",
+  "status": "open",
+  "statement": "For integers $q\\ge2$ and $n\\ge1$, let $Z_i,X_i$ be Pauli matrices on site $i$ and set\n\n$$\nC_n=\\frac{1}{\\sqrt{q\\,n^{q-1}}}\n\\sum_{i_1,\\ldots,i_q=1}^n J_{i_1\\ldots i_q} Z_{i_1}\\cdots Z_{i_q},\n\\qquad B_n=\\sum_{i=1}^n X_i.\n$$\n\nThe couplings for **all ordered tuples, including repeated indices**, are independent standard real Gaussians. Thus diagonal energies of two spin strings $\\sigma,\\tau\\in\\{\\pm1\\}^n$ have covariance $(n/q)(\\sigma\\cdot\\tau/n)^q$.\n\nFix any integer depth $p\\ge1$ independent of $n$. For $\\theta=(\\gamma,\\beta)\\in\\mathbb R^{2p}$ let $U_j=e^{-i\\beta_j B_n}e^{-i\\gamma_j C_n}$ and $|\\theta\\rangle=U_p\\cdots U_1|+\\rangle^{\\otimes n}$, where $X|+\\rangle=|+\\rangle$. Define\n\n$$\nv_n(\\theta)=\\frac1n\\mathbb E_J\\langle\\theta|C_n|\\theta\\rangle,\\qquad\nv_\\infty(\\theta)=\\lim_{N\\to\\infty}v_N(\\theta).\n$$\n\nThe fixed-angle limit exists [2]. Use the **maximization** convention. Prove or disprove the pure $q$-spin version of the finite-size conjecture of Khan et al. [1, §IV A]:\n\n$$\nv_n(\\theta_*)\\le v_\\infty(\\theta_*)\\qquad\n\\text{for every }q,p,n\\text{ above and every }\\theta_*\\in\\operatorname{argmax}_{\\theta\\in\\mathbb R^{2p}}v_\\infty(\\theta).\n$$\n\nThe quantifier covers every attaining schedule, with no uniqueness assumption. The same angles are used for every disorder sample and every size. This does not ask about reoptimizing at finite $n$ or exchanging a supremum with the size limit.",
+  "best_known": "Boulebnane et al. [2, September 2026] give the limiting correlation recursion and finite-size control. Khan et al. [1, December 2026] give an exact depth-one expression, report negative leading corrections at the schedules studied for $2\\le q\\le8$ and $1\\le p\\le40$, and give finite-size evidence. They explicitly leave the general sign conjectural. This is separate from convergence of the full inverse-size expansion.\n\nOur linked notes give a partial result for review at $p=1$: the leading correction is strictly negative for every $q\\ge2$, and two interval calculations establish the strict inequality for **all** $n\\ge1$ when $2\\le q\\le32$. Neither argument settles the general conjecture. We found no general resolution as of 16 December 2026.",
+  "settled": [],
+  "still_open": null
+ },
+ "other_problems": [],
+ "results": [
+  {
+   "id": "PCR-2035",
+   "problem": "PC-90153",
+   "submitted": "2026-12-17",
+   "grade": "B",
+   "result": "At depth one with q = 10^8 and n = 120000, the globally optimal thermodynamic angles give qv_n/(2γ) > 0.987 but qv_∞/(2γ) < 0.971, so the finite-size energy can exceed the thermodynamic one. Counterexamples are also sketched for all sufficiently large q.",
+   "holds_under": "The model with ordered index tuples including repeated sites; the example has n < q.",
+   "open": "The inequality for n ≥ q, a distinct-index Hamiltonian and higher depth are not addressed.",
+   "evidence": {
+    "level": "Community-reviewed",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "The finite-size energy formula was checked by hand and against an independent exact computation on small cases.",
+     "Global optimality of the stated angles was checked by reading and by an independent grid search.",
+     "Both inequalities were confirmed by reading the bounds and by numerical enclosures, one of them independent."
+    ],
+    "not_checked": [
+     "The existence of counterexamples for every sufficiently large q is an asymptotic sketch that was not checked in full."
+    ]
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-2048"
+   ],
+   "materials": "https://github.com/DelicateNorman/pc-90153/tree/2288ff9e6e4f333c9d845723521d15fda1b1e45f",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/2035",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-2035.json"
+  },
+  {
+   "id": "PCR-2048",
+   "problem": "PC-90153",
+   "submitted": "2026-12-17",
+   "grade": "B",
+   "result": "At a depth-one thermodynamic optimizer with t = 4γ*² ~ log q, the largest violating size behaves as 2q/t², the number of violating sizes as 4q/(3π t^(5/2)) and the maximal excess as 1/(2q√t). Hence v_n < v_∞ for every n ≥ q at all sufficiently large q.",
+   "holds_under": "Asymptotic in q with no explicit threshold; depth one and the ordered model with repeated indices.",
+   "open": "The distinct-index model and higher depths are not addressed.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "read only",
+    "code_run": "yes",
+    "checked": [
+     "The explicit counterexample at q = 10^8, n = 120000, the same as in an earlier result, passes the author's rational check, which was rerun.",
+     "The exact finite-size energy formula agrees with the raw Gaussian sum on 60 small cases in the author's script.",
+     "The leading-order algebra of the asymptotics was checked and agrees with the author's diagnostics."
+    ],
+    "not_checked": [
+     "The proof of the three size asymptotics, uniform in n, was read but not checked line by line.",
+     "The statement that no size n ≥ q violates was read and only some steps checked.",
+     "The infinite-size formula was not re-derived independently."
+    ]
+   },
+   "builds_on": [
+    {
+     "id": "PCR-2035",
+     "relation": "improves"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/faa0994504227107970d6d0bc16a6ff5d90eac44/problems/PC-090153-qaoa-overshoot",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/2048",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-2048.json"
+  }
+ ]
+}

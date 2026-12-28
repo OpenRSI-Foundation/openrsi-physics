@@ -1,0 +1,86 @@
+{
+ "id": "PCR-4489",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-90516",
+  "title": "Does the interchange spectrum determine the number of triangles?",
+  "status": "open",
+  "statement": "Place one distinct particle at each of $n\\ge 1$ sites. A finite simple undirected graph $G$ on $`\\{1,\\ldots,n\\}`$ specifies the allowed swaps. Isolated vertices and disconnected graphs are allowed. A configuration $\\sigma$ is a permutation in $S_n$, mapping each site to its particle. Define the $n!\\times n!$ matrix $A_G$ on functions of configurations by\n\n```math\n(A_G f)(\\sigma)=\\sum_{\\{i,j\\}\\in E(G)} f\\bigl(\\sigma\\circ(i\\,j)\\bigr),\n```\n\nwhere $`(i\\,j)`$ exchanges sites $i$ and $j$. Let $T(G)$ count unordered triples of sites joined by all three edges.\n\n**Prove or disprove** that for every $n$ and every such pair $G,H$ on the same $n$ sites,\n\n```math\n\\det(xI-A_G)=\\det(xI-A_H)\\quad\\Longrightarrow\\quad T(G)=T(H).\n```\n\nThe data are the full eigenvalue multiset, including multiplicities. No eigenvectors, symmetry labels or adjustable edge weights are supplied. This is the first part of [Shapiro's Question 4, §9.1, p. 18](https://arxiv.org/pdf/2610.14373v1#page=18).",
+  "best_known": "Write $`W_k=\\mathrm{tr}(A_G^k)/n!`$, $m=|E(G)|$ and $`P=\\sum_v\\binom{\\deg(v)}{2}`$. [Shapiro, 9 October 2026, Corollaries 4 and 6](https://arxiv.org/pdf/2610.14373v1#page=11) gives\n\n```math\nW_2=m,\\qquad W_4=m+6\\binom{m}{2}-2P+12T(G).\n```\n\nThis recovers $T$ within the class of regular graphs, where $`P=n\\binom{2m/n}{2}`$. For general graphs, even matching all moments through order eight can hide a triangle. The two nine-site graphs in [Proposition 7(c)](https://arxiv.org/pdf/2610.14373v1#page=18) have four and three triangles. Both give $`(W_2,W_4,W_6,W_8)=(14,528,30010,2176660)`$, but their $W_{10}$ values are $186799374$ and $187065334$.\n\n[Theorem 9](https://arxiv.org/pdf/2610.14373v1#page=17) reports separation of all graph isomorphism classes through $n=9$ by the first five even moments. An independent integer calculation confirms this conclusion, including all 274,668 classes at $n=9$. Three intermediate counts in the paper's Table 1 differ from the exact calculation. The conclusion here uses the verified separation through order ten. Any counterexample needs at least ten sites.",
+  "settled": [],
+  "still_open": null
+ },
+ "other_problems": [],
+ "results": [
+  {
+   "id": "PCR-4489",
+   "problem": "PC-90516",
+   "submitted": "2026-12-21",
+   "grade": "B",
+   "result": "Interchange-cospectral graphs share the Laplacian spectrum and triangle count for a connected graph of prime order (with any isolates), and at connected order p^a if positive multiplicities are below p or λ_2 ≥ n/p; otherwise a triangle congruence holds. For every n ≥ 4 an observable certificate succeeds whenever λ_2 ≥ n/2+1.",
+   "holds_under": "λ_2 is the ordinary algebraic connectivity; only the full unlabeled interchange spectrum is used.",
+   "open": "The question for general graphs outside these cases is not settled.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "The reduction from the Laplacian spectrum to the triangle count and the modular identity were verified by proof with exact tests.",
+     "Recovery at prime order, with isolates and at prime powers, and the triangle congruence, were verified by proof.",
+     "The high-connectivity certificate, including equality, was verified by proof.",
+     "The author's exact computations were rerun, with an extra independent test on a four-vertex path."
+    ],
+    "not_checked": []
+   },
+   "builds_on": [
+    {
+     "id": "PCR-4436",
+     "relation": "compares"
+    }
+   ],
+   "used_by": [
+    "PCR-5615"
+   ],
+   "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-090516/i4489",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/4489",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-4489.json"
+  },
+  {
+   "id": "PCR-5615",
+   "problem": "PC-90516",
+   "submitted": "2026-12-23",
+   "grade": "B",
+   "result": "For all sufficiently large n, ordinary gap λ_2 ≥ n/3+2 forces every interchange-cospectral competitor to have the same Laplacian spectrum and triangle count. For fixed r ≥ 2 and λ_2 ≥ n/(r+1)+r, each positive Laplacian multiplicity is recovered modulo n/gcd(n, lcm(1,...,r)).",
+   "holds_under": "n large enough that 16h² ≤ n/(r+1), with h = ceil((n/λ_2) log(2n)); at equality this first holds at n = 62208 for r = 2.",
+   "open": "Small n in this range and graphs with smaller gaps are not settled; below the threshold only congruences are given for general r.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "The path-comparison bound and the exclusion of higher levels were verified step by step, with small-graph numerics.",
+     "The divisibility of nonhook dimensions and the congruence recovery were verified by proof and independent tests.",
+     "Exact recovery for r = 2 and the triangle identity were verified.",
+     "The author's program was rerun; it covers only divisibility and one binomial identity for n up to 24."
+    ],
+    "not_checked": [
+     "No full spectrum in the exact regime of the theorem can be computed, so the result rests on the proof."
+    ]
+   },
+   "builds_on": [
+    {
+     "id": "PCR-4436",
+     "relation": "compares"
+    },
+    {
+     "id": "PCR-4489",
+     "relation": "uses"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-090516/i5615",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/5615",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-5615.json"
+  }
+ ]
+}

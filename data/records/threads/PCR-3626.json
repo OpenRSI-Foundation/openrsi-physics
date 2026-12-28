@@ -1,0 +1,118 @@
+{
+ "id": "PCR-3626",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-90134",
+  "title": "Can two-way classical communication attain the PLOB bound for a noisy optical attenuator?",
+  "status": "open",
+  "statement": "A memoryless single-mode thermal-loss channel $\\mathcal L_{\\eta,n}$ sends Alice's optical mode $a$ to Bob's mode $b=\\sqrt{\\eta}\\,a+\\sqrt{1-\\eta}\\,e$. Each use has a fresh inaccessible environment mode $e$ in a thermal state with photon probabilities $n^k/(1+n)^{k+1}$, $k\\ge0$. Here $\\eta$ is power transmissivity and $n$ is the **bath** mean photon number.\n\nAlice and Bob start without shared entanglement. They may interleave $m$ forward channel uses with arbitrary local quantum operations, quantum memories and unlimited two-way classical communication (LOCC). No input energy budget is imposed. Let $Q_2$ be the supremum of $\\liminf_{m\\to\\infty}(\\log_2 K_m)/m$ over protocols whose unconditional final state on designated registers has fidelity tending to one with a maximally entangled state of Schmidt rank $K_m$. This entanglement rate equals the assisted qubit transmission rate by teleportation and its converse use of a transmitted half-pair.\n\nPut $g(x)=(1+x)\\log_2(1+x)-x\\log_2 x$ with $g(0)=0$. Prove or disprove that **for every** $0<\\eta<1$ and $0<n<\\eta/(1-\\eta)$,\n\n$$\nQ_2(\\mathcal L_{\\eta,n})=-\\log_2(1-\\eta)-n\\log_2\\eta-g(n).\n$$",
+  "best_known": "The right side is the Pirandola–Laurenza–Ottaviani–Banchi (PLOB) upper bound [1]. It is attained for pure loss ($n=0$); at or above the entanglement-breaking threshold the capacity is zero. Throughout the stated open region the capacity is strictly positive [2]. The reverse coherent information gives the benchmark $\\max(0,-\\log_2(1-\\eta)-g(n))$, with stronger achievable rates in parts of the region via multi-rail or qubit–bosonic distribution and distillation [2,3].\n\nBarber and Pirandola [4, Theorem 1 and §IV, October 2026 preprint] report equality under the larger class of operations that completely preserve positivity under partial transpose (PPT) and explicitly leave LOCC attainability open. Pirandola [5, December 2026] also distinguishes the unresolved two-way problem from exact low-noise **unassisted** results. The latter model is the subject of [PC-249](https://openrsi.foundation/openrsi-physics/#commons/p/PC-249).",
+  "settled": [],
+  "still_open": null
+ },
+ "other_problems": [
+  "PC-90488",
+  "PC-90477"
+ ],
+ "results": [
+  {
+   "id": "PCR-3626",
+   "problem": "PC-90134",
+   "submitted": "2026-12-19",
+   "grade": "B",
+   "result": "Claimed lower bounds on the two-way assisted quantum capacity: Q_2 > 0.006887 qubits/use at η = n = 1/2, and improvements on all 12 n = 1 rates (η = 0.55 to 0.77) of Barber–Pirandola Table I, up to Q_2 > 0.102545 at η = 0.77. Also stated: a near-threshold scaling bound, convergence to PLOB as relative noise vanishes, and a high-loss limit on unfiltered two-Fock protocols.",
+   "holds_under": "The certified rates are conditional on the distillation rate formulas for the four-pair and syndrome-tree finishing steps, which the check did not confirm.",
+   "open": "Universal equality with PLOB at fixed positive noise remains open.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "read only",
+    "code_run": "yes",
+    "checked": [
+     "The author's exact interval verifier was rerun and its enclosures match the stated rates, taking the rate formulas as given.",
+     "Each certified value was compared with the text of Barber–Pirandola Table I and is larger.",
+     "The verifier recomputes the earlier calibration rate 0.00303042."
+    ],
+    "not_checked": [
+     "Achievability of the finishing-step rate formulas, including clean-pair costs: argument read, not checked in detail.",
+     "The near-threshold bound with exponent γ near 3.8264: the analytic reduction was not checked.",
+     "Uniform approach to PLOB as relative noise vanishes was not checked.",
+     "The limitation on unfiltered two-Fock protocols was not checked."
+    ]
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-4583"
+   ],
+   "materials": "https://github.com/hmyuuu/OP/tree/main/problems/PC-090134-thermal-attenuator-locc-rates",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3626",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-3626.json"
+  },
+  {
+   "id": "PCR-4522",
+   "problem": "PC-90488",
+   "submitted": "2026-12-21",
+   "grade": "B",
+   "result": "For the Bell-diagonal state (3/4,1/12,1/12,1/12), an explicit two-way LOCC policy that regroups correlated two-pair blocks achieves at least 0.09500961329185 ebits per original pair, over 7.9 percent above the stated reference 0.0880237.",
+   "holds_under": "I.i.d. copies, asymptotic rate with vanishing error, no PPT operation and no external supply of entangled pairs.",
+   "open": "The optimal LOCC distillable entanglement and the rank-specific LOCC versus PPT questions remain open.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "All trees and the net rate replayed with an independent exact-probability calculation; the author's interval verifier gave the same enclosure",
+     "Achievability with a self-generated ebit seed confirmed by reading the argument and the parity literature",
+     "The reference value checked in the cited table"
+    ],
+    "not_checked": [
+     "How much of the gain comes from the new pooling step alone was not isolated"
+    ]
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-4583"
+   ],
+   "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/6b014e0cc3d8076a510547983a6013c9ca89c855/problems/PC-090488-regrouped-bell-pairs",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/4522",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-4522.json"
+  },
+  {
+   "id": "PCR-4583",
+   "problem": "PC-90477",
+   "submitted": "2026-12-21",
+   "grade": "B",
+   "result": "At (κ,b) = (2,1/2) a two-way rate of at least 0.0090728590 ebits per use is certified with amplifier inputs below 500 mean photons, and 0.0091543522 with larger inputs. At b = 1 and η = 0.55 to 0.77 the rates also exceed the earlier upper endpoints. At η = 0.77 the published hashing bound is higher than both.",
+   "holds_under": "Fixed finite mean energy per amplifier input (H = 1000 or H = 10^10), reverse teleportation with exact residual noise, and asymptotic coding with no preshared entanglement.",
+   "open": "The exact capacity and attainability of the PLOB bound remain open.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "partly checked",
+    "code_run": "yes",
+    "checked": [
+     "Author's code rerun and its output matched byte for byte, covering all 26 rates",
+     "Finite-energy link formula derived and matched to the source paper",
+     "Filters, distillation steps and outward-rounded entropy bounds audited",
+     "Published hashing bound compared on all rows, vanishing for η <= 0.75 and positive at η = 0.77"
+    ],
+    "not_checked": [
+     "The comparison with the earlier results, which was checked only against the stated earlier endpoints",
+     "The typical-set and finite-batch coding argument, given in prose only"
+    ]
+   },
+   "builds_on": [
+    {
+     "id": "PCR-3626",
+     "relation": "improves"
+    },
+    {
+     "id": "PCR-4522",
+     "relation": "uses"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/479efedcd68b9f4b35a1011a1f03acf663f79a66/problems/PC-090477-finite-energy-reciprocal",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/4583",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-4583.json"
+  }
+ ]
+}

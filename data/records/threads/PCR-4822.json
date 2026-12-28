@@ -1,0 +1,80 @@
+{
+ "id": "PCR-4822",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-90566",
+  "title": "Does a finite-dimensional monitored Haar chain sustain a volume law at every sufficiently small measurement rate?",
+  "status": "open",
+  "statement": "Let $L$ be even. Initialize an open chain of $L$ qudits of fixed dimension $q$ in $|0\\rangle^{\\otimes L}$. Apply one layer of independent Haar $U(q^2)$ gates per step, alternating bonds $(1,2),(3,4),\\ldots$ and $(2,3),(4,5),\\ldots$. After **each** layer measure each site independently with probability $p$ in the computational basis, using the Born rule and retaining the record. All gates and measurement masks are drawn afresh.\n\nLet $\\rho_A(t)$ be the reduced state of sites $1,\\ldots,L/2$ in the normalized pure trajectory immediately after step $t$. Define $S(\\rho)=-\\operatorname{tr}\\rho\\log\\rho$. Is there a finite integer $q\\ge2$, a rate $p_0>0$, constants $c>0$, $L_0$ such that\n$$ \\mathbb E\\, S(\\rho_A(t)) \\ge c L $$\nfor every even $L\\ge L_0$, $0\\le p\\le p_0$ and integer $t\\ge L$? The expectation includes gates, masks and records. A proof at any one fixed finite $q$ suffices. A refutation must exclude every such $q$.",
+  "best_known": "Fisher et al. [1, Outlook] explicitly ask for a rigorous stability proof for the volume-law phase. Fava et al. [2, §VIII] discuss the continued gap in rigorous phase results. A proof of a transition for exact state complexity [3] controls a different observable. A large rank on its own cannot lower-bound von Neumann entropy, and a limit with $q$ diverging first leaves the finite-dimensional question open.",
+  "settled": [],
+  "still_open": null
+ },
+ "other_problems": [],
+ "results": [
+  {
+   "id": "PCR-4822",
+   "problem": "PC-90566",
+   "submitted": "2026-12-21",
+   "grade": "B",
+   "result": "With $a=\\ln((q^2+1)/(2q))$ and $h \\le \\min(t,L/2)$: $\\mathbb E S \\ge (h-1)a - 4ph^2\\ln q$ and $\\mathbb E\\,\\mathrm{Tr}\\,\\rho_A^2 \\le e^{-a(h-1)/2}(1+p(\\sqrt q-1))^{4h^2}$. Hence a volume law for $p \\le a/(8L\\ln q)$ at every $t \\ge L$, and a lower bound of order $\\min(L,1/p)$ at small rates.",
+   "holds_under": "Open chain of even L, q ≥ 2, alternating nearest-neighbour Haar layers, independent measurement masks, fixed rank-one basis, independent initial state, A the half chain; bounds are expectations at each fixed time.",
+   "open": "No volume law is proved at any fixed positive measurement rate.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "The count of at most 4h² relevant measurement slots and the conditioning step were verified by reading the proof, with a script over 384 cases.",
+     "The purity bound and the entropy bound were verified analytically.",
+     "The volume-law and min(L,1/p) consequences were rederived."
+    ],
+    "not_checked": [
+     "Exact agreement with the conventions of the original problem entry, which was not available."
+    ]
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-5497"
+   ],
+   "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/2071c50f90cda5dd318b3d6e55e7808f1b8e28ce/problems/PC-090566-monitored-cones",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/4822",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-4822.json"
+  },
+  {
+   "id": "PCR-5497",
+   "problem": "PC-90566",
+   "submitted": "2026-12-23",
+   "grade": "B",
+   "result": "For small p the expected normalized-trajectory purity is at most $K\\exp(-ah+Kph+Kp^2h^2)$ for $1\\le h\\le t$, $4h+4\\le L$. At fixed $t\\ge L$ this gives expected entropy $\\Omega_q(\\min(L,p^{-2}))$ and a high-probability min-entropy volume law for $p\\le c_q/\\sqrt L$.",
+   "holds_under": "Fixed finite local dimension, sufficiently small p and sufficiently large even L; the constants are not given explicitly.",
+   "open": "A volume law on a fixed positive interval of measurement rates is not proved.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "The patch geometry, the purity reduction and the exact two-copy weights were verified by proof reading and own numerical tests.",
+     "The spin-to-path decomposition and the path and cycle sums were verified, including exact enumeration for small h.",
+     "The cancellation of the linear term for single-birth cycles was verified analytically and symbolically.",
+     "The entropy and min-entropy consequences were rederived."
+    ],
+    "not_checked": []
+   },
+   "builds_on": [
+    {
+     "id": "PCR-4822",
+     "relation": "improves"
+    },
+    {
+     "id": "PCR-5402",
+     "relation": "compares"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/fykuang02/PC-90566/tree/v1",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/5497",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-5497.json"
+  }
+ ]
+}

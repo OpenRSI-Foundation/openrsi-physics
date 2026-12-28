@@ -1,0 +1,87 @@
+{
+ "id": "PCR-103",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-277",
+  "title": "CGLMP optimality for general measurements on a maximally entangled pair",
+  "status": "partially_resolved",
+  "statement": "Alice and Bob each choose setting x,y ∈ {0,1}, report an outcome a,b ∈ {0,…,d−1} with d ≥ 2, and share the maximally entangled state |Φ_d⟩ = d^(−1/2) Σ_{j=0}^{d−1} |jj⟩ on C^d⊗C^d. The CGLMP functional minimizes the sum S_d of four expected residues modulo d, taken in {0,…,d−1}, of A_0−B_0, B_0−A_1−1, A_1−B_1 and B_1−A_0 for the respective setting pairs, which satisfies S_d ≥ d−1 locally. The standard rank-one projective measurements project onto the Fourier-phase bases |ψ_{A,x,a}⟩ = d^(−1/2) Σ_j exp(2πij(a+α_x)/d)|j⟩ and |ψ_{B,y,b}⟩ = d^(−1/2) Σ_j exp(2πij(−b+β_y)/d)|j⟩ with α=(0,1/2) and β=(1/4,−1/4). After projective optimality on maximally entangled states, determine whether general d-outcome POVMs (positive operators on C^d summing to I_d) can achieve a strictly smaller value of S_d on |Φ_d⟩ for any d ≥ 3, and, when the optimal POVM and projective values coincide, whether every optimal POVM strategy reduces to the Fourier-phase projectors up to simultaneous local unitary conjugation U⊗U* fixing |Φ_d⟩.",
+  "best_known": null,
+  "settled": [
+   "Turturean and Bao (2026) proved optimality and rigidity of the standard Fourier-phase measurements for the CGLMP functional on |Φd⟩ over projective measurements for all d, explicitly leaving general d-outcome POVMs open.",
+   "Mishra and Senthilkumar (2026) independently proved projective optimality and established unrestricted global POVM optimality and uniqueness on maximally entangled states for d = 3 to 8 via exact cyclotomic certificates, leaving d ≥ 9 open.",
+   "Yohtaro Soga (2026) proved for all d ≥ 2 that if one party's two POVMs stay within √d/(128(d - 1)²) total-variation distance of Fourier-phase bases in a common frame (or convex mixtures thereof), no POVMs of the other party can beat the Fourier CGLMP score, with uniqueness at equality.",
+   "Zhang (2026) gave a certified d = 4 counterexample to the separate Kullback-Leibler statistical-strength optimality clause on a fixed maximally entangled state, leaving the CGLMP value Sd open for general POVMs.",
+   "Kangqiao Liu (2026) gave a Lean-verified proof of unrestricted d-outcome POVM optimality and U ⊗ U* rigidity of the standard Fourier-phase measurements on |Φ_d⟩ for all d ≥ 3.",
+   "Xinglang Zhang and Zhiqing Cui (2026) improved the quantitative bound's constant from 1/32 to 3/40. For d ≥ 3, this gives δ ≥ (3/40)Δ/(4d), where δ = S_d − S_F(d) is the excess over the Fourier score and Δ = Σ_t Δ_t, with Δ_t = Σ_a Tr(E_{t,a} − E_{t,a}²) for the POVM effects E_{t,a} of setting t. They also showed that for each of the four settings there is a projective measurement with effects F_{t,a} on C^d satisfying Σ_a ‖E_{t,a} − F_{t,a}‖_HS² ≤ 3Δ_t, so the total squared Hilbert–Schmidt distance over all four settings, divided by 4d, is at most 40δ.",
+   "Xiapeng Huang (preprint, 12 December 2026) proves for every number of settings and outcomes that the Fourier measurements are optimal on maximally entangled states of any finite Schmidt rank, for arbitrary POVMs, and characterizes equality. This covers local dimension D > d.",
+   "Xiapeng Huang (preprint, 12 December 2026) gives the exact quantum value of the chained and CGLMP inequalities over all states and measurements for every number of outcomes d."
+  ],
+  "still_open": "Unrestricted d-outcome POVM optimality and U ⊗ U* rigidity on |Φ_d⟩ for all d ≥ 3 have been proved in Lean by Kangqiao Liu. Independent expert confirmation of the physical correspondence remains outstanding. Two preprints of December 2026 address higher-dimensional maximally entangled states and arbitrary states for every d; they have not been peer reviewed, and we have not checked their proofs. The noise and d = 3 Kullback-Leibler clauses of OQP-27B remain open."
+ },
+ "other_problems": [],
+ "results": [
+  {
+   "id": "PCR-103",
+   "problem": "PC-277",
+   "submitted": "2026-12-03",
+   "grade": "B",
+   "result": "For every d ≥ 2 and the state Φ_d, if one party's two POVMs are each within √d/[128(d-1)^2] of the standard Fourier measurements in a common frame (worst-case total variation), no POVMs of the other party beat the Fourier CGLMP score. At equality all four are Fourier projectors up to the joint unitary freedom preserving Φ_d; the bound also holds for convex mixtures of such pairs.",
+   "holds_under": "Fixed maximally entangled state Φ_d and two d-outcome POVMs per party. The final projective comparison and equality classification use the Turturean and Bao (2026) theorem, a preprint.",
+   "open": "It does not prove optimality when both parties use arbitrary measurements far from the Fourier ones.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "The one-sided dual certificates were re-derived from the problem definitions and the score identity checked numerically for d = 2 to 16.",
+     "The stability bound for perturbed costs, the neighbourhood theorem and the convex-hull extension were checked by reading the proofs.",
+     "The author's two numerical scripts were rerun and passed; all file checksums matched."
+    ],
+    "not_checked": [
+     "The projective theorem of Turturean and Bao is taken from the literature.",
+     "No formal proof of the problem's global Lean targets is provided."
+    ]
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-1248"
+   ],
+   "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-000277/i103",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/103",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-103.json"
+  },
+  {
+   "id": "PCR-1248",
+   "problem": "PC-277",
+   "submitted": "2026-12-15",
+   "grade": "A",
+   "result": "For every d ≥ 3 and the prescribed maximally entangled pair, the standard Fourier measurements minimize the CGLMP residue score over all d-outcome POVMs. At equality the measurements are the Fourier projectors conjugated by one unitary on Alice and its complex conjugate on Bob, with the prescribed outcome labels.",
+   "holds_under": "d ≥ 3, fixed maximally entangled state. The equality classification uses the Turturean and Bao projective rigidity theorem.",
+   "open": "",
+   "evidence": {
+    "level": "Machine-verified",
+    "claim_check": "checked",
+    "code_run": "in part",
+    "checked": [
+     "The lift to partial fourth roots, the support-rank Hardy inequality, the triangle bound and the saturation argument were checked by reading, with numerical tests.",
+     "The scalar lower bound was reproduced with an independent exact-arithmetic verifier (495 finite pairs, 400 Bernstein bounds and the d ≥ 33 tail).",
+     "The formal proof file was audited statically: theorem signatures match and there are no sorry or extra axioms."
+    ],
+    "not_checked": [
+     "The full Lean replay of the final file was not completed within the review; the published decision reports a separate kernel check that accepted both theorems."
+    ]
+   },
+   "builds_on": [
+    {
+     "id": "PCR-103",
+     "relation": "improves"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-000277/i1248",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/1248",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-1248.json"
+  }
+ ]
+}

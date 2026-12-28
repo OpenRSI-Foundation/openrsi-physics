@@ -1,0 +1,93 @@
+{
+ "id": "PCR-92",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-248",
+  "title": "Unassisted quantum capacity of the qubit depolarizing channel",
+  "status": "partially_resolved",
+  "statement": "For 0≤p≤1, each use leaves a qubit unchanged with probability 1−p and conjugates it by one of the Pauli operators X, Y or Z with probability p/3 each. Determine the unassisted quantum capacity Q(p) of this memoryless channel, the supremum of qubits sent per use with error tending to zero under joint encoding and decoding over arbitrarily many uses. In particular, find the supremum pₜₕ of p for which Q(p)>0. The parameter p is the total probability of a nonidentity Pauli error.",
+  "best_known": null,
+  "settled": [
+   "Leditzky, Leung, and Smith (2017, PRL 2018) determined the leading-order small-noise expansion of the unassisted quantum capacity Q(p) for low-noise channels including the qubit depolarizing channel near p = 0.",
+   "Ahmed et al. (2026) connected the qubit depolarizing channel to a Gaussian limit and reported pₜₕ ≥ 0.2029161, while the no-cloning and antidegradability converse gives Q(p) = 0 for p ≥ 1/4 (pₜₕ ≤ 1/4).",
+   "Andrew Ivory (2026) constructed certified bosonic Gaussian-limit witnesses proving Q(p) > 0 at p = 0.203133, p = 0.204118, and p = 0.205150, plus a stretch witness at p = 0.206030 verified with an 80-digit interval-arithmetic verifier.",
+   "Ryan Mirjalili (2026) independently constructed certified Gaussian-limit witnesses proving Q(p) > 0 for the qubit depolarizing channel at p = 0.2040974 (and a faster witness at p = 0.2033685).",
+   "Mao and Fang (preprint, version 2 of 16 December 2026) claim Q(p) = 1 − h_bin(p) − p log₂3 exactly for 0 ≤ p ≤ p_H(2) = 0.04317166…, in the total nonidentity Pauli error convention. Remark 6.2 announces an extension to p < 0.05468356 with details omitted; Theorem 1.1 of version 1 stated the formula up to 0.05290318….",
+   "Bhalerao, Lami, Leditzky, Leung, Mele, Smith and Tomamichel (14 December 2026 preprint) claim the same formula, Q(p) = 1 − h_bin(p) − p log₂3, for 0 ≤ p ≤ 111/2500 = 0.0444. They do not claim that 0.0444 is a transition point.",
+   "Correia (16 December 2026 preprint) claims the same formula for 0 ≤ p ≤ 22968867/422968867 = 0.0543039…, the largest range with a written-out proof among the sources listed here. The endpoint is not claimed to be where hashing stops being optimal."
+  ],
+  "still_open": "New work should determine the exact unassisted quantum capacity Q(p) of the memoryless qubit depolarizing channel beyond the claimed exact range, that is for p above about 0.0543 and below 1/4, and find the exact positivity threshold pₜₕ, which currently lies between the certified lower bounds near 0.205-0.206 and the upper bound 1/4."
+ },
+ "other_problems": [
+  "PC-6558"
+ ],
+ "results": [
+  {
+   "id": "PCR-92",
+   "problem": "PC-248",
+   "submitted": "2026-12-03",
+   "grade": "A",
+   "result": "Explicit bosonic witnesses certify that the qubit depolarizing channel has positive quantum capacity at total error probability p = 0.203133 (official checker), and also at 0.204118, 0.205150 and 0.20603, above the published bound 0.2029161.",
+   "holds_under": "Uses the published theorem that transfers positive Gaussian coherent information to large finite qubit blocks, with an erasure flag for the Fock cutoff. The bound at 0.20603 rests on separate high-precision arithmetic, not on the official checker.",
+   "open": "The true capacity threshold and the optimality of this family of inputs are not settled.",
+   "evidence": {
+    "level": "Checker-accepted",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "The primary witness passed the official checker, and separate ball arithmetic reproduced its coherent information.",
+     "Separate ball arithmetic confirmed positivity at 0.204118, 0.205150 and 0.20603."
+    ],
+    "not_checked": [
+     "The strict optimum over the tested relaxations; finite-difference tests on 20 directions do not prove it.",
+     "A hard precision limit of the official checker near 0.20518.",
+     "The reported checker run times."
+    ]
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-4098"
+   ],
+   "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-000248/i92",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/92",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-92.json"
+  },
+  {
+   "id": "PCR-4098",
+   "problem": "PC-6558",
+   "submitted": "2026-12-19",
+   "grade": "C",
+   "result": "Unassisted quantum capacity of the qubit depolarizing channel is positive at p = 20667/100000 = 0.20667 (M = 3, K = 478) and at p = 2039/10000 = 0.20390 (M = 4, K = 357), with coherent information at least about 2.3e-52 and 6.5e-36 bits.",
+   "holds_under": "Total Pauli-error convention. Relies on the cited Gaussian-limit theorem of Ahmed et al. and on FLINT arithmetic; no finite block length is evaluated.",
+   "open": "It does not fix the threshold; concurrent preprints give related or stronger bounds.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "The witnesses and channel block formulas were checked against the cited theorem.",
+     "The entropy enclosure and truncation bounds were checked by reading the lemmas.",
+     "Both certificates were rerun with identical output, and the tail terms recomputed by an independent recurrence."
+    ],
+    "not_checked": [
+     "The optimizer that found the states and its full logs are absent.",
+     "Prior literature code was not rerun."
+    ]
+   },
+   "builds_on": [
+    {
+     "id": "PCR-92",
+     "relation": "improves"
+    },
+    {
+     "id": "PCR-99",
+     "relation": "compares"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/xiaohuang-6/pc-6558-bosonic-comb-cert/tree/effb4ecfe11551e1fa9b9ac702dca054341e1c7d",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/4098",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-4098.json"
+  }
+ ]
+}

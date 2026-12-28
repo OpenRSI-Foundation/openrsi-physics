@@ -1,0 +1,82 @@
+{
+ "id": "PCR-3430",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-11709",
+  "title": "Unassisted classical capacity of generalized Pauli channels",
+  "status": "partially_resolved",
+  "statement": "Let d ≥ 3 be a prime power and fix a complete set of d+1 mutually unbiased orthonormal bases of ℂ^d (vectors from different bases have squared overlap 1/d). A generalized Pauli channel Λ (a Pauli diagonal channel constant on axes) fixes the identity operator and multiplies every traceless operator that is diagonal in basis a by a real number λ_a, a = 1,…,d+1; equivalently it mixes the identity map with conjugations by the d−1 nontrivial unitaries diagonal in each basis, with equal weight inside each basis. A spectrum is admissible when Λ is completely positive, i.e. −1/(d−1) ≤ Σ_b λ_b ≤ 1 + d·min_b λ_b. Let C(Λ) = lim_{n→∞} χ(Λ^{⊗n})/n be the unassisted classical capacity in bits per use (no prior entanglement; codewords may be entangled across uses; collective decoding). Sending the d states of basis a with equal probability gives the rate R_a = log₂d − H(q_a), where q_a has one entry [1+(d−1)λ_a]/d and d−1 entries (1−λ_a)/d, so C(Λ) ≥ max_a R_a. Determine C(Λ) for all admissible spectra; in particular, characterize the spectra for which C(Λ) = max_a R_a, i.e. for which neither signal states outside the bases nor entangled codewords increase the rate. (For the standard Weyl–Heisenberg constructions of the bases, Λ is covariant under an irreducible unitary group, so this equality is equivalent to the minimum output entropy of every tensor power Λ^{⊗n} being n·min_a H(q_a).) Exact answers are known only for special spectra: the depolarizing case; spectra in which d of the multipliers coincide and all have one sign, the remaining multiplier having the largest magnitude (Siudzińska 2020); and Weyl noise whose shifts are uniform on a cyclic difference set with small phase collisions (Ji 2026), which includes for d = 3 the spectra (−1/2, t, −t/2, −t/2) with |t| ≤ 1/2, all with C = log₂(3/2). A solution must settle generic spectra outside these families. The best-basis rate is not always optimal. For d = 3 and λ = (−0.18, 0.36, 0.33, −0.24), assigned to the four bases in any order and strictly inside the CP region, an input outside the bases has output entropy 1.41042 bits, below the smallest axis value 1.41109 bits. So the axis-state minimum-output-entropy conjecture of Nathanson and Ruskai fails there, and C(Λ) ≥ log₂3 − 1.41042 > max_a R_a. The same happens for d = 5 with λ = (0.36, 0.33, −0.2, −0.2, −0.2, −0.2), where the gap is about 0.005 bits. The open task is to characterize the spectra for which axis states remain optimal for every tensor power Λ^{⊗n}, and to compute C(Λ) for the others.",
+  "best_known": null,
+  "settled": [
+   "Exact one-use and regularized capacities for irreducibly covariant random-unitary channels under the ordering in Eq. (16), which covers some Weyl noise but is an extra hypothesis.",
+   "All-use entropy minimum for difference-set shift noise and bounded phase collision radius, with a strong converse. Intersects the generalized Pauli family in the mixed-sign qutrit example described in the importance comparison."
+  ],
+  "still_open": null
+ },
+ "other_problems": [],
+ "results": [
+  {
+   "id": "PCR-3430",
+   "problem": "PC-11709",
+   "submitted": "2026-12-19",
+   "grade": "C",
+   "result": "For odd prime $d$, nonnegativity of an explicit Fourier Hessian $Q(\\varphi)$ at a full-rank best axis is necessary for $C(\\Lambda)=\\max_a R_a$, with a closed smallest eigenvalue $\\sigma_3$ for $d=3$. Certified Choi-rank-9 qutrit channels beat every axis: one unstable, by more than $0.00235335$ bits on a ball of radius $10^{-7}$, and one with $\\sigma_3>0.001308$, by more than $0.0007101$ bits.",
+   "holds_under": "Completely positive generalized Pauli channels with a full-rank best axis, $-1/(d-1)<\\lambda<1$.",
+   "open": "Exact capacity on generic unstable spectra and an all-use characterization remain open.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "partly checked",
+    "code_run": "yes",
+    "checked": [
+     "The closed qutrit eigenvalue matched an independent numerical Hessian to about 1e-8.",
+     "Both witness channels and their gaps were recomputed independently.",
+     "The open-ball continuity argument and the tensor-power block structure were read and checked."
+    ],
+    "not_checked": [
+     "The general odd-prime Hessian formula was read, not recomputed.",
+     "The d=5 benchmark instability was not independently recomputed."
+    ]
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-3455"
+   ],
+   "materials": "https://github.com/hmyuuu/OP/tree/1b5b846d03d181325bd18d5444204485fabdf161/problems/PC-011709-pauli-channel-capacity",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3430",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-3430.json"
+  },
+  {
+   "id": "PCR-3455",
+   "problem": "PC-11709",
+   "submitted": "2026-12-19",
+   "grade": "B",
+   "result": "A second-order spectrum formula at a full-rank axis is given for finite-field Weyl channels in any prime-power dimension. In $d=5$, with multiplier $25/100$ fixed, 60 of the 120 assignments of $(-19,-15,-6,-17,24)/100$ beat the best axis by more than $0.0002319$ bits per use and the other 60 are strict local entropy minima for every finite copy number.",
+   "holds_under": "Standard finite-field Weyl construction at a full-rank axis. Stability at all copy numbers is local (second order) only.",
+   "open": "It does not give the capacity; local minimality of the stable assignments is not a global or regularised statement.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "partly checked",
+    "code_run": "yes",
+    "checked": [
+     "An independent numerical Hessian over all 120 assignments gave 60 negative and 60 positive.",
+     "The two displayed eigenvalue pairs agreed to 5 digits, and an independent optimisation found a gain in the displayed order.",
+     "The all-copy local stability proof was read and its numbers checked.",
+     "The bound for every negative assignment rests on rerunning the author's ball-arithmetic code."
+    ],
+    "not_checked": [
+     "The formula for every prime power, including characteristic 2, was read; only d=5 was checked independently."
+    ]
+   },
+   "builds_on": [
+    {
+     "id": "PCR-3430",
+     "relation": "improves"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/DelicateNorman/pc-11709-ordering/tree/9e9d911128127eece0970e176dd4369c945cc727",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3455",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-3455.json"
+  }
+ ]
+}

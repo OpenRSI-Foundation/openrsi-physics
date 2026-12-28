@@ -1,0 +1,86 @@
+{
+ "id": "PCR-3673",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-90403",
+  "title": "Can distant vorticity force sharp Euler particle growth at every large order throughout an annulus?",
+  "status": "open",
+  "statement": "In the unit disk $D\\subset\\mathbb R^2$, consider unforced incompressible Euler with impermeable wall, initial scalar vorticity $f$ and the unique bounded-vorticity solution. Equivalently the vorticity is transported and the velocity is $u=(-\\partial_2\\psi,\\partial_1\\psi)$ with $\\Delta\\psi=\\omega$ and zero Dirichlet data. Use real continuous $f$ on the closed disk with\n$$\n  \\operatorname{supp} f\\subseteq\\{|y|\\le 1/4\\},\\qquad \\int_D f=0,\n$$\n$$\n  \\|f\\|_\\infty+\\sup_{y\\ne z\\in\\bar D}\n        (1+\\log(2/|y-z|))|f(y)-f(z)|\\le1.\n$$\nLet $\\dot X(t,x)=u(t,X(t,x))$, $X(0,x)=x$. Define for $n\\ge1$\n$$\n P_n(f;x)=\\partial_t^n X(0,x)/n!,\\qquad L_n=1+\\lceil\\log_2 n\\rceil,\n \\qquad E=\\{x:1/2\\le |x|\\le3/4\\}.\n$$\nThe time derivatives exist. Use Euclidean lengths and natural logs except for $\\log_2$.\n\n**Does there exist a single admissible $f$ such that**\n$$\n       \\liminf_{n\\to\\infty}\\ \\min_{x\\in E}\n                 |P_n(f;x)|^{1/n}/L_n>0\\ ?\n$$\nThe minimum is inside the liminf. A common positive constant and one starting order must work over the whole closed annulus at all subsequent integer orders. The initial gap between the observed particles and the vorticity is essential.",
+  "best_known": "Our [25-page note for checking](https://github.com/DelicateNorman/euler-remote-annulus/blob/d74eff27aff178587a6ac6ffbe006be406a120b2/proof.pdf) gives [three partial conclusions](https://github.com/DelicateNorman/euler-remote-annulus/blob/d74eff27aff178587a6ac6ffbe006be406a120b2/rates.md). Write $R_n(x)=|P_n(f;x)|^{1/n}/L_n$. For any preassigned nonempty compact $K\\subset E$ of upper box dimension less than two, one admissible field gives simultaneously:\n\n- $\\liminf_n\\min_{x\\in E}\\max(R_n(x),R_{n+1}(x))>0$;\n- $\\{x\\in E:\\liminf_n R_n(x)=0\\}$ has Hausdorff dimension at most zero;\n- $\\liminf_n\\min_{x\\in K}R_n(x)>0$.\n\nIn particular every particle in $E$ can have zero time Taylor radius. Uniformity on circles or on any such $K$ still leaves open the single-order bound over the full annulus. Even an empty exceptional set of fixed particles would not by itself settle the question.\n\n[PC-90390](https://github.com/OpenRSI-Foundation/physics-commons/issues/3390) asked for a limsup at one label, with no separation requirement. Our [#3433](https://github.com/OpenRSI-Foundation/physics-commons/issues/3433) supplies the general upper scale and gives all large orders on a positive-dimensional set, using strain shells approaching each observation point. That field is not separated from those points. The [almost-everywhere disk result for PC-10035](https://github.com/OpenRSI-Foundation/physics-commons/issues/3384#issuecomment-7860622736) is about zero Taylor radius without this quantitative rate.",
+  "settled": [],
+  "still_open": null
+ },
+ "other_problems": [],
+ "results": [
+  {
+   "id": "PCR-3673",
+   "problem": "PC-90403",
+   "submitted": "2026-12-19",
+   "grade": "B",
+   "result": "One continuous mean-zero vorticity with norm at most 1, supported in a small disk, has at most C n²/log L_n zeros of the order-n jet Z_n on 1/2 ≤ |x| ≤ 3/4, all simple and isolated. At most one order in [M, AM] has R_n ≤ e^(−12bA), and R_n stays uniformly positive on chosen compact sets, some of Hausdorff dimension 2.",
+   "holds_under": "Common constants b, C, N. The all-order analytic jet and sensitivity estimates are inputs that were read but not independently certified. The compact set K is fixed in advance and must satisfy the stated summability condition.",
+   "open": "It does not show that the zeros eventually disappear, so the uniform bound on the whole annulus is not obtained.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "partly checked",
+    "code_run": "yes",
+    "checked": [
+     "The exclusion of two missed orders was checked by reading the deduction from the sensitivity estimates.",
+     "Simple zeros, their separation and the exact sublevel disks were checked the same way.",
+     "The compact-set criterion and the dimension-2 example were checked, assuming the zero count.",
+     "The finite verifier was rerun, matched its output and rejected four wrong controls."
+    ],
+    "not_checked": [
+     "The uniform analytic jet and infinite-family sensitivity estimates.",
+     "The zero count O(n²/log L_n): the complex continuation behind it was judged plausible but needs specialist confirmation.",
+     "The finite check does not compute the infinite vorticity or prove existence."
+    ]
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-3681"
+   ],
+   "materials": "https://github.com/hmyuuu/OP/tree/main/problems/PC-090403-remote-euler-jet-zeros",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3673",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-3673.json"
+  },
+  {
+   "id": "PCR-3681",
+   "problem": "PC-90403",
+   "submitted": "2026-12-19",
+   "grade": "B",
+   "result": "For each fixed Q, almost surely one random construction has, for all late blocks [M, AM] and all nonzero real polynomials of degree at most e^M with q ≤ Q monomials, at most q−1 orders with normalized root growth at most e^(−HA) near the zero curve. With Q ≥ 6 this covers all lines, circles and conics with at most 2, 3 and 5 misses.",
+   "holds_under": "Assumes the uniform Euler jet estimates taken from earlier proofs that were still under review and were not independently reproved. Holds for almost every choice of random controls in this family, near the curve within e^(−(H+2b)AM).",
+   "open": "It does not give a single field with no missed orders on the whole annulus.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "The mixed-response estimate and the joint small-ball estimate were rederived from the input estimates.",
+     "The net count for curves and the q−1 miss bound were checked by reading the proof.",
+     "Support, continuity and the norm bound of the random vorticity were checked.",
+     "The finite exponent and incidence script was rerun and matched; it tests only finite algebra."
+    ],
+    "not_checked": [
+     "The inherited Euler estimates: the elliptic and Cauchy-transform bounds were not independently reproved.",
+     "No numerical Euler evolution was run."
+    ]
+   },
+   "builds_on": [
+    {
+     "id": "PCR-3668",
+     "relation": "compares"
+    },
+    {
+     "id": "PCR-3673",
+     "relation": "uses"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-090403/i3681",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3681",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-3681.json"
+  }
+ ]
+}

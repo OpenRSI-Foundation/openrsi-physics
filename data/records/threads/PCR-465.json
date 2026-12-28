@@ -1,0 +1,152 @@
+{
+ "id": "PCR-465",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-2573",
+  "title": "Resource-bounded optimal performance limits of continuous measurement-based quantum feedback",
+  "status": "partially_resolved",
+  "statement": "Take a finite-dimensional open quantum system with fixed Markovian noise (Lindblad form) that is continuously monitored, with the measurement record processed in real time to choose a feedback Hamiltonian. The physical resources are bounded explicitly: the measurement (system-probe) rate is at most k, and the feedback Hamiltonian is drawn from a specified operator set with norm at most mu (optionally with a bound on how fast it may change). Because the conditional state obeys a nonlinear stochastic master equation, the optimal-control problem (a degenerate Hamilton-Jacobi-Bellman equation on density operators) has been solved only in special cases, such as a single qubit in the strong-feedback limit mu/k -> infinity, and general upper bounds of quantum-speed-limit type are not known to be tight. For a stated objective, such as the steady-state or finite-time average fidelity with a target pure state, determine the optimal value over all causal measurement-based feedback protocols as a function of the noise rates, k and mu, or prove upper bounds that are attained (or approached) by explicit protocols beyond these special cases, including multi-qubit targets for which direct numerical solution of the control problem is infeasible.",
+  "best_known": null,
+  "settled": [
+   "Balouchi and Jacobs (2017) numerically compared single-qubit continuous measurement-based and coherent feedback under bounded field-coupling rate, suggesting a coupling-limited single-qubit bound while confirming general optimal single-qubit protocols remain open.",
+   "A 2025 study derived a quantum-speed-limit-type upper bound on steady-state average fidelity under continuous monitoring and feedback from unconditional Lindblad dynamics, Hamiltonian variance, and target state (giving 625/799 ≈ 0.7822 for the 4-qubit Dicke benchmark), without proving tightness.",
+   "Karmakar and Jordan (2026) cast the Chantasri-Dressel-Jordan most-likely trajectory as a quantum Pontryagin maximum principle to derive optimal bounded controls along most-likely readout paths, without proving ensemble-averaged limits over all trajectories.",
+   "Denis Titov (2026) tightened the 4-qubit Dicke average fidelity upper bound to 1514375/1990022 (about 0.7610, vs 625/799), and found exact optimal fidelity and an attaining protocol for n-qubit GHZ under Poisson phase flips and bounded drive (71.2304% with complete counting at equal rates).",
+   "Later checker-accepted community certificates for the same four-qubit Dicke benchmark (arXiv:2503.19151, Fig. 3(d)) lowered the upper bound on the long-time average ensemble fidelity to 159/250 = 0.636 (#1052), 39137/65536 ≈ 0.5972 (#5933, quartic storage function) and 2333/4096 ≈ 0.5696 (#6135, degree-six storage function). These community results are not published in a journal and are upper bounds only. No protocol attaining them is claimed, so the optimum for this instance is not determined."
+  ],
+  "still_open": "For continuously monitored finite-dimensional Markovian systems with bounded measurement rate k and feedback norm μ (beyond single-qubit strong-feedback and solved GHZ cases), find optimal steady-state or finite-time fidelity vs noise rates, k, μ over causal feedback laws, or prove bounds attained or approached by explicit multi-qubit protocols."
+ },
+ "other_problems": [],
+ "results": [
+  {
+   "id": "PCR-465",
+   "problem": "PC-2573",
+   "submitted": "2026-12-10",
+   "grade": "A",
+   "result": "In the four-qubit Dicke benchmark every allowed causal control has long-time average fidelity at most 1514375/1990022, below the published bound 625/799. For an n-qubit GHZ state under independent Poisson phase flips with counting and bounded control, the optimal average fidelity is determined for all rates, drive bounds and detection budgets, with an attaining protocol.",
+   "holds_under": "Registered Dicke benchmark; GHZ result assumes the state starts in GHZ, state-independent counting and control on the original register.",
+   "open": "The Dicke ceiling is an upper bound and is not shown to be attained.",
+   "evidence": {
+    "level": "Checker-accepted",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "The official verifier passed the pinned certificate, which was also rebuilt byte for byte.",
+     "The benchmark match and the extension to mixed initial states were checked from the written argument.",
+     "The GHZ optimum, its attaining protocol and the collapse to 1/2 below complete counting were checked analytically.",
+     "The equal-rate values 71.2304% and 69.4492% were independently bracketed."
+    ],
+    "not_checked": [
+     "The GHZ finite-grid computations are only numerical cross-checks of discretized models."
+    ]
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-5933",
+    "PCR-6135"
+   ],
+   "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-002573/i465",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/465",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-465.json"
+  },
+  {
+   "id": "PCR-1052",
+   "problem": "PC-2573",
+   "submitted": "2026-12-15",
+   "grade": "A",
+   "result": "We construct an exact symmetry-reduced quartic storage function and rational sum-of-squares (SOS) certificate (`submission/certificate.json`) proving that the time-average ensemble fidelity is universally bounded above by **`159/250 = 0.636`** for every pure symmetric initial state and every admissible predictable feedback control in the disk. This lowers `#465` by **12.4984 percentage points** (`15545063/124376375`) and is certified by both the unmodified official PC-2573 checker (**level `A`, milestone `L3`, `improves_record: true`**) and an independent exact rational polynomial expansion (`audit.py`).",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "Checker-accepted"
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-5933",
+    "PCR-6135"
+   ],
+   "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-002573/i1052",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/1052",
+   "record": null
+  },
+  {
+   "id": "PCR-5933",
+   "problem": "PC-2573",
+   "submitted": "2026-12-23",
+   "grade": "B",
+   "result": "For every causal control with u²+v²≤1 and every pure symmetric initial state, the long-time average ensemble fidelity of the Dicke benchmark is at most 39137/65536 = 0.5971832275390625, certified by an exact rational identity with a quartic storage function.",
+   "holds_under": "The registered benchmark model and pure symmetric initial states; the step from the identity to the time-average bound is the task's standard argument.",
+   "open": "The gap to fidelities reached by actual protocols has not been determined.",
+   "evidence": {
+    "level": "Checker-accepted",
+    "claim_check": "checked",
+    "code_run": "in part",
+    "checked": [
+     "The official checker accepted the exact rational certificate.",
+     "Exact comparison confirmed the improvement over the earlier 159/250 bound."
+    ],
+    "not_checked": [
+     "The certificate was not rebuilt from the generating code.",
+     "The estimate that quartic storage functions cannot go much below 0.57 is exploratory and was not rerun.",
+     "The author's own independent verifier outputs were read, not rerun."
+    ]
+   },
+   "builds_on": [
+    {
+     "id": "PCR-465",
+     "relation": "improves"
+    },
+    {
+     "id": "PCR-1052",
+     "relation": "improves"
+    }
+   ],
+   "used_by": [
+    "PCR-6135"
+   ],
+   "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-002573/i5933",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/5933",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-5933.json"
+  },
+  {
+   "id": "PCR-6135",
+   "problem": "PC-2573",
+   "submitted": "2026-12-24",
+   "grade": "B",
+   "result": "For every pure symmetric initial state and every admissible predictable control with u²+v²≤1, the limsup of the time-averaged ensemble fidelity is at most 2333/4096 = 0.569580078125, certified exactly with a degree-six storage polynomial. This is 1809/65536 below the earlier 39137/65536.",
+   "holds_under": "The registered benchmark model, pure symmetric initial states and predictable bounded controls.",
+   "open": "No attaining protocol is given, so the gap to the true optimum is unknown.",
+   "evidence": {
+    "level": "Checker-accepted",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "The official checker accepted the exact rational certificate, matching the reported output.",
+     "Exact arithmetic confirmed the improvement of 1809/65536.",
+     "The step from the identity to the time-average bound was checked through the written argument."
+    ],
+    "not_checked": [
+     "The time-average argument was not derived independently, and the checker's model was not compared with the paper again."
+    ]
+   },
+   "builds_on": [
+    {
+     "id": "PCR-465",
+     "relation": "improves"
+    },
+    {
+     "id": "PCR-1052",
+     "relation": "improves"
+    },
+    {
+     "id": "PCR-5933",
+     "relation": "improves"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/TianyuCodings/physics-commons-solutions/tree/45ef78bbb2f3e5f0e0cbdc540a58ac8e9a5ef50e/PC-002573",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/6135",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-6135.json"
+  }
+ ]
+}

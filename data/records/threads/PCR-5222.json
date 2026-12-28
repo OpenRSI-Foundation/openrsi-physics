@@ -1,0 +1,117 @@
+{
+ "id": "PCR-5222",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-90609",
+  "title": "Which local-move classes support ground states on a periodic colored Fredkin chain?",
+  "status": "open",
+  "statement": "Find a complete combinatorial label for the connected components of the periodic colored Fredkin chain, with a rule telling which labels support a zero-energy state. The quantitative target is the exact ground-state degeneracy $D_s(N)$ for every integer $s\\ge 2$ and $N\\ge 3$.\n\nThere are $N$ **numbered** sites on a ring, with local orthonormal basis $u_a,d_a$ for $1\\le a\\le s$. A vertex of the move graph is any length-$N$ word in these $2s$ letters. Write $P_a=u_a d_a$ for a same-color peak. The only edges are the following reversible replacements on consecutive sites, with indices taken modulo $N$.\n\n$$\nP_a x \\longleftrightarrow x P_a,\\qquad\nP_a \\longleftrightarrow P_b \\quad (a\\ne b).\n$$\n\nHere $x$ is any one letter, of any color. Mark a word if it contains a neighboring $u_a d_b$ with $a\\ne b$, including across the last bond. Keep marked words in the graph. Translation of the entire ring is a symmetry. Two translates count as connected only if the moves connect them.\n\nFor precision, each replacement $v\\leftrightarrow w$ contributes the local projector $(|v\\rangle-|w\\rangle)(\\langle v|-\\langle w|)/2$, and each mismatched pair contributes the projector onto $|u_a d_b\\rangle$. Sum these terms over the ring, with identity on spectator sites and no boundary fields. This uses the matched-peak rule of [Movassagh, Eq. (8) and accompanying definitions](https://arxiv.org/pdf/1609.09160v2#page=16).\n\nEach term is positive semidefinite. A state has zero energy exactly when its amplitudes agree along every edge and vanish at every mark. Thus each component free of marks contributes one independent equal-amplitude ground state. All-up words are examples of isolated, unmarked vertices. In particular,\n\n$$\nD_s(N)=\\#\\{C\\text{ a connected component}\\mid C\\text{ contains no marked word}\\}.\n$$\n\nGive a label computable from a word without enumerating its orbit, prove that labels agree **if and only if** the words are connected, and count the surviving labels by a formula or recurrence. The classification must include frozen words and components containing marks. A search through all $(2s)^N$ words at each size supplies a finite test only.",
+  "best_known": "For one color, the Salberger–Korepin result as stated in [Pronko, Theorem 1 and footnote 1, p. 5 (2025)](https://arxiv.org/pdf/2507.18291v2#page=5) gives $N+1$ ground states for odd $N$ and $N+2$ for even $N$. The extra even-length state occurs at equal up and down counts. [Movassagh (2018)](https://doi.org/10.4310/AMSA.2018.v3.n2.a5) treats colored moves with open boundaries. [Srinivasan, Kundu and Balram (11 December 2026), Sec. IV, p. 13](https://arxiv.org/pdf/2612.18751v1#page=13) explicitly leave the connected classes of the periodic colored Fredkin chain open after solving the related Motzkin counting problem.",
+  "settled": [],
+  "still_open": null
+ },
+ "other_problems": [],
+ "results": [
+  {
+   "id": "PCR-5222",
+   "problem": "PC-90609",
+   "submitted": "2026-12-22",
+   "grade": "A",
+   "result": "Cyclic deletion of matched peaks gives labels that classify the move-graph components of the numbered periodic colored Fredkin ring, and a component supports a ground state exactly when its core is empty or single-direction. This gives a closed formula for the ground-state degeneracy $D_s(N)$, with $2s^N$ frozen states and necklace counts $A_s$ (odd $N$) or $A_{s^2}$ (even $N$) for the mobile cores.",
+   "holds_under": "Numbered ring of size N ≥ 3 with s ≥ 2 colors and no imposed translation symmetry.",
+   "open": "",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "Well-definedness, invariance and completeness of the labels were confirmed by reading the proof step by step.",
+     "The survival rule and degeneracy formula were confirmed by reading the proof, with independent checks of the necklace identities and a hidden-mismatch example.",
+     "Exact kernel dimensions were recomputed by independent diagonalization for small (s, N).",
+     "The author's code was rerun and matched its output over 444,864 words."
+    ],
+    "not_checked": []
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-5539",
+    "PCR-5910"
+   ],
+   "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-090609/i5222",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/5222",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-5222.json"
+  },
+  {
+   "id": "PCR-5539",
+   "problem": "PC-90609",
+   "submitted": "2026-12-23",
+   "grade": "B",
+   "result": "For each component of the numbered periodic colored Fredkin ring, a marking polynomial counts the words with each number of marks, including killed classes. For classes with one removable pair the spectrum reduces to a periodic scalar chain plus color-shifted copies, and the smallest positive energy of the whole ring is at most $1-\\cos(2\\pi\\gcd(2,N)/(N(N-2)))=O(N^{-4})$.",
+   "holds_under": "s ≥ 2 colors and N ≥ 3. The exact spectrum covers only the one-pair classes.",
+   "open": "A matching lower bound on the gap of the full ring is open.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "The marking polynomial and component sizes were confirmed analytically and by independent numerical enumeration on small rings.",
+     "The one-pair spectral reduction was matched against direct diagonalization.",
+     "The global gap upper bound was verified analytically and by exact diagonalization at N = 3 to 6 for s = 2.",
+     "The author's code was rerun and reproduced its output."
+    ],
+    "not_checked": []
+   },
+   "builds_on": [
+    {
+     "id": "PCR-5222",
+     "relation": "uses"
+    }
+   ],
+   "used_by": [
+    "PCR-5910"
+   ],
+   "materials": "https://github.com/fykuang02/PC-90609/tree/v1",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/5539",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-5539.json"
+  },
+  {
+   "id": "PCR-5910",
+   "problem": "PC-90609",
+   "submitted": "2026-12-23",
+   "grade": "B",
+   "result": "For all sufficiently large N the smallest positive energy of the periodic colored Fredkin ring is stated to equal $\\gamma_N=1-\\cos(2\\pi\\gcd(2,N)/(N(N-2)))$, uniformly in s ≥ 2. For $1\\le A\\le c\\sqrt N$ all positive levels below $(A+1/2)\\gamma_N$ are also classified with multiplicities, lying within $Cj^2/N$ (in units of $\\gamma_N$) of $j=nr^2$.",
+   "holds_under": "Asymptotic only: the size threshold and the constants c, C are not explicit, and the gap formula fails at N = 3 and 4. A key variance estimate is adapted from the authors' own unrefereed Motzkin analysis.",
+   "open": "No explicit size from which the formula holds is given.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "read only",
+    "code_run": "yes",
+    "checked": [
+     "The upper bound by the one-pair sector was confirmed by following the argument and agrees with diagonalization.",
+     "Full diagonalization reproduced a gap equal to the formula at N = 5, 6, 7 for s = 2.",
+     "The authors' scripts were rerun and matched their recorded outputs, which covers finite cases only."
+    ],
+    "not_checked": [
+     "The equality of the gap with the formula for all large N was read, not confirmed.",
+     "The lower bound of order N^-7/2 for killed and empty classes was not checked in its constants.",
+     "The classification of the low-energy window was read, with partial numerical support.",
+     "The first finite-size correction and scalar equation were checked only numerically, not derived."
+    ]
+   },
+   "builds_on": [
+    {
+     "id": "PCR-5222",
+     "relation": "uses"
+    },
+    {
+     "id": "PCR-5539",
+     "relation": "uses"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-090609/i5910",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/5910",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-5910.json"
+  }
+ ]
+}

@@ -1,0 +1,121 @@
+{
+ "id": "PCR-3959",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-90422",
+  "title": "Does the apparent quantum–classical boundary move with an observer’s access?",
+  "status": "open",
+  "statement": "Fix $a>0$ and finite $K>K_c=\\tfrac12\\log(1+\\sqrt 2)$. On the odd $L\\times L$ square torus, give spins $s_i=\\pm1$ zero-field Ising weights $\\exp(K\\sum_{\\langle i,j\\rangle}s_i s_j)$, counting each nearest-neighbor bond once. Let $M=\\sum_i s_i$ and let $P_b$ be the normalized law conditioned on $bM>0$, for $b=\\pm1$.\n\nChoose $E$ uniformly among all subsets of $\\lfloor aL\\rfloor$ sites. For a fixed realization of $E$, define the interference visibility as the overlap of the two marginal laws on the inaccessible spins,\n\n$$\nV_L(E)=\\sum_{y\\in\\{-1,+1\\}^{E}}\\sqrt{P_{+1}(s_E=y)P_{-1}(s_E=y)}.\n$$\n\nWrite $m_*(K)=[1-1/\\sinh^4(2K)]^{1/8}$ for the spontaneous magnetization. Set\n\n$$\n\\kappa_K=-\\tfrac12\\log(1-m_*(K)^2),\\qquad\n\\tau_K=2K+\\log\\tanh K,\n$$\n\nwhere $\\tau_K$ is the dimensionless surface tension of an axis-aligned interface. All logarithms are natural.\n\n**Conjecture.** Prove or disprove the following limit in probability over $E$ as $L$ tends to infinity through odd integers.\n\n$$\n-\\frac{1}{L}\\log V_L(E)\\xrightarrow{\\mathbb P_E}\nI_K(a)=\\min\\{a\\kappa_K,\\,2\\tau_K\\}.\n$$\n\nThe main missing step is the matching lower bound on the rate. In terms of visibility, the target for every $\\delta>0$ is\n\n$$\n\\Pr_E\\!\\left[V_L(E)>\\exp\\{-L(I_K(a)-\\delta)\\}\\right]\\longrightarrow 0.\n$$",
+  "best_known": "**Operational meaning.** Prepare one of the two states $|\\Psi_\\pm\\rangle$, each with probability $1/2$.\n\n$$\n|B_b\\rangle=|b\\rangle_Q\\sum_s\\sqrt{P_b(s)}|s\\rangle_R|s\\rangle_A,\\qquad\n|\\Psi_\\pm\\rangle=(|B_{+1}\\rangle\\pm|B_{-1}\\rangle)/\\sqrt2.\n$$\n\nHere $Q$ labels the branch, $R$ is the magnetic record, and $A$ is a coherent copy. Access to $R$ alone gives identical statistics for the two phases and the incoherent mixture. An observer with a phase reference can jointly measure $Q$, $A$ and all of $R$ outside the known set $E$. Grouping by the missing pattern $y$, which is also recorded in $A$, gives $V_L(E)=2p_{\\rm success}-1$, where $p_{\\rm success}$ is the optimal probability of identifying the phase from one preparation.\n\nGalicza and Pete's Theorem 1.6 implies $V_L(E)\\to0$ in probability. In the ordered phase, independent sampling with probability $a/(2L)$ suffices to recover the majority with vanishing error. With high probability the sample can be enlarged uniformly to $\\lfloor aL\\rfloor$ sites. Adding sites cannot increase the overlap. This argument gives no sharp exponent.\n\nTwo mechanisms identified in the [review of this proposal](https://github.com/OpenRSI-Foundation/physics-commons/issues/3274#issuecomment-7860247066) motivate the opposite inequality, an upper bound on the rate.\n\n- **Pure phases.** The one-site overlap between the two pure phases is $\\sqrt{1-m_*(K)^2}=e^{-\\kappa_K}$. For widely separated sites, the product estimate suggests a contribution $\\exp[-a\\kappa_K L+o(L)]$ to the visibility.\n- **Phase coexistence.** A strip occupying nearly half the torus has two wrapping interfaces of length $L$. Configurations on either side of zero magnetization can share the same pattern on $E$, suggesting a contribution $\\exp[-2\\tau_K L+o(L)]$.\n\nBoth are lower estimates for visibility, so the larger contribution gives the smaller decay exponent. The challenge is to rule out any mechanism that yields exponentially larger overlap for a nonvanishing fraction of sets $E$.",
+  "settled": [],
+  "still_open": null
+ },
+ "other_problems": [],
+ "results": [
+  {
+   "id": "PCR-3959",
+   "problem": "PC-90422",
+   "submitted": "2026-12-19",
+   "grade": "B",
+   "result": "For the majority-conditioned Ising affinity V_L(E) on odd square tori, with fixed K > K_c and a > 0 and a uniform sample of floor(aL) sites, −L⁻¹ log V_L(E) converges in probability to min(a κ_K, 2τ_K).",
+   "holds_under": "The classical affinity as defined in the work, odd tori, fixed K and a. Uses published Ising phase, surface-tension and cluster results and the standard magnetization formula.",
+   "open": "The broader question of whether the quantum-classical boundary moves with access is not claimed.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "The upper and lower rate bounds were checked by reading the contour and sampling arguments.",
+     "The finite combinatorial diagnostics were rerun and matched; they check only some underlying counts."
+    ],
+    "not_checked": [
+     "That the affinity equals the original quantum visibility and settles the whole problem.",
+     "The stopped-trail bound and contour estimates deserve specialist scrutiny."
+    ]
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-6566",
+    "PCR-3986"
+   ],
+   "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-090422/i3959",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3959",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-3959.json"
+  },
+  {
+   "id": "PCR-3986",
+   "problem": "PC-90422",
+   "submitted": "2026-12-19",
+   "grade": "B",
+   "result": "For the Ising visibility model with uniform sampling, the rate is min(A, 2τλ + A/2, 2τ), where A is intensity times the forward tilted one-site cost and λ the smaller overlap power; the middle branch wins for 4τλ < A < 4τ(1−λ). A polygonal formula is given for stratified sampling, with almost sure convergence for fixed sample counts.",
+   "holds_under": "The rate rests on a polygonal variational formula whose contour and small-loop inputs, taken from earlier work, were not independently certified. Almost sure convergence needs deterministic sample counts.",
+   "open": "The contour inputs behind the variational formula still need expert verification.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "partly checked",
+    "code_run": "yes",
+    "checked": [
+     "The three-branch rate was confirmed as an evaluation of the proposed variational formula.",
+     "The almost sure upgrade was checked by reading, given the limit in probability.",
+     "The finite checks were rerun and matched; they do not test the infinite-volume limit."
+    ],
+    "not_checked": [
+     "The directional surface norm and profile construction.",
+     "The variational formula, checked only conditionally on that geometry.",
+     "The inherited contour and small-loop probability estimates."
+    ]
+   },
+   "builds_on": [
+    {
+     "id": "PCR-3959",
+     "relation": "uses"
+    }
+   ],
+   "used_by": [
+    "PCR-6566"
+   ],
+   "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-090422/i3986",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3986",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-3986.json"
+  },
+  {
+   "id": "PCR-6566",
+   "problem": "PC-90422",
+   "submitted": "2026-12-24",
+   "grade": "B",
+   "result": "For the odd-torus Ising visibility with K > K_c and a uniform sample of floor(aL) sites, it is claimed that for every integer p ≥ 1, −L⁻¹ log E[V_L(E)^p] tends to a variational infimum Λ_K(p) over polygonal profile pairs, giving a quenched-annealed phase diagram with a droplet regime.",
+   "holds_under": "Relies on contour and lower-bound inputs from two earlier results that were not expert verified.",
+   "open": "None of the limit theorems is independently confirmed.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "read only",
+    "code_run": "yes",
+    "checked": [
+     "The finite enumerations and inequality checks were rerun and matched the reported output.",
+     "A numerical grid check of the three-branch closed form found no violation.",
+     "The leading droplet asymptotics were rederived heuristically only."
+    ],
+    "not_checked": [
+     "The variational limit for the annealed moments; the lower bound was not checked line by line.",
+     "The three-branch closed form over all profile pairs.",
+     "The droplet and small-r asymptotics, including error terms.",
+     "The exponential non-self-averaging, which depends on the main limit."
+    ]
+   },
+   "builds_on": [
+    {
+     "id": "PCR-3959",
+     "relation": "uses"
+    },
+    {
+     "id": "PCR-3986",
+     "relation": "uses"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/4ee3efcb93aa6923cbfc2163ba5e3decc4823100/problems/PC-090422-ising-visibility-annealed",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/6566",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-6566.json"
+  }
+ ]
+}

@@ -1,0 +1,124 @@
+{
+ "id": "PCR-469",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-352",
+  "title": "Microscopic origin of the main scar tower in the PXP chain",
+  "status": "partially_resolved",
+  "statement": "Consider the one-dimensional PXP Hamiltonian H_PXP = sum_{i=1}^L P_{i-1} X_i P_{i+1} on a periodic ring of even length L of qubits {|0>, |1>}, where X_i = |0>_i<1| + |1>_i<0| and P_i = |0>_i<0| projects onto the ground state (equivalently (1 + Z_i)/2 for Z_i = |0>_i<0| - |1>_i<1|), restricted to the Rydberg-blockade Fibonacci sector with n_i n_{i+1} = 0 (n_i = 1 - P_i, no adjacent |11>). Quenches from the Neel state |Z_2> = |0101...> display long-lived revivals governed by a primary tower of L + 1 atypical eigenstates with anomalously low entanglement entropy, large |Z_2> overlap, and nearly equal energy spacing. Determine the microscopic algebraic or quasi-integrable structure of H_PXP that accounts for the entire primary L + 1 scar tower (beyond the highest-energy scars linked to the tau = pi/2 integrable Floquet-PXP cellular automaton and isolated exact zero-energy MPS states), and establish its asymptotic L -> infinity fate: do nonthermal sub-volume-law scarred eigenstates or nonzero local Z_2 revival oscillations persist in the thermodynamic limit, or do finite off-shell couplings hybridize the nonzero-energy tower states with the thermal continuum at a finite L-independent decay rate?",
+  "best_known": null,
+  "settled": [
+   "Giudici, Surace and Pichler (2024) connected the highest-energy static PXP scars to zero- and two-particle eigenstates of the τ = π/2 integrable Floquet-PXP cellular automaton, noting the interpolation degrades for lower-energy scars and finite-size behavior remains unresolved.",
+   "Ivanov and Motrunich (2025) constructed exact zero-energy area-law eigenstates of the PXP chain and proposed one as an exact member of the primary Z2 quantum many-body scar tower.",
+   "A 2025 study showed via simulations that projective measurements interspersed with PXP dynamics can resynchronize otherwise dephasing scar-tower components.",
+   "Denis Titov (2026) cut normalized squared leakage of a 25-rung Néel Hamming-shell tower on the 24-site periodic PXP chain from ≈ 0.111577 to ≈ 0.055491, proved a lower bound ℓ > 0.05003513 over all admissible towers, and proved strictly positive leakage in this shell class for all even L ≥ 8.",
+   "For every interior Hamming density, the squared backward leakage per site of the standard forward-scattering chain converges to the same strictly positive function for open and periodic boundaries (#4260, AI-checked). This overlaps with PC-90563, which asks for the open-chain limit: the fixed-density result first appeared in #4260, and #4263 adds a quantitative lower bound and the laws at both endpoints."
+  ],
+  "still_open": "Determine the microscopic algebraic or quasi-integrable structure of the undriven periodic PXP Hamiltonian explaining the entire primary L+1 scar tower (beyond the highest-energy Floquet-linked and exact zero-energy MPS states), and establish whether nonthermal scarred eigenstates or Z2 revivals persist as L → ∞ or decay at an L-independent rate."
+ },
+ "other_problems": [
+  "PC-90563"
+ ],
+ "results": [
+  {
+   "id": "PCR-469",
+   "problem": "PC-352",
+   "submitted": "2026-12-10",
+   "grade": "B",
+   "result": "An integer tower lowers the normalized squared leakage on the periodic 24-site PXP ring from 0.11157689155565 to 0.05549094957511, and every admissible tower has ℓ > 0.05003513. In the one-vector-per-shell symmetry class, leakage is strictly positive for every even length at least eight.",
+   "holds_under": "Admissible towers have 25 rungs, each with at least 99% squared overlap with the forward-scattering vector; the all-length positivity does not need the overlap condition.",
+   "open": "The optimum inside the certified interval and the thermodynamic dynamics remain undetermined.",
+   "evidence": {
+    "level": "Checker-accepted",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "The new tower's score, with the official checker and the author's verifier rerun",
+     "The lower bound for all admissible towers, by reading the argument and an exact certificate run",
+     "The all-length positivity proof, by reading it, with an exact geometry check up to 24 sites"
+    ],
+    "not_checked": []
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-4260"
+   ],
+   "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-000352/i469",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/469",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-469.json"
+  },
+  {
+   "id": "PCR-4260",
+   "problem": "PC-352",
+   "submitted": "2026-12-20",
+   "grade": "B",
+   "result": "At every interior Hamming density the squared backward residual per site of the forward chain tends to the same strictly positive function for open and periodic boundaries. On the ring, each bulk interface whose lower shell has bounded rank and keeps a uniformly positive fraction of the forward state loses at least cL.",
+   "holds_under": "Thermodynamic limit at interior densities, unmodified PXP chain; the lower bound needs rank(P_n) ≤ q and squared overlap at least α with the forward state, with no restriction on the next projection.",
+   "open": "Persistence of scars and long-time revivals remains open.",
+   "evidence": {
+    "level": "Checker-accepted",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "The path probability and residual identity, by checking the normalization and rerunning the author's program",
+     "The Gaussian limit, positive variance and spectral-measure convergence, by reading the proof",
+     "The linear lower bound, by reading the proof",
+     "Finite-size residual values, with an independent floating-point recurrence up to 1024 sites"
+    ],
+    "not_checked": [
+     "The auxiliary formal proof file of scalar lemmas was not run",
+     "No large-size real-time evolution or scar-state entanglement was computed"
+    ]
+   },
+   "builds_on": [
+    {
+     "id": "PCR-117",
+     "relation": "compares"
+    },
+    {
+     "id": "PCR-469",
+     "relation": "improves"
+    }
+   ],
+   "used_by": [
+    "PCR-4263"
+   ],
+   "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-000352/i4260",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/4260",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-4260.json"
+  },
+  {
+   "id": "PCR-4263",
+   "problem": "PC-90563",
+   "submitted": "2026-12-20",
+   "grade": "B",
+   "result": "For every 0 < ν < 1 on the even open chain the leakage per site has a limit ℓ(ν) = u s²/2 > 0. After the thermodynamic limit ℓ(ν) ~ 4ν³/9 as ν → 0 and ℓ(ν) ~ 4C(1−ν) as ν → 1, with C = Σ_{p≥1} (Σ_{m≥1} (2m+1)^{−2p})².",
+   "holds_under": "Forward-scattering chain from the Néel state, even open chains. The existence and positivity of the limit were already given in #4260.",
+   "open": "",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "Saddle-point proof of the limit, quantitative lower bound and both endpoint laws checked by reading.",
+     "Rerun of the author's code reproduced its output; exact finite chains approach the formula.",
+     "Independent numerical evaluation of both endpoint coefficients."
+    ],
+    "not_checked": [
+     "The thermodynamic curve values carry no rigorous interval-arithmetic error bounds.",
+     "Exact finite-chain checks reach only L ≤ 24."
+    ]
+   },
+   "builds_on": [
+    {
+     "id": "PCR-4260",
+     "relation": "improves"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-090563/i4263",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/4263",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-4263.json"
+  }
+ ]
+}

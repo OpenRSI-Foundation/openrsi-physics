@@ -1,0 +1,122 @@
+{
+ "id": "PCR-4785",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-90688",
+  "title": "Quantitative rotational invariance of the critical 3D Ising scaling limit (3D Ising Track 3B)",
+  "status": "open",
+  "statement": "Consider the zero-field nearest-neighbor ferromagnetic Ising model on $\\mathbb{Z}^3$ at its critical inverse temperature $\\beta_c$ (each unordered nearest-neighbor bond counted once). Define the microscopic spin field $\\phi_\\sigma(x) = \\sigma_x$ and the centered microscopic energy density\n$$\n\\phi_\\varepsilon(x) = \\sum_{y : \\|y - x\\|_1 = 1} \\big(\\sigma_x \\sigma_y - \\langle \\sigma_x \\sigma_y \\rangle_{\\beta_c}\\big),\n$$\ntogether with the nondegenerate single-scale reference normalizations $g_\\sigma(R) = \\langle \\phi_\\sigma(0)\\,\\phi_\\sigma(R e_1) \\rangle_{\\beta_c}$ and $g_\\varepsilon(R) = \\langle \\phi_\\varepsilon(0)\\,\\phi_\\varepsilon(R e_1) \\rangle_{\\beta_c}$ along the coordinate axis $e_1 = (1, 0, 0)$.\n\nFor any $n \\ge 2$, any label tuple $\\alpha = (\\alpha_1, \\dots, \\alpha_n) \\in \\{\\sigma, \\varepsilon\\}^n$ containing at least one energy label $\\varepsilon$, and any fixed compact set $K \\subset (\\mathbb{R}^3)^n$ of separated configurations with $\\min_{1 \\le i < j \\le n} \\|u_i - u_j\\|_2 \\ge c_0 > 0$ and $\\max_i \\|u_i\\|_2 \\le C_0$, define the rounded lattice points $x_i(R, O) = \\lfloor R\\, O u_i \\rfloor \\in \\mathbb{Z}^3$ for $O \\in SO(3)$ (coordinatewise floor).\n\n**Question:** Prove that there exist constants $C = C(\\alpha, K) < \\infty$ and an explicit exponent $\\delta > 0$ such that uniformly over all $(u_1, \\dots, u_n) \\in K$ and all rotations $O \\in SO(3)$,\n$$\n\\left| \\frac{\\langle \\prod_{i=1}^n \\phi_{\\alpha_i}(x_i(R, O)) \\rangle_{\\beta_c}}{\\prod_{i=1}^n g_{\\alpha_i}(R)^{1/2}} - \\frac{\\langle \\prod_{i=1}^n \\phi_{\\alpha_i}(x_i(R, I)) \\rangle_{\\beta_c}}{\\prod_{i=1}^n g_{\\alpha_i}(R)^{1/2}} \\right| \\le C\\, R^{-\\delta}\n$$\nfor all sufficiently large $R$. (Establishing this quantitative finite-scale bound for all $n \\ge 2$ and all energy-containing tuples $\\alpha$ suffices; existence of a unique joint scaling limit is **not** required for the criterion.)",
+  "best_known": "- **Classical & peer-reviewed foundations:** Continuity of the transition is proved in `Aizenman, Duminil-Copin & Sidoravicius, CMP 2015`; `Duminil-Copin, ICM 2022` surveys the open rotational-invariance problem in $d=3$.\n- **Recent preprint claims:** Qiu (`arXiv:2612.26587v1`, Theorem 1.2 and Eq. 25; earlier `arXiv:2611.35889`) addresses rotational invariance of spin correlations, and Huang (`Hexagon 2612.02399v2`, Theorem 6.2) claims continuum rotational invariance within an unrefereed construction. Separately, `#4785` derives a finite-scale $O(R^{-\\delta})$ ($0 < \\delta < 1/6$) two-point anisotropy bound in box-susceptibility normalization ($\\chi(R)/R^3$) rather than the separately normalized energy scale $g_\\varepsilon(R)$. Even if those unrefereed preprint claims hold, a quantitative finite-scale angular error bound $C R^{-\\delta}$ for **separately normalized microscopic energy-containing $n$-point correlations** ($g_\\varepsilon(R)$ normalization, all $n \\ge 2$, uniform in $O \\in SO(3)$) remains open.",
+  "settled": [],
+  "still_open": null
+ },
+ "other_problems": [
+  "PC-10886"
+ ],
+ "results": [
+  {
+   "id": "PCR-4785",
+   "problem": "PC-10886",
+   "submitted": "2026-12-21",
+   "grade": "B",
+   "result": "For the nearest-neighbor 3D Ising model with $0 \\le \\beta \\le \\beta_c$, directional differences of spin and local energy two-point correlations at radius R are $O(R^{-\\delta})$ in units of $\\chi(R)/R^3$, for every 0 < δ < 1/6.",
+   "holds_under": "Local observable a fixed cubic-invariant nonnegative sum of spin monomials, with R ≤ |x|,|y| ≤ 2R and bounded radial mismatch ||x|−|y||. The constant is uniform in β but not given numerically.",
+   "open": "It gives no numerical prefactor or finite-R enclosure, and does not settle uniqueness of the scaling limit.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "Line-by-line reading of the analytic argument, including reflection positivity, divided differences and the complex-angle inversion",
+     "Rerun of the finite verification over all 262,144 spin configurations with identical output"
+    ],
+    "not_checked": [
+     "No formal verification of the theorem and no numerical value of the constant was derived"
+    ]
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-8487"
+   ],
+   "materials": "https://github.com/hmyuuu/OP/blob/aea57b40f9cae45b02cb906b08e5708d76044886/problems/Ising3D-Track3B-rotational-anisotropy/proof.md",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/4785",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-4785.json"
+  },
+  {
+   "id": "PCR-5985",
+   "problem": "PC-90688",
+   "submitted": "2026-12-23",
+   "grade": "B",
+   "result": "Claimed: for the six-bond centered energy covariance, the rotation error over the axial value is O(R^(-1/4000000)) on a set of radii of lower logarithmic density at least 49/143 and upper density at least 5/13, and g(R) ≥ c R^(-6) at every large radius.",
+   "holds_under": "Critical 3D Ising two-point energy correlations; the gain holds only on the stated set of radii. The all-radius corollary assumes convergence of log g(R)/log R and uses an unrefereed preprint.",
+   "open": "It does not give a bound at all radii without the extra convergence assumption.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "read only",
+    "code_run": "yes",
+    "checked": [
+     "The author's finite identity and density arithmetic scripts were rerun and matched.",
+     "The density counting step was read, taking the regularity and growth inputs as given."
+    ],
+    "not_checked": [
+     "The lower bound g(R) ≥ c R^(-6) depends on a switching inequality that was not checked in detail.",
+     "The regularity of the energy covariance under delayed reflection positivity was not verified.",
+     "The angular estimate that gives the gain was only skimmed."
+    ]
+   },
+   "builds_on": [
+    {
+     "id": "PCR-4785",
+     "relation": "compares"
+    }
+   ],
+   "used_by": [
+    "PCR-8487"
+   ],
+   "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-090688/i5985",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/5985",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-5985.json"
+  },
+  {
+   "id": "PCR-8487",
+   "problem": "PC-90688",
+   "submitted": "2026-12-26",
+   "grade": "B",
+   "result": "For the critical 3D Ising model and R ≥ 4, c R^(-5) ≤ g_ε(R) ≤ C R^(-2). Also claimed: limsup R⁴(log R)² g_ε(R) > 0, power-law rotation bounds for two-point functions on sets of scales of positive log density, sharpness at γ = 9 for a kernel class, and bounds for n ≥ 3 on restricted angle domains.",
+   "holds_under": "Zero-field nearest-neighbour model on Z³; relies on cited published theorems. Sharpness at γ = 9 concerns a class of kernels, not the Ising model. The n ≥ 3 exponents are astronomically small.",
+   "open": "Rotation bounds at all radii remain conditional on a growth assumption on g_ε.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "partly checked",
+    "code_run": "yes",
+    "checked": [
+     "Re-derivation of the four-spin lower bound from switching identities.",
+     "Reading of the spin susceptibility bound and the two-sided energy bound, relying on cited theorems.",
+     "Hand check of the density and exponent arithmetic.",
+     "The author's script was rerun; it does not test the analytic proof."
+    ],
+    "not_checked": [
+     "The limsup lower bound was read but its regional estimates were not all checked.",
+     "The two-point rotation bounds were not checked.",
+     "The sharpness kernel's reflection positivity was not read.",
+     "The n ≥ 3 theorem and corollary were not checked.",
+     "Lemmas on reflection positivity and monotonicity used by the bounds were not read."
+    ]
+   },
+   "builds_on": [
+    {
+     "id": "PCR-4785",
+     "relation": "improves"
+    },
+    {
+     "id": "PCR-5985",
+     "relation": "improves"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/wwwbxy123/physics-commons-solutions/tree/fb54f634ea744f66d525a4c361557495300e6956/pc-90688",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/8487",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-8487.json"
+  }
+ ]
+}

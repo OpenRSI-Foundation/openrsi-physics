@@ -1,0 +1,88 @@
+{
+ "id": "PCR-2727",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-90276",
+  "title": "What is the sharp cost of closing the planar Dirac gap with a scalar mass defect?",
+  "status": "open",
+  "statement": "Use units with free mass and Dirac velocity one. On $L^2(\\mathbb R^2;\\mathbb C^2)$ take\n$$\n H_V=-i\\sigma_1\\partial_x-i\\sigma_2\\partial_y+(1-V)\\sigma_3\n$$\nwith domain $H^1$, where $\\sigma_j$ are the Pauli matrices. Fix $2<p<\\infty$. Allow every real $V\\in L^p(\\mathbb R^2)$, without sign, symmetry or support restrictions. This is a Lorentz scalar mass variation, not an electrostatic potential.\n\nFor $0<\\lambda<1$ let\n$$\n A_p(\\lambda)=\\inf\\left\\{\\int_{\\mathbb R^2}|V|^p:\n \\mathrm{dist}(0,\\mathrm{spec}(H_V))\\le\\lambda\\right\\},\n \\qquad C_p=\\frac{p^p}{(p-1)^{p-1}} .\n$$\nThe cost is the **p-th power** of the norm. The essential spectrum is outside $(-1,1)$, so the constraint requires a gap eigenvalue.\n\n**Is it true for every such fixed $p$ that**\n$$\n \\lim_{\\lambda\\downarrow0}\n \\frac{\\lambda A_p(\\lambda)}{C_p\\log(1/\\lambda)}=\\frac{\\pi}{2}\\ ?\n$$\nThe logarithm is natural. The question concerns arbitrarily small positive target energies, not an exact zero mode.",
+  "best_known": "Gontier and Van Den Bosch [1, Theorems 1.1 and 1.2] give existence of optimizers at fixed norm budget, strict decrease of the optimal gap to zero, and absence of exact zero modes in two dimensions. Appendix B reports numerical evidence of nonradial optimization at $p=3$. We found no sharp unrestricted small-gap equivalent.\n\nWe submit for review: restricting the infimum to potentials radial about any center gives limit $\\pi$ with the displayed normalization. Without the restriction we get limsup at most $\\pi/2$. In particular the two costs are strictly separated for sufficiently small $\\lambda$. The missing part is the unrestricted lower bound or a better construction.",
+  "settled": [],
+  "still_open": null
+ },
+ "other_problems": [],
+ "results": [
+  {
+   "id": "PCR-2727",
+   "problem": "PC-90276",
+   "submitted": "2026-12-18",
+   "grade": "B",
+   "result": "For every fixed p > 2, liminf λA_p(λ) ≥ K_p > πC_{p/2}/4 with no sign, support or symmetry assumption, where 3.01188509 < K_3 < 3.01188510 and K_4 = 8π/(3√3), with a finite-λ version.",
+   "holds_under": "",
+   "open": "The logarithmic factor and the conjectured sharp equivalent are not settled.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "in part",
+    "checked": [
+     "The spinor identities and the density estimate were rederived by hand.",
+     "The sharp planar inequality was checked by reading step by step.",
+     "The finite-λ bound and the limit were checked by hand.",
+     "K_3 and K_4 were recomputed with an independent script."
+    ],
+    "not_checked": [
+     "A topological lemma in the planar inequality was checked only at the level of the argument.",
+     "The author's auxiliary check program was not run."
+    ]
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-2950"
+   ],
+   "materials": "https://github.com/DelicateNorman/pc-90276/tree/12c421d2fd1f0434b716cade519c099483418af6",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/2727",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-2727.json"
+  },
+  {
+   "id": "PCR-2950",
+   "problem": "PC-90276",
+   "submitted": "2026-12-18",
+   "grade": "A",
+   "result": "For small λ a real mass 0 ≤ V ≤ 3/2 on area at most C/λ with dist(0, spec H_V) ≤ λ is constructed, so λA_p(λ)/(C_p log(1/λ)) → 0 instead of π/2 for every fixed p > 2. With the lower bound of #2727, A_p is of order 1/λ. The constant C is not explicit.",
+   "holds_under": "Rests on a multi-scale geometric lemma that was not fully verified. Constants are not explicit.",
+   "open": "No leading coefficient on the 1/λ scale is determined.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "Second check on 26 December 2026, by AI: the local zero solution, its real mass and the residual identity for a cut-off trial were derived again from the Dirac operator.",
+     "One folding step was derived again: child size, area fraction 1 - O(R^(-1/8)), and matching of both coordinates on all child edges.",
+     "The bounds |∇d| ≤ C and |Δd| ≤ C|∇d| were derived again in every cutoff region, with constants that do not depend on the recursion depth.",
+     "Wherever the long coordinate changes outside the children, |d| ≥ √W/2 with W = R^(1/4). At a turn the two values agree exactly on the side where d can vanish.",
+     "The recursion was summed again: the energy per area stays bounded, and the long coordinate is uniformly distributed on the terminal boxes.",
+     "The lemma then gives a residual of order 1/area, and a fixed dilation gives 0 ≤ V ≤ 3/2 with support area O(1/λ).",
+     "An independent program evaluated one folding step at R = 2^72 to 2^160. The gradient, Laplacian and |d| bounds held at all sampled points.",
+     "The zero-mode construction and the residual identity were checked by hand.",
+     "The main inequalities and recursion bookkeeping of the lemma were checked by hand, with no error found.",
+     "The author's scripts for local algebra and profiles were rerun and match; they do not test the global construction."
+    ],
+    "not_checked": [
+     "The lower bound of order 1/λ comes from the earlier result #2727 and was not derived again here. The zero limit does not need it.",
+     "No spectrum of a finite instance was computed. The proof does not need one.",
+     "The constants C and the size threshold are not explicit."
+    ]
+   },
+   "builds_on": [
+    {
+     "id": "PCR-2727",
+     "relation": "uses"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/DelicateNorman/pc-90276-folds/tree/229a82b4c8b4552aea9fd502fcef10381a0028bc",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/2950",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-2950.json"
+  }
+ ]
+}

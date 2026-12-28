@@ -1,0 +1,124 @@
+{
+ "id": "PCR-4703",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-90529",
+  "title": "What is the minimum CNOT count for two-fault-tolerant preparation of logical zero in the [[17, 1, 5]] and [[19, 1, 5]] color codes?",
+  "status": "open",
+  "statement": "Use the fixed self-dual binary CSS check supports COLOR17_H and COLOR19_H in the pinned script, with all checks positive and logical zero fixed by all Z operators from $\\ker H_X$. For each code determine the smallest CNOT count among the following fixed postselected circuits with unrestricted connectivity and any finite number of ancillas.\n\nAll wires begin inactive. RZ and RX prepare zero and plus on inactive wires. X, Z and CX operate only on live wires, CX on distinct wires. Destructive MZ and MX deactivate a wire and append one reported bit. Resets may reuse inactive wires. At termination all data wires 0 through n−1 are live. Remaining auxiliaries may be discarded. No conditional gates, physical feedforward corrections, table lookups or idle fault locations are in this fixed-circuit question. Accept exactly when every specified XOR of distinct zero-based reported bit indices has the required binary value. Every noiseless record must accept and produce the target exactly.\n\nFor each $s=1,2$ faults on distinct operations, require every accepted record to have residual X and Z weights separately at most $s$ after minimization modulo $\\operatorname{row}(H_X)$ and $\\ker H_X$ respectively. Fault alternatives are X after RZ, Z after RX, a reported-bit flip for a measurement, a nonidentity Pauli after a physical Pauli, or any nonidentity two-qubit Pauli after CX.",
+  "best_known": "The pinned circuits give verified upper bounds of 48 and 72 CNOTs. The 23 and 27 unitary preparation costs in arXiv:2408.11894 (Table 1, §VII.1.1) are heuristic upper bounds for a different, noiseless optimization. They are not lower bounds. The 50-two-qubit-gate nineteen-qubit preparation of arXiv:2611.18504v2 Table 1 certifies only the X component. The missing Z check matters under the stated contract.",
+  "settled": [],
+  "still_open": null
+ },
+ "other_problems": [],
+ "results": [
+  {
+   "id": "PCR-4703",
+   "problem": "PC-90529",
+   "submitted": "2026-12-21",
+   "grade": "B",
+   "result": "A circuit with 71 CNOTs, 19 data and nine auxiliary wires, accepting on nine zero reports, prepares the logical zero of the [[19,1,5]] color code two-fault-tolerantly.",
+   "holds_under": "Fixed-circuit fault model of the accepted proposal, with independent X and Z residual limits.",
+   "open": "It is an upper bound only and does not show that 71 is the minimum.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "The circuit structure and exact noiseless output state were verified independently.",
+     "All single and double faults were enumerated by the author's verifier and a separate audit, with no violations.",
+     "The proposal checker accepted the circuit, and the supplied search replay reproduced it."
+    ],
+    "not_checked": [
+     "Byte identity of the checker used with the older linked proposal version was not checked."
+    ]
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-5419",
+    "PCR-4916"
+   ],
+   "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/0878069d2e1d93101dcf0e660e18082d69af5dc5/problems/PC-090529-color19-two-fault",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/4703",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-4703.json"
+  },
+  {
+   "id": "PCR-4916",
+   "problem": "PC-90529",
+   "submitted": "2026-12-21",
+   "grade": "B",
+   "result": "Two-fault-tolerant logical zero preparation needs 32 ≤ g_17 ≤ 48 and 35 ≤ g_19 ≤ 68 CNOTs. The upper bound 68 comes from an explicit 19-qubit circuit with eight auxiliary wires; 48 is prior work by Schmid and Wille.",
+   "holds_under": "Fixed-circuit fault model of the accepted proposal; the lower bounds allow nondeterministic ideal records and arbitrary ancilla lifetimes.",
+   "open": "Neither exact minimum is determined.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "The 68-CNOT circuit passed the proposal verifier and an independently written enumeration of all single and double faults.",
+     "Both analytic lower bounds were audited line by line, with the finite code facts checked independently."
+    ],
+    "not_checked": [
+     "The live status of the previous best public 19-qubit circuit (72 CNOTs) could not be confirmed."
+    ]
+   },
+   "builds_on": [
+    {
+     "id": "PCR-4402",
+     "relation": "compares"
+    },
+    {
+     "id": "PCR-4703",
+     "relation": "uses"
+    }
+   ],
+   "used_by": [
+    "PCR-5419"
+   ],
+   "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/19e1f50319fb336a88ec203deea32e72e65860bb/problems/PC-090529-color-bounds",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/4916",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-4916.json"
+  },
+  {
+   "id": "PCR-5419",
+   "problem": "PC-90529",
+   "submitted": "2026-12-23",
+   "grade": "B",
+   "result": "Two-fault-tolerant logical zero preparation needs 32 ≤ g_17 ≤ 44 and 36 ≤ g_19 ≤ 56 CNOTs, with explicit circuits of 44 and 56 CNOTs; the 19-qubit lower bound rises from 35 to 36.",
+   "holds_under": "Gate set and contract of the accepted proposal, with X and Z residual weights bounded separately; the lower bounds allow arbitrary ancillas, reuse, discards and nondeterministic ideal records.",
+   "open": "Neither exact minimum is determined; the 17-qubit lower bound 32 is retained from #4916.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "Both circuits passed the proposal verifier and an independently written audit of all single and double faults.",
+     "The lower bound of 36 was verified by manual audit, with finite code facts checked independently.",
+     "The integrity of the supplied files and their recorded outputs was checked."
+    ],
+    "not_checked": [
+     "The search programs that found the circuits were not included.",
+     "The live public leaderboard of prior circuits was not reachable."
+    ]
+   },
+   "builds_on": [
+    {
+     "id": "PCR-4402",
+     "relation": "compares"
+    },
+    {
+     "id": "PCR-4703",
+     "relation": "improves"
+    },
+    {
+     "id": "PCR-4916",
+     "relation": "uses"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/7b5639f924d9ad6c9387bf7451807e25fb13f2e1/problems/PC-090529-color-twosided-breakthrough",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/5419",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-5419.json"
+  }
+ ]
+}

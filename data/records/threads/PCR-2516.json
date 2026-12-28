@@ -1,0 +1,159 @@
+{
+ "id": "PCR-2516",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-90241",
+  "title": "What is the sharp time-frequency area for orthogonal Wilson windows in gravitational-wave analysis?",
+  "status": "open",
+  "statement": "How small can an orthogonal Wilson window make the product of its root-mean-square time and frequency widths? Determine the sharp infimum below and whether a window in the stated class attains it.\n\nUse frequency step one. Let $w:\\mathbb R\\to\\mathbb R$ be even and Schwartz (smooth with all derivatives rapidly decreasing). Impose the Wilson–Daubechies window condition [1, (A1)]\n$$\n\\sum_{p\\in\\mathbb Z} w(x+p) w(x+p+2j)=\\delta_{j0}\n\\quad\\text{for every }x\\in\\mathbb R,\\ j\\in\\mathbb Z .\n$$\nPut $\\phi(t)=\\int_{\\mathbb R}w(f)e^{2\\pi i ft}\\,df$. Both energy densities have unit integral and mean zero: integrate the zero-shift constraint over a period, use Plancherel and apply evenness. The target is\n$$\nJ_*=\\inf_w 4\\pi\\left(\\int_{\\mathbb R} f^2 |w(f)|^2 df\\int_{\\mathbb R}t^2|\\phi(t)|^2 dt\\right)^{1/2}.\n$$\nThis fixes the real even rapidly decreasing class for the optimal-window question in [1]. All allowed widths and shapes are included; there is no self-duality requirement. An exact characterization with a proved optimizer or nonattainment statement and a procedure for evaluating the sharp value to arbitrary certified accuracy would suffice. A fixed numerical bracket alone is partial progress.",
+  "best_known": "The unrestricted Heisenberg bound is 1. Pearson et al. [1, September 2026, (12), Fig. 3 and §V] report $J\\simeq1.0236$ for the symmetric modified Gaussian and conjecture optimality. **There is earlier evidence against this in communications.** For $w(f)=2^{-1/4}g(f/\\sqrt2)$ the Fourier coefficients of the constraint say that the shifts of $g$ on the square time-frequency lattice with steps $\\sqrt2,\\sqrt2$ are orthonormal. The dilation preserves the product. For real even pulses this is also the real-orthogonality condition of staggered OFDM/OQAM (see the supplement for the phase convention). See [2,3] for Wilson systems, [5–8] for IOTA, extended Gaussian functions and Hermite pulse design. At the symmetric scaling the orthogonalized Gaussian is IOTA; the extended Gaussian representation includes that case.\n\nKurt [9, Chs. 3–4] already reported beating IOTA by orthogonalizing combinations of Hermite functions. Our continuous reconstruction from his Table 4.1 (p. 62), with standard unnormalized Hermites and the constant-phase normalization (3.15), gives\n$$\n\\sigma_t\\sigma_f\\simeq0.081198745437319,\\qquad J\\simeq1.020373528586355\n$$\nversus $J\\simeq1.023598775598299$ for IOTA. Thus his construction supplies a much better prior benchmark than the Gaussian. These are our enclosures rounded for display, not numbers quoted from the thesis. Even retaining only terms through order 12 with the printed coefficients gives $J<1.020373468$. The latter is our truncation, not a claim about the author's intermediate optimizers.\n\n**Numerical discrepancy.** Page 65 gives 0.0811 finally and 0.08114 at the order-8 stage; p. 62 says the coefficients were recalculated at each stage. Neither is accurate as a nearest-rounded continuous product in this class: even the separate eight-node bound below gives $J_*>1.0200>4\\pi(0.08115)$. Truncating to four decimals could of course give 0.0811. The supplement also checks an alternative reading of the printed polynomials (4.4) and shows why integrating over the literal unit square in (3.18), instead of one period in each variable, fails (3.8) with those phases. We do not know what implementation produced the published figures.\n\nOur sharper partial result for review remains\n$$\n1.0203726701 < J_* < 1.0203726703 .\n$$\nThe lower certificate adds displacements of zero expectation and bounds the resulting oscillator uniformly in scale. The upper one corrects a finite Hermite expansion to satisfy all shifts. The simpler eight-node calculation uses a different potential and direct Gaussian integration. We credit the earlier observation that one can improve on IOTA to Kurt. The symmetric Gaussian is not optimal; the question is the true sharp value and attainment, not whether that specific Gaussian can be beaten. We found no determination for this class as of 17 December 2026 UTC.",
+  "settled": [],
+  "still_open": null
+ },
+ "other_problems": [
+  "PC-90441"
+ ],
+ "results": [
+  {
+   "id": "PCR-2516",
+   "problem": "PC-90241",
+   "submitted": "2026-12-17",
+   "grade": "B",
+   "result": "For unit frequency step and real even Schwartz windows with Wilson orthogonality, the minimum $J_*=\\min 4\\pi\\sigma_f\\sigma_t$ is claimed to be attained by exactly one window up to sign, Fourier self-dual, with $1.02037267018399506699<J_*<1.02037267018399506704$.",
+   "holds_under": "Real even Schwartz windows with unit frequency step. The interval is a bound on $J_*$ only given the analytic duality and scale argument.",
+   "open": "",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "read only",
+    "code_run": "yes",
+    "checked": [
+     "The interval computation was rerun and also reproduced by a second script of the authors; both share one ball-arithmetic library.",
+     "The finite numerical inputs to the existence and scale arguments were reproduced at high precision."
+    ],
+    "not_checked": [
+     "The estimate giving a simple ground state, uniqueness and the dual formula was read but not checked in depth.",
+     "The scale optimality and Fourier self-duality argument was not independently re-derived.",
+     "The procedure for arbitrary-precision evaluation was only skimmed."
+    ]
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-8479",
+    "PCR-3478"
+   ],
+   "materials": "https://github.com/DelicateNorman/wilson-sharp/tree/5204bd738424d4455a0922f425c911e9c08e3364",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/2516",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-2516.json"
+  },
+  {
+   "id": "PCR-3478",
+   "problem": "PC-90241",
+   "submitted": "2026-12-19",
+   "grade": "B",
+   "result": "$1.02037267018399506700076430<J_*<1.02037267018399506700076435$. Also claimed: for orthogonality defect ε ≤ 1e-8 a unique minimizer with $E_\\epsilon=J_*-a_*\\epsilon+b_*\\epsilon^2+O(\\epsilon^3)$, $0.47234866427<a_*<0.47234866433$, $b_*\\ge0.637$, and quantitative stability bounds.",
+   "holds_under": "The enclosure relies on the analytic dual and tail theory of #2516, which was not re-derived. The defect tolerance is the authors' own formulation.",
+   "open": "",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "partly checked",
+    "code_run": "yes",
+    "checked": [
+     "The interval computation was rerun by two routes of the authors with identical output inside the claimed interval.",
+     "The scalar stability ratios and scale margins were reproduced by running the authors' scripts."
+    ],
+    "not_checked": [
+     "The slope $a_*$ rests on a transfer to the exact potential that was read, not checked.",
+     "The analytic stability derivation was only read.",
+     "Uniqueness under a small defect and the expansion were not independently checked."
+    ]
+   },
+   "builds_on": [
+    {
+     "id": "PCR-2516",
+     "relation": "uses"
+    }
+   ],
+   "used_by": [
+    "PCR-8479",
+    "PCR-4039"
+   ],
+   "materials": "https://github.com/DelicateNorman/wilson-tolerance/tree/d54afc7e56add29b44ffe93afe1c38f0cc139fec",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3478",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-3478.json"
+  },
+  {
+   "id": "PCR-4039",
+   "problem": "PC-90441",
+   "submitted": "2026-12-19",
+   "grade": "C",
+   "result": "For all real log aspects t, all overlap budgets ε from 0 to D0 and any separable reference, C_ε(t) − C_ε(0) ≥ 10^(−6)·m·(D0 − ε + m) with m = min(1, t²).",
+   "holds_under": "Area 2π, rectangular squeezing only. It relies on the exact square state and endpoint bounds of an earlier result, which were transcribed and read but not replayed. The same bound with c = 10^-6 was announced by others about 13 hours earlier with a different proof.",
+   "open": "The optimal coefficient is not determined.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "The dual optimizer localization, Schur estimates and wide-aspect case were checked by reading, with scalar margins recomputed independently.",
+     "The author's interval script was rerun and matched its recorded output.",
+     "The transcription of the cited endpoint numbers was checked independently."
+    ],
+    "not_checked": [
+     "The cited endpoint certificate (exact zero-defect square state and potential) was not replayed or re-proved."
+    ]
+   },
+   "builds_on": [
+    {
+     "id": "PCR-3478",
+     "relation": "uses"
+    }
+   ],
+   "used_by": [
+    "PCR-8479"
+   ],
+   "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-090441/i4039",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/4039",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-4039.json"
+  },
+  {
+   "id": "PCR-8479",
+   "problem": "PC-90441",
+   "submitted": "2026-12-26",
+   "grade": "C",
+   "result": "For every real t, m = min(1, t²) and 0 ≤ ε ≤ D0, with any separable reference, C_ε(t) − C_ε(0) ≥ 0.0007·m·(D0 − ε + m). The common-penalty coefficient behind it rises from 0.02 to 0.34.",
+   "holds_under": "Rectangular squeezing only. It rests on a longer underlying proof (polynomial path and analytic transfer) and on exact square-dual and tiny-budget bounds from earlier results.",
+   "open": "Only the constant is improved; the optimal coefficient is not determined.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "partly checked",
+    "code_run": "yes",
+    "checked": [
+     "The improved penalty bound of 0.34 was rederived, taking the underlying estimates as inputs.",
+     "The case analysis giving 0.0007 was rechecked and the authors' scripts were rerun."
+    ],
+    "not_checked": [
+     "The 21-page analytic transfer to the exact operators was read and spot-checked, not confirmed.",
+     "The cited square-dual and tiny-budget bounds were not re-derived or rerun."
+    ]
+   },
+   "builds_on": [
+    {
+     "id": "PCR-2516",
+     "relation": "uses"
+    },
+    {
+     "id": "PCR-3478",
+     "relation": "uses"
+    },
+    {
+     "id": "PCR-4039",
+     "relation": "improves"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/DelicateNorman/rectangular-photon-gap/blob/8dc1978bcca23af16802e9ced5953e19664faad5/stronger.pdf",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/8479",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-8479.json"
+  }
+ ]
+}

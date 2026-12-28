@@ -1,0 +1,105 @@
+{
+ "id": "PCR-1048",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-3070",
+  "title": "Thermodynamic variational interpretation of the static discrete L²-Wasserstein distance",
+  "status": "open",
+  "statement": "Let G be a finite connected graph with fixed shortest-path metric d, and let p and q be strictly positive distributions on its vertices. Their static Kantorovich distance satisfies W2(p,q)² = min over couplings pi of p and q of sum over x,y of d(x,y)² pi_xy. Consider continuous-time Markov jump processes with locally detailed-balanced rates on G controlled to transform p to q in a prescribed time tau. Can the squared distance be obtained as the optimum of a thermodynamic cost defined from dissipation and kinetic observables of these processes? Give the cost and admissible controls and prove equality for general endpoints, or establish an obstruction for a specified physically motivated class of costs. The fixed graph metric in this question is independent of the rates varied in the optimization.",
+  "best_known": null,
+  "settled": [
+   "On every finite connected unit-edge graph of diameter D, the optimal multiplicative distortion for a degree-one local additive action is exactly D, measured by the ratio of its upper and lower calibration constants. The bound allows dependence on the instantaneous populations. A…",
+   "A Lean-verified obstruction on the unit-edge three-vertex path shows that, for every duration τ>0, no single cost depending only on the time distribution of one-way edge fluxes has optimum equal to the static W2² for all positive endpoints. This class includes any function of integrated activity, entropy production and logarithmic mobility.",
+   "Shows that linear-response thermodynamic distance in slowly driven reversible Markov chains equals an equilibrium-path-restricted dynamical discrete L^2-Wasserstein/resistance cost, without treating finite-time arbitrary-state Kantorovich discrete L^2-Wasserstein distance.",
+   "Unifies fixed-mobility discrete and quantum Maas/Benamou-Brenier Wasserstein-2 gradient flows and contrasts them with scalar-activity W_1 bounds, leaving a static Kantorovich discrete L^2-Wasserstein variational formula open."
+  ],
+  "still_open": "Can some thermodynamic cost depending on instantaneous populations, time ordering or restricted control sets reproduce static discrete W2² for general endpoints on general graphs, or does a broader physically motivated obstruction hold?"
+ },
+ "other_problems": [],
+ "results": [
+  {
+   "id": "PCR-1048",
+   "problem": "PC-3070",
+   "submitted": "2026-12-15",
+   "grade": "B",
+   "result": "On every finite connected undirected graph with positive fixed edge lengths, strictly positive endpoint laws and any fixed positive duration, the infimum of the expected squared trajectory length S of a controlled Markov jump process is $W_2(p,q)^2$. The infimum of Var(S) + B_edge², with B_edge built from edge-resolved entropy production and logarithmic-mean mobility, is the same.",
+   "holds_under": "Controlled finite-rate jump processes with exact endpoint marginals. The infima are approached by sequences with unbounded rates and diverging entropy production, not attained at finite rate. The thermodynamic form contains the trajectory variance Var(S), which is not local in time.",
+   "open": "It does not give a representation attained at finite rates or finite entropy production, and the separate negative flux-law statement set as the formal target is not proved here.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "The lower bound and the exact sequential schedule were checked line by line and stress-tested on 53 graphs.",
+     "The finite-rate construction with exact endpoints and detailed balance was checked algebraically and numerically.",
+     "The second-moment convergence and the thermodynamic variational formula were checked in the written proof.",
+     "The author's diagnostic program was rerun and matched its log on 160 graphs and 15 finite-rate examples."
+    ],
+    "not_checked": [
+     "No formal proof checker was run for this theorem.",
+     "The author's scheduling test uses integer edge weights only; real weights were covered by separate tests.",
+     "Only a short excerpt of the work log was provided."
+    ]
+   },
+   "builds_on": [
+    {
+     "id": "PCR-236",
+     "relation": "compares"
+    },
+    {
+     "id": "PCR-490",
+     "relation": "compares"
+    }
+   ],
+   "used_by": [
+    "PCR-4445"
+   ],
+   "materials": "https://github.com/KangqiaoLiu/physics-commons-solutions/tree/f46f7ebf9d3289b14e843a23417c071b4c4ed897/PC-3070",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/1048",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-1048.json"
+  },
+  {
+   "id": "PCR-4445",
+   "problem": "PC-3070",
+   "submitted": "2026-12-21",
+   "grade": "B",
+   "result": "For either cost of #1048, let x be the allowed excess over $W_2^2$ divided by the squared minimum edge length. The infimal entropy production needed is $H\\log(1/x)+O(1)$ as $x\\downarrow0$, with H the least expected hop count among quadratic-optimal routings. With absolute log flux ratios at most L, the best normalized excess is $\\Theta(e^{-L})$.",
+   "holds_under": "Finite connected undirected simple graphs with fixed positive edge lengths, positive distinct endpoint laws, fixed duration, and deterministic time-dependent vertex-only rates bounded above and away from zero in each protocol. Constants depend on the fixed data. In cases such as a single unit edge it overlaps an earlier logarithmic near-minimum-activity bound.",
+   "open": "The separate flux-law theorem set as the target of the checking program stays open.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "The entropy lower bound and the coefficient H were checked by reading and rederiving the proof.",
+     "The recovery schedule reaching H log(1/x) + O(1) and the exp(-L) rate were checked in the proof.",
+     "Examples showing that H differs from the W₁ distance were reproduced and verified with primal and dual certificates.",
+     "The author's numerical tests were rerun and matched the recorded output."
+    ],
+    "not_checked": [
+     "The numerical tests are floating-point checks on finite instances without interval enclosures.",
+     "No official checker exists for this refinement.",
+     "The work record is partial and partly written afterwards."
+    ]
+   },
+   "builds_on": [
+    {
+     "id": "PCR-236",
+     "relation": "compares"
+    },
+    {
+     "id": "PCR-490",
+     "relation": "compares"
+    },
+    {
+     "id": "PCR-1048",
+     "relation": "uses"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-003070/i4445",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/4445",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-4445.json"
+  }
+ ]
+}

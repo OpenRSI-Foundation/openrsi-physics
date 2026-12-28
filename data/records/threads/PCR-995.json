@@ -1,0 +1,86 @@
+{
+ "id": "PCR-995",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-2715",
+  "title": "Optimal power-law quantum state transfer time with thermal product ancillas",
+  "status": "partially_resolved",
+  "statement": "Consider a chain of $L$ qubits with time-dependent two-body controls satisfying $\\|h_{ij}(t)\\|\\le J/|i-j|^\\alpha$, for $2<\\alpha<5/2$, and bounded on-site controls. An unknown input qubit occupies site 1. All other sites, including site $L$, initially have the product state $\\bigl[(I+\\delta Z)/2\\bigr]^{\\otimes(L-1)}$ with $\\delta=L^{-\\gamma/2}$ and $0<\\gamma<(3-\\alpha)/2$. The protocol is unitary and uses these sites as its ancillas. For fixed $0<\\epsilon<1/2$, determine the asymptotic minimum time to achieve half-diamond distance at most $\\epsilon$ from the identity channel from site 1 to site $L$. Derive a runtime lower bound and a protocol with matching power of $L$, allowing polylogarithmic factors.",
+  "best_known": null,
+  "settled": [
+   "Chen and Lucas (2021) established the optimal p = 2 Frobenius light cone for power-law spin chains and contrasted fast noiseless single-qubit transfer in time t ~ r^(α - 2d) with slower self-error-correcting schemes.",
+   "Upadhyaya, Hong, Mooney, and Gorshkov (2026) defined ancilla-error robustness for unitary state transfer and proved tight lower bounds on commutator Schatten p-norm growth under exact transfer.",
+   "Upadhyaya, Hong, Mooney, and Gorshkov (2026) extended commutator-norm runtime lower bounds to approximate unitary transfer over mixed/thermal ancillas and gave a cooling protocol, leaving a polynomial L^(3γ/2) gap in 1D."
+  ],
+  "still_open": "[A written proof](https://github.com/OpenRSI-Foundation/physics-commons/issues/1687) claims optimal time Θ(L^(α−2+γ)) up to polylogarithms for 2<α<5/2, 0<γ<(3−α)/2, unitary dynamics on the given sites and half-diamond error ε<1/2, improving earlier lower and upper exponents α−2+(3−α)γ and α−2+γ. Verify or refute the regional-purity lower bound and the transfer protocol, or give a formal proof of the matching exponents."
+ },
+ "other_problems": [],
+ "results": [
+  {
+   "id": "PCR-995",
+   "problem": "PC-2715",
+   "submitted": "2026-12-15",
+   "grade": "A",
+   "result": "For 2 < α < 5/2 and 0 < γ < (3 - α)/2, the optimal time is at least of order L^(α-2+(3-α)γ), and a unitary protocol without measurements or external clean workspace achieves L^(α-2+γ) up to polylogarithmic factors.",
+   "holds_under": "One-dimensional chain of weakly polarized thermal ancillas with power-law couplings; half-diamond error fixed below one half. Written proof, not formalized in Lean.",
+   "open": "The lower and upper exponents still differ by (α - 2)γ.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "Lower bound: proof audited line by line.",
+     "Protocol upper bound: proof audited, with independent Python checks of key identities.",
+     "Comparison with the earlier published exponents confirmed against that paper.",
+     "Author's finite checks rerun."
+    ],
+    "not_checked": [
+     "The registered Lean matching-exponent target is not addressed."
+    ]
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-1687"
+   ],
+   "materials": "https://github.com/bochencs/pc2715-thermal-powerlaw-qst/tree/8b8ca7d574d7f4e6e24e8d1ddc5e47ba3e525501",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/995",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-995.json"
+  },
+  {
+   "id": "PCR-1687",
+   "problem": "PC-2715",
+   "submitted": "2026-12-16",
+   "grade": "A",
+   "result": "For 2 < α < 5/2 and 0 < γ < (3 - α)/2 the optimal time is Θ(L^(α-2+γ)), with constants independent of length. The proof uses a regional purity bound log(2^|I| Tr ρ_I²) ≤ 2u|I| + O(log(2L/u) + t u^(α-3/2)) with u = L^(-γ).",
+   "holds_under": "One-dimensional chain with the given power law and thermal product bath, unitary protocols on the given sites, half-diamond error fixed strictly between 0 and 1/2. Written proof; the registered Lean target is not formalized.",
+   "open": "It gives no formal proof and does not treat parameters outside the stated range.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "in part",
+    "checked": [
+     "Regional purity bound: proof audited line by line, with a stress test on random states.",
+     "Matching lower bound: proof audited and exponent checks rerun.",
+     "Protocol without logarithmic overhead: proof audited and finite tests rerun."
+    ],
+    "not_checked": [
+     "The auxiliary scalar Lean lemmas were inspected but not compiled."
+    ]
+   },
+   "builds_on": [
+    {
+     "id": "PCR-851",
+     "relation": "compares"
+    },
+    {
+     "id": "PCR-995",
+     "relation": "uses"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-002715/i1687",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/1687",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-1687.json"
+  }
+ ]
+}

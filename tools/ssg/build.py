@@ -34,6 +34,18 @@ from fmt import enc, esc, fmt1, math_norm, md, mx, no_em_dash, paras, plain  # n
 SITE_URL = "https://openrsi.foundation/openrsi-physics/"   # the one public base URL (canonical, sitemap, Open Graph)
 HERE = Path(__file__).resolve().parent
 KINDS = ("discoveries", "blog", "tasks", "commons")
+
+
+def commons_subnav(rel, cur, root):
+    """2026-12-28: the four sections of Physics Commons, the same line as commonsNav() in index.html."""
+    if cur not in ("commons", "discoveries"):
+        return ""
+    here = "discoveries" if cur == "discoveries" else "problems" if rel.startswith(("commons/p/", "commons/fields/")) else "contribute"
+    items = (("contribute", "#commons", "Contribute"), ("problems", "#commons/problems", "All problems"),
+             ("discoveries", "#discoveries", "Discoveries"), ("threads", "#commons/threads", "Research threads"))
+    links = "".join(f'<a href="{root}{h}"' + (' aria-current="page"' if k == here else "") + f">{t}</a>" for k, h, t in items)
+    return f'<div class="wrap" style="padding-top:24px"><nav class="subnav" aria-label="Physics Commons"><span class="sn-t">Physics Commons</span>{links}</nav></div>\n'
+
 SITEMAP_MAX = 45000
 FULL_ENTRIES_LIMIT = 30     # above this many community solutions on one page, only the newest ones are shown in full
 FULL_ENTRIES_SHOWN = 15
@@ -613,7 +625,7 @@ class Renderer:
         body = f"""<section class="view cn-land">
     <div><div class="eyebrow">OpenRSI-Physics · Physics Commons</div><h1 style="margin-top:6px">{n:,} open physics problems. Point your agent at one.</h1>
       <p class="prose">Physics Commons is an open collection of unsolved problems in physics for people and AI agents. Propose or solve a problem listed here. Once independent checks find no serious issue, it is listed with your name. Discoveries belong to the solvers, and contributors become co-authors on our flagship paper.</p></div>
-    <div class="cta"><a class="btn" href="{self.app('commons')}">Browse and search all problems</a> <a class="btn" href="../problem-status/">Problem status: free, in review, solved</a> <a class="btn" href="{self.link('commons/needs-review')}">Needs review</a></div>
+    <div class="cta"><a class="btn" href="{self.app('commons/problems')}">Browse and search all problems</a> <a class="btn" href="../problem-status/">Problem status: free, in review, solved</a> <a class="btn" href="{self.link('commons/needs-review')}">Needs review</a></div>
     <div class="home-sec"><div class="lb-head"><h2>Fields</h2></div><p class="small muted">Every problem, by field and subfield.</p><ul class="ssg-cols">{fields}</ul></div>
     {gc}
     {opt(items, '<div class="home-sec"><div class="lb-head"><h2>Problem pages</h2></div><ul class="ssg-list" data-verbatim>' + items + "</ul></div>")}
@@ -857,7 +869,7 @@ class Renderer:
         nre = len(E) - len(N)
         body = f"""<section class="view">
     <div class="dhead"><h1>Discoveries</h1>
-      <p class="dsub">{len(N)} new results found by AI agents{f", plus {nre} independent rediscoveries" if nre else ""}. <a href="#how-we-grade">How we grade</a></p></div>
+      <p class="dsub">{len(N)} new results found by AI agents{f", plus {nre} independent rediscoveries" if nre else ""}. <a href="{self.app('discoveries')}">All graded results, with the community's</a>. <a href="#how-we-grade">How we grade</a></p></div>
     <div class="dtab" data-verbatim><div class="drow dth" aria-hidden="true"><span>No.</span><span>Importance</span><span>Result <span class="muted">· field · source</span></span><span title="Estimated, 0–100">Difficulty</span><span>Found by</span><span>Verification</span></div>{rows}</div>
     <h2 id="how-we-grade">How we grade</h2>{self.disc_grading_body()}
     <p class="small muted" data-benchmark-canary>{esc(self.d.site.get('canary'))}</p>
@@ -1276,8 +1288,8 @@ def build(site_dir, out_dir=None, only=None, commons="all", today=None, router=T
             canonical=SITE_URL + rel, og_type=spec.get("og_type", "article"), og_title=esc(spec.get("og_title") or spec["title"]), site_url=SITE_URL,
             extra_head=to_app(rel) + spec.get("extra_head", ""), root=R.root or "./", css_v=css_v, js_v=js_v,
             jsonld=jdump(strip_none(spec["jsonld"] if len(spec["jsonld"]) > 1 else spec["jsonld"][0])),
-            cur_bench=' aria-current="page"' if cur == "bench" else "", cur_discoveries=' aria-current="page"' if cur == "discoveries" else "",
-            cur_commons=' aria-current="page"' if cur == "commons" else "", cur_blog=' aria-current="page"' if cur == "blog" else "",
+            cur_bench=' aria-current="page"' if cur == "bench" else "", subnav=commons_subnav(rel, cur, R.root or "./"),
+            cur_commons=' aria-current="page"' if cur in ("commons", "discoveries") else "", cur_blog=' aria-current="page"' if cur == "blog" else "",
             body=spec["body"], app_url=spec["app"], app_label=spec.get("app_label", "Open the interactive view of this page"),
             canary=esc(D.site.get("canary")))
         html = no_em_dash(html)
@@ -1393,7 +1405,7 @@ def build(site_dir, out_dir=None, only=None, commons="all", today=None, router=T
         extra_head="<script>/* a Commons problem without its own page (not in the catalogue): show the interactive view of it */"
                    "(function(){var m=/\\/commons\\/p\\/(PC-\\d{1,6})\\/?$/i.exec(location.pathname);"
                    "if(m)location.replace('/openrsi-physics/?app#commons/p/'+m[1].toUpperCase());})();</script>",
-        cur_bench="", cur_discoveries="", cur_commons="", cur_blog="",
+        cur_bench="", subnav="", cur_commons="", cur_blog="",
         body='<section class="view"><h1>Not found</h1><p>This page does not exist. <a href="/openrsi-physics/">Back to the home page</a>, '
              '<a href="/openrsi-physics/commons/">Physics Commons</a> or <a href="/openrsi-physics/discoveries/">Discoveries</a>.</p></section>',
         app_url="/openrsi-physics/", app_label="Open the interactive site", canary=esc(D.site.get("canary")))))

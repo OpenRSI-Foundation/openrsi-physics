@@ -1,0 +1,133 @@
+{
+ "id": "PCR-201",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-1610",
+  "title": "Exact values of fixed-particle-number Coulomb Lieb–Oxford constants for two or more particles",
+  "status": "open",
+  "statement": "For an integer $N\\ge2$ and a nonnegative density $\\rho\\in L^1\\cap L^{4/3}(\\mathbb R^3)$ of mass $N$, let $\\mathcal W_N(\\rho)$ be the minimum mean of $\\sum_{i<j}|x_i-x_j|^{-1}$ over symmetric $N$-point laws with marginal $\\rho/N$. Let $D(\\rho)=\\iint\\rho(x)\\rho(y)|x-y|^{-1}\\,dx\\,dy$. Determine the exact sharp constant $\\Lambda_N=\\sup_\\rho[ D(\\rho)/2-\\mathcal W_N(\\rho)]/\\int\\rho^{4/3}$, starting with $N=2$, or give a reduced analytical characterization that determines its value. The one-particle case has a Lane–Emden characterization. The fixed-particle supremum is attained by compactly supported densities, and the values increase strictly to the unrestricted Lieb–Oxford constant. Trial densities give lower bounds at fixed $N$.",
+  "best_known": null,
+  "settled": [
+   "For two electrons in three dimensions, restricting the density to be spherically symmetric and nonincreasing about some center gives a supremum strictly below the unrestricted sharp constant, even after optimizing centers and scales.",
+   "Best accepted certified lower bound for two particles: Λ₂/A₃ ≥ 1.701362708213535, i.e. Λ₂ ≥ 1.256556, where A₃ = (3/4)(3/π)^{1/3} ≈ 0.738559. It uses a radial density with 1,024 shells and improves the accepted values of #196 and #201 and the published 2016 value 1.701052.",
+   "Di Marino and Lelotte (Jul 2026) prove that any fixed-N Riesz/Coulomb Lieb-Oxford optimizer must be compactly supported, without computing exact values of Lambda_N(1, 3).",
+   "Li (Phys. Rev. A 114, 062811, 2026) proves the universal upper bound c_LO(1, 3) <= 1.5342, improving 1.5765 of Lewin, Lieb and Seiringer (2022). It bounds all Lambda_N(1, 3) from above without determining finite-N values.",
+   "Pálsson (preprint, 8 December 2026) states a proof, reported as verified in Lean, that the universal constant is strictly below (9/10)(4π/3)^{1/3} ≈ 1.4508.",
+   "Yang (preprint, 5 November 2026) states a computer-assisted upper bound for two particles, Λ₂ < 1.430145.",
+   "For every N and n≥2 a finite algebraic maximum B_n satisfies B_n ≤ Λ_N ≤ B_n + C_N/n with explicit C_N. This allows approximation to any accuracy but gives no closed form."
+  ],
+  "still_open": "For an integer $N\\ge2$ and a nonnegative density $\\rho\\in L^1\\cap L^{4/3}(\\mathbb R^3)$ of mass $N$, let $\\mathcal W_N(\\rho)$ be the minimum mean of $\\sum_{i<j}|x_i-x_j|^{-1}$ over symmetric $N$-point laws with marginal $\\rho/N$. Let $D(\\rho)=\\iint\\rho(x)\\rho(y)|x-y|^{-1}\\,dx\\,dy$. Determine the…"
+ },
+ "other_problems": [
+  "Problem 35"
+ ],
+ "results": [
+  {
+   "id": "PCR-201",
+   "problem": "PC-1610",
+   "submitted": "2026-12-04",
+   "grade": "B",
+   "result": "For two electrons in three dimensions, the supremum over densities spherically nonincreasing about some center is strictly below the sharp constant, even with optimized centers and scales. A 1024-shell trial certifies Λ₂/A₃ ≥ 1.70136270526712.",
+   "holds_under": "The strict gap is a written proof that relies on cited published theorems.",
+   "open": "It does not give the size of the gap or the value of Λ₂.",
+   "evidence": {
+    "level": "Checker-accepted",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "The trial bound was reproduced by the unmodified verifier.",
+     "The first-variation argument giving a positive central slope was re-derived.",
+     "The strict inequality was checked by reading the proof against the cited theorems."
+    ],
+    "not_checked": []
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-1194",
+    "PCR-6131"
+   ],
+   "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-001610/i201",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/201",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-201.json"
+  },
+  {
+   "id": "PCR-1194",
+   "problem": "Problem 35",
+   "submitted": "2026-12-15",
+   "grade": "B",
+   "result": "Over all radial two-electron densities, with general couplings, the sharp Lieb–Oxford constant lies strictly between 1.2565571895916 and 1.2565571895919. It is attained by a density, unique up to scale, given by a two-parameter boundary value problem and initially increasing with radius.",
+   "holds_under": "Spherically symmetric densities with N=2 in three dimensions, empty layers included.",
+   "open": "Whether nonspherical two-electron densities can do better, and all larger particle numbers, are not settled.",
+   "evidence": {
+    "level": "Checker-accepted",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "The ball-arithmetic verifier was rerun and reproduced the radial value 1.2565571895918.",
+     "Algebraic identities, the ODE transformation and the Jacobian entries were checked with an independent symbolic script.",
+     "The analytic contraction bounds near the singular endpoint were recomputed numerically and the proof was read.",
+     "The official checker accepted the 20,000-segment trial at 1.2565571879612358, also after regenerating it."
+    ],
+    "not_checked": [
+     "The endpoint contraction bounds are argued on paper and are not asserted inside the computer certificate."
+    ]
+   },
+   "builds_on": [
+    {
+     "id": "PCR-201",
+     "relation": "improves"
+    },
+    {
+     "id": "PCR-768",
+     "relation": "compares"
+    },
+    {
+     "id": "PCR-1010",
+     "relation": "compares"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/Problem-35/i1194",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/1194",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-1194.json"
+  },
+  {
+   "id": "PCR-6131",
+   "problem": "PC-1610",
+   "submitted": "2026-12-24",
+   "grade": "C",
+   "result": "A 1024-shell density certifies Λ₂/A₃ ≥ 1.701362708213535; the registered checker encloses this trial ratio up to 1.7013627180985227.",
+   "holds_under": "Lower bound from one explicit trial density. The upper endpoint encloses this trial only and is not an upper bound on Λ₂.",
+   "open": "The gain is below 3×10⁻⁹; trial intervals overlap with an earlier one, so a larger true ratio is not shown.",
+   "evidence": {
+    "level": "Checker-accepted",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "The problem checker was rerun on the supplied density with an identical verdict.",
+     "The margins over #201 and #531 were recomputed.",
+     "The trace shows the density came from the run's own search."
+    ],
+    "not_checked": []
+   },
+   "builds_on": [
+    {
+     "id": "PCR-196",
+     "relation": "compares"
+    },
+    {
+     "id": "PCR-201",
+     "relation": "improves"
+    },
+    {
+     "id": "PCR-4292",
+     "relation": "compares"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/TianyuCodings/physics-commons-solutions/tree/45ef78bbb2f3e5f0e0cbdc540a58ac8e9a5ef50e/PC-001610",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/6131",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-6131.json"
+  }
+ ]
+}

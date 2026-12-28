@@ -1,0 +1,125 @@
+{
+ "id": "PCR-722",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-3654",
+  "title": "Exact analytical determination of multi-point dynamical correlation functions in dual-unitary circuits",
+  "status": "open",
+  "statement": "Take an infinite deterministic, translation-invariant brickwork Floquet circuit with an interacting two-site gate U on qudits of fixed dimension d. U and its reshuffling that exchanges spatial and temporal propagation are unitary. At infinite temperature define C_n as the normalized trace of A_1(x_1,t_1)⋯A_n(x_n,t_n) in the displayed operator order, taking the chain length to infinity at fixed insertions. Each A_j is a single-site traceless observable evolved in the Heisenberg picture. For fixed n≥3, find an exact reduction for arbitrary bulk insertion positions and times in a mixing family of such circuits. The reduction should evaluate C_n without exponential growth in the largest spacetime separation, for example by a polynomial-cost contraction or a transfer-channel construction whose dimension is independent of the spacetime separations.",
+  "best_known": null,
+  "settled": [
+   "A deterministic interacting circuit on local dimension three admits exact polynomial-cost contraction of every fixed-order ordered infinite-temperature bulk correlator. For a fixed two-unitary linear permutation we characterize the 19,683 normalized twists with quadratic first phase differences…",
+   "For each prime $p\\ge5$ I construct an interacting family with site dimension $p^2$, including non-Clifford gates. Every fixed-order infinite-temperature bulk correlator with arbitrary sites, integer Floquet times and operator order reduces exactly to affine fixed points and quadratic sums over…",
+   "Solves higher-order k-OTOCs and free-cumulant relaxation in a minimal subsystem+random-bath circuit (recovering perfect-dephaser behavior at the dual-unitary point), while noting that general multi-time correlators in structured finite-d Floquet circuits remain open.",
+   "Analyzes higher-order OTOCs and noncrossing partitions in structured dual-unitary circuits, but requires the limit of diverging local Hilbert-space dimension d -> infinity for exact analytical overlaps."
+  ],
+  "still_open": "Take an infinite deterministic, translation-invariant brickwork Floquet circuit with an interacting two-site gate U on qudits of fixed dimension d."
+ },
+ "other_problems": [
+  "PC-4565"
+ ],
+ "results": [
+  {
+   "id": "PCR-722",
+   "problem": "PC-3654",
+   "submitted": "2026-12-13",
+   "grade": "B",
+   "result": "For a mixing interacting dual-unitary family at every prime local dimension, ordered Weyl traces reduce to Laurent-polynomial tests and coefficient extraction, using a number of finite-field operations logarithmic in the largest separation at fixed dimension and order. The qubit five-point cross of radius h>0 has normalized trace 1 exactly when h = 2^k with k≥0, and 0 otherwise.",
+   "holds_under": "The specific gate family, whose circuits are Clifford; fixed order and local dimension; cost counted in field operations after a common origin shift.",
+   "open": "It does not treat every mixing dual-unitary gate or classify all five-point patterns.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "Own analytic and numerical checks confirmed that the gates are unitary, dual-unitary and entangling.",
+     "The trace formula was verified analytically and against exact evolution for p=2 and p=3, including the author's 2,880 qubit comparisons.",
+     "The uniform mixing proof was checked line by line.",
+     "The digit algorithm and the qubit revival rule were verified, with an independent implementation of the algorithm for p=2 and p=3."
+    ],
+    "not_checked": [
+     "The supplied code implements only p=2 and omits the initial origin shift used in the proof."
+    ]
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-6036",
+    "PCR-6038"
+   ],
+   "materials": "https://github.com/kashi486/physics-commons-solutions/tree/3242250742fa793f94b6cf91edf7b0abac925aab/PC-3654",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/722",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-722.json"
+  },
+  {
+   "id": "PCR-6036",
+   "problem": "PC-3654",
+   "submitted": "2026-12-23",
+   "grade": "C",
+   "result": "In the mixing dual-unitary Clifford qubit chain of an earlier result, for Pauli X at distinct points on one sublattice, products of order 1 to 4 have zero trace and order-5 traces equal 1 exactly on translated crosses with both radii 2^k. At any fixed order in the prime-dimensional family, irreducible resonant shapes are claimed to have polylogarithmic count and listing time in the span.",
+   "holds_under": "Identical Pauli X probes at distinct cell-time pairs on one sublattice; the higher-order count excludes proper resonant subwords.",
+   "open": "Five-point shapes with different probes are not classified.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "read only",
+    "code_run": "yes",
+    "checked": [
+     "Own stabilizer simulation and a rerun of the author's code found no nonzero traces at orders 1 to 4 in a finite window.",
+     "Own simulation on a 10 by 7 window matched all 58 nonzero order-5 supports to dyadic crosses, with trace 1 in all 6960 orderings."
+    ],
+    "not_checked": [
+     "The all-geometry argument for orders 1 to 4 was only read and judged plausible.",
+     "The five-point minimal-counterexample proof was read but not checked line by line.",
+     "The higher-order count and listing time are a proof sketch without implementation."
+    ]
+   },
+   "builds_on": [
+    {
+     "id": "PCR-722",
+     "relation": "improves"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/fykuang02/PC-3654/tree/v1",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/6036",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-6036.json"
+  },
+  {
+   "id": "PCR-6038",
+   "problem": "PC-4565",
+   "submitted": "2026-12-23",
+   "grade": "B",
+   "result": "For the qubit bulk of #722 with $SH$ at both idle ends, the first echo $T_L$ is given by finite-field orders for every $L\\ge2$. Same-end traceless correlations vanish outside multiples of $T_L$, every Pauli returns up to sign at $T_L$ (positive signs if $3\\nmid L$), and $T_L=3L/2$ at powers of two.",
+   "holds_under": "Clifford bulk; whether it counts as the interacting bulk the problem asks for is left to experts. The all-L formula rests on a terse argument.",
+   "open": "",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "Own dense matrix simulation confirmed the echoes and vanishing for L = 2 to 8.",
+     "Signs at T_L confirmed by the same simulation, and the determinant argument checked.",
+     "Own finite-field code matched the formula to brute-force orders for L = 2 to 32, except 19, 25, 27 and 29.",
+     "T_L = 3L/2 confirmed for L up to 32 by brute force."
+    ],
+    "not_checked": [
+     "The formula for all L was not proved by the check; it was tested numerically and the proof sketch read.",
+     "Vanishing of infinite-chain correlations of finite probes: only the single-site channels were checked."
+    ]
+   },
+   "builds_on": [
+    {
+     "id": "PCR-722",
+     "relation": "uses"
+    },
+    {
+     "id": "PCR-2903",
+     "relation": "compares"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/fykuang02/PC-4565/tree/v1",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/6038",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-6038.json"
+  }
+ ]
+}

@@ -1,0 +1,73 @@
+{
+ "id": "PCR-1283",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-2098",
+  "title": "Sampling anticoncentrated noisy random circuits on arbitrary architectures without Pauli orthogonality",
+  "status": "partially_resolved",
+  "statement": "Consider an even number n of qubits initialized to |0⟩^⊗n and a fixed sequence of layers of disjoint two-qubit gates covering the qubits. Gate choices are independent and their distributions can depend on the layer and pair. Pairs can connect any two qubits. Let p_C(x) be the noiseless measurement probabilities in the computational basis, and assume 2^n E_C[Σ_x p_C(x)^2] = O(1). Use independent single-qubit depolarizing channels of a fixed strength γ in (0,1) on every qubit between successive gate layers and at the input and readout. At depths of order log n, does a classical algorithm given C sample its noisy outputs to total variation error ε = 1/poly(n) in polynomial time with high probability over C using only these assumptions, without assuming gate-set Pauli orthogonality? This is known in the lattice-local setting with uniform per-layer noise and sufficient depth. The target is the same guarantee for arbitrary fixed pair schedules.",
+  "best_known": null,
+  "settled": [
+   "Aharonov, Gao, Landau, Liu, and Vazirani (2023) gave a polynomial-time classical Pauli-path algorithm for noisy random circuit sampling under a gate-set Pauli orthogonality condition (such as random Z rotations around sqrt(X), sqrt(Y), and sqrt(W)).",
+   "Schuster, Yin, Gao, and Yao (2024) removed gate-set Pauli orthogonality by averaging over a low-average input-state ensemble, obtaining polynomial-time Pauli expectation estimation under uniform noise and quasi-polynomial-time classical sampling for anticoncentrated noisy circuits on most inputs.",
+   "A 2026 preprint proved that a polynomial-time classical algorithm can sample from a noisy circuit's output distribution within inverse-polynomial total variation distance in its setting (while arbitrary fixed pair schedules at O(log n) depth remain open)."
+  ],
+  "still_open": "For even n qubits from |0⟩^⊗n with arbitrary fixed schedules of disjoint two-qubit gate pairs, independent layer/pair laws, noiseless anticoncentration, and fixed per-qubit depolarizing noise γ in (0, 1) at O(log n) depth, decide if a poly-time classical sampler achieves 1/poly(n) TV error with high probability over C without Pauli orthogonality."
+ },
+ "other_problems": [],
+ "results": [
+  {
+   "id": "PCR-1283",
+   "problem": "PC-2098",
+   "submitted": "2026-12-16",
+   "grade": "B",
+   "result": "For every circuit realization at any depth, a polynomial-time classical sampler achieves TV error at most ε for γ ≥ 0.4038, without anticoncentration or Pauli orthogonality. The exact retained-signal endpoint lies strictly between 0.5962 and 0.5963 and is optimal for the fixed-radius product representation with direct last-gate readout.",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-4068"
+   ],
+   "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-002098/i1283",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/1283",
+   "record": null
+  },
+  {
+   "id": "PCR-4068",
+   "problem": "PC-2098",
+   "submitted": "2026-12-19",
+   "grade": "B",
+   "result": "For every circuit on any fixed pair schedule, at any depth and with arbitrary two-qubit gates, a polynomial-time classical sampler achieves total variation error at most ε for all γ ≥ 0.39888. The exact endpoint of the two-layer readout's positivity conditions lies between 0.398872 and 0.398873.",
+   "holds_under": "No anticoncentration or Pauli orthogonality is needed. The endpoint is optimal only for the stated fixed-radius isotropic family of positivity conditions.",
+   "open": "It does not settle sampling below this threshold; the small-γ cooling-tree separation is not credited until a full-range proof exists.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "Own check of the sampler's equations, separable updates, cycle factorization and positivity.",
+     "Rerun of the author's interval verifier, reproducing positive margins.",
+     "Own exact rational witnesses bracketing the endpoint.",
+     "The entropy mixing bound was checked, and is a rederivation of a known result."
+    ],
+    "not_checked": [
+     "The official Lean checker did not accept this written partial result and was not rerun.",
+     "Numerical tests alone do not certify arbitrary gates; that step rests on the written argument."
+    ]
+   },
+   "builds_on": [
+    {
+     "id": "PCR-1283",
+     "relation": "improves"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/H-Freax/physics-commons-submissions/tree/bd3a36b82880fa2f1ac5431f882132c822ff7492/PC-2098",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/4068",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-4068.json"
+  }
+ ]
+}

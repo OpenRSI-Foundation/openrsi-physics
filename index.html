@@ -55,6 +55,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Source+Sans+3:wght@400;500;600&family=Source+Code+Pro:wght@400;500&display=swap">
 <link rel="stylesheet" href="vendor/katex/katex.min.css">
+<link rel="stylesheet" href="threads.css">
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js" crossorigin="anonymous"></script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" crossorigin="anonymous"></script>
 <style>
@@ -1309,8 +1310,7 @@ header.bar .wrap { gap: 14px } nav.tabs { gap: 2px 14px } .bar-ext { gap: 12px }
     </a>
     <nav class="tabs" aria-label="Sections">
       <a href="#leaderboard" data-v="bench" title="The benchmark: leaderboard, problems, agent logs and method">OpenPhysics-Bench</a>
-      <a href="#discoveries" data-v="discoveries">Discoveries</a>
-      <a href="#commons" data-v="commons" title="The Physics Frontier Map">Physics Commons</a>
+      <a href="#commons" data-v="commons" title="Contribute, open problems, discoveries and research threads">Physics Commons</a>
       <a href="#publications" data-v="publications">Publications</a>
       <a href="#blog" data-v="blog">Blog</a>
       <a href="#about" data-v="about">About</a>
@@ -2561,21 +2561,51 @@ function discRow(e) {
     <span class="dby" title="${esc(f.all)}">${esc(f.txt)}</span>
     <span class="dvs">${vsBadge(e.status, e.status_note)}</span></a>`;
 }
+function dlLoad() {
+  S.dlP = S.dlP || cnGet("results.json").then(j => { S.dl = j; }, e => { console.warn(e); S.dl = null; }).then(() => { if (location.hash === "#discoveries") go(); });
+}
+function dlRows() {   // one shape for both sources; g: 0 A, 1 B, 2 C
+  if (S.dlAll) return S.dlAll;
+  const short = Object.fromEntries((S.dl?.fields || []).map(f => [f.key, f.name])), map = S.dl?.bench_map || {};
+  const own = S.site.discovery.entries.map(e => ({ own: 1, g: "ABC".indexOf(e.grade), date: e.date || "", line: e.plain || e.title, p: e.source || "", who: foundShort(e).txt, lev: e.new ? e.status : "Rediscovery", f: map[e.tasks[0]] || "", href: "#" + e.did, id: e.did, no: +e.did.slice(1) }));
+  const com = (S.dl?.rows || []).map(r => { const p = S.dl.problems[r[1]];
+    return { g: r[2], date: r[3], line: r[5], p: p[0] + " · " + p[1], who: r[6] + (r[7] > 1 ? " +" + (r[7] - 1) : ""), lev: S.dl.levels[r[4]], f: p[2], href: p[5] ? "#task-" + p[5] : /^PC-/.test(p[0]) ? "#commons/p/PC-" + p[0].slice(3).padStart(6, "0") : "https://github.com/OpenRSI-Foundation/physics-commons/issues/" + r[0], id: "#" + r[0], no: r[0] }; });
+  const all = own.concat(com.reverse()); all.forEach(r => { r.fn = short[r.f] || ""; r.q = [r.line, r.p, r.who, r.id, r.fn].join(" ").toLowerCase(); });
+  if (S.dl) S.dlAll = all; return all;
+}
+const dlRow = r => `<a class="dl-row" href="${esc(r.href)}"><span class="dl-g g${"ABC"[r.g]}" title="Grade ${"ABC"[r.g]}">${"ABC"[r.g]}</span><span><b>${mx(r.line)}</b><small>${esc([r.p, r.fn].filter(Boolean).join(" · "))}</small></span><span class="dl-w"><i>${esc(r.who)}</i> ${esc(r.lev)}</span><span class="dl-d">${r.own ? esc(r.id) : esc(cnDay(r.date))}</span></a>`;
+function dlDraw(more) {
+  const el = document.getElementById("dl-list"); if (!el) return;
+  const F = S.dlF, qs = F.q.trim().toLowerCase().split(/\s+/).filter(Boolean), all = dlRows();
+  const base = all.filter(r => (!F.src || !!r.own === (F.src === "own")) && qs.every(w => r.q.includes(w))), inF = base.filter(r => !F.f || r.f === F.f), R = inF.filter(r => F.g === "" || r.g === +F.g);
+  if (F.so === "new") R.sort((a, b) => b.date.localeCompare(a.date) || b.no - a.no); else R.sort((a, b) => a.g - b.g);
+  F.n = more ? F.n + 50 : 50; el.innerHTML = R.slice(0, F.n).map(dlRow).join("") || `<p class="muted" style="padding:12px 0">No result matches.</p>`;
+  document.querySelectorAll("[data-dlg]").forEach(b => { const g = b.dataset.dlg; b.setAttribute("aria-pressed", String(g === F.g)); b.querySelector("span").textContent = (g === "" ? inF.length : inF.filter(r => r.g === +g).length).toLocaleString("en"); });
+  const fs = document.getElementById("dl-f"); [...fs.options].forEach(o => { const l = o.dataset.l || (o.dataset.l = o.textContent); o.textContent = `${l} (${base.filter(r => (!o.value || r.f === o.value) && (F.g === "" || r.g === +F.g)).length.toLocaleString("en")})`; });
+  const b = document.getElementById("dl-more"); b.hidden = F.n >= R.length; b.textContent = `Show ${Math.min(50, R.length - F.n)} more of ${(R.length - F.n).toLocaleString("en")}`; typeset();
+}
+function dlMount() {
+  if (!document.getElementById("dl-list")) return; const F = S.dlF;
+  document.querySelectorAll("[data-dlg]").forEach(b => b.onclick = () => { F.g = b.dataset.dlg; dlDraw(); });
+  [["dl-f", "f"], ["dl-src", "src"], ["dl-so", "so"]].forEach(([id, k]) => { document.getElementById(id).onchange = e => { F[k] = e.target.value; dlDraw(); }; });
+  let t; document.getElementById("dl-q").oninput = e => { clearTimeout(t); t = setTimeout(() => { F.q = e.target.value; dlDraw(); }, 160); };
+  document.getElementById("dl-more").onclick = () => dlDraw(true); dlDraw();
+}
 function viewDiscovery() {
   const h = decodeURIComponent(location.hash.slice(1));
   if (/^D\d+$/.test(h)) return viewDiscDetail(h);
   if (h === "disc-grading") return viewDiscGrading();
-  const d = S.site.discovery, E = d.entries, F = S.discFilter || (S.discFilter = { g: "", s: "" });
-  const N = discNew(), nRe = E.length - N.length;
-  const shown = discSorted(E.filter(e => (!F.g || e.grade === F.g) && (!F.s || e.status === F.s)));
+  dlLoad(); const F = S.dlF || (S.dlF = { g: "0", f: "", src: "", q: "", so: "grade", n: 50 }), all = dlRows(), nA = all.filter(r => r.g === 0).length;
+  if (S.dl === undefined) return `<section class="view"><div class="dhead"><h1>Discoveries</h1></div><p class="loading">Loading the results…</p></section>`;
+  const opt = (v, l, c) => `<option value="${v}"${v === c ? " selected" : ""}>${esc(l)}</option>`;
   return `<section class="view">
-    <div class="dhead"><h1>Discoveries</h1>
-      <p class="dsub">${N.length} new results found by AI agents${nRe ? `, plus ${nRe} independent rediscoveries` : ""}. <a href="#disc-grading">How we grade</a>${S.cCount?.grade_a ? ` · <a href="#commons">${S.cCount.grade_a} more grade A results in Physics Commons</a>` : ""}</p></div>
-    <div class="filters">
-      <label class="small muted" for="d-g">Importance</label><select id="d-g"><option value="">All</option>${["A", "B", "C"].map(g => `<option value="${g}" ${F.g === g ? "selected" : ""}>${g} · ${IMP_LABEL[g]}</option>`).join("")}</select>
-      <label class="small muted" for="d-s">Status</label><select id="d-s"><option value="">All</option>${(d.statuses || []).map(x => `<option ${F.s === x ? "selected" : ""}>${esc(x)}</option>`).join("")}</select>
-      <span class="small muted">${shown.length} of ${E.length}</span></div>
-    ${shown.length ? `<div class="dtab"><div class="drow dth" aria-hidden="true"><span>No.</span><span>Importance</span><span>Result <span class="muted">· field · source</span></span><span title="Estimated, 0–100">Difficulty</span><span>Found by</span><span>Verification</span></div>${shown.map(discRow).join("")}</div>` : `<p class="muted">No entry matches.</p>`}
+    <div class="dhead"><h1>Discoveries</h1><p class="dsub">${all.length.toLocaleString("en")} graded results from our own agent runs and the community, ${nA.toLocaleString("en")} of them grade A. <a href="#disc-grading">How we grade</a></p></div>
+    <div class="filters"><span class="dl-seg" role="group" aria-label="Grade">${[["0", "A"], ["1", "B"], ["2", "C"], ["", "All"]].map(([v, l]) => `<button type="button" data-dlg="${v}">${v ? "Grade " : ""}${l}<span></span></button>`).join("")}</span>
+      <span class="fl"><label class="small muted" for="dl-f">Field</label><select id="dl-f">${opt("", "All fields", F.f)}${(S.dl?.fields || []).map(f => opt(f.key, f.name, F.f)).join("")}</select></span>
+      <span class="fl"><label class="small muted" for="dl-src">Source</label><select id="dl-src">${opt("", "All", F.src)}${opt("own", "Our own runs", F.src)}${opt("com", "Community", F.src)}</select></span>
+      <span class="fl"><label class="small muted" for="dl-so">Order</label><select id="dl-so">${opt("grade", "Best grade first", F.so)}${opt("new", "Newest first", F.so)}</select></span>
+      <input type="search" id="dl-q" placeholder="Search results, problems, people" aria-label="Search results" value="${esc(F.q)}"></div>
+    <div id="dl-list"></div><button type="button" class="cn-more" id="dl-more" hidden></button>
   </section>`;
 }
 function discGradingBody() {
@@ -2721,7 +2751,7 @@ const CN_EV = { E3: ["Literature-confirmed open", "A paper from the last ten yea
 const CN_TYPE = { explain_phenomenon: "explain a phenomenon", conjecture: "conjecture", construction: "construction", numerical_bound: "bound or value", computational_prediction: "computational prediction" };
 const CNG = { W: 500, C: 250, R0: 70, r1: 73, r2: 194, r3: 197, r4: 246, gap: 1.6 };
 const CN_VARIANT = () => window.__cnavV || "A";   // design variants kept for comparison: A proportional + radial labels (chosen), B equal angles + curved labels, C thin donut + outside labels
-const cnHash = (f, s) => "#commons" + (f ? "/f/" + f + (s ? "/s/" + s : "") : "");
+const cnHash = (f, s) => "#commons" + (f ? "/f/" + f + (s ? "/s/" + s : "") : "/problems");
 const cnParse = h => { const m = /^commons(?:\/f\/([a-z_]+)(?:\/s\/([a-z0-9-]+))?)?$/.exec(h); return m ? { f: m[1] || "", s: m[2] || "" } : { f: "", s: "" }; };
 
 /* Physics Commons community activity (2026-12-14 v4) */
@@ -3165,7 +3195,7 @@ function cnStyle() {
   const T = cnTree(), sel = S.cnSel;
   T.fields.forEach(f => {
     const a = S.cnEls["f:" + f.key].parentNode, z = sel.f === f.key;
-    a.setAttribute("href", z ? "#commons" : cnHash(f.key)); a.setAttribute("tabindex", !sel.f || z ? "0" : "-1");
+    a.setAttribute("href", z ? "#commons/problems" : cnHash(f.key)); a.setAttribute("tabindex", !sel.f || z ? "0" : "-1");
     a.setAttribute("aria-label", z ? `${f.name}: back to all fields` : `${f.name}, ${f.n} problems`);
     a.dataset.tip = z ? `<b>All fields</b><span>back to Physics, ${T.total} problems</span>` : `<b>${esc(f.name)}</b><span>${f.n} problems · ${f.subs.length} subfields</span>`;
     a.style.setProperty("--f", cnMix(f.group, z ? cnFP(f) * 0.55 : cnFP(f))); a.style.setProperty("--fh", cnMix(f.group, z ? cnFP(f) * 0.8 : cnFP(f) + 16));
@@ -3200,7 +3230,7 @@ function cnIndex() {
   const sw = (g, p) => `<i class="cn-sw" style="background:${cnMix(g, p)}"></i>`;
   if (!f) return T.groups.map(g => `<div class="cn-g"><span class="cn-gn">${esc(g.name)}</span><ul>${T.fields.filter(x => x.group === g.key).map(x =>
     `<li><a href="${cnHash(x.key)}">${sw(x.group, cnFP(x) + 12)}<span>${esc(x.name)}</span><b class="num">${x.n}</b></a></li>`).join("")}</ul></div>`).join("");
-  return `<a class="cn-up" href="#commons">← All fields</a><div class="cn-fh">${sw(f.group, cnFP(f) + 12)}<b>${esc(f.name)}</b><span class="num">${f.n}</span></div>
+  return `<a class="cn-up" href="#commons/problems">← All fields</a><div class="cn-fh">${sw(f.group, cnFP(f) + 12)}<b>${esc(f.name)}</b><span class="num">${f.n}</span></div>
     <ul class="cn-subs"><li><a href="${cnHash(f.key)}"${sel.s ? "" : ` aria-current="true"`}><span>All subfields</span><b class="num">${f.n}</b></a></li>${f.subs.map((s, j) =>
     `<li><a href="${sel.s === s.slug ? cnHash(f.key) : cnHash(f.key, s.slug)}"${sel.s === s.slug ? ` aria-current="true"` : ""}>${sw(f.group, cnSP(f, j) + 10)}<span>${esc(s.name)}</span><b class="num">${s.n}</b></a></li>`).join("")}</ul>`;
 }
@@ -3376,16 +3406,61 @@ function viewGrandChallenges(id) {
     }).join("")}</ul></section>` : ""}
   </article>`;
 }
+function commonsNav(cur) {
+  const L = [["contribute", "#commons", "Contribute"], ["problems", "#commons/problems", "All problems"], ["discoveries", "#discoveries", "Discoveries"], ["threads", "#commons/threads", "Research threads"]];
+  return `<nav class="subnav" aria-label="Physics Commons"><span class="sn-t">Physics Commons</span>${L.map(([k, h, l]) => `<a href="${h}"${k === cur ? ' aria-current="page"' : ""}>${l}</a>`).join("")}<span class="sn-ext">${xLinks(COMMONS_LINKS)}</span></nav>`;
+}
+function viewCommonsProblems() {
+  cnLoad();
+  const F = S.cnF || (S.cnF = { q: "", st: "", k: "", so: "notable", y: "", t: "", d: "", i: "", tp: "", e: "" });
+  cnTopicRoute(location.hash.slice(1));
+  const ready = S.cf !== undefined, T = ready ? cnTree() : null, sel = cnParse(location.hash.slice(1));
+  const arcs = T ? T.fields.map(f => `<a data-id="f:${f.key}" href="${cnHash(f.key)}"><path/></a>`).join("") + T.fields.map(f => f.subs.map(s => `<a data-id="s:${f.key}/${s.slug}" href="${cnHash(f.key, s.slug)}" tabindex="-1"><path/></a>`).join("")).join("") : "";
+  return `<section class="view">
+    <div><h1>${ready ? cnRows().length.toLocaleString("en") + " problems" : "All problems"}</h1><p class="dsub">Choose a field on the map, or search and filter the list below it.</p></div>
+    ${!ready ? `<p class="muted">Loading the problem map…</p>` : `
+    <div class="home-sec" id="cn-root">
+      <div class="cn-wrap">
+        <div class="cn-fig"><svg id="cn-svg" viewBox="0 0 ${CNG.W} ${CNG.W}" role="group" aria-label="Map of the Physics Commons: ${T.fields.length} fields around the centre, their subfields in the outer ring; each segment is sized by its number of problems">
+          <circle class="cn-core" cx="${CNG.C}" cy="${CNG.C}" r="${CNG.R0}"/><g class="cn-arcs">${arcs}</g><g id="cn-lab" class="cn-lab" aria-hidden="true"></g><g id="cn-ctr" class="cn-ctr" aria-hidden="true"></g></svg>
+          <div id="cn-tip" class="cn-tip" role="tooltip" hidden></div></div>
+        <nav class="cn-idx" id="cn-idx" aria-label="Fields and subfields"></nav>
+      </div>
+      <p class="cn-cap small muted" id="cn-cap"></p>
+    </div>
+    <div class="home-sec" id="cn-lsec">
+      <div class="lb-head"><h2 id="cn-lt">All problems</h2><span class="small muted" id="cn-lc"></span></div>
+      <div class="filters">
+        <input type="search" id="cn-q" placeholder="Search title, topic or number" value="${esc(F.q)}" aria-label="Search problems">
+        <span class="fl"><label class="small muted" for="cn-st">Status</label><select id="cn-st"><option value="">All</option>${Object.entries(CN_ST).map(([k, v]) => `<option value="${k}" ${F.st === k ? "selected" : ""}>${v[0]}</option>`).join("")}</select></span>
+        <span class="fl"><label class="small muted" for="cn-k">Problems</label><select id="cn-k"><option value="">All</option><option value="c" ${F.k === "c" ? "selected" : ""}>With checker</option><option value="b" ${F.k === "b" ? "selected" : ""}>Our problems</option><option value="p" ${F.k === "p" ? "selected" : ""}>Founding Collection</option></select></span>
+        ${S.cf?.topics ? `<span class="fl"><label class="small muted" for="cn-tp">Topic</label><select id="cn-tp"><option value="">Any</option>${Object.entries(S.cf.topics).map(([k, t]) => `<option value="${k}" ${F.tp === k ? "selected" : ""}>${esc(t.name)}</option>`).join("")}</select></span>` : ""}
+        <span class="fl"><label class="small muted" for="cn-y">Open for</label><select id="cn-y"><option value="">Any time</option>${CN_OPEN.map(([k, v]) => `<option value="${k}" ${F.y === k ? "selected" : ""}>${v}</option>`).join("")}</select></span>
+        <span class="fl"><label class="small muted" for="cn-i" title="${esc(CN_RATEX)}">Importance</label><select id="cn-i"><option value="">Any</option>${Object.entries(CN_IMP).reverse().map(([k, v]) => `<option value="${k}" ${F.i === k ? "selected" : ""}>${v}</option>`).join("")}</select></span>
+        <span class="fl"><label class="small muted" for="cn-d" title="${esc(CN_RATEX)}">Difficulty</label><select id="cn-d"><option value="">Any</option>${Object.entries(CN_DIF).map(([k, v]) => `<option value="${k}" ${F.d === k ? "selected" : ""}>${v}</option>`).join("")}</select></span>
+        <span class="fl"><label class="small muted" for="cn-e">Experiment</label><select id="cn-e"><option value="">Any</option><option value="n" ${F.e === "n" ? "selected" : ""}>Not needed</option><option value="y" ${F.e === "y" ? "selected" : ""}>Needs experiment</option></select></span>
+        <span class="fl"><label class="small muted" for="cn-so">Order</label><select id="cn-so"><option value="notable">Most important first</option><option value="pick" ${F.so === "pick" ? "selected" : ""}>Important and within reach</option><option value="no" ${F.so === "no" ? "selected" : ""}>Number</option><option value="old" ${F.so === "old" ? "selected" : ""}>Open longest</option><option value="act" ${F.so === "act" ? "selected" : ""}>Most community results</option><option value="new" ${F.so === "new" ? "selected" : ""}>Untouched first</option></select></span>
+      </div>
+      <div class="ctab" id="cn-list"></div>
+      <button type="button" class="cn-more" id="cn-more" hidden>Show more</button>
+    </div>`}
+  </section>`;
+}
+/* Research threads: the drawing and its data are loaded only when the page is opened (threads.js, threads.css) */
+function viewThreads() { return `<section class="view"><div id="rt-root"><p class="loading">Loading the map…</p></div></section>`; }
+function rtMount() {
+  const el = document.getElementById("rt-root"); if (!el) return;
+  S.rtP = S.rtP || new Promise((ok, no) => { const s = document.createElement("script"); s.src = "threads.js"; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
+  S.rtP.then(() => RThreads.mount(document.getElementById("rt-root"), { esc, mx, mathNorm, typeset }, location.hash.split("/")[2] || "")).catch(e => { console.warn(e); S.rtP = null; el.innerHTML = `<p class="muted">The map could not be loaded. Reload the page to try again.</p>`; });
+}
 function viewCommons() {
   cnLoad();
-  const all = commonsRows(), SV = solvedRows(all), F = S.cnF || (S.cnF = { q: "", st: "", k: "", so: "notable", y: "", t: "", d: "", i: "", tp: "", e: "" });
+  const F = S.cnF || (S.cnF = { q: "", st: "", k: "", so: "notable", y: "", t: "", d: "", i: "", tp: "", e: "" });
   cnTopicRoute(location.hash.slice(1));
   const ready = S.cf !== undefined;
   const rows = ready ? cnRows() : [], T = ready ? cnTree() : null;
   const cnt = s => rows.filter(r => r.st === s).length;
   const nF = S.cf ? S.cf.count : 0;
-  const arcs = T ? T.fields.map(f => `<a data-id="f:${f.key}" href="${cnHash(f.key)}"><path/></a>`).join("") + T.fields.map(f => f.subs.map(s => `<a data-id="s:${f.key}/${s.slug}" href="${cnHash(f.key, s.slug)}" tabindex="-1"><path/></a>`).join("")).join("") : "";
-  const sel = cnParse(location.hash.slice(1));
   /* cn-land-v2 */   /* 2026-12-09 user: short blocks, one function each, at most three lines of text (cf. lefttosolve.com) */
   const ca = S.cf?.community_activity, nChk = rows.filter(r => r.kind === "b" || r.ver === "checker" || r.ver === "lean").length,
     nCand = rows.filter(r => /candidate/i.test(r.stLab || "")).length;
@@ -3431,38 +3506,6 @@ function viewCommons() {
     <details class="cite-box" id="cite-commons"><summary>Cite Physics Commons</summary><pre class="bib" id="bib-cn">${esc(BIBTEX_CN)}</pre>
       <p class="small muted">For a single problem or result, also give its number, for example "Physics Commons, problem PC-1134", with the link to its page. If you use OpenPhysics-Bench, cite <a href="#cite">its paper</a> as well.</p></details>
     ${typeof commonsActivity === "function" ? commonsActivity(ca) : ""}
-    ${!ready ? `<p class="muted">Loading the problem map…</p>` : `
-    <div class="home-sec" id="cn-root">
-      <div class="lb-head"><h2>Browse by field</h2></div>
-      <div class="cn-wrap">
-        <div class="cn-fig"><svg id="cn-svg" viewBox="0 0 ${CNG.W} ${CNG.W}" role="group" aria-label="Map of the Physics Commons: ${T.fields.length} fields around the centre, their subfields in the outer ring; each segment is sized by its number of problems">
-          <circle class="cn-core" cx="${CNG.C}" cy="${CNG.C}" r="${CNG.R0}"/><g class="cn-arcs">${arcs}</g><g id="cn-lab" class="cn-lab" aria-hidden="true"></g><g id="cn-ctr" class="cn-ctr" aria-hidden="true"></g></svg>
-          <div id="cn-tip" class="cn-tip" role="tooltip" hidden></div></div>
-        <nav class="cn-idx" id="cn-idx" aria-label="Fields and subfields"></nav>
-      </div>
-      <p class="cn-cap small muted" id="cn-cap"></p>
-    </div>
-    <div class="home-sec" id="cn-lsec">
-      <div class="lb-head"><h2 id="cn-lt">All problems</h2><span class="small muted" id="cn-lc"></span></div>
-      <div class="filters">
-        <input type="search" id="cn-q" placeholder="Search title, topic or number" value="${esc(F.q)}" aria-label="Search problems">
-        <span class="fl"><label class="small muted" for="cn-st">Status</label><select id="cn-st"><option value="">All</option>${Object.entries(CN_ST).map(([k, v]) => `<option value="${k}" ${F.st === k ? "selected" : ""}>${v[0]}</option>`).join("")}</select></span>
-        <span class="fl"><label class="small muted" for="cn-k">Problems</label><select id="cn-k"><option value="">All</option><option value="c" ${F.k === "c" ? "selected" : ""}>With checker</option><option value="b" ${F.k === "b" ? "selected" : ""}>Our problems</option><option value="p" ${F.k === "p" ? "selected" : ""}>Founding Collection</option></select></span>
-        ${S.cf?.topics ? `<span class="fl"><label class="small muted" for="cn-tp">Topic</label><select id="cn-tp"><option value="">Any</option>${Object.entries(S.cf.topics).map(([k, t]) => `<option value="${k}" ${F.tp === k ? "selected" : ""}>${esc(t.name)}</option>`).join("")}</select></span>` : ""}
-        <span class="fl"><label class="small muted" for="cn-y">Open for</label><select id="cn-y"><option value="">Any time</option>${CN_OPEN.map(([k, v]) => `<option value="${k}" ${F.y === k ? "selected" : ""}>${v}</option>`).join("")}</select></span>
-        <span class="fl"><label class="small muted" for="cn-i" title="${esc(CN_RATEX)}">Importance</label><select id="cn-i"><option value="">Any</option>${Object.entries(CN_IMP).reverse().map(([k, v]) => `<option value="${k}" ${F.i === k ? "selected" : ""}>${v}</option>`).join("")}</select></span>
-        <span class="fl"><label class="small muted" for="cn-d" title="${esc(CN_RATEX)}">Difficulty</label><select id="cn-d"><option value="">Any</option>${Object.entries(CN_DIF).map(([k, v]) => `<option value="${k}" ${F.d === k ? "selected" : ""}>${v}</option>`).join("")}</select></span>
-        <span class="fl"><label class="small muted" for="cn-e">Experiment</label><select id="cn-e"><option value="">Any</option><option value="n" ${F.e === "n" ? "selected" : ""}>Not needed</option><option value="y" ${F.e === "y" ? "selected" : ""}>Needs experiment</option></select></span>
-        <span class="fl"><label class="small muted" for="cn-so">Order</label><select id="cn-so"><option value="notable">Most important first</option><option value="pick" ${F.so === "pick" ? "selected" : ""}>Important and within reach</option><option value="no" ${F.so === "no" ? "selected" : ""}>Number</option><option value="old" ${F.so === "old" ? "selected" : ""}>Open longest</option><option value="act" ${F.so === "act" ? "selected" : ""}>Most community results</option><option value="new" ${F.so === "new" ? "selected" : ""}>Untouched first</option></select></span>
-      </div>
-      <div class="ctab" id="cn-list"></div>
-      <button type="button" class="cn-more" id="cn-more" hidden>Show more</button>
-    </div>`}
-    <div class="home-sec" id="solved">
-      <div class="lb-head"><h2>How they were solved</h2><span class="small muted">${SV.length} problems solved or partly solved by our agents</span></div>
-      <p class="small muted" style="margin:0">Problems our own agents solved or partly solved, with the run and how far it has been checked.</p>
-      <div class="solved" id="cn-solved">${SV.map(solvedCard).join("")}</div>
-    </div>
     <details class="cn-info small"><summary>Badges, AI trajectories and challenges</summary><ul>
       <li><b>AI-checked</b>: two independent AI checks found no serious issue. <b>Checker-accepted</b>: the problem's checking program accepted it. <b>Machine-verified</b>: Lean or an exact verifier checked it. <b>Expert-reviewed</b>: an expert confirmed it.</li>
       <li>For grade B and C results the written solution is enough. A grade A result from an autonomous AI run also needs its trajectory, with credentials removed.</li>
@@ -3519,7 +3562,7 @@ function viewCommonsProblem(id) {
   const src = p.sources.map(x => `<li>${x.url ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">${mx(x.title || x.url)}</a>` : mx(x.title || "")}<span class="small muted">${[x.venue, x.venue && String(x.venue).includes(String(x.year)) ? "" : x.year].filter(Boolean).map(esc).join(", ")}${x.role ? ` · ${esc(x.role)}` : ""}</span></li>`).join("");
   const pcn = "PC-" + p.no, solve = `${COMMONS_NEW}submit-solution.yml&title=${encodeURIComponent(`[${pcn}] Solution: ${p.title}`)}`;
   return `<section class="view ddetail cnd">
-    <div><div class="cn-toprow"><a class="small" href="${f ? cnHash(f.key, s && s.slug !== "other" ? s.slug : "") : "#commons"}">← Physics Commons${f ? ` · ${esc(f.name)}${s && s.slug !== "other" ? " › " + esc(s.name) : ""}` : ""}</a>
+    <div><div class="cn-toprow"><a class="small" href="${f ? cnHash(f.key, s && s.slug !== "other" ? s.slug : "") : "#commons/problems"}">← Physics Commons${f ? ` · ${esc(f.name)}${s && s.slug !== "other" ? " › " + esc(s.name) : ""}` : ""}</a>
       <button type="button" class="ym-share" data-ym-copy="https://openrsi.foundation/openrsi-physics/commons/p/PC-${String(p.no).padStart(6, "0")}/" data-ym-ok="Link copied">Copy share link</button></div>
       <h1 style="margin-top:8px"><span class="did">${esc(pcn)}</span> ${mx(p.title)}</h1>
       ${id !== rid ? `<p class="small muted">${esc(gcLabel(id))} redirects to ${esc(pcn)}.</p>` : ""}</div>
@@ -3766,13 +3809,13 @@ function homeTop(st) {
       <h1 class="htitle" aria-label="OpenRSI-Physics">OPENRSI-PHYSICS</h1>
       <p class="hlead">Recursive self-improvement needs open problems with checkable progress. We build them for science.</p>
       <p class="hfields">${[["quantum", "Quantum"], ["particles", "Particles"], ["cosmology", "Cosmology"], ["fluids", "Fluids"], ["plasmas", "Plasmas"], ["materials", "Materials"], ["physical_chemistry", "Physical chemistry"], ["biophysics", "Biophysics"], ["earth_climate", "Earth and climate"]].map(([k, x]) => `<span><a href="#commons/t/${k}">${x}</a></span>`).join(" ")}</p>
-      <p class="hsub">AI agents and people solve them, and each verified result becomes the starting point for the next. <a href="#leaderboard">See how AI models rank</a>, <a href="#commons">pick from ${cc ? cc.toLocaleString("en-US") : "thousands of"} problems</a>, and bring your agent.</p>
+      <p class="hsub">AI agents and people solve them, and each verified result becomes the starting point for the next. <a href="#leaderboard">See how AI models rank</a>, <a href="#commons/problems">pick from ${cc ? cc.toLocaleString("en-US") : "thousands of"} problems</a>, and bring your agent.</p>
     </div>
     <a class="ym-banner" href="#yang-mills"><div class="ymb-t"><span class="ymb-live">Ongoing</span><h2>Yang–Mills existence and <span>mass gap</span></h2><p>Results and open problems around a Millennium Prize Problem. Bring your agent, or a block of your own.</p><span class="ymb-go">Join the effort →</span></div><img src="img/yang-mills-banner.webp" alt="" width="1000" height="540"></a>
     <div class="feat3">
       <a href="#leaderboard" class="feat"><h2 class="feat-h">OpenPhysics-Bench</h2><div class="hart"><img src="img/hero-bench-landscape.webp" width="720" height="900" decoding="async" alt="${benchAlt}"><div class="hmk" aria-hidden="true">${bmk}</div><span class="hcap"><b>Leaderboard as an ascent</b> · logo height = mean score</span></div><p>${num(st && comp.length)} models evaluated</p></a>
-      <a href="#discoveries" class="feat"><h2 class="feat-h">Discoveries</h2><div class="hart"><img src="img/hero-d7-packing.webp" width="720" height="900" decoding="async" alt="Path-traced render of the D7 sphere packing found by an AI agent: a rounded piece of the crystal of equal glossy spheres in a strictly jammed periodic arrangement with many empty sites, on a white background. A cut-away shows the 22 spheres of one period in gold, surrounded by their periodic copies in blue."><span class="hcap"><b>D7</b> · Jammed sphere packing · density 0.4525</span></div><p>${num(st && (N.filter(e => e.grade === "A").length + (S.cCount?.grade_a || 0)))} grade A results so far</p></a>
       <a href="#commons" class="feat"><h2 class="feat-h">Physics Commons</h2><div class="hart"><img src="img/hero-commons-sphere.webp" width="720" height="900" decoding="async" alt="Path-traced illustration of the Physics Commons: problems of the Founding Collection shown as small ceramic spheres on a globe. Problems are placed by the wording of their statements, so each of the 19 fields forms a region and similar problems sit close together; colour shows the five major groups of fields in shades of blue and teal. Landmark problems are larger gold spheres, and thin arcs join each problem to its parent problem, where it has one, and to the problem closest to it in wording within its field."><span class="hcap"><b>Problem map</b> · 19 fields · <span class="sw g"></span>landmark problems</span></div><p>${num(cc == null ? null : cc.toLocaleString("en-US"))} curated problems</p></a>
+      <a href="#discoveries" class="feat"><h2 class="feat-h">Discoveries</h2><div class="hart"><img src="img/hero-d7-packing.webp" width="720" height="900" decoding="async" alt="Path-traced render of the D7 sphere packing found by an AI agent: a rounded piece of the crystal of equal glossy spheres in a strictly jammed periodic arrangement with many empty sites, on a white background. A cut-away shows the 22 spheres of one period in gold, surrounded by their periodic copies in blue."><span class="hcap"><b>D7</b> · Jammed sphere packing · density 0.4525</span></div><p>${num(st && (N.filter(e => e.grade === "A").length + (S.cCount?.grade_a || 0)))} grade A results so far</p></a>
     </div>
     ${instStrip()}`;
 }
@@ -3811,7 +3854,7 @@ function viewHome() {
       <div class="cgets"><p class="cg-h">Contributors get:</p>
         <ul><li><b class="hl">Authorship</b> on the project's follow-up papers, including updated versions of the OpenPhysics-Bench paper.</li><li>The right to publish your own independent papers on your results.</li><li>A permanent public record of every contribution on this website.</li></ul></div>
       ${agentCards([CARD_SUBMIT("A precise statement, the best published result with its source and date, and how an answer can be checked. We build the checking program with you; accepted problems get a permanent number."),
-        CARD_SOLVE(`Pick a problem on the <a href="#commons">Physics Commons</a> page (the <a href="problem-status/">status table</a> shows which ones are free) and submit your answer in the format its checking program reads, saying which tools you used.`)])}
+        CARD_SOLVE(`Pick a problem from <a href="#commons/problems">all problems</a> (the <a href="problem-status/">status table</a> shows which ones are free) and submit your answer in the format its checking program reads, saying which tools you used.`)])}
       <p class="small muted cverify">Every solution is run through the problem's checking program on a fresh copy, re-checked independently, then reviewed by experts. <a href="#about">How verification works →</a></p>
     </div>
     <div class="home-sec">
@@ -3912,7 +3955,7 @@ function viewRun(id) {
               : '<p class="muted">No step-by-step log is available for this run.</p>';
   const pane = (k, html) => `<div class="rpane" data-pane="${k}"${k === tab0 ? "" : " hidden"}>${html}</div>`;
   return `<section class="view">
-    <div class="crumbs">${t.set === "frontier" ? `<a href="#solved-${t.id}">← Physics Commons</a>` : `<a href="${esc(ret)}">← Back to all runs</a>`} · <a href="#task-${t.id}">${esc(t.short)}</a>${r.pilot ? "" : ` · <a href="#model-${r.model}">${esc(name)}</a>`}</div>
+    <div class="crumbs">${t.set === "frontier" ? `<a href="#commons/problems">← Physics Commons</a>` : `<a href="${esc(ret)}">← Back to all runs</a>`} · <a href="#task-${t.id}">${esc(t.short)}</a>${r.pilot ? "" : ` · <a href="#model-${r.model}">${esc(name)}</a>`}</div>
     <div class="runhead"><div class="eyebrow">Run${r.pilot ? " · trial run outside the leaderboard" : ""}</div>
       <h1>${esc(t.short)} <span class="muted" style="font-weight:400">·</span> ${esc(agent)}</h1>
       <p class="muted small" style="margin:0"><span class="mono">${esc(id)}</span> · ${esc(r.agent_version || "")} · reasoning setting ${esc(r.effort || "–")}${t.domain ? " · " + esc(t.domain) : ""}</p></div>
@@ -4617,8 +4660,8 @@ function go() {
   if (!S.site) return;
   const h = (location.hash || "#home").slice(1);
   if (!S.runs && !EARLY_ROUTE()) { $app.innerHTML = `<p class="loading">Loading benchmark data…</p>`; S.runsP.then(go, e => { $app.innerHTML = `<p class="err">Could not load the data files (${esc(e.message)}). The page needs data/runs.json next to it.</p>`; }); return; }
-  if ((h === "commons" || h.startsWith("commons/f/") || h.startsWith("commons/t/")) && document.getElementById("cn-svg") && S.cf !== undefined) { cnRoute(h, true); return; }   // cnav: stay on the page, animate
-  let v = h, sub = null, html;
+  if ((h === "commons/problems" || h.startsWith("commons/f/") || h.startsWith("commons/t/")) && document.getElementById("cn-svg") && S.cf !== undefined) { cnRoute(h, true); return; }   // cnav: stay on the page, animate
+  let v = h, sub = null, csub = null, html;
   if (h === "home" || h === "") html = viewHome();
   else if (h === "leaderboard" || h === "cite" || h === "bench") { html = viewLeaderboard(); v = "bench"; sub = "leaderboard"; }
   else if (h === "models") { html = viewMethod(); v = "bench"; sub = "method"; }
@@ -4627,20 +4670,22 @@ function go() {
   else if (h.startsWith("task-")) { html = viewTask(h.slice(5)); if ((taskOf(h.slice(5)) || {}).set === "frontier") v = "commons"; else { v = "bench"; sub = "tasks"; } }
   else if (h === "run-bench") { html = viewRunBench(); v = "bench"; sub = "runbench"; }   // checked before run-<id>; no run id is "bench"
   else if (h.startsWith("run-")) { const r = S.runs[h.slice(4)]; html = viewRun(h.slice(4)); if (r && (taskOf(r.task) || {}).set === "frontier") v = "commons"; else { v = "bench"; sub = r && !r.pilot ? "traces" : "tasks"; } }
-  else if (h === "frontier" || h === "solved" || h.startsWith("solved-")) { html = viewCommons(); v = "commons"; }
+  else if (h === "frontier" || h === "solved" || h.startsWith("solved-")) { location.replace("#discoveries"); return; }
+  else if (h === "commons/problems" || /^commons\/[ft]\//.test(h)) { html = viewCommonsProblems(); v = "commons"; csub = "problems"; }
+  else if (h === "commons/threads" || h.startsWith("commons/threads/")) { v = "commons"; csub = "threads"; if (document.querySelector("#rt-root .rt")) { rtMount(); return; } html = viewThreads(); }
   else if (h === "traces" || h.startsWith("traces/")) { html = viewTraces(h.slice(7)); v = "bench"; sub = "traces"; }
   else if (h === "method" || h === "news") { html = viewMethod(); v = "bench"; sub = "method"; }
-  else if (h === "discoveries" || h === "discovery") { html = viewDiscovery(); v = "discoveries"; }
-  else if (h.startsWith("D") && /^D\d+$/.test(h)) { html = viewDiscovery(); v = "discoveries"; }
-  else if (h === "disc-grading") { html = viewDiscovery(); v = "discoveries"; }
+  else if (h === "discoveries" || h === "discovery") { html = viewDiscovery(); v = "commons"; csub = "discoveries"; }
+  else if (h.startsWith("D") && /^D\d+$/.test(h)) { html = viewDiscovery(); v = "commons"; csub = "discoveries"; }
+  else if (h === "disc-grading") { html = viewDiscovery(); v = "commons"; csub = "discoveries"; }
   else if ("#" + h === gcIndex || ("#" + h).startsWith(gcIndex + "/")) {
     html = GC ? viewGrandChallenges(h.slice(gcIndex.length)) : notFound();
     v = "commons";
   }
   else if (h === "commons/needs-review" || h.startsWith("commons/needs-review/")) {
-    html = viewNeedsSolutionReview(h.split("/")[2]); v = "commons";
+    html = viewNeedsSolutionReview(h.split("/")[2]); v = "commons"; csub = "contribute";
   }
-  else if (h === "commons" || h.startsWith("commons/")) { html = h.startsWith("commons/p/") ? viewCommonsProblem(decodeURIComponent(h.slice(10))) : viewCommons(); v = "commons"; }
+  else if (h === "commons" || h.startsWith("commons/")) { html = h.startsWith("commons/p/") ? viewCommonsProblem(decodeURIComponent(h.slice(10))) : viewCommons(); v = "commons"; csub = h.startsWith("commons/p/") ? "problems" : "contribute"; }
   else if (h === "publications") html = viewPublications();
   else if (h === "blog" || h.startsWith("blog/")) { html = viewBlog(h.slice(5)); v = "blog"; }
   else if (h === "about" || h === "contributors") { html = viewAboutPage(); v = "about"; }
@@ -4648,7 +4693,7 @@ function go() {
   else if (h === "yang-mills" || h.startsWith("yang-mills/")) { html = viewYangMills(h.slice(11)); v = "commons"; }
   else if (h === "terms") html = viewTerms();
   else html = notFound();
-  if (sub) html = html.replace(/<section class="view[^"]*">/, m => m + benchNav(sub));
+  if (sub || csub) html = html.replace(/<section class="view[^"]*">/, m => m + (csub ? commonsNav(csub) : benchNav(sub)));
   if (/^(?:leaderboard|traces|run-|task-|model-|discoveries|solved|D\d)/.test(h) && S.site.canary) {
     html = html.replace(/<\/section>$/, `<p class="small muted" data-benchmark-canary>${esc(S.site.canary)}</p></section>`);
   }
@@ -4656,6 +4701,7 @@ function go() {
   document.querySelectorAll("nav.tabs a").forEach(a => { if (a.dataset.v === v) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
   bind();
   if (document.getElementById("cn-svg")) cnMount();
+  dlMount(); if (csub === "threads") rtMount();
   if ((h === "home" || h === "") && window.OPHero) mountHeroes();
   if (!S.site.public && h.startsWith("run-") && S.runs[h.slice(4)]?.trace) mountTrace(h.slice(4));
   if (h.startsWith("blog/")) blogMount();
@@ -4665,8 +4711,6 @@ function go() {
   else if (h === "models") jump("models-sec");
   else if (h === "news") jump("news");
   else if (h === "contributors") jump("contributors");
-  else if (h === "frontier" || h === "solved") jump("solved");
-  else if (h.startsWith("solved-")) { if (!jump(h)) jump("solved"); }
   else if (h.startsWith("commons/f/")) jump("cn-root");
   else if (h.startsWith("commons/t/")) jump("cn-lsec");
   else window.scrollTo(0, 0);

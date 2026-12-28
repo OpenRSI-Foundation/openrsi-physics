@@ -1,0 +1,79 @@
+{
+ "id": "PCR-4052",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-90414",
+  "title": "How fast does the brightest Rudin-Shapiro speckle approach its limit under partial coherence?",
+  "status": "open",
+  "statement": "Illuminate a finite one-dimensional chain at unit spacing, with real scattering contrasts\n\n$$\ns_0=1,\\qquad s_{2j}=s_j,\\qquad s_{2j+1}=(-1)^j s_j\n \\quad (j\\ge0).\n$$\n\nThese are the Rudin–Shapiro signs. Take coherence length $K=2^m$ sites, integer $m\\ge1$, and a uniform aperture over the first $N=K^2$ sites. In the kinematic approximation the mutual coherence between sites $j,l$ is $e^{-|j-l|/K}$. Use the ensemble mean far-field intensity\n\n$$\nI_m(q)=\\frac1N\\sum_{j,l=0}^{N-1}\n     s_js_l e^{-|j-l|/K}e^{i(j-l)q},\\qquad 0\\le q\\le 2\\pi .\n$$\n\nThis is a nonnegative real function of angular mean one. Use the signed contrasts as specified, with no subtraction of the finite sample mean, no detector noise and no extra angular averaging. Define\n\n$$\nB_m=\\frac{N}{K}\\left(\\max_q I_m(q)-1\\right).\n$$\n\nThe maximum is over the whole continuous angular variable.\n\n**Prove or disprove:** there exists a real constant $C$ such that\n\n$$\nC-B_m=K^{-1/2+o(1)}\\qquad (m\\to\\infty).\n$$\n\nThus the difference must be eventually positive, with $\\log(C-B_m)/\\log K\\to-1/2$. No fixed prefactor is required. This asks how quickly the brightest excess over diffuse background reaches its large-aperture scaling law.",
+  "best_known": "[Ravy](https://arxiv.org/abs/1303.3792v3), Discussion, suggests using maximum speckle intensities when partial coherence reduces contrast. The particular kernel, choice of uncentered signs, aperture and asymptotic question here are ours. [Rodgers](https://arxiv.org/abs/1606.01637v3) proves equidistribution results for the fully coherent polynomials and related matrix products.\n\nIn our accompanying note for review we prove\n\n$$\n B_m\\to C,\\qquad 2.084698861269<C<2.084698861270,\n \\qquad C-B_m\\ge c/K\n$$\n\neventually for an absolute $c>0$. This leaves the rate open. Replacing $K$ by $5\\cdot2^m/6$ in the kernel and normalization while keeping $N=4^m$ gives a distinct limit between 2.084677094518 and 2.084677094519. The question concerns only $K=2^m$.",
+  "settled": [],
+  "still_open": null
+ },
+ "other_problems": [],
+ "results": [
+  {
+   "id": "PCR-4052",
+   "problem": "PC-90414",
+   "submitted": "2026-12-19",
+   "grade": "B",
+   "result": "A uniform exponential spectral gap for the transfer operators on all integer spins gives C − B_m ≤ C2·K^(−γ) with γ ≥ 1.473178e−11 at λ = 1 and 6/5. For almost every λ in [1−10^−6, 1+10^−6], C_λ − B_m(λ) ≥ K^(−(2−2δ0)/(3−2δ0)−o(1)) with δ0 ≥ 7.365891e−12.",
+   "holds_under": "The lower bound holds for almost every λ, so it says nothing at λ = 1 itself. Builds on the reduction of the original proposal.",
+   "open": "The true convergence exponent is not determined; the proved exponents are far apart.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "The spectral gap, kernel estimate and almost-everywhere lower bound were checked by reading the analytic arguments.",
+     "The author's interval verifier was rerun and reproduced the constants.",
+     "The depth-32 witnesses were found again by an independent exhaustive search and enclosed with separate interval code."
+    ],
+    "not_checked": [
+     "The original 16-core search run and the high-spin diagnostics were not reproduced; their code is missing."
+    ]
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-5869"
+   ],
+   "materials": "https://github.com/H-Freax/physics-commons-submissions/tree/b230ad672b736d8d81bac1396bac2150f2659dbf/PC-90414",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/4052",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-4052.json"
+  },
+  {
+   "id": "PCR-5869",
+   "problem": "PC-90414",
+   "submitted": "2026-12-23",
+   "grade": "B",
+   "result": "The eight-step transfer has squared norm at most 624/625 for every integer spin, giving 0 < C − B_m = O(K^(−γ)) with γ = β/(1+β) > 0.000115 and β = log2(625/624)/20.",
+   "holds_under": "Upper bound only. It imports the peak reduction of the original proposal and the reversal and covariance conventions of an earlier result. Implicit constants are not tracked.",
+   "open": "The proposed exponent 1/2 remains open.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "The eight-step contraction and the derivative bound were checked step by step by reading.",
+     "The author's exact rational check was rerun and matched its recorded output.",
+     "The rate argument through the covariance input and kernel summation was checked."
+    ],
+    "not_checked": [
+     "The imported peak reduction was not re-verified here.",
+     "Numerical tests cover only spin one at depth 8; the all-spin statement rests on the analytic argument.",
+     "Explicit constants were not tracked."
+    ]
+   },
+   "builds_on": [
+    {
+     "id": "PCR-4052",
+     "relation": "uses"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/fykuang02/PC-90414/tree/v1",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/5869",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-5869.json"
+  }
+ ]
+}

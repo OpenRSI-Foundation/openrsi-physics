@@ -1,0 +1,77 @@
+{
+ "id": "PCR-4215",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-8890",
+  "title": "Entanglement advantage for finite-dose estimation of a broadly unknown phase",
+  "status": "partially_resolved",
+  "statement": "A static sample in one arm of an interferometer imparts an unknown phase shift theta in [0, 2*pi) with a uniform prior over [0, 2*pi) and has known single-pass intensity transmission eta strictly between 0 and 1 (modeled as a pure-loss bosonic beam-splitter channel of transmissivity eta followed by phase shift exp(i*n_hat*theta)). Define the dose of a protocol as the prior-averaged expected total number of particles entering the sample across all stages and rounds, counting every repeat passage that reaches the sample and every auxiliary pass used to resolve 2*pi/k fringe ambiguities, and measure estimation error by the prior-averaged wrapped squared angular error E[min_{k in Z} (theta_hat - theta - 2*pi*k)^2]. Does there exist some eta in (0, 1) and finite dose budget D > 0 for which an adaptive quantum protocol using entangled multi-particle or multi-mode probes (with noiseless ancillas and intermediate measurements) achieves strictly smaller minimum prior-averaged wrapped squared error at expected dose at most D than the infimum over all finite adaptive sequences of independently prepared single-particle probes using programmable reference-arm couplings, phase shifts, and controlled repeat passages (with no cap on the number of single-particle rounds) at expected dose at most D?",
+  "best_known": null,
+  "settled": [
+   "Controlled sequential probing approaches the local Fisher-information limit per expected encounter and beats an unbalanced NOON benchmark. Sec. 4 explicitly assumes prior knowledge to select the correct fringe.",
+   "Quantifies NOON likelihood aliasing and shows the limitations of Fisher information for global finite-data inference. The illustrative comparison uses specified probe and readout families.",
+   "Computes the finite-sample error and loss ceiling for specified squeezed-vacuum schemes with homodyne detection and branch information against a coherent-state benchmark."
+  ],
+  "still_open": null
+ },
+ "other_problems": [],
+ "results": [
+  {
+   "id": "PCR-4215",
+   "problem": "PC-8890",
+   "submitted": "2026-12-20",
+   "grade": "B",
+   "result": "For each fixed 0 < η < 1 and a uniform prior, both optimal wrapped risks equal π²/3 − 4·√(D·Σ η^k/(k^4 c_k)) + O(D) as D → 0, with c_k = (1−η^k)/(1−η), and 0 ≤ R_single − R_all ≤ 2π²D + 4D^(3/2)·√S, where S is that sum.",
+   "holds_under": "Pure loss with inaccessible fresh loss ports, adaptive circuits, and a comparator that may use finitely many noiseless coherent reference paths.",
+   "open": "Whether a strict advantage exists at some finite dose remains open.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "The converse bound, the single-particle construction and the limit were reviewed mathematically.",
+     "The construction's risk was checked by independent numerical quadrature.",
+     "The author's rational identity tests were rerun and passed."
+    ],
+    "not_checked": []
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-5199"
+   ],
+   "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/ade161672bd976a9dcc32bd5ed58faec649b2c58/problems/PC-008890-low-dose-phase",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/4215",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-4215.json"
+  },
+  {
+   "id": "PCR-5199",
+   "problem": "PC-8890",
+   "submitted": "2026-12-22",
+   "grade": "B",
+   "result": "At small dose D the best adaptive improvement over independent particles is at most (π²/3)(1−η)D + O(D^(3/2)), improving the earlier linear coefficient 2π².",
+   "holds_under": "Same pure-loss model and comparator as the earlier low-dose result; fixed 0 < η < 1, asymptotic in small D, with no explicit constant for the remainder.",
+   "open": "Whether lost probes can give any actual advantage remains unresolved.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "Each step of the lower bound, the loss-branch bound and the single-particle construction was verified analytically.",
+     "The estimates were tested numerically, including non-orthogonal adaptive states.",
+     "The author's quadrature check was rerun with matching output."
+    ],
+    "not_checked": []
+   },
+   "builds_on": [
+    {
+     "id": "PCR-4215",
+     "relation": "uses"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/a3c0c27dfad841700ddf124be3995add50d8ac75/problems/PC-008890-extension",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/5199",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-5199.json"
+  }
+ ]
+}

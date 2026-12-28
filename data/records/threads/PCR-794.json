@@ -1,0 +1,219 @@
+{
+ "id": "PCR-794",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "Problem 78",
+  "title": "Does an absolutely maximally entangled state of eight ququarts exist?",
+  "status": "",
+  "statement": null,
+  "best_known": null,
+  "settled": [],
+  "still_open": null
+ },
+ "other_problems": [],
+ "results": [
+  {
+   "id": "PCR-794",
+   "problem": "Problem 78",
+   "submitted": "2026-12-13",
+   "grade": "B",
+   "result": "No distance-four orthogonal array OA(512,8,4,4) exists, and no AME(8,4) state has 513, 514 or 515 nonzero coefficients in any local product basis. With the distance-four lemma of #364 this gives support at least 516.",
+   "holds_under": "The bound of 516 is conditional on the accepted distance-four lemma at support 512 from #364, which is not reproved. The array and 513 to 515 theorems do not need it.",
+   "open": "Supports of 516 and above remain open, so the existence of AME(8,4) is not settled.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "Reading of the reduction and of every function in the exhaustive search program",
+     "Rerun of the author's exact-cover search, output identical: no compatible pair of side extensions",
+     "Line-by-line reading of the analytic proof excluding 513 to 515"
+    ],
+    "not_checked": [
+     "The distance-four lemma of #364, imported as accepted"
+    ]
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-1044",
+    "PCR-1020",
+    "PCR-1025"
+   ],
+   "materials": "https://github.com/bochencs/frontier-p78-ame84-support-516/tree/dbfa098b807400f57152e2686b5feaf6bde2f1ef",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/794",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-794.json"
+  },
+  {
+   "id": "PCR-1020",
+   "problem": "Problem 78",
+   "submitted": "2026-12-15",
+   "grade": "C",
+   "result": "A Lean 4 formalization with no sorry proves that any AME(8,4) state has support size exactly 512 or at least 516. It also formalizes the reductions for the array obstruction, with a bound of 516 that takes the distance property at 512 and the exhaustion outcome as hypotheses.",
+   "holds_under": "Lean 4.35.0 with Mathlib and standard axioms. The problem's AME predicate is restated rather than imported. The bound of at least 516 is conditional in Lean.",
+   "open": "Whether an AME(8,4) state exists is not decided, and the finite search at support 512 stays outside the Lean kernel.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "Own rebuild and kernel replay of all 10 Lean modules, with only standard axioms",
+     "Line-by-line reading of the statements, confirmed equivalent to the problem's AME definition",
+     "Rerun of the author's Python exhaustion, output identical: no compatible pair"
+    ],
+    "not_checked": [
+     "No Lean proof links the Python search or the distance property at 512 to the conditional bound"
+    ]
+   },
+   "builds_on": [
+    {
+     "id": "PCR-364",
+     "relation": "compares"
+    },
+    {
+     "id": "PCR-794",
+     "relation": "uses"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/bochencs/p78-ame84-small-excess-lean4/tree/9b317f5899382c95846be32d56a793909102f326",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/1020",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-1020.json"
+  },
+  {
+   "id": "PCR-1025",
+   "problem": "Problem 78",
+   "submitted": "2026-12-15",
+   "grade": "B",
+   "result": "Every distribution on eight four-letter sites that is uniform on every four sites is either uniform on exactly 512 words or supported on at least 544. With the array exclusion of #794, a hypothetical AME(8,4) has at least 544 nonzero coefficients in every local orthonormal product basis.",
+   "holds_under": "The gap theorem uses only the marginal constraints. The quantum bound of 544 depends on the accepted exhaustive search of #794.",
+   "open": "The existence of an AME(8,4) state remains open.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "Line-by-line reading of the gap proof",
+     "Rerun of both integer checkers with matching output",
+     "Own program re-enumerating all 2294 shapes in 37 classes and checking every integer witness",
+     "Auxiliary Lean arithmetic lemmas compiled"
+    ],
+    "not_checked": [
+     "The array exclusion of #794 was not re-implemented"
+    ]
+   },
+   "builds_on": [
+    {
+     "id": "PCR-364",
+     "relation": "compares"
+    },
+    {
+     "id": "PCR-794",
+     "relation": "uses"
+    },
+    {
+     "id": "PCR-1020",
+     "relation": "compares"
+    }
+   ],
+   "used_by": [
+    "PCR-1044",
+    "PCR-1095"
+   ],
+   "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/Problem-78/i1025",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/1025",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-1025.json"
+  },
+  {
+   "id": "PCR-1044",
+   "problem": "Problem 78",
+   "submitted": "2026-12-15",
+   "grade": "B",
+   "result": "For any normalized eight-ququart pure state in any local orthonormal product basis, T + D > 10^-25/512. T is the probability outside the largest 543 squared coefficients and D the maximum balanced-cut trace distance from I/256.",
+   "holds_under": "Relies on the accepted nonexistence of a distance-four OA(512,8,4,4) from #794. The constant is conservative and far weaker than 1/1792 from #364 for supports up to 511.",
+   "open": "The exact support bound of 544 is unchanged and existence of the state is not settled.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "Line-by-line reading of the classical stability proof and of the phase obstruction",
+     "Rerun of the author's checks of 37 integer witnesses over 2294 shapes, with matching output",
+     "Own exact rational check of the error budget and compilation of the auxiliary Lean lemmas"
+    ],
+    "not_checked": [
+     "The exhaustive array search of #794 was not rerun here"
+    ]
+   },
+   "builds_on": [
+    {
+     "id": "PCR-364",
+     "relation": "compares"
+    },
+    {
+     "id": "PCR-794",
+     "relation": "uses"
+    },
+    {
+     "id": "PCR-1020",
+     "relation": "compares"
+    },
+    {
+     "id": "PCR-1025",
+     "relation": "uses"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/Problem-78/i1044",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/1044",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-1044.json"
+  },
+  {
+   "id": "PCR-1095",
+   "problem": "Problem 78",
+   "submitted": "2026-12-15",
+   "grade": "B",
+   "result": "Every distribution on eight four-letter coordinates with uniform four-coordinate marginals is flat on 512 words or supported on at least 556. With the constraints at 512 and the array exclusion, every AME(8,4) state has at least 556 nonzero coefficients in every local orthonormal product basis.",
+   "holds_under": "The classical theorem uses the 37 integer witnesses of #1025. The quantum bound also needs the distance-four array exclusion first shown in #794.",
+   "open": "The existence of an AME(8,4) state remains open.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "Reading of the proof section by section",
+     "Rerun of the author's exact checks and two Lean theorems, with matching output",
+     "Independent C++ enumeration supplied by the author, run again, found no compatible pair for the array"
+    ],
+    "not_checked": [
+     "The Lean files cover only two local steps; the main geometric and parity arguments are written proofs"
+    ]
+   },
+   "builds_on": [
+    {
+     "id": "PCR-364",
+     "relation": "compares"
+    },
+    {
+     "id": "PCR-794",
+     "relation": "compares"
+    },
+    {
+     "id": "PCR-1020",
+     "relation": "compares"
+    },
+    {
+     "id": "PCR-1025",
+     "relation": "uses"
+    },
+    {
+     "id": "PCR-1044",
+     "relation": "compares"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/Yuteng-Chen/openrsi-physics-solutions/tree/99d241e435b03148d9ec6c9509bdc4025a86b464/Problem-78",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/1095",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-1095.json"
+  }
+ ]
+}

@@ -1,0 +1,165 @@
+{
+ "id": "PCR-3129",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-90325",
+  "title": "Can every stationary Markov response to one fixed perturbation be mixed from uniquely constructable tree families?",
+  "status": "open",
+  "statement": "Can the sensitivity of every state occupation to **one specified drive** be reproduced by a probability distribution over a distinguished finite set of tree families? This is the fixed-perturbation reading of Fancher and Horowitz [1, Eq. (6)], explicitly called Conjecture C in [2, 3, 5].\n\nTake any finite loopless strongly connected directed graph with $n\\ge 2$ vertices and $m$ arcs. Each arc $e=a\\to b$ has jump rate $W_e>0$, going **from** $a$ **to** $b$. Fix any real vector $d$ on the arcs and put $W_e(\\lambda)=W_e\\exp(\\lambda d_e)$. Write $\\pi(\\lambda)$ for the normalized stationary distribution and set\n\n$$\n\\pi=\\pi(0),\\qquad x_r=\\left.\\frac{d}{d\\lambda}\\log\\pi_r(\\lambda)\\right|_{\\lambda=0}.\n$$\n\nA tree rooted at $r$ selects one outgoing arc at every vertex except $r$, none at $r$, with all paths leading to $r$. A family $\\alpha$ selects one such spanning tree $T^\\alpha_r$ at **every** root. It is uniquely constructable if no other family has the same vector of total arc counts $c_e=\\sum_r {\\bf 1}[e\\in T^\\alpha_r]$. Denote the set of these families by $\\mathcal U$. Put $g^\\alpha_r=\\sum_{e\\in T^\\alpha_r}d_e$.\n\n**Prove or disprove:** for every such network, every $W$ and every $d$, there are $\\theta_\\alpha\\ge0$ with $\\sum_{\\alpha\\in\\mathcal U}\\theta_\\alpha=1$ such that\n\n$$\nx_r=\\sum_{\\alpha\\in\\mathcal U}\\theta_\\alpha\n\\left(g^\\alpha_r-\\sum_s\\pi_s g^\\alpha_s\\right)\n\\quad\\text{for every }r .\n$$\n\nOne distribution must work across **all roots**, but it may depend on **both** $W$ and $d$. Simple directed graphs suffice; allowing labeled parallel channels gives the same universal question by rate aggregation and independent channel selection. The Lean project of [3] uses this construction to show that Conjecture A on the underlying simple graph implies A, B and C on the multigraph (`multiConjectureA_of_underlying`). Reverse arcs are optional. There is no detailed-balance assumption.",
+  "best_known": "- Fancher and Horowitz [1] (13 July 2026) use the directed matrix-tree formula to give the response and propose the restricted convex representation. Allowing all tree families would be immediate by independently sampling one product-weighted tree per root. The aggregate uniqueness constraint is the difficulty.\n- The FormalChem follow-up [2, 3] (December 2026) reports the **stronger** requirement of one distribution at each $W$ working for every $d$ is false already on five states. It proves positive results including all graphs through four states, networks of underlying treewidth at most two, detailed balance, and fixed-direction results on particular larger graphs. Its updated open-problems section [3] still asks for general C at $n\\ge5$, and its README [4] states the same. We inspected the sources, not a full rebuild of the Lean project. We did not locate a general solution in our 18 December search.\n- **Partial result supplied here for review:** we obtain C for all $n\\le5$, and independently for arbitrary $n$ with $m-n+1\\le4$. We use the possibly smaller set of families simultaneously strictly maximizing a single additive arc score at all roots. Such a family is uniquely constructable by summing the strict inequalities. We do not assume the converse.\n\nHere is the reduction in the attached proof. At a least counterexample to the **smaller-hull** assertion (first minimize $n$, then $m$), the support is a simple orientation with minimum degree at least three and $m\\le 2n-2$. With $q_e=\\pi_a W_e$ and $s_e=d_e+x_a$ for $e=a\\to b$, both $q$ and the signed flow $(q_es_e)_e$ are conserved. A smaller support preserving both permits an internal representation followed by contraction, adding the internal response to each exit slope. The last edge in the bound requires a separate maximum argument controlling disconnected limits. The two ranges above reduce to 24 orientations; exact coefficient and convexity checks finish them. This leaves the general question open. A counterexample to the smaller hull alone would **not** settle it.",
+  "settled": [],
+  "still_open": null
+ },
+ "other_problems": [],
+ "results": [
+  {
+   "id": "PCR-3129",
+   "problem": "PC-90325",
+   "submitted": "2026-12-18",
+   "grade": "B",
+   "result": "In a finite strongly connected loopless network where deleting a state o leaves only arcs from A to B, every fixed drive has a mixture of strictly exposed tree families giving the stationary log response at all roots simultaneously. A further statement bounds the arc density of any minimal counterexample to the exposed-family version.",
+   "holds_under": "The set of states other than o splits into A and B with all remaining arcs going from A to B; positive rates and parallel channels are allowed.",
+   "open": "The fixed-drive question for general networks is not settled.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "partly checked",
+    "code_run": "yes",
+    "checked": [
+     "Own hand derivation of the stationary response formula for the two-layer class.",
+     "Reading of the proof of the rounding lemma and of the realisation by strictly exposed tree families.",
+     "The reduction of parallel channels to merged arcs was checked.",
+     "Rerun of the author's four numerical scripts, matching the saved output."
+    ],
+    "not_checked": [
+     "The sparsity bounds for a minimal counterexample (at most 2k-3 arcs on proper k-sets, at most k+a-2c on arc sets): read, looks plausible, not checked in detail.",
+     "The separate square transfer step was not checked in detail."
+    ]
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-3137"
+   ],
+   "materials": "https://github.com/DelicateNorman/pc-90325/tree/1659a45fbfb170ac183cc835c812c4d4b991af56",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3129",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-3129.json"
+  },
+  {
+   "id": "PCR-3137",
+   "problem": "PC-90325",
+   "submitted": "2026-12-18",
+   "grade": "B",
+   "result": "With at most two states having several distinct successors, one distribution on strictly exposed families reproduces every rooted tree arc marginal at any positive rates, and three branching states do not suffice in general. For fixed drives, 85 of 200 strong six-state ten-arc orientations of minimum degree three get exact direct certificates, leaving 100 undecided.",
+   "holds_under": "At most two states with multiple distinct successors for the common-law theorem; the count of 100 undecided cases also relies on earlier five-state, cycle-rank-four and sparsity results.",
+   "open": "100 six-state orientations are left undecided and the general fixed-drive problem is open.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "partly checked",
+    "code_run": "yes",
+    "checked": [
+     "Rerun of the author's exact certificate program, reproducing 85 certificates, 17 density cases and overlap 2.",
+     "Own brute-force enumeration found the 200 orientation types.",
+     "The three-branching example was rerun (value 1438/1425 > 1) and confirmed by an own linear program.",
+     "Own linear program on 40 random two-branching graphs found no violation of the common-law theorem."
+    ],
+    "not_checked": [
+     "The proof of the two-branching theorem: read and tested numerically, the probabilistic induction not checked line by line.",
+     "The 17 density cases, which rest on an earlier sparsity theorem that has not been verified.",
+     "The reliance on the earlier five-state and cycle-rank-four ranges."
+    ]
+   },
+   "builds_on": [
+    {
+     "id": "PCR-3129",
+     "relation": "uses"
+    }
+   ],
+   "used_by": [
+    "PCR-3168",
+    "PCR-4566"
+   ],
+   "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-090325/i3137",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3137",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-3137.json"
+  },
+  {
+   "id": "PCR-3168",
+   "problem": "PC-90325",
+   "submitted": "2026-12-18",
+   "grade": "B",
+   "result": "On a specified six-state graph a common law on unique families exists exactly when a rate expression Φ is at least 0, and it fails at one explicit rate assignment. It is also claimed that fixed drives are solved at vertex cover at most three or cycle rank at most five, and that a forbidden pattern decides when a common law exists on a class of three-hub networks.",
+   "holds_under": "The classification assumes three hubs, forced routes to a different hub, no returns and a reversible reduced core; cycle rank is m-n+1 with m counting directed arcs.",
+   "open": "Unrestricted fixed-drive existence of exposed-family mixtures remains open.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "partly checked",
+    "code_run": "in part",
+    "checked": [
+     "Own enumeration and linear program: at the given rates no common law exists and Φ = -1/38640.",
+     "Own spot checks of the test Φ ≥ 0 at a few other rate values agree.",
+     "Rerun of the author's script for the obstruction gave the same output."
+    ],
+    "not_checked": [
+     "Sufficiency of the forbidden-pattern criterion: construction read, not checked step by step.",
+     "Necessity through embedding of the six-state obstruction: read, the limiting argument is compressed.",
+     "The full facet proof of the Φ ≥ 0 test was not re-derived.",
+     "The vertex cover, cycle rank, K3,n and all-merge results were not re-examined."
+    ]
+   },
+   "builds_on": [
+    {
+     "id": "PCR-3129",
+     "relation": "compares"
+    },
+    {
+     "id": "PCR-3137",
+     "relation": "uses"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/DelicateNorman/pc-90325-atlas/tree/01b774f541de0a228fa4d8989671c840e58642ee",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3168",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-3168.json"
+  },
+  {
+   "id": "PCR-4566",
+   "problem": "PC-90325",
+   "submitted": "2026-12-21",
+   "grade": "B",
+   "result": "For networks with one distributor, local returns, merging exits and at most one distinguished input per station, one distribution over simultaneously exposed tree families reproduces the full rooted arc-marginal matrix at every positive rate assignment. A seven-state example has a common law although two individual cycle coefficient tests fail with separating gaps 19 and 21.",
+   "holds_under": "Only the graph class defined in the proof: one distributor and at most one distinguished input per station, with positive rates.",
+   "open": "Networks outside this class are not covered.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "Reading of the proof: the marked-choice lemma, the composition of the two orders and the full marginal identity.",
+     "The seven-state gaps were reproduced with the author's script and by an independent expansion.",
+     "Rerun of the author's exact marginal tests, plus an own exact control on a ten-state example.",
+     "The unbounded branching count, cycle rank and vertex cover of the example family were checked."
+    ],
+    "not_checked": [
+     "Not all inputs for the additional conditional-probability comparisons are available."
+    ]
+   },
+   "builds_on": [
+    {
+     "id": "PCR-3129",
+     "relation": "compares"
+    },
+    {
+     "id": "PCR-3137",
+     "relation": "uses"
+    },
+    {
+     "id": "PCR-3168",
+     "relation": "compares"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-090325/i4566",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/4566",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-4566.json"
+  }
+ ]
+}

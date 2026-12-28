@@ -1,0 +1,141 @@
+{
+ "id": "PCR-481",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-3060",
+  "title": "Local Hamiltonians for exact spectrum-generating scar towers",
+  "status": "partially_resolved",
+  "statement": "Consider a family of quantum spin chains with a specified matrix-product reference state ψ₀ and an exact scar tower spanned by nonzero states ψ_n proportional to (Q⁺)^n ψ₀, where Q⁺ is a sum of uniformly finite-range ladder densities. For each fixed interaction range r, find a constructive characterization in terms of the local reference tensors and ladder densities of the translation-invariant range-r Hermitian Hamiltonians for which every ψ_n is an eigenstate, uniformly in chain length. Determine which such Hamiltonians admit a decomposition into bounded-range terms that have the tower states as individual eigenstates and which require cancellations in the extensive sum. This would connect the restricted spectrum-generating algebra construction to the Type I and Type II cases of the commutant framework.",
+  "best_known": null,
+  "settled": [
+   "Moudgalya and Motrunich (2024) unified Shiraishi-Mori embeddings and symmetry-based scar formalisms via bond and commutant algebras (covering Type II examples like spin-1 AKLT), leaving open how spectrum-generating algebras fit in and how to constructively characterize Type II Hamiltonians.",
+   "Jing-Hong Han (2026) gave a Lean-verified proof that for the even periodic spin-1 AKLT scar tower, any translation-invariant range-r (r ≥ 1) Hermitian Hamiltonian on ring length L ≥ 12r + 12 has the whole tower as eigenstates iff rungs 0 through 2r obey a common affine energy law."
+  ],
+  "still_open": "Beyond the periodic spin-1 AKLT tower, constructively characterize from local tensors of ψ_0 and finite-range ladder densities Q^+ all translation-invariant range-r Hermitian Hamiltonians with exact eigenstates ψ_n ∝ (Q^+)^n ψ_0 uniformly in length, and separate Type I bounded-range decompositions from Type II extensive cancellations."
+ },
+ "other_problems": [
+  "PC-3074"
+ ],
+ "results": [
+  {
+   "id": "PCR-481",
+   "problem": "PC-3074",
+   "submitted": "2026-12-10",
+   "grade": "B",
+   "result": "For the full spin-half ferromagnetic tower the real quotient dimension at range r is r²−1 on rings with L ≥ 2r+1, also with site-dependent couplings, and zero on open chains with L ≥ r. For the periodic spin-1 AKLT tower the stable translation-invariant counts are 0, 1 and 4 at r = 1, 2, 3.",
+   "holds_under": "AKLT counts are for translation-invariant densities on even rings with L ≥ 4⌊r/2⌋+6. The ferromagnet classification is a written proof.",
+   "open": "AKLT counts for r ≥ 4, site-dependent AKLT couplings and open AKLT towers are not settled.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "in part",
+    "checked": [
+     "Ferromagnet proofs audited and ranks reproduced, with an own check of site-dependent cases",
+     "AKLT local-cell algorithm and cutoff audited",
+     "Ranks 0, 1, 4 reproduced with exact arithmetic and the representatives checked independently on rings of length 6 to 12"
+    ],
+    "not_checked": [
+     "The two supporting Lean lemmas were read, not compiled",
+     "No Lean proof of the main statements"
+    ]
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-1688"
+   ],
+   "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-003074/i481",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/481",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-481.json"
+  },
+  {
+   "id": "PCR-1688",
+   "problem": "PC-3060",
+   "submitted": "2026-12-16",
+   "grade": "B",
+   "result": "For periodic coherent polynomial MPS towers with the stated endpoint and marker rows, finite tests decide whether any bounded-range decomposition into individual Hermitian eigenoperators exists. For the periodic spin-1 AKLT tower with one-spin translation invariance the obstruction dimension is 0, 1 at r = 1, 2, then 3k²+k at r = 2k+1 and 3k²−2k+1[k odd] at r = 2k≥4; with two-spin invariance it is 6j²+4j+1 at j+1 cells.",
+   "holds_under": "Towers with endpoint rows I and z^eG with G invertible, and constant matrices plus zI in a fixed word span; periodic chains.",
+   "open": "General overlapping finite-range ladders remain open.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "Proofs of the two-length test, range elimination and dimension formulas audited",
+     "Exact rank script rerun, matching the counts for ranges 2 to 11",
+     "Exceptional operator and the r = 2 quotient confirmed by own tests on full AKLT rings of 6 and 8 sites"
+    ],
+    "not_checked": [
+     "The Lean file contains only seven elementary helper lemmas, read but not the theorems",
+     "One earlier record was unavailable for the overlap comparison"
+    ]
+   },
+   "builds_on": [
+    {
+     "id": "PCR-287",
+     "relation": "compares"
+    },
+    {
+     "id": "PCR-427",
+     "relation": "compares"
+    },
+    {
+     "id": "PCR-438",
+     "relation": "compares"
+    },
+    {
+     "id": "PCR-481",
+     "relation": "improves"
+    },
+    {
+     "id": "PCR-498",
+     "relation": "compares"
+    }
+   ],
+   "used_by": [
+    "PCR-4591"
+   ],
+   "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-003060/i1688",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/1688",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-1688.json"
+  },
+  {
+   "id": "PCR-4591",
+   "problem": "PC-3060",
+   "submitted": "2026-12-21",
+   "grade": "B",
+   "result": "For coherent matrix-product towers with generic injection and the stated invertibility hypothesis, testing one boundary of width max(1, r−1, j0)+D², with computable j0, decides whether any bounded Hermitian individual decomposition exists. The example I, zI+E12, E21 has at least max(1, r−2)² independent flat classes requiring cancellations for Hermitian summands.",
+   "holds_under": "Periodic coherent polynomial towers with generic injection and an invertible word combination at each projective parameter at one fixed width.",
+   "open": "The AKLT target of the checking program is not covered.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "General width theorem and all-range lower bound checked by reading the proofs",
+     "Cutoff procedure implemented for the example, giving j0 = 7 consistently",
+     "Obstruction quotient ranks 1, 1, 4 at r = 2, 3, 4 obtained by own exact computation",
+     "Author's script rerun with byte-identical output"
+    ],
+    "not_checked": [
+     "The general theorem was tested on one example only; no formal proof",
+     "The earlier spectral recurrence was not implemented",
+     "One earlier record was unavailable"
+    ]
+   },
+   "builds_on": [
+    {
+     "id": "PCR-498",
+     "relation": "compares"
+    },
+    {
+     "id": "PCR-1688",
+     "relation": "improves"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-003060/i4591",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/4591",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-4591.json"
+  }
+ ]
+}

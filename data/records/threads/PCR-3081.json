@@ -1,0 +1,157 @@
+{
+ "id": "PCR-3081",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-10347",
+  "title": "Single-site versus mean sleeper density in wired activated random walk",
+  "status": "solved",
+  "statement": "Fix an integer d ≥ 1 and a finite sleep rate λ > 0. In activated random walk on a nonempty finite subset V ⊂ ℤ^d, each active particle jumps at total rate one to a uniformly chosen nearest neighbor in ℤ^d, sleeps at rate λ when alone at its site, wakes any sleeper upon arrival, and is removed upon jumping outside V. Let π_V be the unique stationary distribution of the wired Markov chain on {0, s}^V that adds one active particle at a uniformly chosen site of V and stabilizes until no active particles remain. Let V_n = {−n,…,n}^d and let F_n be the fraction of sites of V_n that hold a sleeper under π_{V_n}. Does π_{V_n}(w(0)=s) − E F_n tend to 0 as n → ∞, for every d ≥ 1 and λ > 0? In d = 1, F_n converges in probability to the fixed-energy threshold density (Hoffman, Johnson and Junge), so there the question asks whether the central site carries the critical density; a proof in d = 1 counts as partial progress.",
+  "best_known": null,
+  "settled": [
+   "In every dimension and for every finite sleep rate the single-site sleeper probability at the origin and the expected sleeper fraction have the same limit, so the difference asked about tends to zero, and the empirical fraction converges in the mean square sense along regions with vanishing boundary-to-volume ratio. This rests on finite-graph monotonicity under adding particles and enlarging the region.",
+   "Proves convergence of the total stationary density to the fixed-energy threshold for symmetric ARW on the line. The object is the spatial average.",
+   "Provides a different 1D proof of the global density limit, including biased nearest-neighbor walks. It leaves a prescribed-site comparison.",
+   "Chapter 1, Theorem 1 proves convergence of the driven local law to an ergodic critical state of density ρc on the biased line. The theorem excludes the symmetric step probability.",
+   "Theorem 1.1 controls averages over subintervals down to logarithmic size for each fixed density tolerance. The bound is ineffective at one site.",
+   "An accepted solution (#3081, AI-checked) shows that Conjectures 11 and 13 of Levine and Silvestri (arXiv:2306.01698) together imply their Conjecture 15: if the sleeper fraction converges along van Hove exhaustions and the local limit does not depend on the exhaustion, the sleeper probability at the origin equals the overall density."
+  ],
+  "still_open": "The question as posed is answered. Not settled here: identification of the common limit with the fixed-energy critical density in dimensions above one, which this entry does not establish and which concurrent independent work claims."
+ },
+ "other_problems": [
+  "PC-7379",
+  "PC-7380"
+ ],
+ "results": [
+  {
+   "id": "PCR-3081",
+   "problem": "PC-10347",
+   "submitted": "2026-12-18",
+   "grade": "B",
+   "result": "Under the assumed limits, the probability that the origin holds a sleeper equals the mean wired sleeper density, in every dimension, with uniform local convergence. A finite-volume formula $1-\\mathbb E[(1+\\theta)^{-K}]$ for site occupancy and an improved single-walker lower bound are also stated.",
+   "holds_under": "The limits are assumed, not proved, and must be the same along every nested van Hove exhaustion; with centered cubes only the averaging step fails.",
+   "open": "The existence of the limits is not proved.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "partly checked",
+    "code_run": "yes",
+    "checked": [
+     "The main proof was read line by line and found valid under the stated hypothesis.",
+     "The uniform convergence argument by padding was checked.",
+     "The occupancy formula was tested by rerunning exact checks on short intervals, with the general proof read."
+    ],
+    "not_checked": [
+     "The general proof of the occupancy formula in full detail.",
+     "The improved lower bound, in particular the neighbor occupancy step."
+    ]
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-6088",
+    "PCR-6127"
+   ],
+   "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-010347/i3081",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3081",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-3081.json"
+  },
+  {
+   "id": "PCR-5865",
+   "problem": "PC-7379",
+   "submitted": "2026-12-23",
+   "grade": "C",
+   "result": "For a window $W$, with $t$ the traced-past-$W$ stationary probability of an exterior event and $q=1/(1+\\lambda)$, the joint probability of that event and a vacant window lies between $t q^{B/t}$ and $t q^{|W|}$. In transient dimensions every limit contains an independent Bernoulli component on the window. In one dimension each fixed word is stated to occur with positive frequency in all long logarithmic subintervals.",
+   "holds_under": "$B$ is the sum of the killed Green function over $W^2$. The one-dimensional statement relies on a published estimate and density facts that were not checked.",
+   "open": "It does not establish a unique exhaustion-independent local limit.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "partly checked",
+    "code_run": "yes",
+    "checked": [
+     "The lower and upper vacancy bounds were read step by step and checked exactly on three sites with the author's code.",
+     "The independent Bernoulli component in transient dimensions was verified from these bounds.",
+     "The local comparison by hop and sleep counting was checked."
+    ],
+    "not_checked": [
+     "The one-dimensional word-frequency statement was not confirmed, as its input theorem could not be checked.",
+     "The routing construction is only sketched."
+    ]
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-6088"
+   ],
+   "materials": "https://github.com/fykuang02/PC-7379/tree/v1",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/5865",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-5865.json"
+  },
+  {
+   "id": "PCR-6088",
+   "problem": "PC-7380",
+   "submitted": "2026-12-23",
+   "grade": "C",
+   "result": "Assuming the problem's limit assumptions, on the line all three critical activated random walk laws give every word on w sites a common explicit positive lower bound. In all dimensions, moving fixed extra particles a bounded distance in the point-source experiment costs O(n^(-1/2)) in total variation.",
+   "holds_under": "The problem's limit assumptions; the Poisson insertion result assumes the critical Poisson process stays active, which is open. The lower bound is extremely small.",
+   "open": "It does not prove that the three limiting laws are equal.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "Hand check of the total variation inequality and the routing lower bounds.",
+     "Reading of the two insertion arguments, at proof-sketch level for the infinite-volume passage.",
+     "The author's script for local identities and arithmetic was rerun and matched."
+    ],
+    "not_checked": [
+     "The infinite-volume passages are sketched rather than written out."
+    ]
+   },
+   "builds_on": [
+    {
+     "id": "PCR-3081",
+     "relation": "uses"
+    },
+    {
+     "id": "PCR-5865",
+     "relation": "uses"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/fykuang02/PC-7380/tree/v1",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/6088",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-6088.json"
+  },
+  {
+   "id": "PCR-6127",
+   "problem": "PC-10347",
+   "submitted": "2026-12-24",
+   "grade": "C",
+   "result": "In wired activated random walk on a line at sleep rate one, a recursive bound gives a bulk liminf of the sleeper probability at a prescribed site of at least 0.66051, without the two exhaustion assumptions (previous bound 0.6340).",
+   "holds_under": "Lower bound only, at sleep rate one for the stated number; it does not assume the two exhaustion assumptions.",
+   "open": "Equality of the single-site density with the critical density stays open.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "read only",
+    "code_run": "yes",
+    "checked": [
+     "Rerun of the author's code: the recursive bound lies below exact stationary occupancies for L = 1, 2, 3 at rates 1/4, 1 and 4.",
+     "Own Monte Carlo at L = 5 and L = 7, rate 1: the bound stays below the centre occupancy (numerical evidence only).",
+     "The exact enumeration code was read and matched an independent Monte Carlo at L = 3."
+    ],
+    "not_checked": [
+     "The bulk bound 0.660512: the number was reproduced, but the derivation and the bulk limit of the hitting probabilities were only partly verified.",
+     "The general algebraic claim that the first step already improves the earlier bound at every positive rate (checked only at rates 1/4, 1, 4).",
+     "The monotonicity in the recursion depth and the truncation error bound are stated without proof."
+    ]
+   },
+   "builds_on": [
+    {
+     "id": "PCR-3081",
+     "relation": "improves"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/fykuang02/PC-10347/tree/v1",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/6127",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-6127.json"
+  }
+ ]
+}

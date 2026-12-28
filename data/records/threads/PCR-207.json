@@ -1,0 +1,121 @@
+{
+ "id": "PCR-207",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-283",
+  "title": "One-bit simulation of projective measurements on entangled qubit pairs",
+  "status": "partially_resolved",
+  "statement": "Alice and Bob share |ψ_p⟩ = √p|00⟩ + √(1−p)|11⟩, with 1/2 < p < 1, and each selects a local binary projective measurement. Decide whether their joint Born-rule probabilities for every pair of choices can be reproduced exactly using shared classical randomness and a single message of at most one bit from Alice to Bob per trial. A negative answer could be a linear inequality satisfied by every such model in a finite set of settings and violated by a state in this family.",
+  "best_known": null,
+  "settled": [
+   "Erno Pirinen (2026) proved exact all-projective one-bit simulation on 63/100 ≤ p ≤ 1 (joining interval-arithmetic certificates on [63/100, 413/500] to an analytic proof on [163/200, 1]), extending Renner and Quintino's 2023 one-bit range (p ≥ 0.835; one trit for all p) and Toner-Bacon (p = 1/2).",
+   "Erno Pirinen (2026) constructed exact one-bit protocols for every pure two-qubit state with 6 Schmidt-frame Alice projective axes and any Bob projective measurement, and for every two-qubit density matrix with any finite-outcome Alice POVM and 6 icosahedral Bob axes.",
+   "Erno Pirinen (2026) proved no one-bit protocol using two centered-hemisphere Bob responses can reproduce all joint Born probabilities of local binary projective measurements on |ψ_p⟩ for 1/2 < p ≤ 1099/2000 (excluding the maximally entangled p = 1/2 case).",
+   "Erno Pirinen (2026) extended the one-bit decoder obstruction to two arbitrary affine sign responses for Bob (allowing arbitrary jointly drawn thresholds, tie rules, and randomized Alice routing), proving impossibility for 1/2 < p ≤ 1/2 + 2⁻¹⁹³."
+  ],
+  "still_open": "Decide whether every partially entangled two-qubit state |ψ_p⟩ = √p|00⟩ + √(1-p)|11⟩ for 1/2 < p < 1 (with 1/2 < p < 63/100 still unresolved) admits exact simulation of all local binary projective measurement pairs using shared randomness and at most one bit from Alice to Bob, or give a violating linear inequality."
+ },
+ "other_problems": [],
+ "results": [
+  {
+   "id": "PCR-207",
+   "problem": "PC-283",
+   "submitted": "2026-12-04",
+   "grade": "B",
+   "result": "For the state √p |00⟩ + √(1−p) |11⟩ with 1/2 < p ≤ 1099/2000, no one-bit protocol choosing between two centered hemisphere responses of Bob reproduces all joint Born probabilities for all local binary projective measurements. Correlated normals and randomized Alice routing are allowed.",
+   "holds_under": "Only centered odd hemisphere response tables for Bob.",
+   "open": "Other response tables, larger p, POVMs and multi-bit protocols are not covered.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "The necessary inequality for this class was checked by reading the proof.",
+     "The exact endpoint bound was reproduced by rerunning the author's verifier and also by a separate endpoint calculation.",
+     "The bound was confirmed to hold over the whole interval.",
+     "The p = 1/2 case, where an exact protocol of this form exists, was confirmed from the literature."
+    ],
+    "not_checked": [
+     "Three-dimensional spot checks reported in the package audit cannot be replayed because that code is absent."
+    ]
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-4391"
+   ],
+   "materials": null,
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/207",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-207.json"
+  },
+  {
+   "id": "PCR-230",
+   "problem": "PC-283",
+   "submitted": "2026-12-05",
+   "grade": "B",
+   "result": "For √p |00⟩ + √(1−p) |11⟩ with c = 2p − 1, there is c₁ > 0 such that for every 0 < c ≤ c₁ no one-bit protocol choosing between two affine sign responses of Bob reproduces all joint Born probabilities. Arbitrary joint thresholds, tie rules and randomized Alice routing are allowed.",
+   "holds_under": "Only affine sign responses for Bob; the confirmed statement gives the existence of c₁ without a certified value.",
+   "open": "Whether one bit suffices for arbitrary Bob responses at every partially entangled state remains open.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "not stated",
+    "checked": [
+     "The continuum proof was read and its key steps recomputed: offset bound, disc bound, weak limits and the final contradiction.",
+     "The optional numerical ceilings were reproduced independently.",
+     "The fitted semianalytical models in the literature were confirmed to lie in the excluded class.",
+     "The exact protocol at p = 1/2 was confirmed from the literature."
+    ],
+    "not_checked": [
+     "The later added explicit range 1/2 < p ≤ 1/2 + 2^-193 is not covered by the check."
+    ]
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-4391"
+   ],
+   "materials": null,
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/230",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-230.json"
+  },
+  {
+   "id": "PCR-4391",
+   "problem": "PC-283",
+   "submitted": "2026-12-20",
+   "grade": "B",
+   "result": "With c = 2p − 1 small and positive, the infimum of worst-input joint total variation error over affine Bob decoders is Θ(c²). A two-proposal protocol with centered hemispheres has error at most 26c² for 0 < c < 1/8.",
+   "holds_under": "Response tables and affine approximants are jointly measurable and chosen before the inputs; the lower constant and the range of small c are existential.",
+   "open": "The exact one-bit problem stays open.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "The upper bound 26c² was verified by hand, with a corrected intermediate strip bound.",
+     "The lower bound of order c² was checked through the written analysis: offsets, limiting law and signed test.",
+     "The author's numerical checks and an 11 by 5 linear program were rerun and matched; these are floating-point diagnostics only."
+    ],
+    "not_checked": [
+     "No numerical value of the lower constant or of its onset is claimed or checked."
+    ]
+   },
+   "builds_on": [
+    {
+     "id": "PCR-207",
+     "relation": "uses"
+    },
+    {
+     "id": "PCR-230",
+     "relation": "uses"
+    },
+    {
+     "id": "PCR-2347",
+     "relation": "compares"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-000283/i4391",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/4391",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-4391.json"
+  }
+ ]
+}

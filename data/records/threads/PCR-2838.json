@@ -1,0 +1,93 @@
+{
+ "id": "PCR-2838",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-90273",
+  "title": "Does the variance of Rényi-2 entanglement stay of order one in a growing random optical chain?",
+  "status": "open",
+  "statement": "Resolve the constant-size fluctuation scenario of Shou, Iosue, Wang, Galitski and Gorshkov [1, §1.5, Fig. 4] before the ends of the chain can influence the cut. Use this precise variance formulation.\n\nFor each integer $d\\ge1$ take $n=8d+4$ modes on an open line and $k=n/2$. Prepare independent pure single-mode squeezed vacua, all with the same fixed squeezing $s>0$ and axis. Apply $d$ periods of passive linear optics. In each period:\n\n1. Act on the pairs $(1,2),(3,4),\\ldots,(n-1,n)$.\n2. Then act on $(2,3),(4,5),\\ldots,(n-2,n-1)$, with phases on the two unpaired ends.\n\nEach pair gate is Haar in $U(2)$; each end phase is Haar in $U(1)$. All these draws are independent, also between periods. Let $U$ be the resulting mode unitary with the earliest layer on the right. Let $B$ be the first $k$ rows and last $k$ columns of $UU^T$ (ordinary transpose). The Rényi-2 entanglement entropy across the central cut, in nats before measurement, is\n$$\n S_d(s)=\\tfrac12\\log\\det(I_k+\\sinh^2(2s)\\,BB^\\dagger).\n$$\nEquivalently this matrix formula defines the random variable. The widths leave more than the propagation distance of $UU^T$ on each side.\n\n**Is it true for every fixed $s>0$ that**\n$$\n 0<\\liminf_{d\\to\\infty}\\operatorname{Var} S_d(s)\n \\ \\le\\ \\limsup_{d\\to\\infty}\\operatorname{Var} S_d(s)<\\infty\\ ?\n$$\nThe variance is over circuits. The two bounds can depend on $s$; the existence of a limit is not required.",
+  "best_known": "For the equal-squeezing brickwall model, [1, v2, 20 October 2026, Theorem 1.1 and Appendix D] bounds the mean above and below on the scale $\\sqrt d$ in this regime. Section 1.5 explicitly calls for rigorous study of fluctuations: the roughly constant variance is a numerical observation. The Haar limit of the **whole** mode unitary in Appendix B and the Page curves in [2] concern a different distribution. Monotonicity of moments with squeezing [2, Theorem 4.1] does not bound their centered difference here.\n\nWe submit the following partial progress for review. Set $a=\\sinh^2(2s)$ and $T=\\operatorname{Tr} BB^\\dagger$, the derivative of $2S_d$ in $a$ at zero. We obtain\n$$\n E T=\\sqrt{2d/\\pi}-1/4+O(d^{-1/2}),\\qquad\n 0<\\liminf \\operatorname{Var} T \\le\\limsup \\operatorname{Var} T<\\infty.\n$$\nThe variance bounds transfer to $2S_d/a$ for $a>0$ varying with $d$ such that $a\\sqrt d\\to0$; in that regime its mean differs from $E T$ by $o(1)$. At fixed $a>0$ we obtain the typical $\\sqrt d$ scale of the entropy, but the response alone need not predict it to bounded error.",
+  "settled": [],
+  "still_open": null
+ },
+ "other_problems": [],
+ "results": [
+  {
+   "id": "PCR-2838",
+   "problem": "PC-90273",
+   "submitted": "2026-12-18",
+   "grade": "B",
+   "result": "It is stated that the variance of S over input phases is comparable to $t^4$ times a fourth-power sum of off-diagonal entries of an optimally weighted projection, and that with $a=\\sinh^2(2s)$ and L=2d the averaged conditional variance has order $a^2$ for $a\\le AL^{-1/8}$ and the total variance for $a\\le AL^{-1/6}$.",
+   "holds_under": "$t=\\tanh(2s)\\le t_0<1$ for the criterion; a fixed constant A and squeezing shrinking with depth for the variance orders.",
+   "open": "The upper limit of the full variance at fixed positive squeezing remains open.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "read only",
+    "code_run": "yes",
+    "checked": [
+     "The author's finite identity scripts were rerun and matched.",
+     "An own Monte Carlo test on random matrices up to n=32 was consistent with the two-sided criterion."
+    ],
+    "not_checked": [
+     "The two-sided phase variance theorem, read only at a high level.",
+     "The failure of the unweighted upper comparison.",
+     "The variance orders in the shrinking-squeezing windows."
+    ]
+   },
+   "builds_on": [
+    {
+     "id": "PCR-2756",
+     "relation": "compares"
+    }
+   ],
+   "used_by": [
+    "PCR-2860"
+   ],
+   "materials": "https://github.com/DelicateNorman/pc-90273-upper/tree/5bacab64f3d2e97dde5de856c79415833f07ed4e",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/2838",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-2838.json"
+  },
+  {
+   "id": "PCR-2860",
+   "problem": "PC-90273",
+   "submitted": "2026-12-18",
+   "grade": "A",
+   "result": "For each fixed $0<s<\\infty$, $\\sup_{d\\ge1}\\mathrm{Var}\\,S_d(s)<\\infty$ holds for the open brickwall model, with a constant that may depend on s. Together with the earlier positive lower limit this would answer the order-one variance question affirmatively.",
+   "holds_under": "Fixed finite s>0 in the exact open brickwall model; the proof uses the conditional phase estimate of an earlier result that is itself not confirmed.",
+   "open": "Convergence of the variance is not asserted, and expert verification is still to follow.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "Second check on 26 December 2026, by AI: smoothing of the two coupled averages: neighbour differences are O(1/sqrt(L)) uniformly. The step noted as sketched holds, since the value is a mixture of two averages comparable to the heat kernel.",
+     "Off-diagonal estimate: the commutator bound and the dyadic sum were derived again. The two misstated justifications have correct replacements that give the stated orders.",
+     "Diagonal control: the drift cancellations, the noise bound and the backward absorption over finitely many intervals were derived again.",
+     "The weighted log determinant has bounded variance: the block cancellation and the sum of all remainders were derived again.",
+     "The phase estimate needed from the earlier result was derived again for arbitrary weights. The variance bound follows directly from a circle Poincare inequality, without that result's optimizer.",
+     "The final combination of these bounds was derived again and gives the stated theorem.",
+     "An independent simulation at s = 0.3 and s = 0.8 for L = 8 to 128 shows no growth of the gradient constant, both error sums, the log determinant variance or the entropy variance.",
+     "The scalar identities and boundary value behind one key equation were confirmed by rerunning the author's script on rational cases."
+    ],
+    "not_checked": [
+     "The positive lower limit of the variance comes from the earlier result 2756 and was not checked here.",
+     "The two-sided form of the phase theorem in 2838 was not checked; only the upper bounds used in this proof were derived again."
+    ]
+   },
+   "builds_on": [
+    {
+     "id": "PCR-2756",
+     "relation": "compares"
+    },
+    {
+     "id": "PCR-2838",
+     "relation": "uses"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/23c75da4b0d21aa6a4d3e5e87db265655430b2d7/problems/PC-090273-optical",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/2860",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-2860.json"
+  }
+ ]
+}

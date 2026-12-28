@@ -1,0 +1,173 @@
+{
+ "id": "PCR-373",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-6703",
+  "title": "Fermi–Dirac realizability in fully relativistic spectral two-moment neutrino transport",
+  "status": "open",
+  "statement": "Consider spectral two-moment neutrino transport in a curved 3+1 spacetime. At each comoving neutrino energy, the evolved zeroth and first angular moments represent a density and flux, and the update needs closures for the second and third angular moments. A tuple of moments is Fermi–Dirac realizable if all of it comes from a single angular occupation f with 0≤f≤1 in the comoving orthonormal frame. Construct a computationally practical closure and time and phase-space discretization for the full relativistic equations such that realizable initial and boundary data give realizable updated moments under stated timestep and collision conditions. Account for the conversion between evolved Eulerian moments and comoving moments, gravitational and velocity terms that couple energy bins, and the limiting cases of full and zero occupation. Demonstrate the preservation property and quantify the closure error in representative transport benchmarks.",
+  "best_known": null,
+  "settled": [
+   "At fixed comoving neutrino energy and any subluminal boost, I characterize the physically allowed Eulerian moment data by a one-variable polynomial test of degree at most six, and give a common occupation for recovering the pressure and third moment. At half occupation I prove sharp minimax absolute…",
+   "Proposes an approximate comoving rank-3 MEFD closure and benchmarks it on static GR merger snapshots, without a realizability-preserving dynamical Eulerian GR two-moment discretization.",
+   "Develops a realizability-preserving 3D spectral DG-IMEX two-moment method to O(v/c) for Maxwell-Boltzmann Minerbo closure, explicitly deferring Fermi-Dirac upper bounds and full GR.",
+   "Extends realizability-preserving spectral DG-IMEX two-moment transport to arbitrary fluid velocities in special relativity using Maxwell-Boltzmann Minerbo closure, explicitly noting in Sec. VII that Fermi-Dirac upper bounds and general relativity remain open."
+  ],
+  "still_open": "Consider spectral two-moment neutrino transport in a curved 3+1 spacetime."
+ },
+ "other_problems": [],
+ "results": [
+  {
+   "id": "PCR-373",
+   "problem": "PC-6703",
+   "submitted": "2026-12-09",
+   "grade": "B",
+   "result": "At fixed comoving neutrino energy and any subluminal boost, the allowed Eulerian moment data are decided by a one-variable polynomial test of degree at most six, with one common occupation giving pressure and third moment. At half occupation the sharp minimax errors are 2/(3π) for transverse pressure shear and 3/16 for the transverse third harmonic, the latter even with full isotropic pressure given.",
+   "holds_under": "Fixed comoving energy, |v| < 1, moments with dΩ/(4π). The floating-point cap construction has no tensor accuracy certificate and fails near vacuum (for example m = 10^−20 at v = 0).",
+   "open": "A complete conservative general-relativistic solver validated against full stellar transport remains open.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "The support integral, the degree-six criterion and the common occupation were recomputed independently.",
+     "Both sharp minimax errors and the examples 1/80 and 37/189 were confirmed by direct calculation.",
+     "The convexity argument that the stated remap and emission or absorption step preserve realizability was checked.",
+     "The author's program was rerun and matched the saved output byte for byte."
+    ],
+    "not_checked": [
+     "Conservative phase-space fluxes, coupled collisions and transport validation are untested."
+    ]
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-451",
+    "PCR-4859",
+    "PCR-3785"
+   ],
+   "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-006703/i373",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/373",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-373.json"
+  },
+  {
+   "id": "PCR-451",
+   "problem": "PC-6703",
+   "submitted": "2026-12-10",
+   "grade": "B",
+   "result": "Integrating azimuthal faces in colatitude lowers whole-sphere RMS energy-drift errors from 0.009944 to 0.003126 to 0.001704 on three grids. A 0.999-area oblique cap is advanced at CFL 0.0470 with maximum input residual 1.39×10⁻¹⁷ and relative particle-budget error about 6.7×10⁻¹⁵.",
+   "holds_under": "Numerical results for massless particles on one smooth prescribed background. The reference derivative shares background, momentum and Hamiltonian code with the scheme.",
+   "open": "Stated collision conditions are not settled: only a toy Pauli-blocked exchange is tested.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "partly checked",
+    "code_run": "in part",
+    "checked": [
+     "The author's error study was rerun with identical output.",
+     "The author's cap test reproduced the CFL and residual, with a budget error of the same order.",
+     "The author's exact rational tests of donor updates and energy-face balance were rerun with identical output."
+    ],
+    "not_checked": [
+     "Agreement of the face flux with the physical energy drift is only partly tested, on one background.",
+     "The spectral sphere and stellar angular benchmarks were not rerun.",
+     "Polar-row convergence slows on the finest grid, to order about 0.76."
+    ]
+   },
+   "builds_on": [
+    {
+     "id": "PCR-373",
+     "relation": "uses"
+    }
+   ],
+   "used_by": [
+    "PCR-3785"
+   ],
+   "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-006703/i451",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/451",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-451.json"
+  },
+  {
+   "id": "PCR-3785",
+   "problem": "PC-6703",
+   "submitted": "2026-12-19",
+   "grade": "B",
+   "result": "A first-order relativistic two-moment scheme with four variables per cell and no angular mesh preserves both Pauli occupancy bounds under explicit CFL conditions. Its M1 Fermi-Dirac closure is symmetric hyperbolic in the interior of the moment domain, and constant-state spatial streaming is L² contractive. A stiff isotropic collision step needs only the streaming CFL.",
+   "holds_under": "Exact arithmetic with exact integrals and moment inversion, prescribed smooth geometry and fluid tetrads, subluminal velocity. Contraction is for linearized, frozen-coefficient streaming only, and collisions are local with frozen isotropic rates.",
+   "open": "The proof is not a machine-arithmetic bound, and the data benchmark tests the closure, not spectral evolution.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "The Pauli bound proof, the hyperbolicity argument and the collision update were checked in the written proof.",
+     "The author's numerical tests were rerun and the main values reproduced.",
+     "The closure integrals and the snapshot benchmark were compared with independent quadrature, using data with verified checksums."
+    ],
+    "not_checked": [
+     "Not all eight test programs pass as shipped: one stops on a very tight roundoff guard.",
+     "An extreme dilute near-cap input was returned as the boundary cap by the implementation.",
+     "The data benchmark is one energy group at one snapshot."
+    ]
+   },
+   "builds_on": [
+    {
+     "id": "PCR-373",
+     "relation": "uses"
+    },
+    {
+     "id": "PCR-451",
+     "relation": "improves"
+    }
+   ],
+   "used_by": [
+    "PCR-4859"
+   ],
+   "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-006703/i3785",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3785",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-3785.json"
+  },
+  {
+   "id": "PCR-4859",
+   "problem": "PC-6703",
+   "submitted": "2026-12-21",
+   "grade": "B",
+   "result": "A scheme storing four moments per cell preserves the continuum Pauli domain, with a shared-face limiter and second-order consistent smooth streaming. For arbitrary nonnegative frozen isotropic transfer rates between energy groups each collision step has a unique solution. The split method is first order in time.",
+   "holds_under": "Massless particles, prescribed smooth curved background and fluid tetrad, explicit CFL, exact arithmetic. Second order assumes smooth unclipped closure tensors and compatible boundary data, and is not claimed at saturation.",
+   "open": "It does not treat coupled matter or hydrodynamics or anisotropic scattering.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "The domain test, closure properties, geometric correction and CFL bound were rederived, with numerical spot checks.",
+     "The three-stage differences and the limiter were verified algebraically.",
+     "Existence, uniqueness and the error bound of the collision solve were checked.",
+     "The author's benchmarks were rerun and matched except for one final digit."
+    ],
+    "not_checked": [
+     "Second order was not tested in space, energy and inhomogeneous curved geometry together.",
+     "The collision solver was run only for axisymmetric observer weights.",
+     "The second-order argument is a concise sketch.",
+     "Overlap with the earlier scheme was not checked against its pages."
+    ]
+   },
+   "builds_on": [
+    {
+     "id": "PCR-373",
+     "relation": "uses"
+    },
+    {
+     "id": "PCR-451",
+     "relation": "compares"
+    },
+    {
+     "id": "PCR-3785",
+     "relation": "uses"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-006703/i4859",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/4859",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-4859.json"
+  }
+ ]
+}

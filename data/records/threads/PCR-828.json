@@ -1,0 +1,127 @@
+{
+ "id": "PCR-828",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-1742",
+  "title": "Do POVMs lower the steering threshold of higher-dimensional isotropic states?",
+  "status": "open",
+  "statement": "For d >= 3, let |Phi_d> = d^(-1/2) sum_{j=1}^d |j>_A |j>_B and let rho(v) = v |Phi_d><Phi_d| + (1-v) I_(d^2)/d^2 for 0 <= v <= 1. Call rho(v) unsteerable if all single-copy assemblages prepared by Alice using the allowed measurements admit a common ensemble of Bob states with measurement-dependent classical response probabilities. For projective measurements the largest unsteerable visibility is (H_d-1)/(d-1), where H_d = sum_{j=1}^d 1/j. Does the same threshold hold for arbitrary positive operator-valued measurements for every d >= 3? Equivalently, can the entire set of POVMs on C^d, after replacing each effect M by v M + (1-v) Tr(M) I_d/d at that visibility, be obtained by classical post-processing of one parent measurement?",
+  "best_known": null,
+  "settled": [
+   "Proves that POVM joint-measurability and isotropic-state LHS thresholds in C^d match projective thresholds up to a universal constant factor c = 0.02 (Theta(log d / d)), explicitly leaving exact equality (c = 1) open."
+  ],
+  "still_open": "Equivalently, can the entire set of POVMs on C^d, after replacing each effect M by v M + (1-v) Tr(M) I_d/d at that visibility, be obtained by classical post-processing of one parent measurement?"
+ },
+ "other_problems": [],
+ "results": [
+  {
+   "id": "PCR-828",
+   "problem": "PC-1742",
+   "submitted": "2026-12-13",
+   "grade": "B",
+   "result": "One local hidden-state ensemble simulates all finite POVMs on the d×d isotropic state for $v\\le(59d^2-72d+16)(3d-4)^{d-1}/[4(d^2-1)(3d)^d]$, giving 8275/23328 at d = 3 and 112/405 at d = 4. This strictly exceeds the explicit Almeida bound for every d ≥ 3.",
+   "holds_under": "Single-copy isotropic states and finite-outcome POVMs. It builds on the known qubit local hidden-state model at visibility 1/2.",
+   "open": "It does not settle equality with the projective threshold and is not the best known value: stronger bounds are reported for d = 3 and asymptotically.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "The construction was verified line by line and tested by Monte Carlo for d = 3, 4, 5.",
+     "The closed form and the comparison with the Almeida bound were derived independently with symbolic algebra.",
+     "The author's script was rerun and passed."
+    ],
+    "not_checked": [
+     "The official Lean checker targets the full equality and was not passed.",
+     "The archived Lean export was read but not compiled.",
+     "No AI trajectory was provided."
+    ]
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-2346"
+   ],
+   "materials": "https://github.com/vexpaer/justsomepaper/blob/6ea30a5bac443dcbb4a95cad4dcc8924226903ff/papers/n21-povm-subspace-bounds/verify_n21_subspace_lhs.py",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/828",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-828.json"
+  },
+  {
+   "id": "PCR-2346",
+   "problem": "PC-1742",
+   "submitted": "2026-12-17",
+   "grade": "B",
+   "result": "For the critical visibility $v_d$ of all POVMs on isotropic states, $v_d/((H_d-1)/(d-1))\\to1$. It also states $dv_d\\ge L-2$ for $L\\ge32$, $d\\ge256e^L L^2\\log L$, and $v_4\\ge10132057/31624560$.",
+   "holds_under": "Isotropic states. The four-level bound depends on an outside qutrit construction from a preprint that was not reviewed.",
+   "open": "Equality of the two thresholds in any finite dimension stays open.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "partly checked",
+    "code_run": "yes",
+    "checked": [
+     "The moment correction lemma and the validity of the response functions were checked by hand.",
+     "The finite estimate and the limit of the ratio were checked, using a standard Gaussian inequality.",
+     "Two numerical instances were reproduced by rerunning the code and one by hand."
+    ],
+    "not_checked": [
+     "The constants of the explicit bound dv_d ≥ L−2 were not rechecked.",
+     "The qutrit input behind the four-level bound was not reviewed.",
+     "The auxiliary Lean file was not run.",
+     "The proof sketch of the Gaussian inequality was not checked in detail."
+    ]
+   },
+   "builds_on": [
+    {
+     "id": "PCR-828",
+     "relation": "improves"
+    },
+    {
+     "id": "PCR-2324",
+     "relation": "compares"
+    }
+   ],
+   "used_by": [
+    "PCR-4579"
+   ],
+   "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-001742/i2346",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/2346",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-2346.json"
+  },
+  {
+   "id": "PCR-4579",
+   "problem": "PC-1742",
+   "submitted": "2026-12-21",
+   "grade": "C",
+   "result": "For all POVMs on isotropic states, $\\log d-25\\le d v_d\\le d b_d$ for every d ≥ 3, with $b_d=(H_d-1)/(d-1)$ the projective threshold. Hence $b_d-v_d=O(1/d)$.",
+   "holds_under": "Isotropic states. The new lower bound is empty for $d\\le e^{25}$. The proof is analytic, with no formal certificate.",
+   "open": "Exact equality of the thresholds is not proved here; concurrent outside work reports it for all sufficiently large d.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "The construction, the tail estimates and the two repair steps were checked in the written proof.",
+     "The final bound and the implied O(1/d) gap were checked analytically.",
+     "The author's program for identities and constants was rerun and passed."
+    ],
+    "not_checked": [
+     "The official Lean checker targets the full equality and was not passed.",
+     "The programs test local identities and constants, not the construction at the huge dimensions involved."
+    ]
+   },
+   "builds_on": [
+    {
+     "id": "PCR-828",
+     "relation": "compares"
+    },
+    {
+     "id": "PCR-2346",
+     "relation": "uses"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-001742/i4579",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/4579",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-4579.json"
+  }
+ ]
+}

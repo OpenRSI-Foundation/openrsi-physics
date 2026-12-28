@@ -1,0 +1,75 @@
+{
+ "id": "PCR-1275",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-90108",
+  "title": "Can one classical trit exactly simulate a real qubit with shared randomness?",
+  "status": "open",
+  "statement": "Alice receives $x$ and prepares a real symmetric $2\\times2$ density matrix $\\rho_x$. Bob receives $y$ and measures a real positive operator-valued measure $\\{E_{b|y}\\}_b$, with $E_{b|y}\\succeq0$ and $\\sum_b E_{b|y}=I_2$. All input and outcome sets are finite, with arbitrary sizes.\n\nFor every such experiment, can a classical protocol reproduce every probability exactly using one message $m\\in\\{1,2,3\\}$ from Alice to Bob and unlimited input-independent shared randomness? Equivalently, can one always write\n\n$$\n\\operatorname{tr}(\\rho_x E_{b|y})=\\sum_\\lambda p_\\lambda\\sum_{m=1}^3 A(m|x,\\lambda) B(b|m,y,\\lambda)\n$$\n\nwith a probability distribution $p$ and stochastic encoders and decoders $A,B$? The protocol may depend on the specified families of states and measurements. On each run Alice knows only $x$ and Bob knows only $y$ before the message is sent. They share no entanglement and have no feedback. For finite families a finite shared random variable suffices, since there are finitely many deterministic strategies.",
+  "best_known": "Gallego et al. (2010) give a two-message inequality violated by real qubit data [2]. Renner, Tavakoli and Quintino (2023) simulate every qubit POVM using four messages [3]. Schlösser and Kleinmann (March 2026) explicitly leave the real-qubit gap open [1]. Their Result 2 rules out a trit protocol whose deterministic encodings all make at most six message changes around the pure-state circle. The question allows unrestricted encodings.",
+  "settled": [],
+  "still_open": null
+ },
+ "other_problems": [],
+ "results": [
+  {
+   "id": "PCR-1275",
+   "problem": "PC-90108",
+   "submitted": "2026-12-16",
+   "grade": "A",
+   "result": "For 32 real preparations and 48 real measurements (16 projective, 32 three-outcome), an integer linear functional has classical trit maximum 60, while an explicit rational real-qubit experiment attains 1832846136/30525625 > 60. With the four-message protocol of Renner, Tavakoli and Quintino, the universal alphabet size for a real qubit is exactly four.",
+   "holds_under": "Unlimited shared randomness is allowed. The witness uses three-outcome measurements. The four-message upper bound is the published theorem of Renner, Tavakoli and Quintino.",
+   "open": "Whether binary projective measurements alone already rule out a trit remains open.",
+   "evidence": {
+    "level": "Community-reviewed",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "Own from-scratch computation of the classical bound over all decoder subsets, and that it is attained.",
+     "Own exact rational construction of all states and measurements, reproducing the quantum score.",
+     "Rerun of the author's verification programs, including the tamper tests.",
+     "Reading of the published four-message theorem that supplies the upper bound."
+    ],
+    "not_checked": []
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-1539"
+   ],
+   "materials": "https://github.com/DelicateNorman/pc-90108/tree/6e0ec83cd593c0168b4da587dd38d7da1676dddf",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/1275",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-1275.json"
+  },
+  {
+   "id": "PCR-1539",
+   "problem": "PC-90108",
+   "submitted": "2026-12-16",
+   "grade": "C",
+   "result": "On a modified witness adapted from earlier data (binary penalty 8/3, scaled by 3), the classical trit maximum is exactly 180 and the zero-noise quantum score is 5498538408/30525625. The excess stays at least 875695526301/244205000000000 for both noise fractions independently up to 1/8000.",
+   "holds_under": "32 states and 48 measurements. The general checker accepts only witnesses whose exact classical maximum equals its single-class price relaxation.",
+   "open": "No optimality of the noise range and no priority for the original separation is claimed; an unsuccessful search gives no conclusion.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "Own enumeration of all binary decoders, confirming the classical maximum 180 and its attainment.",
+     "Own exact construction of states and measurements and evaluation at all four noise corners.",
+     "Reading of the whole checker, with fuzz tests of its bound and adversarial rejection tests.",
+     "Rerun of the author's self-tests and examples."
+    ],
+    "not_checked": []
+   },
+   "builds_on": [
+    {
+     "id": "PCR-1275",
+     "relation": "uses"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/d061e979ffe0a184a33f210eda55c6e16f164c21/verifiers/PC-090108",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/1539",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-1539.json"
+  }
+ ]
+}

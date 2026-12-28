@@ -1,0 +1,81 @@
+{
+ "id": "PCR-4828",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-90565",
+  "title": "Does a measured strip of a shallow 2D Haar qubit circuit produce boundary-extensive min-entropy?",
+  "status": "open",
+  "statement": "Use an open $L\\times L$ square grid of qubits with $6\\mid L$, initialized in $|0\\rangle^{\\otimes L^2}$. One round consists of four layers of disjoint nearest-neighbor gates. Use horizontal bonds starting at odd then even columns, followed by vertical bonds starting at odd then even rows, indexing from one. All gates are independent Haar unitaries on two qubits. Run a fixed integer number $D$ of rounds.\n\nPartition into three consecutive vertical strips $A,B,C$ of equal width $L/3$. Measure just $B$ in the computational basis with its Born probabilities. For the normalized conditional state on $AC$ at outcome $b$, trace out $C$ to obtain $\\rho_A(U,b)$. Let $S_\\infty(\\rho)=-\\log_2\\|\\rho\\|_{\\rm op}$.\n\nDoes there exist a constant $D_0$ such that for every fixed $D\\ge D_0$ there are $c_D,\\gamma_D>0$ and $L_D$ with\n$$\\Pr_{U,b}\\{S_\\infty(\\rho_A(U,b))<c_D L\\}\\le e^{-\\gamma_D L}$$\nfor all eligible $L\\ge L_D$? Prove this or disprove it with the same quantifiers. The constants need not be uniform in depth.",
+  "best_known": "This isolates clause (ii) of the Scrooge Hypothesis in Liu, McGinley, Schuster and Gosset [1, August 2026, p. 3] for a regular strip cut with both separation and interface length proportional to $L$. The polynomial prefactor in their error can then be absorbed into the exponential. The strip choice is important. No statement about arbitrary regions with small separating cuts is needed.\n\nMcGinley, Ho and Malz [2, § on 2D brickwork circuits] give rigorous evidence for long-range measurement-induced entanglement at depth four for sufficiently large local dimension, including $q\\ge134$. Their result does not give this high-probability qubit min-entropy bound. Numerical Clifford results are for another gate distribution.",
+  "settled": [],
+  "still_open": null
+ },
+ "other_problems": [
+  "PC-90566"
+ ],
+ "results": [
+  {
+   "id": "PCR-4828",
+   "problem": "PC-90565",
+   "submitted": "2026-12-21",
+   "grade": "B",
+   "result": "At every depth D ≥ 1, for 1 ≤ k ≤ L and m = Dk(2L−1), the ordered eigenvalues of ρ_A satisfy Pr{λ_{2^(k−1)+1} < 2^(−324m)} ≤ 2^(−10m). The full ensemble has Schmidt rank at least 2^L almost surely.",
+   "holds_under": "Haar qubit strip circuit with Born-weighted measurement records, L divisible by 6. Only the gates touching the first k rows need to be random.",
+   "open": "The min-entropy threshold obtained is only exponentially small; the linear threshold in L stays open.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "Proof followed step by step, including the inverse-moment bound, the reference circuit and the sum over measurement records.",
+     "Bell-pair reference checked independently for widths 2 to 12, besides rerunning the author's check."
+    ],
+    "not_checked": [
+     "The finite checks do not sample the full circuit ensemble."
+    ]
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-5402"
+   ],
+   "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/aa71402d89fb6ec3e79ed9a9c173c4b5cf3fb7b2/problems/PC-090565-qubit-strip",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/4828",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-4828.json"
+  },
+  {
+   "id": "PCR-5402",
+   "problem": "PC-90566",
+   "submitted": "2026-12-23",
+   "grade": "B",
+   "result": "For fixed q ≥ 2, at any t ≥ L and sufficiently small fixed measurement rate, with probability $1-\\exp(-\\Omega(L))$ there are $q^{\\Omega(L)}$ eigenvalues of $\\rho_A$ at least $q^{-O_q(L^2)}$, uniformly in the entering pure state.",
+   "holds_under": "Monitored Haar brickwork chain with large L; the check finds that the argument uses p ≤ 2^-80 and L ≥ 256.",
+   "open": "The floor on individual weights is too small to imply a positive von Neumann entropy density.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "The routing geometry was confirmed by an own script and the percolation bound by reading the proof.",
+     "The reset-layer construction, the Haar negative-moment bound and the final probability estimate were verified analytically, with numerical spot checks.",
+     "Uniformity in the entering state and in t ≥ L was verified.",
+     "The author's finite check reproduced its output; it tests only grid geometry and a threshold."
+    ],
+    "not_checked": []
+   },
+   "builds_on": [
+    {
+     "id": "PCR-4822",
+     "relation": "compares"
+    },
+    {
+     "id": "PCR-4828",
+     "relation": "uses"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/4d22619a9982f587669f523a952f93c1ef185a56/problems/PC-090566-advance",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/5402",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-5402.json"
+  }
+ ]
+}
