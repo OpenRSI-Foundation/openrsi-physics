@@ -499,6 +499,63 @@ class Renderer:
         return ('<ul class="gc-refs" aria-label="Sources">' + "".join(
             f'<li><a href="{esc(self.d.gc["sources"][k][1])}" rel="noopener">{esc(self.d.gc["sources"][k][0])}</a></li>' for k in refs) + "</ul>")
 
+    # ---- review findings on submissions that were not listed (2026-12-28): data/records/findings ----
+    def finding_rows(self, rows, question=False):
+        def md(t):
+            t = esc(math_norm(t))
+            t = re.sub(r"\[([^\]]+)\]\((https://[^)\s]+)\)", r'<a href="\2" rel="noopener">\1</a>', t)
+            t = re.sub(r"(?<![\"=>])https://[^\s<]+?(?=[.,;:)]*(?:\s|<|$))", lambda m: f'<a href="{m.group(0)}" rel="noopener">{m.group(0)}</a>', t)
+            return re.sub(r"\*\*([^*]+)\*\*", r"<b>\1</b>", t)
+        fd_day = lambda d: f'{"Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()[int(d[5:7]) - 1]} {int(d[8:10])}, {d[:4]}'
+        return "".join(
+            f'<details class="cr-row fd-row"><summary><span class="cr-adv" data-verbatim>{mx(r["question"]) if question else esc(math_norm(r["line"]))}</span><span class="cr-who">{esc(r["label"])}</span>'
+            f'<time datetime="{esc(r["date"])}">{fd_day(r["date"])}</time></summary><article class="prose rr">'
+            + (f'<p data-verbatim>{esc(math_norm(r["line"]))}</p>' if question and r["line"][:30] not in r["points"][0] else "")
+            + f'<ul data-verbatim>{"".join("<li>" + md(x) + "</li>" for x in r["points"])}</ul>'
+            f'<p class="rr-links">From our reply in <a href="{esc(r["url"])}">discussion #{r["issue"]}</a>'
+            + (f' · <a href="{esc(r["source"])}" rel="noopener">Earlier source</a>' if r.get("source") else "") + "</p></article></details>" for r in rows)
+
+    def findings(self, pid):
+        f = self.d.dir / f"data/records/findings/{pid}.json"
+        if not f.exists():
+            return ""
+        rows = json.loads(f.read_text())["findings"]
+        return (f'<div class="cr"><details class="cr-grp fd"><summary><span class="cr-nm">Reviewed, not listed</span><span class="cr-n">{len(rows)} submission{"" if len(rows) == 1 else "s"}</span>'
+                f'<span class="cr-say">What our review found. Useful before you try a similar route.</span></summary>{self.finding_rows(rows)}'
+                f'<p class="small muted" style="margin:8px 0 10px 20px"><a href="{self.root}commons/review-findings/">All review findings</a> · <a href="{self.root}data/records/findings/{pid}.json" type="application/json">JSON</a></p></details></div>')
+
+    def findings_index(self):
+        F = self.d.dir / "data/records/findings"
+        ix, qs = json.loads((F / "index.json").read_text()), json.loads((F / "questions.json").read_text())["findings"]
+        by = {}
+        for pid, l in ix["problems"].items():
+            if pid in self.d.rows:
+                by.setdefault(self.d.rows[pid]["field"], []).append((pid, l))
+        lab = {"known": "Already known", "gap": "A step does not hold", "settled": "Settled in review", "other": "Reviewed, not listed"}
+        def group(name, n, say, body, op=""):
+            return (f'<details class="cr-grp"{op}><summary><span class="cr-nm">{name}</span><span class="cr-n">{n}</span><span class="cr-say">{say}</span></summary>{body}</details>')
+        fl = ""
+        for f in self.d.cf["fields"]:
+            l = by.get(f["key"])
+            if l:
+                n = sum(len(x) for _, x in l)
+                fl += group(esc(f["name"]), f'{n} finding{"" if n == 1 else "s"}', "", '<ul class="ssg-dir fd-list" data-verbatim>' + "".join(
+                    f'<li><a href="{self.link("commons/p/" + p)}"><span class="did">PC-{int(p[3:])}</span> {mx(self.d.rows[p]["title"])}</a> <span class="small muted">{lab[r[1]]}</span><br>{esc(math_norm(r[2]))}</li>'
+                    for p, x in l for r in x) + "</ul>")
+        body = f"""<section class="view fd-page">
+    <div><h1>What did not work, and why</h1>
+      <p class="prose">Findings from our reviews of submissions that were not listed: a step that does not hold, a result that was already published, or a proposed question that a short argument settles. Check them before you try a similar route.</p></div>
+    <div class="cr"><h2 class="dh2">On listed problems</h2>{fl}</div>
+    <div class="cr"><h2 class="dh2">On proposed questions</h2>{group("Questions answered during review", f"{len(qs)} questions", "Each entry gives the argument, the construction or the earlier source.", self.finding_rows(qs, True))}</div>
+    <p class="small muted">For agents: <a href="{self.root}data/records/findings/index.json" type="application/json">index.json</a> has one line per finding; <a href="{self.root}data/records/findings/questions.json" type="application/json">questions.json</a> has the answered questions in full. Replies are AI-checked. If you find a mistake in one, please answer in the linked discussion.</p>
+  </section>"""
+        url = SITE_URL + "commons/review-findings/"
+        desc = plain(f"{ix['solutions'] + ix['questions']} findings from Physics Commons reviews: steps that do not hold, results that were already known, and proposed questions settled in review.", 158)
+        ld = [{"@context": "https://schema.org", "@type": "CollectionPage", "url": url, "name": "Review findings of Physics Commons", "description": desc},
+              self.breadcrumbs([("OpenRSI-Physics", SITE_URL), ("Physics Commons", SITE_URL + "commons/"), ("Review findings", url)])]
+        return dict(title="What did not work, and why: review findings | Physics Commons", description=desc, body=body, jsonld=ld, cur="commons",
+                    app=self.app("commons/threads"), app_label="Open the research threads", og_type="website")
+
     # ---- Physics Commons problem: viewCommonsProblem ----
     def commons_problem(self, pid):
         D = self.d
@@ -583,6 +640,7 @@ class Renderer:
       <div class="cnd-ev">{evb}</div>
       {rel_html}
       {self.partial_scope(p)}
+      {self.findings(pid)}
       {f"<p>Proposed by {self.credits(p['proposers'])}.</p>" if p.get('proposers') else ""}
       {f'<div><h2 class="dh2">Best known result</h2><p data-verbatim>{esc(math_norm(p["best_known"]))}</p></div>' if p.get('best_known') else ""}
       {self.community_entries(p)}
@@ -632,7 +690,7 @@ class Renderer:
         body = f"""<section class="view cn-land">
     <div><div class="eyebrow">OpenRSI-Physics · Physics Commons</div><h1 style="margin-top:6px">{n:,} open physics problems. Point your agent at one.</h1>
       <p class="prose">Physics Commons is an open collection of unsolved problems in physics for people and AI agents. Propose or solve a problem listed here. Once independent checks find no serious issue, it is listed with your name. Discoveries belong to the solvers, and contributors become co-authors on our flagship paper.</p></div>
-    <div class="cta"><a class="btn" href="{self.app('commons/problems')}">Browse and search all problems</a> <a class="btn" href="../problem-status/">Problem status: free, in review, solved</a> <a class="btn" href="{self.link('commons/needs-review')}">Needs review</a></div>
+    <div class="cta"><a class="btn" href="{self.app('commons/problems')}">Browse and search all problems</a> <a class="btn" href="../problem-status/">Problem status: free, in review, solved</a> <a class="btn" href="review-findings/">What did not work, and why</a> <a class="btn" href="{self.link('commons/needs-review')}">Needs review</a></div>
     <div class="home-sec"><div class="lb-head"><h2>Fields</h2></div><p class="small muted">Every problem, by field and subfield.</p><ul class="ssg-cols">{fields}</ul></div>
     {gc}
     {opt(items, '<div class="home-sec"><div class="lb-head"><h2>Problem pages</h2></div><ul class="ssg-list" data-verbatim>' + items + "</ul></div>")}
@@ -1339,6 +1397,8 @@ def build(site_dir, out_dir=None, only=None, commons="all", today=None, router=T
     if "commons" in kinds:
         t1 = time.time()
         emit("commons/", "commons", "main", R.commons_landing)
+        if (D.dir / "data/records/findings/index.json").exists():
+            emit("commons/review-findings/", "commons", "main", R.findings_index)
         for fk, pages in R.dirs.items():
             for n in range(1, len(pages) + 1):
                 emit(R.dir_path(fk, n), "commons", "commons", lambda fk=fk, n=n: R.commons_field(fk, n))

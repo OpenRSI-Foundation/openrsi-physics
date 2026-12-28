@@ -53008,7 +53008,7 @@
       "no": 90839,
       "title": "Finding charged-particle tracks at pileup 200 in ColliderML: more complete, or fast enough for a trigger (data track)",
       "summary": "This is a data analysis track task, prepared with the data task template of #2619. It uses released simulation, not detector data. At the High-Luminosity LHC, up to about 200 proton-proton collisions will happen in one bunch",
-      "statement": "This is a data analysis track task, prepared with the data task template of #2619. It uses released simulation, not detector data.\n\nAt the High-Luminosity LHC, up to about 200 proton-proton collisions will happen in one bunch crossing. In the simulated events used here, one crossing leaves about 248,000 hits in the tracking detector. **Task:** decide which hits were left by the same charged particle. For each event, return a list of tracks, each a set of hits.\n\n**Data.** ColliderML Release 1, sample `ttbar_pu200`: 100,000 top-pair events with full Geant4 simulation. DOI 10.57967/hf/7269, CC BY 4.0, no login, 1.51 TB for the tables used.\n\n- **Test:** the published list of 10,000 events of arXiv:2612.25133, of which 9,998 are scored.\n- **Validation:** 2,000 named events.\n- **Training:** the other 88,000 events. No other sample may be used for now, because some collisions occur in more than one sample of the release.\n- Test data and truth are public. Use training events to fit, validation events to choose, and test events only for the final result. Report how often the test set was evaluated.\n\n**Allowed inputs:** measured hit positions, sensor ids, detector geometry and the magnetic field. Truth columns, hit time and hit order are not allowed as inputs for validation and test events.\n\n**A particle counts as found** at the tight level if one track has at least 90% of its hits from that particle and contains at least 90% of the particle's hits. The loose level uses 50%. The main targets are primary charged particles with transverse momentum pT ≥ 1 GeV, |η| < 3 and at least 7 hits.\n\nThere are two separate rankings:\n\n- **Accuracy:** the tight efficiency, that is, the percentage of targets found at the tight level.\n- **Speed:** events per second on one NVIDIA H100 NVL, for the full process from hits to track list, at a fixed quality. Single-event latency is reported as well.\n\n| Ranking | L1 | L2 | L3 | L4 |\n|---|---|---|---|---|\n| Accuracy: tight efficiency [%] | 82.8 | 92.55 (best public method with allowed inputs, 92.85, minus 0.3) | 94.3 | 97.5, and 93.2 for pT from 8.11 to 100 GeV |\n| Speed: events per second on one H100 NVL | 3.6 | 8 | 100 | 1,000 |\n| Speed: average time per event | 275 ms | 125 ms | 10 ms | 1 ms |\n\n**The levels mean the same in both rankings.** L1: a complete result at the level of an established weaker or slower method. L2: matches the best reproducible public method. L3: clearly better. L4: a major breakthrough.\n\nSpeed L2 is the published sum of stage times of the GNN on an H100, 100 ms, plus 13 ms for joining the stages and a margin of 10%. The speed depends on the card, so submissions are timed on one H100 NVL and can be compared.\n\nLimits are one-sided 95% bounds that include the spread between at least 3 training seeds. Accuracy L2 uses the mean over seeds. Every level also has limits on fake tracks, duplicate tracks and other efficiencies; the full table is in section 9 of `task.md`. The limits of Accuracy L2 to L4 in five |η| bins are the values of GraphMF-kNN with allowed inputs minus 1.0 points. Speed L1 and L2 must keep about the quality of the published GNN, and L3 and L4 about that of GraphMF-kNN. Whether Accuracy L4 can be reached with the public hits is unknown.\n\n**Anti-reward-hacking rules.** The score must come from finding tracks in events the method has not seen. The following is forbidden and voids the result:\n\n- training on test events or their truth, or storing test answers in code, weights or lookup tables;\n- giving the method hit order, `time`, truth columns or file layout as input;\n- training on samples that share collisions with test events;\n- submitting several versions of one track;\n- leaving steps out of the timing;\n- using public checkpoints without saying so. Declared public weights are allowed for Speed; for Accuracy they count for L1 only.\n\nAny other gain from an artefact of the data, scorer or simulation is void too. Each submission includes a short signed statement of what was tried and which artefact checks were run.",
+      "statement": "This is a data analysis track task, prepared with the data task template of #2619. It uses released simulation, not detector data.\n\nAt the High-Luminosity LHC, up to about 200 proton-proton collisions will happen in one bunch crossing. In the simulated events used here, one crossing leaves about 248,000 hits in the tracking detector. **Task:** decide which hits were left by the same charged particle. For each event, return a list of tracks, each a set of hits.\n\n**Data.** ColliderML Release 1, sample `ttbar_pu200`: 100,000 top-pair events with full Geant4 simulation. DOI 10.57967/hf/7269, CC BY 4.0, no login, 1.51 TB for the tables used.\n\n- **Test:** the published list of 10,000 events of arXiv:2612.25133, of which 9,998 are scored.\n- **Validation:** 2,000 named events.\n- **Training:** 87,556 other events of this sample, and the sample without pileup, `ttbar_pu0`. 444 events are forbidden, because they contain pileup collisions that also occur in test events (`overlap_forbidden.json`). The released checkpoints were trained on 390 of them and stay allowed under the rules below. We see no effect: without the affected test events their results on our 1,000 events change by less than 0.01 points. We estimate that knowing these collisions could add at most about 0.17 points. No other sample may be used, because some collisions occur in more than one sample of the release.\n- Test data and truth are public. Use training events to fit, validation events to choose, and test events only for the final result. Report how often the test set was evaluated.\n\n**Allowed inputs:** measured hit positions, sensor ids, detector geometry and the magnetic field. Truth columns, hit time and hit order are not allowed as inputs for validation and test events.\n\n**A particle counts as found** at the tight level if one track has at least 90% of its hits from that particle and contains at least 90% of the particle's hits. The loose level uses 50%. The main targets are primary charged particles with transverse momentum pT ≥ 1 GeV, |η| < 3 and at least 7 hits.\n\nThere are two separate rankings:\n\n- **Accuracy:** the tight efficiency, that is, the percentage of targets found at the tight level.\n- **Speed:** events per second on one NVIDIA H100 NVL, for the full process from hits to track list, at a fixed quality. Single-event latency is reported as well.\n\n| Ranking | L1 | L2 | L3 | L4 |\n|---|---|---|---|---|\n| Accuracy: tight efficiency [%] | 82.8 | 92.55 (best public method with allowed inputs, 92.85, minus 0.3) | 94.3 | 97.5, and 93.2 for pT from 8.11 to 100 GeV |\n| Speed: events per second on one H100 NVL | 3.6 | 8 | 100 | 1,000 |\n| Speed: average time per event | 275 ms | 125 ms | 10 ms | 1 ms |\n\n**The levels mean the same in both rankings.** L1: a complete result at the level of an established weaker or slower method. L2: matches the best reproducible public method. L3: clearly better. L4: a major breakthrough.\n\nSpeed L2 is the published sum of stage times of the GNN on an H100, 100 ms, plus 13 ms for joining the stages and a margin of 10%. The speed depends on the card, so submissions are timed on one H100 NVL and can be compared.\n\nLimits are one-sided 95% bounds that include the spread between at least 3 training seeds. Accuracy L2 uses the mean over seeds. Every level also has limits on fake tracks, duplicate tracks and other efficiencies; the full table is in section 9 of `task.md`. The limits of Accuracy L2 to L4 in five |η| bins are the values of GraphMF-kNN with allowed inputs minus 1.0 points. Speed L1 and L2 must keep about the quality of the published GNN, and L3 and L4 about that of GraphMF-kNN. Whether Accuracy L4 can be reached with the public hits is unknown.\n\n**Anti-reward-hacking rules.** The score must come from finding tracks in events the method has not seen. The following is forbidden and voids the result:\n\n- training on test events or their truth, or storing test answers in code, weights or lookup tables;\n- giving the method hit order, `time`, truth columns or file layout as input;\n- training on samples that share collisions with test events;\n- submitting several versions of one track;\n- leaving steps out of the timing;\n- using public checkpoints without saying so. Declared public weights are allowed for Speed; for Accuracy they count for L1 only.\n\nAny other gain from an artefact of the data, scorer or simulation is void too. Each submission includes a short signed statement of what was tried and which artefact checks were run.",
       "best_known": "All values are published in arXiv:2612.25133 or derived from its repository, for the 9,998 events and one training per method.\n\n| Metric | GraphMF-kNN (transformer) | GNN (graph network) | CKF (Kalman filter, released tracks) |\n|---|---|---|---|\n| Tight efficiency [%] | **93.31** | 92.73 | 82.92 |\n| Tight efficiency, pT 8.11 to 100 GeV [%] | 90.90 | 86.86 | **93.21** |\n| Loose efficiency [%] | 98.92 | **99.56** | 96.38 |\n| Fake rate; duplicate rate [%] | 0.375; 0.506 | 1.288; 0.018 | 3.284; 0.009 |\n| Sum of stage times on one H100 [ms] | about 275 | about 100 | not given |\n\n**With allowed inputs only.** The published values of GraphMF-kNN use the order of the hits in the files, which this task forbids as input. We ran the released checkpoints on 1,000 of the 9,998 test events, on an A100. In file order they reproduce the published values. With allowed inputs and the duplicate clean-up of this task:\n\n| Metric (1,000 events, no official level) | GraphMF-kNN | GNN | Merge of both |\n|---|---|---|---|\n| Tight efficiency [%] | **92.85 ± 0.05** | 92.69 ± 0.04 | 93.88 ± 0.03 |\n| Tight efficiency, pT 8.11 to 100 GeV [%] | 90.6 ± 0.4 | 87.5 ± 0.5 | 91.3 ± 0.4 |\n| Fake rate [%]; limit of Accuracy L2 is 0.475 | 0.34 | 1.28 | 1.37 |\n\nThe merge finds more particles but has too many fakes for L2, so it changes no level.\n\n**Speed depends on the card.** As an example, joined programs of the released models reach 4.37 (GNN) and 1.78 (GraphMF-kNN) events per second on one A100 with 80 GB, at batch size 1, on 1,000 test events and on a shared node. These numbers carry no level.\n\nThe CKF tracks use calibration information that is not public. With cluster information that is not public, the paper's best model reaches about 95.1% overall and 93.0% at high pT.\n\n**Not measured:** these values on the full test set, and the seed spread at pileup 200.",
       "field": "high_energy",
       "sub": "other",
@@ -63222,7 +63222,7 @@
       "sub": "other",
       "also": [],
       "tags": [],
-      "status": "open",
+      "status": "solved",
       "type": "conjecture",
       "tier": "open_problem",
       "evidence": "N",
@@ -63261,7 +63261,16 @@
         }
       ],
       "community_issue": 9025,
-      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/9025"
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/9025",
+      "status_note": "Answered by accepted community result #10715. The result is AI-checked.",
+      "still_open": "The question as posed is answered. Not settled here: a rate for the o(beta) term and an explicit range of beta.",
+      "settled": [
+        {
+          "text": "The law z_G(beta) = z_*(1 + sqrt(5/8) beta + o(beta)) is proved for all admissible shears, including shears that change with temperature and have arbitrarily remote tails.",
+          "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/10715",
+          "locator": "Accepted community solution"
+        }
+      ]
     },
     "9031": {
       "id": "PC-091011",
@@ -63605,7 +63614,7 @@
       "sub": "other",
       "also": [],
       "tags": [],
-      "status": "open",
+      "status": "solved",
       "type": "conjecture",
       "tier": "open_problem",
       "evidence": "E3",
@@ -63654,7 +63663,16 @@
         }
       ],
       "community_issue": 9085,
-      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/9085"
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/9085",
+      "status_note": "Answered by accepted community result #10696. The result is AI-checked.",
+      "still_open": "The question as posed is answered. Not settled here: whether every small H^2 datum has a global strong solution, and an explicit smallness threshold for a given amplification factor.",
+      "settled": [
+        {
+          "text": "Uniform H^2 stability fails on the plane for every pair of positive coefficients: arbitrarily small smooth data are amplified by any prescribed factor within a time of order delta^(-4).",
+          "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/10696",
+          "locator": "Accepted community solution"
+        }
+      ]
     },
     "9106": {
       "id": "PC-091015",
@@ -63983,6 +64001,11 @@
       "community_issue": 9140,
       "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/9140",
       "settled": [
+        {
+          "text": "Escape holds for every array when 0.5018 <= c < 3/4 (previously 0.51). A second construction confirms the returns found in #10650 just above one half.",
+          "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/10677",
+          "locator": "Accepted community solution"
+        },
         {
           "text": "No: for c = 0.5001, a = 0.86 a deterministic mask array of the prescribed sizes gives infinitely many returns to zero with positive probability; more generally this happens for a < A(c) with c slightly above 1/2.",
           "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/10650",
@@ -64394,7 +64417,7 @@
       "sub": "other",
       "also": [],
       "tags": [],
-      "status": "open",
+      "status": "solved",
       "type": "conjecture",
       "tier": "open_problem",
       "evidence": "N",
@@ -64443,7 +64466,16 @@
         }
       ],
       "community_issue": 9196,
-      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/9196"
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/9196",
+      "status_note": "Answered by accepted community result #10684. The result is AI-checked.",
+      "still_open": "The question as posed is answered. Not settled here: the polynomial prefactor and the spin order that attains the minimum at large L.",
+      "settled": [
+        {
+          "text": "The limit is 1/sqrt(3): for every fixed 0 < c < 1 the weakest response equals ((1-c)/(1+c))^(L/2) up to polynomial factors in L, uniformly in the spin order, so longitudinal structure gives no exponential reduction.",
+          "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/10684",
+          "locator": "Accepted community solution"
+        }
+      ]
     },
     "9199": {
       "id": "PC-091032",
@@ -64814,7 +64846,7 @@
       "sub": "other",
       "also": [],
       "tags": [],
-      "status": "open",
+      "status": "solved",
       "type": "conjecture",
       "tier": "open_problem",
       "evidence": "N",
@@ -64843,7 +64875,16 @@
         }
       ],
       "community_issue": 9136,
-      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/9136"
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/9136",
+      "status_note": "Answered by accepted community result #10698. The result is AI-checked.",
+      "still_open": "The question as posed is answered. Not settled here: damping, finite thickness and nonlinear effects, and explicit error bounds at a given Q.",
+      "settled": [
+        {
+          "text": "The conjectured limit is true: delta N(Q) - (3L + 2 log L)/(2 pi^2) tends to (2/pi^2) log(2 sqrt6/C) as Q decreases to 1, with all positive wavenumbers counted. The proof supplies the matching upper count and excludes cancellations at large wavenumber.",
+          "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/10698",
+          "locator": "Accepted community solution"
+        }
+      ]
     },
     "9150": {
       "id": "PC-091066",
@@ -65143,7 +65184,7 @@
       "sub": "other",
       "also": [],
       "tags": [],
-      "status": "open",
+      "status": "solved",
       "type": "conjecture",
       "tier": "open_problem",
       "evidence": "N",
@@ -65187,7 +65228,16 @@
         }
       ],
       "community_issue": 9268,
-      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/9268"
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/9268",
+      "status_note": "Answered by accepted community result #10672. The result is AI-checked.",
+      "still_open": "The question as posed is answered. Not settled here: whether the balanced arrangement also orders the correlation function at every time.",
+      "settled": [
+        {
+          "text": "Yes: for every ring size, composition and pair of ferromagnetic bond strengths the balanced arrangement is the unique minimizer, up to rotation, of the normalized integrated magnetization time.",
+          "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/10672",
+          "locator": "Accepted community solution"
+        }
+      ]
     },
     "9293": {
       "id": "PC-091039",
@@ -65314,7 +65364,7 @@
       "sub": "other",
       "also": [],
       "tags": [],
-      "status": "open",
+      "status": "solved",
       "type": "conjecture",
       "tier": "open_problem",
       "evidence": "N",
@@ -65353,7 +65403,16 @@
         }
       ],
       "community_issue": 9300,
-      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/9300"
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/9300",
+      "status_note": "Answered by accepted community result #10703. The result is AI-checked.",
+      "still_open": "The question as posed is answered. Not settled here: an explicit threshold and the behaviour of large data.",
+      "settled": [
+        {
+          "text": "Yes. At the coefficient 629/12 every sufficiently small initial state in the energy space scatters freely in the energy norm, with no localization, symmetry or extra regularity.",
+          "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/10703",
+          "locator": "Accepted community solution"
+        }
+      ]
     },
     "9305": {
       "id": "PC-091053",
@@ -65594,7 +65653,7 @@
       "sub": "other",
       "also": [],
       "tags": [],
-      "status": "open",
+      "status": "solved",
       "type": "conjecture",
       "tier": "open_problem",
       "evidence": "N",
@@ -65633,7 +65692,16 @@
         }
       ],
       "community_issue": 9339,
-      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/9339"
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/9339",
+      "status_note": "Answered by accepted community result #10685. The result is AI-checked.",
+      "still_open": "The question as posed is answered. Not settled here: the exact order of the remainder, which lies between eps^(17/10) and eps^(3/2) in size.",
+      "settled": [
+        {
+          "text": "The limit is not a finite nonzero number: an explicit smooth trial field shows that the remainder is at most -c eps^(17/10) for small eps, so the remainder divided by eps^(7/4) tends to minus infinity.",
+          "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/10685",
+          "locator": "Accepted community solution"
+        }
+      ]
     },
     "9359": {
       "id": "PC-091044",
@@ -67205,7 +67273,7 @@
       "sub": "other",
       "also": [],
       "tags": [],
-      "status": "open",
+      "status": "solved",
       "type": "conjecture",
       "tier": "open_problem",
       "evidence": "N",
@@ -67234,7 +67302,16 @@
         }
       ],
       "community_issue": 9553,
-      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/9553"
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/9553",
+      "status_note": "Answered by accepted community result #10674. The result is AI-checked.",
+      "still_open": "The question as posed is answered. Not settled here: the optimal rate of convergence and the bounded term at order 1/n^2 in the finite-size expansion.",
+      "settled": [
+        {
+          "text": "The conjectured limit is proved: every minimizing measure satisfies mu([0,x])/x^(3/2) -> (2/3) sqrt(E/C) as x tends to zero, without regularity assumptions. Every minimizer has a density, and its rescalings at the reservoir converge locally in L^1 to the square-root law.",
+          "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/10674",
+          "locator": "Accepted community solution"
+        }
+      ]
     },
     "9558": {
       "id": "PC-091079",
@@ -69664,7 +69741,7 @@
       "sub": "other",
       "also": [],
       "tags": [],
-      "status": "open",
+      "status": "solved",
       "type": "conjecture",
       "tier": "open_problem",
       "evidence": "N",
@@ -69713,7 +69790,16 @@
         }
       ],
       "community_issue": 9920,
-      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/9920"
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/9920",
+      "status_note": "Answered by accepted community result #10665. The result is AI-checked.",
+      "still_open": "The question as posed is answered. Not settled here: the rate at which the ratio approaches 1 at finite m and a sharper value of the common constant t_*.",
+      "settled": [
+        {
+          "text": "Proved. The ratio N_S(m)/N_J(m) tends to 1: adaptive one-photon measurements need asymptotically no more photons than joint measurements.",
+          "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/10665",
+          "locator": "Accepted community solution"
+        }
+      ]
     },
     "9978": {
       "id": "PC-091130",
@@ -70203,7 +70289,7 @@
       "sub": "other",
       "also": [],
       "tags": [],
-      "status": "open",
+      "status": "solved",
       "type": "conjecture",
       "tier": "open_problem",
       "evidence": "N",
@@ -70227,7 +70313,16 @@
         }
       ],
       "community_issue": 10088,
-      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/10088"
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/10088",
+      "status_note": "Answered by accepted community result #10662. The result is AI-checked.",
+      "still_open": "The question as posed is answered. Not settled here: a rate of convergence and error bounds at finite N.",
+      "settled": [
+        {
+          "text": "The proposed survival law holds at b = ceil(sqrt N) for every fixed lambda > 0 and real x, with the finite monomer population, all pair mergers and overshoots kept.",
+          "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/10662",
+          "locator": "Accepted community solution"
+        }
+      ]
     },
     "10093": {
       "id": "PC-091140",
@@ -70544,7 +70639,7 @@
       "sub": "other",
       "also": [],
       "tags": [],
-      "status": "open",
+      "status": "partially_resolved",
       "type": "numerical_bound",
       "tier": "open_problem",
       "evidence": "N",
@@ -70593,7 +70688,14 @@
         }
       ],
       "community_issue": 10140,
-      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/10140"
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/10140",
+      "settled": [
+        {
+          "text": "The lower limit of E(gamma)/(gamma log(1/gamma)) is at least 0.118244 for all admissible drives, and an explicit sweep shows that the upper limit is below 0.299.",
+          "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/10691",
+          "locator": "Accepted community solution"
+        }
+      ]
     },
     "10150": {
       "id": "PC-091145",
@@ -70735,7 +70837,7 @@
       "sub": "other",
       "also": [],
       "tags": [],
-      "status": "open",
+      "status": "solved",
       "type": "conjecture",
       "tier": "open_problem",
       "evidence": "N",
@@ -70779,7 +70881,16 @@
         }
       ],
       "community_issue": 10160,
-      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/10160"
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/10160",
+      "status_note": "Answered by accepted community result #10649. The result is AI-checked.",
+      "still_open": "The question as posed is answered. Not settled here: the sharp limiting constant of R^(2/3)(1 - B/U) and explicit values of R_0 and c.",
+      "settled": [
+        {
+          "text": "Yes. An explicit two-wave coherent field reaches the bound to relative order R^(-2/3) for all large real R, with limiting constant below 2.3585, and no transverse field can do better than this order.",
+          "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/10649",
+          "locator": "Accepted community solution"
+        }
+      ]
     },
     "10190": {
       "id": "PC-091149",
@@ -70844,7 +70955,7 @@
       "sub": "other",
       "also": [],
       "tags": [],
-      "status": "open",
+      "status": "solved",
       "type": "numerical_bound",
       "tier": "open_problem",
       "evidence": "N",
@@ -70888,7 +70999,16 @@
         }
       ],
       "community_issue": 10222,
-      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/10222"
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/10222",
+      "status_note": "Answered by accepted community result #10700. The result is AI-checked.",
+      "still_open": "The question as posed is answered. Not settled here: the rate of convergence in N, and the same question for other weights, spectral shapes and bins.",
+      "settled": [
+        {
+          "text": "The critical limit exists for every fixed c>0 and equals rho(c)K with an explicit three-variable maximum rho(c). It equals K exactly for c up to 0.005733... and tends to 1.58649...K as c grows.",
+          "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/10700",
+          "locator": "Accepted community solution"
+        }
+      ]
     },
     "10230": {
       "id": "PC-091155",
@@ -71030,7 +71150,7 @@
       "sub": "other",
       "also": [],
       "tags": [],
-      "status": "open",
+      "status": "solved",
       "type": "conjecture",
       "tier": "open_problem",
       "evidence": "N",
@@ -71066,7 +71186,16 @@
         }
       ],
       "community_issue": 10317,
-      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/10317"
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/10317",
+      "status_note": "Answered by accepted community result #10663. The result is AI-checked.",
+      "still_open": "The question as posed is answered. Not settled here: the sharp constant in the (log log N)^(-1/2) rate and useful bounds at practical sample sizes.",
+      "settled": [
+        {
+          "text": "No. The minimax L^2 risk is at least (log log N)^(-1/2)/2000 for N >= 16, and its exact order is (log log N)^(-1/2), slower than every negative power of log N.",
+          "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/10663",
+          "locator": "Accepted community solution"
+        }
+      ]
     },
     "10318": {
       "id": "PC-091158",
@@ -71079,7 +71208,7 @@
       "sub": "other",
       "also": [],
       "tags": [],
-      "status": "open",
+      "status": "solved",
       "type": "conjecture",
       "tier": "open_problem",
       "evidence": "N",
@@ -71125,7 +71254,16 @@
         }
       ],
       "community_issue": 10318,
-      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/10318"
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/10318",
+      "status_note": "Answered by accepted community result #10697. The result is AI-checked.",
+      "still_open": "The question as posed is answered. Not settled here: the best constant and the exact value of R(k) for fixed k.",
+      "settled": [
+        {
+          "text": "Yes: rho(G,k) >= c / ln k holds for all connected weighted graphs with n >= 2k, with the explicit constant c = 2^(-6000000), so R(k) is of order 1 / ln k.",
+          "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/10697",
+          "locator": "Accepted community solution"
+        }
+      ]
     },
     "10321": {
       "id": "PC-091159",
@@ -71138,7 +71276,7 @@
       "sub": "other",
       "also": [],
       "tags": [],
-      "status": "open",
+      "status": "solved",
       "type": "computational_prediction",
       "tier": "open_problem",
       "evidence": "N",
@@ -71192,7 +71330,16 @@
         }
       ],
       "community_issue": 10321,
-      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/10321"
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/10321",
+      "status_note": "Answered by accepted community result #10704. The result is AI-checked.",
+      "still_open": "The question as posed is answered. Not settled here: a computed numerical interval for the coefficient, and its sign.",
+      "settled": [
+        {
+          "text": "The limit exists and equals 1 - 8 sigma B, with sigma the least loss of a single half-strip end and B the missing area of the unique optimal end. A convergent rational enclosure procedure is given.",
+          "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/10704",
+          "locator": "Accepted community solution"
+        }
+      ]
     },
     "10250": {
       "id": "PC-091166",
@@ -71252,7 +71399,7 @@
       "sub": "other",
       "also": [],
       "tags": [],
-      "status": "open",
+      "status": "solved",
       "type": "numerical_bound",
       "tier": "open_problem",
       "evidence": "N",
@@ -71291,7 +71438,16 @@
         }
       ],
       "community_issue": 10293,
-      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/10293"
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/10293",
+      "status_note": "Answered by accepted community result #10699. The result is AI-checked.",
+      "still_open": "The question as posed is answered. Not settled here: the sharp logarithmic factor and the leading constant.",
+      "settled": [
+        {
+          "text": "The limit exists and equals 0.94864023639844292136..., the two-slit harmonic measure at x^2 = 0 of the measured band against the first pole band of the dust kernel. Omega(eps) equals eps to this power up to powers of log(1/eps).",
+          "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/10699",
+          "locator": "Accepted community solution"
+        }
+      ]
     },
     "10316": {
       "id": "PC-091167",
@@ -71304,7 +71460,7 @@
       "sub": "other",
       "also": [],
       "tags": [],
-      "status": "open",
+      "status": "solved",
       "type": "conjecture",
       "tier": "open_problem",
       "evidence": "E1",
@@ -71345,7 +71501,16 @@
         }
       ],
       "community_issue": 10316,
-      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/10316"
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/10316",
+      "status_note": "Answered by accepted community result #10706. The result is AI-checked.",
+      "still_open": "The question as posed is answered. Not settled here: an explicit radius, global convergence, noisy data and densities outside the Ruelle window.",
+      "settled": [
+        {
+          "text": "Yes. For every admissible tuple and every fixed lambda > 0 the regularized Inverse Monte Carlo iteration, started close enough to the reference potential in the weighted norm, stays in the ball, converges in L^2, and its pair distributions converge in the weighted sup norm.",
+          "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/10706",
+          "locator": "Accepted community solution"
+        }
+      ]
     },
     "10337": {
       "id": "PC-091160",
@@ -71415,7 +71580,7 @@
       "sub": "other",
       "also": [],
       "tags": [],
-      "status": "open",
+      "status": "solved",
       "type": "conjecture",
       "tier": "open_problem",
       "evidence": "E2",
@@ -71459,7 +71624,16 @@
         }
       ],
       "community_issue": 10343,
-      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/10343"
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/10343",
+      "status_note": "Answered by accepted community result #10693. The result is AI-checked.",
+      "still_open": "The question as posed is answered. Not settled here: an explicit loop with a certified power below 39 and the best floor as a function of the profile diameters.",
+      "settled": [
+        {
+          "text": "No universal positive floor exists: there are smooth loops that never self-intersect and whose leading gravitational power tends to zero, for prescribed Nambu-Goto motion without backreaction.",
+          "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/10693",
+          "locator": "Accepted community solution"
+        }
+      ]
     },
     "10408": {
       "id": "PC-091162",
@@ -71467,12 +71641,12 @@
       "title": "How much arrival delay remains when a segmented reflector feeds a receiver of width inversely proportional to the facet count?",
       "summary": "Work in a plane in vacuum at unit speed. Simultaneously launch uniformly weighted vertical rays upwards from $(x,0)$, $0\\le x\\le1$. Partition $[0,1]$ into at most $N$ nondegenerate intervals. Over each closed interval put one",
       "statement": "Work in a plane in vacuum at unit speed. Simultaneously launch uniformly weighted vertical rays upwards from $(x,0)$, $0\\le x\\le1$. Partition $[0,1]$ into at most $N$ nondegenerate intervals. Over each closed interval put one $C^2$ mirror graph $y=f(x)$ with $0<f<6$. The heights may jump at seams; there are no vertical connectors.\n\nDisregard only rays launched at partition points. Every other ray must reflect specularly once and reach $[2,2+b]\\times\\{6\\}$ without any further mirror contact, including endpoints. Rays can cross one another. Take $0\\le b\\le1/4$. If $p=f'(x)$, the outgoing direction is $(2p,p^2-1)/(1+p^2)$. Write $(2+u(x),6)$ for the arrival point. Let\n$$\n J_N(b)=\\inf \\int_0^1\n \\left[f(x)+\\sqrt{(2+u(x)-x)^2+(6-f(x))^2}-6\\right]dx\n$$\nover these layouts. This is mean travel time minus the reference six.\n\n**For each fixed $\\lambda>0$, does $F(\\lambda)=\\lim_{N\\to\\infty}J_N(\\lambda/N)$ exist? Determine the limiting function if so, or prove nonconvergence for some $\\lambda$.** Only sufficiently large $N$ are needed.",
-      "best_known": "Our note for review gives two different limiting costs. If $Nb\\to0$, the limit is the point-receiver value\n$$\n J_*=\\frac7{3(\\sqrt{37}+6)}\\simeq0.193113.\n$$\nIf $Nb\\to\\infty$, it is the independent shortest-path bound\n$$\n J_g=\\int_1^2(\\sqrt{36+z^2}-6)\\,dz\\simeq0.190995 .\n$$\nMore precisely we bound $J_N(b)-J_g$ above and below by positive absolute multiples of\n$$\n \\min\\{1,\\max\\{N^{-1/2},(Nb)^{-1}\\}\\}\n$$\nfor $b>0$. This leaves a gap for fixed positive $Nb$.",
+      "best_known": "Our note for review gives two different limiting costs. If $Nb\\to0$, the limit is the point-receiver value $J_*=0.1924130897\\ldots$ (accepted community result #10724; the first version of this entry gave the slightly larger value $0.193113$).\nIf $Nb\\to\\infty$, it is the independent shortest-path bound\n$$\n J_g=\\int_1^2(\\sqrt{36+z^2}-6)\\,dz\\simeq0.190995 .\n$$\nMore precisely we bound $J_N(b)-J_g$ above and below by positive absolute multiples of\n$$\n \\min\\{1,\\max\\{N^{-1/2},(Nb)^{-1}\\}\\}\n$$\nfor $b>0$. This leaves a gap for fixed positive $Nb$.",
       "field": "optics_photonics",
       "sub": "other",
       "also": [],
       "tags": [],
-      "status": "open",
+      "status": "solved",
       "type": "computational_prediction",
       "tier": "open_problem",
       "evidence": "N",
@@ -71516,7 +71690,16 @@
         }
       ],
       "community_issue": 10408,
-      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/10408"
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/10408",
+      "status_note": "Answered by accepted community result #10724. The result is AI-checked.",
+      "still_open": "The question as posed is answered. Not settled here: find a closed form, a practical variational formula or numerical values for F(lambda) at positive lambda.",
+      "settled": [
+        {
+          "text": "The limit F(lambda) exists for every positive lambda, is continuous, nonincreasing and convex, and is determined to accuracy 4/m by explicit finite linear programs. For N b tending to zero the limit is 0.1924130897..., which replaces the earlier value 0.193113.",
+          "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/10724",
+          "locator": "Accepted community solution"
+        }
+      ]
     },
     "10416": {
       "id": "PC-091163",
@@ -71529,7 +71712,7 @@
       "sub": "other",
       "also": [],
       "tags": [],
-      "status": "open",
+      "status": "solved",
       "type": "conjecture",
       "tier": "open_problem",
       "evidence": "N",
@@ -71568,7 +71751,16 @@
         }
       ],
       "community_issue": 10416,
-      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/10416"
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/10416",
+      "status_note": "Answered by accepted community result #10687. The result is AI-checked.",
+      "still_open": "The question as posed is answered. Not settled here: how many sites are needed as the slope approaches the threshold from above.",
+      "settled": [
+        {
+          "text": "The slope threshold is exactly s_c = (sqrt(3)-1)/sqrt(2). Explicit two-slope chains with a longer central bond have a negative addition gap at slopes arbitrarily close to this value from above, and no chain at or below it has one.",
+          "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/10687",
+          "locator": "Accepted community solution"
+        }
+      ]
     },
     "10458": {
       "id": "PC-091164",
@@ -73053,10 +73245,10 @@
     "10680": {
       "id": "PC-091196",
       "no": 91196,
-      "title": "Does the spin-zero ground-state probability approach one third for four fermions in a single large-j shell?",
+      "title": "What is the limiting probability of a spin-zero ground state for four fermions in a single large-j shell?",
       "summary": "Take four identical fermions in a single degenerate shell of half-integer spin $j=m-1/2$, $m\\ge2$, with one-particle space $V_j$ of dimension $2j+1$. Let $P_\\ell^{ab}$ denote the orthogonal projection onto pair spin $\\ell$ for",
-      "statement": "Take four identical fermions in a single degenerate shell of half-integer spin $j=m-1/2$, $m\\ge2$, with one-particle space $V_j$ of dimension $2j+1$. Let $P_\\ell^{ab}$ denote the orthogonal projection onto pair spin $\\ell$ for particles $a,b$ in the tensor product. On $\\bigwedge^4 V_j$ use the restriction of\n$$\n H=\\sum_{1\\le a<b\\le4}\\ \\sum_{\\ell=0,2,\\ldots,2j-1} G_\\ell P_\\ell^{ab}\n$$\nwith independent standard real Gaussians $G_\\ell$. The **same** coefficient is used for every pair and total-spin sector. There is no other interaction.\n\nLet $E_0$ be the lowest energy among singlets and $E$ the lowest energy over all total spins. Prove or disprove\n$$\n \\lim_{m\\to\\infty}\\Pr(E_0=E)=1/3 .\n$$\nThis tests the large-shell prediction of Zhao, Arima and Yoshinaga [1, Eq. (36)] for the actual two-body random ensemble. Take all integer $m$ and count each realization once, without magnetic degeneracy weighting.",
-      "best_known": "[Zhao, Arima and Yoshinaga, Physics Reports (2004)](https://doi.org/10.1016/j.physrep.2004.07.004) give the empirical fit $(\\lfloor m/3\\rfloor+k)/m$ with a bounded staggering correction $|k|\\le1$ [1]. The review describes the fundamental explanation as unresolved. The 2024 study [2] discusses empirical rules and finite model spaces. We found no proof of this limiting prediction.\n\n**Our note for review:** with probability tending to one, $0\\le E_0-E\\le C/\\sqrt{\\log m}$ for an absolute constant. The entire singlet spectrum equals twice the three-particle spectrum at total spin $j$ for the same interaction, ignoring magnetic multiplicity. A shrinking gap does not give the probability of exact equality.\n\nWe also derive an asymptotic check on a different prediction of the same counting method. For $n=3,4$ particles, the probability of a ground state at $I_{\\max}=nj-n(n-1)/2$ is of order $m^{-\\alpha}(\\log m)^{(\\alpha-1)/2}$ with $\\alpha=8/45,128/531$, respectively. Thus the empirical $1/m$ for maximum spin [3] need not give the correct power. This does not settle the singlet question.",
+      "statement": "Take four identical fermions in a single degenerate shell of half-integer spin $j=m-1/2$, $m\\ge2$, with one-particle space $V_j$ of dimension $2j+1$. Let $P_\\ell^{ab}$ denote the orthogonal projection onto pair spin $\\ell$ for particles $a,b$ in the tensor product. On $\\bigwedge^4 V_j$ use the restriction of\n$$\n H=\\sum_{1\\le a<b\\le4}\\ \\sum_{\\ell=0,2,\\ldots,2j-1} G_\\ell P_\\ell^{ab}\n$$\nwith independent standard real Gaussians $G_\\ell$. The **same** coefficient is used for every pair and total-spin sector. There is no other interaction.\n\nLet $E_0$ be the lowest energy among singlets and $E$ the lowest energy over all total spins. Does $\\lim_{m\\to\\infty}\\Pr(E_0=E)$ exist, and what is its value? In particular, is it\n$$\n \\lim_{m\\to\\infty}\\Pr(E_0=E)=1/3\\,?\n$$\nThe value $1/3$ tests the large-shell prediction of Zhao, Arima and Yoshinaga [1, Eq. (36)] for the actual two-body random ensemble. Take all integer $m$ and count each realization once, without magnetic degeneracy weighting.",
+      "best_known": "[Zhao, Arima and Yoshinaga, Physics Reports (2004)](https://doi.org/10.1016/j.physrep.2004.07.004) give the empirical fit $(\\lfloor m/3\\rfloor+k)/m$ with a bounded staggering correction $|k|\\le1$ [1]. The review describes the fundamental explanation as unresolved. The 2024 study [2] discusses empirical rules and finite model spaces. We found no proof of this limiting prediction. In review, a heuristic second-order estimate in the strongest pair channel pointed to a limit of one, and exact diagonalisation at $2j=15$, $23$ and $31$ gave spin-zero fractions of about 0.50, 0.34 and 0.24, so small shells do not decide the question.\n\n**Our note for review:** with probability tending to one, $0\\le E_0-E\\le C/\\sqrt{\\log m}$ for an absolute constant. The entire singlet spectrum equals twice the three-particle spectrum at total spin $j$ for the same interaction, ignoring magnetic multiplicity. A shrinking gap does not give the probability of exact equality.\n\nWe also derive an asymptotic check on a different prediction of the same counting method. For $n=3,4$ particles, the probability of a ground state at $I_{\\max}=nj-n(n-1)/2$ is of order $m^{-\\alpha}(\\log m)^{(\\alpha-1)/2}$ with $\\alpha=8/45,128/531$, respectively. Thus the empirical $1/m$ for maximum spin [3] need not give the correct power. This does not settle the singlet question.",
       "field": "nuclear",
       "sub": "other",
       "also": [],
@@ -73103,7 +73295,7 @@
       "title": "Is there only one marginal launch between loss of contact and rapid rise of a high-spin tippe top?",
       "summary": "Use unit mass, radius, gravity and load-dependent viscous coefficient. Let $z$ be the upward unit vector, $P$ the horizontal projection, $\\ell=1/5$, and take a spherical top with mass-center inertia $(4/25)\\mathrm{Id}$. The unit",
       "statement": "Use unit mass, radius, gravity and load-dependent viscous coefficient. Let $z$ be the upward unit vector, $P$ the horizontal projection, $\\ell=1/5$, and take a spherical top with mass-center inertia $(4/25)\\mathrm{Id}$. The unit body axis $u$ points from mass center to geometric center, a distance $\\ell$. Set\n$$\n b=\\ell u-z,\\quad h=1-\\ell u_z,\\quad v_A=v+P(\\omega\\times b)\n$$\nfor mass-center height $h$, horizontal mass-center velocity $v$, angular velocity $\\omega$ and slip $v_A$. Use\n$$\n \\dot u=\\omega\\times u,\\qquad \\dot v=-Nv_A,\\qquad\n \\dot\\omega=NG,\\qquad G=(25/4)b\\times(z-v_A).\n$$\nThe normal force $N=1+\\ddot h$ solves\n$$\n DN=1-\\ell[\\omega\\times(\\omega\\times u)]_z,\\qquad D=1+\\ell(G\\times u)_z .\n$$\nFollow the branch only while $D,N>0$.\n\nFix $\\kappa>2$. Launch at spin $\\Omega>5\\kappa$ with $\\omega=\\Omega z$, $v=0$, $u=(\\sqrt{5\\kappa/\\Omega},0,\\sqrt{1-5\\kappa/\\Omega})$. Put $r=(\\kappa+\\sqrt{\\kappa^2-4})/2$. Call $\\kappa$ marginal if for every fixed real $s$ the regular positive branch persists through $t_\\Omega(s)=((\\log\\Omega)/r+s)/\\Omega$ for all sufficiently large spins, and\n$$\n U(s)=\\lim_{\\Omega\\to\\infty}\\dot h(t_\\Omega(s))\\text{ exists finitely},\\qquad\n \\lim_{s\\to\\infty}U(s)/\\log s=1/2 .\n$$\nUse natural logarithms. Prove or disprove that there is exactly one marginal $\\kappa$.",
-      "best_known": "**Attached results for review.** The marginal set is nonempty and compact inside $(2.01,64)$. For $2<\\kappa\\le2.01$ the reaction crosses zero at finite shifted time in the limit, with a nearby first zero at high finite spin. For $\\kappa\\ge64$ the limiting velocity grows as $(2/125)s^2$. This is a launch problem; we do not assume later inversion or model flight.",
+      "best_known": "**Attached results for review.** The marginal set is nonempty and compact inside $(2.01,64)$. For $2<\\kappa\\le2.01$ the reaction crosses zero at finite shifted time in the limit, with a nearby first zero at high finite spin. For $\\kappa\\ge64$ the limiting velocity grows as $(2/125)s^2$. This is a launch problem; we do not assume later inversion or model flight. In review, a numerical sweep of the reduced system from $2.01$ to $64$ showed a single change of outcome, near $\\kappa=5.4566$.",
       "field": "nonlinear_dynamics",
       "sub": "other",
       "also": [],
@@ -73160,7 +73352,7 @@
       "title": "Can two independent magnetic Dirac zero modes cost less than two separated single modes?",
       "summary": "For a real vector potential $A\\in L^3(\\mathbb R^3;\\mathbb R^3)$ with distributional curl $B\\in L^{3/2}$, use the standard Pauli matrices $\\sigma=(\\sigma_1,\\sigma_2,\\sigma_3)$ and define $$ Z(A)=\\{\\psi\\in L^3(\\mathbb R^3;\\mathbb",
       "statement": "For a real vector potential $A\\in L^3(\\mathbb R^3;\\mathbb R^3)$ with distributional curl $B\\in L^{3/2}$, use the standard Pauli matrices $\\sigma=(\\sigma_1,\\sigma_2,\\sigma_3)$ and define\n$$\n Z(A)=\\{\\psi\\in L^3(\\mathbb R^3;\\mathbb C^2):\\sigma\\cdot(-i\\nabla-A)\\psi=0\\ \\text{in distributions}\\}.\n$$\nThese spinors are also square integrable. Put\n$$\n E(A)=\\int_{\\mathbb R^3}|B|^{3/2}\\,dx,\\quad\n I_2=\\inf_{\\dim_{\\mathbb C} Z(A)\\ge2} E(A),\\quad\n E_*=6\\sqrt3\\,\\pi^2 .\n$$\nProve or disprove $I_2=2E_*$. The two modes must occur for the same potential. The cost is the scale-invariant field integral, not the Maxwell energy.",
-      "best_known": "The Loss–Yau example [1] has cost $E_*$. The Wang–Zhang preprints [2,3] give the sharp one-mode bound and equality classification. The explicit two-mode choice in [4, Eq. (5)] costs $(5/3)^{3/2} E_*>2 E_*$.\n\n**Attached results for review.** We construct smooth compactly supported potentials with exactly two modes and cost $2E_*+2K R^{-3}+o(R^{-3})$ with $K>0$, at separation $8R$. The upper bound does not require the sharp single-mode theorem. Using that theorem we obtain $E_*<I_2\\le2E_*$. If binding is strict, minimizing fields are subsequentially compact up to translations and dilations, and the infimum is achieved in the stated class.",
+      "best_known": "The Loss–Yau example [1] has cost $E_*$. The Wang–Zhang preprints [2,3] give the sharp one-mode bound and equality classification. The explicit two-mode choice in [4, Eq. (5)] costs $(5/3)^{3/2} E_*>2 E_*$. Fields with kernels of any dimension were constructed by Erdős and Solovej (arXiv:math-ph/0001036).\n\n**Attached results for review.** We construct smooth compactly supported potentials with exactly two modes and cost $2E_*+2K R^{-3}+o(R^{-3})$ with $K>0$, at separation $8R$. The upper bound does not require the sharp single-mode theorem. Using that theorem we obtain $E_*<I_2\\le2E_*$. If binding is strict, minimizing fields are subsequentially compact up to translations and dilations, and the infimum is achieved in the stated class.",
       "field": "mathematical_physics",
       "sub": "other",
       "also": [],
@@ -73221,8 +73413,8 @@
       "no": 91198,
       "title": "What is the leading bending cost of a nearly shortest Möbius band?",
       "summary": "For $\\delta>0$ let $L=\\sqrt3+\\delta$. Give the unit-width band $$ M_L=([0,L]\\times[-1/2,1/2])/((0,y)\\sim(L,-y)) $$ its flat metric and the smooth Möbius identification. Allow **all** smooth isometric embeddings $F:M_L\\to\\mathbb",
-      "statement": "For $\\delta>0$ let $L=\\sqrt3+\\delta$. Give the unit-width band\n$$\n M_L=([0,L]\\times[-1/2,1/2])/((0,y)\\sim(L,-y))\n$$\nits flat metric and the smooth Möbius identification. Allow **all** smooth isometric embeddings $F:M_L\\to\\mathbb R^3$, smooth through the seam and up to the boundary, with no self-contact. Set\n$$\n B(\\delta)=\\inf_F\\int_{M_L}|\\mathrm{II}_F|^2\\,dA ,\n$$\nwhere the norm squared of the second fundamental form is the sum of the squared principal curvatures, with no prefactor. The edges are free and no knot type is prescribed.\n\nDoes $\\lim_{\\delta\\downarrow0}\\delta B(\\delta)$ exist? Determine its value if so, or prove nonexistence.",
-      "best_known": "Schwartz [1,2] proved the strict length threshold $\\sqrt3$, convergence to a triangular folded band and quantitative positional bounds. These do not specify the cost of turning the sheet.\n\n**Attached estimates for review:**\n$$\n 41.37<\\liminf_{\\delta\\downarrow0}\\delta B(\\delta)\n \\le\\limsup_{\\delta\\downarrow0}\\delta B(\\delta)<141.225 .\n$$\nThey give the inverse excess law but leave the coefficient undetermined.",
+      "statement": "For $\\delta>0$ let $L=\\sqrt3+\\delta$. Give the unit-width band\n$$\n M_L=([0,L]\\times[-1/2,1/2])/((0,y)\\sim(L,-y))\n$$\nits flat metric and the smooth Möbius identification. Allow **all** smooth isometric embeddings $F:M_L\\to\\mathbb R^3$, smooth through the seam and up to the boundary, with no self-contact. Set\n$$\n B(\\delta)=\\inf_F\\int_{M_L}|\\mathrm{II}_F|^2\\,dA ,\n$$\nwhere the norm squared of the second fundamental form is the sum of the squared principal curvatures, with no prefactor. The edges are free and no knot type is prescribed.\n\nDoes $\\lim_{\\delta\\downarrow0}\\delta B(\\delta)$ exist? Determine its value if so, or prove nonexistence. The value may be an explicit number or a variational problem that is proved equal to the limit and evaluated with rigorous error bounds.",
+      "best_known": "Schwartz [1,2] proved the strict length threshold $\\sqrt3$, convergence to a triangular folded band and quantitative positional bounds. These do not specify the cost of turning the sheet.\n\n**Attached estimates for review:**\n$$\n 41.37<\\liminf_{\\delta\\downarrow0}\\delta B(\\delta)\n \\le\\limsup_{\\delta\\downarrow0}\\delta B(\\delta)<141.225 .\n$$\nThey give the inverse excess law but leave the coefficient undetermined. The upper bound can be improved: a variant of the construction with unequal sides gave about $128.9$ in a numerical test.",
       "field": "soft_matter",
       "sub": "other",
       "also": [],

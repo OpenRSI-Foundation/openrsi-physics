@@ -39,7 +39,7 @@ function prepare(r, g, x) {
   return { N, T, S, D, F, fields: order, tot, joined: N.filter(n => n.t && !n.t.sample).length, links: g.edges.length, rec: g.with_record, byId: new Map(N.map(n => ["" + n.id, n])), rad };
 }
 const html = `<div class="rt">
-  <div class="rt-bar"><div class="rt-h"><h1>Research threads</h1><p id="rt-sub">Loading the results…</p></div>
+  <div class="rt-bar"><div class="rt-h"><h1>Research threads</h1><p id="rt-sub">Loading the results…</p><p class="rt-fd"><a href="commons/review-findings/">What did not work, and why</a></p></div>
     <div class="rt-f"><input type="search" id="rt-q" placeholder="Search a result, problem or person" aria-label="Search results"><select id="rt-fd" aria-label="Field"><option value="">All fields</option></select>
       <label><input type="checkbox" id="rt-cmp"> Show comparisons</label></div></div>
   <div class="rt-main"><div class="rt-stage" id="rt-stage"><canvas id="rt-cv" tabindex="0" role="img" aria-label="Map of all accepted results. The same threads are listed next to it."></canvas>

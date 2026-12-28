@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Source+Sans+3:wght@400;500;600&family=Source+Code+Pro:wght@400;500&display=swap">
-<link rel="stylesheet" href="../../../assets/ssg/site.css?v=4faaccd894">
+<link rel="stylesheet" href="../../../assets/ssg/site.css?v=1becf75fd3">
 <link rel="stylesheet" href="../../../vendor/katex/katex.min.css">
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js" crossorigin="anonymous"></script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" crossorigin="anonymous"></script>
@@ -60,7 +60,7 @@
     <div class="cnd-b">
       <div><h2 class="dh2">Problem</h2><div class="prose" data-verbatim><p>This is a data analysis track task, prepared with the data task template of #2619. It uses released simulation, not detector data.</p><p>At the High-Luminosity LHC, up to about 200 proton-proton collisions will happen in one bunch crossing. In the simulated events used here, one crossing leaves about 248,000 hits in the tracking detector. <b>Task:</b> decide which hits were left by the same charged particle. For each event, return a list of tracks, each a set of hits.</p><p><b>Data.</b> ColliderML Release 1, sample <code>ttbar_pu200</code>: 100,000 top-pair events with full Geant4 simulation. DOI 10.57967/hf/7269, CC BY 4.0, no login, 1.51 TB for the tables used.</p><p>- <b>Test:</b> the published list of 10,000 events of arXiv:2612.25133, of which 9,998 are scored.
 - <b>Validation:</b> 2,000 named events.
-- <b>Training:</b> the other 88,000 events. No other sample may be used for now, because some collisions occur in more than one sample of the release.
+- <b>Training:</b> 87,556 other events of this sample, and the sample without pileup, <code>ttbar_pu0</code>. 444 events are forbidden, because they contain pileup collisions that also occur in test events (<code>overlap_forbidden.json</code>). The released checkpoints were trained on 390 of them and stay allowed under the rules below. We see no effect: without the affected test events their results on our 1,000 events change by less than 0.01 points. We estimate that knowing these collisions could add at most about 0.17 points. No other sample may be used, because some collisions occur in more than one sample of the release.
 - Test data and truth are public. Use training events to fit, validation events to choose, and test events only for the final result. Report how often the test set was evaluated.</p><p><b>Allowed inputs:</b> measured hit positions, sensor ids, detector geometry and the magnetic field. Truth columns, hit time and hit order are not allowed as inputs for validation and test events.</p><p><b>A particle counts as found</b> at the tight level if one track has at least 90% of its hits from that particle and contains at least 90% of the particle&#39;s hits. The loose level uses 50%. The main targets are primary charged particles with transverse momentum pT ≥ 1 GeV, |η| &lt; 3 and at least 7 hits.</p><p>There are two separate rankings:</p><p>- <b>Accuracy:</b> the tight efficiency, that is, the percentage of targets found at the tight level.
 - <b>Speed:</b> events per second on one NVIDIA H100 NVL, for the full process from hits to track list, at a fixed quality. Single-event latency is reported as well.</p><p>| Ranking | L1 | L2 | L3 | L4 |
 |---|---|---|---|---|
@@ -73,6 +73,7 @@
 - leaving steps out of the timing;
 - using public checkpoints without saying so. Declared public weights are allowed for Speed; for Accuracy they count for L1 only.</p><p>Any other gain from an artefact of the data, scorer or simulation is void too. Each submission includes a short signed statement of what was tried and which artefact checks were run.</p></div></div>
       <div class="cnd-ev"><p><b>Status.</b> Open: no solution is known.</p><p><b>Evidence that it is open.</b> Posed by its proposers from their own research. Our literature search found no earlier solution, a short solving attempt did not settle it, and answers can be checked. Last checked 2026-12-25.</p></div>
+      
       
       
       <p>Proposed by Yue Ma (Halıcıoğlu Data Science Institute, University of California San Diego).</p>
