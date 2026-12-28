@@ -2985,6 +2985,20 @@ function commonsResults(p) {
     ${sols.length > 1 ? `<p class="small muted">${num(sols.length, "result")} from ${num(names(sols), "contributor")}. Dates are submission dates.</p>` : ""}
     ${loose.map(row).join("")}${G.map(group).join("")}</div>`;
 }
+/* 2026-12-28 (user): what our reviews found about submissions that were not listed; data/records/findings, loaded when a problem page opens */
+let FD_IX = null;
+function commonsFindings(p) {
+  const id = String(p?.id || ""); if (!id.startsWith("PC-")) return "";
+  FD_IX = FD_IX || fetch("data/records/findings/index.json").then(r => r.ok ? r.json() : { problems: {} }).catch(() => ({ problems: {} }));
+  FD_IX.then(ix => { if (!ix.problems[id]) return; return fetch("data/records/findings/" + id + ".json").then(r => r.json()).then(d => {
+    const box = document.querySelector(`[data-fd="${id}"]`); if (!box) return;
+    const md = t => noteLinks(mathNorm(t)).replace(/\[([^\]]+)\]\(<a href="([^"]+)"[^>]*>[^<]*<\/a>\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>').replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>"), n = d.findings.length;
+    box.innerHTML = `<details class="cr-grp fd"><summary><span class="cr-nm">Reviewed, not listed</span><span class="cr-n">${n} submission${n === 1 ? "" : "s"}</span><span class="cr-say">What our review found. Useful before you try a similar route.</span></summary>${
+      d.findings.map(r => `<details class="cr-row fd-row"><summary><span class="cr-adv">${esc(mathNorm(r.line))}</span><span class="cr-who">${esc(r.label)}</span><time datetime="${esc(r.date)}">${esc(cnDay(r.date))}</time></summary><article class="prose rr"><ul>${r.points.map(x => `<li>${md(x)}</li>`).join("")}</ul>
+      <p class="rr-links">From our reply in <a href="${esc(r.url)}">discussion #${esc(r.issue)}</a>${r.source ? ` · <a href="${esc(r.source)}" target="_blank" rel="noopener">Earlier source</a>` : ""}</p></article></details>`).join("")}
+      <p class="small muted" style="margin:8px 0 10px 20px"><a href="commons/review-findings/">All review findings</a> · <a href="data/records/findings/${id}.json">JSON</a></p></details>`; box.hidden = false; typeset(); }); }).catch(e => console.warn(e));
+  return `<div class="cr" data-fd="${esc(id)}" hidden></div>`;
+}
 /* 2026-12-27 (user): an entry states the result, its conditions, what was checked and what is open. The record (data/records/r) is loaded when the row opens. */
 const cnEntryOf = new Map();
 function commonsEntry(p, s, rec) {
