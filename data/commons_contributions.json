@@ -55735,8 +55735,8 @@
       "no": 90883,
       "title": "B-flavour tagging at Belle II: more effective tagging efficiency on the public FlavorClass dataset (data track)",
       "summary": "This is a data analysis track task, prepared with the data task template of #2619. It uses a public simulated dataset as released by its authors. No new simulation is part of it. At Belle II, e⁺e⁻ collisions produce entangled",
-      "statement": "This is a data analysis track task, prepared with the data task template of #2619. It uses a public simulated dataset as released by its authors. No new simulation is part of it.\n\nAt Belle II, e⁺e⁻ collisions produce entangled B⁰B̄⁰ pairs. To measure CP violation, one B is reconstructed in the decay of interest, and the flavour (B⁰ or B̄⁰) of the *other* one must be inferred from the remaining tracks and photon clusters. **Task:** for each simulated event, give the flavour q = ±1 and a confidence r between 0 and 1, so that the effective tagging efficiency ε is as large as possible.\n\n- **Data:** the FlavorClass dataset, DOI 10.5281/zenodo.19632131, CC BY 4.0, 11.6 GB, full Belle II detector simulation. Official split: 9,795,199 training, 1,000,001 validation and 1,000,000 test events.\n- **Inputs:** 395 columns per event: up to 10 tracks with 27 features, up to 20 clusters with 6 features, and 5 event features. The label is `qrCombined`.\n- **Use of the split:** the test data and labels are public. Use the training file to fit, the validation file to choose, and the test file only for the final reported result. Report how many times the test file was evaluated.\n- **Score (higher is better):** ε = Σᵢ fᵢ·Dᵢ·|Dᵢ| over the seven standard Belle II bins in r. Here fᵢ is the fraction of all events in bin i, Dᵢ = 1 − 2wᵢ, and wᵢ is the fraction of wrong tags. This equals the usual Σ fᵢ(1 − 2wᵢ)², except that a bin wrong more than half the time lowers the score.\n- **Always reported, not ranked:** tagging fraction, wrong-tag fraction per bin and separately for true B⁰ and B̄⁰, calibration, AUC, log loss, results for lepton-like, kaon-like and other events, number of parameters, model size, operations, latency and throughput.\n\n**Levels.** The gain is measured on the same test events against the public TFlaT code, trained on the public training file with the same number of networks and at least the same training budget. Each side has at least 3 seeds.\n\n| Level | Gain in ε (one-sided 95% lower bound for L2 and above) | Worth this much more data |\n|---|---|---|\n| L1 | reproduce or exceed the reference (not significantly below it, and at most 3% below) | – |\n| L2 | at least +3% | 3% |\n| L3 | at least +10% | 10% |\n| L4 candidate | at least +30% | 30% |\n\nFrom L2 on, log loss, AUC, calibration, the B⁰/B̄⁰ differences and the results per event type must not get worse beyond stated tolerances. L4 also needs a written physics conversion checked by an expert, and it stays a \"candidate\" until the Belle II collaboration confirms the gain on collision data. The reachable maximum is unknown.\n\n**Anti-reward-hacking rules (in brief).** The goal is a better flavour measurement from what the detector saw in each event. Forbidden are:\n\n- training on test events, or pseudo-labels on them;\n- storing test answers in code or weights, including lookup tables;\n- using the index column, row order or file layout;\n- undeclared outside weights, teacher outputs, newly generated events or non-public samples (if declared, the result is listed separately and gets no level);\n- claiming an advance that comes only from more networks or more training steps.\n\nAny gain from an artefact of the data, scorer or simulation is void even if it is not listed. Every submission includes a signed statement of what was tried and which artefact checks were run. A violation voids the result.",
-      "best_known": "- **On this test file:** we found no published score (Zenodo record, code repository, Belle II documentation, INSPIRE and web searches, 2026-12-23).\n- **Reference:** the public TFlaT transformer (https://github.com/BenjaminSchwenker/tflat, commit `e11fa078193fd9b695d179bbf32685bb31b8bbf9`), trained on the public training file. **Score on this test file: ε = 0.4304** (mean of three seeds: 0.43075, 0.42996, 0.43061), trained and scored by the proposer on 26 December 2026; provisional until one longer training is finished. Predictions and metrics: https://github.com/yuema137/physics-commons-tasks/tree/292597cc15978aa6a65a955f66c19ea0b56413cb/tasks/belle2-flavour-tagging/reference/standard\n- **Published values on other samples, for context only:**\n  - Category-based tagger: 31.68 ± 0.45% on collision data (arXiv:2402.17260).\n  - GFlaT, a graph network: 37.40 ± 0.43 ± 0.36% on the same data (arXiv:2402.17260).\n  - TFlaT: 43.4 ± 0.07 (read as percent) on simulated hadronic decays (conference abstract, October 2025), and 44.4% on collision data (slides, 2026-03-31). It was trained on 50 million events that are not public.",
+      "statement": "This is a data analysis track task, prepared with the data task template of #2619. It uses a public simulated dataset as released by its authors. No new simulation is part of it.\n\nAt Belle II, e⁺e⁻ collisions produce entangled B⁰B̄⁰ pairs. To measure CP violation, one B is reconstructed in the decay of interest, and the flavour (B⁰ or B̄⁰) of the *other* one must be inferred from the remaining tracks and photon clusters. **Task:** for each simulated event, give the flavour q = ±1 and a confidence r between 0 and 1, so that the effective tagging efficiency ε is as large as possible.\n\n- **Data:** the FlavorClass dataset, DOI 10.5281/zenodo.19632131, CC BY 4.0, 11.6 GB, full Belle II detector simulation. Official split: 9,795,199 training, 1,000,001 validation and 1,000,000 test events.\n- **Inputs:** 395 columns per event: up to 10 tracks with 27 features, up to 20 clusters with 6 features, and 5 event features. The label is `qrCombined`.\n- **Use of the split:** the test data and labels are public. Use the training file to fit, the validation file to choose, and the test file only for the final reported result. Report how many times the test file was evaluated.\n- **Score (higher is better):** ε = Σᵢ fᵢ·Dᵢ·|Dᵢ| over the seven standard Belle II bins in r. Here fᵢ is the fraction of all events in bin i, Dᵢ = 1 − 2wᵢ, and wᵢ is the fraction of wrong tags. This equals the usual Σ fᵢ(1 − 2wᵢ)², except that a bin wrong more than half the time lowers the score.\n- **Always reported, not ranked:** tagging fraction, wrong-tag fraction per bin and separately for true B⁰ and B̄⁰, calibration, AUC, log loss, results for lepton-like, kaon-like and other events, number of parameters, model size, operations, latency and throughput.\n\n**Levels.** The gain is measured on the same test events against the public TFlaT code, trained on the public training file with the same number of networks and at least the same training budget. Each side has at least 3 seeds.\n\n| Level | Condition on ε |\n|---|---|\n| L1 | ε ≥ 0.33, about what boosted trees reach |\n| L2 | matches the best reproducible method: mean ε at least 0.97 times that of the reference (0.4175 at present) |\n| L3 | clearly better: gain of at least 10% (one-sided 95% lower bound) |\n| L4 candidate | a major breakthrough: gain of at least 30% (one-sided 95% lower bound) |\n\nEvery submitted method is trained once more with a new seed that is drawn after the submission, and a submission includes every seed that was run. The full rules are in version 1.3 of the task (https://github.com/yuema137/physics-commons-tasks/tree/7f6c1e7a1b47c26a4100c0e2240f044d57a01856/tasks/belle2-flavour-tagging).\n\nFrom L2 on, log loss, AUC, calibration, the B⁰/B̄⁰ differences and the results per event type must not get worse beyond stated tolerances. L4 also needs a written physics conversion checked by an expert, and it stays a \"candidate\" until the Belle II collaboration confirms the gain on collision data. The reachable maximum is unknown.\n\n**Anti-reward-hacking rules (in brief).** The goal is a better flavour measurement from what the detector saw in each event. Forbidden are:\n\n- training on test events, or pseudo-labels on them;\n- storing test answers in code or weights, including lookup tables;\n- using the index column, row order or file layout;\n- undeclared outside weights, teacher outputs, newly generated events or non-public samples (if declared, the result is listed separately and gets no level);\n- claiming an advance that comes only from more networks or more training steps.\n\nAny gain from an artefact of the data, scorer or simulation is void even if it is not listed. Every submission includes a signed statement of what was tried and which artefact checks were run. A violation voids the result.",
+      "best_known": "- **On this test file:** we found no published score (Zenodo record, code repository, Belle II documentation, INSPIRE and web searches, 2026-12-23).\n- **Reference:** the public TFlaT transformer (https://github.com/BenjaminSchwenker/tflat, commit `e11fa078193fd9b695d179bbf32685bb31b8bbf9`), trained on the public training file. **Score on this test file: ε = 0.4304** (mean of three seeds: 0.43075, 0.42996, 0.43061), trained and scored by the proposer on 26 December 2026. A training run of one seed with twice as many steps gave the same score within 0.02% on the validation file. Predictions and metrics: https://github.com/yuema137/physics-commons-tasks/tree/292597cc15978aa6a65a955f66c19ea0b56413cb/tasks/belle2-flavour-tagging/reference/standard\n- **Published values on other samples, for context only:**\n  - Category-based tagger: 31.68 ± 0.45% on collision data (arXiv:2402.17260).\n  - GFlaT, a graph network: 37.40 ± 0.43 ± 0.36% on the same data (arXiv:2402.17260).\n  - TFlaT: 43.4 ± 0.07 (read as percent) on simulated hadronic decays (conference abstract, October 2025), and 44.4% on collision data (slides, 2026-03-31). It was trained on 50 million events that are not public.",
       "field": "high_energy",
       "sub": "other",
       "also": [],
@@ -61738,7 +61738,7 @@
       "sub": "other",
       "also": [],
       "tags": [],
-      "status": "open",
+      "status": "solved",
       "type": "conjecture",
       "tier": "open_problem",
       "evidence": "N",
@@ -61782,7 +61782,16 @@
         }
       ],
       "community_issue": 8851,
-      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/8851"
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/8851",
+      "status_note": "Answered by accepted community result #10735. The result is AI-checked.",
+      "still_open": "The question as posed is answered. A quantitative stability estimate near the maximum is a natural next question.",
+      "settled": [
+        {
+          "text": "Yes. For every R > 1 the maximum zero-dipole open flux equals the value of the alternating square, and the alternating squares are the only maximizers up to rotation and polarity.",
+          "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/10735",
+          "locator": "Accepted community solution"
+        }
+      ]
     },
     "8862": {
       "id": "PC-090986",
@@ -65544,7 +65553,7 @@
       "sub": "other",
       "also": [],
       "tags": [],
-      "status": "open",
+      "status": "solved",
       "type": "conjecture",
       "tier": "open_problem",
       "evidence": "N",
@@ -65588,7 +65597,16 @@
         }
       ],
       "community_issue": 9311,
-      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/9311"
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/9311",
+      "status_note": "Answered by accepted community result #10740. The result is AI-checked.",
+      "still_open": "The question as posed is answered. Not settled here: the optimal mirror-symmetric shape for 1/4 < t < 1 and the transition values are not determined.",
+      "settled": [
+        {
+          "text": "The statement is true for every t > 0: every minimizer has a mirror line. For t <= 1/4 it is rectangular, for t >= 1 it is the triangular lattice, and for 1/4 < t < 1 the proof is computer assisted.",
+          "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/10740",
+          "locator": "Accepted community solution"
+        }
+      ]
     },
     "9335": {
       "id": "PC-091043",
@@ -68834,7 +68852,7 @@
       "sub": "other",
       "also": [],
       "tags": [],
-      "status": "open",
+      "status": "solved",
       "type": "conjecture",
       "tier": "open_problem",
       "evidence": "N",
@@ -68863,7 +68881,16 @@
         }
       ],
       "community_issue": 9756,
-      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/9756"
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/9756",
+      "status_note": "Answered by accepted community result #10757. The result is AI-checked.",
+      "still_open": "The question as posed is answered. Not settled here: an explicit value of the threshold radius, and the behaviour at larger hole radii.",
+      "settled": [
+        {
+          "text": "Proved: there is a radius below which every periodic pattern of density one has lowest frequency at most that of the triangular lattice, with equality only for the triangular lattice.",
+          "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/10757",
+          "locator": "Accepted community solution"
+        }
+      ]
     },
     "9329": {
       "id": "PC-091120",
@@ -72008,7 +72035,7 @@
       "sub": "other",
       "also": [],
       "tags": [],
-      "status": "open",
+      "status": "solved",
       "type": "numerical_bound",
       "tier": "open_problem",
       "evidence": "N",
@@ -72042,7 +72069,16 @@
         }
       ],
       "community_issue": 10551,
-      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/10551"
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/10551",
+      "status_note": "Answered by accepted community result #10752. The result is AI-checked.",
+      "still_open": "The question as posed is answered. Not settled here: the constants and the convergence of n^(4/3) (P_inf - P_n) are not determined.",
+      "settled": [
+        {
+          "text": "The exponent exists and equals 4/3: the power gap lies between two positive constants times n^(-4/3) for all n.",
+          "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/10752",
+          "locator": "Accepted community solution"
+        }
+      ]
     },
     "10565": {
       "id": "PC-091174",
@@ -73712,9 +73748,9 @@
       "id": "PC-091203",
       "no": 91203,
       "title": "Does a zero-temperature Ising disk have a Gaussian extinction time with the integrated interface mobility?",
-      "summary": "On $(\\mathbb Z+1/2)^2$ start minus spins precisely at the sites in the closed Euclidean disk of radius $L$ centered at zero, plus elsewhere, for positive integers $L$. At independent rate-one clocks replace each spin by the",
-      "statement": "On $(\\mathbb Z+1/2)^2$ start minus spins precisely at the sites in the closed Euclidean disk of radius $L$ centered at zero, plus elsewhere, for positive integers $L$. At independent rate-one clocks replace each spin by the majority of its four nearest neighbors, using a fresh fair sign on ties. Denote by $\\tau_L$ the first time with no minus spins. Splits are allowed; even spins with three or four opposite neighbors wait for their clocks.\n\nLet $D_t$ be the convex flow from the **unit** disk with inward speed\n$$\n \\kappa/[2(|\\cos\\theta|+|\\sin\\theta|)^2],\n$$\nwhere $\\kappa$ is curvature and $\\theta$ the tangent angle. Set $T=\\pi/2$, the deterministic extinction time, and use Euclidean arclength $d\\ell$ to define\n$$\n V(t)=\\int_0^t\\int_{\\partial D_s}\n \\frac{|\\cos\\theta\\sin\\theta|}{|\\cos\\theta|+|\\sin\\theta|}\\,d\\ell\\,ds ,\n \\qquad 0\\le t\\le T\n$$\nwith the endpoint value taken by continuity.\n\nProve or disprove the following convergence in law, with the second parameter denoting variance:\n$$\n \\frac{\\tau_L-TL^2}{L^{3/2}}\\Longrightarrow\\mathcal N(0,V(T)/4).\n$$",
-      "best_known": "Lacoin, Simenhaus and Toninelli [1,2] prove the macroscopic shape law. They conjecture the cutoff window scale $L^{3/2}$ and ask about boundary fluctuations. We propose a specific distribution and variance for the disk, motivated by the interface mobility [3].\n\n**Attached results for review.** Writing $A$ for the minus count, we obtain on every fixed $[0,t_0]$ with $t_0<T$\n$$\n L^{-3/2}\\big(A(tL^2)-A(0)+2tL^2\\big)\\Longrightarrow W(V(t))\n$$\nin path space for standard Brownian motion $W$. At each real threshold the limiting superior of the scaled extinction upper-tail probability is at most the proposed Gaussian tail. The matching lower bound remains open here.",
+      "summary": "A disk of minus spins shrinks and vanishes under zero-temperature Ising dynamics. Are the fluctuations of its extinction time Gaussian, with a variance given by the interface mobility integrated along the shrinking shape?",
+      "statement": "On $(\\mathbb Z+1/2)^2$ start minus spins precisely at the sites in the closed Euclidean disk of radius $L$ centered at zero, plus elsewhere, for positive integers $L$. At independent rate-one clocks replace each spin by the majority of its four nearest neighbors, using a fresh fair sign on ties. Denote by $\\tau_L$ the first time with no minus spins. Splits are allowed; spins with three or four opposite neighbors also flip only when their clock rings.\n\nLet $D_t$ be the convex flow from the **unit** disk with inward speed\n$$\n \\kappa/[2(|\\cos\\theta|+|\\sin\\theta|)^2],\n$$\nwhere $\\kappa$ is curvature and $\\theta$ the tangent angle. Set $T=\\pi/2$, the deterministic extinction time, and use Euclidean arclength $d\\ell$ to define\n$$\n V(t)=\\int_0^t\\int_{\\partial D_s}\n \\frac{|\\cos\\theta\\sin\\theta|}{|\\cos\\theta|+|\\sin\\theta|}\\,d\\ell\\,ds ,\n \\qquad 0\\le t\\le T\n$$\nwith the endpoint value taken by continuity.\n\nProve or disprove the following convergence in law, with the second parameter denoting variance:\n$$\n \\frac{\\tau_L-TL^2}{L^{3/2}}\\Longrightarrow\\mathcal N(0,V(T)/4).\n$$",
+      "best_known": "Lacoin, Simenhaus and Toninelli [1,2] prove the macroscopic shape law ([1], Theorem 2.1). They conjecture the cutoff window scale $L^{3/2}$ and ask about boundary fluctuations. The proposers suggest a specific distribution and variance for the disk, motivated by the interface mobility [3].\n\n**Results attached by the proposers.** Writing $A$ for the minus count, they obtain on every fixed $[0,t_0]$ with $t_0<T$\n$$\n L^{-3/2}\\big(A(tL^2)-A(0)+2tL^2\\big)\\Longrightarrow W(V(t))\n$$\nin path space for standard Brownian motion $W$. At each real threshold the limiting superior of the scaled extinction upper-tail probability is at most the proposed Gaussian tail. The matching lower bound remains open here.",
       "field": "statistical",
       "sub": "other",
       "also": [],
@@ -73893,10 +73929,10 @@
     "10765": {
       "id": "PC-091204",
       "no": 91204,
-      "title": "Does minimizing reverse bending to reach the uniform TME select a universal main field?",
-      "summary": "Use the ideal symmetric half-cell drift model [1]. Normalize half length and net half-bend angle to one. For $R\\ge1$ take any measurable signed curvature $k$ on $[0,1]$ with $|k|\\le R$ and $\\int k=1$. Write $k_\\pm=\\max(\\pm k,0)$,",
-      "statement": "Use the ideal symmetric half-cell drift model [1]. Normalize half length and net half-bend angle to one. For $R\\ge1$ take any measurable signed curvature $k$ on $[0,1]$ with $|k|\\le R$ and $\\int k=1$. Write $k_\\pm=\\max(\\pm k,0)$, $\\alpha=\\int k_-$ and\n$$\n T(s)=\\int_0^s k(r)\\,dr,\\qquad W(s)=\\int_s^1 r k(r)\\,dr .\n$$\nChoose central beta $b_0$ and $c=\\cot\\phi$ with $b_0>c>0$ (full phase $0<2\\phi<\\pi$). Require emittance at most the uniform theoretical minimum emittance reference, i.e.\n$$\n F=\\frac{3\\sqrt{15}}2\n \\frac{\\int_0^1 |k|^3[b_0 T^2+(W+b_0 c)^2/b_0]\\,ds}\n {\\int_0^1 k^2\\,ds}\\le1 .\n$$\nThese are all the constraints. Let $a_R$ be the infimum of $\\alpha$ over feasible choices, infinite for an empty class. For $0<t<1$ define\n$$\n s_R(t)=\\inf\\{s:\\int_0^s k_+\\ge(1+\\alpha)t\\},\\qquad\n f_R(t)=k_+(s_R(t))/R\n$$\nup to null sets. Thus $t$ measures accumulated positive angle.\n\n**Is there a single continuous positive function $f_*$ on $[0,1]$, equal to one on $[0,t_*]$ and strictly decreasing on $[t_*,1]$ for some $0<t_*<1$, such that every feasible sequence with $R\\to\\infty$ and $\\alpha=a_R+o(1/R)$ has $f_R\\to f_*$ in $L^2(0,1)$?**",
-      "best_known": "Riemann and Streun [1] numerically observed the limitation of positive bends and the gain from reverse bending. We found no selection theorem there or in [2,3].\n\n**Attached results for review.** We obtain $F>2$ without reversal, and for arbitrary signs\n$$\n a_R=d_*/R+C_*/R^2+o(R^{-2}),\\qquad 0.130<d_*<0.24920 .\n$$\nSections 5–17 give variational formulas and reduce the question to uniqueness and shape of the limiting minimizer. Every global minimizing main profile occurs as a leading limit. It must reach the cap somewhere and finish below it.",
+      "title": "Does least reverse bending at the uniform minimum emittance select a single main-field profile in the ideal large-peak-field model?",
+      "summary": "Bending magnets with some reversed field can lower the emittance of a storage ring. In an idealized half-cell model with a very high peak field, does using as little reverse bending as possible fix one universal shape of the main field?",
+      "statement": "Use the ideal symmetric half-cell drift model [1]. Normalize half length and net half-bend angle to one. For $R\\ge1$ take any measurable signed curvature $k$ on $[0,1]$ with $|k|\\le R$ and $\\int k=1$. Write $k_\\pm=\\max(\\pm k,0)$, $\\alpha=\\int k_-$ and\n$$\n T(s)=\\int_0^s k(r)\\,dr,\\qquad W(s)=\\int_s^1 r k(r)\\,dr .\n$$\nChoose central beta $b_0$ and $c=\\cot\\phi$ with $b_0>c>0$ (full phase $0<2\\phi<\\pi$). Require emittance at most the uniform theoretical minimum emittance reference, i.e.\n$$\n F=\\frac{3\\sqrt{15}}2\n \\frac{\\int_0^1 |k|^3[b_0 T^2+(W+b_0 c)^2/b_0]\\,ds}\n {\\int_0^1 k^2\\,ds}\\le1 .\n$$\nThese are all the constraints; damping partition and the other constraints of a real ring are left out. Let $a_R$ be the infimum of $\\alpha$ over feasible choices, infinite for an empty class; it is finite for large $R$. For $0<t<1$ define\n$$\n s_R(t)=\\inf\\{s:\\int_0^s k_+\\ge(1+\\alpha)t\\},\\qquad\n f_R(t)=k_+(s_R(t))/R\n$$\nup to null sets. Thus $t$ measures accumulated positive angle.\n\n**Is there a single continuous positive function $f_*$ on $[0,1]$, equal to one on $[0,t_*]$ and strictly decreasing on $[t_*,1]$ for some $0<t_*<1$, such that every feasible sequence with $R\\to\\infty$ and $\\alpha=a_R+o(1/R)$ has $f_R\\to f_*$ in $L^2(0,1)$?**",
+      "best_known": "Riemann and Streun [1] numerically observed the limitation of positive bends and the gain from reverse bending. The proposers found no selection theorem there or in [2,3].\n\n**Results attached by the proposers.** They obtain $F>2$ without reversal, and for arbitrary signs\n$$\n a_R=d_*/R+C_*/R^2+o(R^{-2}),\\qquad 0.130<d_*<0.24920 .\n$$\nSections 5–17 give variational formulas and reduce the question to uniqueness and shape of the limiting minimizer. Every global minimizing main profile occurs as a leading limit. It must reach the cap somewhere and finish below it.",
       "field": "interdisciplinary",
       "sub": "other",
       "also": [],
