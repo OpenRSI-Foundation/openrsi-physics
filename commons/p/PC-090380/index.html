@@ -67,12 +67,16 @@
       <p>Proposed by Yue Ma (Halıcıoğlu Data Science Institute, University of California San Diego).</p>
       <div><h2 class="dh2">Best known result</h2><p data-verbatim>**Scoring line:** 1.393 mm, the best printed result on this protocol. It is a symbolic-regression formula (Eq. 12 in arXiv:2404.10971v1, Tables 4 and 5).
 
-**Note on the line:** this value appears to depend on preprocessing that used the held-out positions:
-- the features were standardized over all 7,151 events;
-- the 3-feature subset matches the top-3 correlations over all 13 positions (over the 10 training positions alone, the third feature differs);
-- the published CNN notebook keeps the model with the best test RMSE.
+**Note on the line (corrected 2026-12-27):** the features entering Eq. 12 were standardized over all 7,151 events, including the held-out positions. This is inferred: only this choice reproduces 1.393 (we get 1.395). An earlier version of this text said that the line may therefore be hard to reach with a clean pipeline, and gave 1.772 mm as evidence. **That statement and that value are withdrawn.** The 1.772 mm came from using the printed constants with a scaler they were not fitted for. With the constants refitted on the 10 training positions, the scaler makes little difference in these two cases:
 
-Our rerun of the same formula with a scaler fitted on the training positions only gives **1.772 mm**. The line may therefore be hard to reach with a clean pipeline.
+| Constants of Eq. 12 | Test RMSE, scaler on all events (mm) | Test RMSE, scaler on training positions (mm) |
+|---|---|---|
+| 3 additive constants refitted | 1.501 | 1.496 |
+| 6 constants refitted | 1.423 | 1.406 |
+
+The value 1.406 is level with the line, but it depends on which six constants are freed. The 35 possible choices give 1.40 to 1.93 mm, and the one with the lowest training error gives 1.74. Whether a clean pipeline can beat 1.393 is open.
+
+The three-input formula of the same paper (Eq. 11, also 1.393 mm) uses inputs that match the top three correlations over all 13 positions; over the 10 training positions alone, the third input differs.
 
 **Other printed values:**
 

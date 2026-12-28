@@ -58,7 +58,7 @@
       <h1 style="margin-top:8px" data-verbatim><span class="did">PC-90365</span> Level-1 trigger anomaly detection on the ADC2021 benchmark at a 1e-5 background rate (data track)</h1></div>
     <div class="dkv"><div><span>Field</span><a href="../../../commons/fields/high_energy/">High-energy physics</a></div><div><span>Status</span><span class="cst ">open · find a solution</span></div><div><span>Type</span>bound or value</div><div><span>Evidence</span><span title="N">Newly posed</span></div><div><span>Last checked</span>2026-12-19</div><div><span>Checker</span><span title="No machine checker: a solution is judged by expert review">Expert review</span></div></div>
     <div class="cnd-b">
-      <div><h2 class="dh2">Problem</h2><div class="prose" data-verbatim><p>This is a data analysis track task, prepared with the data task template of #2619 (<code>docs/data-track/task-template.md</code>). It poses an existing public benchmark, the ADC2021 anomaly detection challenge (Govorkova et al., Scientific Data 9 (2022) 118, arXiv:2107.02157), under its published working point. The data are the released simulated samples, used as released; no events are generated.</p><p><b>Task:</b> learn an anomaly score only from Standard Model background events, at the level of Level-1 trigger objects (missing transverse energy, up to 4 electrons, 4 muons and 10 jets). Keep as much as possible of four unseen beyond-SM signals (A→4ℓ, LQ→bτ, h⁰→ττ, h±→τν) while accepting only 1 background event in 100,000.</p><p>- <b>Score:</b> the signal efficiency (TPR) at background false-positive rate 1e-5, reported separately for each signal and compared with the best printed value for that signal. AUC and TPR at 1e-4 are secondary.
+      <div><h2 class="dh2">Problem</h2><div class="prose" data-verbatim><p>This is a data analysis track task, prepared with the data task template of #2619 (<code>docs/data-track/task-template.md</code>). It poses an existing public benchmark, the ADC2021 anomaly detection challenge (Govorkova et al., Scientific Data 9 (2022) 118, arXiv:2107.02157), under its published working point. The data are the released simulated samples, used as released; no events are generated.</p><p><b>Task:</b> learn an anomaly score only from Standard Model background events, at the level of Level-1 trigger objects (missing transverse energy, up to 4 electrons, 4 muons and 10 jets). Keep as much as possible of four unseen beyond-SM signals (A→4ℓ, LQ→bτ, h⁰→ττ, h±→τν) while accepting only 1 background event in 100,000.</p><p>- <b>Score:</b> the signal efficiency (TPR) at background false-positive rate 1e-5, reported separately for each signal and compared with the best printed value for that signal on the same data version. AUC and TPR at 1e-4 are secondary.
 - <b>Submission:</b> the model itself as an ONNX file (standard operators only). <code>check.py</code> runs it on every test event, so labels cannot be copied into a prediction file.
 - <b>Optional track</b> <code>budget10k</code>: at most 10,000 stored numbers, the scale of autoencoders deployed on FPGAs.
 - <b>Split:</b> the challenge defines no fixed split, so one is defined here. Background events are keyed by a content hash so exact duplicates stay together: 6,723,495 for training and 6,728,420 for testing. The signals are used for testing only.</p></div></div>
@@ -66,19 +66,21 @@
       
       
       <p>Proposed by Yue Ma (Halıcıoğlu Data Science Institute, University of California San Diego).</p>
-      <div><h2 class="dh2">Best known result</h2><p data-verbatim>Printed values (TPR in %, at background rate 1e-5). None is on our split, and none has a printed uncertainty.
+      <div><h2 class="dh2">Best known result</h2><p data-verbatim>**Correction, 2026-12-27 (version 1.1):** the earlier scoring lines (6.35 / 0.12 / 0.14 / 0.11) were measured on version 1 of the background file, while this task scores version 2. The lines are now the best printed results on version 2. Data, split and metric are unchanged.
 
-| Signal | Open track | Source |
-|---|---|---|
-| A→4ℓ | 6.35 | arXiv:2603.26604v1 Table 1 (SMPO) |
-| LQ→bτ | 0.12 | same table (CSMPO 19→7→1) |
-| h⁰→ττ | 0.14 | arXiv:2108.03986v2 Table I (CNN VAE, D_KL) |
-| h±→τν | 0.11 | arXiv:2603.26604v1; see below |
+Best printed values on **version 2** of the background, the version scored here (TPR in %, at background rate 1e-5). The lines are the same for both tracks, because the line models fit in 10,000 stored numbers. None is on our split.
 
-- **budget10k lines:** 6.35 / 0.12 / 0.11 / 0.11.
-- **h⁰/h± labels in arXiv:2603.26604:** its Table 1 and its Fig. 5–6 legends exchange the h⁰ and h± labels. For these two signals we use only values that hold under both readings.
-- **Selection on signal:** arXiv:2603.26604 reports the best of 10 seeds selected by TPR, on 1M test events.
-- **Data version:** arXiv:2108.03986 uses version-1 data.
+| Signal | Line | Printed training spread | Source |
+|---|---|---|---|
+| A→4ℓ | 5.69 | ± 1.43 | arXiv:2611.30896 Table 4 (symbolic student) |
+| LQ→bτ | 0.073 | ± 0.012 | same |
+| h⁰→ττ | 0.10 | none | arXiv:2608.19912 Table 1 (flow; its BDT student has the same value) |
+| h±→τν | 0.063 | ± 0.006 | arXiv:2611.30896 Table 4 |
+
+- **Data version:** arXiv:2611.30896 cites the version-2 record, and its event counts add up to the 13.45M events of that file. arXiv:2608.19912 cites the version-1 record but uses 13.5M events. Version 1 has only 4.0M, so this must be version 2.
+- **Selection:** the values of arXiv:2611.30896 are the nominal training, with all choices made on background only. arXiv:2608.19912 gives one value and does not say how the training was chosen.
+- **Values on version 1 are not comparable.** Version 2 has about twice as many jets per event. Examples for A→4ℓ: 6.35 (arXiv:2603.26604, best of 10 seeds chosen by TPR), 6.29 (arXiv:2108.03986, from before version 2) and 7.19 (arXiv:2607.20302, figure legend).
+- **Not used:** arXiv:2606.14857 shows ROC curves for the same signals. It does not state the data version, and its test sample has only 2 background events above the 1e-5 threshold. Its values are therefore not used (best h± about 0.31 %, read from the figure).
 - Freeze date: 2026-12-18.</p></div>
       
       <div><h2 class="dh2">Sources</h2><ol class="cnd-src" data-verbatim><li><a href="https://arxiv.org/abs/2107.02157" target="_blank" rel="noopener">LHC physics dataset for unsupervised New Physics detection at 40 MHz</a><span class="small muted"> · background</span></li><li><a href="https://arxiv.org/abs/2108.03986" target="_blank" rel="noopener">Autoencoders on FPGAs for real-time, unsupervised new physics detection at 40 MHz at the Large Hadron Collider</a><span class="small muted"> · background</span></li><li><a href="https://arxiv.org/abs/2603.26604" target="_blank" rel="noopener">Hardware-Aware Tensor Networks for Real-Time Quantum-Inspired Anomaly Detection at Particle Colliders</a><span class="small muted"> · background</span></li><li><a href="https://arxiv.org/abs/2508.11594" target="_blank" rel="noopener">It&#39;s not a FAD: first results in using Flows for unsupervised Anomaly Detection at 40 MHz at the Large Hadron Collider</a><span class="small muted"> · background</span></li><li><a href="https://arxiv.org/abs/2609.15295" target="_blank" rel="noopener">Knowledge Distillation of a Normalising Flow for Real-Time Anomaly Detection at LHC Level-1 Trigger</a><span class="small muted"> · background</span></li></ol></div>
