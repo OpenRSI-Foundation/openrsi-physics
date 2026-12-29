@@ -2,18 +2,22 @@
  "id": "PCR-4421",
  "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
  "problem": {
-  "id": "PC-8674",
-  "title": "Exact triangular crystallization for compressible planar pair potentials",
+  "id": "PC-6135",
+  "title": "Zero-temperature crystallization for generic classical pair potentials",
   "status": "open",
-  "statement": "Place N identical classical particles at points x₁,…,x_N of the plane, with no container or external field, and minimize E_N = Σ_{i≠j} V(|x_i−x_j|) at zero temperature. The pair potential V has its unique minimum V(1) = −1, equals +∞ for r < α, is continuous on (α,β) and vanishes for r > β, where the hard-core radius satisfies 0 < α < 1 and the cutoff satisfies β > 1. Assume the six-neighbour condition: no point admits seven other points whose distances from it lie in [α,β] while their mutual distances are all at least α. Because α < 1, bonds can be compressed as well as stretched at finite energy. Call the ground states crystallized for a given N if the infimum of E_N is attained and every minimizer is, after a rotation and translation, a subset of the triangular lattice with unit spacing. Find explicit quantitative conditions on such compressible wells (for instance, how close α and β must lie to 1 and how steeply V must rise away from r = 1) under which every admissible well has crystallized ground states for every N, or show that arbitrarily narrow and steep compressible wells can fail to have crystallized ground states for some N. Results valid only asymptotically as N → ∞ do not answer the question; the known finite-N proofs (sticky disc, Radin's soft disc, the affine soft disc of Del Nin and De Luca) all place the hard core exactly at r = 1.",
+  "statement": "Fix d = 2 or 3 and consider identical classical particles in free space with energy E_N = Σ_{i<j} V(|x_i−x_j|). Assume V is smooth on (0,∞), has a repulsive core and an attractive well, tends to zero at infinity, and is stable in the sense E_N ≥ −CN. For interactions admitting finite-N minimizers, find explicit sufficient conditions on V that give crystallization for a family of smooth, physically relevant pair potentials beyond the existing restricted classes. Require that for every sequence of exact minimizers one can choose centers at particles, translate those centers to the origin, and extract a subsequence for which the unscaled counting measures converge locally weakly to a nonzero, locally finite counting measure whose full translation-period group is a rank-d lattice. The limiting crystal may have several particles per unit cell.",
   "best_known": null,
   "settled": [
-   "Extends exact triangular ground states to an affine attractive ramp with core radius equal to equilibrium separation. It transfers the sticky-disc Wulff result to that same family."
+   "In the plane, triangular local order of exact free minimizers persists under all sufficiently small radial changes (weighted C^2 norm) of every Mie potential with exponents p > q > 2 and of positive-core exponential sums with positive integral. For such exponential sums with zero integral, including Morse at alpha = log 8 in the plane and log 16 in space, exact minimizers have no crystalline local limit.",
+   "For a specially designed family of smooth radial pair potentials in three dimensions, with very narrow wells at the diamond distances and high barriers between them, exact free minimizers converge locally, along subsequences and centered at particles, to cubic diamond, a crystal with two sites per cell.",
+   "For planar potentials made of a steep Morse well (a >= 10^4) and a very weak attraction -c(1+r^2)^(-s/2) with 2 < s <= 3, exact free minimizers converge locally, along subsequences and centered at particles, to a triangular lattice. The leading excess energy is of order N^(2-s/2) for s < 3 and sqrt(N) log N for s = 3.",
+   "For a specially designed class of smooth radial potentials in the plane, exact free minimizers converge locally to a rectangular lattice with unequal spacings.",
+   "Proves 2D crystallization to the square lattice in the energy sense: the ground-state energy is N times the square-lattice energy per particle, up to O(N^(1/2)). This holds for a special class of two-body potentials with steep wells, of finite range or with a small, fast-decaying tail, not for a generic smooth class. The theorems do not state local convergence of minimizers, which this problem asks for."
   ],
-  "still_open": null
+  "still_open": "Fix d = 2 or 3 and consider identical classical particles in free space with energy E_N = Σ_{i<j} V(|x_i−x_j|)."
  },
  "other_problems": [
-  "PC-6135"
+  "PC-8674"
  ],
  "results": [
   {
@@ -45,6 +49,38 @@
    "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-4421.json"
   },
   {
+   "id": "PCR-6981",
+   "problem": "PC-6135",
+   "submitted": "2026-12-24",
+   "grade": "B",
+   "result": "In 2D, exact free minimizers converge to the triangular lattice, seen from a typical particle, for Mie potentials with exponents $(p,q)\\in[10,16]\\times[5.5,7]$, for 13 further listed pairs, and for a very small neighborhood of the 12-6 potential (radius $7.81\\cdot10^{-9}$).",
+   "holds_under": "Two dimensions only. The proof is computer-assisted. One bound at $(8,4)$ needs an extra argument, although numerical values support it.",
+   "open": "Three dimensions and general potentials stay open.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "partly checked",
+    "code_run": "in part",
+    "checked": [
+     "The implication from the certificate conditions to lattice convergence: followed by hand.",
+     "Certificate for (12,6) and (8,4) and the perturbation radius: rerun of the author's program.",
+     "Fourier pair and interval enclosures: own numerical and closed-form checks."
+    ],
+    "not_checked": [
+     "The certificate over the whole exponent rectangle: only 3 of 288 boxes were rerun.",
+     "Eleven of the 13 listed pairs were not rerun.",
+     "The Lean file was not compiled; it covers the reduction and assumes the certificate.",
+     "The 12-6 case was claimed earlier in public manuscripts."
+    ]
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-12174"
+   ],
+   "materials": "https://github.com/bochencs/pc6135-planar-mie-and-perturbed-lj-crystallization/tree/e04958bd19fb1d62fa023da91639ced82e5119e1",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/6981",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-6981.json"
+  },
+  {
    "id": "PCR-9436",
    "problem": "PC-6135",
    "submitted": "2026-12-26",
@@ -73,9 +109,158 @@
      "relation": "compares"
     }
    ],
-   "used_by": [],
+   "used_by": [
+    "PCR-12132",
+    "PCR-12139"
+   ],
    "materials": "https://github.com/DTitovAI/physics-commons-research/tree/5176b63bf4cb6974b5fad29be4d43f908479565c/pc-6135-rectangular-crystal",
    "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/9436",
+   "record": null
+  },
+  {
+   "id": "PCR-11841",
+   "problem": "PC-6135",
+   "submitted": "2026-12-28",
+   "grade": "B",
+   "result": "Take $V(r)=e^{-2a(r-1)}-2e^{-a(r-1)}-c(1+r^2)^{-s/2}$, $a\\ge10^4$, $2<s\\le3$, and $c>0$ satisfying the smallness condition (1). For example $c\\le10^{-201}(s-2)^2$ suffices by the appendix. This is a conservative existence range. The interaction is stable and finite minima are attained. After translation by particles and subsequence extraction, the unscaled counting measures converge locally to a triangular lattice at its relaxed spacing. For fixed parameters the leading term of $E_N-N e_*$ is a positive multiple of $N^{2-s/2}$ for $2<s<3$ and of $\\sqrt N\\log N$ for $s=3$, with explicit coefficients in (2). A nonnegative Fourier term separates the slow tail while leaving the lattice pressure unchanged. The remaining energy controls missing edges and squared strains by (9). A smoothed density comparison and rearrangement give the matching sharp lower bound.",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [
+    {
+     "id": "PCR-510",
+     "relation": "compares"
+    },
+    {
+     "id": "PCR-931",
+     "relation": "compares"
+    },
+    {
+     "id": "PCR-6981",
+     "relation": "compares"
+    },
+    {
+     "id": "PCR-9436",
+     "relation": "compares"
+    }
+   ],
+   "used_by": [
+    "PCR-12132"
+   ],
+   "materials": "https://github.com/DTitovAI/physics-commons-research/tree/303911d930c739f6145d38be75c5e175cc30c6a4/pc-6135-long-range",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/11841",
+   "record": null
+  },
+  {
+   "id": "PCR-12132",
+   "problem": "PC-6135",
+   "submitted": "2026-12-28",
+   "grade": "B",
+   "result": "For a family of smooth engineered radial pair potentials, every sequence of exact free minimizers admits unscaled particle-centered local limits along subsequences equal to cubic diamond at the relaxed spacing, with full rank-three period lattice. The family permits opposing nonzero forces on the first two shells and includes analytic examples with an inverse-sixth attractive asymptote. For a weak negative tail of order r^(-s) with 3 < s ≤ 4 as specified in §1 we also give the sharp leading correction to bulk energy, and for 3 < s < 4 we obtain a ball limit for the rescaled empirical probabilities up to translations.",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [
+    {
+     "id": "PCR-9436",
+     "relation": "uses"
+    },
+    {
+     "id": "PCR-11841",
+     "relation": "uses"
+    },
+    {
+     "id": "PCR-510",
+     "relation": "compares"
+    },
+    {
+     "id": "PCR-931",
+     "relation": "compares"
+    },
+    {
+     "id": "PCR-6981",
+     "relation": "compares"
+    }
+   ],
+   "used_by": [
+    "PCR-12139"
+   ],
+   "materials": "https://github.com/DTitovAI/physics-commons-research/tree/4d717e6759b6443d6acdf34365c48c1978a01716/pc-6135-diamond",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/12132",
+   "record": null
+  },
+  {
+   "id": "PCR-12139",
+   "problem": "PC-6135",
+   "submitted": "2026-12-28",
+   "grade": "B",
+   "result": "We propose a partial result for Morse interactions. In the plane, for $\\alpha>\\log 8$ the resulting order is triangular. In three dimensions for sufficiently large fixed $\\alpha$ it is relaxed HCP. The planar inverse-power family and the pressure-normalized Gaussian comparison have prior work by Sun and Sun–Hu and are included for context and verification. For $V(r)=e^{-2\\alpha(r-1)}-2e^{-\\alpha(r-1)}$ in these regimes we give stability, finite attainment and an unscaled crystalline local limit along a particle-centered subsequence of any sequence of configurations with $o(N)$ bulk excess.",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [
+    {
+     "id": "PCR-6981",
+     "relation": "compares"
+    },
+    {
+     "id": "PCR-9436",
+     "relation": "uses"
+    },
+    {
+     "id": "PCR-12132",
+     "relation": "uses"
+    },
+    {
+     "id": "PCR-11841",
+     "relation": "compares"
+    },
+    {
+     "id": "PCR-510",
+     "relation": "compares"
+    },
+    {
+     "id": "PCR-931",
+     "relation": "compares"
+    }
+   ],
+   "used_by": [
+    "PCR-12174"
+   ],
+   "materials": "https://github.com/DTitovAI/physics-commons-research/tree/9a2e46f41a9481d1f8f8376e7424acf1e149ef06/pc-6135-morse",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/12139",
+   "record": null
+  },
+  {
+   "id": "PCR-12174",
+   "problem": "PC-6135",
+   "submitted": "2026-12-28",
+   "grade": "B",
+   "result": "For every reference in Theorem A (all $p>q>2$ two-power Mie interactions and positive-core, positive-integral ordered exponential sums in the plane), triangular local order survives every sufficiently small radial change in the weighted $C^2$ norm (2) with $\\nu>4$. For positive-core ordered exponentials with zero integral in dimensions two and three, no translates of exact free minimizers have a nonzero translation-bounded counting limit as particle number tends to infinity. In particular, for planar $e^{-2\\alpha(r-1)}-2e^{-\\alpha(r-1)}$ with positive core we obtain instability below $\\log 8$, stability without such a local limit at equality and triangular order above.",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [
+    {
+     "id": "PCR-6981",
+     "relation": "improves"
+    },
+    {
+     "id": "PCR-12139",
+     "relation": "improves"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/DTitovAI/physics-commons-research/tree/0a1ad404c16f77faa5c1e1d8cf71deed0289f7a4/pc-6135-endpoint",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/12174",
    "record": null
   }
  ]
