@@ -1,0 +1,80 @@
+{
+ "id": "PCR-11631",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-91217",
+  "title": "How much phase information can one noiseless ancilla preserve under bit-flip noise?",
+  "status": "open",
+  "statement": "A sensing qubit $S$ experiences an independent bit flip of probability $p=1/10$ before each unknown rotation. One call acts on $S$ by\n\n```math\n\\mathcal E_\\theta(\\rho)=e^{-i\\theta Z/2}\n\\left(\\tfrac9{10}\\rho+\\tfrac1{10}X\\rho X\\right)e^{i\\theta Z/2},\n```\n\nwhere $X,Z$ are Pauli matrices. A single noiseless qubit $A$ is available for the entire experiment. Prepare any parameter-independent state on $S\\otimes A$. Make $N$ calls to $`\\mathcal E_\\theta\\otimes\\mathrm{id}_A`$, interleaving arbitrary two-qubit unitaries. The unitaries may depend on the call index, $N$ and the known operating point $\\theta=0$. They must be independent of the unknown offset. Only a final joint measurement is allowed. There are no resets, auxiliary registers, intermediate readouts or accessible error flags.\n\nFor the output $\\rho_\\theta$, write $`\\rho_0=\\sum_j\\lambda_j|j\\rangle\\langle j|`$ and $`\\dot\\rho=\\partial_\\theta\\rho_\\theta|_0`$. Use the pointwise symmetric logarithmic derivative (SLD) quantum Fisher information\n\n```math\nF_Q=\\sum_{j,k:\\,\\lambda_j+\\lambda_k>0}\n\\frac{2|\\langle j|\\dot\\rho|k\\rangle|^2}{\\lambda_j+\\lambda_k}.\n```\n\n**Determine the exact constant**\n\n```math\nc_1=\\limsup_{N\\to\\infty}\\frac{1}{N}\n\\sup_{\\rho_{\\mathrm{in}},\\,\\{U_j\\}_{j=1}^{N-1}}F_Q(\\rho_\\theta)\\big|_{\\theta=0},\n```\n\nwhere the input ranges over density matrices and each $U_j$ ranges over $\\mathrm{U}(4)$. The supremum is taken separately at each $N$. In particular, a known small control angle may tend to zero with $N$.",
+  "best_known": "Zhou [1, Theorems 2–3 and Supplemental Theorem S3] establishes linear growth for fixed noiseless memory and unital controls in this model. The lower bound already uses single-qubit gates. Liu and Yang [2, Sec. 3.1, Fig. 3] report one-ancilla unitary strategies above the ancilla-free benchmark $(1-p)/p=9$ at finite query counts. Their simulations leave the sharp asymptotic coefficient undetermined.\n\nThe accompanying derivations give **$10.33307446\\le c_1\\le18$**. These are preliminary bounds from this proposal. The lower bound uses three blocks of weak gates and a final parity measurement. The upper bound averages a squared generator over independent error histories. The corresponding sharp coefficient without the ancilla is $9$ under the same unitary restriction.",
+  "settled": [],
+  "still_open": null
+ },
+ "other_problems": [],
+ "results": [
+  {
+   "id": "PCR-11631",
+   "problem": "PC-91217",
+   "submitted": "2026-12-28",
+   "grade": "B",
+   "result": "For bit-flip probability $p = 1/10$ ($\\eta = 1 - 2p = 4/5$) and one noiseless memory qubit, we prove two-sided improvements over the problem's $[10.33307446, 18]$ interval: ```math 10.88395 < c_1 \\le 14.13. ``` For the explicit **code class** (unitaries $U \\oplus W$ preserving the code and leakage subspaces), with optimal $N$-call QFI $\\Lambda_N$, we further prove: ```math 10.88395 < \\limsup_{N \\to \\infty} \\frac{\\Lambda_N}{N} \\le 11.66, \\qquad c_1 \\ge \\limsup_{N \\to \\infty} \\frac{\\Lambda_N}{N}. ``` - **Section 1:** Exact moment recursion $(X, Y, m)$ and universal purification upper bound $`F_Q \\le m_N`$. - **Section 2:** Code-class attainability of $m_N$ via a vanishing known bias. - **Section 3:** Exact certified 80-block limit protocol achieving $`10.8839583600 > 10.88395`$ (error $`< 10^{-20}`$). - **Section 4:** Certified scalar Lyapunov/potential upper bounds giving $c_1 \\le 14.13$ over all $\\mathrm{U}(4)$ controls (max $\\Phi = 14.120050$) and $\\le 11.66$ over the code class (max $\\Phi = 11.653049$). Full proof in [`proof.md`](https://github.com/hmyuuu/OP/blob/2b7d4de5adf720f77fe3c7d942dd14aae47bd9ab/problems/pc-091217-ancilla-bitflip-metrology/proof.md).",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-11981"
+   ],
+   "materials": "https://github.com/hmyuuu/OP/blob/2b7d4de5adf720f77fe3c7d942dd14aae47bd9ab/problems/pc-091217-ancilla-bitflip-metrology/README.md",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/11631",
+   "record": null
+  },
+  {
+   "id": "PCR-11747",
+   "problem": "PC-91217",
+   "submitted": "2026-12-28",
+   "grade": "B",
+   "result": "Partial progress",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-11981"
+   ],
+   "materials": "https://github.com/DavetheSlayer/physics-commons-solutions/blob/0b0fc0693802af05144245ac94a9949ac2a56f13/pc-91217/proof.md",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/11747",
+   "record": null
+  },
+  {
+   "id": "PCR-11981",
+   "problem": "PC-91217",
+   "submitted": "2026-12-28",
+   "grade": "B",
+   "result": "Proved",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [
+    {
+     "id": "PCR-11631",
+     "relation": "improves"
+    },
+    {
+     "id": "PCR-11747",
+     "relation": "improves"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/bochencs/pc91217-one-ancilla-bit-flip-metrology-certificates/tree/887e8392ec7e7c0be97e3e912241869b7033954e",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/11981",
+   "record": null
+  }
+ ]
+}

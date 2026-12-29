@@ -1,0 +1,57 @@
+{
+ "id": "PCR-11452",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-91212",
+  "title": "Is displacement concentration optimal for finitely many mixed Gaussian probes?",
+  "status": "open",
+  "statement": "A sensor encodes one real parameter in both the mean and the noise of a light beam. Given identical copies, an interferometer can concentrate the entire change of mean into one output. Can a joint Gaussian measurement across the outputs extract more Fisher information than optimizing each output separately?\n\nUse $[q,p]=i$ and twice the ordinary covariance (vacuum $I_2$). Near $\\theta=0$ take a single-mode Gaussian state with mean $d_\\theta=\\theta v$ and covariance $`\\sigma_\\theta=\\nu I_2+\\theta H`$, where $`\\nu>1`$, $v\\in\\mathbb R^2$ is nonzero, and $H$ is a nonzero real symmetric $2\\times2$ matrix. This defines a physical mixed state for sufficiently small $|\\theta|$. Take $m\\ge2$ independent identical copies, with quadratures ordered by mode. With $\\mathbf 1_m$ the column of ones, write $`v_m=\\mathbf 1_m\\otimes v`$, $`H_m=I_m\\otimes H`$ and $`\\Omega_m=I_m\\otimes\\left(\\begin{smallmatrix}0&1\\\\-1&0\\end{smallmatrix}\\right)`$.\n\nConsider fixed Gaussian measurements with real symmetric seed covariance $`M>0`$ satisfying $M+i\\Omega_m\\succeq0$. The classical outcome has mean $\\theta v_m$ and ordinary covariance $`(I_m\\otimes\\sigma_\\theta+M)/2`$. The seed may depend on the operating point but is held fixed in taking derivatives. Include ideal homodyne limits in the supremum. With $K=(\\nu I_{2m}+M)^{-1}$ define the optimal total classical Fisher information\n\n```math\nF_m(\\nu,v,H)=\\sup_M\\left\\{2v_m^\\top K v_m+\n\\tfrac12\\mathrm{Tr}\\big[(K H_m)^2\\big]\\right\\}.\n```\n\nUse the same definition for one copy, allowing zero mean derivative. Put $C=F_1(\\nu,0,H)$. **Prove or refute**, for every such model and every finite $m\\ge2$,\n\n```math\nF_m(\\nu,v,H)=(m-1)C+F_1(\\nu,\\sqrt m\\,v,H).\n```\n\nThe right side is attainable in the limiting sense. Apply $R\\otimes I_2$ with $R$ real orthogonal and first row $\\mathbf 1_m^\\top/\\sqrt m$. This preserves $H_m$ and sends $v_m$ to $`(\\sqrt m\\,v,0,\\ldots,0)`$. Optimize the full one-mode objective on the first (bright) output and the covariance term on each remaining (dark) output. The question is whether coupling these outputs can improve the result. Optimizing the bright output for the mean alone can lose information.",
+  "best_known": "Navarro, Morelli, Sanz and Mehboudi [1] prove additivity when only one moment changes. Their Eqs. (17)–(19) and covariance additivity give the upper bound $`F_m\\le m(C+2\\|v\\|^2/\\nu)`$ and a construction with $`F_m/m\\to C+2\\|v\\|^2/\\nu`$ as $m\\to\\infty$. Section 8 leaves finite-copy optimality open. The equality above is a specific test of that question with the bright measurement reoptimized. An unrefereed follow-up [2] reports an exact solution for pure single-mode families and explicitly leaves the mixed case open.\n\nFor $\\nu=2$, $v=(1/5,1/5)^\\top$, $H=\\mathrm{diag}(1,-1)$ and $m=4$, the accompanying exact calculation gives $4F_1=841/1250$. Concentration with homodyne along the mean derivative and optimal dark measurements gives $139/200$. Optimizing the bright measurement raises this to $147/200$, while the separate-term upper bound is $41/50$.",
+  "settled": [],
+  "still_open": null
+ },
+ "other_problems": [],
+ "results": [
+  {
+   "id": "PCR-11452",
+   "problem": "PC-91212",
+   "submitted": "2026-12-28",
+   "grade": "B",
+   "result": "Write $`\\mathrm{RHS}_m = (m-1)C + F_1(\\nu, \\sqrt{m}\\,v, H)`$, let $`h_1 \\ge |h_2|`$ ($`h_1 > 0`$) be the eigenvalues of $H$, and set $\\bar{S} = (\\nu^2-1)/(2\\nu)$, $\\bar{R} = (\\nu^2+1)/(2\\nu)$. 1. **Theorem A (All large $m$, every model):** $`F_m = \\mathrm{RHS}_m`$ holds for every $m \\ge 2$ satisfying ```math 2m|v|^2 \\ge h_1^2 \\bar{S} - \\frac{h_1^2+h_2^2}{2} + h_1(h_1-h_2)\\bar{R}. ``` In this regime ideal homodyne detection on the bright output is optimal, so for every fixed model $(\\nu, v, H)$ the conjecture can fail at most for finitely many $m$ below an explicit bound. 2. **Theorem B (Uniform gap bound):** For every model and every $m \\ge 2$, ```math 0 \\le F_m - \\mathrm{RHS}_m \\le \\frac{(h_1 - h_2)^2}{8\\nu^2}. ``` **Remains open:** Whether $`F_m = \\mathrm{RHS}_m`$ holds for the finitely many small $m$ below the Theorem A threshold (where homodyne need not be optimal, as demonstrated by our $m=4$ control).",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-11745"
+   ],
+   "materials": "https://github.com/hmyuuu/OP/tree/20bd65ab0d073816a93ca868bc7482e28bd2093f/problems/pc-091212-mixed-gaussian-displacement",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/11452",
+   "record": null
+  },
+  {
+   "id": "PCR-11745",
+   "problem": "PC-91212",
+   "submitted": "2026-12-28",
+   "grade": "B",
+   "result": "Write RHS for $`(m-1)C+F_1(\\nu,\\sqrt{m}v,H)`$, let $`h_+,h_-`$ be the eigenvalues of $`H`$ and $`\\theta`$ the angle between $`v`$ and an eigenvector of $`H`$. (1) $`F_2`$ equals RHS for every $`\\nu\\gt 1`$, every $`v`$ and every $`H`$. The proof covers more: for two modes with the same $`\\nu`$, different matrices $`H_1,H_2`$ and a mean part without cross term between the modes (as after concentration, where one mode carries the whole mean), coupled Gaussian measurements never beat products of one-mode measurements. (2) $`F_m`$ equals RHS for every $`m\\ge2`$, every $`v`$ and every $`H`$ if $`1\\lt \\nu\\le\\sqrt{3}`$. (3) For every $`m`$ and every model, $`0\\le F_m-RHS\\le\\sin^2(2\\theta)(h_+-h_-)^2/(8\\nu^2)`$, which follows from (4) an exact identity for the coupling norm of a joint measurement. (5) Numerical searches for $`m=3,4,5`$ and $`\\nu\\ge1.74`$ found no value above RHS, which is evidence and not a proof. The full question stays open for $`m\\ge3`$ and $`\\nu\\gt \\sqrt{3}`$ outside the special families known from earlier public work. The example of the problem ($`\\nu=2`$, $`m=4`$) is not covered by (1) and (2) and is settled by #11452.",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [
+    {
+     "id": "PCR-11452",
+     "relation": "improves"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/sultan11th/physics-commons-research/tree/1c54d475f355c5abdc8bb07125bab95560741de7/pc-91212",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/11745",
+   "record": null
+  }
+ ]
+}

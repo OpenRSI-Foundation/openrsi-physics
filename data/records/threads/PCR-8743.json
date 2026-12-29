@@ -1,0 +1,71 @@
+{
+ "id": "PCR-8743",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-2093",
+  "title": "Nonlinear stability and decay for whole-space Vicsek–BGK below the alignment threshold",
+  "status": "solved",
+  "statement": "Let $f(t,x,v)$ be the density of particles moving at unit speed, with $x\\in\\mathbb R^d$, $v\\in\\mathbb S^{d-1}$ and $d\\ge2$. With normalized sphere measure $dv$, define $r_f(x)=\\int f(x,v)\\,dv$, $J_f(x)=\\int v f(x,v)\\,dv$ and $M_J(v)=e^{J\\cdot v}/\\int e^{J\\cdot w}\\,dw$. The spatially local Vicsek–BGK equation is $\\partial_t f+v\\cdot\\nabla_x f=r_f M_{J_f}-f$. Reorientation is modeled by relaxation toward the local von Mises distribution, with the relaxation time set to one. Fix the constant isotropic equilibrium $f_*\\equiv\\rho$ with $0<\\rho<d$. Start with nonnegative initial density $f_*+g_0$, with $g_0$ small in a spatial Sobolev norm $H_x^sL_v^2$ with $s>d/2$ and with finite spatial second $L^2$ moment $\\int |x|^2|g_0|^2\\,dx\\,dv$. Does this give a unique global solution staying close to $f_*$ and decaying to it at a quantitative algebraic rate in a Sobolev norm? Seek decay controlled by the Sobolev size and spatial $L^2$ moments of the perturbation.",
+  "best_known": null,
+  "settled": [
+   "Small perturbations of the uniform state give a unique global solution that stays close to it. With a finite spatial second moment the Sobolev norm decays at least like (1+t)^(-1/2) for d ≥ 3 and like (log(2+t)/(1+t))^(1/2) for d = 2."
+  ],
+  "still_open": "The question as posed is answered. Not covered: large perturbations and densities ρ ≥ d."
+ },
+ "other_problems": [],
+ "results": [
+  {
+   "id": "PCR-8743",
+   "problem": "PC-2093",
+   "submitted": "2026-12-26",
+   "grade": "A",
+   "result": "For d ≥ 2, s > d/2 and 0 < ρ < d, every sufficiently small perturbation of the uniform state in H^s_x L²_v gives a unique global nonnegative solution of the Vicsek-BGK equation that stays close to the uniform state. If |x|g₀ is also in L², the norm decays at least like (1+t)^(-1/2) for d ≥ 3 and like (log(2+t)/(1+t))^(1/2) for d = 2, and the solution approaches the heat flow with diffusion coefficient 1/(d-ρ).",
+   "holds_under": "Small perturbations in H^s_x L²_v and density below d. The weighted norm must be finite but need not be small, and no spatial L¹ bound is needed. The rate is optimal uniformly over small balls of data, not for each single initial state.",
+   "open": "Large perturbations and densities ρ ≥ d are not covered.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "The energy inequality, the low-frequency bound and the resulting decay rates were rederived by hand.",
+     "The approach to the heat flow and the data that show optimality of the rate were checked by hand.",
+     "An own spectral computation in d = 2 and 3 confirms the diffusion coefficient 1/(d-ρ) and a remaining spectral gap."
+    ],
+    "not_checked": [
+     "The second-order diffusive expansion was read but not independently rederived.",
+     "The faster o(r(t)) decay for each fixed initial state was read only.",
+     "The regularity details that justify the energy estimate for mild solutions were read only."
+    ]
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-11290"
+   ],
+   "materials": "https://github.com/bochencs/pc2093-vicsek-bgk-whole-space-stability-decay/tree/e23f9f10a389fcaa7a054e8996411c330daef2d0",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/8743",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-8743.json"
+  },
+  {
+   "id": "PCR-11290",
+   "problem": "PC-2093",
+   "submitted": "2026-12-28",
+   "grade": "B",
+   "result": "1. **Exact isotropic Laplace–Fourier dispersion relation, exceptional points & Burnett transition (Theorem 1, SymPy 1.14.0 + 80-dps `mpmath.iv`).** Reducing `2404.00347v3` Eq. (3.5) at $\\xi = z e_1$, $u = 1 + \\lambda$ to the single scalar integral $c_{d,0}(u,z)$ yields $c_{d,1}=(1-uc_{d,0})/(iz)$ and $c_{d,2}=u(1-uc_{d,0})/z^2$, verified against 80-dps sphere quadrature to `3.294e-81`. - *Exact $d=2$ closed form ($w=\\sqrt{u^2+z^2}$, $\\mathrm{Re}\\,w>0$):* The longitudinal dispersion relation is $(w-1)(w+u)=\\rho(u-1)$, parametrized rationally by $u(w)=(w^2-w+\\rho)/(1+\\rho-w)$ and $z^2(w)=\\rho(2w-\\rho)(1-w^2)/(1+\\rho-w)^2$. The discriminant $1-4\\rho$ of $w^2-w+\\rho$ identifies **$\\rho=1/4$** as an exact branch-cut transition (below $1/4$ the real slow/fast branch hits $\\lambda=-1$; for $1/4<\\rho<2$ it stays inside $\\{u>0\\}$ and coalesces at a unique exceptional point $z_{\\mathrm{EP}}(\\rho)$, enclosed to width $\\le 3.33\\times 10^{-78}$: e.g., $z_{\\mathrm{EP}}(0.5)=0.636009824757$ with exact $\\lambda_{\\mathrm{EP}}=-1/2$, $w_{\\mathrm{EP}}=(1+\\sqrt{5})/4$; $z_{\\mathrm{EP}}(1.0)=0.388129168482$). For all $0<\\rho\\le 2$, the transverse eigenvalue is **exactly** $\\lambda_\\perp^{(d=2)}(z;\\rho)=-(1-\\rho/2)-z^2/(2\\rho)$ for $0\\le z\\le\\rho$ (verified in C++17 to `3.908e-12`), dissolving into $\\sigma_{\\mathrm{ess}}=[-1-iz,-1+iz]$ at $z=\\rho$. (Shortened; the full text is in the linked submission.)",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [
+    {
+     "id": "PCR-8743",
+     "relation": "improves"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/xiaohuang-6/pc-2093-vicsek-bgk-dispersion-hypocoercivity/tree/119f49395df9906eac7fd6ab0591793c98b41860",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/11290",
+   "record": null
+  }
+ ]
+}
