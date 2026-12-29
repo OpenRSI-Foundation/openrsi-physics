@@ -1,0 +1,59 @@
+{
+ "id": "PCR-12069",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-91235",
+  "title": "Must the cost of a free-energy difference couple the barrier height to the dimension?",
+  "status": "solved",
+  "statement": "Let $V\\in C^2(\\mathbb R^d)$ be a potential in units of $k_BT$, with $Z_V=\\int e^{-V}dx<\\infty$ and Gibbs measure $\\pi_V=Z_V^{-1}e^{-V}dx$. The free-energy difference of the two half-spaces is\n$$\n\\Delta F(V)=-\\log\\frac{\\pi_V(x_1>0)}{\\pi_V(x_1<0)} .\n$$\nFor $d\\ge2$, $L\\ge2$ and $M\\ge2d$, let $\\mathcal V(d,L,M)$ be the class of all such $V$ with\n\n1. $V(0)=0$ and $\\nabla V(0)=0$;\n2. $\\mathbb E\\|X_0\\|^2\\le M$ for $X_0\\sim\\pi_V$;\n3. $\\|\\nabla^2(-\\log p_t)(x)\\|_{\\rm op}\\le L$ for all $x$ and all $t\\ge0$, where $p_t$ is the density of $e^{-t}X_0+\\sqrt{1-e^{-2t}}\\,G$ with $G\\sim\\mathcal N(0,I_d)$ independent of $X_0$ (the Ornstein-Uhlenbeck path);\n4. $|\\Delta F(V)|\\le1$.\n\nA randomized adaptive first-order algorithm knows $d$, $L$, $M$ and $\\varepsilon$. It sees $V$ only through queries: each query point $x_k$ may depend on all earlier answers and on random bits, and the answer is the exact pair $(V(x_k),\\nabla V(x_k))$. Computation between queries is free.\n\n**Question.** Do universal constants $C,p>0$ and such an algorithm exist that, for all $d\\ge2$, $L\\ge2$, $M\\ge2d$, $\\varepsilon\\in(0,1/4)$ and every $V\\in\\mathcal V(d,L,M)$, use at most\n$$\nC\\,e^{CL}\\left(\\frac{dM}{\\varepsilon}\\right)^p\n$$\nqueries on every run and return an estimate within $\\varepsilon$ of $\\Delta F(V)$ with probability at least $3/4$?\n\nA yes needs an algorithm with proof. A no needs a lower bound that excludes every pair $C,p$ and every randomized adaptive algorithm.",
+  "best_known": "**Upper bound.** Averaging samples from the algorithm of He, Lei, Shao and Zhang ([arXiv:2507.11236](https://arxiv.org/abs/2507.11236), Theorem 1) gives polynomial factors times $\\left((Ld+M)/\\varepsilon^2\\right)^{O(L+1)}$ queries, so $L$ multiplies $\\log d$ in the exponent. For fixed $d$, a grid gives $\\varepsilon^{-O(d)}$.\n\n**Lower bound.** The proposer reports $\\exp(\\Omega(L))$ queries for a family with $L$ proportional to $d$, so some exponential dependence on $L$ is needed.\n\n**Without condition 3**, sampling needs $(LM/(d\\varepsilon))^{\\Theta(d)}$ queries (He and Zhang, [arXiv:2502.06200](https://arxiv.org/abs/2502.06200), Theorems 3 and 4).",
+  "settled": [
+   "No such algorithm exists. At error 1/10 and success probability 3/4, exp(Ω(d log d)) queries are needed along a sequence with L = O(d) and M = O(d^5)."
+  ],
+  "still_open": "The question as posed is answered. Not settled here: the sharp dependence of the query count on d, L, M and ε, in particular when L is much smaller than d."
+ },
+ "other_problems": [],
+ "results": [
+  {
+   "id": "PCR-12069",
+   "problem": "PC-91235",
+   "submitted": "2026-12-28",
+   "grade": "A",
+   "result": "No. For additive error 1/10 and success probability 3/4, the worst-case number of exact first-order queries is at least exp(Ω(d log d)) along a sequence with L = O(d) and M = O(d^5). A cutoff of a product with random phases makes both signs agree exactly with the same quadratic oracle outside a small detection set. An interval doubling estimate controls all Gaussian reweightings, hence the OU log-density Hessian at all times.",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-12084"
+   ],
+   "materials": "https://github.com/polioyster-ux/PC-91235/tree/d9cc979c01a02ca4db4b6a41e93872af27b55f75",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/12069",
+   "record": null
+  },
+  {
+   "id": "PCR-12084",
+   "problem": "PC-91235",
+   "submitted": "2026-12-28",
+   "grade": "C",
+   "result": "No. For M = 2d and L = Θ(d/log d) along a sequence, error 1/10 and success probability 3/4 require exp(Ω((d/log d) log log d)) queries even with a common known minimum, exact partition function and access to every derivative at the queried point. Section 7 proves this result with uniform control at all OU times, and Sections 1–6 give a different tree proof for a larger moment budget.",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [
+    {
+     "id": "PCR-12069",
+     "relation": "improves"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/DTitovAI/physics-commons-research/tree/7d74c079967898525bc5ca119b8d90c0d5e5e188/pc-91235",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/12084",
+   "record": null
+  }
+ ]
+}

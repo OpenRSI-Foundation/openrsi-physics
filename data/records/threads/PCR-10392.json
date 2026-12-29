@@ -1,0 +1,59 @@
+{
+ "id": "PCR-10392",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-91081",
+  "title": "How large a Dicke burst can a fixed number of temporal modes store in full?",
+  "status": "partially_resolved",
+  "statement": "A fully inverted ensemble of $N$ identical two-level emitters decays collectively into one lossless Markov channel. In a rotating frame use time in units of the single-emitter lifetime divided by $N$. The normalized symmetric amplitude on $[0,\\infty)^N$ is\n\n$$\n \\Psi_N(x)=\\sqrt{\\frac{N!}{N^N}}\n \\exp\\left[-\\frac1{2N}\\left(\\sum_i x_i+\\sum_{i<j}|x_i-x_j|\\right)\\right].\n$$\n\nA receiver chooses a complex subspace $S$ of $L^2([0,\\infty))$ before the pulse arrives. Write $\\Pi_S$ for its orthogonal projection. Success requires every photon to occupy the retained modes, allowing any occupations within them. Define\n\n$$\n D_N=\\min\\{d\\ge1:\\ \\sup_{\\dim S=d}\\|\\Pi_S^{\\otimes N}\\Psi_N\\|^2\\ge1/2\\}.\n$$\n\nUse natural logarithms. Let $L_*$ be the unique positive solution of\n\n$$\n (1-e^{-L_*})\\exp[-L_* /(e^{L_*}-1)]=1/2 .\n$$\n\nSet $r=e^{-L_*/2}$, and use the complete elliptic integral with modulus $k$,\n\n$$\n K(k)=\\int_0^{\\pi/2}\\frac{d\\theta}{\\sqrt{1-k^2\\sin^2\\theta}},\n \\qquad c=\\frac{K(\\sqrt{1-r^2})}{2\\pi K(r)}.\n$$\n\nFor each receiver size $d\\ge1$ let $N_d=\\sup\\{N\\ge1:D_N\\le d\\}$; showing that $N_d$ is finite is part of the task. This allows any occupation pattern in the $d$ modes and makes no assumption about monotonicity in $N$.\n\n**Prove or disprove** that a finite positive constant $\\Lambda$ exists such that\n\n$$\n N_d=(\\Lambda+o(1))\\,\\frac{\\exp(d/c)}{d}\\qquad(d\\to\\infty).\n$$",
+  "best_known": "Paulisch and coauthors [1] and Perarnau-Llobet and coauthors [2] study the collective pulse, including finite overlaps in two or three selected temporal modes in [2]. Radiation eigenmodes [3] control mean photon counts. Filtered homodyne measurements [5] address information recovery.\n\nIn a [25-page note](https://github.com/DelicateNorman/dicke-burst-storage/blob/2ca2e70303175bf5a0ef017630a41854fb52c686/proof.pdf) we submit the following for review; its proof was not checked independently (the constant $c$ was recomputed):\n\n$$\n D_N=c(\\log N+\\log\\log N)+O(1),\n \\qquad 0.20919272268<c<0.20919272269.\n$$\n\nConsequently $d\\exp(-d/c)N_d$ is bounded above and away from zero. Whether it converges is open in our work.",
+  "settled": [
+   "The explicit lower bound improves to liminf d exp(-d/c) N_d >= M'(L*)/(2 pi e |gamma'(L*)| G*), about 0.0663, using reweighted quantile pulse receivers and the many-photon estimates of #9374 and #10392."
+  ],
+  "still_open": null
+ },
+ "other_problems": [],
+ "results": [
+  {
+   "id": "PCR-10392",
+   "problem": "PC-91081",
+   "submitted": "2026-12-27",
+   "grade": "B",
+   "result": "I obtain a first-order full-state capture probability at the critical ensemble scale for the proposal's midpoint-quantile receiver. The pulse-to-Hardy squared-distance prefactor tends to pi/2. Simultaneous projection failures are negligible at order 1/d, and the resulting explicit lower bound on liminf d exp(-d/c) N_d is approximately 0.05000969479.",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-12457"
+   ],
+   "materials": "https://github.com/fykuang02/open-problem/tree/a417e057060ea503d3fa66a6e9277c2ca0ac9e59/problems/PC-91081",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/10392",
+   "record": null
+  },
+  {
+   "id": "PCR-12457",
+   "problem": "PC-91081",
+   "submitted": "2026-12-29",
+   "grade": "B",
+   "result": "Equation (1) gives $\\liminf_{d\\to\\infty}de^{-d/c}N_d\\ge M^\\prime_*/(2\\pi e|\\gamma^\\prime_*|G_*)$. The right side is approximately 0.06632535; the decimal is diagnostic.",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [
+    {
+     "id": "PCR-10392",
+     "relation": "uses"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/yuema137/physics-commons-tasks/tree/4fbff9cb28f4a673af1aba83e709b0b6481f214a/results/pc-091081-weighted-quantiles",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/12457",
+   "record": null
+  }
+ ]
+}

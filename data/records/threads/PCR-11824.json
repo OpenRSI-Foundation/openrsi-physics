@@ -1,0 +1,59 @@
+{
+ "id": "PCR-11824",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-91231",
+  "title": "Can six forward calls transpose an unknown qutrit gate?",
+  "status": "solved",
+  "statement": "A device applies an unknown unitary $U\\in\\mathrm{SU}(3)$ to a qutrit. Every call applies the same $U$ in the forward direction. Fix the computational basis for transposition.\n\n**Can a deterministic circuit implement $U^\\top$ exactly for every $U$ using at most six calls?** For one use of the target gate, the output channel must satisfy\n\n```math\n\\Phi_U(\\rho)=U^\\top \\rho\\,\\overline U\n```\n\nfor every qutrit state $\\rho$, where $\\overline U$ denotes entrywise complex conjugation. This equality must also hold after extending both channels by the identity on any reference system.\n\nUse a fixed causal order. Allow arbitrary finite-dimensional memory, known quantum channels between calls, measurements with feed-forward, and discarding of systems. All initial resources and controls are independent of $U$. The data may participate from the first call. Count every call, including any made before the data arrive. There is no free controlled, reverse or conjugate version of the device. Success must be unconditional. The final memory may depend on $U$ and need not be reusable.",
+  "best_known": "The minimum is **six or seven**. Odake, Yoshida and Murao [1] proved a lower bound of $d+3$ calls in dimension $d\\ge 3$ in December 2025 and asked whether it can be attained. For $d=3$, Chen [2] gave an exact seven-call circuit in October 2026. Three calls prepare a state independently of the data. Four more apply the transpose and return that state.\n\nChen also proved that processing takes at least four calls, and that using exactly four requires at least three preparation calls. A six-call circuit could still use the data from the start, or prepare a state with one call and process the data with five. In December 2026 Grinko et al. [3] reported a six-call average process fidelity of $0.998243$. They identify this value as a lower estimate, leaving fidelity one open.",
+  "settled": [
+   "No: every deterministic fixed-order circuit with six forward calls has average fidelity at most 0.998243015713, so exact transposition of an unknown qutrit gate needs exactly seven calls. The minimum is 9 calls in dimension 4 and 11 calls in dimension 5."
+  ],
+  "still_open": "The question as posed is answered. Not settled here: the exact minimum number of calls for dimensions above 5."
+ },
+ "other_problems": [],
+ "results": [
+  {
+   "id": "PCR-11824",
+   "problem": "PC-91231",
+   "submitted": "2026-12-28",
+   "grade": "A",
+   "result": "**Answer: No , six forward calls cannot transpose an unknown qutrit gate; the exact minimum is 7.** Let $`\\bar F_n(d) = \\int dU\\,\\frac{1}{d^2}\\mathrm{Tr}[J(\\Phi_U)J(\\mathcal{T}_U)]`$ be the maximum average fidelity over all deterministic fixed-order $n$-call circuits (arbitrary finite memory, known channels, feed-forward, and discarding): - **Theorem 1 (Answer: NO):** Every circuit with at most 6 calls satisfies $`\\bar F_6(3) \\le \\frac{1999}{2000} < 1`$. Hence no 6-call fixed-order circuit implements $U \\mapsto U^\\top$ exactly on $\\mathrm{SU}(3)$. - **Theorem 2 (Sharpness):** A 7-call circuit implements $U^\\top$ exactly for every $U \\in \\mathrm{U}(3)$ (independent of Chen, arXiv:2610.12664), establishing that the exact minimum for $d = 3$ is **7**. - **Theorem 3 (Tight 6-call optimum):** $0.998243014912973 \\le \\bar F_6(3) \\le 0.998243015713$. - **Theorem 4 (Higher dimensions):** The exact minimum call count is **9** for $d = 4$ and **11** for $d = 5$, proving that the $d+3$ lower bound of Odake, Yoshida, and Murao is not attained for $d = 3, 4, 5$. **Method.** Section 3 reduces the problem for every $(d, n)$ via $\\mathrm{U}(d)$ representation theory to a small semidefinite program with blocks of size at most $2 \\times 2$. (Shortened; the full text is in the linked submission.)",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-12179"
+   ],
+   "materials": "https://github.com/hmyuuu/OP/blob/2698aebc65ceaf7f4894050c77133810c661101e/problems/pc-091231-qutrit-gate-transpose-calls/README.md",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/11824",
+   "record": null
+  },
+  {
+   "id": "PCR-12179",
+   "problem": "PC-91231",
+   "submitted": "2026-12-28",
+   "grade": "C",
+   "result": "Partial progress",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [
+    {
+     "id": "PCR-11824",
+     "relation": "uses"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/DavetheSlayer/physics-commons-solutions/blob/712021db085b7bf9822e96a3a80538ca56acadad/pc-91231/proof.md",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/12179",
+   "record": null
+  }
+ ]
+}
