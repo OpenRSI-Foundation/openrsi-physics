@@ -1,0 +1,73 @@
+{
+ "id": "PCR-7402",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-1116",
+  "title": "Predicting the nonlinear rheology of entangled branched polymers from molecular architecture",
+  "status": "partially_resolved",
+  "statement": "In melts of long entangled branched polymers (stars, H-shaped and pom-pom molecules, combs, and polydisperse branch-on-branch mixtures), branch points anchor the chains. Relaxation is therefore hierarchical: arms retract first, the relaxed material dilutes the tube, and branch points then hop or are pulled along the backbone. For small-amplitude oscillatory shear, hierarchical tube algorithms (branch-on-branch, hierarchical and time-marching models) already predict the storage and loss moduli of many model architectures from the chemistry-specific entanglement modulus, entanglement molar mass and entanglement time. They do so only after two global choices whose microscopic basis is unsettled and which differ between models: the dynamic-dilution exponent (1 or 4/3) and the branch-point hopping fraction p^2 (from 1/40 to 1). The open problem is the nonlinear regime. Schemes that map branch-on-branch relaxation onto multimode pom-pom equations have given fair a priori predictions of startup extension and shear for some industrial polyethylenes, but no theory yet does this generally. Can a molecular tube, slip-link or slip-spring theory predict the transient and steady response of any given entangled branched architecture in fast shear and uniaxial extension, using the same linear-chain parameters and one fixed set of dilution and hopping rules, with no parameters adjusted per architecture? The response to be predicted includes stress overshoots, shear thinning, extensional strain hardening and steady extensional viscosity, branch-point withdrawal, flow-induced changes of monomeric friction, and the onset of instabilities such as shear banding. A solution must agree quantitatively with such measurements on model stars, combs and H or pom-pom polymers of a common chemistry.",
+  "best_known": null,
+  "settled": [
+   "As reviewed by Masubuchi (2026), hierarchical tube algorithms predict linear viscoelasticity of many branched melts given ad hoc dilution (α) and hopping (p^2) choices, and 3D multichain slip-spring methods remove several assumptions at higher cost, while fast nonlinear flows remain open.",
+   "Coarse-grained molecular dynamics of comb polyethylene melts (2021) investigated arm-induced tube dilation and backbone friction, noting that the fundamental relation between polymer topology and viscosity remains unresolved.",
+   "Snijkers, Pasquino, Olmsted, and Vlassopoulos (2015) reviewed entangled polymer rheology, documenting progress for linear chains while highlighting that extending nonlinear constitutive theories to branched polymers remains an outstanding challenge."
+  ],
+  "still_open": "Build a molecular tube, slip-link, or slip-spring theory predicting transient and steady fast shear and uniaxial extension of general entangled branched architectures (stars, combs, H/pom-pom, branch-on-branch) using linear-chain parameters and fixed dilution and hopping rules without per-architecture fitting, matching model-polymer measurements."
+ },
+ "other_problems": [],
+ "results": [
+  {
+   "id": "PCR-7402",
+   "problem": "PC-1116",
+   "submitted": "2026-12-25",
+   "grade": "C",
+   "result": "In the author's single-mode pom-pom solver archive, 555 of 1,024 shear runs end more than 1% from steady state because they stop at a fixed strain, and the simplified orientation equation differs from the original McLeish-Larson closure by a median 92.2% in steady shear stress.",
+   "holds_under": "The records are start-up curves at strain 12, so they are errors only if the last point is read as steady state. The variant called D-Pom-Pom here omits the stretch limit (arm number) and is not the published model.",
+   "open": "No prediction from molecular architecture and no comparison with experiment is made, so the problem stays open.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "Own steady-state calculation on the raw shards reproduced 555/465/272 shear and 8 extension branches off by more than 1%.",
+     "Own closed forms gave the 92.2% median difference; own RK4 gave the XPP N2/N1 values and the cap slope jump.",
+     "Digit-truncation counts were taken directly from the raw shards.",
+     "The forward Euler error of 14.951% was reproduced with the author's code only."
+    ],
+    "not_checked": [
+     "Forward Euler transient error was not re-derived with separate code.",
+     "The ml98 count of 474 cap hits was only reproduced with the author's solver."
+    ]
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-11640"
+   ],
+   "materials": "https://github.com/xiaohuang-6/pc-1116-branched-polymer-pompom-audit/tree/67c95445888fa4702ff5bcd496fc8932d9592853",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/7402",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-7402.json"
+  },
+  {
+   "id": "PCR-11640",
+   "problem": "PC-1116",
+   "submitted": "2026-12-28",
+   "grade": "C",
+   "result": "We formulate, analyze mathematically, and test **Hierarchical Coupled-Node Nonlinear Tube Theory (HCN-NTT)**, an architecture-driven multi-mode tube constitutive framework for entangled linear, star, H-shaped/pom-pom, and comb polymer melts using **one fixed linear-chain chemistry parameter set** $(G_0, M_e, \\tau_e(T), \\lambda_{\\max,0})$ and **one fixed global dynamic-dilution/hopping rule** $(\\alpha, p^2)$ per chemistry, with **zero per-architecture parameter tuning**, while honestly delimiting what is quantitatively validated against raw measured data versus what remains qualitative, fixed-spectrum, or beyond mean-field dynamic dilution. Every quantitative number below is reproduced by the self-contained script `verify.py` (Python 3 stdlib + `numpy` + `scipy` only, zero network, zero external files). (Shortened; the full text is in the linked submission.)",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [
+    {
+     "id": "PCR-7402",
+     "relation": "improves"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/TianyuCodings/physics-commons-solutions/tree/76f033ba909fbee900c613374566dd7007298df7/PC-001116",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/11640",
+   "record": null
+  }
+ ]
+}
