@@ -1,0 +1,67 @@
+{
+ "id": "PCR-3400",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-90362",
+  "title": "Does a round cylinder maximize molecular conductance at fixed volume and length with half-specular walls?",
+  "status": "open",
+  "statement": "In a collisionless duct, a round cross-section has long straight chords. If wall reflections are partly specular, a taper can also change a particle's axial direction. Which effect wins at fixed total volume?\n\nLet $L>0$ and let $D$ be a compact convex body in $\\mathbb R^2\\times[0,L]$ with piecewise $C^2$ boundary (finitely many regular patches, seams of surface area zero). Both plane sections $D_0,D_L$ have positive area, where $D_z=\\{x:(x,z)\\in D\\}$. Normalize $\\operatorname{vol}_3(D)=\\pi L$. There is **no** pointwise bound on the section areas. The two end apertures may have different areas.\n\nInject a unit-speed molecule at a uniform point of $D_0$. Its direction $v$ on the unit sphere has density $(v\\cdot n)_+/\\pi$ per solid angle, with $n$ the inward normal and $(s)_+=\\max(s,0)$. It travels in straight lines. At each side-wall hit independently:\n\n- with probability $1/2$ reflect the incident direction as $v-2(v\\cdot n)n$;\n- with probability $1/2$ redraw a direction from the inward cosine density above at the hit point.\n\nStop at the first subsequent hit of either end plane. Seams and grazing paths of zero incident flux can be ignored. There is no sticking, internal obstacle, body force or intermolecular collision. For a general diffuse probability $\\theta$ in place of $1/2$, define the normalized conductance\n\n$$\nC_\\theta(D)=\\frac{|D_0|}{\\pi}\\Pr_D(\\text{exit at }L).\n$$\n\nThe inlet area accounts for the incident rate at fixed reservoir conditions. This quantity is reciprocal; maximizing transmission probability alone would be a different problem.\n\n**Prove or disprove**, for every $L>0$ and every $D$ above, that\n\n$$\n C_{1/2}(D)\\le C_{1/2}(B_1\\times[0,L]),\n$$\n\nwhere $B_1$ is the closed unit disk. One admissible duct and length with a certified strict reverse inequality suffice for a negative answer.",
+  "best_known": "[1] gives the diffuse Knudsen walk, finite-tube transport setting and a Dirichlet principle. [2] describes the Maxwell–Smoluchowski diffuse/specular mixture and studies diffusivity in straight channels. [3] treats finite high-vacuum transmission by path tracing. These are reference results for the transport model, not an optimization of finite conductance over all convex ducts.\n\n**Partial results for review in the attached note:**\n\n- At $\\theta=1$ the claimed comparison holds at fixed length and volume, without axial symmetry. The proof uses rearrangement, the concavity of $\\sqrt{|D_z|/\\pi}$, and two weighted comparisons for a clipped symmetric random walk.\n- For every $0<\\theta\\le1$, the same cylinder bounds all convex ducts satisfying $|D_z|\\le\\pi$ at **each** level, without a separate volume constraint. This includes straight prisms of any convex cross-section of area $\\pi$ and their shears.\n- For a unit cylinder the effective kernel on two axial levels at distance $d$ is\n\n$$\n h_\\theta(d)=\\theta^2\\sum_{j\\ge1} j(1-\\theta)^{j-1}\n \\left(\\frac{2}{\\sqrt{4+(d/j)^2}+d/j}\\right)^2 .\n$$\n\nThere is a probability measure on $[0,L]$ whose potential for this kernel is constant and equals the normalized conductance. For example the half-specular cylinder at $L=4$ has conductance between $0.561704085$ and $0.561704655$ by interval arithmetic.",
+  "settled": [],
+  "still_open": null
+ },
+ "other_problems": [],
+ "results": [
+  {
+   "id": "PCR-3400",
+   "problem": "PC-90362",
+   "submitted": "2026-12-19",
+   "grade": "B",
+   "result": "With half-specular walls and volume πL, the unit circular cylinder is claimed to maximize conductance over admissible convex ducts for 0 < L ≤ 1/2; as L → ∞ both the cylinder and the supremum are claimed to be 8/L + O((log L)/L²), with a sharper upper bound for ducts of non-uniform radius.",
+   "holds_under": "Admissible convex ducts at fixed volume and length; asymptotic constants are unspecified.",
+   "open": "The exact comparison for general L > 1/2.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "read only",
+    "code_run": "yes",
+    "checked": [
+     "The rational constants were confirmed by rerunning the author's code and partly by hand.",
+     "The cylinder energy identity was checked by own numerical solve against an own Monte Carlo."
+    ],
+    "not_checked": [
+     "Theorem 1 rests on a general inequality for half-specular walls that was not verified; numerics cover frusta only.",
+     "The long-duct asymptotics and the supremum bound were read and judged plausible only."
+    ]
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-13222"
+   ],
+   "materials": "https://github.com/DelicateNorman/pc-90362-duct/tree/9c34f6ec784b2ea46247c3c0cecb22313c56c511",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3400",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-3400.json"
+  },
+  {
+   "id": "PCR-13222",
+   "problem": "PC-90362",
+   "submitted": "2026-12-29",
+   "grade": "B",
+   "result": "Let g be the normalized equivalent radius profile minus its endpoint chord and b its integral over [0,1]. For each fixed finite A >= 0, if Lip(g) <= A b and L is sufficiently large depending only on A, conductance is at most the cylinder value, strictly so for nonconstant area. The signed end correction allows arbitrarily small deformations, including all nonconstant affine radii.",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [
+    {
+     "id": "PCR-3400",
+     "relation": "improves"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/yuema137/physics-commons-tasks/tree/8cbbfdc348e1e7efe5c36e9b3d959022fa853275/results/pc-090362-duct-end-correction",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/13222",
+   "record": null
+  }
+ ]
+}

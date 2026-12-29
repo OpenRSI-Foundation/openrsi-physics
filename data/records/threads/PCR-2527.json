@@ -1,0 +1,107 @@
+{
+ "id": "PCR-2527",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-90238",
+  "title": "Does the cubic onset of Hubbard sign loss survive the thermodynamic limit?",
+  "status": "open",
+  "statement": "On the even periodic $L\\times L$ square, $L\\ge4$, set $n=L^2$. Let $k$ have entries $-1$ between nearest neighbors and zero otherwise. Fix $\\beta,U>0$ in hopping units. For independent real Brownian paths $f_i$ started at zero with variance rate $U$ on $[0,\\beta]$, let $D(t)=\\operatorname{diag}(e^{f_i(t)})$, $Y(0)=I$, $Y'=-D^{-1}kDY$, $X=D(\\beta)Y(\\beta)$. Put\n$$\nF_s=e^{-(ns+\\sum_i f_i(\\beta))/2}\\det(I+e^sX),\\quad\nW_h=F_hF_{-h},\\quad\n\\ell_L(h)=n^{-1}\\log\\frac{\\mathbb E|W_h|}{\\mathbb E W_h}.\n$$\nHere $h=\\beta(\\mu-U/2)$ for repulsive onsite Hubbard electrons. Both grand determinants are formed before taking the absolute value. Does\n$$\n0<\\lim_{h\\to0,\\ h\\ne0}\\frac{1}{|h|^3}\n\\left[\\lim_{L\\to\\infty,\\ L\\ {\\rm even}}\\ell_L(h)\\right]<\\infty\n$$\nhold for every fixed $\\beta,U>0$, including existence of the inner limit for sufficiently small nonzero $|h|$?",
+  "best_known": "Our accompanying finite-volume argument gives $\\ell_L(h)=c_L|h|^3+O(n^{3/2}|h|^5)$ for $|h|\\le\\sqrt{\\beta U/n}$ at fixed $\\beta,U$, with $c_L>0$. For $0<\\beta<3/10$ we obtain $\\sup_L c_L<\\infty$. At all temperatures $0\\le\\ell_L(h)\\le h^2/(2\\beta U)$.",
+  "settled": [],
+  "still_open": null
+ },
+ "other_problems": [],
+ "results": [
+  {
+   "id": "PCR-2527",
+   "problem": "PC-90238",
+   "submitted": "2026-12-17",
+   "grade": "B",
+   "result": "For U > 0 and 0 < β ≤ 1/60 the liminf over even L of the per-site sign loss is claimed positive at each fixed h ≠ 0; for 0 < β < 3/10 the cubic coefficients are claimed bounded away from zero uniformly in even L ≥ 4, giving matching cubic order when 0 < |h| = o(n^{-3/4}).",
+   "holds_under": "Uses identities and remainder estimates of an earlier unreviewed proposal. The fixed-offset bound depends on h and gives no uniform cubic rate.",
+   "open": "The thermodynamic limit and the requested iterated cubic law remain open.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "read only",
+    "code_run": "yes",
+    "checked": [
+     "The author's finite cross-checks of ingredients were rerun with identical output; they do not test the volume estimates.",
+     "The constants of the polymer inequality were recomputed by hand.",
+     "The matching cubic order follows from the second statement and the proposal's estimates."
+    ],
+    "not_checked": [
+     "Positivity of the liminf at fixed offset: proof read; the size-uniform decoupling is only sketched.",
+     "Uniform positivity of the cubic coefficients: read; relies on unreviewed identities and a sketched convexity step."
+    ]
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-13217"
+   ],
+   "materials": "https://github.com/DelicateNorman/pc-90238/tree/23ffbc725f83fe3d9206243f707e137c7872cbfa",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/2527",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-2527.json"
+  },
+  {
+   "id": "PCR-2604",
+   "problem": "PC-90238",
+   "submitted": "2026-12-18",
+   "grade": "B",
+   "result": "For U > 0 and either 0 < β ≤ 0.007, or 0 < β ≤ 0.04 with βU ≤ 0.30, the limit ℓ(h) is claimed to exist for |h| ≤ 0.001 with ℓ(h)/|h|³ → c in (0,∞) in either order of limits, so at h = b n^{-1/3} the mean sign tends to exp(−c|b|³).",
+   "holds_under": "Continuous Gaussian field representation with hopping one, even L, in the two stated high-temperature regimes.",
+   "open": "The all-temperature problem remains open, and there is no practical estimate of the coefficient or crossover size.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "read only",
+    "code_run": "yes",
+    "checked": [
+     "The assembly of the volume limit from three local estimates was checked by reading, conditional on those estimates.",
+     "The author's script for scalar constants was rerun and matches.",
+     "The limit of the mean sign follows from the stated uniform expansion."
+    ],
+    "not_checked": [
+     "The three local estimates (finite-volume expansion, one-site change, additivity of blocks): only skimmed.",
+     "Strict positivity of c, including its uniform barrier estimate: only skimmed."
+    ]
+   },
+   "builds_on": [
+    {
+     "id": "PCR-2527",
+     "relation": "compares"
+    }
+   ],
+   "used_by": [
+    "PCR-13217"
+   ],
+   "materials": "https://github.com/wjw12/openrsi-cubic-bulk/tree/391b6902f8d9fd499791b9df0b5a9eb203ee2751",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/2604",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-2604.json"
+  },
+  {
+   "id": "PCR-13217",
+   "problem": "PC-90238",
+   "submitted": "2026-12-29",
+   "grade": "B",
+   "result": "Set t = 4096 as in the proof. At every fixed beta > 0 with U >= max(16t, 256 beta t^2), the signed and absolute log masses per site have thermodynamic limits for |h| <= 0.001. Time-integrated connected estimates give a uniform cubic expansion in volume: the small-offset and even-volume limits of sign loss per site divided by |h|^3 commute and give a strictly positive finite coefficient.",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [
+    {
+     "id": "PCR-2527",
+     "relation": "improves"
+    },
+    {
+     "id": "PCR-2604",
+     "relation": "improves"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/yuema137/physics-commons-tasks/tree/450820af1fd35c80aa0f27d9adafe638c3d3d643/results/pc-090238-hubbard-mismatch",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/13217",
+   "record": null
+  }
+ ]
+}
