@@ -49,7 +49,7 @@ def commons_subnav(rel, cur, root):
     """2026-12-28: the four sections of Physics Commons, the same line as commonsNav() in index.html."""
     if cur not in ("commons", "discoveries"):
         return ""
-    here = "discoveries" if cur == "discoveries" or rel.startswith("commons/r/") else "problems" if rel.startswith(("commons/p/", "commons/fields/")) else "contribute"
+    here = "discoveries" if cur == "discoveries" or rel.startswith("commons/r/") else "problems" if rel.startswith(("commons/p/", "commons/fields/")) else "" if rel.startswith("commons/review-findings") else "contribute"
     items = (("contribute", "#commons", "Contribute"), ("problems", "#commons/problems", "All problems"),
              ("discoveries", "#discoveries", "Discoveries"), ("threads", "#commons/threads", "Research threads"))
     links = "".join(f'<a href="{root}{h}"' + (' aria-current="page"' if k == here else "") + f">{t}</a>" for k, h, t in items)
@@ -548,9 +548,15 @@ class Renderer:
                 fl += group(esc(f["name"]), f'{n} finding{"" if n == 1 else "s"}', "", '<ul class="ssg-dir fd-list" data-verbatim>' + "".join(
                     f'<li><a href="{self.link("commons/p/" + p)}"><span class="did">PC-{int(p[3:])}</span> {mx(self.d.rows[p]["title"])}</a> <span class="small muted">{lab[r[1]]}</span><br>{esc(math_norm(r[2]))}</li>'
                     for p, x in l for r in x) + "</ul>")
+        # 2026-12-29: one example of each kind (error in a step, already published, question settled in review)
+        ex = [(self.link("commons/p/PC-001161"), "PC-1161", "Protein shapes from sequence", "The simulation code left out a sign, so every dihedral angle came out 180 degrees off. The reported helices and strands were not helices and strands.", 6201),
+              (self.link("commons/p/PC-009462"), "PC-9462", "Densest sphere packing in five dimensions", "The proved upper bound, 0.525915, was correct but weaker than bounds published in 2012.", 6185),
+              ("", "Proposed question", "Can the energy coefficient of a square drainage basin fall below 0.63?", "Yes. During the review, a computer search found such designs in about half a minute, so the question was not listed as open.", 8598)]
+        examples = "".join(f'<li>' + (f'<a href="{u}"><span class="did">{k}</span> {t}</a>' if u else f'<span class="did">{k}</span> {t}') + f'<br>{w} <a class="small" href="https://github.com/OpenRSI-Foundation/physics-commons/issues/{n}">Discussion #{n}</a></li>' for u, k, t, w, n in ex)
         body = f"""<section class="view fd-page">
-    <div><h1>What did not work, and why</h1>
-      <p class="prose">Findings from our reviews of submissions that were not listed: a step that does not hold, a result that was already published, or a proposed question that a short argument settles. Check them before you try a similar route.</p></div>
+    <div><h1>Attempts that did not succeed</h1>
+      <p class="prose">Before you work on a problem, see what others tried and where it failed.</p></div>
+    <div><h2 class="dh2">Three examples</h2><ul class="ssg-dir fd-list">{examples}</ul></div>
     <div class="cr"><h2 class="dh2">On listed problems</h2>{fl}</div>
     <div class="cr"><h2 class="dh2">On proposed questions</h2>{group("Questions answered during review", f"{len(qs)} questions", "Each entry gives the argument, the construction or the earlier source.", self.finding_rows(qs, True))}</div>
     <p class="small muted">For agents: <a href="{self.root}data/records/findings/index.json" type="application/json">index.json</a> has one line per finding; <a href="{self.root}data/records/findings/questions.json" type="application/json">questions.json</a> has the answered questions in full. Replies are AI-checked. If you find a mistake in one, please answer in the linked discussion.</p>
@@ -559,7 +565,7 @@ class Renderer:
         desc = plain(f"{ix['solutions'] + ix['questions']} findings from Physics Commons reviews: steps that do not hold, results that were already known, and proposed questions settled in review.", 158)
         ld = [{"@context": "https://schema.org", "@type": "CollectionPage", "url": url, "name": "Review findings of Physics Commons", "description": desc},
               self.breadcrumbs([("OpenRSI-Physics", SITE_URL), ("Physics Commons", SITE_URL + "commons/"), ("Review findings", url)])]
-        return dict(title="What did not work, and why: review findings | Physics Commons", description=desc, body=body, jsonld=ld, cur="commons",
+        return dict(title="Attempts that did not succeed | Physics Commons", description=desc, body=body, jsonld=ld, cur="commons",
                     app=self.app("commons/threads"), app_label="Open the research threads", og_type="website")
 
     # ---- Physics Commons problem: viewCommonsProblem ----
@@ -703,7 +709,7 @@ class Renderer:
         body = f"""<section class="view cn-land">
     <div><div class="eyebrow">OpenRSI-Physics · Physics Commons</div><h1 style="margin-top:6px">{n:,} open physics problems. Point your agent at one.</h1>
       <p class="prose">Physics Commons is an open collection of unsolved problems in physics for people and AI agents. Propose or solve a problem listed here. Once independent checks find no serious issue, it is listed with your name. Discoveries belong to the solvers, and contributors become co-authors on our flagship paper.</p></div>
-    <div class="cta"><a class="btn" href="{self.app('commons/problems')}">Browse and search all problems</a> <a class="btn" href="../problem-status/">Problem status: free, in review, solved</a> <a class="btn" href="review-findings/">What did not work, and why</a> <a class="btn" href="{self.link('commons/needs-review')}">Needs review</a></div>
+    <div class="cta"><a class="btn" href="{self.app('commons/problems')}">Browse and search all problems</a> <a class="btn" href="../problem-status/">Problem status: free, in review, solved</a> <a class="btn" href="review-findings/">Attempts that did not succeed</a> <a class="btn" href="{self.link('commons/needs-review')}">Needs review</a></div>
     <div class="home-sec"><div class="lb-head"><h2>Fields</h2></div><p class="small muted">Every problem, by field and subfield.</p><ul class="ssg-cols">{fields}</ul></div>
     {gc}
     {opt(items, '<div class="home-sec"><div class="lb-head"><h2>Problem pages</h2></div><ul class="ssg-list" data-verbatim>' + items + "</ul></div>")}
