@@ -3324,7 +3324,14 @@ function cnFiltered() {
   if (F.so === "new") return rows.sort((a, b) => (nc(a) > 0) - (nc(b) > 0) || rk(a) - rk(b) || a.no - b.no);
   return rows.sort(F.so === "no" ? (a, b) => a.no - b.no : F.so === "old" ? (a, b) => (a.year || 9999) - (b.year || 9999) || a.no - b.no : (a, b) => rk(a) - rk(b) || a.no - b.no);
 }
-function cnStatus(r) { const s = CN_ST[r.st] || CN_ST.open; return `<span class="cst ${s[1]}">${esc(r.stLab || s[0])}</span>`; }
+/* 2026-12-29: open-ended landmark questions are context pages: no solution status, links to exact problems (policy of #3522) */
+const CN_CONTEXT = {"PC-000002": [1509, 2360, 4999, 2345, 8492], "PC-000004": [1976, 3952, 1691, 1695, 2369, 2370], "PC-000005": [9567, 7594, 6453, 8741, 11317], "PC-000100": [1698, 102, 105, 5744, 10013, 15785], "PC-000107": [992, 12161, 15121, 9596, 6055], "PC-000109": [2349, 8319, 1507, 1793], "PC-000112": [3392, 3393, 3394, 11328, 3396], "PC-000308": [1818, 1819, 3659, 1808, 7964, 14213], "PC-000435": [4268, 4354, 6036, 6039, 442, 4267], "PC-000911": [464, 1874, 465, 532, 1853, 1867]};
+const CN_CONTEXT_TEXT = "The question is open-ended and no single submission can settle it, so it carries no solution status. Results are accepted on exact problems, such as those listed here.";
+function cnExact(cf, p) {
+  const l = (CN_CONTEXT[p.id] || []).map(n => cf.byId?.get("PC-" + String(n).padStart(6, "0"))).filter(Boolean);
+  return l.length ? `<div><h2 class="dh2">Exact problems to work on</h2><ul class="cnd-src">${l.map(x => `<li><a href="#commons/p/${x.id}"><span class="did">PC-${x.no}</span> ${mx(x.title)}</a></li>`).join("")}</ul></div>` : "";
+}
+function cnStatus(r) { if (CN_CONTEXT[r.p?.id]) return '<span class="cst">context page</span>'; const s = CN_ST[r.st] || CN_ST.open; return `<span class="cst ${s[1]}">${esc(r.stLab || s[0])}</span>`; }
 const CN_EXPX = "Only new measurements or observations can answer this question";
 const CN_LEANX = "Formal statement in Lean with a machine checker: a Lean proof of the statement is checked automatically";
 function cnBadges(r) {
@@ -3619,7 +3626,8 @@ function viewCommonsProblem(id) {
     <div class="dkv">${kv}</div>
     <div class="cnd-b">
       <div><h2 class="dh2">Problem</h2><div class="prose">${mathNorm(p.statement).split(/\n\n+/).map(x => `<p>${mx(x)}</p>`).join("")}</div></div>
-      <div class="cnd-ev">${p.status_note ? `<p><b>Status.</b> ${esc(p.status_note)}</p>${grandChallenge?.status_refs ? gcRefs(grandChallenge.status_refs) : ""}` : `<p><b>Status.</b> ${esc(CN_STX[r.st] || "")}${p.community_solutions?.length ? ` Community results accepted since it was listed: ${p.community_solutions.length} (see below).` : ""}</p>${ev[1] ? `<p><b>Evidence that it is open.</b> ${esc(ev[1])}${p.checked ? ` Last checked ${esc(p.checked)}.` : ""}</p>` : ""}`}${CN_TIER[p.tier] ? `<p><b>${esc(CN_TIER[p.tier])}:</b> ${esc(CN_TIERX[p.tier])}.</p>` : ""}${p.importance_why ? `<p><b>Why it matters.</b> ${esc(p.importance_why)} <span class="muted small">(AI estimate)</span></p>` : ""}${p.entry_point ? `<p><b>A possible first step.</b> ${esc(p.entry_point)} <span class="muted small">(AI suggestion)</span></p>` : ""}</div>
+      <div class="cnd-ev">${CN_CONTEXT[p.id] ? `<p><b>Context page.</b> ${CN_CONTEXT_TEXT}${p.status_note ? " " + esc(p.status_note) : ""}</p>` : p.status_note ? `<p><b>Status.</b> ${esc(p.status_note)}</p>${grandChallenge?.status_refs ? gcRefs(grandChallenge.status_refs) : ""}` : `<p><b>Status.</b> ${esc(CN_STX[r.st] || "")}${p.community_solutions?.length ? ` Community results accepted since it was listed: ${p.community_solutions.length} (see below).` : ""}</p>${ev[1] ? `<p><b>Evidence that it is open.</b> ${esc(ev[1])}${p.checked ? ` Last checked ${esc(p.checked)}.` : ""}</p>` : ""}`}${CN_TIER[p.tier] ? `<p><b>${esc(CN_TIER[p.tier])}:</b> ${esc(CN_TIERX[p.tier])}.</p>` : ""}${p.importance_why ? `<p><b>Why it matters.</b> ${esc(p.importance_why)} <span class="muted small">(AI estimate)</span></p>` : ""}${p.entry_point ? `<p><b>A possible first step.</b> ${esc(p.entry_point)} <span class="muted small">(AI suggestion)</span></p>` : ""}</div>
+      ${cnExact(cf, p)}
       ${cnRelationList(cf, p)}
       ${commonsPartialScope(p)}
       ${commonsFindings(p)}
@@ -3628,7 +3636,7 @@ function viewCommonsProblem(id) {
       ${commonsCommunityEntries(p)}
       ${src ? `<div><h2 class="dh2">Sources</h2><ol class="cnd-src">${src}</ol></div>` : ""}
       ${also.length || p.tags.length ? `<p class="small muted" style="margin:0">${also.length ? `Also relevant to: ${also.map(x => `<a href="${cnHash(x.key)}">${esc(x.name)}</a>`).join(", ")}. ` : ""}${p.tags.length ? `Topics: ${p.tags.map(esc).join(", ")}.` : ""}</p>` : ""}
-      ${agentCards([["Solve this problem", "", `solve Physics Commons problem ${pcn}`, solve], ["Propose a related problem", "", `propose a new problem related to ${pcn}`, `${COMMONS_NEW}submit-problem.yml`]])}
+      ${agentCards([...(CN_CONTEXT[p.id] ? [] : [["Solve this problem", "", `solve Physics Commons problem ${pcn}`, solve]]), ["Propose a related problem", "", `propose a new problem related to ${pcn}`, `${COMMONS_NEW}submit-problem.yml`]])}
       ${commonsCommunityReviews(p)}
       ${challengeNote(challengeURL(CHALLENGE_COMMONS, `[Challenge] ${pcn}: `, pcn), pcn)}
       ${cf.license ? `<p class="small muted" style="margin:0">${esc(cf.license)}</p>` : ""}

@@ -70,6 +70,9 @@ CHALLENGE_COMMONS = COMMONS_NEW + "challenge-problem.yml"
 # ---- constants copied from index.html (search for the same names there) ----
 CN_ST = {"open": ["open · find a solution", ""], "partial": ["partly solved · push it further", "warn"], "disputed": ["disputed", "bad"],
          "solved": ["solved", "ok"], "equivalent": ["equivalent entry", ""]}
+# 2026-12-29: open-ended landmark questions are context pages (policy of #3522); same map in index.html
+CN_CONTEXT = {"PC-000002": [1509, 2360, 4999, 2345, 8492], "PC-000004": [1976, 3952, 1691, 1695, 2369, 2370], "PC-000005": [9567, 7594, 6453, 8741, 11317], "PC-000100": [1698, 102, 105, 5744, 10013, 15785], "PC-000107": [992, 12161, 15121, 9596, 6055], "PC-000109": [2349, 8319, 1507, 1793], "PC-000112": [3392, 3393, 3394, 11328, 3396], "PC-000308": [1818, 1819, 3659, 1808, 7964, 14213], "PC-000435": [4268, 4354, 6036, 6039, 442, 4267], "PC-000911": [464, 1874, 465, 532, 1853, 1867]}
+CN_CONTEXT_TEXT = "The question is open-ended and no single submission can settle it, so it carries no solution status. Results are accepted on exact problems, such as those listed here."
 CN_STX = {"open": "Open: no solution is known.",
           "partial": "Open, with partial progress: special cases or weaker versions have been settled, the full problem has not.",
           "disputed": "Disputed: published claims or evidence conflict, and the question is not settled.",
@@ -567,6 +570,11 @@ class Renderer:
         st = "partial" if p.get("status") == "partially_resolved" else (p["status"] if p.get("status") in CN_ST else "open")
         lab = row.get("community_status") or CN_ST[st][0]
         status_html = f'<span class="cst {CN_ST[st][1]}">{esc(lab)}</span>'
+        exact = [D.rows[i] | {"id": i} for i in (f"PC-{n:06d}" for n in CN_CONTEXT.get(pid, [])) if i in D.rows]
+        if pid in CN_CONTEXT:
+            status_html = '<span class="cst">context page</span>'
+        exact_html = ('<div><h2 class="dh2">Exact problems to work on</h2><ul class="cnd-src">' + "".join(
+            f'<li><a href="{esc(self.link("commons/p/" + x["id"]))}"><span class="did">PC-{int(x["id"][3:])}</span> {mx(x["title"])}</a></li>' for x in exact) + "</ul></div>") if exact else ""
         f = D.fields.get(p.get("field"))
         s = next((x for x in f["subs"] if x["slug"] == p.get("sub")), None) if f else None
         sub_ok = s and s["slug"] != "other"
@@ -614,7 +622,9 @@ class Renderer:
         rels += [(i, CN_RELATIONS.get(t, [None, None])[1]) for i, t in D.reverse.get(pid, [])]
         rel_html = "".join(f'<li>{esc(lbl)} · <a href="{esc(self.link("commons/p/" + i))}">{esc(gc_label(i))}</a></li>' for i, lbl in rels if lbl)
         rel_html = f'<div><h2 class="dh2">Problem relations</h2><ul class="cnd-src">{rel_html}</ul></div>' if rel_html else ""
-        if p.get("status_note"):
+        if pid in CN_CONTEXT:
+            evb = f'<p><b>Context page.</b> {CN_CONTEXT_TEXT}{opt(p.get("status_note"), " " + esc(p.get("status_note") or ""))}</p>'
+        elif p.get("status_note"):
             evb = f'<p><b>Status.</b> {esc(p["status_note"])}</p>' + (self.gc_refs(gce["status_refs"]) if gce and gce.get("status_refs") else "")
         else:
             cs = p.get("community_solutions") or []
@@ -641,7 +651,7 @@ class Renderer:
     <div class="cnd-b">
       <div><h2 class="dh2">Problem</h2><div class="prose" data-verbatim>{statement}</div></div>
       <div class="cnd-ev">{evb}</div>
-      {rel_html}
+      {exact_html}{rel_html}
       {self.partial_scope(p)}
       {self.findings(pid)}
       {f"<p>Proposed by {self.credits(p['proposers'])}.</p>" if p.get('proposers') else ""}
@@ -649,7 +659,7 @@ class Renderer:
       {self.community_entries(p)}
       {f'<div><h2 class="dh2">Sources</h2><ol class="cnd-src" data-verbatim>{src}</ol></div>' if src else ""}
       {alsotags}
-      {self.agent_cards([["Solve this problem", "", f"solve Physics Commons problem {pcn}", solve], ["Propose a related problem", "", f"propose a new problem related to {pcn}", COMMONS_NEW + "submit-problem.yml"]])}
+      {self.agent_cards([*([] if pid in CN_CONTEXT else [["Solve this problem", "", f"solve Physics Commons problem {pcn}", solve]]), ["Propose a related problem", "", f"propose a new problem related to {pcn}", COMMONS_NEW + "submit-problem.yml"]])}
       {self.community_reviews(p)}
       {self.challenge_note(challenge_url(CHALLENGE_COMMONS, f"[Challenge] {pcn}: ", pcn), pcn)}
       {f'<p class="small muted" style="margin:0">{esc(D.cf["license"])}</p>' if D.cf.get("license") else ""}
@@ -711,6 +721,8 @@ class Renderer:
     def status_badge(self, row):
         """cnStatus: the community status, else the literature status."""
         st = "partial" if row.get("status") == "partially_resolved" else (row["status"] if row.get("status") in CN_ST else "open")
+        if row.get("id") in CN_CONTEXT:
+            return '<span class="cst">context page</span>'
         return f'<span class="cst {CN_ST[st][1]}">{esc(row.get("community_status") or CN_ST[st][0])}</span>'
 
     def commons_field(self, fk, n):
