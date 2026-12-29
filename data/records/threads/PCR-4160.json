@@ -1,0 +1,102 @@
+{
+ "id": "PCR-4160",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-6852",
+  "title": "Scalable stabilizer codes with universal unitary gates that preserve local stochastic noise",
+  "status": "solved",
+  "statement": "Take a family of qubit stabilizer codes, defined by commuting Pauli checks, with growing code distance. Under local stochastic noise the probability that every qubit in a specified set of size w is hit by an error is at most p^w. The family has a threshold if, below a fixed positive p, increasing the code size makes the decoded error arbitrarily small. Let p_th > 0 be a threshold for the stated local stochastic physical error model and decoder. A gate family preserves local noise if the following holds for each logical gate generator, every sufficiently small input fault rate p and every admissible local stochastic noise process of rate at most p. The noisy implementation of the code-preserving unitary U, relative to ideal U, must have an effective stochastic physical error E satisfying Pr[A ⊆ supp(E)] ≤ f(p)^|A| for every set A of output physical qubits. Here 0 ≤ f(p) < 1 is independent of block size and of the admissible fault distribution, and f(p) → 0 as p → 0⁺, uniformly across sizes. Measure the support in the actual propagated stochastic error ensemble before the ordinary recovery following the gate, and specify the input fault locations and noise assumptions during the implementation. This guarantees f(p) < p_th for sufficiently small p. If an after-recovery formulation is chosen instead, name the recovery, specify the representation, and bound its residual physical errors together with its decoded logical error. A fixed below-threshold bound for all sufficiently small p would also suffice for the narrower threshold implication. Does there exist a thresholded stabilizer-code family with a universal set of code-preserving unitary gates of this kind? Each gate acts on the same encoding, with interblock gates and ordinary error correction between gates allowed. A family with distance proportional to block size is a candidate because it has a bounded supply of nearly nonoverlapping representatives of every logical Pauli in the sense of code disjointness.",
+  "best_known": null,
+  "settled": [
+   "A concatenated stabilizer-code family with distance at least 3^r has three code-preserving unitary generators that are universal on all logical qubits and turn local stochastic input noise of rate p into noise of rate at most sqrt(2p) before recovery, uniformly in the size. The decoded error vanishes with growing size for p below 1/22050, with ideal gates and ideal recovery between generators.",
+   "On one-point CSS codes from the Garcia-Stichtenoth tower over GF(64), code-preserving Clifford gates with uniformly bounded two-sided spread keep the logical diagonal algebra invariant at all sufficiently large levels, because any logical basis mixing needs site degree at least 9n/3136.",
+   "Panteleev and Kalachev construct asymptotically good quantum LDPC codes. Linear distance removes the divergent-disjointness hypothesis by the n/d bound, but the construction addresses code parameters.",
+   "Depth-one unitary layers with different partitions generate universality for explicit fixed CSS codes. The paper tests correctability and circuit-level noise for a small code. It leaves the bounded-width scalable family to future work.",
+   "Asymptotically good CSS codes have addressable depth-one logical CCZ gates. Their Theorem 1.1 supplies a non-Clifford gate rather than the full set of logical generators.",
+   "Conditional on product expansion, almost-good quantum LDPC codes support independently addressable transversal CCZs on selected triples. The magic-state applications and restricted logical gates leave native universality unresolved."
+  ],
+  "still_open": "The question as posed is answered. Not settled here: families with bounded word length for addressed gates, constant rate or linear distance, and a threshold with noisy gates and noisy recovery."
+ },
+ "other_problems": [],
+ "results": [
+  {
+   "id": "PCR-4160",
+   "problem": "PC-6852",
+   "submitted": "2026-12-20",
+   "grade": "B",
+   "result": "Linear-distance stabilizer families have a code-capacity threshold at least 4^(-1/δ) under local stochastic unitary noise. Hierarchy-asymmetry distance bounds exclude certain Hadamard plus T or CCZ combinations, coisotropic coordinate planes obstruct universality, and a Lift_8 construction gives [[8m,6k]] codes including an exact [[120,6,12]] example.",
+   "holds_under": "Ideal syndrome recovery, no noisy or efficient decoder. The transversal exclusions need d(S_X), d(S_Z) ≥ 3 and d_X ≥ 2 and full support. The asymptotic family relies on an existing algebraic-geometry code theorem.",
+   "open": "It does not settle whether scalable codes with noise-preserving universal unitary gates exist.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "The threshold, light-cone and hierarchy bounds were checked by reading the proofs.",
+     "The exclusion theorems and the coisotropy obstruction were checked analytically.",
+     "The [[120,6,12]] code was rebuilt independently, and the 110-code catalog bound was recomputed independently.",
+     "The author's verifier was rerun with byte-identical output."
+    ],
+    "not_checked": [
+     "No growing algebraic-geometry code family was generated; the asymptotic bounds are derivations from a cited theorem."
+    ]
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-11010",
+    "PCR-11041"
+   ],
+   "materials": "https://github.com/xiaohuang-6/pc-6852-lagrangian-barrier-css-gates/tree/d1f6c0f89443b43255d2d06f1859620aad1bcbdc",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/4160",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-4160.json"
+  },
+  {
+   "id": "PCR-11010",
+   "problem": "PC-6852",
+   "submitted": "2026-12-27",
+   "grade": "B",
+   "result": "For length n = 56f, pole degree a = 17f and genus g on the specified tower, any nonzero binary bilinear form vanishing on pairs of Z checks has maximum row or column site degree at least (n/2 − a − g)²/n ≥ 9n/3136. Thus a uniformly two-sided bounded-spread code-preserving Clifford on identical tower blocks must preserve the logical computational diagonal algebra at sufficiently large levels. This leaves PC-6852 open.",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [
+    {
+     "id": "PCR-4160",
+     "relation": "improves"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/shiy1022/pc6852/tree/d271583d1f2f0b4c78141e44f3ee2e7b3bfa9134",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/11010",
+   "record": null
+  },
+  {
+   "id": "PCR-11041",
+   "problem": "PC-6852",
+   "submitted": "2026-12-27",
+   "grade": "A",
+   "result": "For every r ≥ 1 we construct a fixed stabilizer code on 15^(r+1)L physical qubits encoding L = Θ(r) logical qubits with distance at least 3^r, whose three code-preserving unitary generators generate a dense projective group on all L logical qubits. Each generator has forward and backward cones of size at most two and maps stochastic input faults of rate p to physical rate at most √(2p) before recovery, with vanishing decoded error for p < 1/22050 under ideal gates and recovery. A five-generator variant uses one layer of disjoint gates of width at most four per generator.",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [
+    {
+     "id": "PCR-4160",
+     "relation": "improves"
+    },
+    {
+     "id": "PCR-11010",
+     "relation": "compares"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/shiy1022/pc6852-cyclic/tree/dc4bc830f957c53cb2734b416ed34076501f7981",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/11041",
+   "record": null
+  }
+ ]
+}

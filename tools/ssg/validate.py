@@ -169,7 +169,8 @@ def validate(site, out=None, reserved=None, page_kb=200, full_commons=None, quie
                 in_title = True
                 continue
             if in_title:     # "<PC-n|Dn>: <quoted title> | <site>": compare the quoted part
-                chunk = re.sub(r"^(?:PC-\d+|D\d+|Problem \d+): ", "", chunk.rsplit(" | ", 1)[0])
+                chunk = re.sub(r"^(?:PCR?-\d+|D\d+|Problem \d+): ", "", chunk.rsplit(" | ", 1)[0])
+                chunk = re.sub(r"\s*(?:\.\.\.|\u2026)$", "", chunk)   # a title cut short still quotes its heading
                 in_title = False
             for m in DEV_FAIL.finditer(chunk):
                 w = m.group(0).lower()

@@ -1,0 +1,73 @@
+{
+ "id": "PCR-6748",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-1424",
+  "title": "Finite-query bound magic from unital qubit channels",
+  "status": "open",
+  "statement": "Let $\\mathcal C$ be the convex hull of the 24 single-qubit unitary Clifford channels, and let $\\mathcal E$ be a unital completely positive trace-preserving qubit channel. Fix the pure qubit target $\\tau=(I+(X+Y+Z)/\\sqrt{3})/2$. Define $F_n(\\mathcal E)$ as the supremum of $\\operatorname{Tr}(\\tau\\sigma)$ over single-qubit output states $\\sigma$ obtained in a branch of nonzero probability from stabilizer preparations, Clifford gates, Pauli measurements, feed-forward and at most $n$ adaptive uses of $\\mathcal E$. The best stabilizer overlap is $f_{\\mathrm{stab}}=(1+1/\\sqrt{3})/2$. For every finite $n\\ge2$, is there a nonempty open region relative to the unital qubit channels immediately outside a facet of $\\mathcal C$ where $F_1(\\mathcal E)>f_{\\mathrm{stab}}$ and $F_n(\\mathcal E)=F_1(\\mathcal E)$?",
+  "best_known": null,
+  "settled": [
+   "The guaranteed radius around the facet center of #6748 improves from base 6 to base 3+sqrt(3) for every finite n. For depolarized rotations about the magic axis with angle between 0 and 2 pi/3, two uses strictly beat one at every noise level below the stabilizer threshold.",
+   "Formulates channel robustness and magic capacity for multi-qubit channels under stabilizer-preserving operations without proving boundness of single-qubit noisy gates.",
+   "Establishes finite-n error lower bounds ruling out exact unit-fidelity unitary purification of full-rank noisy channels, which differs from ruling out any strict fidelity improvement.",
+   "Corollary 1 characterizes when a single query to a channel can probabilistically produce a single-qubit magic state via the Choi-state Triangle Criterion, without treating sequential adaptive multi-query gate distillation."
+  ],
+  "still_open": null
+ },
+ "other_problems": [],
+ "results": [
+  {
+   "id": "PCR-6748",
+   "problem": "PC-1424",
+   "submitted": "2026-12-24",
+   "grade": "A",
+   "result": "For each finite number n of channel uses there is an explicit ball around the barycentre of one facet of the Clifford polytope whose exterior part satisfies F_n = F_1 > f_stab; a normalized Choi trace-norm radius 1/[(1+sqrt(3)) n 6^n] suffices.",
+   "holds_under": "Unital qubit channels near one facet type, fixed finite n; a main state-reduction lemma is taken from earlier work by Campbell and Browne.",
+   "open": "Other facet types are not covered and nothing is claimed for unbounded n.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "Facet rank confirmed by running the author's program.",
+     "Protocol reduction and tying-branch rigidity read, with own exact enumeration for one and two uses.",
+     "Radius bound re-derived.",
+     "Own perturbation tests gave equal one-use and two-use optima above the stabilizer value."
+    ],
+    "not_checked": [
+     "Rigidity for general branch length rests on the written argument and was not machine checked."
+    ]
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-11272"
+   ],
+   "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/3049b2fe683f020211df680533a0d1f6ce5e1d2e/problems/PC-001424-result",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/6748",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-6748.json"
+  },
+  {
+   "id": "PCR-11272",
+   "problem": "PC-1424",
+   "submitted": "2026-12-28",
+   "grade": "C",
+   "result": "1. **Theorem 1 (Exact unital channel-magic collapse and $R_z$ vs. $R_{\\hat{n}_T}$ laws).** Using $+e_3 e_3^T = \\frac{1}{2}(R_I+R_Z)$, $-e_3 e_3^T = \\frac{1}{2}(R_X+R_Y)$, and $\\mathbf{0} = \\frac{1}{4}(R_I+R_X+R_Y+R_Z)$, all `18` signed matrix units $\\pm e_i e_j^T$ lie in $\\mathrm{conv}(\\mathcal{C}_1)$. In the reference-first Choi basis $J(\\mathcal{E}) = \\frac{1}{4}(I\\otimes I + \\sum_{i,j} R_{ij}(\\sigma_j^T\\otimes\\sigma_i))$, each product stabilizer vertex $|u\\rangle\\langle u|\\otimes|v\\rangle\\langle v|$ carries correlation matrix $s_j v_i u_j$ with $s = (+1,-1,+1)$ for $j=(X,Y,Z)$ (sign reversal from $\\sigma_Y^T = -\\sigma_Y$); splitting $w = w^+ - w^-$ gives $M^\\pm_{ij} = s_j\\sum_{u,v} w^\\pm_{uv} v_i u_j$ with $\\sum_{i,j}|M^\\pm_{ij}| \\le Q^\\pm$, mapping into $\\mathrm{conv}(\\mathcal{C}_1)$ preserving weight sum and $\\ell_1$-norm. Hence $\\mathcal{U}_{\\mathrm{SO}} = \\mathcal{U}_{\\mathrm{CSPO}} = \\mathrm{conv}(\\mathcal{C}_1)$ and $\\mathcal{R}(J(\\mathcal{E})) = \\mathcal{C}(\\mathcal{E}) = \\mathcal{R}_*(\\mathcal{E}) = \\mathcal{R}_{\\mathcal{C}_1}(\\mathcal{E})$ identically for every unital qubit channel (Pauli channels collapse into $\\mathrm{conv}(\\{I,X,Y,Z\\})$ with zero magic for all $n$). (Shortened; the full text is in the linked submission.)",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [
+    {
+     "id": "PCR-6748",
+     "relation": "improves"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/xiaohuang-6/pc-1424-unital-channel-bound-magic/tree/bdb178db98b4e64bdde2d77610bdfef9fe7453b2",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/11272",
+   "record": null
+  }
+ ]
+}
