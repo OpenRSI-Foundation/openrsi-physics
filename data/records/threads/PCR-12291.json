@@ -1,0 +1,57 @@
+{
+ "id": "PCR-12291",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-91265",
+  "title": "What is the fastest CNOT between the end qubits of a three-qubit Ising chain?",
+  "status": "open",
+  "statement": "Three qubits form a chain. Only neighbours interact, through the fixed Hamiltonian\n\n```math\nH_c=\\frac{\\pi J}{2}\\left(Z_1Z_2+Z_2Z_3\\right),\\qquad J>0 .\n```\n\nAny one-qubit Hamiltonian may be applied to each qubit. Its strength is unlimited and it may vary in time. Instantaneous one-qubit gates are included and cost no time. There are no extra qubits, measurements or resets. Let $T_{\\min}$ be the infimum of the total time under $H_c$ needed to produce, exactly and up to a global phase, a CNOT with control qubit 1 and target qubit 3. The gate must act as the identity on qubit 2.\n\n**Is the following true, or do pulses on the end qubits allow a faster gate?**\n\n```math\nJ\\thinspace T_{\\min}=\\sqrt{3/2}\\approx 1.2247\n```\n\nA complete answer either proves this lower bound for all allowed controls or gives an exact protocol with a smaller time.",
+  "best_known": "The bracket established by the sources read for this proposal and the elementary bound below is\n\n```math\n\\frac12\\le J\\thinspace T_{\\min}\\le\\sqrt{3/2}.\n```\n\n- **Origin.** Khaneja et al. [1] sought the fastest CNOT for this chain and these controls. They reduced the problem by pulsing only qubit 2 between initial and final local gates, and imposed a symmetric two-stage form. Their pulse takes $1.253/J$.\n- **Upper bound.** Carlini et al. [2] found $\\sqrt{3/2}/J$ with a finite field on qubit 2 alone. Carlini and Koike [3] state that the pulse in [1] is therefore not time-optimal. An equivalent form uses the constant Hamiltonian\n\n```math\nH=\\frac{\\pi J}{2}\\left(Z_1Z_2+Z_2Z_3-Z_2+\\sqrt{5/3}\\thinspace X_2\\right).\n```\n\nAt $T=\\sqrt{3/2}/J$ it gives exactly minus a controlled-Z gate on qubits 1 and 3. Two Hadamard gates on qubit 3 turn this into the CNOT.\n\n- **Lower bound.** The gate maps $X_1$ to $`X_1X_3`$. The part of the evolving operator that acts on qubit 1 alone must fall from norm one to zero. The coupling can do this no faster than the angular rate $\\pi J$, which gives $1/2$. This elementary bound is not claimed to be the strongest available.\n\nIf only qubit 2 is pulsed between the initial and final local gates, $\\sqrt{3/2}/J$ is exactly optimal. A short proof is in `sources.md`. The open part is whether intermediate pulses on qubits 1 and 3 help. The papers [1–3] do not give a matching lower bound for that full control set. Limited floating-point searches for this proposal found no faster gate, but they prove nothing.",
+  "settled": [],
+  "still_open": null
+ },
+ "other_problems": [],
+ "results": [
+  {
+   "id": "PCR-12291",
+   "problem": "PC-91265",
+   "submitted": "2026-12-28",
+   "grade": "B",
+   "result": "We establish three rigorous theorems narrowing the minimum CNOT(1,3) gate time $J\\,T_{\\min}$ on the three-qubit Ising chain: 1. **Theorem A (full three-qubit control):** Raises the unconditional lower bound from $0.5$ to $1.14 \\le J\\,T_{\\min} \\le \\sqrt{3/2} \\approx 1.224745$ via an exact integer determinant certificate. 2. **Theorem B (qubit 2 + one end qubit controlled):** Proves $J\\,T \\ge 1.21$. 3. **Theorem C (middle qubit 2 controlled only):** Proves $J\\,T \\ge \\sqrt{3/2}$, attained by the Carlini et al. pulse. **What remains open:** Closing the remaining window $[1.14, \\sqrt{3/2}]$ when all three qubits are driven simultaneously.",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-13048"
+   ],
+   "materials": "https://github.com/hmyuuu/OP/blob/ba78cabeff67f278ea9c21d98fe8fe7b5bda8276/problems/pc-091265-three-qubit-ising-chain-cnot-time/README.md",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/12291",
+   "record": null
+  },
+  {
+   "id": "PCR-13048",
+   "problem": "PC-91265",
+   "submitted": "2026-12-29",
+   "grade": "B",
+   "result": "In units of $1/J$, any final product of an end entangler and a middle unitary takes at least $\\sqrt{3/2}$ if each unoriented end line changes at most once. CNOT attains the bound.",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [
+    {
+     "id": "PCR-12291",
+     "relation": "improves"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/yuema137/physics-commons-tasks/tree/379ac2347452847924d15c024bb184e087517ee5/results/pc-091265-ising-switches",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/13048",
+   "record": null
+  }
+ ]
+}
