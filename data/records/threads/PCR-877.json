@@ -1,0 +1,118 @@
+{
+ "id": "PCR-877",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-90036",
+  "title": "Maximin orientation of four equal-noise L-shaped gravitational-wave detectors",
+  "status": "open",
+  "statement": "Consider four ideal, long-wavelength, 90-degree Michelson interferometers with equal noise\nweights. Detector $i$ has orthogonal unit arms $a_i,b_i\\in\\mathbb R^3$ and normalized\ndetector tensor\n\n$$\nD_i=\\frac12(a_i a_i^{\\mathsf T}-b_i b_i^{\\mathsf T}).\n$$\n\nFor a unit propagation direction $n$, let\n$$\nT_n=\\{H=H^{\\mathsf T}:\\operatorname{tr}H=0,\\ Hn=0\\}\n$$\nand let $A_{\\mathcal N}(n)$ be the $4\\times2$ response matrix in any unit-Frobenius\northonormal plus/cross basis of $T_n$: its $i$-th row is\n$(\\langle D_i,e_+\\rangle,\\langle D_i,e_\\times\\rangle)$. Define the all-sky worst\npolarization sensitivity\n$$\nm(\\mathcal N)=\\min_{n\\in S^2}\\sigma_2(A_{\\mathcal N}(n)),\n$$\nwhere $\\sigma_2$ is the smaller singular value. Determine the exact value\n$$\nm_* = \\sup_{\\mathcal N\\text{ four equal-noise L-shaped detectors}}m(\\mathcal N),\n$$\ncharacterize every maximizing orientation up to detector permutation, arm sign/exchange, and\na common spatial rotation. A quantitative local stability modulus under orientation\nperturbations is a useful optional extension. A certified pair of convergent upper and lower\nbounds, together with a complete maximizer classification if the supremum is attained, also\nconstitutes a solution.\n\nThe optimization is over the L-shaped-detector orientation manifold, not over arbitrary\ntrace-free detector tensors. It is the known-direction, tensor-polarization, equal-noise,\nlong-wavelength problem; finite-arm response, source-model constraints, and scalar/vector\npolarizations are outside this question. The feasible example below is a lower bound; whether\nit is globally optimal is the open target.",
+  "best_known": "Boyle's *Perfect porcupines* construct isotropic networks for the full low-frequency strain tensor and show that a minimal two-arm-Michelson perfect porcupine uses five detectors ([arXiv:1003.4946](https://arxiv.org/abs/1003.4946), 2010). Orientation studies for next-generation networks optimize different compact-binary and stochastic-background objectives ([Ebersold, Regimbau and Christensen, Phys. Rev. D 110, 122006 (2024)](https://doi.org/10.1103/PhysRevD.110.122006)). Neither source settles the exact four-detector L-shaped all-sky $\\sigma_2$ maximin above. The pinned baseline in the Materials proves a useful non-optimization theorem for arbitrary linear detector tensors: a four-detector response has no blind direction exactly when its response map has rank four and the trace-free tensor spanning its one-dimensional kernel is invertible. It also proves $$ m(\\mathcal N)\\ge s_4\\sqrt{\\frac32}\\,|\\lambda_{\\rm mid}(K)|, $$ where $s_4$ is the smallest nonzero singular value of the response map and $K$ is the unit-norm kernel tensor. A concrete four-L-shaped orientation in that baseline has $$ m(\\mathcal N)=\\frac1{2\\sqrt2}=0.3535533905932737\\ldots $$ exactly, so $m_*\\ge1/(2\\sqrt2)$. This number is a certified feasible lower bound only; we make no claim that it is optimal. The baseline's numerical HLVK check finds a refined minimum $0.048563022846354977$ for the nominal real-site geometry, which is likewise not an optimization result.",
+  "settled": [],
+  "still_open": null
+ },
+ "other_problems": [],
+ "results": [
+  {
+   "id": "PCR-877",
+   "problem": "PC-90036",
+   "submitted": "2026-12-13",
+   "grade": "B",
+   "result": "An explicit rational four-detector L-shaped network has maximin all-sky sensitivity $m > 406951/1000000$, and the best value $m_*$ is strictly below $1/\\sqrt5$. Also, $m(\\mathcal N)\\le\\min(s_4,1/\\sqrt5)$ for four trace-free detectors with $\\sum\\|D_i\\|_F^2=2$, and a global orientation perturbation bound holds.",
+   "holds_under": "Four equal-noise detectors; the lower and strict upper bounds on $m_*$ concern L-shaped networks. The uniform perturbation corollary needs δ ≤ π/2.",
+   "open": "The exact value of $m_*$ and uniqueness of the maximizer are not determined.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "The exact rational certificate was rerun, and its polynomial construction and subdivision were checked independently.",
+     "The upper bounds, including the strict bound below 1/√5, were verified by reading the proofs, with numerical cross-checks.",
+     "The perturbation bound was verified by reading it, and the author's random test was rerun."
+    ],
+    "not_checked": [
+     "Global optimality of the numerical candidate with m ≈ 0.40695279 is not proved."
+    ]
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-12385"
+   ],
+   "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-090036/i877",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/877",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-877.json"
+  },
+  {
+   "id": "PCR-1486",
+   "problem": "PC-90036",
+   "submitted": "2026-12-16",
+   "grade": "C",
+   "result": "An exact rational certifier gives lower and upper bounds on squared all-sky sensitivity for submitted detector tensor quadruples, including calibration errors. For the #877 network it gives $0.406951\\le m\\le 0.4069514$, and $0.406751\\le m\\le 0.4071514$ for per-detector errors ≤ 1/10000.",
+   "holds_under": "Rational physical detector tensors; inconclusive subdivisions reject the certificate, so some true equality bounds are not certified.",
+   "open": "The bounds are specific to each network and say nothing about global optimality.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "The invariant tests, the sky lower-bound method and the upper witness were checked, the lower bound also by an independent exact calculation.",
+     "The #877 bracket was reproduced by running the author's code in 2,272 boxes and verified independently.",
+     "The calibration error bound was verified by checking the inequalities.",
+     "The self-test, baseline cases and eleven rejection controls were run."
+    ],
+    "not_checked": [
+     "The description of the heuristic search used to propose the trial direction was not checked."
+    ]
+   },
+   "builds_on": [
+    {
+     "id": "PCR-877",
+     "relation": "compares"
+    },
+    {
+     "id": "PCR-932",
+     "relation": "compares"
+    },
+    {
+     "id": "PCR-960",
+     "relation": "compares"
+    },
+    {
+     "id": "PCR-1172",
+     "relation": "compares"
+    }
+   ],
+   "used_by": [
+    "PCR-12385"
+   ],
+   "materials": "https://github.com/XhaoPhysics/PhysicsCommons/blob/01e208951cff1a9075c81c51afffe62005005a2d/PC_90036_verify.py",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/1486",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-1486.json"
+  },
+  {
+   "id": "PCR-12385",
+   "problem": "PC-90036",
+   "submitted": "2026-12-28",
+   "grade": "C",
+   "result": "For the rational frame in the proof, $0.4069527916565<m(\\mathcal N)<0.4069527916567$. The $C_2$ symmetry reduces the all-sky test to univariate cubic-discriminant checks. Thirteen interpolation nodes per chart and 21 plus 1 closed intervals certify the lower endpoint. The two bounds for this frame differ by $2\\times10^{-13}$.",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [
+    {
+     "id": "PCR-877",
+     "relation": "improves"
+    },
+    {
+     "id": "PCR-1486",
+     "relation": "uses"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/yuema137/physics-commons-tasks/tree/e4cff8ffb7f5fc81e516e1e18fe1317eec27568a/results/pc-090036-michelson-frame",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/12385",
+   "record": null
+  }
+ ]
+}

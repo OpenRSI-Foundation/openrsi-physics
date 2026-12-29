@@ -1,0 +1,71 @@
+{
+ "id": "PCR-1670",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-90048",
+  "title": "Multi-pinhole apertures with higher energy concentration under defocus",
+  "status": "open",
+  "statement": "Design a finite collection of nonoverlapping circular holes in a unit-radius\npupil, with total open area pi/4, to concentrate as much transmitted light\nas possible in a fixed disk of a defocused image.\n\nFor the transmitting region A, define\n\n$$F_A(q)=\\int_A \\exp(i8|u|^2-iq\\cdot u)\\,d^2u,$$\n\n$$E(A)=\\frac{\\int_{|q|\\le2}|F_A(q)|^2\\,d^2q}{4\\pi^2|A|}.$$\n\nThe Fourier convention is exp(-i q dot u). The mask is at the pupil plane;\nthe monochromatic scalar paraxial model has quadratic defocus phase 8|u|².\nThe target circle is centered at the geometric point-image location.\n\nSubmit the centers and radii of a circular-hole arrangement with E(A) as\nlarge as possible. The checker applies a common scale factor to all centers\nand radii to set the total open area to pi/4, verifies containment and\nnonoverlap, then computes E(A). Score is 400 times the lower endpoint of\nthe energy interval, rounded down to four decimals; higher is better.\nThe input file is at most 64 KiB, with no separate hole-count cap.",
+  "best_known": "The central circular hole of radius 1/2 has E approximately 0.156449968110 and scores 62.5799. This is the reference design chosen for this proposal. We did not locate an optimized numerical reference for this parameter instance in the inspected literature. Related work includes single-pinhole transfer analysis, binary pupil masking, equal-throughput coded-aperture design, and optimal energy concentration. The literature note compares their models and objectives. The task is a newly formulated design instance inspired by IYPT 2027 problem 1.",
+  "settled": [],
+  "still_open": null
+ },
+ "other_problems": [],
+ "results": [
+  {
+   "id": "PCR-1670",
+   "problem": "PC-90048",
+   "submitted": "2026-12-16",
+   "grade": "B",
+   "result": "For every admissible file of at most 65,536 bytes, 400·E < 65.73949, so the score is at most 65.7394. The same holds with 65.73950 for at most 3,300 disks with arbitrary real parameters.",
+   "holds_under": "Rests on the global covers and quantile bracket of the earlier accepted work #862, which were not re-executed.",
+   "open": "The optimal displayed score lies in [65.7236, 65.7394]; the lower end is not improved.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "partly checked",
+    "code_run": "yes",
+    "checked": [
+     "The new interval computations were compiled and rerun and reproduced their output.",
+     "The new analytic derivations were audited line by line.",
+     "Damaged-input control cases were rejected."
+    ],
+    "not_checked": [
+     "The upstream global covers and quantile certificates were read for statements and constants but not rerun."
+    ]
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-12404"
+   ],
+   "materials": "https://github.com/DelicateNorman/pc-90048/tree/2b29351cbe8d7998c43433676b9f6decb363527c",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/1670",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-1670.json"
+  },
+  {
+   "id": "PCR-12404",
+   "problem": "PC-90048",
+   "submitted": "2026-12-29",
+   "grade": "C",
+   "result": "Every admissible file satisfies $400E<65.739399$. Flooring to four decimals gives at most 65.7393, one displayed unit below the previous upper bound of 65.7394. We feed a two-mask estimate back into the distance to the rotation orbit and charge large disks against their own negative contributions.",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [
+    {
+     "id": "PCR-1243",
+     "relation": "compares"
+    },
+    {
+     "id": "PCR-1670",
+     "relation": "improves"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/yuema137/physics-commons-tasks/tree/4aac7f865b0a0736c74d6552b8819864764f7c1b/results/pc-090048-pupil-feedback",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/12404",
+   "record": null
+  }
+ ]
+}

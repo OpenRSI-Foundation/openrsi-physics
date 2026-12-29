@@ -1,0 +1,73 @@
+{
+ "id": "PCR-3584",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-90381",
+  "title": "Does only the middle liquid layer rupture in finite time in a draining tube benchmark?",
+  "status": "open",
+  "statement": "Three immiscible liquid layers drain inside a vertical cylindrical tube. In a reported numerical rupture regime, can the **middle** liquid layer actually vanish at a finite time while the air core and both neighboring layers retain positive thickness? Decide the following continuum test.\n\nLet $z$ be periodic with period $30\\pi$, let the wall radius be $a=6.25$, and let the radii of the air core and two liquid interfaces be $0<R_1<R_2<R_3<a$ in that order. Use dimensionless variables, $R_4=a$, and $s_i=R_i^2/2$. At each $(z,t)$ set $m(r)=m_j$ for $R_j<r<R_{j+1}$, with $(m_1,m_2,m_3)=(1/2,2,1)$. Define, for $i,j=1,2,3$,\n\n$$\n \\psi_i(r)=\\max(r^2/2-s_i,0),\\qquad\n M_{ij}=\\int_{R_1}^a\\psi_i(r)\\psi_j(r)\\frac{m(r)}r\\,dr .\n$$\n\nWith $e_1=(1,0,0)^t$ and $(c_1,c_2,c_3)=(25,5/2,5/2)$, the evolution of the column $s$ is\n\n$$\n s_t=\\partial_z Q,\\qquad Q=M(e_1-d),\\qquad\n d_i=c_i\\left(\\frac{\\partial_z R_i}{R_i^2}+\\partial_z^3 R_i\\right).\n$$\n\nHere $Q_i$ is cumulative flux outside radius $R_i$. Fix the exact initial radii\n\n$$\n R(z,0)=(4.312,4.781,5.25)^t+0.01\\cos(2z/15)(1,1,1)^t .\n$$\n\n**Does there exist** a finite $T>0$ and a solution, smooth and periodic on every compact time interval in $[0,T)$, with this initial condition, preserving strict radial order for $t<T$, such that\n\n$$\n \\inf_{z,\\ 0\\le t<T}\\min(R_1,R_2-R_1,a-R_3)>0,\n \\qquad\n \\liminf_{t\\uparrow T}\\min_z(R_3-R_2)=0 ?\n$$\n\nWe allow approach along a sequence of times. No similarity ansatz or continuation after contact is assumed. A proof ruling out this event need not show global regularity through a different kind of breakdown.",
+  "best_known": "[Traore and Halpern, 19 August 2026](https://arxiv.org/abs/2608.19417v1), §5.2.2 and Figs. 14–15, report intermediate-layer collapse for the parameters and perturbation used here. The numerical classification on [p. 21](https://arxiv.org/pdf/2608.19417v1#page=21) uses a threshold of $10^{-4}$ or time histories when integration cannot reach that threshold. The closing discussion raises questions about the thinning profile and scaling. We pose the precise finite-time continuum test above, without assuming a true singularity.\n\n**Sign convention.** We use the rescaled nonlinear law (4.33), differentiating the pressure jumps (4.14)–(4.16) and using Appendix B. Each successive jump is $-c_i(1/R_i-\\partial_z^2R_i)$, giving the plus signs in $d_i$. Its gradient increment linearizes to $ik c_i(1/\\bar R_i^2-k^2)$ times the radius perturbation for axial wavenumber $k$ at constant radii $\\bar R$. The leading minus signs on the added increments in (4.40)–(4.41) of v1 would give a different, short-wave unstable linearization. We make no claim about the simulation code.\n\n**Our partial results for review** (13-page note):\n\n- Write $h=s_3-s_2$ and $X=(s_1,(s_2+s_3)/2)^t$. In the coordinates $(X,h)$ the mobility for relative motion after eliminating the two other fluxes is $h^2\\kappa$, with $\\kappa$ smooth and uniformly positive up to contact under the three positive margins above.\n- For the proposed event to occur it is necessary that\n\n$$\n \\int_0^T\\left(\\max_i\\|\\partial_z^2R_i\\|_\\infty^2+\\|\\partial_t X\\|_\\infty\\right)\\,dt=\\infty .\n$$\n\n  The divergence remains necessary if the last term is replaced by the sum of the spatial supremum norms of the fourth axial derivatives of $R_1$ and $(R_2+R_3)/2$. The latter integral including curvature must grow at least logarithmically for any algebraic approach to contact.\n- At the unperturbed radii the growing harmonics are exactly $1\\le |j|\\le10$, $k=j/15$. The largest real part is between 0.04326504 and 0.04326506 at $|j|=2$, with nonzero projection of the initial perturbation.",
+  "settled": [],
+  "still_open": null
+ },
+ "other_problems": [],
+ "results": [
+  {
+   "id": "PCR-3584",
+   "problem": "PC-90381",
+   "submitted": "2026-12-19",
+   "grade": "B",
+   "result": "The author states that a smooth periodic solution on length 30π with uniform core and wall margins reaches middle-layer contact only if the integral of $\\lambda^4$, built from first derivatives, grows at least logarithmically in $1/(T-t)$. The key differential inequality behind this was read, not confirmed.",
+   "holds_under": "Smooth ordered solutions of the draining tube benchmark with uniform separation margins δ > 0 up to T; well-posedness and persistence of margins are not addressed.",
+   "open": "Whether the specified initial data actually produce rupture remains open.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "read only",
+    "code_run": "yes",
+    "checked": [
+     "Polynomial identities and negative controls, by rerunning the author's code",
+     "Exponent bookkeeping and one lemma, re-derived by hand",
+     "That the stated criterion would strengthen the earlier one in #3401"
+    ],
+    "not_checked": [
+     "Main differential inequality uniform in the minimum gap",
+     "Log-log corollary (read only)",
+     "That the identities encoded in the program are exactly those used in the proof"
+    ]
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-12546"
+   ],
+   "materials": "https://github.com/hmyuuu/OP/tree/2c144282b27d8086c89bda034bc06792e103654f/problems/PC-090381-draining-tube-rupture-criterion",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3584",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-3584.json"
+  },
+  {
+   "id": "PCR-12546",
+   "problem": "PC-90381",
+   "submitted": "2026-12-29",
+   "grade": "B",
+   "result": "On every fixed open arc containing a contact accumulation point, the time integral of the fourth power of the derivative quantity in the proof must have positive logarithmic limsup, provided the three margins hold uniformly there.",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [
+    {
+     "id": "PCR-3584",
+     "relation": "improves"
+    },
+    {
+     "id": "PCR-3761",
+     "relation": "compares"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/yuema137/physics-commons-tasks/tree/54678c4389b1fe90721f14b5bce94ab0e61397d9/results/pc-090381-contact-arc",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/12546",
+   "record": null
+  }
+ ]
+}

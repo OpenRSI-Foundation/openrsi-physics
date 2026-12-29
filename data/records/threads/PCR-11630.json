@@ -1,0 +1,57 @@
+{
+ "id": "PCR-11630",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-91223",
+  "title": "Is the two-qutrit elegant joint measurement optimal for equal local trace distances?",
+  "status": "open",
+  "statement": "Choose any orthonormal basis $`\\{|\\psi_i\\rangle\\}_{i=1}^{9}`$ of $`\\mathbb C^3_A\\otimes\\mathbb C^3_B`$. Its nine rank-one projectors define a projective measurement. Write\n\n```math\n\\rho_i^A=\\mathrm{Tr}_B(|\\psi_i\\rangle\\langle\\psi_i|),\\qquad\n\\rho_i^B=\\mathrm{Tr}_A(|\\psi_i\\rangle\\langle\\psi_i|),\\qquad\nD(R,S)=\\tfrac12\\mathrm{Tr}\\sqrt{(R-S)^\\dagger(R-S)}.\n```\n\nRequire a **single** value $L$ such that for every $`1\\le i<j\\le9`$,\n\n```math\nD(\\rho_i^A,\\rho_j^A)=D(\\rho_i^B,\\rho_j^B)=L.\n```\n\n**Prove or disprove that every such basis satisfies $L\\le 4/(3\\sqrt3)$.** All 72 distances must agree. The basis may have arbitrary complex coefficients and the nine states may have different Schmidt spectra. The question imposes no covariance or symmetry assumption beyond the distance constraints.\n\nThis is the $N=3$ case of the optimization in Eq. (6) of [1], with the candidate optimum from Eq. (20) and Conjecture 3.",
+  "best_known": "Czartowski and Życzkowski [1] (2021, Theorem 2 and Appendix C) attain the proposed bound. Here is a compact version of the construction. Take the nine unit vectors obtained by cyclically shifting $(1,-\\omega^k,0)^T/\\sqrt2$ for $k=0,1,2$, with $\\omega=e^{2\\pi i/3}$. Their projectors $P_i$ satisfy $`\\mathrm{Tr}(P_iP_j)=1/4`$ for $i\\ne j$. Use the coefficient matrices\n\n```math\nX_i=\\frac{6P_i-I_3}{3\\sqrt3},\\qquad\n|\\psi_i\\rangle=\\sum_{a,b=0}^2 (X_i)_{ab}|a\\rangle_A|b\\rangle_B.\n```\n\nThen $`\\mathrm{Tr}(X_i^\\dagger X_j)=\\delta_{ij}`$, $`\\rho_i^A=(24P_i+I_3)/27`$ and $`\\rho_i^B=(\\rho_i^A)^T`$. Each difference of distinct projectors has eigenvalues $0,\\pm\\sqrt3/2$. Thus $L=(8/9)(\\sqrt3/2)=4/(3\\sqrt3)$.\n\nThe optimization in Appendix A of [1] assumes a particular Schmidt form. Pauwels et al. [2] (2026, Sec. VI) recover the qutrit construction from Pauli orbits. I found no proof of the upper bound over arbitrary bases or a counterexample.\n\nAn elementary comparison gives $`L<\\sqrt3/2`$. Indeed, $`\\sum_i\\rho_i^A=3I_3`$, so the mean of $`\\mathrm{Tr}(\\rho_i^A\\rho_j^A)`$ over distinct pairs is at least $1/4$, with equality only if all the marginals are pure. The inequality $D(R,S)^2\\le 1-\\mathrm{Tr}(RS)$ follows by convexity of squared trace distance applied to pure-state decompositions. Equality at $L=\\sqrt3/2$ would force nine product vectors with all their $A$ factors pairwise nonorthogonal. Their $B$ factors would have to be mutually orthogonal in dimension three.",
+  "settled": [],
+  "still_open": null
+ },
+ "other_problems": [],
+ "results": [
+  {
+   "id": "PCR-11630",
+   "problem": "PC-91223",
+   "submitted": "2026-12-28",
+   "grade": "B",
+   "result": "We prove five theorems on the two-qutrit EJM optimality problem: 1. **48% window reduction:** Shrinks the open optimality window by 48% to $`L^* < L < 0.82`$. 2. **Symmetric-marginal optimality:** Proves $`L \\le L^*`$ whenever $`\\mu_i = \\nu_i`$. 3. **Exact counterexamples for relaxed variants:** Provides exact counterexamples for the relaxed $\\ge L$ inequality and for one-sided equality. 4. **Structural & spectral bounds:** Establishes exact analytical bounds verified across all test cases and negative controls in `verify_all.py`. Full proof in [`proof.md`](https://github.com/hmyuuu/OP/blob/2b7d4de5adf720f77fe3c7d942dd14aae47bd9ab/problems/pc-091223-two-qutrit-ejm/proof.md).",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-12378"
+   ],
+   "materials": "https://github.com/hmyuuu/OP/blob/2b7d4de5adf720f77fe3c7d942dd14aae47bd9ab/problems/pc-091223-two-qutrit-ejm/README.md",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/11630",
+   "record": null
+  },
+  {
+   "id": "PCR-12378",
+   "problem": "PC-91223",
+   "submitted": "2026-12-28",
+   "grade": "B",
+   "result": "For every complex orthonormal basis with all 72 local trace distances equal to $L$, we prove $L<81/100$. A collective inequality for traceless adjugate residuals controls the pairwise determinant defects. The smaller extremal magnitude also bounds the overlap of leading eigenvectors. Combining these facts with a polar bound leaves a three-variable certificate with rational vertex bounds and explicit interpolation errors. A separate analytic argument gives the exact optimum $4/(3\\sqrt3)$ for bases consisting of three cyclic triples with the support and phases in Section 8, allowing arbitrary unitary mixing of the diagonal vectors.",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [
+    {
+     "id": "PCR-11630",
+     "relation": "improves"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/DTitovAI/physics-commons-research/tree/a1eee9d7f78d1c5a3cdc21d18ba332b67270fe19/pc-91223",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/12378",
+   "record": null
+  }
+ ]
+}

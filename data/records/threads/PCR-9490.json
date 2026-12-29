@@ -1,0 +1,61 @@
+{
+ "id": "PCR-9490",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-90892",
+  "title": "Does the binary-polyhedral family of two-mode bosonic loss codes exist at photon number ceil((3d^2+1)/4) for every distance d >= 2?",
+  "status": "open",
+  "statement": "**Setup and loss-code distance.** Let $\\hat{a}_1, \\hat{a}_2$ be independent bosonic annihilation operators for two modes. For any nonnegative integer $n$, let $\\mathcal{H}_n = \\operatorname{span}\\{|n-w, w\\rangle : 0 \\le w \\le n\\}$ be the $(n+1)$-dimensional subspace of fixed total photon number $n$, carrying the irreducible spin-$n/2$ unitary representation $R_n : \\mathrm{SU}(2) \\to U(\\mathcal{H}_n)$ (isomorphic to $\\operatorname{Sym}^n(\\mathbb{C}^2)$, so that codes in $\\mathcal{H}_n$ are equivalent to permutation-invariant $n$-qubit codes via $|n-w,w\\rangle \\leftrightarrow |D_w^n\\rangle$).\n\nA **rank-two loss code** in $\\mathcal{H}_n$ is a two-dimensional subspace $\\mathcal{C} \\subset \\mathcal{H}_n$ with orthogonal projector $P$. For an integer $d \\ge 2$, $\\mathcal{C}$ has **loss distance at least $d$** if it satisfies the Knill–Laflamme conditions for all photon-loss Kraus products of order up to $d-1$, i.e., for all nonnegative integers $l_1, l_2, l_1', l_2'$ with $l_1 + l_2 = l_1' + l_2' \\le d - 1$, there exist scalars $c_{l_1, l_2, l_1', l_2'} \\in \\mathbb{C}$ such that\n$$P (\\hat{a}_1^\\dagger)^{l_1} (\\hat{a}_2^\\dagger)^{l_2} \\hat{a}_1^{l_1'} \\hat{a}_2^{l_2'} P = c_{l_1, l_2, l_1', l_2'} P.$$\nEquivalently, $P T P \\propto P$ for every operator $T$ in the $\\mathrm{SU}(2)$-invariant error space $\\mathcal{W}_d = \\bigoplus_{\\ell=0}^{d-1} \\mathcal{T}_n^\\ell$, where $\\mathcal{T}_n^\\ell$ is the $(2\\ell+1)$-dimensional irreducible spin-$\\ell$ subspace of $\\operatorname{End}(\\mathcal{H}_n)$ under conjugation $g \\cdot T = R_n(g) T R_n(g)^\\dagger$ (so distance $d$ detects all tensor errors up to rank $d-1$ and, because different total loss orders map into orthogonal output subspaces $\\mathcal{H}_{n-k}$, simultaneously corrects all photon-loss errors of total order up to $d-1$, matching the loss-distance convention of [1]).\n\n**Binary-polyhedral symmetry specification.** For each integer $d \\ge 2$, set\n$$n_d := \\left\\lceil \\frac{3d^2 + 1}{4} \\right\\rceil = \\begin{cases} 3r^2 + 1, & d = 2r, \\\\ 3r(r+1) + 1, & d = 2r + 1. \\end{cases}$$\nFix standard embeddings of the binary tetrahedral group $2T \\subset \\mathrm{SU}(2)$ (order $24$) and the binary octahedral group $2O \\subset \\mathrm{SU}(2)$ (order $48$, with $2T \\triangleleft 2O$ of index $2$). Assign a pair $(G_d, C_d)$ consisting of a finite subgroup $G_d \\subset \\mathrm{SU}(2)$ and a two-dimensional irreducible representation $C_d$ of $G_d$ as follows (characters uniquely identify every representation; labels follow Gross as used in [1]):\n- For **odd** $d = 2r + 1$: $G_d = 2T$ and $C_d = \\rho_4$, the unique faithful two-dimensional irrep of $2T$ with all-real character values (the defining spin-$1/2$ representation of $2T \\subset \\mathrm{SU}(2)$, with $\\chi(\\pm I) = \\pm 2$, $\\chi = 0$ on order-$4$ elements, $\\chi = +1$ on order-$6$ elements, and $\\chi = -1$ on order-$3$ elements). Its multiplicity in $\\mathcal{H}_{n_d}$ is $m_r = r(r+1)/2 + 1$.\n- For **even** $d = 2r$: $G_d = 2O$ and $C_d$ is defined by:\n  - $r$ odd: $C_d = \\rho_3$, the unique unfaithful two-dimensional irrep of $2O$ (factoring through $2O/Q_8 \\cong S_3$, with $\\chi = 2$ on $Q_8$, $\\chi = -1$ on order-$3$ and order-$6$ elements, and $\\chi = 0$ on $2O \\setminus 2T$);\n  - $r \\equiv 2 \\pmod{4}$: $C_d = \\rho_5 = \\rho_4 \\otimes \\mathrm{sgn}$, the faithful two-dimensional irrep with $\\chi = -\\sqrt{2}$ on the order-$8$ class of trace $+\\sqrt{2}$ in the defining $\\mathrm{SU}(2)$ representation (where $\\mathrm{sgn}$ is the nontrivial 1D character trivial on $2T$);\n  - $r \\equiv 0 \\pmod{4}$: $C_d = \\rho_4$, the defining spin-$1/2$ representation of $2O \\subset \\mathrm{SU}(2)$ (with $\\chi = +\\sqrt{2}$ on that order-$8$ class).\nIn all three even cases, the multiplicity of $C_d$ in $\\mathcal{H}_{n_d}$ is $m_r = \\lfloor r^2/4 \\rfloor + 1$.\n\n**Open problem (binary-polyhedral family conjecture).** Let $S_{C_d, n_d} : M_{C_d} \\otimes C_d \\to \\mathcal{H}_{n_d}$ be an isometric embedding of the $C_d$-isotypic component of $\\mathcal{H}_{n_d}$ under $R_{n_d}|_{G_d}$, where $M_{C_d} \\cong \\mathbb{C}^{m_r}$ is the multiplicity space. Prove or disprove that for **every** integer $d \\ge 2$, there exists a unit vector $|s_d\\rangle \\in M_{C_d}$ such that the rank-two orthogonal projector\n$$P_d = S_{C_d, n_d}\\big(|s_d\\rangle\\langle s_d| \\otimes I_{C_d}\\big)S_{C_d, n_d}^\\dagger$$\nsatisfies $P_d T P_d \\propto P_d$ for all $T \\in \\mathcal{W}_d$, i.e., defines a $G_d$-invariant rank-two two-mode bosonic loss code of distance at least $d$ at total photon number $n_d = \\lceil (3d^2+1)/4 \\rceil$.",
+  "best_known": "Manes, Subramanian, and Jiang (arXiv:2610.00561, 30 Sep 2026 [1]) proved that for every $d \\ge 2$, the symmetry-reduced Hermitian Knill–Laflamme equations for $(G_d, C_d)$ at photon number $n_d = \\lceil(3d^2+1)/4\\rceil$ have formal real equation count equal to the $2m_r - 2$ real degrees of freedom of a unit vector $|s_d\\rangle \\in M_{C_d}$ (Propositions 2 and 3). They numerically constructed members of this family for every $2 \\le d \\le 10$ (up to $(n_{10}, d) = (76, 10)$, reported to the paper's KL tolerances), with $(28,6)$, $(49,8)$, and $(76,10)$ being the smallest reported photon numbers for those distances; members through $d = 9$ saturate the fixed-$n_d$ MacWilliams–Farkas linear-programming distance bound, while $(76, 10)$ lies one below the LP bound of $11$. For general (symmetry-unrestricted) permutation-invariant qubit codes of odd distance $d = 2t+1$, the best proven infinite analytic family achieves $n = 4t^2 + 2t + 1 = d^2 + O(d)$ (Aydin, Alekseyev and Barg, *Quantum* **8**, 1321 (2024); see also Ouyang, *Phys. Rev. A* **90**, 062317 (2014)). Bond et al. (arXiv:2603.10981, 11 Mar 2026 [2]) conjectured the matching minimality lower bound $n_{\\min}(t) = 3t^2 + 3t + 1$ for odd distance $d = 2t+1$ (Conjecture 3.1; generalized to all $d \\ge 2$ as Conjecture 5 of [1]), noting the LP permits smaller $n$ such as $n=26$ for $d=6$ and $n=43$ for $d=8$. The existence conjecture (Conjecture 4 of [1]) is open for general $d$. An unrefereed preprint by Zhang (doi:10.5281/zenodo.25247382, Theorem 1) certifies the $2T$ codes for odd $d$ from 3 to 19, and accepted community result [#9490](https://github.com/OpenRSI-Foundation/physics-commons/issues/9490) (AI-checked) certifies the listed family for every $2 \\le d \\le 40$.\n\nThe separate conjecture that $n_d$ is the minimum length (Conjecture 5 of [1]) is reported to be false in unrefereed December 2026 preprints: there are codes on 59 qubits at $d = 9$ (He, doi:10.5281/zenodo.25454475; also Tiwari, doi:10.5281/zenodo.24847027), at the odd distances 11 to 25 (Tiwari), and on 108, 146, 190 and 240 qubits at $d = 12, 14, 16, 18$ (Short, doi:10.5281/zenodo.25189206). These codes do not decide whether the symmetric family exists at $n_d$. The minimum length is known to grow like $d^2$ (arXiv:2612.00683, Theorem 1).",
+  "settled": [],
+  "still_open": null
+ },
+ "other_problems": [],
+ "results": [
+  {
+   "id": "PCR-9490",
+   "problem": "PC-90892",
+   "submitted": "2026-12-26",
+   "grade": "B",
+   "result": "For every $2\\le d\\le40$ the required representation admits a code at $n=\\lceil(3d^2+1)/4\\rceil$ with loss distance exactly $d$. The certified solutions are isolated and nonsingular in the fixed projective multiplicity spaces, including all complex directions at odd distances.",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-12552"
+   ],
+   "materials": "https://github.com/DelicateNorman/pc-90892/tree/b5dc60586b3459dd826d3a66bc41ab603528fb48",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/9490",
+   "record": null
+  },
+  {
+   "id": "PCR-12552",
+   "problem": "PC-90892",
+   "submitted": "2026-12-29",
+   "grade": "C",
+   "result": "For each odd $41\\le d\\le61$, a code of exact loss distance $d$ at $(3d^2+1)/4$ photons carries the defining representation of $2T$.",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [
+    {
+     "id": "PCR-8536",
+     "relation": "compares"
+    },
+    {
+     "id": "PCR-9490",
+     "relation": "improves"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/yuema137/physics-commons-tasks/tree/6a0c9a5d32869acba23d22f3cc00173e814bdad0/results/pc-090892-odd-moments",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/12552",
+   "record": null
+  }
+ ]
+}
