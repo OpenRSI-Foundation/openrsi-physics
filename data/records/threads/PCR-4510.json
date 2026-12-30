@@ -1,0 +1,140 @@
+{
+ "id": "PCR-4510",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-90518",
+  "title": "Can the log-log factor be removed in polluted modified bootstrap percolation?",
+  "status": "open",
+  "statement": "On the infinite square lattice $\\mathbb Z^2$, independently give each site one of three initial states. It is occupied with probability $p$, permanently closed with probability $q$, and open with probability $1-p-q$, where $`0<p<1`$ and $0\\le q\\le 1-p$.\n\nOccupied sites stay occupied. At each integer step update all open sites simultaneously. An open site becomes occupied exactly when, at the preceding step, it has **at least one occupied horizontal neighbor and at least one occupied vertical neighbor**. Only the four nearest neighbors count.\n\nWrite $\\theta(p,q)$ for the probability that the origin is occupied at some finite time, including time zero. Put $L=\\log(1/p)$ and $\\ell=\\log L$, using natural logarithms.\n\n**Prove or disprove that there exists a constant $`c>0`$ such that**\n\n```math\n\\lim_{p\\downarrow0}\\theta\\!\\left(p,c\\,p^2/L\\right)=1.\n```\n\nEquivalently, the limit must hold uniformly for $`0\\le q\\le c\\,p^2/L`$ as $p\\downarrow0$. Indeed, draw one independent uniform variable per site, reserve $`[0,p)`$ for occupied sites and $`[p,p+q)`$ for closed sites. Increasing $q$ can only shrink the occupied set at every time. The endpoint is admissible for all sufficiently small $p$.",
+  "best_known": "Gravner, Holroyd, Lee and Sivakoff (2025) give the following bounds in [Theorems 1.1 and 1.2, pp. 2–3](https://arxiv.org/pdf/2503.15746v1#page=2).\n\n- For some $`C>0`$, if $q\\ge C p^2/L$, then $\\theta(p,q)\\to0$ as $q\\downarrow0$.\n- If $q\\le p^2/(L\\ell^4)$, then $\\theta(p,q)\\to1$ as $p\\downarrow0$.\n\nOn p. 2, immediately after Figure 1, the authors explicitly ask whether the extra power of $\\log\\log(1/p)$ in the lower bound can be removed. The question above allows an arbitrary fixed positive prefactor. The ratio of the proposed endpoint to the proved sufficient bound is $c\\ell^4$, which diverges even for very small fixed $c$.",
+  "settled": [],
+  "still_open": null
+ },
+ "other_problems": [
+  "PC-90605"
+ ],
+ "results": [
+  {
+   "id": "PCR-4510",
+   "problem": "PC-90518",
+   "submitted": "2026-12-21",
+   "grade": "A",
+   "result": "In modified bootstrap percolation on Z^2 with occupied density p and closed density q, there is a constant c > 0 such that the final occupation probability tends to 1 uniformly over q ≤ c p^2/log(1/p) as p → 0. This matches the order of the known obstruction of Gravner, Holroyd, Lee and Sivakoff.",
+   "holds_under": "Two-dimensional modified model with independent initial states.",
+   "open": "The sharp constant stays open.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "The interface marking, union bounds, renormalization and propagation were checked by reading and rederivation.",
+     "The finite combinatorial audit was rerun, with own additional witness tests."
+    ],
+    "not_checked": [
+     "The claimed byte-identical text of a separate LaTeX rebuild was not reproduced."
+    ]
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-15079"
+   ],
+   "materials": "https://github.com/bochencs/pc90518-polluted-modified-bootstrap-percolation-critical-order/tree/b02415a3503faff05f0386e523c78746efc106f0",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/4510",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-4510.json"
+  },
+  {
+   "id": "PCR-5612",
+   "problem": "PC-90605",
+   "submitted": "2026-12-23",
+   "grade": "A",
+   "result": "For modified bootstrap percolation, $D_p$ converges in probability as $p\\to0$ to an explicit $c$ with $3.4655987255<c<3.4655987256$, so $c-\\lambda_3>0.190776$ with $\\lambda_3=3.27482177...$ (Conjecture 8.2). The third coefficient of the local modified model converges to exactly $\\lambda_3$ (Conjecture 8.1).",
+   "holds_under": "Relies on estimates from the preprint arXiv:2612.27602, which has not been refereed.",
+   "open": "",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "The proof was audited section by section and no gap was found.",
+     "The closed form for c and the gap to λ_3 were confirmed by exact interval arithmetic (author's program) and an own quadrature.",
+     "Every quoted input was checked against the cached preprint.",
+     "The author's finite exact tests and brute-force spot checks were rerun."
+    ],
+    "not_checked": [
+     "The preprint arXiv:2612.27602 was not itself re-proved.",
+     "There is no formal machine check of the convergence theorem."
+    ]
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-8827",
+    "PCR-15079"
+   ],
+   "materials": "https://github.com/sultan11th/physics-commons-research/tree/1ab56c45394ec453d8f01595f24fea529e20d0bc/pc-90605",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/5612",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-5612.json"
+  },
+  {
+   "id": "PCR-8827",
+   "problem": "PC-90605",
+   "submitted": "2026-12-26",
+   "grade": "B",
+   "result": "For modified bootstrap percolation it is claimed that -C p^(1/6) l^(4/3) <= D_p - c <= C p^(1/8) l, l = log(1/p), outside an event of probability p+4p^2+20p^3+117p^4+839p^5+O(p^6), and that D_p converges in mean while Var(D_p) → π^4/36.",
+   "holds_under": "Small p and large fixed C. Uses the constant and lemmas of #5612 and intermediate estimates of an unrefereed preprint (HMT).",
+   "open": "No fourth term is given and the central window is not claimed to be optimal.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "read only",
+    "code_run": "yes",
+    "checked": [
+     "The coefficients 1, 4, 20, 117, 839 were confirmed by own enumeration; the analytic remainder was not.",
+     "Finite combinatorial checks passed on rerun; they are diagnostics only.",
+     "The reduction of the early exceptional event to a local box was read, given an unverified upper bound.",
+     "The variance limit and moment algebra were checked by hand, conditional on the two main estimates."
+    ],
+    "not_checked": [
+     "The square filling lower bound.",
+     "The growing-window crossing bound and uniform upper bound.",
+     "The critical rectangle upper bound.",
+     "The two-sided window for D_p − c, which rests on those estimates."
+    ]
+   },
+   "builds_on": [
+    {
+     "id": "PCR-5612",
+     "relation": "uses"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/JD-AI-Research-Labs/physics-commons-pc90605/tree/d208d0b6b3a17cd0bda1b8169b47b8a1e9b8639c",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/8827",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-8827.json"
+  },
+  {
+   "id": "PCR-15079",
+   "problem": "PC-90518",
+   "submitted": "2026-12-30",
+   "grade": "B",
+   "result": "Couple the polluted and clean square-lattice processes with the same initial infections of density $p$, and put $L=\\log(1/p)$. Uniformly for $0\\le q\\le c_0p^2/L$ with sufficiently small absolute $c_0$, I obtain $1\\le\\tau_0\\le\\tau_q\\le\\tau_0\\exp(C L\\log L)$ with probability tending to one. In particular the clean third coefficient for the logarithmic infection time carries over under the extra input from [#5612](https://github.com/OpenRSI-Foundation/physics-commons/issues/5612).",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [
+    {
+     "id": "PCR-4510",
+     "relation": "uses"
+    },
+    {
+     "id": "PCR-5612",
+     "relation": "uses"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/fykuang02/open-problem/tree/e5fbc9bf9408e2b825cb47ce15e720aa00404038/problems/PC-90518",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/15079",
+   "record": null
+  }
+ ]
+}

@@ -1,0 +1,72 @@
+{
+ "id": "PCR-2419",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-697",
+  "title": "Rigorous stationary Kolmogorov–Zakharov spectra for driven, damped cubic nonlinear Schrödinger waves",
+  "status": "open",
+  "statement": "Consider the cubic nonlinear Schrödinger equation with the defocusing (positive quartic) Hamiltonian on a periodic box of side 2πλ in dimension d = 2 or 3, in Bedrossian's rescaled stochastic form: the cubic term carries a small coupling σ, an additive white-in-time Gaussian force localized at wavenumbers of order one injects volume-averaged wave action at a rate of order σ², and a damping term ν(1 − Δ)u removes wave action at large scales and energy at small scales. For fixed parameters this damped, driven system is globally well posed and possesses stationary (invariant) measures; assume the forcing is non-degenerate enough that the stationary measure is unique. Wave-kinetic theory predicts that along limits λ → ∞, σ → 0, ν → 0 with ν/σ² → 0 (plus further weak-nonlinearity restrictions on the relative rates, whose identification is part of the problem) these stationary statistics develop the direct-energy-cascade Kolmogorov–Zakharov spectrum: Let V = (2πλ)^d be the box volume, k ∈ λ^(-1)Z^d and a_k = V^(-1/2) ∫ u(x) exp(−i k·x) dx. For dyadic R = 2^j define A_R = {k ∈ λ^(-1)Z^d : R ≤ |k| < 2R} and the expected volume-averaged shell wave action W(R) = (1/(2V)) sum_{k ∈ A_R} E|a_k|² = (1/(2V²)) sum_{k ∈ A_R} E|u_hat(k)|², with u_hat(k) = ∫ u(x) exp(−i k·x) dx. Prove or disprove uniform two-sided bounds on W(R) across the direct inertial range N* ≤ R ≤ N_D, where N* > 0 is fixed and N_D → ∞, allowing at most a specified class of logarithmic corrections in R with constants independent of λ, σ and ν. For example, the bounds could be C^(-1)(1+|log R|)^(-β) ≤ W(R) ≤ C(1+|log R|)^β for fixed C > 0 and β ≥ 0. This is equivalent to the shell-averaged squared amplitude (#A_R)^(-1) sum_{k ∈ A_R} E|a_k|² scaling like R^(-d) up to the same logarithmic factors. Modewise bounds E|a_k|² of order |k|^(-d) for each k are a stronger target. (Bedrossian's Conjecture 1 also predicts an inverse-cascade range with shell wave action proportional to 2^(−2j/3), weak convergence to a Gaussian product measure and full dissipation anomaly; existence of the stationary measures and conditional flux-balance laws are known, but no KZ spectrum has been established for them.)",
+  "best_known": null,
+  "settled": [
+   "Derives the damped–driven wave kinetic evolution from weakly nonlinear stochastic NLS in kinetic scaling regimes.",
+   "Constructs stationary perturbations of the isotropic wave-kinetic mass-flux spectrum and controls its linearization.",
+   "Proves nonlinear stability and convergence to stationary spectra near the isotropic mass-cascade WKE solution for suitable forcing and initial data."
+  ],
+  "still_open": "Consider the cubic nonlinear Schrödinger equation with the defocusing (positive quartic) Hamiltonian on a periodic box of side 2πλ in dimension d = 2 or 3, in Bedrossian's rescaled stochastic form: the cubic term carries a small coupling σ, an additive white-in-time Gaussian force localized at…"
+ },
+ "other_problems": [],
+ "results": [
+  {
+   "id": "PCR-2419",
+   "problem": "PC-697",
+   "submitted": "2026-12-17",
+   "grade": "B",
+   "result": "For a 2D damped-driven cubic Schrödinger model with noise concentrated near one unit wavevector, the volume-averaged shell action is at most $Cn^{-1/2}K^{-4}$ for every $K\\ge 2$. The claim that this setting has a unique stationary law and meets all four smallness tests was not confirmed.",
+   "holds_under": "$\\lambda=n$, $\\sigma=n^{-12}$, $\\nu=n^{-25}$; momentum-biased homogeneous circular noise with positive weight at every nonzero mode.",
+   "open": "It does not address forcing with an added isotropy or zero-momentum condition.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "partly checked",
+    "code_run": "yes",
+    "checked": [
+     "Own recomputation of the stationary balances and the shell bound.",
+     "Own arithmetic for the parameter choice; forcing moments reproduced by rerunning the author's program."
+    ],
+    "not_checked": [
+     "That the weights satisfy Bedrossian's Assumption 1 and the four smallness tests.",
+     "Uniqueness of the invariant measure without noise on the constant mode.",
+     "The separate momentum obstruction to dissipation anomalies was not assessed."
+    ]
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-14636"
+   ],
+   "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-000697/i2419",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/2419",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-2419.json"
+  },
+  {
+   "id": "PCR-14636",
+   "problem": "PC-697",
+   "submitted": "2026-12-30",
+   "grade": "B",
+   "result": "1. **Theorem 1 , Unconditional weak-nonlinearity barrier $\\sigma^3 \\ll \\nu \\ll \\sigma^2$ for all forcing (`scripts/prove_theorem_1.py`, `data/results_t1.json`).** Using only Bedrossian (`arXiv:2306.03251v2`) Lemma 1.1 Eqs. (1.2)–(1.3) and Assumption 1 Eq. (2.15) , with **no** uniqueness, **no** isotropy, **no** zero-momentum constraint, and **no** cascade hypothesis , Cauchy–Schwarz on $A = \\mathbb{E}\\|D^{1/2}u\\|_{L^2_\\lambda}^2$, $B = \\mathbb{E}\\|\\nabla D^{1/2}u\\|_{L^2_\\lambda}^2$, and $A+B = \\mathbb{E}\\|Du\\|_{L^2_\\lambda}^2$ gives $A^2 \\le \\mathbb{E}\\|u\\|_{L^2_\\lambda}^2 (A+B)$ (sharp, attained identically at $|k_*|^2 = B/A$ vs weaker $\\phi^{-2} = (3-\\sqrt{5})/2 \\approx 0.381966011250$ from $x+\\sqrt{xB}\\ge A$, sharp coefficient $1/2$). Setting $\\eta := \\sigma\\mathbb{E}\\|u\\|_{L^4_\\lambda}^2$, $\\xi := (\\nu/\\sigma)\\mathbb{E}\\|u\\|_{L^4_\\lambda}^4$, and $z := \\sigma^3/\\nu$, we prove $\\eta(\\epsilon_{wa}+\\epsilon_{ke}+C_g\\eta) \\ge z\\epsilon_{wa}^2$, so $\\eta \\ge \\eta_*(z) = 2\\epsilon_{wa}^2 z / (s + \\sqrt{s^2 + 4 C_g\\epsilon_{wa}^2 z})$ (`80-dps` quadratic residual `0` across $z \\in [10^{-12}, 10^6]$) and $\\xi \\ge \\xi_*(z) = \\eta_*(z)^2/z = (\\epsilon_{wa}^2/C_g)(u-s)/(u+s)$, strictly increasing in $z$ from `0` to $\\epsilon_{wa}^2/C_g$. (Shortened; the full text is in the linked submission.)",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [
+    {
+     "id": "PCR-2419",
+     "relation": "uses"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/xiaohuang-6/pc-697-nls-kz-bounds/tree/711afc4821ba559cdd32ec2a027335726a053161",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/14636",
+   "record": null
+  }
+ ]
+}
