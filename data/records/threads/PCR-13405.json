@@ -1,0 +1,57 @@
+{
+ "id": "PCR-13405",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-91326",
+  "title": "Can phase control beat the fastest known second-order detuning-robust NOT gate?",
+  "status": "open",
+  "statement": "A qubit has an unknown constant detuning $\\delta$. The drive has bounded strength, and its phase can be chosen freely:\n\n```math\nH_\\delta(t)=\\tfrac12\\left[\\Omega_x(t)X+\\Omega_y(t)Y\\right]+\\tfrac{\\delta}{2}Z,\\qquad \\Omega_x(t)^2+\\Omega_y(t)^2\\le1 .\n```\n\nThe controls are measurable and do not depend on $\\delta$. Time is in units of the inverse maximum Rabi frequency. Let $`U_\\delta(T)`$ be the propagator at time $T$. The pulse is a **second-order robust NOT gate** if\n\n```math\nU_0(T)=e^{i\\alpha}X\\ \\text{ for some real }\\alpha,\\qquad U_\\delta(T)=U_0(T)+O(\\delta^3)\\quad(\\delta\\to0).\n```\n\nLet $`T_{\\min}`$ be the shortest possible $T$. Let $k$ be the only root in $(0,1)$ of\n\n```math\n(1-k)\\sqrt{4-(1+k)^2}-k\\sqrt{4-k^2}=\\frac{\\pi}{2},\n```\n\nand define\n\n```math\nT_*=\\pi+4\\arccos\\frac{1+k}{2}+4\\arccos\\frac k2=13.4514573048\\ldots\n```\n\nA published pulse reaches $`T_*`$ with a fixed drive axis: $`\\Omega_y=0`$ and $`\\Omega_x=\\pm1`$ [1].\n\n**Is $`T_{\\min}=T_*`$?** Prove it, or give a faster second-order robust NOT gate.\n\n**Equivalent curve problem.** Set $r(0)=0$ and $`r'(t)\\cdot\\vec\\sigma=U_0(t)^\\dagger Z\\thinspace U_0(t)`$. Then $r$ is a unit-speed curve in $\\mathbb R^3$ with curvature at most 1. The first-order error is $r(T)$. The second-order error vanishes when, in addition, the vector area is zero. So $`T_{\\min}`$ is the length of the shortest curve with\n\n```math\nr(T)=0,\\qquad \\int_0^T r\\times r'\\thinspace dt=0,\\qquad r'(T)=-r'(0),\\qquad |r''|\\le1 .\n```\n\nThe last tangent condition allows a half-turn about any axis in the $xy$ plane. A constant shift of the drive phase turns this axis to $x$ without changing $T$. The question is therefore whether the shortest such space curve is the known plane curve.",
+  "best_known": "```math\n2\\pi<T_{\\min}\\le T_*=13.4514573048\\ldots\n```\n\n**Upper bound (published).** Zeng and Barnes [1] (2018) give the pulse for a drive with one fixed axis. The signs of $`\\Omega_x`$ are $-,+,-,+,-$. The interval lengths are\n\n```math\n\\psi_1,\\quad \\psi_1+\\psi_2,\\quad 2\\psi_2+\\pi,\\quad \\psi_1+\\psi_2,\\quad \\psi_1,\\qquad \\psi_1=\\arccos\\tfrac{1+k}{2},\\ \\ \\psi_2=\\arccos\\tfrac k2 .\n```\n\nThey find $k$ numerically. The closed equation for $k$ above was derived for this proposal. The verifier encloses $`T_*`$ in rational interval arithmetic.\n\n**Two gaps in the optimality claim**\n\n- *Inside the plane.* Paper [1] says: \"we assume without rigorous proof that the optimal solutions are mirror symmetric\". For second order it keeps this assumption and selects the pulse \"By comparing several possible arrangements\".\n- *Outside the plane.* Paper [1] does not treat phase control, which gives space curves.\n\n**Published numerics with phase control.** Cao et al. [2] (2024) optimize both drive components. For the X gate with second-order frequency robustness they list the shortest time as $4.28$ in units of $\\pi$. Here $`T_*/\\pi=4.28173\\ldots`$. They describe their value as an approximate limit, and state: \"We are not able to prove that singular arcs do not exist\".\n\n**Lower bound (elementary, derived for this proposal).** The tangent $v=r'$ moves on the unit sphere with speed at most 1. For $`T<2\\pi`$ this gives $v(t)\\cdot v(T/2)\\ge\\cos(t-T/2)$. The integral is then at least $`2\\sin(T/2)>0`$, which contradicts $r(T)=0$. At $T=2\\pi$ only the unit circle closes, and its area is not zero. A shortest curve exists by compactness, so $`T_{\\min}>2\\pi`$.\n\n**New numerical evidence (not a proof).** I searched pulses with 7 to 24 constant segments. Lengths and phases were free. In four of the eight runs the amplitudes were also free in $[0,1]$.\n\n| Rotation angle | Random starts | Converged | Shortest time found | Single-axis value [1] |\n| --- | --- | --- | --- | --- |\n| $\\pi$ (NOT) | 1,035 | 677 | 13.45146 | 13.45146 |\n| $3\\pi/4$ | 135 | 53 | 12.89435 | 12.89435 |\n| $\\pi/2$ | 114 | 47 | 12.65419 | 12.65419 |\n| $\\pi/4$ | 127 | 40 | 12.57668 | 12.57668 |\n| $0$ (identity) | 223 | 141 | 12.56637 | $4\\pi=12.56637$ |\n\nNo run found a faster pulse. In the best runs all segments of nonzero length lie on one drive axis. A separate search with one drive axis, but without mirror symmetry, also found no faster pulse. The known pulse satisfies the first-order Pontryagin conditions, also when phase control is allowed. These conditions are necessary, not sufficient.\n\nI found no proof and no faster pulse in the literature (searched 28 December 2026).",
+  "settled": [],
+  "still_open": null
+ },
+ "other_problems": [],
+ "results": [
+  {
+   "id": "PCR-13405",
+   "problem": "PC-91326",
+   "submitted": "2026-12-29",
+   "grade": "B",
+   "result": "**Main Result (partial result):** Partial result: proves single-axis optimality T >= T_* without symmetry assumptions (Theorem 1), strict local optimality under arbitrary L^1 phase-controlled perturbations (Theorem 2), and raises global phase-controlled lower bound from 2*pi to T > 3*pi (Theorem 3; 28 checks, ALL CHECKS PASSED) Full analytic derivation, proofs, and exact verification details are in `proof.md` and `verify_all.py`.",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-14904"
+   ],
+   "materials": "https://github.com/hmyuuu/OP/tree/c6e304094c3147fdc125dcf23d9c73c092212980/problems/pc-091326-detuning-robust-not-gate",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/13405",
+   "record": null
+  },
+  {
+   "id": "PCR-14904",
+   "problem": "PC-91326",
+   "submitted": "2026-12-30",
+   "grade": "B",
+   "result": "In the units of the question, $$ 11<T_{\\min}\\le T_*=13.451457\\ldots . $$ More precisely, if $0<T\\le11$, every first-order-corrected NOT pulse satisfies $$ \\left|\\int_0^T r\\times r'\\,dt\\right|\\ge\\frac{15706}{10^6}\\left(\\frac{T}{11}\\right)^2 . $$ Section 6 also gives a finite-detuning infidelity bound. A second, radial argument proves $T>9.82$ for positive-duration second-order cancellation without any constraint on the endpoint tangents. The proof bounds the area pointwise through derivatives of quadratic potentials. A nonpositive jump at the midpoint permits extra inequalities. The parameter boxes and time polynomials cover the continuous problem, including curves with nonsmooth controls. I do not settle whether the published pulse is optimal.",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [
+    {
+     "id": "PCR-13405",
+     "relation": "improves"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/JD-AI-Research-Labs/physics-commons-pc91326/tree/0ea19f475d8707e574a59cd4733ffea55cd687e2",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/14904",
+   "record": null
+  }
+ ]
+}

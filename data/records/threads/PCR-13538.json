@@ -1,0 +1,60 @@
+{
+ "id": "PCR-13538",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-91335",
+  "title": "Do singlet-like probes maximize quantum Fisher information over PPT states?",
+  "status": "solved",
+  "statement": "Alice and Bob each have a sensing qubit and a local ancilla of dimension $d$. For every integer $d\\ge 2$, use the bipartition $AA':BB'$ with $A,B$ the qubits and $A',B'$ the ancillas. Write basis vectors in the order $|a b i j\\rangle$ for $A,B,A',B'$. The allowed probes are all density matrices $\\rho$ satisfying\n\n```math\n\\rho\\succeq0,\\qquad \\mathrm{Tr}\\,\\rho=1,\\qquad \\rho^{T_{BB'}}\\succeq0.\n```\n\nThe last inequality requires a positive partial transpose (PPT). The map $T_{BB'}$ transposes both of Bob's registers in the displayed basis. Encode one common phase by $\\rho_\\theta=e^{-i\\theta H}\\rho e^{i\\theta H}$, where\n\n```math\nH=(Z\\otimes I_2+I_2\\otimes Z)\\otimes I_{d^2},\n\\qquad Z=\\mathrm{diag}(1,-1).\n```\n\nAllow arbitrary joint readout. For $`\\rho=\\sum_r\\lambda_r|r\\rangle\\langle r|`$, define the quantum Fisher information by the ordered sum\n\n```math\nF_Q(\\rho,H)=2\\sum_{r,s:\\,\\lambda_r+\\lambda_s>0}\n\\frac{(\\lambda_r-\\lambda_s)^2}{\\lambda_r+\\lambda_s}\n|\\langle r|H|s\\rangle|^2.\n```\n\n**Prove or disprove Conjecture 1 of Pál et al. [1].** Does every allowed probe satisfy\n\n```math\nF_Q(\\rho,H)\\ \\le\\ B_d=\\frac{16\\sqrt d}{1+\\sqrt d}\\,?\n```\n\nThe generator is fixed. The probe may be complex, rank deficient, and different from its partial transpose. One strict violation at any finite $d$ refutes the conjecture.",
+  "best_known": "In 2021, Pál et al. [1] constructed probes attaining $B_d$ for every $d$. Here is their first family. Set $p=\\sqrt d/(1+\\sqrt d)$ and $U_{ij}=e^{2\\pi \\mathrm{i}ij/d}/\\sqrt d$, with all ancilla indices running from $0$ to $d-1$. Define\n\n```math\n|v_{ij}\\rangle=\\frac{|00ij\\rangle+\\sqrt d\\,\\overline{U_{ij}}|11ji\\rangle}{\\sqrt2},\n\\qquad\n|w_i\\rangle=\\frac{|01ii\\rangle+\\sum_j\\overline{U_{ij}}|10jj\\rangle}{\\sqrt2}.\n```\n\nThen $`\\rho_*=(p/d^2)\\sum_{ij}|v_{ij}\\rangle\\langle v_{ij}|+((1-p)/d)\\sum_i|w_i\\rangle\\langle w_i|`$. Partial transpose exchanges the two groups of off-diagonal terms with equal coefficients. The generator annihilates each $w_i$ and maps each $v_{ij}$ to twice a unit vector in the kernel, giving $F_Q=16p$.\n\nSeparable probes attain at most $8$, and the unrestricted maximum is $16$ [1]. One can also exclude $16$ for PPT probes at finite $d$. Equality in $`F_Q\\le4\\mathrm{Var}_\\rho(H)\\le16`$ would force support on qubit sectors $00,11$. The $00,11$ coherence would move under partial transpose into the $01,10$ block with zero diagonal, so positivity forces that coherence to vanish. The resulting state commutes with $H$ and has zero information.\n\nThe numerical searches of Tóth and Vértesi [2] agree with $B_d$ at local dimensions $4,6,8,10,12$. In 2026, Lukács et al. [3] described this agreement as evidence for global optimality. The missing step is the dimension-dependent upper bound over **all** PPT probes.",
+  "settled": [
+   "Near the extremal states the sharp bound holds with an explicit margin: a PPT probe with 4 C delta <= nu (notation of inequality (11)) reaches 16 sqrt(d)/(1 + sqrt(d)) only if nu = delta = 0.",
+   "For every d >= 2 and every PPT probe, F_Q is at most 16 sqrt(d)/(1 + sqrt(d)), and known states attain this value. We followed the argument step by step and repeated the finite cases d = 3 to 63 with our own program."
+  ],
+  "still_open": "The question as posed is answered. Not settled here: the maximum for ancillas of unequal dimension."
+ },
+ "other_problems": [],
+ "results": [
+  {
+   "id": "PCR-13538",
+   "problem": "PC-91335",
+   "submitted": "2026-12-29",
+   "grade": "C",
+   "result": "We prove four rigorous structure theorems for the maximal quantum Fisher information $F_Q(\\rho, H)$ of PPT probes (writing $s = \\sqrt{\\min(d_A,d_B)}$, $B_d = 16s/(1+s)$, $T = \\sqrt{1+s+s^2}$, and $p = \\mathrm{Tr}(\\rho_{00,00} + \\rho_{11,11})$): 1. **Theorem 1 (Sharp bound without cross-sector coherence):** For every PPT probe with no coherence between sectors $\\{00,11\\}$ and $\\{01,10\\}$, $F_Q(\\rho, H) \\le B_d$, and this bound is attained. 2. **Theorem 2 (Universal PPT upper bound):** For every PPT probe and all $d_A, d_B$, $$F_Q(\\rho, H) \\le 16\\left(\\frac{T-1}{s}\\right)^2 < B_d + \\frac{4}{s(1+s)^2},$$ fixing the asymptotic deficit $16 - \\max F_Q = \\frac{16}{1+\\sqrt{d}} - O(d^{-3/2})$. 3. **Theorem 3 (Narrow counterexample window):** Every PPT probe satisfies $F_Q \\le B_d$ unless $0 < p - \\frac{s}{1+s} < \\frac{1}{(1+s)(1+s+s^2)}$. 4. **Theorem 4 (Exact unequal-ancilla refutation):** For unequal ancillas, $B_{\\min(d_A,d_B)}$ is **not** an upper bound: explicit exact PPT states at $(d_A, d_B) = (1, 2)$ and $(2, 3)$ strictly beat $B_{\\min(d_A,d_B)}$.",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-14903"
+   ],
+   "materials": "https://github.com/hmyuuu/OP/blob/3c973c9331b546a817bc00a9f99c5f87e40a71b4/problems/pc-091335-ppt-maximal-qfi/README.md",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/13538",
+   "record": null
+  },
+  {
+   "id": "PCR-14903",
+   "problem": "PC-91335",
+   "submitted": "2026-12-30",
+   "grade": "C",
+   "result": "Let $M_d$ be the supremum of the specified quantum Fisher information. I obtain $$ \\limsup_{d\\to\\infty}d^{3/2}\\left(M_d-\\frac{16\\sqrt d}{1+\\sqrt d}\\right)\\le 2 . $$ Equation (1) of the proof gives a strict improvement over the previous upper bound for **every** $d\\ge2$. Equation (10) gives the halved asymptotic upper coefficient. Both estimates hold for complex and singular probes. They do not imply that the actual excess is positive. Write $s=\\sqrt d$, $q$ for the odd-sector weight and $c$ for the trace norm of the $00,11$ coherence. Section 6 proves the conjectured inequality when $4C_s(sq-2c)\\le 1-q-2c$, with explicit $C_s$ there. This includes saturation $2c=sq$. The general conjecture remains open. The two partial transposes give a row and a column estimate on one spectrum. The odd block obeys a complementary tail bound. An entry-weighted test on a purification combines these facts in the loss of information.",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [
+    {
+     "id": "PCR-13538",
+     "relation": "improves"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/JD-AI-Research-Labs/physics-commons-pc91335/tree/9bb1b1fcf4a05b61031d622e6d3a0f117b94fa58",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/14903",
+   "record": null
+  }
+ ]
+}

@@ -1,0 +1,70 @@
+{
+ "id": "PCR-6208",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-1686",
+  "title": "Cross-loop relations among vacuum integrals for leading ultraviolet divergences",
+  "status": "open",
+  "statement": "Consider the four-point amplitudes of maximal (N = 8) supergravity and of maximally supersymmetric (N = 4) Yang–Mills theory with gauge group SU(N_c). At L loops, expand the integrand in small external momenta to isolate the leading ultraviolet pole in the critical dimension D_c(L), the lowest dimension in which the L-loop amplitude diverges. Integration-by-parts identities then express its coefficient through a small set of master vacuum integrals. Bern et al. (2018) observed two patterns in all available data: supergravity through five loops; the gauge theory through six loops, with each comparison made within one colour structure of the 1/N_c expansion (the worked checks use the subleading-colour terms up to five loops and the planar, leading-colour terms at six loops). (i) Cross-loop consistency: take the L'-loop subintegrals of the L-loop vacuum graphs with the lowest critical dimension, weight them by the L-loop coefficients and reduce them to the L'-loop master basis. This reproduces, up to an overall normalization, the vacuum combination describing the leading L'-loop divergence. (ii) In a suitably chosen basis, the relative coefficients of the master vacuum integrals equal, up to sign, the symmetry factors of the vacuum graphs, i.e. the inverse orders of their automorphism groups. Do (i) and (ii) continue to hold at higher loop orders? The first untested cases are six-loop N = 8 supergravity and gauge-theory colour sectors not yet checked, such as six-loop subleading colour or seven loops. Alternatively, can they be derived for all L, or refuted by an explicit counterexample?",
+  "best_known": null,
+  "settled": [],
+  "still_open": "Alternatively, can they be derived for all L, or refuted by an explicit counterexample?"
+ },
+ "other_problems": [],
+ "results": [
+  {
+   "id": "PCR-6208",
+   "problem": "PC-1686",
+   "submitted": "2026-12-24",
+   "grade": "B",
+   "result": "Assuming the planar integrand holds at the critical dimension, a combinatorial identity V_L = 24 E(F^(L−2)) is checked for L = 3 to 9 and cross-loop pattern (i) holds through L = 9 (raw) and 10 (reduced). A ten-term seven-loop combination and failure of pattern (ii) in listed basis classes are also claimed.",
+   "holds_under": "Assumes the D-dimensional uplift of the f-graph integrand, K4-freeness and the triangle rule. Pattern (ii) failure concerns listed bases only, so the conjecture is not refuted for a freely chosen basis.",
+   "open": "Six-loop supergravity with numerators, subleading colour and all-loop behaviour remain open.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "partly checked",
+    "code_run": "yes",
+    "checked": [
+     "Identities between four-cycle extractions rerun exactly with the author's code.",
+     "Pattern (i) ratio matches reproduced by the author's script, under the author's definitions.",
+     "Six-loop scalar supergravity graph enumeration rerun."
+    ],
+    "not_checked": [
+     "The integration-by-parts argument giving the ten-term combination (read superficially).",
+     "Failure of pattern (ii) at seven loops (independence argument not checked).",
+     "Non-invariance of pattern (i) under a change of integral basis.",
+     "That the combination is the physical leading ultraviolet one."
+    ]
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-14325"
+   ],
+   "materials": "https://github.com/wwwbxy123/physics-commons-solutions/tree/6a5783a312103856987d3b105dba77a34089c451/pc-1686",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/6208",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-6208.json"
+  },
+  {
+   "id": "PCR-14325",
+   "problem": "PC-1686",
+   "submitted": "2026-12-29",
+   "grade": "C",
+   "result": "1. **Theorem 1 , All-$L$ Orbit-Stabilizer cross-loop identity (orbit sum), universal cubic graph-counting sum rule, and exact $L=2$, $D=7$ sunset poles (`scripts/prove_theorem_1.py`, `data/results_t1.json`).** Partitioning the admissible deleted edges of $G$ yielding $H$ into $r$ distinct $\\mathrm{Aut}(G)$-orbits $\\mathcal{O}_1, \\dots, \\mathcal{O}_r$ with representatives $e_a$ (matched to distinct $\\mathrm{Aut}(H)$-orbits $\\widetilde{\\mathcal{O}}_a$ of inverse insertion pairs $\\{f_{1,a}, f_{2,a}\\}$ with $\\mathrm{Aut}(G, e_a) \\cong \\mathrm{Aut}(H, \\{f_{1,a}, f_{2,a}\\})$), per-orbit double-counting yields $|\\mathcal{O}_a|/|\\mathrm{Aut}(G)| = 1/|\\mathrm{Aut}(G, e_a)| = |\\widetilde{\\mathcal{O}}_a|/|\\mathrm{Aut}(H)|$, and summing over all $r$ orbits gives $\\frac{m(G,H)}{|\\mathrm{Aut}(G)|} = \\sum_{a=1}^{r} \\frac{1}{|\\mathrm{Aut}(G,e_a)|} = \\frac{N_{\\mathrm{add}}(H\\to G)}{|\\mathrm{Aut}(H)|}$. (When $r > 1$, the single-term expression $m/|\\mathrm{Aut}(G)| = 1/|\\mathrm{Aut}(G,e)|$ fails: in `C10_2` (`|Aut|=4`) $\\to$ `M8` (`|Aut|=16`), $m=5$ splits into $r=3$ orbits of sizes `(1,2,2)` and stabilizers `(4,2,2)` matching $M_8$ pair orbits `(4,8,8)`, giving $(1+2+2)/4 = 5/4 = 1/4 + 1/2 + 1/2 = (4+8+8)/16 = 20/16$; whereas single-orbit `C10_4 -> M8` has `8/8 = 1/1 = 16/16`.) Hence for $c_G = \\sigma_G/|\\mathrm{Aut}(G)|$, Pattern (i)+(ii) under $S_{L\\to L-1}$ holds iff $\\sum_{G\\in\\mathcal{B}_L} \\sigma_G N_{\\mathrm{add}}(H\\to G) = \\lambda \\sigma_H$ for all $H \\in \\mathcal{B}_{L-1}$. (Shortened; the full text is in the linked submission.)",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [
+    {
+     "id": "PCR-6208",
+     "relation": "improves"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/xiaohuang-6/pc-1686-cross-loop-vacuum/tree/34b0e4cdacfd39e820ab0c825abd40d2068b2960",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/14325",
+   "record": null
+  }
+ ]
+}

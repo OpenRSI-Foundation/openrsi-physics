@@ -1,0 +1,59 @@
+{
+ "id": "PCR-13709",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-91374",
+  "title": "How rarely can N photons miss a drift when they watch three or more phases at once?",
+  "status": "solved",
+  "statement": "An interferometer has $d$ signal arms and one reference arm. We watch the $d$ phases with $N$ photons. An alarm must sound if any phase has drifted by at least $\\delta$. It should stay silent if nothing has moved. How small can the chance of a missed alarm be?\n\nIn formulas, one photon passing through the network feels\n\n```math\nU_\\theta=\\mathrm{diag}\\bigl(1,e^{i\\theta_1},\\dots,e^{i\\theta_d}\\bigr).\n```\n\nThe experimenter may use:\n\n- any entangled state of the $N$ photons and any number of ancillas;\n- all photons at once, or one after another with any control operations in between;\n- any final measurement with the two outcomes \"silent\" and \"alarm\".\n\nThe strategy must satisfy $P(\\mathrm{silent}\\mid\\theta=0)\\ge\\tfrac12$. The value $\\tfrac12$ is not important. Let $\\varepsilon_d(N,\\delta)$ be the smallest possible worst-case missed-alarm probability,\n\n```math\n\\varepsilon_d(N,\\delta)=\\inf_{\\mathrm{strategies}}\\ \\max_{\\theta:\\ \\max_i|\\theta_i|\\ge\\delta}P(\\mathrm{silent}\\mid\\theta),\\qquad \\theta_i\\in(-\\pi,\\pi].\n```\n\nTake many photons at a fixed product $X=N\\delta$, and then make $X$ large. The miss probability falls as $e^{-\\kappa_dX}$, with\n\n```math\n\\kappa_d=\\lim_{X\\to\\infty}\\ \\lim_{N\\to\\infty}\\ -\\frac1X\\ln\\varepsilon_d(N,X/N).\n```\n\n**Find $\\kappa_d$ for every $d\\ge3$, and prove that the limit exists.** In particular, prove or disprove\n\n```math\n\\kappa_d=\\frac{2}{L_d},\\qquad L_d=\\min_{0<u<\\pi/(2d)}\\bigl[\\tan(du)+\\cot u\\bigr].\n```\n\nI can prove this formula for $d=1$ and $d=2$, and the inequality $\\kappa_d\\le2/L_d$ for every $d$. The first open case is $d=3$. Solving $d=3$ alone is a good partial result.",
+  "best_known": "**One phase.** $\\kappa_1=1$. This agrees with the tail exponent that Imai and Hayashi [1] derived for estimating one phase.\n\n**Two phases.** The rate is set by the golden ratio $\\varphi=(1+\\sqrt5)/2$:\n\n```math\n\\kappa_2=2\\varphi^{-5/2}\\approx0.6006 .\n```\n\nTwo separate one-phase probes with $N/2$ photons each reach only $0.5$.\n\n**Three or more phases.** There is a gap. The numbers are proved bounds, rounded outward.\n\n| $d$ | Separate probes, $1/d$ | Proved lower bound on $\\kappa_d$ | Proved upper bound, $2/L_d$ |\n|---|---|---|---|\n| 1 | 1 | 1 | 1 |\n| 2 | 0.5 | $2\\varphi^{-5/2}$ | $2\\varphi^{-5/2}$ |\n| 3 | 0.3333 | 0.4377 | 0.4502 |\n| 4 | 0.2500 | 0.3470 | 0.3662 |\n| 5 | 0.2000 | 0.2886 | 0.3112 |\n| 10 | 0.1000 | 0.1594 | 0.1842 |\n\n**Many phases.** Sharing the photons multiplies the rate of separate probes by $d\\kappa_d$. For large $d$ this factor lies between $2$ and $\\pi$. The conjecture says it tends to $\\pi$.\n\nIf the limits are not known to exist, the lower bounds hold for the lower limit and the upper bounds for the upper limit.\n\nThese results are new to my knowledge. Proofs are in `sources.md`. They have not been peer reviewed.\n\n**Numerical evidence for the conjecture.** I computed the smallest failure probability of a closely related task: estimate all $d$ phases, and fail if any error exceeds $\\delta$. This is an eigenvalue problem. The extrapolated rates are:\n\n| $d$ | Extrapolated rate | $2/L_d$ | Lower bound above |\n|---|---|---|---|\n| 2 | 0.6025 | 0.6006 (exact) | 0.6006 |\n| 3 | 0.4512 | 0.4502 | 0.4377 |\n\nFor $d=2$ the extrapolation is 0.3 % too high. For $d=3$ it is 0.2 % above the conjectured value and 3 % above the lower bound. This is not a proof. The extrapolation has no certified error.\n\n**What the literature says.**\n\n- Imai and Hayashi [1] treat one phase. They show that the probe with the smallest variance does not have the smallest tail probability. They do not treat several phases.\n- Górecki and Demkowicz-Dobrzański [2] use the same photon-sharing model. They find the total **variance** for many phases. Sharing helps by a constant factor, about $\\pi^2/2\\approx4.9$ for the strategy they give. They do not treat the chance of a large error.\n- Humphreys et al. [3] introduced the photon-sharing problem for several phases. They use the quantum Fisher information, which also does not control rare large errors.\n\n**Why the answer is not obvious.**\n\n- The lower bound uses a function built from an ellipsoid. For $d=2$ an ellipse is enough. For $d=3$ the best ellipsoid of this symmetric type stops at 0.4377.\n- The upper bound follows a special curve through the space of complex phases. The curve is the best one I found. I cannot prove that no better curve exists for $d\\ge3$.\n- I tried polynomial constructions that would match the curve for $d=3$. The simple ones fail. `sources.md`, Section 6, lists them.",
+  "settled": [
+   "For every fixed number d of signal arms the exponent exists and equals 2/L_d, about 0.4502 for d = 3. A parallel probe reaches it, and adaptive strategies cannot exceed it."
+  ],
+  "still_open": "The question as posed is answered. Not settled here: sharp prefactors at finite N and the regime where d grows with N."
+ },
+ "other_problems": [],
+ "results": [
+  {
+   "id": "PCR-13709",
+   "problem": "PC-91374",
+   "submitted": "2026-12-29",
+   "grade": "B",
+   "result": "4 structure theorems for multi-phase drift alarm exponent kappa_d: pattern optimality of regular curve (Thm A), centrally symmetric bound <= 2/d < 2/L_d for d>=15 (Thm B), existence of vanishing-false-alarm rate kappa_d* (Thm C), sub-additivity of 1/kappa_d* with lim d*kappa_d* in [2, pi] (Thm D)",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-14575"
+   ],
+   "materials": "https://github.com/hmyuuu/OP/blob/dab4bc1ee33d34ffa984d5e5d7ebe18cc5ec0852/problems/op-0083-multiphase-drift-alarm-exponent/README.md",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/13709",
+   "record": null
+  },
+  {
+   "id": "PCR-14575",
+   "problem": "PC-91374",
+   "submitted": "2026-12-30",
+   "grade": "A",
+   "result": "For each fixed $d\\ge3$ both limits exist and $\\kappa_d=2/(\\tan(du_d)+\\cot u_d)$, where $u_d$ is the unique solution of $\\cos(du_d)=\\sqrt d\\sin u_d$ in $(0,\\pi/(2d))$. This holds for any fixed required probability $0<p<1$ of silence at zero, both for arbitrary allowed strategies and for parallel probes alone.",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [
+    {
+     "id": "PCR-13709",
+     "relation": "improves"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/ZZongzheng0918/OpenRSI-Physics/tree/3eca9035b73c64462a35aaf9d5c8911078047892",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/14575",
+   "record": null
+  }
+ ]
+}

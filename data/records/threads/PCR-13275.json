@@ -1,0 +1,60 @@
+{
+ "id": "PCR-13275",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-91311",
+  "title": "Can local measurements verify every W state at the separable limit?",
+  "status": "partially_resolved",
+  "statement": "A source should emit the $n$-qubit W state\n\n```math\n|W_n\\rangle=\\frac1{\\sqrt n}\\left(|10\\cdots0\\rangle+|01\\cdots0\\rangle+\\cdots+|0\\cdots01\\rangle\\right).\n```\n\nEach copy gets one pass/fail test. The $n$ parties may use local operations and classical communication (LOCC). The number of rounds is finite but not bounded, and shared randomness is free. Let $\\Omega$ be the averaged pass operator, $0\\le\\Omega\\le1$. The target must always pass: $`\\Omega|W_n\\rangle=|W_n\\rangle`$.\n\nThe **gap** is $`\\nu(\\Omega)=1-\\lambda_2(\\Omega)`$, where $`\\lambda_2`$ is the second-largest eigenvalue. A larger gap needs fewer copies: about $`\\ln(1/\\delta)/(\\nu\\epsilon)`$ copies for infidelity $\\epsilon$ and significance level $\\delta$. Let\n\n```math\n\\nu_{\\rm LOCC}(n)=\\sup_{\\Omega\\in{\\rm LOCC}}\\nu(\\Omega),\\qquad\n\\nu_*(n)=\\frac{s_n}{1+s_n},\\qquad s_n=\\sqrt{\\frac{2n}{n-1}} .\n```\n\nThe value $`\\nu_*(n)`$ is an upper bound. It holds for every fully separable pass operator (proof below).\n\n**Is $`\\nu_{\\rm LOCC}(n)=\\nu_*(n)`$ for every $n\\ge3$?** Prove it, or give one $n$ with a strict gap.\n\nThe supremum may be approached without being reached.",
+  "best_known": "| $n$ | Best formula in a journal | Zenodo preprint [3] | New LOCC protocol, certified here | Upper bound $`\\nu_*(n)`$ |\n| --- | --- | --- | --- | --- |\n| 3 | 0.625 [1] | 0.4 | **0.6339745** | 0.6339746 |\n| 4 | 0.375 [1] | 0.36 | **0.6202040** | 0.6202041 |\n| 5 | 0.3796 [1] | 0.3386 | **0.6118** | 0.6126 |\n| $\\to\\infty$ | tends to 0 [1] | $1/(1+e)\\approx0.269$ | ,  | $2-\\sqrt2\\approx0.586$ |\n\n**Published.** Li et al. [1] (2021) give a one-way protocol with gap exactly $5/8$ for $n=3$. They call it \"nearly optimal\". Their upper bound for $n=3$ is $`(9-3\\sqrt2)/7\\approx0.680`$, from a cut into two parties. For large $n$ their W-state gap falls as $1/\\sqrt n$. The journal column uses the formulas of [1], also reproduced in [2] (2026). I found no larger journal value, but [2] shows its own $n$-dependent gaps only in a figure.\n\n**Preprint, not peer reviewed.** Cha and Lee [3] (2026) give a nonadaptive protocol with gap $`c_n/(1+c_n)`$, $`c_n=(1-1/n)^{n-2}`$. It stays above $1/(1+e)$ for every $n$.\n\n**Upper bound for all $n$ (derived here).** A pass effect of an LOCC test is a sum of product effects.\n\n- Take a product vector $`\\bigotimes_i(|0\\rangle+z_i|1\\rangle)`$. Let $`S=\\sum z_i`$, $`P=\\sum|z_i|^2`$ and $`e_2=\\sum_{i<j}z_iz_j`$.\n- Since $`2e_2=S^2-\\sum z_i^2`$, the triangle inequality gives $`|S|^2-P\\le2|e_2|`$.\n- With the arithmetic–geometric mean inequality this becomes\n\n```math\n\\frac{|S|^2}{n}\\le\\frac{s_n}2+\\frac1{n-1}\\left(P-\\frac{|S|^2}n\\right)+\\frac{s_n}2\\cdot\\frac{|e_2|^2}{\\binom n2}.\n```\n\n- The left side is the overlap with $`W_n`$. The three terms on the right are weights on $`|0\\cdots0\\rangle`$, on the other one-excitation states, and on the symmetric two-excitation state. Vectors with a $|1\\rangle$ factor follow by continuity.\n- Sum over the product terms of $\\Omega$. The left side gives 1. The right side is at most $`\\lambda_2(s_n/2+1+s_n/2)`$. So $`\\lambda_2\\ge1/(1+s_n)`$.\n\nThe inequality behind this bound also appears in my earlier public comment on noisy W states, [issue 11827](https://github.com/OpenRSI-Foundation/physics-commons/issues/11827).\n\n**This bound cannot be lowered by separability of the pass operator alone.** Let $`\\beta=1/(1+s_n)`$ and $`x^4=2/(n(n-1))`$. Average $`(|0\\rangle+x|1\\rangle)^{\\otimes n}`$ over a common phase. Add the projector on all one-excitation basis states, and multiply the sum by $\\beta$. This operator is fully separable, fixes $`W_n`$, and has $`\\lambda_2=\\beta`$. I do not know an LOCC protocol for it.\n\n**Lower bounds for small $n$ (new).** `verify_proposal.py` contains explicit protocols as lists of integers. For $n=3$ each run uses five measurements: two weak and three projective. For $n=4$ there are eight: four weak and four projective. The remaining distance to $`\\nu_*`$ is below $10^{-7}$ in both cases. For $n=5$ there are eleven (six weak, five projective), and the distance is $0.0007$. These results do not prove equality for any of these $n$.\n\n**Why this does not settle the question.** The protocols come from numerical search. They show no pattern in $n$ that I can continue. The search effort grows fast with $n$, because the tree doubles in every round. For $n=5$, one more weak round cut the best distance found from $0.0023$ to $0.0007$, but it is not yet small. For large $n$ the proven range is only $0.269$ to $0.586$.\n\nI found no answer in the literature (searched 28 December 2026).",
+  "settled": [
+   "LOCC protocols with finitely many rounds reach the separable bound s_n/(1+s_n) exactly for 13 <= n <= 42 and for every n >= 10^14. The optimal gap therefore tends to 2 - sqrt(2), and it is larger than 2 - sqrt(2) for every n >= 3.",
+   "LOCC protocols reach the separable bound exactly for every n from 3 to 12. For all n >= 3 the optimal LOCC gap is at least 0.555."
+  ],
+  "still_open": null
+ },
+ "other_problems": [],
+ "results": [
+  {
+   "id": "PCR-13275",
+   "problem": "PC-91311",
+   "submitted": "2026-12-29",
+   "grade": "B",
+   "result": "**Main Theorems (Partial Result):** - **Theorem A (Exact equality for $n = 3, \\dots, 12$):** Proves $\\nu_{\\mathrm{LOCC}}(n) = \\nu_*(n)$ for every $n \\in \\{3, 4, \\dots, 12\\}$, attained by explicit finite LOCC verification protocols. - **Theorem B (Uniform all-$n$ lower bound):** Proves $\\nu_{\\mathrm{LOCC}}(n) \\ge 0.555$ for every $n \\ge 3$. Whether $\\nu_{\\mathrm{LOCC}}(n) = \\nu_*(n)$ holds for all $n \\ge 13$ remains open.",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-14902"
+   ],
+   "materials": "https://github.com/hmyuuu/OP/tree/0954b272282a5aa8e2ef44981d71edcdbc440c52/problems/pc-091311-w-state-locc-verification",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/13275",
+   "record": null
+  },
+  {
+   "id": "PCR-14902",
+   "problem": "PC-91311",
+   "submitted": "2026-12-30",
+   "grade": "A",
+   "result": "With $s_n=\\sqrt{2n/(n-1)}$, I obtain the finite-round LOCC optimum $s_n/(1+s_n)$ for $13\\le n\\le42$ and for **every** $n\\ge10^{14}$. Consequently the optimal gap tends to $2-\\sqrt2$. It strictly exceeds that constant for each fixed $n\\ge3$ by encoding each qubit locally into a block of virtual qubits. In the large-size argument an adaptive last party allows another round after a failed measurement. In the limit all sectors at each fixed weight from three onward have a common value. A finite table prepares the initial masses with vacuum value at least 0.415352508954 and limiting weights 3 through 11 at most 0.411869250858. Pairing opposite launch signs controls the finite-size error. A small additional mixture cancels the fourth elementary moment exactly before the final Z mixture.",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [
+    {
+     "id": "PCR-13275",
+     "relation": "improves"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/JD-AI-Research-Labs/physics-commons-pc91311/tree/84138e105948a5ae7493ddd835ead4427fd7b359",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/14902",
+   "record": null
+  }
+ ]
+}
