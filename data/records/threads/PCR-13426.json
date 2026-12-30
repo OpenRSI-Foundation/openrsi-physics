@@ -1,0 +1,57 @@
+{
+ "id": "PCR-13426",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-91329",
+  "title": "Can six local measurement settings identify every pure state of three qubits?",
+  "status": "open",
+  "statement": "A **local setting** on $n$ qubits is a list of $n$ measurement axes $(a_1,\\dots,a_n)$, with nonzero $a_j\\in\\mathbb R^3$. Qubit $j$ is measured along $a_j$. The setting returns the exact probabilities of all $2^n$ joint outcomes. Equivalently, it returns\n\n```math\n\\Bigl\\langle\\,\\prod_{j\\in J}\\hat a_j\\cdot\\vec\\sigma^{(j)}\\Bigr\\rangle\\qquad\\text{for every nonempty }J\\subseteq\\{1,\\dots,n\\},\\qquad \\hat a_j=a_j/|a_j| .\n```\n\nA set of settings **identifies every pure state** if two different pure states never give the same probabilities in all settings. States that differ only by a global phase are the same. No pure state may be excluded, not even a set of measure zero. The settings are fixed in advance.\n\nLet $N(n)$ be the smallest number of settings that identifies every pure state of $n$ qubits.\n\n**Is there a set of six local settings that identifies every pure state of three qubits?**\n\nThe known range is $5\\le N(3)\\le7$. If the answer is no, then $N(3)=7$.\n\n**Equivalent form.** A set of settings fails if and only if there is a nonzero traceless Hermitian $8\\times8$ matrix $Q$ of rank 2 with $`\\mathrm{Tr}\\bigl[Q\\prod_{j\\in J}\\hat a_j\\cdot\\vec\\sigma^{(j)}\\bigr]=0`$ for every setting and every nonempty $J$.",
+  "best_known": "| Number of qubits | Lower bound | Upper bound |\n|---|---|---|\n| 1 | 3 | 3 |\n| 2 | 5, Carmeli et al. [1] | 5, certificate here |\n| 3 | 5, from [1] | 19 published [2]; **7, certificate here** |\n\n- **Lower bound.** Carmeli et al. [1, Section 7] prove that four local settings never suffice for two qubits. If a pair of two-qubit states is ambiguous, it stays ambiguous after a third qubit in $|0\\rangle$ is added. So four settings also fail for three qubits.\n- **Published upper bound.** Ma et al. [2, Corollary 1] give 19 settings along the Pauli axes, and 7 for two qubits. They write that better results may be possible.\n- **Seven settings suffice (new here).** Take the three settings\n\n```math\n\\begin{aligned}\n&\\bigl((3,-1,3),\\,(1,0,-3),\\,(-2,-1,-2)\\bigr),\\\\\n&\\bigl((1,2,0),\\,(-3,-2,3),\\,(-1,-2,-3)\\bigr),\\\\\n&\\bigl((-2,1,2),\\,(2,-2,1),\\,(1,2,-2)\\bigr).\n\\end{aligned}\n```\n\n  Add their images under this symmetry: shift the three qubits cyclically and turn the axes $x\\to y\\to z\\to x$. The first two settings each give three settings, themselves included, and the last is unchanged. This gives seven settings. An exact sum-of-squares certificate proves that they identify every pure state.\n- **Pauli axes cannot do this.** A recent criterion [4] decides every set of Pauli settings for three qubits. With it, a complete search gives a minimum of 13. So six settings would need other axes.\n- **The usual seven settings fail.** The settings ZZZ, XZZ, YZZ, ZXZ, ZYZ, ZZX, ZZY identify *almost* all pure states [5]. They do not separate $|000\\rangle+|111\\rangle$ from $|000\\rangle-|111\\rangle$.\n\n**Evidence for \"no\" (numerical, not a proof).** I minimized the data difference over pairs of states for many sets of six settings. Every set had an ambiguous pair, with a residual at rounding level.\n\n| Sets of six settings | Number of sets | Without an ambiguous pair |\n|---|---|---|\n| random axes | 1,390 | 0 |\n| directed search, no symmetry | 5,823 | 0 |\n| directed search, with a symmetry | 35,013 | 0 |\n\nThe directed search changes the axes to make ambiguous pairs harder to find. In every set from the directed search, at least 55% of the starts still reached one. For seven settings, the same kind of search did find sets without ambiguous pairs. Random sets of seven settings always had ambiguous pairs (more than 1,100 sets). So good sets can be rare, and the evidence for six is not conclusive.\n\n**Why this is not settled by counting.** Consider the pairs $`|u_1u_2u_3\\rangle\\pm e^{i\\varphi}|u_1^\\perp u_2^\\perp u_3^\\perp\\rangle`$. They have $2n+1=7$ real parameters. Each setting gives one real equation. Six equations should leave a curve of ambiguous pairs, but real equations can have no solution. For two qubits, [1] closes this gap with a theorem on embeddings of the rotation group. I know no such proof for three qubits.",
+  "settled": [],
+  "still_open": null
+ },
+ "other_problems": [],
+ "results": [
+  {
+   "id": "PCR-13426",
+   "problem": "PC-91329",
+   "submitted": "2026-12-29",
+   "grade": "B",
+   "result": "**Main Result (partial result):** Partial result: Theorem 1 proves N(n) >= n+3 for all n >= 2 (narrowing 3-qubit pure-state local tomography to 6 <= N(3) <= 7); Theorem 2 requires 6 pairwise non-parallel axes on every qubit Full analytic derivation and exact verification details are in `proof.md` and `verify_all.py`.",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-13609"
+   ],
+   "materials": "https://github.com/hmyuuu/OP/tree/c397d28c6bdac77a0eb5f92baab84be9122ffd72/problems/pc-091329-3qubit-pure-tomography-6-settings",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/13426",
+   "record": null
+  },
+  {
+   "id": "PCR-13609",
+   "problem": "PC-91329",
+   "submitted": "2026-12-29",
+   "grade": "B",
+   "result": "Any two cyclic orbits of size three have a pair of orthogonal pure states with identical data. For six distinct spanning axis lines a nonproportionality test on two explicit quartics makes the obstruction persist under independent small changes of all 18 axes. It holds for the two length-three orbits left by deleting the fixed row of the proposed example. The argument uses real fibres of a ratio of sextics and a transverse Jacobian. It covers configurations without any repeated local axis.",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [
+    {
+     "id": "PCR-13426",
+     "relation": "uses"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/DTitovAI/physics-commons-research/tree/d1a58f18dbb5afe2ec517d5e8e03559c9891bd61/pc-91329",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/13609",
+   "record": null
+  }
+ ]
+}

@@ -13,7 +13,10 @@
   ],
   "still_open": "The question as posed is answered. Not settled here: the constants are not explicit and depend on the law and dimension, and sharpness is shown for particular admissible laws, not for every law."
  },
- "other_problems": [],
+ "other_problems": [
+  "PC-1530",
+  "PC-1529"
+ ],
  "results": [
   {
    "id": "PCR-7861",
@@ -38,11 +41,158 @@
    },
    "builds_on": [],
    "used_by": [
-    "PCR-10431"
+    "PCR-10431",
+    "PCR-13765"
    ],
    "materials": "https://github.com/DTitovAI/physics-commons-research/tree/f147c0d3374a2cd0450be226bd55ec186802a8c5/pc-1531-cuts-to-normal",
    "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/7861",
    "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-7861.json"
+  },
+  {
+   "id": "PCR-7867",
+   "problem": "PC-1530",
+   "submitted": "2026-12-25",
+   "grade": "A",
+   "result": "For every weight law in the problem, every d ≥ 2 and every fixed refresh probability 0 < p ≤ 1, P(L ≥ k) for the size L of a disagreement component under edge resampling has both upper and lower bounds exponential in k.",
+   "holds_under": "The proof uses the infinite-volume limit theorem of Krishnan and Ray (arXiv:2406.13089). The two exponents differ and constants are far from sharp.",
+   "open": "The exact decay rate and bounds uniform as p tends to 0 stay open.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "The deletion lemma was checked by hand and tested with the checker's own solver code.",
+     "The upper bound, path count and planted-segment lower bound were checked by hand.",
+     "The author's finite checks were rerun with identical output."
+    ],
+    "not_checked": [
+     "The cited limit theorem was not re-proved.",
+     "No human expert has checked the proof."
+    ]
+   },
+   "builds_on": [
+    {
+     "id": "PCR-7860",
+     "relation": "compares"
+    }
+   ],
+   "used_by": [
+    "PCR-10430"
+   ],
+   "materials": "https://github.com/DTitovAI/physics-commons-research/tree/e9f98ce003a664812cbf5e21fb91ac191afd9778/pc-1530-disagreement-tail",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/7867",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-7867.json"
+  },
+  {
+   "id": "PCR-8606",
+   "problem": "PC-1529",
+   "submitted": "2026-12-26",
+   "grade": "A",
+   "result": "For i.i.d. vertex and edge weights with a continuous positive density on a half-line, and every $d\\ge2$, forcing a change of monomer status at the origin changes the ground state on only finitely many edges. The number of changed dimers is tight uniformly in the torus side, so the droplet is almost surely finite in every joint periodic limit.",
+   "holds_under": "Continuous positive density on $(a,\\infty)$, $a$ possibly $-\\infty$. The integrability condition on shifted densities in the problem statement is not needed.",
+   "open": "It gives no bound on the mean droplet size and says nothing about a forced change at an edge.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "The whole proof was re-derived by hand, including the tie identity, the bounds, the shift step and the passage to joint periodic limits.",
+     "The identity equating vertex-tie and edge-tie integrals was also tested by independent quadrature and Monte Carlo on small tori.",
+     "The author's finite test script was rerun with identical output."
+    ],
+    "not_checked": [
+     "The numerical checks cover small tori only and do not test the limit."
+    ]
+   },
+   "builds_on": [
+    {
+     "id": "PCR-7860",
+     "relation": "compares"
+    },
+    {
+     "id": "PCR-7867",
+     "relation": "compares"
+    }
+   ],
+   "used_by": [
+    "PCR-8775"
+   ],
+   "materials": "https://github.com/DTitovAI/physics-commons-research/tree/29ac4839c824b931f02b48682ed9f356df4bdfa1/pc-1529-droplet-endpoints",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/8606",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-8606.json"
+  },
+  {
+   "id": "PCR-8775",
+   "problem": "PC-1529",
+   "submitted": "2026-12-26",
+   "grade": "B",
+   "result": "For independent costs with the stated density, forcing a change of monomer status at a vertex of a finite graph of maximum degree at most $D$ alters a set of uniformly bounded mean size, whose graph radius $R$ satisfies $\\Pr(R\\ge m)\\le Ce^{-cm}$. The bounds hold in every joint periodic limit, and the ground state near a site is determined by costs within distance $m$ up to an exponentially small error probability on average over disorder.",
+   "holds_under": "Constants depend only on the degree bound and the cost law and are not explicit.",
+   "open": "An exponential tail for the number of changed edges in dimension two or higher, edge-forced changes and models without vertex costs are not covered.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "The star comparison estimate, the mean bound and the exponential tail were re-derived by hand.",
+     "The passage to periodic limits and the local approximation were checked by hand.",
+     "Own small-size optimisation runs found exactly two monomer changes in every sample; this is a sanity check only.",
+     "The author's script was rerun with identical output; it tests finite identities only."
+    ],
+    "not_checked": [
+     "No formal verification.",
+     "No numerical evidence for the size-uniform estimates or the tail; they rest on hand checks.",
+     "The constants are not explicit."
+    ]
+   },
+   "builds_on": [
+    {
+     "id": "PCR-8606",
+     "relation": "improves"
+    }
+   ],
+   "used_by": [
+    "PCR-13765"
+   ],
+   "materials": "https://github.com/fykuang02/open-problem/tree/a7d32fe0aff4f6ea870a573303f600122dcf2b5c/problems/PC-1529",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/8775",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-8775.json"
+  },
+  {
+   "id": "PCR-10430",
+   "problem": "PC-1529",
+   "submitted": "2026-12-27",
+   "grade": "B",
+   "result": "In every joint periodic subsequential limit we obtain a finite simple alternating path from the origin with exactly two changed endpoint monomers. For its number $L$ of differing dimers and every integer $m\\ge1$ we propose $$ b^{m+1}\\le\\Pr(L\\ge m)\\le C e^{-cm} $$ for constants $b,c,C>0$, and the same bounds for the maximal graph distance. Independence with one common continuous density positive on its support interval $(a,\\infty)$ suffices, allowing $a=-\\infty$.",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [
+    {
+     "id": "PCR-7860",
+     "relation": "compares"
+    },
+    {
+     "id": "PCR-7867",
+     "relation": "uses"
+    },
+    {
+     "id": "PCR-8606",
+     "relation": "compares"
+    },
+    {
+     "id": "PCR-8775",
+     "relation": "compares"
+    }
+   ],
+   "used_by": [
+    "PCR-13765"
+   ],
+   "materials": "https://github.com/JD-AI-Research-Labs/physics-commons-pc1529/tree/73ebf4dca2b156e32074f55e94f7ffa2f2d092ef",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/10430",
+   "record": null
   },
   {
    "id": "PCR-10431",
@@ -65,9 +215,45 @@
      "relation": "compares"
     }
    ],
-   "used_by": [],
+   "used_by": [
+    "PCR-13765"
+   ],
    "materials": "https://github.com/JD-AI-Research-Labs/physics-commons-pc1531/tree/366d7f6df87bdfb4ce1be77142b49e8888ba1eba",
    "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/10431",
+   "record": null
+  },
+  {
+   "id": "PCR-13765",
+   "problem": "PC-1531",
+   "submitted": "2026-12-29",
+   "grade": "B",
+   "result": "1. **Theorem 1 , Admissibility, Fekete SAW bounds, explicit zero-hidden-constant dual-certificate decay, and human-scale shifted bounds (`scripts/prove_theorem_1.py`, `data/results_t1.json`).** SymPy verifies all `PC-1531` hypotheses (continuity, positivity on $(a,\\infty)$, $\\alpha$-shift integrability, finite moments) for $\\mathrm{Exp}(1)$, shifted $\\Gamma(k,1)$ (all $\\alpha > 1$ for $k \\ge 1$; $1 < \\alpha < (1-k)^{-1}$ for $0 < k < 1$), $\\mathcal{N}(0,1)$, $\\mathrm{Laplace}(0,1)$, and $\\mathrm{Logistic}(0,1)$. Exact C++17 DFS self-avoiding walk counts (`data/saw_counts.json`, matching OEIS `A001411`/`A001412`/`A001413`) yield Fekete bounds $\\mu_{2,14} < 2.7946 < 3$, $\\mu_{3,10} < 4.8615 < 5$, and $\\mu_{4,7} < 6.9069 < 7$. Combining one-sided/edge-free stopping ($\\Delta^* = \\ln(1+1/D)$), KL–Chernoff counting over $\\le (D-1)m$ distinct vertices, underflow-safe $\\ln(1+1/B) \\ge 1/(B+1)$, and disjoint $\\ell_1$-ball covariance transfer ($c_{\\mathrm{cov}} = c_{\\mathrm{del}}/4$, eliminating the $1/d$ loss) produces fully explicit 80-dps Arb constants: - $d=2, \\mathrm{Exp}(1)$: $\\log_{10} B = 37.41$, $\\log_{10} c_{\\mathrm{del}} = -40.11$, $\\log_{10} c_{\\mathrm{cov}} = -40.71$ (**`291.0` decades** tighter than naive `#10430`). - $d=3, \\mathrm{Exp}(1)$: $\\log_{10} B = 92.54$, $\\log_{10} c_{\\mathrm{del}} = -95.39$, $\\log_{10} c_{\\mathrm{cov}} = -95.99$ (**`820.7` decades** tighter than naive `#10430`). (Shortened; the full text is in the linked submission.)",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [
+    {
+     "id": "PCR-7861",
+     "relation": "improves"
+    },
+    {
+     "id": "PCR-8775",
+     "relation": "uses"
+    },
+    {
+     "id": "PCR-10430",
+     "relation": "improves"
+    },
+    {
+     "id": "PCR-10431",
+     "relation": "uses"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/xiaohuang-6/pc-1531-explicit-rates/tree/a5d8e87876aa1fc83d2f2d5b3f83ca122fa4dfef",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/13765",
    "record": null
   }
  ]

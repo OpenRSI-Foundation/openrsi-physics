@@ -8,13 +8,16 @@
   "statement": "In ideal single-qubit BB84, Alice chooses a random eigenstate from the Pauli X and Z bases and sends it to Bob, who measures in one of those bases at random. Retain the outcomes measured in the preparation basis. In the asymptotic symmetric setting, both bases exhibit a bit error rate q between 0 and 1/2. The eavesdropper may hold any quantum side information compatible with these observations. Determine the largest universally secure number of secret bits per sifted raw-key bit when the distillation messages go from Alice to Bob and arbitrary classical block preprocessing is allowed. What is the supremum of q for which this rate is positive?",
   "best_known": null,
   "settled": [
+   "For the ideal independent Bell-diagonal measured BB84 source, the optimal one-way rate for 0 <= q <= 9.22% equals the single-bit rate with optimized private flips, for all block lengths; at 12% block preprocessing does better. The entropy optimum is checked in Lean.",
+   "For the ideal independent Bell-diagonal measured BB84 source, the optimal one-way rate for 0 <= q <= 8.025649% equals the single-bit rate with optimized private flips, for all block lengths. The entropy optimum is checked in Lean.",
+   "For the ideal independent Bell-diagonal measured BB84 source, one-way distillation has a positive key rate for every symmetric error q < (2-sqrt(2))/4 = 14.6447%, which equals the known upper bound. The proof is checked in Lean.",
    "At bit and phase error 13.4 percent the ideal independent Bell-diagonal BB84 source has a positive one-way key rate, so (2-sqrt(3))/2 = 13.3975 percent is not the threshold for this source.",
    "The posing 2006 (PRL 2008) paper proved positive one-way BB84 key rates up to symmetric error rate q ≈ 0.129 via noisy block preprocessing, ruled out a single-letter Devetak-Winter optimum, and gave an upper threshold near 0.1464.",
    "Kern and Renes improved the achievable symmetric one-way BB84 error threshold to 12.9379% using a length-500 noisy block code and analyzed iterated preprocessing.",
    "Denis Titov (2026) proved that one round of trusted noisy repetition achieves positive asymptotic one-way BB84 key rates for all symmetric q < (1 - √(1 - b²))/2 ≈ 0.13115101 (where b ∈ (0, 1) solves 1 + b - 3 b² - b³ = 0), plus a certified 2000-bit protocol at q = 0.13005.",
    "Denis Titov (2026) strengthened this with forward-only correlated preprocessing achieving positive asymptotic one-way BB84 key rates for all symmetric q < (2 - √3)/2 ≈ 0.1339746 (and an explicit asymmetric bit/phase-error criterion), with certified finite protocols up to q = 0.13397459."
   ],
-  "still_open": "New work should determine the exact maximum universally secure one-way asymptotic secret-key rate per sifted raw-key bit for ideal symmetric single-qubit BB84 with arbitrary Alice-to-Bob classical block preprocessing, and find the exact positivity threshold in q (currently between (2 - √3)/2 ≈ 0.133975 and about 0.1464)."
+  "still_open": "For ideal symmetric single-qubit BB84 with arbitrary Alice-to-Bob classical block preprocessing, the positivity threshold is (2 - √2)/4 ≈ 0.146447 and the optimal one-way rate is known for q up to 9.22%, both for the independent Bell-diagonal source. New work should determine the exact optimal rate per sifted raw-key bit for error rates between 9.22% and 14.6447%."
  },
  "other_problems": [],
  "results": [
@@ -44,7 +47,8 @@
    },
    "builds_on": [],
    "used_by": [
-    "PCR-10720"
+    "PCR-10720",
+    "PCR-13512"
    ],
    "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-000250/i231",
    "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/231",
@@ -71,9 +75,41 @@
      "relation": "improves"
     }
    ],
-   "used_by": [],
+   "used_by": [
+    "PCR-13512"
+   ],
    "materials": "https://github.com/alirezmota-zo/bb84-one-way-key-distillation/tree/7ce4fbefbf71b475ebb319636218d502b96bbd87",
    "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/10720",
+   "record": null
+  },
+  {
+   "id": "PCR-13512",
+   "problem": "PC-250",
+   "submitted": "2026-12-29",
+   "grade": "B",
+   "result": "For the ideal measured i.i.d. Bell-diagonal source, the gross asymptotic one-way rate per sifted bit is strictly positive whenever $(1-2e)^2+(1-2p)^2>1$. One sequence of classical forward protocols works uniformly over compatible joint Bell laws and finite-dimensional global purifications. With the established upper bound, the symmetric positivity threshold in this model is exactly $(2-\\sqrt2)/4\\approx14.64466094\\%$.",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [
+    {
+     "id": "PCR-228",
+     "relation": "compares"
+    },
+    {
+     "id": "PCR-231",
+     "relation": "improves"
+    },
+    {
+     "id": "PCR-10720",
+     "relation": "improves"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/alirezmota-zo/bb84-one-way-key-distillation/tree/c3595edee275128a7bd8c57e36b1a51ebdd426d1/threshold-2026-12-29",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/13512",
    "record": null
   }
  ]

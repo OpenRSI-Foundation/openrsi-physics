@@ -1,0 +1,63 @@
+{
+ "id": "PCR-12351",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-91270",
+  "title": "Can six measurement bases reveal every two-qubit marginal of three qubits?",
+  "status": "partially_resolved",
+  "statement": "Three qubits are in an unknown state $\\rho$, pure or mixed. A **setting** is an orthonormal basis of $\\mathbb C^8$. Measuring $\\rho$ in the basis $`\\phi_1,\\ldots,\\phi_8`$ gives the probabilities $`\\langle\\phi_a|\\rho|\\phi_a\\rangle`$. The basis vectors may be entangled across all three qubits. Each setting acts on one copy of $\\rho$, and there are no extra qubits. The list of settings is chosen in advance. Assume the probabilities are known exactly.\n\nA list of settings is **sufficient** if its probabilities fix the three two-qubit marginals $\\rho_{12}$, $\\rho_{13}$ and $\\rho_{23}$ for every state $\\rho$. It need not fix $\\rho$ itself.\n\n**Is there a sufficient list of six settings?**\n\nThere is an equivalent linear form. Let $\\mathcal S$ be the real span of the 36 Pauli strings that act on one or two of the three qubits. Six orthonormal bases $`\\lbrace\\phi_{ia}\\rbrace_{a=1}^{8}`$ are sufficient exactly when\n\n```math\n\\mathcal S\\subseteq\\mathrm{span}_{\\mathbb R}\\lbrace |\\phi_{ia}\\rangle\\langle\\phi_{ia}| : i=1,\\ldots,6,\\ a=1,\\ldots,8\\rbrace .\n```\n\nA complete answer gives six such bases or proves that none exist. Let $M_{\\min}$ be the smallest sufficient number. Five settings are too few and seven are enough (see below). The answer therefore fixes $M_{\\min}$ as 6 or 7.",
+  "best_known": "```math\n6\\le M_{\\min}\\le 7 .\n```\n\n**Published benchmark: nine.** Hansenne et al. [1] (2025) show that $3^k$ local settings determine all $k$-qubit marginals of any number of qubits. In their schemes each qubit has one fixed axis per setting. For pairs this gives nine settings, which is the minimum of that class. They do not consider bases outside that class.\n\n**Seven settings are enough.** I found no published statement of this bound. It was derived for this proposal and checked in exact arithmetic. Six of the settings use feed-forward: one qubit is measured first, and its outcome selects the Pauli axes of the other two. Let $q=1,2,3$, with the qubit labels $q+1$ and $q+2$ taken cyclically.\n\n| Settings | Measure qubit $q$ along | Outcome $+$: axes of $q+1$, $q+2$ | Outcome $-$: axes of $q+1$, $q+2$ |\n| --- | --- | --- | --- |\n| three, one per $q$ | $Z$ | $X$, $Z$ | $Y$, $Y$ |\n| three, one per $q$ | $X$ | $Z$, $X$ | $Y$, $Y$ |\n| one | all three qubits along $Y$ | | |\n\nEach setting is an orthonormal basis of eight product vectors. The reason they suffice is a count.\n\n- The traceless parts of the 56 projectors span 49 dimensions.\n- Their three-body parts span $6\\times2+1=13$ dimensions.\n- So at least $49-13=36$ dimensions contain no three-body part. These lie in $\\mathcal S$, which has dimension 36. Hence all of $\\mathcal S$ is covered.\n\n**Five settings are too few.** One basis supplies at most $8-1=7$ independent numbers beyond normalization, and $`5\\times7=35<36`$.\n\n**Known methods do not exclude six.** Huang, Yang and Zhou [2] (preprint, October 2026) study the same minimum for general sets of observables and arbitrary global bases. Their Theorem 1 sharpens the count. At six settings it requires $36\\le35+\\alpha$, where $\\alpha\\ge6$ is the largest number of independent commuting operators in $\\mathcal S$. The condition holds, so six survives. They write that tighter bounds for general target spaces remain \"an open question\". Neither [1] nor [2] treats this three-qubit case.\n\n**Numerical evidence only.** Searches over six arbitrary bases found no solution. The error can be made small, but only while the reconstruction coefficients grow without any sign of a limit. The same program finds seven-basis solutions with bounded coefficients.",
+  "settled": [
+   "The minimum is exactly 7 for product bases, feed-forward included, and exactly 9 for bases that are joint eigenbases of a stabilizer group up to local unitaries. Six settings also fail for vectors that factor across one common cut, for mixtures of product and stabilizer bases, for five product bases plus one arbitrary basis, and for at least three entangled stabilizer bases plus arbitrary ones."
+  ],
+  "still_open": null
+ },
+ "other_problems": [],
+ "results": [
+  {
+   "id": "PCR-12351",
+   "problem": "PC-91270",
+   "submitted": "2026-12-28",
+   "grade": "B",
+   "result": "Partial result. The minimum is exactly 7 for product bases, feed-forward included, and exactly 9 for bases that are joint eigenbases of a stabilizer group up to local unitaries. Six settings also fail for vectors that factor across one common cut, for mixtures of product and stabilizer bases, for five product bases plus one arbitrary basis, and for at least three entangled stabilizer bases plus arbitrary ones.",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-13489"
+   ],
+   "materials": "https://github.com/DavetheSlayer/physics-commons-solutions/blob/06bf2c749277bf25d3141a940b66ef5be3e216fa/pc-91270/proof.md",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/12351",
+   "record": null
+  },
+  {
+   "id": "PCR-13489",
+   "problem": "PC-91270",
+   "submitted": "2026-12-29",
+   "grade": "C",
+   "result": "For $B_{ij}$ the matrices of transition probabilities and $J$ the all-ones matrix, sufficiency forces $\\max_{i<j}\\|B_{ij}-J/8\\|_{\\rm op}>\\sqrt{87/1855}>0.21656$. The sum of the 15 fourth-moment excesses is strictly greater than $261/53$.",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [
+    {
+     "id": "PCR-12351",
+     "relation": "improves"
+    },
+    {
+     "id": "PCR-12525",
+     "relation": "compares"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/vxtL/openrsi-solutions/tree/77c1775e0bd3b1ceeaaebaf2f4c4da80d574af2d/PC-91270",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/13489",
+   "record": null
+  }
+ ]
+}
