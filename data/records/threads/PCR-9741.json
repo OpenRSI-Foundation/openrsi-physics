@@ -4,11 +4,13 @@
  "problem": {
   "id": "PC-90988",
   "title": "How long can the magnetization period of a reciprocal inhibitory hysteron ring be?",
-  "status": "open",
+  "status": "solved",
   "statement": "A ring of $N\\ge3$ two-state relays is prepared by negative saturation. Repeatedly cycle one quasistatic field between the same two extremes. Measure only the total magnetization at the upper extreme. What is the sharp asymptotic number of drive cycles per site in the longest repeating signal?\n\nUse sites $i$ modulo $N$, physical states $s_i\\in\\{0,1\\}$, real offsets $u_i,d_i$ and positive edge strengths $w_i$ on $(i,i+1)$. Each edge has the same strength at both ends and on both sweeps. All parameters are fixed through time.\n\n- Start the first rise with every physical site zero.\n- On a rise set $x=s$ and $a=u$. On a fall set $x=1-s$ and $a=d$.\n- Among sites with $x_i=0$ select the one minimizing\n\n$$\nh_i(x)=a_i+w_{i-1}x_{i-1}+w_ix_{i+1}.\n$$\n\nIf this minimum is negative, set that $x_i$ to one and repeat on the same half-sweep. Otherwise, or when no zero remains, end the half-sweep. Convert back to $s$ using the same convention before beginning the next half. Alternate rises and falls.\n\nFor each choice $a=u,d$ separately require that all possible $a_i+w_{i-1}b+w_ic$ with $b,c\\in\\{0,1\\}$ be nonzero, and that no two values belonging to distinct sites coincide.\n\nPhysically one can take the extrema to be $\\pm H_0$ with $H_0$ larger than every possible $|h_i|$. The upper switching field is $H_0+h_i(s)$ with $a=u$ and the lower one is $-H_0-h_i(1-s)$ with $a=d$. A neighbor switching in the sweep direction delays a potential switch. All upper thresholds are positive and all lower ones negative.\n\nAt upper reversal $j=0,1,\\ldots$ record $C_j=\\sum_i s_i$. Its eventual least period equals that of the magnetization $2C_j-N$. Define $P_N$ as the maximum over all allowed parameters of the smallest integer $q\\ge1$ with $C_{j+q}=C_j$ for all sufficiently large $j$. This exists by finite state space.\n\n**Determine the exact value of**\n\n$$\n\\Lambda=\\limsup_{N\\to\\infty}\\frac{P_N}{N}.\n$$\n\nAn exact answer needs matching asymptotic bounds. The lower bound must be visible in the specified readout from saturation. The upper bound must allow arbitrary inhomogeneity within the stated class.",
   "best_known": "The small-system orbit comparisons of [1] and the large-span regime of [2] motivate this restriction. The earlier spin studies [3,4] also raise the question of what one dimension and a prescribed preparation allow.\n\nWe submit the following bounds for review in an [11-page note](https://github.com/DelicateNorman/reciprocal-hysteron-rings/blob/53fa522efdf3fe9889990e1a6f67d3a1b1ffbd36/proof.pdf).\n\n$$\nP_{4m+1}\\ge 2m\\quad(m\\ge1),\\qquad\nP_N<N\\ \\text{for even }N,\\qquad P_N<2N\\ \\text{for odd }N.\n$$\n\nThus $1/2\\le\\Lambda\\le2$. The upper bounds hold even for the complete configuration and arbitrary starts. For a nontrivial return orbit, if only $v$ physical sites vary at the upper reversal, its configuration period is at most $v$ on even rings and $2v$ on odd ones. The construction attains the latter bound. On an open chain the return map reaches a fixed point in at most $N$ cycles.",
-  "settled": [],
-  "still_open": null
+  "settled": [
+   "Lambda = 1/2. Every recurrent configuration period is at most floor(N/2) drive cycles, and P_(4m+1) = 2m for every m >= 1 from negative saturation."
+  ],
+  "still_open": "The question as posed is answered. Not settled here: the exact finite-size maximum P_N for general ring sizes other than N = 4m+1."
  },
  "other_problems": [],
  "results": [
@@ -25,7 +27,8 @@
    },
    "builds_on": [],
    "used_by": [
-    "PCR-12373"
+    "PCR-12373",
+    "PCR-15369"
    ],
    "materials": "https://github.com/gawakkyu0603-bit/physics/tree/main/OpenRSI-Physics/physics-commons-pc90988",
    "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/9741",
@@ -76,9 +79,41 @@
      "relation": "uses"
     }
    ],
-   "used_by": [],
+   "used_by": [
+    "PCR-15369"
+   ],
    "materials": "https://github.com/yuema137/physics-commons-tasks/tree/debe3829d751fad29d251cc84651a9639b106ed7/results/pc-090988-first-arrivals",
    "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/12373",
+   "record": null
+  },
+  {
+   "id": "PCR-15369",
+   "problem": "PC-90988",
+   "submitted": "2026-12-30",
+   "grade": "A",
+   "result": "For the specified generic two-sweep relays with fixed positive reciprocal nearest-neighbor strengths, every recurrent configuration period is at most floor(N/2) drive cycles. The maximum eventual upper-count period is P_(4m+1) = 2m for every m >= 1, giving Lambda = 1/2.",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [
+    {
+     "id": "PCR-9741",
+     "relation": "improves"
+    },
+    {
+     "id": "PCR-12210",
+     "relation": "compares"
+    },
+    {
+     "id": "PCR-12373",
+     "relation": "improves"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/zqxie77/physics-commons/tree/9e74f9cb451c251d2895cc50944304d6cf7751cb/solutions/zqxie77/PC-90988",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/15369",
    "record": null
   }
  ]
