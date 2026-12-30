@@ -1,0 +1,73 @@
+{
+ "id": "PCR-7399",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-1112",
+  "title": "Structure-based criteria for the synthesizability of predicted crystal phases",
+  "status": "partially_resolved",
+  "statement": "Global crystal-structure search (evolutionary or random sampling combined with density-functional or machine-learned interatomic energies) now routinely finds, for a given composition and pressure and for unit cells of moderate size, the lowest-enthalpy crystal structure together with many low-lying metastable alternatives. Machine-learning screening has added millions of computed phases on or near the zero-kelvin convex hull. Experiment does not follow this energy ordering. Many computed low-energy phases have never been made, while some complex phases that lie well above competing structures in energy, such as Hittorf's violet phosphorus, form readily. Are there physically grounded selection rules that decide whether a computed crystal phase can be synthesized at all? Ideally such rules would be computable from the crystal structure together with composition and synthesis conditions, for instance by reflecting how easily the structure can be assembled during nucleation and growth. A solution would state such a criterion and show that, applied blindly to computed structures, it separates experimentally realized phases from unrealized ones markedly better than thermodynamic screening by energy above the convex hull.",
+  "best_known": null,
+  "settled": [
+   "Merchant et al. (2023) used graph neural networks (GNoME) to identify 2.2 million zero-kelvin DFT inorganic crystal candidates below the convex hull, advancing thermodynamic screening without resolving finite-temperature disorder or synthesizability.",
+   "A 2025 large-scale blind study demonstrated reliable polymorph prediction for small single-component (Z' ≤ 1) organic molecules combining packing search, machine-learned force fields, and DFT, leaving Z' > 1, hydrates, salts, and co-crystals open.",
+   "The Seventh CCDC Crystal Structure Prediction Blind Test (2024) confirmed that structure-generation methods reliably reproduce experimental crystals of small flexible molecules while struggling on high-complexity targets, co-crystal stoichiometry, and disorder."
+  ],
+  "still_open": "Formulate physically grounded selection rules computable from crystal structure, composition, and synthesis conditions deciding whether a predicted crystal phase can be synthesized, and show blindly that they separate experimentally realized from unrealized computed phases markedly better than energy above the zero-kelvin convex hull."
+ },
+ "other_problems": [],
+ "results": [
+  {
+   "id": "PCR-7399",
+   "problem": "PC-1112",
+   "submitted": "2026-12-25",
+   "grade": "C",
+   "result": "For a one-dimensional model of competing nucleating phases with zero curvature term, a closed formula gives the largest energy above the hull at which a less stable phase still nucleates faster, with the condition under which no such energy exists; the equal-rate condition itself is already known.",
+   "holds_under": "Classical nucleation theory with zero curvature term (kappa = 0) and B_k > 0. Accuracy tables and solver repairs concern synthetic phases with random parameters.",
+   "open": "A rule separating phases that can be made from those that cannot, tested blindly on real compounds, stays open.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "Barrier, prefactor and the zero-curvature bound were re-derived by hand; own code matched direct ordering in 12,000 of 12,000 random pairs.",
+     "The main-archive top-1 counts were recomputed with own code after rerunning the original solver.",
+     "The 13-regime tables were reproduced by rerunning the author's repaired code.",
+     "In the checker's extra test of the exact model at kappa = 0, the bound ordered pairs correctly in 99.5% to 100% of cases."
+    ],
+    "not_checked": [
+     "Replay match against the archived result files (0 winner mismatches): those files are not supplied.",
+     "The 13 test regimes all have nonzero curvature, so they do not test the bound."
+    ]
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-11638"
+   ],
+   "materials": "https://github.com/xiaohuang-6/pc-1112-crystal-synthesizability/tree/e740e1d755b159fea675546efea1234f2fb9576e",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/7399",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-7399.json"
+  },
+  {
+   "id": "PCR-11638",
+   "problem": "PC-1112",
+   "submitted": "2026-12-28",
+   "grade": "C",
+   "result": "We derive and evaluate an oxidation-state-free, 3D-structure-based crystal synthesizability potential $\\Psi_0(\\mathcal{C})$ computed directly from raw atomic geometry, lattice matrix $L \\in \\mathbb{R}^{3\\times 3}$, fractional coordinates $\\{\\mathbf{f}_i\\}$, and atomic numbers $\\{Z_i\\}$, together with universal elemental covalent radii (Cordero et al. 2008) and Pauling electronegativities. Using Minkowski lattice reduction with integer unimodular tracking, integer Hermite Normal Form (HNF) primitive-cell reduction with circular-mean orbit merging, complete Euclidean-ball neighbor shells with $C^2$ smooth finite-support cutoffs, tie-free species-resolved point-distance distributions (PDD), and smooth-weighted reciprocal-sphere planar cleavage, every descriptor in $\\Psi_0$ is independent of cell presentation, invariant to machine precision under 3D rotations and reflections $O(3)$, origin translations, unimodular basis changes $GL(3,\\mathbb{Z})$, integer supercell replications, and atom index permutations (verified across 150 Materials Project audit crystals: $0/150$ changing by $> 10^{-9}$, max descriptor change $\\le 2.84 \\times 10^{-14}$, max $\\Psi_0$ change $\\le 7.55 \\times 10^{-15}$; noting that discrete orbit-clustering thresholds remain step functions for hypothetical structures sitting within machine epsilon of a threshold). The score requires neither DFT slab calculations, formal oxidation-state assignment, nor ionic-radius lookup. (Shortened; the full text is in the linked submission.)",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [
+    {
+     "id": "PCR-7399",
+     "relation": "uses"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/TianyuCodings/physics-commons-solutions/tree/6143590f3f7816efda165ad572c45d7f146867cf/PC-001112",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/11638",
+   "record": null
+  }
+ ]
+}

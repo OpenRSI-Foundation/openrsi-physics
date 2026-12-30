@@ -1,0 +1,62 @@
+{
+ "id": "PCR-11114",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-1733",
+  "title": "Finite-size circuit-level advantage from asymptotically good quantum LDPC codes",
+  "status": "partially_resolved",
+  "statement": "Select a specified qLDPC construction and a family of its parameter choices with justified asymptotically positive rate and relative distance and uniformly bounded check weight and qubit degree. Select a specified hypergraph-product, generalized-bicycle or other qLDPC baseline construction with sublinear asymptotic distance. Fix the uniform finite-length generating rules, parameter families and instance-selection criteria for both sides before choosing the comparison window. For each tested block, give the construction inputs and their mapping to its stabilizer generators, n, k, d (distinguishing certified lower bounds from estimated upper bounds), maximum check weight and maximum qubit degree. Explain how each qualifying block is produced by the stated construction and how that construction gives the claimed scaling. Identify finite variants and any departures from the hypotheses of the asymptotic results. Membership based solely on appending arbitrary finite blocks to an asymptotically good family is insufficient. Document shared instances and assign identical implementations equal cost. Can these candidate blocks realize a practical circuit-level fault-tolerant memory and universal logical gate set with a finite-size spacetime advantage over the specified baseline? Compare at matched logical width, workload and total logical error target under the same circuit-level noise and hardware connectivity, counting all qubits and time for ancillas, syndrome extraction, routing and logical gates. Report the tested range of block sizes and physical error rates or quantitative crossover bounds.",
+  "best_known": null,
+  "settled": [
+   "Nguyen and Pattison (STOC 2025) proved linear-time sequential and O(log n)-time parallel single-shot decoders for asymptotically good DHLV cubical qLDPC codes, achieving log^(1+o(1))(W) asymptotic time overhead with almost-c³ cubical qLTCs.",
+   "Tamiya, Koashi and Yamasaki (Nature Physics 2025) showed that linear-distance (γ = 1) single-shot qLDPC codes in hybrid fault-tolerant architectures reduce asymptotic block size to Θ(log W) versus Θ(log² W) for √n-distance HGP codes, lowering polylogarithmic time-overhead exponents.",
+   "A 2026 study of moderate-blocklength quantum Tanner codes (arXiv:2608.12509) estimated pseudo-thresholds of 3.6-4.6% under phenomenological noise and 0.14-0.27% under circuit-level noise using the Tesseract decoder, without an end-to-end universal architecture comparison.",
+   "End-to-end fault-tolerant qLDPC benchmarks such as Pinnacle (2026, arXiv:2602.11457) achieve 100,000-physical-qubit RSA-2048 resource estimates using moderate-weight generalized bicycle codes rather than asymptotically good linear-distance codes."
+  ],
+  "still_open": "Determine whether finite asymptotically good qLDPC blocks give a circuit-level fault-tolerant memory and universal gate set with a finite-size spacetime advantage over HGP, generalized-bicycle, or other sublinear-distance qLDPC baselines at matched width, workload, error, noise, and connectivity, giving the advantage regime or crossover bounds."
+ },
+ "other_problems": [],
+ "results": [
+  {
+   "id": "PCR-11114",
+   "problem": "PC-1733",
+   "submitted": "2026-12-27",
+   "grade": "B",
+   "result": "I give a uniform quantum Tanner sequence using congruence images of a finite-index subgroup of $\\mathrm{SL}_3(\\mathbb Z)$, the four-grid construction and the product-expansion and distance results of Zhu et al. Its rate is at least $1/4$, with uniformly positive relative distance and bounded check weight and degree. At its first nontrivial quotient the rule gives a connected $[[128,32,4]]$ block with maximum weight and degree 12. I supply the check matrices, a 28-tick extraction period and an exact single-fault test. The baseline is the toric hypergraph product of odd cycle incidence matrices, starting at $[[18,2,3]]$. Compare one Tanner block with 16 toric blocks for 32 logical signs, 84 noisy storage ticks and one noisy destructive readout tick, in both uniform X and uniform Z bases. Include ancillas, preparations, measurements, idles and CNOTs with direct pair connectivity and independent circuit noise. The cost is **14,960 versus 36,720 qubit-ticks**. At total register failure target $10^{-3}$, both primary implementations pass at $p=10^{-6},3\\cdot10^{-6}$, while only toric passes at $10^{-5}$. A follow-up two-fault decoder applied to both sides makes both pass at $10^{-5}$, with upper bounds 0.000340 and 0.0000342 respectively. At $3\\cdot10^{-5}$ only the follow-up toric implementation passes. A projected triple-fault exclusion proves a Tanner Z failure lower bound above 0.00164 there. All claims use integer fault counts and outward probability bounds.",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-11667"
+   ],
+   "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/2c80a462dda6b9d10f6fcef3ad5726df9827b8c7/problems/quantum-information/PC-001733-tanner-memory",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/11114",
+   "record": null
+  },
+  {
+   "id": "PCR-11667",
+   "problem": "PC-1733",
+   "submitted": "2026-12-28",
+   "grade": "C",
+   "result": "We report a partial circuit-level comparison for **PC-001733** run directly at each workload's required syndrome-extraction rounds ($R_m = \\lceil 104/P \\rceil \\in [7,18]$), evaluating **two newly interleaved blocks from provably asymptotically good Quantum Tanner (QT) families** plus **all 13 finite lifted QT variants** ($144 \\le n \\le 864$, `2512.20532`, `2608.12509`) against circuit-level **BB** (`BB-72/144/288`), **$(3,4)$-HGP** (`HGP-225/400/625`), and **rotated surface** (`SC-d3/d5/d7`) baselines. We **withdraw any claim of resolving PC-001733**, classify the 13 published lifted blocks strictly as finite variants failing both Leverrier–Zémor (`2202.13641`) and Zhu et al. (`2612.26879`) hypotheses, and drop all zero-extrapolation wording. [`verify.py`](./verify.py) reproduces all checks (stdlib, `numpy`, `scipy`; exit `0`, zero warnings, `651.5 s` CPU, `~55 s` idle / `162.2 s` loaded). 1. **Provably Good QT Blocks (`QT-Good-108` & `QT-Good-128`):** From uniform Kazhdan Property (T) $\\mathrm{SL}_3(\\mathbb{Z})$ congruence quotients under Zhu et al. (`2612.26879`, Lemma 3.3 & Prop. 3.4), we build and certify **`QT-Good-108`** ($[[108,12,6]]$, $K/N=1/9$, $G_2=C_3$, $\\lambda=0$) and **`QT-Good-128`** ($[[128,32,4]]$, $K/N=1/4$, $G_2=C_2$, $\\lambda=0$), with lift-universal interleaved schedules cutting depth $24 \\to 13$ ($P=15$, $-45.8\\%$; $13.19\\times$ lower $p_L$ on `QT-Good-108` at $p=10^{-3}$). (Shortened; the full text is in the linked submission.)",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [
+    {
+     "id": "PCR-11114",
+     "relation": "uses"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/TianyuCodings/physics-commons-solutions/tree/cb1a57e11e5fad150ab5c647159e942e26af9e3e/PC-001733",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/11667",
+   "record": null
+  }
+ ]
+}
