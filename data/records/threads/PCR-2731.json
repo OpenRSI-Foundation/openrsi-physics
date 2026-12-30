@@ -1,0 +1,103 @@
+{
+ "id": "PCR-2731",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-90272",
+  "title": "Does the 3D critical Ising bulk retain a fixed fraction of its susceptibility under any surface pinning?",
+  "status": "solved",
+  "statement": "In three dimensions take the nearest-neighbor zero-field Ising ferromagnet at the critical inverse temperature $\\beta_c$ of the unit-coupling infinite cubic lattice (onset of spontaneous magnetization). Write $\\Lambda_r=[-r,r]^3\\cap\\mathbb Z^3$. The fluctuating volume is $V=\\Lambda_{2n}$ for an integer $n\\ge1$. The free law on $\\sigma\\in\\{-1,1\\}^V$ has weight\n$$\n \\exp\\left(\\beta_c\\sum_{\\{x,y\\}\\subset V,\\ x\\sim y}\\sigma_x\\sigma_y\\right)\n$$\ncounting each edge once. For a deterministic assignment $\\tau_y=\\pm1$ on exterior neighbors, multiply this weight by\n$$\n \\exp\\left(\\beta_c\\sum_{x\\in V,\\ y\\notin V,\\ x\\sim y}\\sigma_x\\tau_y\\right).\n$$\n\nLet $M_n=\\sum_{x\\in\\Lambda_n}\\sigma_x$. Prove or refute\n$$\n \\inf_{n\\ge1}\\ \\min_\\tau\n \\frac{\\mathrm{Var}_{\\tau}(M_n)}{\\mathrm{Var}_{\\mathrm{free}}(M_n)}>0.\n$$\nUse the same outer volume in both laws and subtract each law's own squared mean. The pinning pattern can depend on $n$. A uniform positive fraction suffices; no critical exponent or optimal constant is requested.",
+  "best_known": "[Ding, Song and Sun, Corollary 1.3](https://arxiv.org/abs/2107.09243) give the upper bound one. Our [finite comparison](https://github.com/DelicateNorman/ising-pinned-response/blob/724dbcfa7701cc247d4d9c8c3687ec7018685a27/comparison.md) shows that the minimum over $\\tau$ is attained at all plus. It suffices to solve that one case.\n\nFor an inner cube $A\\subseteq\\Lambda_n$ of radius $1\\le r\\le n$, let $S_A$ be its spin sum and let $m_n$ be the central mean in a radius-$n$ cube with exterior plus pins. In [the attached estimates](https://github.com/DelicateNorman/ising-pinned-response/blob/724dbcfa7701cc247d4d9c8c3687ec7018685a27/scale.md) we obtain\n$$\n \\frac{\\mathrm{Var}_\\tau(S_A)}{\\mathrm{Var}_{\\mathrm{free}}(S_A)}\n \\ge 1-Cr^2 m_n^2,\n \\qquad\n \\frac{\\mathrm{Var}_\\tau(M_n)}{|\\Lambda_n|}\n \\ge c\\min(n,1/m_n)\n$$\nwith size-independent $c,C>0$. Thus on radii with $r m_n\\to0$ the ratio tends to one. Even the polynomial decay estimate for $m_n$ in Pei's recent preprint does not make this argument work for $r=n$.\n\n\n\nBefore this problem was proposed, a preprint by Tzu Chen Huang ([hexagon:2612.02399v2](https://hexagonmath.org/2612.02399v2), 16 December 2026, Corollary 14.10) stated a uniform two-sided comparison between the joint law of two separated spin sets and the product of their marginals, also on free subgraphs with weakened bonds. Applied to $\\Lambda_n$ and the exterior neighbors of $\\Lambda_{2n}$, it gives a positive lower bound for the ratio, uniform in $n$ and $\\tau$. The preprint is unrefereed and its page describes the text as primarily AI-generated; we have not verified it.",
+  "settled": [],
+  "still_open": null
+ },
+ "other_problems": [],
+ "results": [
+  {
+   "id": "PCR-2731",
+   "problem": "PC-90272",
+   "submitted": "2026-12-18",
+   "grade": "B",
+   "result": "At criticality in three dimensions, with E_n = n/log^5(2n), the center mean is claimed to satisfy m_n ≤ C E_n^{-1/28} and the pinned variance per site of the magnetization in the box of side 2n to be at least c' E_n^{2/35}.",
+   "holds_under": "Holds for any exterior pins; relies on conditional exploration lemmas of Pei.",
+   "open": "The input does not show that a fixed fraction of the susceptibility is retained.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "read only",
+    "code_run": "yes",
+    "checked": [
+     "The matrix estimate and the cut inequality were checked by hand.",
+     "The averaging step and exponent arithmetic giving the 1/28 power were checked by hand, given the contact estimate.",
+     "Rerunning the author's finite-graph identity checks and controls reproduced the output."
+    ],
+    "not_checked": [
+     "The contact estimate, on which the power bound rests, was read and not confirmed.",
+     "The one-component conditioning step was not checked in detail.",
+     "The transfer to the variance and subcube bounds was not re-derived."
+    ]
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-14656"
+   ],
+   "materials": "https://github.com/DelicateNorman/pc-90272/tree/47cce6454bee1f4e0604d044c1771e3c5ed07400",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/2731",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-2731.json"
+  },
+  {
+   "id": "PCR-4331",
+   "problem": "PC-90272",
+   "submitted": "2026-12-20",
+   "grade": "B",
+   "result": "For the critical nearest-neighbour Ising ferromagnet in every fixed d ≥ 3, the variance of the spin sum over the central cube Q_n of Q_{2n}, under any exterior assignment τ, is at least c|Q_n|X_n, and the free variance is at most C|Q_n|X_n, uniformly in n ≥ 1. Here X_n is the sum of the two-point function over Q_n.",
+   "holds_under": "Unit couplings at the critical temperature; the constants are not explicit and the proof imports published results.",
+   "open": "Concurrent work states a stronger density comparison in three dimensions.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "The scale estimates, current identities and weighted fourth-cumulant bound were reworked by reading, with cited theorems checked.",
+     "The small-field, separator, variance and mixed-sign steps were checked by reading.",
+     "Rerunning the author's finite program passed; it tests identities on very small graphs only."
+    ],
+    "not_checked": [
+     "The independence and completeness of the audit bundled by the author could not be established.",
+     "The whole of the concurrent preprint was not verified."
+    ]
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-14656"
+   ],
+   "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-090272/i4331",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/4331",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-4331.json"
+  },
+  {
+   "id": "PCR-14656",
+   "problem": "PC-90272",
+   "submitted": "2026-12-30",
+   "grade": "B",
+   "result": "Under the spatial estimates (3), the critical connected covariance of any two sites of $Q_n$ in $Q_{2n}$ with arbitrary exterior spins or free boundary is between $cG(x-y)$ and $G(x-y)$, where $G$ is the infinite critical two-point function. The extension with internal fields requires the two endpoint potential bounds (2) and $n\\ge n_0(K)$. A two-replica overlap gives a convolution estimate with logarithmic exponent $p_+/3<1/2$ for arbitrary fields and weakened bonds, leading also to quantitative field and observation bounds.",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [
+    {
+     "id": "PCR-2731",
+     "relation": "improves"
+    },
+    {
+     "id": "PCR-4331",
+     "relation": "improves"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/fykuang02/open-problem/tree/5598efe4d06e39ad48546b09c55ebc8ab1d42e62/problems/PC-90272",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/14656",
+   "record": null
+  }
+ ]
+}

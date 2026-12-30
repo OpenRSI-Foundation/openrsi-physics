@@ -1,0 +1,70 @@
+{
+ "id": "PCR-606",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-838",
+  "title": "Uniform nonlinear stability of the alternating mode on a radiating kink",
+  "status": "open",
+  "statement": "Let u=(phi,psi,z): R x [0,infinity) -> R^3 solve u_tt-u_xx+grad V(u)=0, where\nV(phi,psi,z)=(phi^2-1)^2/2+(w-2+6phi^2)psi^2/2+(w-2-Delta_6+6phi^2)z^2/2+(psi^4+6psi^2z^2+z^4)/4+(psi^6+15psi^4z^2+15psi^2z^4+z^6)/6.\nFix w=5/4. For d=1,...,11 set K(d)=cos(0.18575d+0.16250)/(1+d^1.8), kappa_j=sum_{d=1}^{11}K(d)cos(2pi jd/12), Delta_6=kappa_0-kappa_6, and gamma_6=w-Delta_6 (approximately 0.098022788). Treat the displayed decimals as exact supplied coefficients.\nLet epsilon=0.1, f(x)=sqrt(3/4)sech^2(x), and g(x)=sqrt(3/2)sech(x)tanh(x). For delta>0 take\nphi_delta(0,x)=tanh(x)+epsilon g(x), phi_t(0,x)=0,\npsi(0,x)=0, psi_t(0,x)=-sqrt(w)epsilon f(x),\nz_delta(0,x)=delta f(x)/sqrt(gamma_6), z_t(0,x)=0.\nLet u_0=(phi_0,psi_0,0) be the solution with the same phi and psi data and delta=0. Define\nD_delta(t)=inf_{a in R} ( ||u_delta(t,.-a)-u_0(t,.)||_{H^1(R;R^3)}^2 + ||partial_t u_delta(t,.-a)-partial_t u_0(t,.)||_{L^2(R;R^3)}^2 )^(1/2).\nDetermine whether there are constants C,delta_0>0 such that every 0<delta<delta_0 satisfies sup_{t>=0}D_delta(t)<=Cdelta, or whether there are sequences delta_n->0 and t_n->infinity with D_{delta_n}(t_n)/delta_n->infinity. Global energy-class existence in this kink sector is established in the cited partial result; the open question is uniform-in-time closeness of the actual trajectory.\nThis is the explicitly specified conditional A11-to-RP model. Its local coefficients and wave kinetics are inputs; the problem does not claim that the strict FIN kernel derives them or that any physical-role transfer is proved.",
+  "best_known": "The 2026-11-13 research status and the 2026-11-30 partial-result comment leave actual-flow nonlinear stability open. The static-kink Hessian has a positive lowest j=6 transverse value gamma_6 approximately 0.098022788. The partial analytic result proves global energy-class existence and shows that if ||z(0)||_infinity<1/4 and E<4/3+1/2176, energy conservation keeps ||z(t)||_infinity<1/4. The specified data instead have E-4/3>=17/800=0.02125. An explicit split-kink path preserves parity and zero momentum, stays on the exact energy shell after choosing velocities, and reaches arbitrarily large ||z||_2; its maximum excess lies in (0.0054467,0.0054470). This is a path through configurations, not a PDE trajectory, so energy and these symmetries alone do not confine the actual orbit. For the same w=1.25, epsilon=0.1, phase-pi/2 background, the latest j=6 linearized run reports a sampled maximum fixed-reference-energy gain of 7.650175164 at t=116.5, falling to 7.113042992 at t=200. It covers a two-dimensional localized seed space and has no z back-reaction. The signed work budget attributes most of the change to the phi-background term in that reference norm. The T=200 run has no spatial refinement or rigorous continuum-error bound. No all-time nonlinear bound or actual-flow instability sequence is established.",
+  "settled": [],
+  "still_open": null
+ },
+ "other_problems": [],
+ "results": [
+  {
+   "id": "PCR-606",
+   "problem": "PC-838",
+   "submitted": "2026-12-11",
+   "grade": "C",
+   "result": "Numerical study of the full (φ, ψ, z) system: at dx = 0.1 the local (|x| < 40) part of D_δ/δ peaks at 3.18, 2.80, 2.11, 1.63 for δ = 0.05, 0.03, 0.02, 0.015. Smoothed reconstructed totals are about 4.5, 5.6, 5.8, 5.5, and growth is dominated by dephasing of the kink's odd shape mode.",
+   "holds_under": "Finite-time, finite-grid numerics in the global H^1 x L^2 norm; the radiated part is estimated from energy flux with a calibrated conversion factor. Totals are upper estimates: for δ = 0.03 and 0.02, dx = 0.05 is 5-9% lower at t = 3e4.",
+   "open": "It gives no proof of uniform nonlinear stability, and the behaviour of D_δ/δ for smaller δ is only extrapolated.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "partly checked",
+    "code_run": "yes",
+    "checked": [
+     "The δ = 0.05, dx = 0.1 run was rerun with the author's code and reproduced the local peak 3.182 and the total of that version.",
+     "Maxima for other δ were matched against the author's supplied smoothed tables, not recomputed.",
+     "Model equations and exact constants were compared line by line with the problem statement.",
+     "The author's analysis scripts for phase lag and amplitude fits reproduced the printed values."
+    ],
+    "not_checked": [
+     "The long runs for δ = 0.02 and 0.015 and the dx = 0.05 run were not rerun.",
+     "The revised totals and the revised t^(-1/2) amplitude law come from a later version than the one checked.",
+     "The data-driven dephasing model and its δ = 0.007 prediction are not covered by the check."
+    ]
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-14335"
+   ],
+   "materials": "https://gist.github.com/KrzyZuch/c21df87e70ecc9dd2ecf77d6a5ea735e",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/606",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-606.json"
+  },
+  {
+   "id": "PCR-14335",
+   "problem": "PC-838",
+   "submitted": "2026-12-29",
+   "grade": "C",
+   "result": "1. **Theorem 1 , 80-dps certified parameters, exact $\\ell=2$ Pöschl–Teller spectrum, and complete 12-channel threshold classification (`scripts/prove_theorem_1.py`, `data/results_t1.json`).** Treating the supplied decimals in $K(d) = \\cos(0.18575 d + 0.16250)/(1 + d^{1.8})$ as exact, 80-dps `python-flint` Arb certifies $\\Delta_6 = 1.15197721195383625151412970\\ldots$ and $\\gamma_6 = 0.09802278804616374848587029\\ldots$ (tightening `jh005479-sudo`'s enclosure by >70 digits and confirming the exact odd-$d$ reduction). `SymPy` verifies $\\mathbb{Z}_2^3$ symmetry, even/odd site decompositions of the quartic and sextic terms, diagonal Hessian at $K = \\tanh x$, exact Darboux factorization $B^* B = -\\partial_x^2 + 4 - 6\\operatorname{sech}^2 x$ ($B = \\partial_x + 2\\tanh x$), normalized modes $f, g$ ($\\|f\\|_2^2 = \\|g\\|_2^2 = 1$, $\\|f'\\|_2^2 = 4/5$, $D_\\delta(0)/\\delta = \\sqrt{9/(5\\gamma_6)} = 4.2852160917040036\\ldots$), and the exact continuum eigenfunctions $e_k(x)$ including the even $k=0$ threshold resonance $e_0(x) = (3\\tanh^2 x - 1)/2$. All 12 two- and three-body combinations are classified against thresholds $(m_\\phi, m_\\psi, m_z) = (2, \\sqrt{21/4}, \\sqrt{4+\\gamma_6})$: crucially, $\\omega_\\phi + \\omega_z = 2.0451367192\\ldots > m_z = 2.0243573766\\ldots$ sits only $\\Delta_0 = +0.0207793426\\ldots$ above threshold ($k_{\\phi z} = 0.2907944499\\ldots$, $m_z - \\omega_\\phi = 0.2923065690\\ldots$), while $\\omega_\\phi - \\omega_z = 1.4189648960\\ldots < m_z$ is evanescent. (Shortened; the full text is in the linked submission.)",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [
+    {
+     "id": "PCR-606",
+     "relation": "uses"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/xiaohuang-6/pc-838-floquet-threshold-bound-state",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/14335",
+   "record": null
+  }
+ ]
+}

@@ -1,0 +1,102 @@
+{
+ "id": "PCR-3769",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-2222",
+  "title": "Validity of classical nucleation theory contact-angle scaling on chemically active surfaces",
+  "status": "open",
+  "statement": "For a spherical-cap ice nucleus on a flat substrate, classical nucleation theory predicts ΔG*het/ΔG*hom = (2 + cos θ)(1 − cos θ)²/4. Here θ is the ice–substrate contact angle measured through the ice in liquid water, and the two symbols ΔG* denote the heterogeneous and homogeneous reversible nucleation barriers at the same temperature and pressure. Is this relation quantitatively predictive on planar substrates with strong, localized water–surface interactions, such as hydroxyl sites or ionic surface groups? Test the relation using an angle obtained independently of the barrier fit, and determine the surface conditions under which it fails.",
+  "best_known": null,
+  "settled": [
+   "Demonstrates via jumpy FFS that CNT temperature scaling holds for Lennard-Jones liquids on checkerboard chemically patterned patches due to contact-line pinning, while emphasizing that identifying surface chemistries and geometries causing CNT breakdown remains open.",
+   "Shows CNT spherical-cap contact-angle and critical-nucleus scaling holds for mW ice nucleation across rigid sc, bcc, and fcc model crystal lattices, without treating flexible atomistic polar/hydroxylated or charged chemical groups."
+  ],
+  "still_open": "Is this relation quantitatively predictive on planar substrates with strong, localized water–surface interactions, such as hydroxyl sites or ionic surface groups?"
+ },
+ "other_problems": [
+  "PC-2219"
+ ],
+ "results": [
+  {
+   "id": "PCR-3769",
+   "problem": "PC-2222",
+   "submitted": "2026-12-19",
+   "grade": "B",
+   "result": "An arbitrary arrangement of favourable sites inside a small enough disk lowers the reversible nucleation barrier without changing θ, cap shape or critical volume (b² ≤ 59/75 for neutral background, contrast 4/5). For hydroxylated kaolinite, geometric proxies give apparent factors 0.3070 to 0.6413, and mean asphericity ≥ 0.388 excludes filled spherical caps.",
+   "holds_under": "Isotropic ice-water tension, additive local wall energy, partial wetting, no line energy or strain. The kaolinite values rest on continuum proxies and, for the comparison with rates, equal prefactors.",
+   "open": "The actual reversible barrier ratio on hydroxylated kaolinite with a matched independent contact angle is not tested.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "Sharp disk-radius criterion and fine-pattern bounds checked by reading the proofs",
+     "Author's 3,420 disk cases and constants rerun with identical output",
+     "Kaolinite reconstructions and asphericity bound checked against the source papers, including a rerun PDF audit"
+    ],
+    "not_checked": [
+     "No matched reversible-work test on kaolinite",
+     "The 3,420 exact cases cover circular disks only; general arrangements rest on the proof",
+     "No joint statistical uncertainty for the digitized source values"
+    ]
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-13635"
+   ],
+   "materials": "https://github.com/hmyuuu/OP/tree/main/problems/PC-002222-heterogeneous-ice-nucleation-capillarity",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3769",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-3769.json"
+  },
+  {
+   "id": "PCR-12258",
+   "problem": "PC-2219",
+   "submitted": "2026-12-28",
+   "grade": "C",
+   "result": "Partial result. At 220 K the published correction for order-parameter jumps in forward-flux sampling is 0.29 ± 0.28 decades, against gaps of 4.08 and 6.48 decades to the two umbrella-sampling rates. In a model with independent stacking layers, stacking disorder adds at most 1.5 decades for a nucleus of 114 molecules.",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [
+    {
+     "id": "PCR-270",
+     "relation": "compares"
+    }
+   ],
+   "used_by": [
+    "PCR-13635"
+   ],
+   "materials": "https://github.com/xiaohuang-6/pc-2219-mw-ice-nucleation/tree/0bf2a41216e17e5b23cc6efaf9a840fcc3c32d6e",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/12258",
+   "record": null
+  },
+  {
+   "id": "PCR-13635",
+   "problem": "PC-2222",
+   "submitted": "2026-12-29",
+   "grade": "C",
+   "result": "1. **Theorem 1 , Line-tension generalized CNT, fold vs zero-barrier breakdown, and finite-drop bias (`scripts/prove_theorem_1.py`, `data/results_t1.json`).** For dimensionless grand potential $\\Phi(\\tilde{R}, c; c_\\infty, \\tilde{\\tau})$ with $\\tilde{\\tau} = \\tau/(\\gamma_{iw} R^*_{\\mathrm{hom}})$, SymPy proves fixed-volume stationarity $\\partial\\Phi/\\partial c|_{\\tilde{V}} = 0 \\iff \\tilde{\\tau} = \\tilde{R}\\sqrt{1-c^2}(c_\\infty - c)$, exact invariance $\\tilde{R}^* \\equiv 1$ along the entire saddle branch, $f_{\\mathrm{LT}}(c; c_\\infty) = f(c) + \\frac{3}{4}(1-c^2)(c_\\infty - c)$, exact Envelope-Theorem slope $df_{\\mathrm{LT}}/d\\tilde{\\tau} = \\frac{3}{2}\\sin\\theta^*$, and curvature $d^2 f_{\\mathrm{LT}}/d\\tilde{\\tau}^2|_0 = +\\frac{3}{2}c_\\infty/(1-c_\\infty^2)$. For negative line tension at $\\theta_\\infty = 90^\\circ$, the barrier **hits zero first** at $\\tilde{\\tau}_{\\mathrm{zero}} = -0.340625019317$ ($c_0 = (\\sqrt{3}-1)/2$, $\\theta_0 = 68.529^\\circ$, 80-dps Arb residual `< 2.3e-80`), **before** the fold bifurcation at $\\tilde{\\tau}_{\\mathrm{fold}} = -1/2$ ($\\theta = 45^\\circ$, $f_{\\mathrm{fold}} = -0.207107$). Plugging a finite sessile nanodrop angle ($r_d = \\alpha R^*_{\\mathrm{hom}}$) into classical $f(c_{\\mathrm{drop}})$ leaves linear bias $(\\frac{3}{2}\\sin\\theta_\\infty - \\frac{3}{4\\alpha}\\sin^2\\theta_\\infty)\\tilde{\\tau}$, cancelling only at $\\alpha = \\frac{1}{2}\\sin\\theta_\\infty$. (Shortened; the full text is in the linked submission.)",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [
+    {
+     "id": "PCR-3769",
+     "relation": "improves"
+    },
+    {
+     "id": "PCR-12258",
+     "relation": "uses"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/xiaohuang-6/pc-2222-cnt-active-sites/tree/576a6227863565e1f8dfbcd41bf99e0add1e426a",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/13635",
+   "record": null
+  }
+ ]
+}

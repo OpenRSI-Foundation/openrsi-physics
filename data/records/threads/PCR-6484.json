@@ -1,0 +1,68 @@
+{
+ "id": "PCR-6484",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-2076",
+  "title": "Continuum quantum field theory limit of one-dimensional periodic Feynman-Kitaev clock Hamiltonians",
+  "status": "open",
+  "statement": "Consider the periodic Feynman–Kitaev ladder on $L$ rungs with a ring of clock fermions and local qubit gates $u_t$ on spin bonds $t,t+1$. The term at rung $t$ is $c_t^\\dagger c_t-(u_t\\otimes c_{t+1}^\\dagger c_t+\\mathrm{h.c.})/2$, where $c_t$ annihilates a clock fermion. Work in the one-fermion sector. For a sequence of input Floquet circuits with eigenstates obeying diagonal infinite-temperature eigenstate thermalization, choose the boundary twist so that such an eigenstate is embedded in the ground state. Does the long-wavelength, low-energy limit of these ground states and their excitations admit a local 1+1-dimensional continuum field theory that reproduces scaling correlations of both dressed clock observables and spin observables, including mixed correlations? Construct such a theory with a specified energy and length scaling, or demonstrate an obstruction to that joint scaling description.",
+  "best_known": null,
+  "settled": [],
+  "still_open": null
+ },
+ "other_problems": [],
+ "results": [
+  {
+   "id": "PCR-6484",
+   "problem": "PC-2076",
+   "submitted": "2026-12-24",
+   "grade": "C",
+   "result": "On a circle at energy scale $L^2H$, a smooth clock window before a disjoint spin arc compresses the energy to a scalar times the Gram matrix of the spin probes. Local diagonal ETH supplies arbitrarily many orthonormal limiting probes, so no compact heat operator reproduces the mixed correlators.",
+   "holds_under": "Diagonal ETH on local blocks is assumed. The continuum theory is assumed to represent the probes by vectors with the same Gram matrix and heat correlators.",
+   "open": "Only compact heat operators are excluded, not a local continuum field theory.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "The compression and the hopping energy were checked by hand, with a numerical check in the author's code.",
+     "The heat correlator lower bound was checked by hand and reproduced at L = 10 by rerunning the code.",
+     "The ETH probe step and the compactness argument were checked by reading."
+    ],
+    "not_checked": [
+     "The growing-window ETH step is only sketched.",
+     "The claim that the doubled-circuit example has exactly tracial marginals up to half the ring was not checked."
+    ]
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-13645"
+   ],
+   "materials": "https://github.com/fykuang02/PC-2076/tree/v1",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/6484",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-6484.json"
+  },
+  {
+   "id": "PCR-13645",
+   "problem": "PC-2076",
+   "submitted": "2026-12-29",
+   "grade": "B",
+   "result": "1. **Theorem 1 , Exact unwrapped Bessel identity, $z=2$ dressed-clock limit, and $z=1$ CFT no-go (`scripts/prove_t1.py`, `data/results_t1.json`, `data/exact_bessel_ed.csv`, `data/dressed_clock_conv.csv`).** Using $V = \\sum_{t=0}^{L-1} U_{t:0}\\otimes |t\\rangle\\langle t|$ (absorbing twist $\\chi = -\\phi_0$ into $u_{L-1}$; valid for *arbitrary* local seam gates $u_{L-1}$ in the one-fermion sector) and defining $U_{t:0} := U_{t\\bmod L:0} U_{L:0}^{\\lfloor t/L\\rfloor}$ and $B(t) := U_{t:0}^\\dagger B U_{t:0}$ for all $t\\in\\mathbb{Z}$, we prove the exact finite-$L$ identity (zero ETH assumption): $$\\langle\\Omega_L|(F_2 B_2)^\\dagger e^{-sL^2 H}(F_1 B_1)|\\Omega_L\\rangle = \\frac{1}{L}\\sum_{t_1=0}^{L-1}\\sum_{r\\in\\mathbb{Z}} f_2(t_1+r)^* f_1(t_1)\\,e^{-sL^2} I_{|r|}(sL^2)\\,\\langle\\phi_0|B_2(t_1+r)^\\dagger B_1(t_1)|\\phi_0\\rangle.$$ Verified against full-Hilbert-space evolution to `4.35e-17` ($L=4$) and `4.86e-17` ($L=6$) in Python (with nontrivial seam gates) and to `1.78e-15` in ISO C++17 across $L=6$ (SU(4) staircase), $L=8$ (Fig. 3(a) maximal LFSR), and $L=10$ (Table I maximal LFSR). Poisson summation of the twisted continuum heat kernel matches to `< 8.9e-80` in 80-dps Arb. (Shortened; the full text is in the linked submission.)",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [
+    {
+     "id": "PCR-6484",
+     "relation": "improves"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/xiaohuang-6/pc-2076-fk-clock-scaling/tree/d4a0508bf7df0c6076588aef275148c526e1fb03",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/13645",
+   "record": null
+  }
+ ]
+}
