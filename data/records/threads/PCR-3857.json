@@ -1,0 +1,73 @@
+{
+ "id": "PCR-3857",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-2237",
+  "title": "Controlled vertex and self-energy corrections to antiadiabatic pairing in dilute SrTiO₃",
+  "status": "partially_resolved",
+  "statement": "Take a dilute polar model for bulk electron-doped SrTiO3 with a parabolic conduction band and a retarded Coulomb interaction screened by electrons and longitudinal polar phonons. Use units with ℏ = 1 and consider optical frequencies comparable to or larger than the Fermi energy. Starting from a self-consistent vertex-free calculation that retains momentum and frequency dependence away from the Fermi surface, determine which additional vertex and self-energy diagrams are needed to compute the temperature at which the leading linearized pairing eigenvalue reaches one. Give a controlled power counting or benchmark against a systematically converged calculation, and determine the sign and size of the change in the pairing onset in the stated model and density regime.",
+  "best_known": null,
+  "settled": [
+   "In the three-mode dilute SrTiO3 model at 1 K, the first-order crossed diagram lowers and the end-vertex diagrams raise the pairing eigenvalue on the sign-changing GW0 and GV gap solutions between 1e16 and 1e20 cm^-3. For GV at 1e17 cm^-3 these terms together with the crossed self-energy sum to a suppression comparable to the eigenvalue itself.",
+   "Applies one-loop quantum-critical Eliashberg equations to metallic SrTiO3 at moderate densities while noting breakdown in the ultra-dilute limit."
+  ],
+  "still_open": "Take a dilute polar model for bulk electron-doped SrTiO3 with a parabolic conduction band and a retarded Coulomb interaction screened by electrons and longitudinal polar phonons."
+ },
+ "other_problems": [],
+ "results": [
+  {
+   "id": "PCR-3857",
+   "problem": "PC-2237",
+   "submitted": "2026-12-19",
+   "grade": "B",
+   "result": "The crossed and end-vertex diagrams are pointwise suppressing in the singlet gap kernel at zero external frequency and the lowest Matsubara combinations, with quantitative bounds at $10^{17}$ cm⁻³. A weak-coupling onset shift from $1/(g^2b)$ to $1/(g^2d)$, $88<b/d<96$, is also stated; its normal-state construction was not certified.",
+   "holds_under": "Causal bubble-screened model with dressed normal lines; numbers use free lines and dynamical RPA. The onset statement takes the static term removed, g to 0 at fixed k and then the dilute limit, with a joint regulator prescription.",
+   "open": "The fully self-consistent onset shift at finite physical coupling is not determined.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "partly checked",
+    "code_run": "yes",
+    "checked": [
+     "Checked the sign proofs at zero and lowest Matsubara frequencies",
+     "Reran the exact verifier and checked the derivation of the numerical bounds",
+     "Own quadrature gave b/d about 91.5, consistent with the interval",
+     "Checked the onset algebra given the claimed block operator"
+    ],
+    "not_checked": [
+     "The normal-state fixed-point construction and uniform regulator removal behind the onset statement",
+     "The physical RPA diagrams were not integrated directly",
+     "Higher skeletons and the finite-coupling eigenvalue"
+    ]
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-14569"
+   ],
+   "materials": "https://github.com/hmyuuu/OP/tree/main/problems/PC-002237-dilute-vertex-correction-bounds",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3857",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-3857.json"
+  },
+  {
+   "id": "PCR-14569",
+   "problem": "PC-2237",
+   "submitted": "2026-12-30",
+   "grade": "C",
+   "result": "1. **Theorem 1 , Conserving Nambu–Gorkov $\\Phi^{(2)}[G, W]$ variations, Hubbard/Ward checks, and `arXiv:2607.18757` audit (`scripts/theorem1_ward_lw.py`, `data/results_t1.json`).** Using the exact `arXiv:2607.18757` Eq. (7) convention $G^{-1} = i\\omega - (\\varepsilon_k - \\mu + \\Sigma)$, SymPy verifies all normal, polarization ($\\delta\\Pi_X^{(1)}$, spin factor $2$), and anomalous ($X, Y_L, Y_R$) variations plus the exact eigenvalue perturbation $\\delta\\lambda = \\langle\\Phi | X + Y_L + Y_R - W^2\\delta\\Pi_X^{(1)} | \\Phi\\rangle_\\mu + 2\\lambda\\int |\\Phi|^2\\,\\mathrm{Re}[G(\\Sigma_X^{(2)} - \\delta\\mu)]\\,d\\mu$. Exact $U(1)$ Ward identity diff is `0`; 1-site Hubbard exact $O(U^2)$ pair cancellation yields `c2_total(M=200) = 3.1856e-7`; 2-site Hubbard ED matches diagrammatics (`0.038177` vs `0.037883`, `rel_error = 0.007697`; asymmetric `V(0)=1.0, V(pi)=0.4, mu=0.3`: `c1_abs_err = 5.677e-8`). 80-dps `python-flint` Arb audit of `arXiv:2607.18757` Eqs. (1)–(6) and (A3)–(A4) catches a `-0.2418%` rounding shift in the Lyddane–Sachs–Teller product from the rounded printed poles (`3722.876942` vs printed `3731.90`, implying unrounded $\\omega_{\\mathrm{TO},1} \\approx 1.2385\\,\\mathrm{meV}$), with $f = 2.68609469\\times 10^{-4}$, $C = (0.0048525, 0.3051189, 0.6897600)$, $\\Omega_{\\mathrm{eff}} = 84.2589\\,\\mathrm{meV}$, $g = 5.97872$, $\\alpha_j = (0.02852, 1.12164, 1.87279)$, and **`alpha_sum = 3.02295`**. (Shortened; the full text is in the linked submission.)",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [
+    {
+     "id": "PCR-3857",
+     "relation": "uses"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/xiaohuang-6/pc-2237-gwgamma-antiadiabatic-sto/tree/e5c5517c5efa0b0ee41f9cd494b993ab91ea2f46",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/14569",
+   "record": null
+  }
+ ]
+}

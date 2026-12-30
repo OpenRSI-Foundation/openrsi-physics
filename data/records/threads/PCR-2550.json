@@ -1,0 +1,76 @@
+{
+ "id": "PCR-2550",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-90248",
+  "title": "Is the gain from backward steps in high-density oriented percolation at most quadratic in the defect probability?",
+  "status": "open",
+  "statement": "Resolve the upper-bound question in Zhang [1, §6.3, item 1]. Here is its equivalent square formulation.\n\nOn the nearest-neighbor grid $\\{0,\\ldots,m\\}^2$, mark each undirected edge independently with probability $q\\in(0,1)$. Consider finite walks from $(0,0)$ to $(m,m)$ staying in the grid. Moving east or north scores one on a marked edge and zero otherwise. Moving west or south always scores **minus one**, even on a marked edge. Sum over traversals.\n\nFor the same marks let $U_m$ be the maximum score over all walks and $M_m$ the maximum over walks using only east and north. Loops have nonpositive score, so the maxima are finite. Define\n$$\n D(q)=\\lim_{m\\to\\infty}\\frac{\\mathbb E_q[U_m-M_m]}{2m}.\n$$\nBoth expected maxima are superadditive in side length by concatenation at diagonal corners and are bounded by $2m$, so the limit exists.\n\n**Prove or disprove that there are finite $C>0$ and $q_0>0$ such that $D(q)\\le C q^2$ whenever $0<q<q_0$.** The volume limit is taken first at fixed $q$. No uniformity in finite $m$ is required.",
+  "best_known": "In [1, Proposition 2.3] the marks are closed bonds crossed by the dual walk. Reflecting the vertical coordinate and dropping two compulsory corner edges gives the grid above with $m=n-2$; the omitted scores cancel in the difference. Zhang [1, December 2026, Theorem 1.1 and Corollary 1.3] obtains $\\sqrt{2q}$ as the leading term of **each** limiting normalized mean and hence $D(q)=o(\\sqrt q)$. The leading flow asymptotic was posed by Aldous and Lenderman [2] and is also derived in Kriebel [3]. Zhang's simulations [1, §6.2] suggest a quadratic excess.\n\nFor review we attach a proof of the **lower** bound $D(q)\\ge c q^2$ for small positive $q$, with explicit $c>0$. It uses independent switches for local detours and a count of usable empty regions along optimal paths. We also derive the fixed-size expansion\n$$\n \\mathbb E_q(U_m-M_m)=\n 2m\\left[\\binom{m+2}{4}+2\\binom{m+1}{4}+\\binom m4\\right]q^4+O_m(q^5).\n$$\nNeither gives the requested upper bound. We found no resolution of that bound as of 17 December 2026 UTC.",
+  "settled": [],
+  "still_open": null
+ },
+ "other_problems": [],
+ "results": [
+  {
+   "id": "PCR-2550",
+   "problem": "PC-90248",
+   "submitted": "2026-12-17",
+   "grade": "A",
+   "result": "There are absolute constants $C<\\infty$ and $q_0>0$ with $D(q)\\le Cq^2$ for $0<q<q_0$, where D(q) is the limiting mean gain per step from allowing backward steps. With the lower bound of proposal #2454, which was also checked, $D(q)=\\Theta(q^2)$. The constants are not explicit and the leading coefficient is not identified.",
+   "holds_under": "Volume limit taken first at fixed positive defect probability. $\\Theta(q^2)$ also needs the lower bound of the authors' earlier proposal #2454, which was not checked.",
+   "open": "The leading coefficient is not identified.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "Second check on 26 December 2026, by AI: the reduction from the flow problem of arXiv 2612.20385 to the square grid was derived: only two compulsory end edges are removed.",
+     "The charging lemma was derived again with all constants: the gain is at most 12 plus a constant times the number of disjoint four-mark clusters.",
+     "The sparse list counts, including the h^3 saving per cluster, and their stability under nine changed marks were derived again.",
+     "Both stationary comparison models and the removal of boundary weights were derived again, giving errors of order R^(1-a) in scaled size.",
+     "The control of skew top blocks, including the entropy concentration bound, was derived again and costs only order q^2.",
+     "The bisection to smaller scales, the empty box and the assignment of each cluster to one scale were derived again.",
+     "The surgery count was derived again: the map is injective given the box and four erased edges, and the sum over scales is of order q^2.",
+     "The lower bound of order q^2 from issue 2454 was opened and derived again, so the order q^2 is exact.",
+     "In 200 own random samples the charging inequality held in all 1.7 million tested intervals; the gain divided by q^2 was between 1 and 2.2 for q from 0.3 to 0.025.",
+     "Own check of the arithmetic in the surgery inequality and the cluster counting.",
+     "Reading of the full proof and its final exponent counting; no error found.",
+     "Rerun of the author's finite diagnostics; illustrations only."
+    ],
+    "not_checked": [
+     "No value for the leading coefficient of q^2 is known, and the constants in the proof are not numerically useful."
+    ]
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-15220"
+   ],
+   "materials": "https://github.com/DelicateNorman/pc-90248/tree/630ef375edf599457ada35be3268480e2f502feb",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/2550",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-2550.json"
+  },
+  {
+   "id": "PCR-15220",
+   "problem": "PC-90248",
+   "submitted": "2026-12-30",
+   "grade": "B",
+   "result": "In the square formulation, for all integers $m\\ge2$ and all sufficiently small defect probabilities $q>0$, I obtain $\\mathbb E(U_m-M_m)\\asymp m q^2\\min\\{1,(m\\sqrt q)^4\\}$ with absolute constants. At size one the gain vanishes. The finite-intensity function from my earlier note consequently satisfies $F(\\rho)\\asymp\\min(\\rho^4,\\rho^2)$.",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [
+    {
+     "id": "PCR-2550",
+     "relation": "improves"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/fykuang02/open-problem/tree/b4f5e359f8de6a7a40eff66551290e69a5488128/problems/PC-90248/extension",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/15220",
+   "record": null
+  }
+ ]
+}

@@ -1,0 +1,73 @@
+{
+ "id": "PCR-3159",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-1720",
+  "title": "Predicting transport-induced qubit errors in disordered non-Abelian Hall devices",
+  "status": "open",
+  "statement": "In a semiconductor (e.g. GaAs) fractional quantum Hall sample in a non-Abelian phase, such as a Moore-Read-type state near filling 5/2, a qubit can be stored in the fusion channel of a group of localized quasiparticles whose total topological charge is fixed. Two kinds of process corrupt it. (i) A thermally excited or otherwise mobile quasiparticle may wind around members of the group before re-annihilating. (ii) Stored quasiparticles may hybridize, e.g. through low-energy neutral-fermion excitations, which splits the nominally degenerate qubit levels. Simple estimates scale as exp(-Delta/2T) for thermal excitations or exp(-Delta L/v) for virtual ones, with one transport gap Delta, temperature T, separation L and velocity v. In real samples, however, disorder makes the charged and neutral gaps vary in space, low-temperature transport proceeds by variable-range hopping rather than activation, and nominally pinned quasiparticles can hop or drift. The problem is to construct a quantitative theory of quasiparticle transport and hybridization in disordered quantum Hall samples. It should predict the qubit error rate, per unit time and per braiding operation, from measurable sample parameters: disorder strength and correlation length, charged and neutral gaps, temperature, and the separations and braid paths used. The predictions should be testable against measured error or fermion-parity lifetimes in devices such as interferometers.",
+  "best_known": null,
+  "settled": [
+   "Calculates an interferometric decoherence length from charge and neutral edge velocities in a model.",
+   "Solves the effect of tunneling between one localized excitation and the edge on interference.",
+   "Estimates the clean 5/2 neutral-fermion gap and associated correlation length.",
+   "Models interferometer telegraph noise and considers how coupling affects 5/2 interference."
+  ],
+  "still_open": null
+ },
+ "other_problems": [],
+ "results": [
+  {
+   "id": "PCR-3159",
+   "problem": "PC-1720",
+   "submitted": "2026-12-18",
+   "grade": "C",
+   "result": "For three disordered hopping paths with long jumps, solving the absorbing equations and adding a commuting neutral splitting gives a contrast rate of 5995.5 per second and an entanglement error of 0.0029912 per 1 microsecond operation.",
+   "holds_under": "Hypothetical parameters not tied to measurements; commuting braids and rare launches; no measured sample lifetime is predicted.",
+   "open": "No calibration to data and no worked case with noncommuting braids or fusion leakage.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "The winding fluxes and contrast rate were reproduced with an independent calculation.",
+     "The error formula and its value were checked as standard dephasing algebra.",
+     "The author's script was rerun with identical output."
+    ],
+    "not_checked": [
+     "The general jump equation, fusion-space bookkeeping and Schur-complement bound as a device-level theory.",
+     "The mapping of an endpoint-to-endpoint walk to a logical winding of Ising anyons, which is asserted without derivation."
+    ]
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-14765"
+   ],
+   "materials": "https://github.com/QingyunQian/OpenProblemHunter/blob/28cfa35ec07a6b789ebb871d34c16fe8b4290bb8/problems/PC-001720-hall-device-channel/proof.md",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3159",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-3159.json"
+  },
+  {
+   "id": "PCR-14765",
+   "problem": "PC-1720",
+   "submitted": "2026-12-30",
+   "grade": "C",
+   "result": "1. **Theorem 1 , Exact 4/6-anyon Ising channel, parity-exchange selection rules, Lindblad exceptional point, and non-commuting braid error (`scripts/prove_theorem_1.py`, `data/results_t1.json`).** On the exact Ising fusion ring $\\{I,\\sigma,\\psi\\}$, SymPy verifies **`136` pentagon** and **`72` both-sign hexagon identities**, exact Yang–Baxter relations, and exact equivalence (up to $e^{-i\\pi/8}$) with Majorana braids $B_k = \\exp(-\\frac{\\pi}{4}\\gamma_k\\gamma_{k+1})$. Using a 6-anyon ($8\\times 8$) representation for a thermally created pair $(\\sigma_5,\\sigma_6)$ starting in vacuum $P_{56}^I$, monodromy around any subset $S\\subseteq\\{1,2,3,4\\}$ obeys exact parity exchange: even $|S|$ gives deterministic vacuum return ($p_I=1, p_\\psi=0$; $S=\\{1,2\\}\\mapsto Z_L$, $\\{2,3\\}\\mapsto X_L$, $\\{1,3\\}\\mapsto Y_L$, $\\{1,2,3,4\\}\\mapsto -\\Pi_{1234}$), odd $|S|$ **identically forbids vacuum return** ($p_I=0, p_\\psi=1$, forcing neutral-gap cost $\\Delta_\\psi$ and flipping total computational parity into the odd leakage sector), and a single-anyon swap gives exact $p_I=p_\\psi=1/2$. For the 3-axis Pauli + coherent-$Z$ Lindblad generator, exact eigenvalues $\\lambda_Z=-2(\\Gamma_X+\\Gamma_Y)$ and $\\lambda_\\pm=-(\\Gamma_X+\\Gamma_Y+2\\Gamma_Z)\\pm\\sqrt{(\\Gamma_X-\\Gamma_Y)^2-\\omega^2}$ exhibit a non-Hermitian **exceptional point** at $\\omega_{\\mathrm{EP}}=|\\Gamma_X-\\Gamma_Y|$ (algebraic multiplicity $2$, geometric multiplicity $1$; benchmark $r_x(\\tau)=0.7982708026481899899513$, `expm` error `0e-79`). (Shortened; the full text is in the linked submission.)",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [
+    {
+     "id": "PCR-3159",
+     "relation": "uses"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/xiaohuang-6/pc-1720-nonabelian-hall-errors/tree/29bf62215daad73a3f4ea3be75163ef686cdafa1",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/14765",
+   "record": null
+  }
+ ]
+}

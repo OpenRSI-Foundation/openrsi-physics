@@ -2,21 +2,21 @@
  "id": "PCR-687",
  "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
  "problem": {
-  "id": "PC-10366",
-  "title": "Zero-temperature BCC-to-FCC transition for the 3D Riesz renormalized jellium energy",
-  "status": "partially_resolved",
-  "statement": "In three dimensions, consider infinite, locally finite point configurations C in R^3 of unit average density whose points repel through the Riesz kernel |x - y|^{-s} with 1 <= s < 3 (the range d - 2 <= s < d for d = 3; s = 1 is the Coulomb case), placed in a uniform neutralizing background of density one. Let W(C, 1) be the infinite-volume renormalized jellium energy per unit volume of Petrache and Serfaty: at the Coulomb endpoint s = 1 it is built from the electric potential in R^3, and for 1 < s < 3 from the Caffarelli-Silvestre degenerate-elliptic extension to R^{3+1}. The minimum of W over admissible configurations gives the coefficient of the order-N^{1+s/3} correction to the ground-state energy of confined 3D Riesz gases and the zero-temperature energy per unit volume of neutral Riesz jellium in this range. For a unit-covolume Bravais lattice, W reduces (up to normalization and an additive constant) to the meromorphically continued Epstein zeta function; restricted to such lattices, BCC is the unique minimizer for 1 <= s < 3/2, FCC for 3/2 < s < 3, and exactly these two at s = 3/2 (a 2026 computer-assisted preprint). The open problem is the unconstrained one. Minimizing W(C, 1) over all admissible unit-density configurations - periodic ones with any number of points per primitive cell as well as non-periodic ones - is the global minimum attained by the unit-covolume BCC lattice for every 1 <= s < 3/2, by the unit-covolume FCC lattice for every 3/2 < s < 3, and by both of them at s = 3/2?",
+  "id": "PC-2318",
+  "title": "Body-centered-cubic order in classical three-dimensional jellium at positive temperature",
+  "status": "open",
+  "statement": "Take identical classical point charges with pair repulsion proportional to 1/r in three dimensions, neutralized by an immobile uniform background of opposite charge. Let the particle number and volume tend to infinity at a fixed mean density ρ>0. At sufficiently low positive temperature, so that the Coulomb energy at the mean spacing exceeds the thermal energy by a large factor, does this model have a crystalline equilibrium phase with body-centered-cubic translation symmetry? The target is an infinite-volume thermal equilibrium state whose local density is spatially modulated with that lattice periodicity. A proof should obtain the ordered state from the Coulomb thermal ensemble, with the phase selectable by boundary conditions and with no periodic potential in the bulk.",
   "best_known": null,
   "settled": [
-   "Among triangular arrays of rigid chains with arbitrary shifts and equally spaced triangular layers with arbitrary translations and rotations (spacing ratio at least 2/3), the Riesz energy is lowest for BCC when s < 3/2 and for FCC when s > 3/2.",
-   "For every 1 <= s < 3 the three-dimensional Riesz energy lies less than 0.003845 below that of the crystal, a relative gap below 0.29995%. At s = 1 this gives m_1 >= -1.4480345987.",
-   "Qiu, Cheng, Hao, and Liu (Dec 2026) prove the BCC-to-FCC crossover at Riesz exponent 3/2 among unit-covolume 3D Bravais lattices across 0 < s < 3, while explicitly stating that non-Bravais multi-particle periodic and non-periodic configurations remain open.",
-   "Muratov and Novaga (Oct 2026) prove unique BCC optimality among unit-covolume 3D Bravais lattices at the Coulomb endpoint s = 1 and state unconstrained 3D crystallization remains unsolved."
+   "Determines the classical zero-temperature Coulomb minimizer within the Bravais class.",
+   "Classical simulations of finite fluid and BCC samples estimate a free-energy crossing near coupling Γ=173, in the usual Wigner–Seitz normalization.",
+   "Improves a lower bound on the unrestricted classical ground-state energy. A gap to the BCC trial energy remains."
   ],
-  "still_open": null
+  "still_open": "At sufficiently low positive temperature, so that the Coulomb energy at the mean spacing exceeds the thermal energy by a large factor, does this model have a crystalline equilibrium phase with body-centered-cubic translation symmetry?"
  },
  "other_problems": [
-  "PC-4731"
+  "PC-4731",
+  "PC-10366"
  ],
  "results": [
   {
@@ -43,11 +43,47 @@
    },
    "builds_on": [],
    "used_by": [
-    "PCR-12288"
+    "PCR-12288",
+    "PCR-14661"
    ],
    "materials": "https://github.com/bochencs/pc4731-3d-jellium-bound/tree/7ad3e6e8c6217a2ae5e1563cca2b15f0587c05d4",
    "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/687",
    "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-687.json"
+  },
+  {
+   "id": "PCR-5790",
+   "problem": "PC-2318",
+   "submitted": "2026-12-23",
+   "grade": "C",
+   "result": "For any fixed candidate BCC lattice, each subsequential empirical profile modulo the cell almost surely has a bounded density $f$ with Fisher information at most $C=4\\pi\\beta\\rho$, and every heat regularization satisfies $\\Delta\\log f_t\\ge-C$. A peak cap and Bragg bounds follow, allowing a configuration-dependent common translation.",
+   "holds_under": "Classical Gibbs ensemble of three-dimensional jellium with unit Coulomb coefficient at positive temperature.",
+   "open": "It bounds how sharp any crystal profile can be but does not show that BCC order occurs.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "The curvature bound for the conditional one-particle density was checked by hand.",
+     "Its passage to limiting profiles was checked; the argument is a sketch with no gap found.",
+     "The Fisher information, peak cap and Bragg bounds were verified.",
+     "The author's script was rerun; it tests only a frame identity."
+    ],
+    "not_checked": [
+     "The same constraint for periodic local one-point limits with exterior phase selection, only sketched."
+    ]
+   },
+   "builds_on": [
+    {
+     "id": "PCR-5654",
+     "relation": "compares"
+    }
+   ],
+   "used_by": [
+    "PCR-14661"
+   ],
+   "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-002318/i5790",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/5790",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-5790.json"
   },
   {
    "id": "PCR-12288",
@@ -97,6 +133,52 @@
    "used_by": [],
    "materials": "https://github.com/DTitovAI/physics-commons-research/tree/1e836de53fd4b67eab621adabd25414a70411c48/pc-10366-triples",
    "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/13478",
+   "record": null
+  },
+  {
+   "id": "PCR-14661",
+   "problem": "PC-2318",
+   "submitted": "2026-12-30",
+   "grade": "C",
+   "result": "All quantities are in unit-density jellium units ($\\rho = 1$, $e = 1$, pair energy $1/r$, $R_{\\mathrm{WS}} = (3/(4\\pi))^{1/3} \\approx 0.620350490899$, $\\Gamma = \\beta / R_{\\mathrm{WS}}$, $\\omega_p^2 = 4\\pi$, $\\omega_E^2 = 4\\pi/3$). 1. **Theorem 1 , Exact nonperturbative disjoint-ball Gibbs–Bogoliubov upper-bound comparisons (`FCC`, `HCP`, `SC`, $d_1 < 2/3$, and a local 5D BCC neighborhood for $\\Gamma > 10.0853$) (`scripts/prove_theorem_1.py`, `data/results_t1.json`).** Using pairwise-disjoint balls $B_R(p)$ ($R = r_{\\min}(L)/2$) on a commensurate periodic torus, the $1/N!$ permutation symmetry cancels identically (preserving the exact $+1$ communal-entropy term upon subtracting $f_{\\mathrm{id}}^{\\mathrm{cfg}} = \\ln\\rho - 1$), Newton's shell theorem evaluates all distinct pair and image interactions exactly to $e_L$, and Gibbs–KL uniqueness yields $f_{\\mathrm{ex}}^{\\mathrm{jellium}}(\\Gamma) \\le f_{\\mathrm{sph}}(L, \\Gamma) := K_L \\Gamma - \\ln(\\rho Z_R(\\beta)) + 1$ for every $\\Gamma > 0$, bracketed below by $K_{\\mathrm{LB}}\\Gamma$ from `#687` ($K_{\\mathrm{LB}} \\approx -0.89833332088$; bracket width/$\\Gamma$ drops from `0.044820` at $\\Gamma=175$ to `0.003753` at $\\Gamma=10000$). *Scope:* these results compare **variational upper bounds** $f_{\\mathrm{sph}}(L, \\Gamma)$ and do **not** select the true thermodynamic phase. (Shortened; the full text is in the linked submission.)",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [
+    {
+     "id": "PCR-399",
+     "relation": "compares"
+    },
+    {
+     "id": "PCR-526",
+     "relation": "compares"
+    },
+    {
+     "id": "PCR-687",
+     "relation": "uses"
+    },
+    {
+     "id": "PCR-777",
+     "relation": "compares"
+    },
+    {
+     "id": "PCR-5790",
+     "relation": "uses"
+    },
+    {
+     "id": "PCR-12451",
+     "relation": "compares"
+    },
+    {
+     "id": "PCR-13557",
+     "relation": "compares"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/xiaohuang-6/pc-2318-bcc-thermal-jellium/tree/f29222d3680eb63d5b68edfc59b3066fed9d2a3c",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/14661",
    "record": null
   }
  ]

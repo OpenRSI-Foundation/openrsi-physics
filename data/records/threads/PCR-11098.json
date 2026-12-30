@@ -1,0 +1,59 @@
+{
+ "id": "PCR-11098",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-2369",
+  "title": "Positive crossing-symmetric wave-packet smearing functional for four-graviton elastic scattering in 4D half-space",
+  "status": "partially_resolved",
+  "statement": "Consider helicity-preserving graviton scattering ++ → ++ (all-incoming ordering ++−−) in four-dimensional flat space with a reflecting wall at y=0. The wall preserves ISO(1,2) and reflects the physical polarization with the momentum. For momentum-conserving absorption the direct channel has angular kernel d^J_{00}=P_J and the crossed channel has d^J_{44}. Construct an ISO(1,2)-covariant smearing of a twice-subtracted dispersion relation using correlated normal-mode wave packets and transported polarizations. Prove that the resulting weight on the joint normal-mode and polarization space is positive semidefinite for every allowed physical partial wave and energy on both ultraviolet cuts. Give an explicit transfer cutoff q_max comparable to the lower heavy-state threshold Λ_EFT, subject to on-shell and contour support conditions, and report the corresponding infrared-finite bound at fixed normalization on a bulk four-graviton EFT coefficient. Use a gapped strip if regulating soft effects of packet spreading requires a second wall.",
+  "best_known": null,
+  "settled": [
+   "In a strip with two reflecting walls, a crossing-symmetric smearing functional for gravitons in the lowest normal mode has positive weight for every angular momentum along the wall and every energy above Lambda_EFT on both cuts, with q_max = Lambda_EFT/sqrt(2) and strip width at least 15/Lambda_EFT."
+  ],
+  "still_open": null
+ },
+ "other_problems": [],
+ "results": [
+  {
+   "id": "PCR-11098",
+   "problem": "PC-2369",
+   "submitted": "2026-12-27",
+   "grade": "C",
+   "result": "We construct an explicit ISO(1,2)-covariant, 1 <-> 3 crossing-symmetric, omega-shifted twice-subtracted dispersion functional for helicity-preserving four-graviton elastic scattering (++ -> ++, all-incoming ++--) in a 4D Dirichlet-Dirichlet gapped reflecting strip y in [0, Y_0] using meromorphic tangential TT spin-2 polarizations H_{i,+} = e_{i,+} (x) e_{i,+} and correlated normal-mode wave packets with explicit transfer cutoff q_max = Lambda_EFT / sqrt(2). We prove rigorously (via standalone pure-Python-stdlib outward-rounded interval arithmetic, zero libm transcendental trust) that the massless Neumann n = 0 radion decouples at O(s_par^0) (contributing identically zero to the twice-subtracted dispersion relation), that the single-mode n = 1 kernel (p = 2, omega in {0.60, 0.65} Lambda_EFT^2, Y_0 Lambda_EFT >= 15) and the full 4x4 Hermitian two-mode {1,3} dipole weight matrix (psi_dip = (u_1 - u_3)/sqrt(2), p = 3, omega = 0.60 Lambda_EFT^2, Y_0 Lambda_EFT = 45, wall-layer fraction eps_wall = 5.618e-7 < 1e-6) are strictly positive definite for every integer ISO(1,2) partial wave ell in Z and every UV energy s_par, u_par >= Lambda_EFT^2 on both UV cuts, and hence by the exact SO(3) -> SO(2) Wigner decomposition d^J_{h,h}(theta) = sum_{m=-J}^J [d^J_{m,h}(pi/2)]^2 e^{-i m theta} for every allowed physical 4D bulk partial wave (even J >= 0 with d^J_{00} = P_J on the direct cut and all integer J >= 4 with d^J_{44} on the crossed cut) and every UV mass M >= Lambda_EFT. (Shortened; the full text is in the linked submission.)",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-14893"
+   ],
+   "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/145c0540ac93a983fb5a52fa9fb3595177d44841/problems/PC-002369-four-graviton-halfspace-smearing",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/11098",
+   "record": null
+  },
+  {
+   "id": "PCR-14893",
+   "problem": "PC-2369",
+   "submitted": "2026-12-30",
+   "grade": "C",
+   "result": "1. **Theorem 1 , Exact $u_\\parallel$-cut crossing matrix $U \\neq M$ and certified in-window $p=2$ counterexamples (`scripts/prove_theorem_1.py`, `data/results_t1.json`).** Under $1 \\leftrightarrow 3$ (equivalently $2 \\leftrightarrow 4$) crossing of identical bosonic modes, SymPy proves the crossed $u_\\parallel$-cut matrix is $U_{(a,b),(c,d)}(z, X_t) = M_{(a,d),(c,b)}(z, X_t)$, swapping $K_{03} \\leftrightarrow K_{12}$ (NOT merely sending $X_t \\mapsto -X_t$ as claimed in `#11098` `proof.md` §5.3 line 212). Certified 80-dps `flint.arb` **in-window $p=2$ counterexamples** (ALL strictly satisfy $t_{+,\\max} = (k_{\\max}^2 - k_{\\min}^2)^2 < k_1^2$, $4k_{\\max}^2 + q_{\\max}^2 < 1$, and $\\omega < R_{\\min}$, with `quad_convergence <= 6.06e-6`, $M \\succ 0$, $U \\not\\succeq 0$ at $z=1, X_t=0$): - 2-mode $\\{1,3\\}$ ($Y_0\\Lambda = 27, q_{\\max} = 1/\\sqrt{2}, \\omega = 0.50, p = 2$): pole margin `+1.808e-3`, $4k_3^2+q_{\\max}^2 = 0.9874 < 1$, $R_{\\min} = 0.5063 > 0.50$; $\\lambda_{\\min}(M) = +0.066190$, $\\lambda_{\\min}(U) = -0.020922$, $\\mathrm{CS}_s = +0.431924$, $\\mathrm{CS}_u = -0.039895$. - 2-mode $\\{1,3\\}$ ($Y_0\\Lambda = 40, q_{\\max} = 0.80, \\omega = 0.55, p = 2$, **inside Dong Eq. 5.37** $39.2 < 40 < 65.3$, $k_3 = 0.2356 < 0.2405$): pole margin `+3.733e-3`, $4k_3^2+q_{\\max}^2 = 0.8621 < 1$, $R_{\\min} = 0.5690 > 0.55$; $\\lambda_{\\min}(M) = +0.011522$, $\\lambda_{\\min}(U) = -0.001334$, $\\mathrm{CS}_s = +0.162404$, $\\mathrm{CS}_u = -0.003033$. (Shortened; the full text is in the linked submission.)",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [
+    {
+     "id": "PCR-11098",
+     "relation": "improves"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/xiaohuang-6/pc-2369-four-graviton-dual-cut/tree/be2f7316ec1fdd3afcf776905279e75006933527",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/14893",
+   "record": null
+  }
+ ]
+}
