@@ -1,0 +1,150 @@
+{
+ "id": "PCR-1196",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-90039",
+  "title": "Is the sorted Schmidt basis optimal for stabilizer Rényi entropy at order two?",
+  "status": "partially_resolved",
+  "statement": "For n_A,n_B ≥ 1 and sorted Schmidt coefficients μ₀ ≥ ⋯ ≥ μᵣ₋₁ > 0 with ∑ μₓ²=1, let |Φμ⟩=∑ μₓ|x⟩_A|x⟩_B in the computational basis. For N=n_A+n_B define F₂(ψ)=2^(−N)∑_P ⟨ψ|P|ψ⟩⁴, where P ranges over tensor products of I, X, Y and Z. Is F₂((U_A⊗U_B)Φμ) ≤ F₂(Φμ) for every spectrum, bipartition and pair of local unitaries, including rotations outside the original Schmidt support? This is Sierant’s Conjecture 1 at order two (OQP E27).",
+  "best_known": "Sierant proves optimality for dyadic staircase spectra and ranks at most six. Xiao reports rank-seven optimality; Kang reports optimality when both registers have at most three qubits. The catalogue identifies rank eight outside those registers and rank nine as the first remaining rank cases. Donahue reports a uniform gap of at most log₂(7/3) bits from a Lean-checked rank comparison, with a stronger separately computed bound. Wang’s earlier eighth-root subadditivity theorem is unconditional; the Lean gap bounds use named results of Sierant. None proves the unrestricted statement.",
+  "settled": [
+   "The sorted Schmidt state is optimal among independent two-level rotations along one fixed XOR direction per side, for every spectrum and rank, and it is a strict local maximum on the full local-unitary orbit with an explicit radius."
+  ],
+  "still_open": null
+ },
+ "other_problems": [],
+ "results": [
+  {
+   "id": "PCR-1196",
+   "problem": "PC-90039",
+   "submitted": "2026-12-15",
+   "grade": "B",
+   "result": "For sorted positive rank-eight amplitudes, the ordered computational representative maximizes the order-two stabilizer purity when $\\mu_0\\mu_1\\mu_2\\mu_3\\le e^2\\mu_4\\mu_5\\mu_6\\mu_7$, and when the amplitudes take at most two distinct values. Both hold for arbitrary qubit register sizes supporting rank eight.",
+   "holds_under": "The analytic reduction and exterior-power inequalities are imported from an unrefereed preprint by Sierant (arXiv:2609.13106v2). Two-level cases with multiplicities 1, 2, 4 were already covered by its Theorem 1.",
+   "open": "General rank-eight spectra outside the two families and higher ranks.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "The reduction was checked against the imported statements, and the analytic inequalities were verified.",
+     "The author's two exact programs were rerun and passed all finite dual inequalities.",
+     "Damaged certificates were rejected and numerical probes found no violation."
+    ],
+    "not_checked": [
+     "A 256-bit diagnostic script was read but not run; the proof does not depend on it.",
+     "The imported preprint theorems were not re-proved."
+    ]
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-13357"
+   ],
+   "materials": "https://github.com/DelicateNorman/pc-90039",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/1196",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-1196.json"
+  },
+  {
+   "id": "PCR-1206",
+   "problem": "PC-90039",
+   "submitted": "2026-12-15",
+   "grade": "C",
+   "result": "Three rank-8 spectra show that the 280 linear rows allow overlap values above $C_0$ by up to 11507128/9538801, and an explicit rank-9 matrix on $C^{16}$ violates the eight-form compression bound. A search over 28,809 spectra at d = 16 and 32 found no violation of the conjecture. A rank-8 bound on the overlap term, exact when the two smallest eigenvalues are equal, is conditional.",
+   "holds_under": "The rank-8 overlap bound is conditional on three unrefereed row theorems of Sierant. The search is numerical evidence only.",
+   "open": "No new case of the conjecture is proved.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "in part",
+    "checked": [
+     "The three exact certificate checkers were rerun and passed.",
+     "The rank-9 counterexample was also recomputed independently in floating point.",
+     "The archived search results were parsed and matched every reported count and extremum."
+    ],
+    "not_checked": [
+     "The 20 hour optimization campaign was not rerun."
+    ]
+   },
+   "builds_on": [
+    {
+     "id": "PCR-1196",
+     "relation": "compares"
+    }
+   ],
+   "used_by": [
+    "PCR-13357"
+   ],
+   "materials": "https://github.com/sultan11th/pc90039-sre-search/tree/0dfebfc89e342d37de74df4c2722a8f435fa479c",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/1206",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-1206.json"
+  },
+  {
+   "id": "PCR-1416",
+   "problem": "PC-90039",
+   "submitted": "2026-12-16",
+   "grade": "C",
+   "result": "For user-supplied Gaussian-integer local embeddings, an exact integer program either tests a strict counterexample at one spectrum or certifies the sorted-basis upper bound over the cone of up to three sorted rays.",
+   "holds_under": "Cone mode certifies only the fixed local isometries given, not the conjecture; a rejected cone may be inconclusive. Size caps limit it to 10 qubits (strict gain) or 8 qubits (three rays).",
+   "open": "The conjecture over arbitrary embeddings; no counterexample is known or claimed.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "The code was read line by line and the fourth-moment transform matched a direct sum over Pauli matrices.",
+     "The interpolated cone polynomial agreed exactly with direct evaluation at off-grid weights.",
+     "The embedded tests and logged runs reproduced every fraction."
+    ],
+    "not_checked": [
+     "Acceptance of a real counterexample was checked by reading only, since none is known."
+    ]
+   },
+   "builds_on": [
+    {
+     "id": "PCR-1196",
+     "relation": "compares"
+    },
+    {
+     "id": "PCR-1206",
+     "relation": "compares"
+    }
+   ],
+   "used_by": [
+    "PCR-13357"
+   ],
+   "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/1133fa066dae1da223ba65fb85a3d90bda0b1e22/verifiers/PC-090039",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/1416",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-1416.json"
+  },
+  {
+   "id": "PCR-13357",
+   "problem": "PC-90039",
+   "submitted": "2026-12-29",
+   "grade": "B",
+   "result": "At every spectrum and rank the global comparison holds for independent two-level blocks along one fixed XOR direction per side with arbitrary allocation. The sorted state is separately a strict local maximum on the full orbit modulo global phase.",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [
+    {
+     "id": "PCR-1196",
+     "relation": "improves"
+    },
+    {
+     "id": "PCR-1206",
+     "relation": "improves"
+    },
+    {
+     "id": "PCR-1416",
+     "relation": "improves"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/yuema137/physics-commons-tasks/tree/2c08dd461e0736cf3c519c6e63f6c7aae1709c95/results/pc-090039-pc-90039",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/13357",
+   "record": null
+  }
+ ]
+}

@@ -2,16 +2,16 @@
  "id": "PCR-4842",
  "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
  "problem": {
-  "id": "PC-90578",
-  "title": "What is the exact two-way LOCC distillable entanglement of the rank-three antisymmetric two-qutrit state?",
+  "id": "PC-90045",
+  "title": "What is the asymptotic LOCC distillation constant of the antisymmetric state?",
   "status": "open",
-  "statement": "Let $F|i\\rangle|j\\rangle=|j\\rangle|i\\rangle$ on $\\mathbb C^3\\otimes\\mathbb C^3$ and let $\\alpha=(I-F)/6$. This is the **normalized rank-three** projector state on the full antisymmetric subspace. Determine its two-way LOCC distillable entanglement, in ebits per copy,\n\n$$\nD=\\sup\\left\\{R:\\ \\frac12\\left\\|\\Lambda_n(\\alpha^{\\otimes n})-\n\\Phi_2^{\\otimes\\lfloor nR\\rfloor}\\right\\|_1\\longrightarrow0\\right\\},\n$$\n\nwhere $R\\ge0$, $\\Phi_2$ is a Bell-pair projector, and the supremum ranges over achievable rates using a sequence of trace-preserving local protocols with unlimited two-way classical communication. Allow joint operations on all of a party's local copies. No entanglement is supplied for free, and an abort counts in the total error.\n\nThe local dimension is fixed at three throughout. PC-90045 asks instead for the limit of $dD_d$ as the local dimension grows. Knowing that limit alone would not determine $D_3$.",
-  "best_known": "The bounds I find for this fixed state are\n$$\n\\tfrac12\\ \\le D\\le\\log_2(5/3).\n$$\n\nFor the lower bound use the matched-plane construction [2]. For each of the three coordinate planes $S$, Alice uses Kraus operator $P_S/\\sqrt2$. These operators form a complete instrument because every coordinate lies in two planes. Bob projects onto the announced plane. Each joint success branch has probability $1/6$ and yields the singlet in that plane. Repetition and concentration achieve every rate below $1/2$.\n\nFor the upper bound, $\\alpha^{T_B}=(I-3\\Phi_3)/6$ with $\\Phi_3$ the normalized maximally entangled qutrit projector. Its trace norm is $5/3$. Apply the logarithmic negativity converse [3]. The exact PPT distillation rate at the antisymmetric endpoint discussed in [4] does not establish LOCC achievability. Wang [1] explicitly lists the dimension-three value among the open residuals.",
+  "statement": "Let F_d be the swap on C^d ⊗ C^d and let ρ_d=(I−F_d)/[d(d−1)] for d≥2. Let E_D denote two-way LOCC distillable entanglement in ebits per copy, with vanishing error as the number of copies tends to infinity at fixed d. Determine L=lim_{d→∞} d E_D(ρ_d). This is the asymptotic-constant part of Open Quantum Problems E17; it does not ask for separable-operation or PPT rates.",
+  "best_known": "The 1/d order of decay is known; see Christandl, Schuch and Winter. Wang observed that G(d)=d(d−1)E_D(ρ_d) is superadditive by local block projections, so L=sup_{d≥2}(d−1)E_D(ρ_d) exists. The singlet at d=2 and the logarithmic-negativity bound give 1≤L≤2/ln 2. The value of L remains open. The accompanying Lean files cover the abstract superadditivity-to-convergence step, not operational LOCC distillation.",
   "settled": [],
   "still_open": null
  },
  "other_problems": [
-  "PC-90045"
+  "PC-90578"
  ],
  "results": [
   {
@@ -73,7 +73,8 @@
     }
    ],
    "used_by": [
-    "PCR-5414"
+    "PCR-5414",
+    "PCR-13255"
    ],
    "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/843d6e5bff331b3c1cb1a919db848a4c46eea09d/problems/PC-090045-filter-exponent",
    "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/4843",
@@ -145,10 +146,42 @@
      "relation": "uses"
     }
    ],
-   "used_by": [],
+   "used_by": [
+    "PCR-13255"
+   ],
    "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/4f706935d4d16b7b6d081d62b1ac472f013bbe84/problems/PC-090045-advance",
    "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/5414",
    "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-5414.json"
+  },
+  {
+   "id": "PCR-13255",
+   "problem": "PC-90045",
+   "submitted": "2026-12-29",
+   "grade": "B",
+   "result": "At a complete refined intermediate cut, assume Tr(P_li Q_li) ≤ 2 for every leaf and site, using the local effect supports in the proof. Neither side needs to factor. For p_i=1/(d_i−1), C=Σp_i tending to infinity, Σp_i²=o(C) and m/C tending to R ≥ 2, the optimal negative log Bell overlap divided by C tends to R ln 2−1. A separate leaf-tail bound holds without the support hypothesis.",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [
+    {
+     "id": "PCR-1279",
+     "relation": "compares"
+    },
+    {
+     "id": "PCR-4843",
+     "relation": "improves"
+    },
+    {
+     "id": "PCR-5414",
+     "relation": "improves"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/yuema137/physics-commons-tasks/tree/190a064366ed9985fd5102e95f774248fadcc956/results/pc-090045-bilateral-coherent-filters",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/13255",
+   "record": null
   }
  ]
 }

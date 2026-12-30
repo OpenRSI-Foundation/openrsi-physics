@@ -1,0 +1,77 @@
+{
+ "id": "PCR-3467",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-90395",
+  "title": "How many planar monopoles attain both the optimal low-frequency multipole error and the smallest aperture?",
+  "status": "open",
+  "statement": "Consider finitely many distinct ideal point monopoles in one plane, with no mutual coupling. Use the normal distance from a fixed expansion center to that plane as unit of length. Relative to this center the positions are $X_j=(p_j,1)$ with $p_j\\in\\mathbb R^2$. We prescribe in-phase strengths $w_j>0$, $\\sum_jw_j=1$. Neither positions nor strengths may vary with wavenumber. Arbitrarily small positive strengths are allowed.\n\nAfter removing the common outgoing radial factor, use the scalar far field, aperture radius and RMS amplitude error\n\n$$\n F(k,u)=\\sum_j w_j e^{-ik u\\cdot X_j},\\qquad\n A=\\max_j |p_j|,\\qquad\n E_L(k)=\\|(I-P_{\\le L})F(k,\\cdot)\\|_{L^2(S^2,d\\sigma)} .\n$$\n\nHere $k>0$ is the physical wavenumber times the chosen length unit, $d\\sigma$ is uniform probability on the sphere and $P_{\\le L}$ projects orthogonally onto all spherical harmonics through degree $L$. The squared error is the omitted angular power in this normalization.\n\nFor each integer $L\\ge1$ optimize in this order:\n\n1. Let $C_L$ be the infimum over all such arrays of $\\limsup_{k\\downarrow0} E_L(k)/k^{2L+1}$.\n2. Among arrays attaining $C_L$, let $A_L$ be the infimum of $A$.\n3. Let $M_L$ be the least number of monopoles attaining **both** $C_L$ and $A_L$.\n\nUse empty infimum $+\\infty$. The attached derivation gives finite attainment at all three steps. Take the low-frequency limit for each fixed finite array before increasing $L$.\n\n**Does $M_L/L^2$ converge as $L\\to\\infty$? Determine the exact limit if it does, or prove nonconvergence.**",
+  "best_known": "We obtain the following for review:\n\n$$\n \\frac{\\arcsin(1/\\sqrt3)+\\sqrt2}{\\pi}\n \\le\\liminf_{L\\to\\infty}\\frac{M_L}{L^2}\n \\le\\limsup_{L\\to\\infty}\\frac{M_L}{L^2}\n \\le\\frac{13}{16}.\n$$\n\nThe interval is approximately $[0.64607,0.81250]$. For $1\\le L\\le23$ let $n=\\lceil L/2\\rceil$ and $e=1$ for even $L$, zero otherwise. We get the sharp counts\n\n$$\n M_L=e+n(2L+2)-n(n-1).\n$$\n\nExamples: 4 sources for $L=1$, 14 for $L=3$, 37 for $L=6$, 91 for $L=10$, and 444 for $L=23$. Continuing this formula would give $3/4$, but we have no justification for that extrapolation.\n\nThe first two optima are explicit. The error order $2L+1$ cannot be improved. Finite scaled error forces the planar moments through degree $2L$ to match the probability density\n\n$$\n \\frac{2L+1}{2\\pi}(1+|p|^2)^{-L-3/2}.\n$$\n\nThe optimum $C_L>0$ additionally requires all pure degree-$(2L+1)$ planar moments of the **array** to vanish. We do not integrate such moments against the reference density. See §5 for the coefficient.\n\nFor the sharp aperture the only nonzero radii are $r_i=(z_i^{-2}-1)^{1/2}$, where $z_i$ are the increasing positive zeros of the Legendre polynomial of degree $L+1$ for odd $L$, or of its derivative for even $L$. All these rings are required, $A_L=r_1$, and the center of the disk is occupied exactly when $e=1$. The ring strengths are fixed.",
+  "settled": [],
+  "still_open": null
+ },
+ "other_problems": [],
+ "results": [
+  {
+   "id": "PCR-3467",
+   "problem": "PC-90395",
+   "submitted": "2026-12-19",
+   "grade": "B",
+   "result": "The lower limit of M_L/L² is at least π⁻¹∫₀^{π/2} S(sin²θ)dθ > 0.72402 for both parities. The same curve is claimed to give the exact cutoff for exponential suppression of each individual angular moment on a ring, with its full exponential rate.",
+   "holds_under": "Both acoustic optima imposed. Relies on controls and reductions from #3453 and the problem proposal. The exact-rate statement concerns single harmonics and does not determine M_L.",
+   "open": "",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "read only",
+    "code_run": "yes",
+    "checked": [
+     "The certified lower sum above 0.72402 was reproduced by rerunning the author's ball-arithmetic code.",
+     "Sample trial values were confirmed by independent quadrature as lying just below the true solutions.",
+     "S(1) = √3 and a sample value were checked numerically; monotonicity was not re-proved."
+    ],
+    "not_checked": [
+     "The exponential rate and the local bound leading to the integral were read but not confirmed.",
+     "The finite formula agreeing with primal vertices was not rerun."
+    ]
+   },
+   "builds_on": [
+    {
+     "id": "PCR-3453",
+     "relation": "compares"
+    }
+   ],
+   "used_by": [
+    "PCR-13372"
+   ],
+   "materials": "https://github.com/DelicateNorman/pc-90395-band/tree/52a500a95e24647d26dc7e5f9388eeb36bd49857",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3467",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-3467.json"
+  },
+  {
+   "id": "PCR-13372",
+   "problem": "PC-90395",
+   "submitted": "2026-12-29",
+   "grade": "B",
+   "result": "Tuned peaks with zeros at other targets attain S(Y) jointly for any fixed finite set of distinct limiting interior latitudes. Supercritical regular polygons can be oriented independently.",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [
+    {
+     "id": "PCR-3453",
+     "relation": "compares"
+    },
+    {
+     "id": "PCR-3467",
+     "relation": "improves"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/yuema137/physics-commons-tasks/tree/c5e7d125cc2a7004e4ee49100a0212815ce55550/results/pc-090395-ring-peaks-v2",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/13372",
+   "record": null
+  }
+ ]
+}
