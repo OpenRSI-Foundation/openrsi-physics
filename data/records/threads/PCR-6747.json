@@ -1,0 +1,107 @@
+{
+ "id": "PCR-6747",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-2231",
+  "title": "Few-parameter statistical ensemble for stationary states of small isolated quantum systems with nonlocal symmetries",
+  "status": "open",
+  "statement": "Use as a benchmark a finite one-dimensional Bose gas with repulsive contact interactions that is coherently split into two uncoupled gases with periodic boundary conditions. Translation and inversion give degenerate post-split states with reversed rapidities. The exact infinite-time average of the density matrix is Σ_E P_E ρ₀ P_E, where P_E projects onto the full eigenspace at total energy E, and it retains coherences within a degenerate eigenspace. Can a statistical ensemble determined by initial-state expectation values of a fixed small set of conserved operators, including nonlocal symmetry information, predict both the within-gas one-body correlation and the between-gas interference correlation? Test it against the exact time averages for a stated range of particle numbers and preparations and quantify the errors using only those conserved quantities as state-dependent inputs.",
+  "best_known": null,
+  "settled": [],
+  "still_open": null
+ },
+ "other_problems": [],
+ "results": [
+  {
+   "id": "PCR-6747",
+   "problem": "PC-2231",
+   "submitted": "2026-12-24",
+   "grade": "C",
+   "result": "For N = 2 at one interaction strength and density matrices on the first two even interacting relative modes, G(x) = ¼Σ_m (D_m + w_m)e^(-iπmx) and I(x) = ⅛[Σ_m w_m e^(-2iπmx) + (1 - w_0)] are exact. The momentum populations come from two population expectations; the truncation error is at most 2/M³ for G and 2/(3M³) for I.",
+   "holds_under": "N = 2, one interaction strength, two-mode family. The exchange expectation equals 1/2 on the whole family, so it carries no state information.",
+   "open": "Predicting correlations for N > 2 and general preparations from a few conserved expectations remains open; the larger-N construction takes the exact stationary state as an input.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "Own computations matched both formulas for 20 random density matrices.",
+     "Hand check of the relation between the expectations and the weights, the truncation bounds and the larger-N Pauli algebra.",
+     "The author's script was rerun and matched; it does not test G(x) or the larger-N claim."
+    ],
+    "not_checked": [
+     "No general-N prediction was evaluated."
+    ]
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-14448"
+   ],
+   "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/80ad2d5b61a3a0acf8721c5935a0c586dfd43688/problems/PC-002231-result",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/6747",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-6747.json"
+  },
+  {
+   "id": "PCR-6825",
+   "problem": "PC-2231",
+   "submitted": "2026-12-24",
+   "grade": "C",
+   "result": "For N = 2, five probabilities and one inversion expectation determine both infinite-time correlation curves for density matrices on the first three interacting pre-split modes. For N ≥ 3 and real density matrices on two noninteracting momentum Fock states, three conserved inputs recover the preparation parameters and give both curves from precomputed energy blocks.",
+   "holds_under": "Restricted preparation families; the inversion weight comes from an added random sign operation on one sector, not the physical splitter, for which it equals 1.",
+   "open": "A few-parameter ensemble for general preparations, including the interacting pre-split ground state for N ≥ 3, remains open.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "partly checked",
+    "code_run": "yes",
+    "checked": [
+     "Own code recovered the N = 2 populations to 1.3e-11 for random density matrices.",
+     "Hand re-derivation of the curve formulas, the cutoff bound and the N ≥ 3 parameter reconstruction.",
+     "Own exact diagonalization at N = 3 agreed with the ensemble to about 1e-15 in the truncated model.",
+     "The author's script was rerun and matched."
+    ],
+    "not_checked": [
+     "The smearing argument for pointwise correlators in the untruncated N ≥ 3 problem was read only.",
+     "The author's script computes no N ≥ 3 curve."
+    ]
+   },
+   "builds_on": [
+    {
+     "id": "PCR-6747",
+     "relation": "compares"
+    }
+   ],
+   "used_by": [
+    "PCR-14448"
+   ],
+   "materials": "https://github.com/fykuang02/PC-2231/tree/v2",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/6825",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-6825.json"
+  },
+  {
+   "id": "PCR-14448",
+   "problem": "PC-2231",
+   "submitted": "2026-12-30",
+   "grade": "B",
+   "result": "1. **Theorem 1 , Nonlocal $\\mathbb{Z}_2 \\times \\mathbb{Z}_2$ symmetry algebra, exact $N=2$ continuum overlaps, Tan-contact UV divergence, and TG selection rule (`scripts/prove_theorem_1.py`, `data/results_t1.json`).** - Formalizes the splitting sum rules ($p_M = 2^{-N}\\binom{N}{M}$, $\\langle \\hat N_L\\rangle = N/2$, $\\mathrm{Var}(\\hat N_L) = N/4$), the Hellmann–Feynman energy-drop identity $\\langle \\hat H_{\\mathrm{fin}}(c')\\rangle = E_{\\mathrm{GS}}(N,c) - (c - c'/2) I_2$ (`3c I_2/4` for $c'=c/2$, `c I_2/2` for $c'=c$), and the exact nonlocal symmetry group ($\\mathbb{Z}_2$ generated by spatial inversion $\\hat{\\mathcal{I}}$ for $M \\neq N-M$; $\\mathbb{Z}_2 \\times \\mathbb{Z}_2$ generated by commuting $(\\hat{\\mathcal{I}}, \\hat S_{LR})$ for $M = N-M$, even $N$), with rank-1 projector $\\hat\\Pi_+ = \\hat\\Pi_{\\mathcal{I}}^+\\hat\\Pi_S^+$ and finite-multiplier coherence interpolation $\\langle\\hat{\\mathcal{I}}\\rangle = \\tanh\\eta$. - Derives closed-form $N=2$ continuum ground-state Fourier overlaps $w_m = c^2\\cos^2(k_0 L/2)/[L\\nu_0(q_m^2 - k_0^2)^2]$; 80-dps `python-flint 0.9.0` Arb / `mpmath 1.4.1` certify exact Parseval and $(1,1)$ energy sum rules $E_{11} = E_{\\mathrm{GS}} - c\\,\\partial_c E_{\\mathrm{GS}}$ to relative error `1.55e-76`. In the Tonks–Girardeau (TG) limit, $w_m^{\\mathrm{TG}} = 8/[\\pi^2(4m^2-1)^2]$, $w_0^{\\mathrm{TG}} = 8/\\pi^2 \\approx 0.81056947$, and $C_{LR}^{\\mathcal{I},\\mathrm{TG}}|_{L=2} = (1 - 8/\\pi^2)/8 \\approx 0.02367882$. (Shortened; the full text is in the linked submission.)",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [
+    {
+     "id": "PCR-6747",
+     "relation": "improves"
+    },
+    {
+     "id": "PCR-6825",
+     "relation": "uses"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/xiaohuang-6/pc-2231-split-lieb-liniger-ensemble/tree/3624adb0b2c3b20af0d23516f1c1a422000095ae",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/14448",
+   "record": null
+  }
+ ]
+}

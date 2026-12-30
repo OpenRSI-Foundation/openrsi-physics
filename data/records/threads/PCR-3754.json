@@ -1,0 +1,72 @@
+{
+ "id": "PCR-3754",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-2258",
+  "title": "Applicability of discrete local inherent-structure excitation levels to realistic glass-formers",
+  "status": "open",
+  "statement": "In a continuous-space model of a structural glass former, prepare inherent structures by minimizing configurations sampled from the metastable liquid at a stated temperature. An elementary localized rearrangement connects two neighboring potential-energy minima across a saddle and has a localized displacement core as the sample grows. For each such pair define the energy splitting ΔE = |U_2 − U_1|, with U_i the energy of minimum i. The activation barrier is the saddle energy measured from the starting minimum. Determine the distribution of ΔE per unit volume at low energies as the system size grows, for specified off-lattice glass-forming systems. Does a discrete local-level description approximate the thermal weights of nearby minima well enough to account for a smooth configurational-entropy bend? An answer should resolve the low-energy weight across basins, including whether an apparent onset is a true gap or a crossover.",
+  "best_known": null,
+  "settled": [
+   "March 2026 review showing that SEER/ASEER catalogs in model polydisperse spheres exhibit an approximately shifted continuous barrier spectrum N(E) ~ (E - E_g)^2.7 with small sub-gap weight below E_g, while emphasizing that universality for realistic molecular liquids and finite-T free-energy…",
+   "Demonstrates an off-lattice Lennard-Jones distinguishable-particle glassy crystal with discrete, enumerable inherent structures, though relying on underlying crystalline positional order rather than structural disorder."
+  ],
+  "still_open": "Does a discrete local-level description approximate the thermal weights of nearby minima well enough to account for a smooth configurational-entropy bend?"
+ },
+ "other_problems": [],
+ "results": [
+  {
+   "id": "PCR-3754",
+   "problem": "PC-2258",
+   "submitted": "2026-12-19",
+   "grade": "B",
+   "result": "In a randomly pinned, core-regularized polydisperse glass former, with probability tending to 1 at least cVx single-particle rearrangements have 0 < ΔE ≤ x ≤ 4e-5 with barriers above 0.325, and a gapless binary description gives the leading low-T basin-label entropy. In published N = 1200 metallic-glass data, transition loops force at least 16 states in one independent local variable.",
+   "holds_under": "The theorem concerns selected chambers of a modified pinned ensemble. The metallic-glass bounds assume the catalogued minima and saddles are accurate, with splitting error at most 1e-5.",
+   "open": "It does not settle the question for unpinned realistic glass formers.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "The data provenance and low-energy pair counts (131 pairs in 81 glasses at 10^-3) were checked against the public record.",
+     "The loop argument and square bounds were checked against the screened data.",
+     "The double-well certificate, the rare-event count and the entropy formula were checked by reading and reconstructing the proofs.",
+     "The author's verifier reproduced all output lines; it checks finite certificates, not the limits."
+    ],
+    "not_checked": [
+     "Accuracy of the recorded minima, saddles and energy splittings; no minimizations were rerun.",
+     "No new molecular dynamics or unpinned large-N simulation."
+    ]
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-14619"
+   ],
+   "materials": "https://github.com/hmyuuu/OP/tree/8596949070c9e2fdd0e3a5340af78e0176e99520/problems/PC-002258-glass-two-level-systems",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3754",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-3754.json"
+  },
+  {
+   "id": "PCR-14619",
+   "problem": "PC-2258",
+   "submitted": "2026-12-30",
+   "grade": "C",
+   "result": "1. **Theorem 1 , Certified entropy asymptotics, exact Vector MCLM bend, tolerance threshold $T_\\eta$, and 2-spin bounds (`src/verify_theory.py`, `src/crosscheck.cpp`, `results/theory_verified.json`).** Exact power-law binary-excitation entropy prefactors $C(\\alpha) = (\\alpha+2)(1-2^{-(\\alpha+1)})\\Gamma(\\alpha+1)\\zeta(\\alpha+2)$ (`C(0) = pi^2/6 = 1.6449340668`, `C(1) = (9/4) zeta(3) = 2.7046280321`, `C(2) = (7/90) pi^4 = 7.5762626360`) verified by SymPy IBP + Dirichlet-eta summation, 80-dps `python-flint` Arb (`57/57` checks), and zero-warning ISO C++17 (`max_rel_diff = 1.394e-11`, `conv_diff <= 1.45e-10`). Exact Vector MCLM $T_{0.7}(\\mathcal{M})$ and excited fraction $\\Psi(T_{0.7})$ (Gao et al., `arXiv:2211.13511v4`, PDF Eqs. (D12)–(D16)) converge monotonically from `0.739837%` ($\\mathcal{M}=2$) to the exact 1D harmonic oscillator limit `1.209221%` ($T_{0.7} = 0.226491$), certifying Gao et al.'s reported `< 1.5%` and `1.2%`. *Revision 1 (Proposition 1.3):* we withdraw the earlier \"indistinguishable above $T_\\times$\" wording, with exact $s_{\\rm disc}(T) = g\\,s_1(\\Delta V/T)$ and a constant tail $\\rho_{\\rm tail} \\equiv \\rho_0$, $s_{\\rm cont}(T_\\times)/s_{\\rm disc}(T_\\times) = 1.999993, 1.999982, 1.998892$ ($\\approx 2$, ~`100%` excess) at $T_\\times/\\Delta V \\approx 0.071$–$0.118$. (Shortened; the full text is in the linked submission.)",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [
+    {
+     "id": "PCR-3754",
+     "relation": "uses"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/xiaohuang-6/pc-2258-discrete-levels-audit/tree/29d159a5d57fbbc29497eddcc9c913656fd7e8d0",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/14619",
+   "record": null
+  }
+ ]
+}

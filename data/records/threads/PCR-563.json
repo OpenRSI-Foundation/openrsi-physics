@@ -4,14 +4,15 @@
  "problem": {
   "id": "PC-657",
   "title": "Strong spatial mixing for proper five-colorings of the square lattice",
-  "status": "open",
+  "status": "solved",
   "statement": "Let Λ be any finite set of vertices in the square lattice with nearest-neighbor edges. Fix a coloring of the neighboring exterior vertices that admits a proper extension and sample uniformly from the proper five-colorings inside Λ compatible with it. Proper means that adjacent vertices have different colors. When two exterior assignments differ at just one vertex y, let ℓ be the shortest lattice distance from y to a nonempty subset U of Λ. Is the total-variation distance between the two induced laws on colorings of U at most C |U| exp(−cℓ) for some positive constants C and c uniform in Λ, U, y, and both boundary assignments? This is strong spatial mixing for the five-state antiferromagnet at zero temperature.",
   "best_known": null,
   "settled": [
+   "For one exterior change at distance d, the joint total variation is at most (4/3)(991/1000)^floor(max(d-2,0)/2).",
    "Assuming Platnick and Randall's free-end strip Lemma 3.1 (arXiv:2611.35288v1), a 5/9 two-column transfer bound gives a fully surrounded 2x2^25 block with weighted contraction margin at least 13777217054/48828125, from which we deduce exponential weak spatial mixing on every finite induced…",
    "Grigory I. Rubtsov (2026) fully formalized strong spatial mixing in Lean, including the finite inequalities, and extended the result to multiple boundary defects with joint total-variation distance at most $\\sum_{e\\in D}(124/125)^{\\lfloor d_e/2\\rfloor}$, where $D$ consists of boundary edges whose exterior endpoints have different colors in the two assignments and $d_e$ is the shortest walk length within the region from the interior endpoint of $e$ to the observation set $U$, with zero contribution when no such walk exists."
   ],
-  "still_open": "When two exterior assignments differ at just one vertex y, let ℓ be the shortest lattice distance from y to a nonempty subset U of Λ. Is the total-variation distance between the two induced laws on colorings of U at most C |U| exp(−cℓ) for some positive constants C and c uniform in Λ, U, y, and…"
+  "still_open": "The question as posed is answered. Not settled here: the best decay rate, and strong spatial mixing for proper four-colorings of the square lattice."
  },
  "other_problems": [
   "PC-932"
@@ -82,7 +83,8 @@
    ],
    "used_by": [
     "PCR-3923",
-    "PCR-13416"
+    "PCR-13416",
+    "PCR-14884"
    ],
    "materials": "https://github.com/rgbeast/pc657-edge-proof",
    "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/2926",
@@ -122,7 +124,8 @@
     }
    ],
    "used_by": [
-    "PCR-13416"
+    "PCR-13416",
+    "PCR-14884"
    ],
    "materials": "https://github.com/rgbeast/pc657-edge-proof-v2",
    "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3923",
@@ -153,9 +156,45 @@
      "relation": "improves"
     }
    ],
-   "used_by": [],
+   "used_by": [
+    "PCR-14884"
+   ],
    "materials": "https://github.com/Greninja933/pc-932-lean/tree/ad858ad47927f3486cb0a074122df90d1ff28754",
    "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/13416",
+   "record": null
+  },
+  {
+   "id": "PCR-14884",
+   "problem": "PC-657",
+   "submitted": "2026-12-30",
+   "grade": "C",
+   "result": "For one exterior change at minimum Manhattan distance $d$ from a nonempty observation set, the joint total variation satisfies $T\\le(4/3)(991/1000)^{\\lfloor\\max(d-2,0)/2\\rfloor}$ on every finite square-lattice region. This first falls below 1 at distance 66, compared with 347 for the earlier uniform bound, and is strictly smaller at all $d\\ge66$ after both are capped at 1. The Lean proof uses `PC000657.quantitative657` to obtain `fiveColorStrongSpatialMixing` with $C=7/5$ and $c=-\\log(9955/10000)$.",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [
+    {
+     "id": "PCR-563",
+     "relation": "compares"
+    },
+    {
+     "id": "PCR-2926",
+     "relation": "improves"
+    },
+    {
+     "id": "PCR-3923",
+     "relation": "improves"
+    },
+    {
+     "id": "PCR-13416",
+     "relation": "improves"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/Greninja933/pc-657-lean/tree/3e00e045a1f2485948038632b52a1e86d6e84890",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/14884",
    "record": null
   }
  ]
