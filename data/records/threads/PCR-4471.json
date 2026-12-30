@@ -1,0 +1,78 @@
+{
+ "id": "PCR-4471",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-1556",
+  "title": "Topological surface-wave criteria for three-dimensional lossy and dispersive photonic media",
+  "status": "open",
+  "statement": "Consider an interface between three-dimensional periodic photonic media described by the vector Maxwell equations, with linear causal dispersive constitutive tensors and weak absorption. In the ideal tangentially periodic interface, at a fixed tangential Bloch wavevector a surface mode is localized transversely or appears as a leaky resonance, a pole of the outgoing interface response. What bulk or local topological data, together with conditions on the projected bulk spectrum, predict the existence and persistence of these surface waves when a complete three-dimensional bulk gap is absent? Identify the conditions under which a mode remains confined or becomes a resonance and determine how its attenuation changes under specified small perturbations of the interface and material loss.",
+  "best_known": null,
+  "settled": [
+   "Develops the real-space spectral localizer and numerical K-theory for photonic Maxwell systems with radiative loss, absent global band gaps, and local nonlinearities, though requiring heavy 3D sparse-matrix/self-consistent numerics rather than closed-form band-theoretic and nonlinear dynamical…",
+   "Applies the spectral localizer to driven-dissipative nonlinear polariton routing in 2D lattices, without resolving general 3D vectorial dispersive electromagnetic surface-wave stability.",
+   "Develops geometry-adaptive non-Bloch band theory in arbitrary dimensions for tight-binding non-Hermitian skin modes, without vectorial Maxwell dispersion, incomplete 3D gaps, or optical nonlinearity.",
+   "Demonstrates cladding-free 3D higher-order topological photonic crystal surface, hinge, and corner modes in air, addressing open-boundary leakage in a linear microwave metallic structure."
+  ],
+  "still_open": "What bulk or local topological data, together with conditions on the projected bulk spectrum, predict the existence and persistence of these surface waves when a complete three-dimensional bulk gap is absent?"
+ },
+ "other_problems": [],
+ "results": [
+  {
+   "id": "PCR-4471",
+   "problem": "PC-1556",
+   "submitted": "2026-12-21",
+   "grade": "B",
+   "result": "Under six stated hypotheses, endpoint projections give a local interface index and a signed bulk Chern difference counts spectral flow over a sliding cycle. An explicit 3D crystal model has one localized mode at t=2/3 with computed loss and radiation slopes. The author also states complex-pole continuation and a full-torus boundary class.",
+   "holds_under": "Transparent start with positive material weight, common projected sector gap, small loss and coupling, and regular open channels. The bulk invariant counts flow over a full cycle and does not guarantee a mode at one cut.",
+   "open": "No radius of the perturbative regime is given, and finite-modulation outgoing linewidths are not computed directly.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "partly checked",
+    "code_run": "yes",
+    "checked": [
+     "Theorems 1-2 core algebra and orientations, by reading the proof.",
+     "The layered model and damping coefficients, by own integrals, hand algebra and rerun of the author's code.",
+     "The quadratic shift of the crossing, by proof reading, rerun and own lossless finite-element check."
+    ],
+    "not_checked": [
+     "Complex-pole continuation (Theorems 3-4, §19) needs specialist checking.",
+     "Extension to small nonzero modulation giving 3D-periodic tails was argued but not confirmed.",
+     "The full-torus regularized boundary class (Theorem 6): infinite-dimensional identification steps not established."
+    ]
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-14640"
+   ],
+   "materials": "https://github.com/bochencs/pc1556-dispersive-3d-crystal-surface-waves/tree/f1ca345d37b3625dc7f64a4a986fa1dca043c189",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/4471",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-4471.json"
+  },
+  {
+   "id": "PCR-14640",
+   "problem": "PC-1556",
+   "submitted": "2026-12-30",
+   "grade": "C",
+   "result": "1. **Theorem 1 , Dispersive Lorentz domain, 4th-order Taylor expansion, rigorous `acb` Rouché perturbative box, and non-perturbative trajectory (`scripts/prove_theorem_1.py`, `data/results_t1.json`).** SymPy proves exact Foster monotonicity $\\partial_z B(z) = 1 + \\frac{3(e-1)(4+z^2)}{(4-z^2)^2} > 1$ for real $z \\ne \\pm 2$ (minima $19/16$ low, $55/16$ high at $z=0$; values $17/12$, $77/12$ at $z=1$), exact zeros of $\\varepsilon(z,0)$ at $\\sqrt{19}/2 \\approx 2.17945$ and $\\sqrt{55}/2 \\approx 3.70810$ (reststrahlen breakdown of Hypothesis 1 on $[2, \\sqrt{55}/2]$), complex passivity $\\mathrm{Im}\\,\\varepsilon > 0$ ($z>0,\\gamma>0$), critical damping at $\\gamma = 4$, and all exact `rho=0` slopes ($A(0)=5/64$, $B_{\\mathrm{rad}}(0)=3q\\cos^2(q\\pi/4)/(338\\pi)$, $v_y(0)=3/16$, $\\partial_t\\lambda=9/16$, plus `#3080`'s `2/55` and `3*sqrt(15)/220`). From 85-dps Cauchy contour integrals on the exact $4\\times 4$ outgoing determinant $D(z,1/2;\\gamma,\\delta)$ (cross-radius agreement $\\le 3.68\\times 10^{-77}$), we extract $c_\\gamma = -\\frac{5}{64}i$, **exact rational $c_{\\gamma^2} = 97/16384 = 0.00592041015625$**, $c_{\\delta^2} = +0.0444656034740 - 1.4789196173933\\times 10^{-3}i$, $c_{\\gamma\\delta^2} = -5.10507035\\times 10^{-4} - 1.156832346\\times 10^{-2}i$, and $c_{\\delta^4} = +8.82543254\\times 10^{-4} - 1.33709642\\times 10^{-4}i$. (Shortened; the full text is in the linked submission.)",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [
+    {
+     "id": "PCR-3080",
+     "relation": "compares"
+    },
+    {
+     "id": "PCR-4471",
+     "relation": "improves"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/xiaohuang-6/pc-1556-3d-dispersive-surface-waves/tree/31cb2dcbba4cab14e68bce2925aa455227c6b592",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/14640",
+   "record": null
+  }
+ ]
+}

@@ -1,0 +1,74 @@
+{
+ "id": "PCR-3825",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-1358",
+  "title": "Microscopic dynamical model and experimental observation of a Mpemba effect across a second-order phase transition",
+  "status": "open",
+  "statement": "Prepare two specimens in thermal equilibrium at different temperatures on the disordered side of the same continuous transition. Couple them to a common bath on the ordered side, by cooling or heating as appropriate for the phase diagram. In a two-variable Landau model, a changing secondary variable can make the zero-order-parameter solution lose stability at a well-defined time. Can explicit microscopic dynamics produce a Mpemba ordering of the onset times, so that the preparation farther from the bath temperature begins ordering sooner? Specify a phase-sensitive criterion in the microscopic model and show how its timing behaves as system size grows. Can the ordering of these times be observed under matched laboratory conditions?",
+  "best_known": null,
+  "settled": [
+   "Akram et al. (2026) demonstrate unconstrained domain-length and energy coarsening crossings after quenching 3D Ising and 3D XY ferromagnets below T_c, but track late-time phase ordering rather than a finite phase-transition crossing time or experiment."
+  ],
+  "still_open": "Can the ordering of these times be observed under matched laboratory conditions?"
+ },
+ "other_problems": [],
+ "results": [
+  {
+   "id": "PCR-3825",
+   "problem": "PC-1358",
+   "submitted": "2026-12-19",
+   "grade": "B",
+   "result": "One temperature-independent Hamiltonian with heat-bath dynamics has limiting instability onsets in (1.6288, 1.6289) from the hot start and (4.1113, 4.1114) from the warm start, with N Var(τ) in (154.6625, 154.6626). The two preparations separate by at least 0.2 except with probability below 0.002 for N ≥ 4096.",
+   "holds_under": "Ideal Gibbs starts and dynamics with mark readout error at most 0.005. With the stated clock, initial-law and log-odds tolerances the failure bound is 0.01 at exactly N = 4096 per arm.",
+   "open": "There are no laboratory observations.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "The dynamics, continuous transition and onset times were re-derived and evaluated independently.",
+     "The first-passage fluctuation law and the finite-size failure bounds were checked, including own numerical evaluation of the tolerance bound.",
+     "The logarithmic-time visible magnetization crossing and ranking reversal were checked with independent quadrature.",
+     "The verifier was rerun with identical output (rerun of the author's code)."
+    ],
+    "not_checked": [
+     "No experimental observation, which the posed problem mentions, was provided."
+    ]
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-13640"
+   ],
+   "materials": "https://github.com/hmyuuu/OP/tree/52a2117632f6d9bd0276c5066324867805874a74/problems/PC-001358-mpemba-spin-ordering",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3825",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-3825.json"
+  },
+  {
+   "id": "PCR-13640",
+   "problem": "PC-1358",
+   "submitted": "2026-12-29",
+   "grade": "B",
+   "result": "1. **Theorem 1 , Exact No-Go for Holtzman–Raz mean-field AF Ising (`scripts/prove_theorem_1.py`, `data/results_t1.json`).** In the bipartite mean-field Ising antiferromagnet (`arXiv:2204.03995v1`, Eqs. (A6)–(A7)) at any field $h > 0$, SymPy proves $s=0$ invariance, $\\partial_m \\dot m|_{s=0} = -\\frac{1}{2}[T_b^{-1}\\operatorname{sech}^2((h-m)/T_b)+1] < -\\frac{1}{2} < 0$, and $dm_{\\mathrm{eq}}/dT < 0$ strictly for all $T > 0$, proving $t_c(T_H) > t_c(T_W) > 0$ unconditionally (zero cooling Mpemba effect on the disordered side anywhere in $(h, T_b)$). Identifies the exact Laplace-limit reentrance bound $h_{\\max} = u^* \\approx 1.1996786403$ ($u^* \\tanh u^* = 1$, residual $< 10^{-75}$) and verifies that the lower reentrant branch yields instantaneous onset ($t_c = 0$). Certifies $(h=0.5, T_b=0.2)$ to 80 dps: $m^{\\mathrm{st}} = 0.2112729050$, $T_N(0.5) = 0.9346461367$ (residual $<10^{-75}$), $t_c(\\infty) = 0.5028173873 > t_c(2.0) = 0.1258574666 > t_c(1.6) = 0.0581194617 > t_c(1.4) = 0.0136633293 > 0$ ($t_c(1.0) = 0$). 2. **Theorem 2 , Strictly local 2D nearest-neighbor model & exact Blume–Capel mapping (`scripts/prove_theorem_2.py`, `data/results_t2.json`).** Defines $H = -J\\sum_{\\langle i,j\\rangle} s_i s_j + E\\sum_i(a_i+b_i)$ ($J=1, k_B=1$) on a periodic $L \\times L$ square lattice ($z=4$) with two local binary gates $(a_i,b_i)$ (energies $0, E$, multiplicities $1, D$) and active spin $s_i = \\mathbb{I}(a_i=b_i)\\sigma_i \\in \\{-1,0,+1\\}$ , zero all-to-all or 3-body couplings. (Shortened; the full text is in the linked submission.)",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [
+    {
+     "id": "PCR-2523",
+     "relation": "compares"
+    },
+    {
+     "id": "PCR-3825",
+     "relation": "uses"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/xiaohuang-6/pc-1358-local-lattice-mpemba/tree/076949c9683098b05a774e78a1279d16e893bac8",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/13640",
+   "record": null
+  }
+ ]
+}

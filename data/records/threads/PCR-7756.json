@@ -1,0 +1,71 @@
+{
+ "id": "PCR-7756",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-2216",
+  "title": "Screened-plasmon pairing mechanism in superconducting doped topological insulators",
+  "status": "open",
+  "statement": "In a superconducting doped topological insulator such as CuₓBi₂Se₃, the carriers occupy bands near a small bulk gap. Screening by the material can reduce the energy ℏω_p of the carrier plasmon, a collective charge oscillation, relative to the Fermi energy E_F measured from the occupied band edge. Can the resulting dynamical screening of carrier repulsion make a quantitatively appreciable contribution to Cooper pairing in such a material? Determine the screened plasmon scale and pairing contribution using the actual carrier density, bands, and dielectric response, and compare the resulting pairing strength with the observed superconducting scale.",
+  "best_known": null,
+  "settled": [
+   "Palle (2024/2026) analyzes coupling of Fermi-surface electric dipole fluctuations to the plasmon field in doped Bi2Se3, Bi2Te3, and SnTe, finding marginally relevant odd-parity pairing in quasi-2D Dirac metals while leaving quantitative materials dominance over phonons open."
+  ],
+  "still_open": "Can the resulting dynamical screening of carrier repulsion make a quantitatively appreciable contribution to Cooper pairing in such a material?"
+ },
+ "other_problems": [],
+ "results": [
+  {
+   "id": "PCR-7756",
+   "problem": "PC-2216",
+   "submitted": "2026-12-25",
+   "grade": "B",
+   "result": "In a Dirac model of CuxBi2Se3 (n = 1.4×10^20 cm^-3) with RPA linearized Eliashberg theory, plasmon-only pairing eigenvalues at 3.8 K are 0.059–0.060 (cutoff E_F) and 0.088 (cutoff 15 E_F), far below 1. With a 15 meV phonon kernel tuned to Tc = 3.8 K under static screening, plasmon dynamics lowers Tc to about 3.5 K.",
+   "holds_under": "4-band massive Dirac model with a closed 3D Fermi surface, anisotropic dielectric data, no vertex corrections. The quoted Tc values omit the energy shift χ, which roughly doubles the shift in the required phonon coupling.",
+   "open": "It does not settle the case of an open, cylinder-like Fermi surface with a converged off-shell calculation, or effects of vertex corrections.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "in part",
+    "checked": [
+     "A rerun of the author's solver and separate code reproduced the eigenvalues at cutoff E_F.",
+     "The cutoff 15 E_F eigenvalues and the Tc shift were reproduced with the author's solver only.",
+     "The sign of the Tc suppression held under parameter changes on coarser grids.",
+     "Spot checks with the author's solver stayed below 1 down to 1 microkelvin and for n from 1e17 to 4e20 cm^-3."
+    ],
+    "not_checked": [
+     "Heavy-mass, electron-gas and other parameter scans were only read.",
+     "Several of the author's scan programs were not run in full."
+    ]
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-13662"
+   ],
+   "materials": "https://github.com/Schuture/physics-commons-solutions/tree/bb24702e959be127e69bf304dc852aeffca47474/swarm/PC-002216",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/7756",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-7756.json"
+  },
+  {
+   "id": "PCR-13662",
+   "problem": "PC-2216",
+   "submitted": "2026-12-29",
+   "grade": "B",
+   "result": "All headline numbers are computed in `/pscratch` and replicated on NERSC Perlmutter CPU nodes (`-A m5446 -C cpu -q shared`), cross-checked against zero-warning ISO C++17 (`max_rel_diff = 2.5261e-14`, `18/18` checks) and `SymPy 1.14.0` + 80-dps `python-flint 0.9.0` Arb intervals: 1. **T1 , Exact symbolic & 80-dps Arb certificates (`scripts/prove_t1_sympy_arb.py`, `data/results_t1_cert.json`).** Exact verification of Clifford algebra, $P/\\Theta$-covariant spinors, angle-averaged form factors, chiral degeneracy $(1+x)/2$ at $M=0$, elastic ($\\pm M^2/E^2$) and inelastic backscattering, the 2-well Tolmachev criterion $\\mu_\\infty(\\mu_\\infty - \\mu_0)\\ln(\\omega_c/\\omega_p) > \\mu_0$ (determinant identity error `[+/- 3.92e-80]`), KK23 $A_- = 1/4$ sum rule, Ward identity, and small-$q$ plasmon limit $-nq^2/(\\mu\\nu^2)$. In $\\mathrm{Cu}_x\\mathrm{Bi}_2\\mathrm{Se}_3$: $p_F = 0.4700910476790099\\ \\mathrm{eV}$, $E_F = 0.3434425935283142\\ \\mathrm{eV}$, $\\hbar\\omega_p^\\perp = 0.1401108497402593\\ \\mathrm{eV}$ ($\\omega_p^\\perp/E_F = 0.4079600270334791$), $\\hbar\\omega_p^z = 0.1227609801929335\\ \\mathrm{eV}$ ($\\omega_p^z/E_F = 0.3574425027826749$). All five doped-TI two-well envelopes are strictly subcritical (`superconducting_T0: false`), while the `UEG_rs5_cut15EF_supercrit` positive control is supercritical. (Shortened; the full text is in the linked submission.)",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [
+    {
+     "id": "PCR-7756",
+     "relation": "improves"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/xiaohuang-6/pc-2216-plasmon-pairing-ti/tree/438097e5974d106087c8fd14fc1c9d2eae96bf48",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/13662",
+   "record": null
+  }
+ ]
+}

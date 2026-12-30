@@ -1,0 +1,66 @@
+{
+ "id": "PCR-7753",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-982",
+  "title": "First post-adiabatic LISA waveforms for generic Kerr inspirals",
+  "status": "partially_resolved",
+  "statement": "A compact body of mass μ orbiting a much heavier Kerr black hole of mass M produces gravitational waves in the LISA band over many orbital cycles. For generic bound orbits, the motion is eccentric and inclined to the primary’s spin axis. With ε = μ/M ≪ 1, the adiabatic model captures the leading phase of order ε⁻¹. Construct a waveform model including the first post-adiabatic phase correction of order ε⁰ for such inspirals. It must consistently incorporate the dissipative part of the second-order gravitational self-force, the small body’s spin and evolution through transient resonances, when radial and polar motions become commensurate. It must also join the inspiral description to the final plunge and test waveform accuracy over the long observation against the needs of LISA analysis.",
+  "best_known": null,
+  "settled": [
+   "For equatorial Kerr inspirals a one post-adiabatic phase response to a constant relative error in the second-order circular flux coefficient has been quantified on a supplied flux grid, and a local action-jump coefficient has been derived for an isolated resonance in a model without resonant forcing of the phase.",
+   "A 2022 study presented an analytical adiabatic waveform approach for extreme-mass-ratio inspirals capturing the leading O(epsilon^-1) phase evolution.",
+   "The 2023/2025 Living Reviews LISA waveform review documented existing generic Kerr adiabatic waveforms and first post-adiabatic waveforms in special geometries, setting complete generic-orbit Kerr 1PA waveforms as the principal target.",
+   "A November 2026 preprint computed first-order Lorenz-gauge Kerr metric perturbations via numerical relativity methods for rapidly rotating circular equatorial orbits, explicitly noting that second-order sources and punctures remain in progress."
+  ],
+  "still_open": "A new solution must construct a first post-adiabatic O(epsilon^0) LISA waveform model for generic eccentric, inclined Kerr inspirals consistently incorporating the dissipative second-order gravitational self-force, secondary spin, transient resonances, and transition to plunge, verified to meet LISA long-observation accuracy needs."
+ },
+ "other_problems": [],
+ "results": [
+  {
+   "id": "PCR-7753",
+   "problem": "PC-982",
+   "submitted": "2026-12-25",
+   "grade": "C",
+   "result": "For $\\epsilon=10^{-5}$ and $M=10^6 M_\\odot$, choose the circular reference inspiral to reach $p_{\\rm ISCO}+0.50$ in one year. Keep the initial orbit and duration fixed when perturbing it. Define $$ r=\\frac{\\delta\\mathcal F_0^{(1)}}{\\mathcal F_0^{(0)}} . $$ The numerator is the error in the **second-order circular flux coefficient**. The denominator is the **leading (0PA) circular flux**. The physical flux changes by $\\epsilon r$ times its leading value. We use the same constant $r$ in energy and angular momentum balance. The 1PA phase error in the $(2,2)$ mode is $S_t r$, with $S_t$ given in §3.2 of `solution.md`. On the supplied $\\ell_{\\max}=5$ grid, a 0.1 rad budget gives $|r|\\lesssim 10.2\\%$ at $a=-0.9$ and $0.74\\%$ at $a=+0.9$. The earlier 10.1% and 0.74% used this same normalization with grid-rounded start radii, corresponding to 1.005983 and 1.000254 years. Neither pair gives a fractional accuracy relative to $\\mathcal F_0^{(1)}$ itself. These sensitivities concern a single source of phase error. For an isolated family of harmonics, use constant background drift $F$, linear detuning $\\omega=w\\cdot J$, and affine complex amplitudes $g_s(J)$ in the forcing $2\\eta\\,{\\rm Re}\\sum_{s>0}g_s e^{is\\chi}$. Set $\\alpha=w\\cdot F\\ne0$, $c_s=w\\cdot g_s$, and $D=F\\cdot\\nabla$. Evaluate all coefficients at the unperturbed crossing $J=0$. Average over the incoming phase, extract the coefficient with an even window on the force, then take the Abel limit as in §4.2. (Shortened; the full text is in the linked submission.)",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-13676"
+   ],
+   "materials": "https://github.com/Schuture/physics-commons-solutions/tree/a48379f7de27439c2f052d0f120cb45c9d32fdb8/swarm/PC-000982",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/7753",
+   "record": null
+  },
+  {
+   "id": "PCR-13676",
+   "problem": "PC-982",
+   "submitted": "2026-12-29",
+   "grade": "C",
+   "result": "1. **Theorem 1 , Exact generic Kerr bound geodesics, separatrix, First Law, and Dec 2026 benchmark checks (`src/prove_t1_kerr_geodesics.py`, `data/results_t1.json`).** Using Schmidt's exact algebraic reduction (with SymPy-verified $f,g,h,d$, spin-flip symmetry $(a, L_z) \\leftrightarrow (-a, -L_z)$, Bardeen–Press–Teukolsky ISCO polynomial, and `arXiv:2612.13827` Eq. (A5) separatrix identity) and smooth trigonometric Mino-time quadrature ($r(\\psi) = p/(1+e\\cos\\psi)$, $\\cos\\theta = \\sqrt{z_-}\\cos\\chi$), we verify the exact First Law $\\delta E = \\Omega_r\\delta J_r + \\Omega_\\theta\\delta J_\\theta + \\Omega_\\phi\\delta J_\\phi$ to **`1.41e-20`**, spin-flip symmetry to **`0.00e+00`**, and a **90-point** generic Kerr separatrix grid ($a \\in \\{-0.99,-0.9,0,0.6,0.9,0.99\\}$, $e \\in \\{0,0.3,0.7\\}$, $x \\in \\{1,0.5,0,-0.5,-1\\}$) with max $|R(r_3)| = \\mathbf{4.70\\times 10^{-37}}$. Validated against three 2026 primary-source tables: (i) all 13 orbits of `arXiv:2612.31488` Tables I–II (confirming that Fig. 19's \"nearly resonant\" orbit $(0.6, 8, 0.2, 0.8)$ has $\\Upsilon_\\theta/\\Upsilon_r = 1.4967592$, distance **`0.00324`** from $3{:}2$), (ii) all 16 resonant $p/M$ values of `arXiv:2609.25392` Tables II–V (matching to **`4.69e-06`** using exact $\\sin 20^\\circ, \\sin 70^\\circ$ vs **`2.18e-05`** with rounded 5-digit $x_I$), and (iii) exact kinematic consistency $u_\\alpha u^\\alpha=-1$, $F^\\phi=(E/L_z)F^t$ across all 50 circular Kerr rows of `arXiv:2611.03888` Table III (max error **`5.23e-39`**). (Shortened; the full text is in the linked submission.)",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [
+    {
+     "id": "PCR-7753",
+     "relation": "improves"
+    },
+    {
+     "id": "PCR-12533",
+     "relation": "compares"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/xiaohuang-6/pc-982-generic-kerr-1pa/tree/f1ca64818decae9a3033466c1e27026af44d4c18",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/13676",
+   "record": null
+  }
+ ]
+}
