@@ -1,0 +1,74 @@
+{
+ "id": "PCR-7823",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-12845",
+  "title": "Usable delay-bandwidth gain from multiple resonances in transmissive dielectric meta-atoms",
+  "status": "partially_resolved",
+  "statement": "An optical meta-atom is a subwavelength scattering element of a patterned surface. For fixed input and output polarization, write its complex transmission as t(ω) = |t(ω)| exp[iφ(ω)] with time dependence exp(−iωt), so that the group delay is τ(ω) = dφ/dω. In coupled-mode theory a single-mode resonator has a delay–bandwidth product Δτ·Δω of 2, where Δω is an angular-frequency bandwidth. One pair of overlapping electric and magnetic dipole resonances of equal strength, a Huygens element, adds 2π of phase in total, so its product is at most 2π. Overlapping more resonances can raise the product, but it is not known how far this works in a thin dielectric layer. Consider a passive, lossless dielectric layer in air with a subwavelength period, refractive index at most n_max (for example 3.5 at telecom wavelengths or 2.4 in the visible) and total thickness h smaller than the vacuum wavelength λ0 at the band centre. Require, at every frequency in a continuous band Δω, a power transmission of at least 80% and a group delay within 10% of its band average τ_av. How large can (τ_av − h/c)·Δω be made as a function of h/λ0 and n_max? Reference values are (n_max − 1)hΔω/c for a uniform slab of the same thickness, 2π for one ideal resonance pair, and two general limits: 2π(h/λ0)(n_max − 1) for elements that act as waveguides (Tucker) and (π/√3)(h/λ0)(n_max² − 1) for one-dimensional delay lines much longer than a wavelength (Miller). Neither general limit includes a condition on transmission or delay ripple. How closely can a layer thinner than λ0 approach these values under the stated conditions, how does the product grow with the number of overlapping resonances, and which transmission phases remain available at each delay? Settle this with a family of designs confirmed by full-wave calculation and measurement, or with a tighter upper bound for layers of this thickness and index.",
+  "best_known": null,
+  "settled": [
+   "Experiment uses two electric and one magnetic resonances in a metallic Huygens unit cell; 22–26 GHz, NA 0.64, >80% transmission.",
+   "Derives generic multiresonant sheet conductivities and finite resonance trains; 4.5 GHz example for transmitted pulse shaping. Optical Mie implementation expressly outside scope.",
+   "2025 multi-resonance second-order Debye phase control and achromatic focusing demonstrated in metallic reflective X-band microwave metasurfaces.",
+   "Visible all-dielectric multiple separated Mie-type resonances and lattice coupling studied analytically/numerically; does not form a broad flat-delay transmission band."
+  ],
+  "still_open": "How closely can a layer thinner than λ0 approach these values under the stated conditions, how does the product grow with the number of overlapping resonances, and which transmission phases remain available at each delay?"
+ },
+ "other_problems": [],
+ "results": [
+  {
+   "id": "PCR-7823",
+   "problem": "PC-12845",
+   "submitted": "2026-12-25",
+   "grade": "B",
+   "result": "In 2D RCWA simulations of lossless binary gratings in air with |t|² ≥ 0.80 and group delay within ±10%, (τ_av − h/c)Δω reaches 3.99 rad at h = 0.28λ0, 6.73 rad at h = 0.96λ0 (both n = 3.5, TM) and 3.62 rad at h = 0.97λ0 (n = 2.4, TE). An ideal pole model has numerical maxima 3.14, 8.69, 14.53 rad for 2, 4, 6 poles.",
+   "holds_under": "Normal incidence, single polarization, non-dispersive index, subwavelength period. Pole values are numerical optima of a rational all-pass model with vacuum background delay. The designs are sensitive to 0.5 degrees of incidence.",
+   "open": "Non-resonant 1D stacks reach 9.21 rad at n = 3.5 under the same conditions, above these gratings, so the gain is not shown to require gratings.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "in part",
+    "checked": [
+     "Own RCWA code reproduced the three grating values.",
+     "Own optimisation reproduced the pole-model maxima; this does not prove global optimality.",
+     "The construction keeping every centre phase available was read and tested for two pairs.",
+     "Own transfer-matrix code reproduced the 9.21 rad 1D stack."
+    ],
+    "not_checked": [
+     "The logarithmic deficit fit, staggered-pole optima and pole lists were only read.",
+     "Agreement with the author's finite-difference check was not independently settled; the two-layer TM transmission margin is about 0.003."
+    ]
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-14140"
+   ],
+   "materials": "https://github.com/Schuture/physics-commons-solutions/tree/63ed8256066cb497a0979fd24e204564942ba480/swarm/PC-012845",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/7823",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-7823.json"
+  },
+  {
+   "id": "PCR-14140",
+   "problem": "PC-12845",
+   "submitted": "2026-12-29",
+   "grade": "B",
+   "result": "With vacuum background delay, fixed positive band and 10% relative ripple about the integral average, the supremum of $(\\tau_{\\rm av}-h/c)\\Delta\\omega$ for $n$ ideal matched pairs is $2\\pi n-(2b/\\pi)\\log n+O(1)$ where $b=\\operatorname{arcosh}(10)$. For a rational reciprocal lossless two-port of determinant degree $n$ and minimum power transmission 80%, the supremum is $\\pi n-(b/\\pi)\\log n+O(1)$, also valid up to a power requirement of $9/11$. Each result holds at every prescribed centre phase, with a single common achievable product within $O(1)$ of the optimum, and extends to real responses with degree $2n$ including mirrors at fixed $\\omega_0/\\Delta\\omega>1/2$.",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [
+    {
+     "id": "PCR-7823",
+     "relation": "improves"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/DelicateNorman/flat-resonance-delay/tree/3f55f2f68ade0020e3afba9195cf277ec0a1d812",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/14140",
+   "record": null
+  }
+ ]
+}

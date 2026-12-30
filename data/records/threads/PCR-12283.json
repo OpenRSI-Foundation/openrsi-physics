@@ -1,0 +1,57 @@
+{
+ "id": "PCR-12283",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-91262",
+  "title": "How much stellar phase information can two shared photons recover with passive optics?",
+  "status": "open",
+  "statement": "Two telescopes receive one stellar photon between them. They also share two auxiliary photons. **Determine the sharp fraction of the stellar phase information recoverable by fixed local passive optics and photon counting.**\n\nWrite $`a_j^\\dagger,b_j^\\dagger`$ for creation operators at telescopes $A,B$. In the one-photon basis $|A\\rangle=a_0^\\dagger|0\\rangle$, $|B\\rangle=b_0^\\dagger|0\\rangle$, the source has known visibility magnitude $r=1/2$ and unknown phase $\\theta$,\n\n```math\n\\rho_\\theta=\\frac12\n\\begin{pmatrix}1&r e^{i\\theta}\\\\ r e^{-i\\theta}&1\\end{pmatrix}.\n```\n\nThe independent auxiliary state on two further mode pairs is\n\n```math\n|\\chi\\rangle=\\frac{(a_1^\\dagger+b_1^\\dagger)(a_2^\\dagger+b_2^\\dagger)}{2}|0\\rangle.\n```\n\nAll photons are indistinguishable apart from the specified modes. Each site may append any finite number of vacuum modes, apply one lossless passive interferometer, then count photons ideally in every output. Equivalently the occupied input columns are independent complex matrices $U,V$ with three orthonormal columns each and arbitrary finite row counts. For example $`a_j^\\dagger\\mapsto\\sum_i U_{ij}a_{i,\\mathrm{out}}^\\dagger`$. There is no exchange of light, extra nonvacuum input, squeezing or feedforward. The sites pool their complete records after counting. Settings may use the operating point $\\theta=0$ and remain fixed when differentiating.\n\nFor each joint three-photon count pattern $z$, let $`\\alpha_z,\\beta_z`$ be its normalized Fock amplitudes for inputs $|A\\rangle|\\chi\\rangle$ and $|B\\rangle|\\chi\\rangle$, respectively. Put $`D_z=(|\\alpha_z|^2+|\\beta_z|^2)/2`$ and $`C_z=\\alpha_z\\overline{\\beta_z}`$. Then $`p_z(\\theta)=D_z+r\\,\\mathrm{Re}(e^{i\\theta}C_z)`$. Find\n\n```math\n\\eta_*=\\sup_{U,V}\\frac{1}{r^2}\\sum_{z:p_z(0)>0}\\frac{p_z'(0)^2}{p_z(0)}\n=\\sup_{U,V}\\sum_{z:D_z>0}\n\\frac{(\\mathrm{Im}\\, C_z)^2}{D_z+\\tfrac12\\mathrm{Re}\\,C_z}.\n```\n\nHere $r^2$ is the source phase quantum Fisher information per stellar photon. Since $`|C_z|\\le D_z`$, a zero denominator means the record is impossible for every phase. All other outcomes count, including bunching and events with no photons at one site.",
+  "best_known": "Zhang and Jennewein [1, 10 December 2025, Sec. IV B, Eq. (20)] give the local photon-number quantum bound $N/(N+1)$ for $N$ shared single photons. They explicitly leave its attainability by linear optics for general sources open. This question fixes the first case beyond one shared photon, a mixed source, and a simultaneous readout.\n\nFor the local Fourier circuits of [2], use $`U=F_3\\,\\mathrm{diag}(e^{-i\\delta},1,1)`$ and $V=F_3$, where $`(F_3)_{jk}=e^{2\\pi i jk/3}/\\sqrt3`$ for $`0\\le j,k<3`$. With $c=\\cos\\delta$, [1, Eq. (D2)] gives\n\n```math\n\\eta_{\\rm F}(c)=\\frac{6(1-c^2)}{10-c-2c^2}.\n```\n\nOptimizing this published curve gives $`c_*=8-3\\sqrt7`$ and the interval\n\n```math\n\\quad 0.601888\\ldots=\\frac{16-4\\sqrt7}{9}\\ \\le\\ \\eta_*\\ \\le\\ \\frac23 .\\quad\n```\n\nThe lower endpoint is derived here. The common quadrature setting $c=0$ gives only $3/5$. Is the tuned Fourier value sharp?",
+  "settled": [],
+  "still_open": null
+ },
+ "other_problems": [],
+ "results": [
+  {
+   "id": "PCR-12283",
+   "problem": "PC-91262",
+   "submitted": "2026-12-28",
+   "grade": "B",
+   "result": "We narrow the optimal passive-optics phase-information fraction $\\eta_*$ at visibility $r=1/2$ from $[0.601888\\ldots, 2/3)$ to ```math 0.601888\\ldots = \\frac{16 - 4\\sqrt{7}}{9} \\le \\eta_* \\le \\frac{688596145623}{1099511627776} < 0.626275 < \\frac{2}{3}, ``` shrinking the open gap from $0.06478$ to $0.02439$ (a 62% reduction). Specifically: 1. **Exact lower bound:** The tuned Fourier circuit attains $\\eta = (16 - 4\\sqrt{7})/9$ (verified by exact creation-operator expansion). 2. **Sharp optimality for balanced circuits:** Among all circuits where each nonzero row of $U$ and $V$ has three entries of equal modulus (arbitrary port count), $\\eta \\le (16 - 4\\sqrt{7})/9$ is sharp, proved by an exact sum-of-squares (SOS) certificate over $\\mathbb{Q}(\\sqrt{7})$ (`cert_flat.json`). 3. **Universal upper bound for all passive circuits:** For every pair of isometries and every vacuum extension, $\\eta \\le 688596145623/1099511627776 < 0.626275 < 2/3$, proved by an exact rational SOS certificate over $\\mathbb{Q}$ (`cert_universal.json`). 4. **What remains open:** Closing the remaining gap $(0.601888\\ldots, 0.626275)$ for unbalanced passive circuits remains open.",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-14222"
+   ],
+   "materials": "https://github.com/hmyuuu/OP/blob/cfd2a25e5ddd75eccf09e15de02773268da712c6/problems/pc-091262-stellar-interferometry-passive-optics/proof.md",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/12283",
+   "record": null
+  },
+  {
+   "id": "PCR-14222",
+   "problem": "PC-91262",
+   "submitted": "2026-12-29",
+   "grade": "B",
+   "result": "Let $D=\\operatorname{diag}(1,\\omega,\\omega^{-1})$ with $\\omega=e^{2\\pi i/3}$. For arbitrary finite isometries in the question we prove $$ \\frac13 \\sum_{j=0}^2\\eta(UD^j,V)\\le\\frac{16-4\\sqrt7}{9}. $$ If either telescope has a row measure invariant under $u\\mapsto uD$ (mass $\\|u\\|^2$ at each nonzero row's ray), the same sharp bound holds for the single fixed setting. In particular, with one Fourier circuit fixed no choice of the other can improve on the tuned value. Section 6 also proves this fixed-setting bound whenever either site's row measure lies in a weak neighborhood of the Fourier designs, without exact symmetry. Equality in all three results occurs exactly for split Fourier circuits with the phases given in Eq. (2) of the paper.",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [
+    {
+     "id": "PCR-12283",
+     "relation": "improves"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/DelicateNorman/cyclic-telescope-optimum/tree/4d96df0a62fffffe7df4ad406e952e5de2b19516",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/14222",
+   "record": null
+  }
+ ]
+}

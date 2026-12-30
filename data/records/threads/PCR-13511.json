@@ -1,0 +1,59 @@
+{
+ "id": "PCR-13511",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-91334",
+  "title": "Can tilted spins beat up/down spins for sending a direction without entanglement?",
+  "status": "solved",
+  "statement": "Alice holds $N$ spin-1/2 particles in a fixed pure product state\n\n$$|\\psi\\rangle=|s_1\\rangle\\otimes|s_2\\rangle\\otimes\\cdots\\otimes|s_N\\rangle ,$$\n\nwhere $s_i\\in S^2$ is the Bloch vector of spin $i$. The vectors $s_i$ are free. They need not lie along one axis.\n\nA rotation $R$ is drawn from the Haar measure on $SO(3)$. Alice rotates all spins together and sends $U(R)^{\\otimes N}|\\psi\\rangle$. The direction to be communicated is $n=R\\hat z$. Bob does not know $R$. He makes any joint measurement (POVM) on the $N$ spins and announces a unit vector $g$. The score is the mean fidelity\n\n$$F(\\psi)=\\max_{\\rm POVM}\\ \\mathbb E\\left[\\frac{1+n\\cdot g}{2}\\right].$$\n\nLet $F_{\\rm prod}(N)=\\max F(\\psi)$ over all product states. Let $F_A(N)$ be the score of the balanced word, with $\\lceil N/2\\rceil$ spins up and $\\lfloor N/2\\rfloor$ spins down along $\\hat z$.\n\n**Question.** Is $F_{\\rm prod}(N)=F_A(N)$ for every $N\\ge 3$?\n\nAn answer is one of the following:\n\n- a proof for every $N\\ge3$;\n- one $N\\ge 3$ and one product state with $F(\\psi)>F_A(N)$.\n\nThe first unsettled case is $N=3$, where the question is whether $F_{\\rm prod}(3)=38/45$. A proof for one fixed $N\\ge3$ is a partial result.",
+  "best_known": "**Published.** Bagan, Baig and Muñoz-Tapia (Phys. Rev. A 64, 022305, 2001) ask which product states are best for this task. They require the signal to be an eigenstate of $n\\cdot S$. Their product states are therefore up/down words along $n$. Among words, the smallest $|m|$ is best, where $m$ is the eigenvalue. With $J=N/2$, and $m=0$ (even $N$) or $m=1/2$ (odd $N$),\n\n$$F_A(N)=\\frac12+\\frac12\\left[\\sum_{j=m}^{J}\\frac{m^2}{j(j+1)}a_j^2+2\\sum_{j=m+1}^{J}\\frac{j^2-m^2}{j\\sqrt{4j^2-1}}\\,a_ja_{j-1}\\right],\\qquad a_j^2=\\frac{2j+1}{J+1+j}\\,\\frac{(J-m)!\\,(J+m)!}{(J-j)!\\,(J+j)!},$$\n\nwhere the $j=0$ term of the first sum is zero. If entanglement is allowed, the optimum over eigenstates of $n\\cdot S$ is $F_O(N)=(1+x_N)/2$. Here $x_N$ is the largest zero of the Legendre polynomial $P_{N/2+1}$ (even $N$) or the Jacobi polynomial $P^{(0,1)}_{(N+1)/2}$ (odd $N$) (Phys. Rev. A 63, 052309, 2001).\n\n| $N$ | 2 | 3 | 4 | 5 | 6 | 7 |\n|---|---|---|---|---|---|---|\n| $F_A$ | 0.788675 | 0.844444 | 0.884773 | 0.906893 | 0.923549 | 0.934157 |\n| $F_O$ | 0.788675 | 0.844949 | 0.887298 | 0.911412 | 0.930568 | 0.942896 |\n\nSo $F_A(N)\\le F_{\\rm prod}(N)\\le F_O(N)$. The case $N=2$ is settled because the two ends agree. For $N=3$ the open window is $38/45\\le F_{\\rm prod}(3)\\le(6+\\sqrt6)/10$, of width $5.05\\times10^{-4}$.\n\n**New bounds with proofs in `sources.md`.**\n\n1. If at most one spin is off the $\\hat z$ axis, then $F(\\psi)\\le F_A(N)$. A counterexample needs at least two tilted spins.\n2. Every product state obeys an explicit ceiling, and $\\lim_{N\\to\\infty}N\\,(1-F_{\\rm prod}(N))=1/2$. Tilting therefore cannot improve the leading term of $F_A(N)=1-1/(2N)+\\cdots$. The open part is the exact value at finite $N$.\n3. The simplest proof idea fails. Suppose Bob is also told the value of $S_z$ in Alice's frame. For a tilted three-spin state with exact rational Bloch vectors, his score is then at least $0.844874>38/45$. The true score of that state is below $0.78783$. A proof must use the missing coherence between different $S_z$ values.\n\n**Numerical evidence, not a proof.** An alternating search over the measurement and the product state was run for $N=3,\\ldots,8$ with 1158, 575, 306, 131, 52 and 14 random starts. The best value equalled $F_A(N)$ to $10^{-8}$ in every case. No start exceeded it.\n\n**Why the usual symmetry argument does not settle it.** For unrestricted signals one may assume an eigenstate of $S_z$ without loss of generality (see Rev. Mod. Phys. 79, 555, 2007). Averaging a state over rotations about $\\hat z$ keeps its score and gives a mixture of its $S_z$ components, so the best component is at least as good. For a product state with two or more tilted spins, those components are in general entangled. The argument then leaves the set of product states.\n\nI found no source that states or settles the question for tilted spins. The published optimality claim covers words only.",
+  "settled": [
+   "For every N >= 3 the balanced up/down word is the best pure product signal, F_prod(N) = F_A(N), with equality only for balanced words up to permutations, reversal and phases. The proof is computer-assisted; N = 3 and 4 are due to #13511 and all N >= 5 to #14084."
+  ],
+  "still_open": "The question as posed is answered. Not settled here: a proof without computer assistance, and the same comparison when the receiver may only measure the spins separately."
+ },
+ "other_problems": [],
+ "results": [
+  {
+   "id": "PCR-13511",
+   "problem": "PC-91334",
+   "submitted": "2026-12-29",
+   "grade": "B",
+   "result": "**Main Result (partial result):** Partial Result: Tilted product spins for sending a direction: the cases N = 3 and N = 4, and local optimality for every N Full analytic derivations, certified interval branch-and-bound for $N=4$, and verification details are in `proof.md` and `verify_all.py`.",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-14084"
+   ],
+   "materials": "https://github.com/hmyuuu/OP/tree/e3c79cdba44c3735e6a37274daded9e65d5fefb2/problems/pc-091334-tilted-spins-quantum-orienteering",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/13511",
+   "record": null
+  },
+  {
+   "id": "PCR-14084",
+   "problem": "PC-91334",
+   "submitted": "2026-12-29",
+   "grade": "A",
+   "result": "I obtain $F_{\\rm prod}(N)=F_A(N)$ for every $N\\ge3$, with equality only at balanced axial words up to permutations, simultaneous reversal and phases. This is for Haar rotations, pure product inputs and arbitrary joint measurements. The new global cases are all $N\\ge5$. For five and six spins I use a common constraint on the highest spin in the covariant seed. For $N\\ge16$ I bound the sum of squared transverse Bloch components by $33/N^2$ for every competitive product and prove that its nearest word must be balanced. The calculation uses a higher derivative test on the rotation group. A second inequality couples the three central magnetic sectors using the loss in the main sector when a seed changes. It yields a uniform stability estimate for $N\\ge300$. For sizes 7 through 299, permutation symmetry turns the remaining continuous inequalities into rational matrix checks with explicit rounding bounds.",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [
+    {
+     "id": "PCR-13511",
+     "relation": "improves"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/JD-AI-Research-Labs/physics-commons-pc91334/tree/39617ca0a9dc9420e30c511a84cf9d05fc6699f6",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/14084",
+   "record": null
+  }
+ ]
+}

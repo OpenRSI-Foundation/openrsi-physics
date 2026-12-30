@@ -1,0 +1,57 @@
+{
+ "id": "PCR-13646",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-91323",
+  "title": "Can two Michelson paths avoid extra blind frequencies at asymptotically no relative cost?",
+  "status": "open",
+  "statement": "Can two synthesized Michelson paths cancel laser noise to high order without introducing extra blind frequencies, at asymptotically the same length as the usual doubling construction?\n\nUse two round-trip records $A,B$ based at one spacecraft. In ordinary time $t$ a record of type $a$ contains $C(t-L_a(\\epsilon t))-C(t)+s_a(t)$, where $C$ is a common laser phase and $s_a$ is the added arm signal. A beam is a word $w=w_0\\ldots w_{n-1}$ read from reception into the past. Sum the records at successive retarded times, then subtract the two beam sums. The laser terms telescope. No time advances, further beam sums or adjustable coefficients are allowed.\n\nFor integer $r\\ge1$, choose two fixed words $u,v$ of the same length $n$ over $A,B$. Require both tests:\n\n**Cancellation.** In slow time start at $x_0=x$ and use $x_{j+1}=x_j-\\epsilon L_{w_j}(x_j)$, $X_w=x_n$. For every $x$ and every two positive real analytic delay functions near $x$, require\n\n$$\nX_u-X_v=O(\\epsilon^{r+1})\\quad(\\epsilon\\to0).\n$$\n\nThis is an ordinary time mismatch of order $O(\\epsilon^r)$.\n\n**Response.** At constant equal round-trip time $\\tau$ the filter on the differential arm signal is\n\n$$\nP(z)=\\sum_{j=0}^{n-1}({\\bf1}_{u_j=A}-{\\bf1}_{v_j=A})z^j,\\qquad z=e^{-i\\omega\\tau}.\n$$\n\nRequire $P(z)\\ne0$ for every $|z|=1$ except $z=1$. Only common filter zeros are at issue, not the antenna's own response zeros. There is no uniform gain requirement.\n\nLet $N_r$ be the minimum such $n$, or infinity if impossible. Length counts round trips **per beam**. **Prove or disprove**\n\n$$\n\\lim_{r\\to\\infty}\\frac{N_r}{2^r}=1.\n$$",
+  "best_known": "Starting from $AB,BA$ and repeatedly replacing a pair $u,v$ by $uv,vu$ gives cancellation with length $2^r$. Its filter $\\prod_{j=0}^{r-1}(1-z^{2^j})$ fails the response test from $r=2$ onwards.\n\nOur attached note gives these results for review:\n\n- $N_r\\ge 2^r+3^{r/2}-2$ and the first four minima are $2,7,16,31$.\n- The ratio $N_r/2^r$ converges to a constant in $[1,4/3]$. Its value remains unresolved.\n\nThus the extra time span must itself grow exponentially, but could still be a vanishing fraction of the standard span.",
+  "settled": [],
+  "still_open": null
+ },
+ "other_problems": [],
+ "results": [
+  {
+   "id": "PCR-13646",
+   "problem": "PC-91323",
+   "submitted": "2026-12-29",
+   "grade": "B",
+   "result": "Let $M_r$ minimize length under the same universal cancellation test with only $P(-1)\\ne0$ required for the response. I prove $\\lim N_r/2^r=\\lim M_r/2^r=\\inf_{k\\ge1}(M_{2k}+1/3)/4^k$, sharpen the additive lower bound to $2^r+2\\cdot3^{(r-1)/2}-1$ for odd $r\\ge3$ and $2^r+4\\cdot3^{r/2-1}-2$ for even $r\\ge4$, and obtain $N_5=61$. The eight shortest ordered pairs form one orbit under beam exchange, letter exchange and simultaneous reversal.",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-14202"
+   ],
+   "materials": "https://github.com/gitchw/physics-commons-contributions/tree/a044736101f4995523c4ae7bcac2a003e2eb9548/pc91323",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/13646",
+   "record": null
+  },
+  {
+   "id": "PCR-14202",
+   "problem": "PC-91323",
+   "submitted": "2026-12-29",
+   "grade": "B",
+   "result": "We prove $$ 0\\le N_r-M_r\\le3^{r/2}\\exp(O(\\log^2(r+2))). $$ More generally, take any pair of order at least $r$ and length below $2^{r+1}$ with $P(-1)\\ne0$. Keep both words unchanged and append the fewest letters per beam needed to pass the full test at order $r$. The maximum $R_r$ of this cost over all such inputs satisfies $3^{r/2}\\le R_r\\le3^{r/2}\\exp(O(\\log^2(r+2)))$ for $r\\ge2$. Thus $R_r^{1/r}\\to\\sqrt3$.",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [
+    {
+     "id": "PCR-13646",
+     "relation": "improves"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/DelicateNorman/michelson-frequency-repair/tree/dce9c8f6e9fefe38eef8938559edc58b02992066",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/14202",
+   "record": null
+  }
+ ]
+}
