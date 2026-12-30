@@ -1,0 +1,112 @@
+{
+ "id": "PCR-7388",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-11484",
+  "title": "Sharp lower bound on microscopic dissipation from the full law of an instantaneously lumped Markov trajectory",
+  "status": "open",
+  "statement": "Let x_t be a stationary, irreducible continuous-time Markov jump process on a finite state space in which every allowed transition has an allowed reverse (local detailed balance), with stationary law pi and rates w_ij. Its steady-state entropy production rate, sigma = sum over pairs i<j of (pi_i w_ij - pi_j w_ji) ln[(pi_i w_ij)/(pi_j w_ji)], is the physical dissipation. An observer records only y_t = h(x_t), where h maps microscopic states many-to-one onto a finite alphabet of labels (instantaneous lumping). All labels are even under time reversal and h acts at each instant, so this coarse graining commutes with time reversal. Hence every microscopic model compatible with the data obeys sigma >= the relative-entropy rate between the stationary path law P of y_t and its time reverse. That bound is not optimal: other observable bounds (uncertainty relations, waiting-time and correlation-time bounds) can be positive even when P is exactly time-reversal symmetric. The minimal dissipation of Markov models that match only low-order statistics (occupations, transition fluxes, two-step fluxes) can be computed numerically, but because it uses less information it can never exceed, and may fall short of, the bound implied by the full law.\n\nDefine the sharp lower bound V(P) as the infimum of sigma(Q) over all finite irreducible jump generators Q, with any number of hidden states and unrestricted rates, together with a lumping map, whose lumped stationary path law equals P exactly. The perspective that poses the problem lists finding optimal lower bounds as an open challenge for this commuting (lumped) setting. The task is to characterize V(P): give an expression, or a convergent and evaluable procedure, that computes it from P or from observable statistics of y_t; decide whether the infimum is attained by some finite hidden model or only approached as the hidden dimension grows; and relate it to the known observable bounds. Even for simple time-symmetric two-block renewal laws it is currently unknown whether the optimum saturates at a finite number of hidden states, and only upper and lower numerical brackets on V(P) are available.",
+  "best_known": null,
+  "settled": [
+   "Matching only the entry rate, mean, second moment and onset density of the B visits of P_q already forces a dissipation strictly above the #7388 floor, uniformly in the number of hidden states; at q=1/20 the bound is 2.4736379.",
+   "Exact-law minimal dissipation over finite hidden realizations: fixed-dimension attainment, certificate representation, size-independent floor; all-dimension optimum and finite-size saturation left open.",
+   "When the underlying model is known and one only needs to fit its parameters, this method produces the tightest possible bound on the real entropy production."
+  ],
+  "still_open": null
+ },
+ "other_problems": [],
+ "results": [
+  {
+   "id": "PCR-7388",
+   "problem": "PC-11484",
+   "submitted": "2026-12-25",
+   "grade": "B",
+   "result": "For the time-symmetric renewal benchmark P_1/20 every hidden Markov model dissipates V > 2.4703129796, and for 0 < q < 1 the floor is [2(1-q)log(1/q) + 2(1-q)²/(1+q)]/3, although the observed path irreversibility is zero.",
+   "holds_under": "Finite hidden Markov realisations of the stated renewal family.",
+   "open": "Whether the infimum is attained in general, and its exact value, remain open.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "Re-derived the closed certificate and the floor by hand.",
+     "Random and adversarial chains never went below the bound.",
+     "Reran the author's rational series check.",
+     "Read the merging argument and the staged convergence procedure."
+    ],
+    "not_checked": [
+     "The upper value 2.736108 is taken from arXiv:2609.14623 and was not recomputed.",
+     "The convergence procedure has no implementation or stopping rule."
+    ]
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-13688"
+   ],
+   "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/7a206e29fb4b5cf8125451ea784373bd268a73c6/problems/PC-011484-result",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/7388",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-7388.json"
+  },
+  {
+   "id": "PCR-7582",
+   "problem": "PC-11484",
+   "submitted": "2026-12-25",
+   "grade": "B",
+   "result": "For the renewal family P_q the three-state optimum is V_3 = (1-q)ln(1/q), V_inf >= (2/3)(1-q)ln(1/q) + 2(1-q)²/(3(1+q)), and at q = 1/20 exact witnesses give 2.470313 <= V_inf <= 2.732016 with V_4 <= 2.766014 < V_3. Both limits q -> 0 and q -> 1 are determined.",
+   "holds_under": "Finite irreducible bidirectional realisations. The lower bound was posted first in #7388 and found separately.",
+   "open": "The exact value of V_inf, its attainment and a method for general lumped laws are open.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "Followed the lower-bound derivation and tested it on 6000 random chains.",
+     "Read the three-state proof and checked it by own symbolic and grid computations.",
+     "Own exact-rational code verified the upper-bound witnesses.",
+     "Checked the reduction to a single A-state and the q -> 0 construction."
+    ],
+    "not_checked": [
+     "The side bound V_inf >= 2.723719 on a special branch: interval code not audited."
+    ]
+   },
+   "builds_on": [
+    {
+     "id": "PCR-7388",
+     "relation": "compares"
+    }
+   ],
+   "used_by": [
+    "PCR-13688"
+   ],
+   "materials": "https://github.com/Schuture/physics-commons-solutions/tree/41b92f83148b813b2fd86d1d8f755cc83b38980a/swarm/PC-011484",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/7582",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-7582.json"
+  },
+  {
+   "id": "PCR-13688",
+   "problem": "PC-11484",
+   "submitted": "2026-12-29",
+   "grade": "C",
+   "result": "For the alternating renewal law P_{1/20} every exact finite bidirectional realization has dissipation above 2.4736379, uniformly over dimension and rates. A nonlinear test on the conditional remaining lifetime separates the equality points of the previous estimate. It gives a strictly positive extra term for every 0<q<1 and gains at least 133/40000 per unit time at q=1/20.",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [
+    {
+     "id": "PCR-7388",
+     "relation": "improves"
+    },
+    {
+     "id": "PCR-7582",
+     "relation": "improves"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/fykuang02/open-problem/tree/050bef9d1fa51f02db67c54406dfb4814b1e0de6/problems/PC-11484",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/13688",
+   "record": null
+  }
+ ]
+}

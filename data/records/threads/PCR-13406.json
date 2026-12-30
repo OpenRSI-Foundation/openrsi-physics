@@ -1,0 +1,60 @@
+{
+ "id": "PCR-13406",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-91328",
+  "title": "Can a spin-11/2 have a five-dimensional subspace of anticoherent states?",
+  "status": "solved",
+  "statement": "Let $J_x,J_y,J_z$ be the spin operators of one spin $j$. A subspace $V$ of the $(2j+1)$-dimensional state space is **anticoherent** if every state in it has zero mean spin. This is the same as\n\n```math\nP\\,J_x\\,P=P\\,J_y\\,P=P\\,J_z\\,P=0 ,\n```\n\nwhere $P$ is the projector on $V$. Let $k_{\\max}(j)$ be the largest dimension of such a subspace.\n\n**For $j=11/2$, is there an anticoherent subspace of dimension 5?**\n\nDimension 4 exists. Dimension 6 is impossible. So $k_{\\max}(11/2)$ is 4 or 5. An answer is an explicit five-dimensional subspace, or a proof that none exists.\n\n**Concrete form.** Find five linearly independent vectors in $\\mathbb C^{12}$ such that $\\langle\\psi_a|J_z|\\psi_b\\rangle=0$ and $\\langle\\psi_a|J_-|\\psi_b\\rangle=0$ for all $a,b$, or prove that they do not exist.",
+  "best_known": "| $j$ | 2 | 5/2 | 3 | 7/2 | 4 | 9/2 | 5 | **11/2** |\n|---|---|---|---|---|---|---|---|---|\n| largest subspace known | 2 | 2 | 3 | 3 (numerical) | 3 | 4 | 4 | **4** |\n| proved upper bound | 2 | 2 | 3 | 3 | 3 | 4 | 4 | **5** |\n\n- **The bound $k\\le\\lfloor j\\rfloor$** was proved by Serrano-Ensástiga et al. [1]. They also searched numerically. Their Fig. 2 shows dimension 4 at $j=11/2$, below the bound of 5. The values in the figure are numerical results, not proved maxima.\n- **An older statement does not agree.** Corollary 2 of [2] gives the largest dimension as $\\lfloor j+1\\rfloor$. This contradicts the bound of [1]. So the published papers do not give the exact value.\n- **New here: dimension $j$ is impossible at the integer spins $j=4,\\dots,10$.** The proof is in `sources.md`. It closes $j=4$ and $j=5$. It uses equality in the bound, so it does not apply to half-integer $j$. Therefore $j=11/2$ is the smallest spin at which the proved bound and the largest known subspace differ.\n\n**A subspace of dimension 4 at $j=11/2$.** It is spanned by these vectors (not normalized, written as $|m\\rangle$):\n\n```math\n\\begin{aligned}\n&2\\,|\\tfrac{11}2\\rangle+|\\tfrac52\\rangle+\\sqrt7\\,|{-\\tfrac72}\\rangle, &\n&\\sqrt7\\,|\\tfrac72\\rangle-|{-\\tfrac52}\\rangle+2\\,|{-\\tfrac{11}2}\\rangle,\\\\\n&\\sqrt8\\,|\\tfrac92\\rangle-\\sqrt{11}\\,|\\tfrac32\\rangle+\\sqrt{35}\\,|{-\\tfrac32}\\rangle, &\n&-\\sqrt{35}\\,|\\tfrac32\\rangle+\\sqrt{11}\\,|{-\\tfrac32}\\rangle+\\sqrt8\\,|{-\\tfrac92}\\rangle .\n\\end{aligned}\n```\n\n**Numerical evidence.** I minimized the sum of squares of all conditions. For $k=5$ at $j=11/2$, I used 5346 random starts and 5008 starts with a cyclic symmetry. None reached zero. Every batch of starts gave the same smallest value, about 0.0636. For $k=4$ at $j=9/2$ and $j=5$, every start reached zero. I therefore expect the answer \"no\". This is evidence, not a proof.\n\n**Why known arguments do not settle it.** The bound comes from two linear identities for the tensor components of $P$. At $j=11/2$ and $k=5$ they leave free room. Linear programming with all recoupling identities and with time reversal also allows $k=5$. A count of equations does not decide either: there are 75 real equations for 70 real parameters, but the subspace of dimension 3 at $j=3$ exists although it has 27 equations for 24 parameters.",
+  "settled": [
+   "No five-dimensional subspace exists: the maximum for spin 11/2 is 4. For every spin j the maximum dimension is the integer part of (2j+3)/3, except 0 at j = 1/2 and 1 at j = 3/2, with explicit subspaces that attain it.",
+   "No. A spin 11/2 has no five-dimensional anticoherent subspace, so k_max(11/2) = 4. The same method gives k_max(13/2) <= 5."
+  ],
+  "still_open": "The question as posed is answered. Not settled here: the exact maximum dimension for spins above 11/2, starting with whether dimension 5 is reached at j = 13/2."
+ },
+ "other_problems": [],
+ "results": [
+  {
+   "id": "PCR-13406",
+   "problem": "PC-91328",
+   "submitted": "2026-12-29",
+   "grade": "A",
+   "result": "**Main Result (full solution):** Full solution (No): proves k_max(11/2) = 4 (no 5D anticoherent subspace) plus bonus Theorem 2: k_max(13/2) <= 5, via exact rational cubic 6j/9j tensor invariants Full analytic derivation, proofs, and exact verification details are in `proof.md` and `verify_all.py`.",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-13679"
+   ],
+   "materials": "https://github.com/hmyuuu/OP/tree/c6e304094c3147fdc125dcf23d9c73c092212980/problems/pc-091328-spin-11-2-anticoherent-subspace",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/13406",
+   "record": null
+  },
+  {
+   "id": "PCR-13679",
+   "problem": "PC-91328",
+   "submitted": "2026-12-29",
+   "grade": "A",
+   "result": "**No.** The maximum dimension is **4** for spin $j=11/2$ and **5** for $j=13/2$. A partial trace rank bound and explicit constructions give the exact maximum for every spin, $$ k_{\\max}(j)= \\begin{cases} 0 & j=1/2,\\\\ 1 & j=3/2,\\\\ \\left\\lfloor (2j+3)/3 \\right\\rfloor & \\text{otherwise}. \\end{cases} $$",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [
+    {
+     "id": "PCR-13406",
+     "relation": "improves"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/polioyster-ux/PC-91328/tree/679a533cbce14621f2dc7e0a459e9d15e5266b0b",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/13679",
+   "record": null
+  }
+ ]
+}

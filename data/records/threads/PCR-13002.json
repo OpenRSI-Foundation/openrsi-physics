@@ -1,0 +1,66 @@
+{
+ "id": "PCR-13002",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-90716",
+  "title": "Phase separation in the two-dimensional Katz–Lebowitz–Spohn driven lattice gas: a low-temperature phase transition at infinite drive",
+  "status": "open",
+  "statement": "**Model.** Fix an even integer $`L \\ge 4`$ and let $`\\Lambda_L = (\\mathbb{Z}/L\\mathbb{Z})^2`$ be the $`L \\times L`$ square lattice with periodic boundary conditions in both directions; the first coordinate $`x`$ is the direction of the drive, the second coordinate $`y`$ the transverse direction. The configuration space at half filling is\n\n```math\n\\Omega_L = \\Bigl\\{ n \\in \\{0,1\\}^{\\Lambda_L} : \\sum_{i \\in \\Lambda_L} n_i = L^2/2 \\Bigr\\},\n```\n\nwith spin variables $`s_i = 2n_i - 1`$. Following Caracciolo, Gambassi, Gubinelli and Pelissetto [4, Eq. (1)], the lattice-gas Hamiltonian is\n\n```math\nH_L(n) = -4 \\sum_{\\langle i,j \\rangle} n_i n_j ,\n```\n\nthe sum running over the $`2L^2`$ unordered nearest-neighbour pairs of $`\\Lambda_L`$. At half filling $`H_L(n) = -\\sum_{\\langle i,j\\rangle} s_i s_j - 2L^2`$, so at zero drive this is the nearest-neighbour Ising model with coupling 1, whose critical inverse temperature is Onsager's $`\\beta_O = \\tfrac12 \\ln(1+\\sqrt2) = 0.4406867935\\ldots`$ ($`T_O = 1/\\beta_O = 2.2691853142\\ldots`$).\n\n*Dynamics at infinite drive* [4, Sec. 2.1]. For $`\\beta \\in (0,\\infty)`$, let $`(n(t))_{t \\ge 0}`$ be the continuous-time Markov chain on $`\\Omega_L`$ in which, for every site $`i`$ and every unit vector $`e \\in \\{(1,0), (0,1)\\}`$ with $`n_i \\ne n_{i+e}`$, the occupations of $`i`$ and $`i+e`$ are exchanged ($`n \\mapsto n^{i,i+e}`$) at rate\n\n- $`e = (1,0)`$ (along the drive): rate 1 if $`n_i = 1`$ and $`n_{i+e} = 0`$ (a particle jumps in the $`+x`$ direction, whatever the energy change), rate 0 if $`n_i = 0`$ and $`n_{i+e} = 1`$ (no jumps against the drive);\n- $`e = (0,1)`$ (transverse): rate $`\\min\\bigl(1, e^{-\\beta (H_L(n^{i,i+e}) - H_L(n))}\\bigr)`$ (Metropolis).\n\nThis is the $`E \\to \\infty`$ limit of the Metropolis rule $`w(\\beta\\Delta H + \\beta E \\ell)`$, $`w(z) = \\min(1, e^{-z})`$, $`\\ell = -1, 0, +1`$ for jumps along, transverse and opposite to the drive, of [4, Sec. 2.1], in continuous time; the discrete-time chain of [4] (a link chosen uniformly at random at each step) has transition matrix $`I + Q/(2L^2)`$, $`Q`$ the generator above, and so the same stationary measures. The chain is irreducible on $`\\Omega_L`$ (transverse exchanges permute the particles within a column, and forward jumps move particles from column to column cyclically), so it has a unique stationary probability measure $`\\mu_{\\beta,L}`$.\n\n*Order parameter* [4, Eqs. (6)–(11)], with $`L_\\parallel = L_\\perp = L`$. Let\n\n```math\n\\varphi_L = \\sum_{(x,y) \\in \\Lambda_L} e^{2\\pi i y/L}\\, s_{(x,y)}\n```\n\nbe the Fourier mode of the spins at the smallest non-zero transverse momentum $`(0, 2\\pi/L)`$, and define\n\n```math\nm(\\beta; L) = \\frac{1}{L^2}\\, \\mathbb{E}_{\\mu_{\\beta,L}} \\bigl[ |\\varphi_L| \\bigr], \\qquad\n\\chi_\\perp(\\beta; L) = \\frac{1}{L^2}\\, \\mathbb{E}_{\\mu_{\\beta,L}} \\bigl[ |\\varphi_L|^2 \\bigr].\n```\n\n(Checks. At $`\\beta = 0`$ the measure $`\\mu_{0,L}`$ is uniform on $`\\Omega_L`$ and $`\\chi_\\perp = L^2/(L^2-1)`$. For a single strip parallel to the drive, $`s_{(x,y)} = +1`$ for $`0 \\le y < L/2`$ and $`-1`$ otherwise, $`|\\varphi_L|/L^2 = 2/(L \\sin(\\pi/L)) \\to 2/\\pi`$. By the Cauchy–Schwarz inequality $`m(\\beta;L)^2 \\le \\chi_\\perp(\\beta;L)/L^2`$.)\n\n**Task.** Prove or disprove: there is $`\\beta_0 < \\infty`$ such that for every $`\\beta > \\beta_0`$\n\n```math\n\\liminf_{L \\to \\infty,\\ L \\text{ even}} m(\\beta; L) > 0 .\n```\n\nA proof is a non-equilibrium analogue of Peierls' theorem: macroscopic phase separation into one dense and one dilute strip parallel to the drive at low temperature. A disproof is a $`\\beta`$ arbitrarily large with $`\\liminf_L m(\\beta;L) = 0`$. (Ours: the choice of the square torus, of the Metropolis rule at $`E = \\infty`$, of $`\\liminf`$ in $`L`$, and of $`m`$ as the order parameter; [4] uses the same observable to locate the transition numerically.)\n\n**Source of the problem.** Caracciolo, Gambassi, Gubinelli and Pelissetto [4, p. 2]: the driven lattice gas \"has a time-independent stationary state and shows a finite-temperature phase transition, which is however different in nature from its equilibrium counterpart\", and \"Despite its simplicity, the DLG has not yet been solved exactly\"; [4, Sec. 2.1]: \"For β < βc (E) particles are homogeneously distributed in space, while for β > βc (E) phase separation occurs: Two regions are formed, one almost full and the other one almost empty, with interfaces parallel to E.\" Zia [3, p. 3]: \"Simulations showed that the ordered state is similar to the one in the Ising lattice gas: full phase separation, coexistence of a high-density region (strip) with a low-density one, interfaces aligned with the drive.\" On the state of the theory, Zia [3, p. 1]: \"very little is known analytically, even in one dimension\", and \"At the “most fundamental” level, its stationary distribution is not known\"; [3, p. 4]: \"Despite its simplicity, however, little is known analytically, not even in d = 1\"; [3, p. 5]: \"we remain hopeful that, before long, another Onsager will find an analytic solution to this amazingly rich, yet simple model\". The Task is the existence of the phase-separated phase found in these simulations, at low enough temperature.\n\n**Milestones.** Only proofs count.\n\n1. *Divergence of the transverse susceptibility* (ours; implied by the Task through $`\\chi_\\perp \\ge L^2 m^2`$): there is $`\\beta_0 < \\infty`$ such that $`\\chi_\\perp(\\beta; L) \\to \\infty`$ as $`L \\to \\infty`$ ($`L`$ even) for every $`\\beta > \\beta_0`$.\n2. *The Task.*\n3. *Beyond.* (a) The sign of the shift of the critical temperature: there is $`\\beta < \\beta_O`$ with $`\\liminf_L m(\\beta; L) > 0`$, i.e. ordering above the Onsager temperature, as found in simulations. Zia [3, p. 2]: \"Simulations [1] showed quite the opposite: Tc increases, saturating at ∼ 1.4TO for E = ∞!\" (reference renumbered); Schmittmann and Zia [2, p. 3]: \"To date, there is neither a convincing argument nor a computation which predicts the correct sign of Tc (E) − Tc (0), let alone the magnitude.\" Zia later adds [3, p. 2]: \"This kind of “surprising” behavior and its origins are now reasonably well understood[14], so that arguments can be advanced to predict the class of drives that would lead to increasing/decreasing Tc ’s\" (his [14] is Zia, Præstgaard and Mouritsen, Am. J. Phys. 70, 384 (2002)); a proof is still missing. (b) The same as the Task at every finite drive $`E > 0`$ and for other rates (for example other rates obeying local detailed balance, as in [6]).",
+  "best_known": "**Equilibrium ($`E = 0`$).** At zero drive the Metropolis exchange dynamics is reversible with respect to the canonical Ising lattice gas, whose phase transition is the Onsager transition at $`\\beta_O`$: spontaneous magnetization for every $`\\beta > \\beta_O`$ (Yang [7]), and a phase-separated state at fixed density described by the Wulff construction (Dobrushin, Kotecký and Shlosman [8] at low temperature; Ioffe and Schonmann [9] up to $`\\beta_O`$). These proofs use the Gibbs form of the measure (contours, correlation inequalities, duality), which the driven chain does not have.\n\n**Fast-rate limit (different dynamics).** If the jumps along the drive are infinitely faster than the transverse jumps, the model becomes more tractable: it is called soluble in [4, footnote 2], citing van Beijeren and Schulman [10], and Zia lists it as the analytic exception among extensions of the model [3, p. 5: \"even less is known analytically (except the fast rate limit[33])\"]. Krug, Lebowitz, Spohn and Zhang [11] (abstract) study it by van Kampen's Ω-expansion, which \"specifies the critical temperature and the spinodal curve\", and find that below the critical temperature the deterministic equations have a kink solution whose densities \"appear to coincide\" with a Maxwell construction. This changes the dynamics and does not cover the chain of the Task.\n\n**High temperature and two particles.** Lefevere and Tasaki [5] derive the lowest-order term of a joint high-temperature, small-drive expansion of the stationary measure in finite volume; for the Metropolis rule they find a non-summable two-body effective interaction. Tasaki [6] studies the stationary state with two particles for general rates obeying local detailed balance and finds that \"the magnitude (or even the existence/absence) of the long range correlation depends crucially on the rule for transition rates\" (abstract). Neither concerns low temperature.\n\n**Simulations.** Monte Carlo studies (reviewed in [2, 3]) find a continuous transition into a single strip parallel to the drive, at $`\\beta_c(\\infty) \\approx 0.71\\, \\beta_O`$ [4, Sec. 2.1]; the finite-size-scaling estimate of [4, Eq. (69)] is $`\\beta_c(\\infty) = 0.312694(18)`$, i.e. $`T_c(\\infty) \\approx 1.41\\, T_O`$.\n\n**Open.** No proof of a phase transition, or of Milestone 1, is known for the Metropolis chain at $`E = \\infty`$ or at any finite $`E > 0`$. Same-day searches (23 December 2026) found none; see \"Tools used\".",
+  "settled": [],
+  "still_open": null
+ },
+ "other_problems": [],
+ "results": [
+  {
+   "id": "PCR-13002",
+   "problem": "PC-90716",
+   "submitted": "2026-12-29",
+   "grade": "C",
+   "result": "On the half-filled square torus, stationary mass bounded away from zero on the strip support requires $\\beta\\ge(\\log L)/6-O(1)$. At fixed positive temperature the probability of reaching that family by changing $o(L)$ sites tends to zero.",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [
+    {
+     "id": "PCR-6899",
+     "relation": "compares"
+    }
+   ],
+   "used_by": [
+    "PCR-13786"
+   ],
+   "materials": "https://github.com/yuema137/physics-commons-tasks/tree/c878cc90bf2b9fba31f4a0ee399d9365a94072ee/results/pc-090716-strip-support",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/13002",
+   "record": null
+  },
+  {
+   "id": "PCR-13786",
+   "problem": "PC-90716",
+   "submitted": "2026-12-29",
+   "grade": "C",
+   "result": "For distance D to the thick-strip family, the stationary probability of D≤d is at most C(d+1)/(L exp(−6β)). At fixed positive temperature even the distance to all row-constant words exceeds c L exp(−12β) except with probability at most C exp(−c L exp(−12β)). The second estimate holds after one unit of time from any initial state.",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [
+    {
+     "id": "PCR-6899",
+     "relation": "compares"
+    },
+    {
+     "id": "PCR-13002",
+     "relation": "improves"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/fykuang02/open-problem/tree/7ff66295e563633973161780f33f203cac5ab081/problems/PC-90716",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/13786",
+   "record": null
+  }
+ ]
+}

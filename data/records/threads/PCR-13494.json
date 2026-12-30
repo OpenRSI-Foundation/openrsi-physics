@@ -1,0 +1,57 @@
+{
+ "id": "PCR-13494",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-91333",
+  "title": "Can fewer than 25 identical pulses cancel every pulse error through sixth order?",
+  "status": "open",
+  "statement": "One imperfect pulse with control phase $\\phi$ acts on a qubit as\n\n```math\nU(\\phi)=\\begin{pmatrix} q\\,e^{i\\alpha} & p\\,e^{i(\\beta+\\phi)}\\\\ -p\\,e^{-i(\\beta+\\phi)} & q\\,e^{-i\\alpha}\\end{pmatrix},\\qquad p=\\sqrt{1-q^2}.\n```\n\nThe numbers $q$, $\\alpha$ and $\\beta$ are unknown. They are the same for every pulse. A perfect pulse has $q=0$ and swaps the two levels. Only the phases can be chosen.\n\nApply $N$ pulses with fixed phases $`\\phi_1,\\dots,\\phi_N`$. The remaining error is the amplitude for staying in the first level:\n\n```math\nU_{11}=\\bigl[U(\\phi_N)\\cdots U(\\phi_1)\\bigr]_{11}.\n```\n\nThe sequence **cancels errors through order $r$** if, for every $\\alpha$ and $\\beta$,\n\n```math\nU_{11}=O(q^{\\,r+1})\\qquad (q\\to0).\n```\n\nThis covers errors of amplitude, duration, detuning and pulse shape at once, because $\\alpha$ is arbitrary.\n\n**Is there a sequence with $N\\le23$ pulses that cancels errors through order 6?**\n\n$N$ must be odd. With an even number of perfect pulses the qubit returns to its first level. Phases need not be symmetric.\n\n**Finite form.** Put $`a=qe^{i\\alpha}`$. Then $`U_{11}`$ is a polynomial in $a$ and $`a^{\\ast}`$. For odd $N$ only odd degrees occur. Order 6 means that 12 complex coefficients vanish: 2 of degree 1, 4 of degree 3 and 6 of degree 5. They depend only on the phases.",
+  "best_known": "**Published.** Genov, Schraft, Halfmann and Vitanov [1] (2014) introduced these sequences. Their Table I reaches order 2 with 5 pulses, order 4 with 13 pulses, and order 8 with 25 pulses. The later table in [2] (2020) has the same three steps. Neither table has an entry that stops at order 6. The best known length for order 6 is therefore the 25 pulses already used for order 8.\n\n**Derived for this proposal** (proofs in `sources.md`). Let $n(r)$ be the smallest length that cancels errors through order $r$.\n\n| Order $r$ | 2 | 4 | 6 | 8 |\n|---|---|---|---|---|\n| Lower bound on $n(r)$ | 5 | 11 | 11 | 11 |\n| Upper bound on $n(r)$ | 5 | 13 | **25** | 25 |\n\nThe lower bound 11 says that 9 or fewer pulses cannot even reach order 4. For 9 pulses the proof is a small computer search with error bounds.\n\n**Numerical evidence (not a proof).** I minimised the sum $S$ of the squared moduli of the 12 coefficients, from thousands of random starts. A solution has $S=0$.\n\n| $N$ | 13 | 15 | 17 | 19 | 21 | 23 | 25 |\n|---|---|---|---|---|---|---|---|\n| Smallest $S$ found | 0.083 | 0.098 | 0.0085 | 0.00015 | 0.0000049 | $`7.2\\times10^{-12}`$ | 0 |\n\n**Why the question is not already settled by this table.**\n\n- The 23-pulse value is tiny but not zero. The search returned to the same value from many starts. It looks like a near miss.\n- Counting equations suggests \"no\". There are 24 real equations and only 21 useful free phases at $N=23$.\n- Counting is not reliable here. The 25-pulse sequence solves 40 real equations with 23 useful free phases. It exists because it is a 5-pulse sequence nested inside another.\n\nSo a special 23-pulse solution could exist, and random search could miss it. With all phases free, my search also missed the known order-8 solution at 25 pulses.",
+  "settled": [],
+  "still_open": null
+ },
+ "other_problems": [],
+ "results": [
+  {
+   "id": "PCR-13494",
+   "problem": "PC-91333",
+   "submitted": "2026-12-29",
+   "grade": "B",
+   "result": "**Main Result (partial result):** Partial Result: OP-0072: the shortest universal pulse sequence of order 4 has 13 pulses Full analytic derivation, branch-and-bound exclusion bounds, and verification details are in `proof.md` and `verify_all.py`.",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-14080"
+   ],
+   "materials": "https://github.com/hmyuuu/OP/tree/861d9397bb84252b8f17407538fdcaed640979b9/problems/pc-091333-universal-composite-pulses-order6",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/13494",
+   "record": null
+  },
+  {
+   "id": "PCR-14080",
+   "problem": "PC-91333",
+   "submitted": "2026-12-29",
+   "grade": "B",
+   "result": "**Both palindromic and antipalindromic order-six sequences need at least 19 pulses.** A computer-assisted bound at length 17 for palindromes gives $\\max |c_{ij}|>10^{-12}$ for the twelve raw stay sums, even after adding a linear phase ramp. For phases satisfying $\\phi_j+\\phi_{N+1-j}=\\mathrm{constant}$ modulo $2\\pi$, an analytical argument gives $N\\ge2r+7$ at every even order $r\\ge4$. **On the 30-degree grid, 25 pulses are optimal for order six.** The same is true after any number of halvings or any number of trisections of that step, with an arbitrary affine ramp. Without symmetry we exclude lengths up to 23 for all $3p^a$- and $4p^a$-division grids, $p$ prime. We also exclude all controls whose sines and cosines lie in a real number field with a residue-degree-one prime over 3, including arbitrary ramification. For unrestricted phases a separate resultant bound gives $N\\ge1+\\sqrt{2r(r+2)}$ at positive even order $r$, hence at least 15 at order eight.",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [
+    {
+     "id": "PCR-13494",
+     "relation": "improves"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/JD-AI-Research-Labs/physics-commons-pc91333/tree/176099ac716ad66b269c65c7fec481761fc5ea8b",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/14080",
+   "record": null
+  }
+ ]
+}
