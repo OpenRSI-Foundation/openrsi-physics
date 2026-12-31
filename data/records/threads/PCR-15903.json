@@ -1,0 +1,59 @@
+{
+ "id": "PCR-15903",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-91551",
+  "title": "Can the closest frequency pairs protect a square-root number of excitations optimally?",
+  "status": "solved",
+  "statement": "Consider $N$ two-level emitters with independent detunings $\\omega_j$ uniform on $[0,1]$. Set $\\hbar=1$ and measure frequency in units of the disorder bandwidth. Write $\\sigma_j^-=|g\\rangle_j\\langle e|$, $\\sigma_j^+=(\\sigma_j^-)^\\dagger$, $n_j=\\sigma_j^+\\sigma_j^-$ and $S^\\pm=\\sum_j\\sigma_j^\\pm$. With no driving and a single jump operator $\\sqrt{2/N}\\,S^-$, the Hamiltonian conditional on no emission is\n$$\n H=\\sum_{j=1}^N\\omega_j n_j-\\frac{i}{N}S^+S^- .\n$$\nFor each disorder sample let\n$$\n \\Gamma_{N,k}=\\min\\{-\\operatorname{Im} z:\n          z\\in\\operatorname{spec}(H|_{\\sum_j n_j=k})\\}.\n$$\nThis is the slowest amplitude decay rate in the sector with exactly $k$ excited emitters. For an eigenstate of width $\\Gamma$, the no-emission probability is $\\exp(-2\\Gamma t)$.\n\n**Prove or disprove that for $k=\\lfloor\\sqrt N\\rfloor$ the following convergence in probability holds over the detunings.**\n$$\n                     N^{3/2}\\Gamma_{N,k}\\longrightarrow 1/24 .\n$$",
+  "best_known": "The Richardson equations [1] give a way to construct states. Driven random Dicke ensembles [2], multiply excited atomic chains [3], positional disorder [4] and frequency tuning in a half-waveguide [5] offer related settings. We found no determination of this extreme width at the stated excitation scale.\n\nWrite $d_{(a)}$ for the $a$th smallest of the $N-1$ internal spacings of the sorted detunings. Our [partial proof](https://github.com/DelicateNorman/random-detunings-collective-loss/blob/d17930ef4fe805e09eec9d136c3fa1fa7bf91ab4/proof.md) gives\n$$\n A_{N,k}=\\frac N8\\sum_{a=1}^k d_{(a)}^2,\\qquad\n \\Pr\\{\\Gamma_{N,k}>(1+\\epsilon)A_{N,k}\\}\\to 0\n$$\nfor every fixed $\\epsilon>0$ and deterministic $1\\le k\\le\\sqrt N$. We prove $\\Gamma_{N,k}/A_{N,k}\\to1$ in probability for $k\\le N^{1/7}/\\log N$. At $k=\\lfloor\\sqrt N\\rfloor$, $N^{3/2}A_{N,k}\\to1/24$ in probability, leaving the lower bound on the actual width open.",
+  "settled": [
+   "Yes. For k = floor(sqrt N), N^{3/2} Gamma_{N,k} tends to 1/24 in probability, and Gamma_{N,k}/A_{N,k} tends to 1 in probability for all k <= N^c with any fixed c < 4/7."
+  ],
+  "still_open": "The question as posed is answered. Not settled here: whether Gamma_{N,k}/A_{N,k} tends to 1 also for k of order N^{4/7} and above, and how fast the convergence is."
+ },
+ "other_problems": [],
+ "results": [
+  {
+   "id": "PCR-15903",
+   "problem": "PC-91551",
+   "submitted": "2026-12-31",
+   "grade": "A",
+   "result": "The statement is true: for $`k=\\lfloor\\sqrt N\\rfloor`$, $`N^{3/2}\\Gamma_{N,k}\\to1/24`$ in probability. More generally, let $`A_{N,k}=\\frac N8\\sum_{a\\le k}d_{(a)}^2`$ with $`d_{(a)}`$ the sorted internal gaps. For every fixed $`\\kappa\\lt 4/7`$ and every sequence $`1\\le k\\le N^\\kappa`$, $`\\Gamma_{N,k}/A_{N,k}\\to1`$ in probability. The new part is the lower bound, which holds for every eigenvector and does not assume completeness of the Richardson equations. With $`b=S^-\\psi`$ and $`\\Vert b\\Vert ^2=N\\Gamma`$, the commuting Gaudin charges give $`\\sigma_j^-\\psi=(r_j-R_j)b`$. This forces all but a vanishing fraction of the excitations into singlets on close pairs. A balance identity and Bessel's inequality then give $`N\\Gamma\\ge(1-o(1))\\frac{N^2}8\\sum_a d_a^2`$ over these pairs, with the sharp constant. The matching upper bound is proved in full as well, following the proposers, and holds for $`k\\le N^\\kappa`$ with any fixed $`\\kappa\\lt 1`$.",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "Community-reviewed"
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-16210"
+   ],
+   "materials": "https://github.com/sultan11th/physics-commons-research/tree/4d1f0fc2b5dee34e816fac78963a47f2e59a154b/pc-91551",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/15903",
+   "record": null
+  },
+  {
+   "id": "PCR-16210",
+   "problem": "PC-91551",
+   "submitted": "2026-12-31",
+   "grade": "B",
+   "result": "If k tends to infinity with k ≤ N^κ for any fixed κ < 4/17, then √k (24 N³ Γ_{N,k}/k³ − 1) converges in law to a centered Gaussian of variance 24/5, using the finite lemmas of #15903.",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [
+    {
+     "id": "PCR-15903",
+     "relation": "improves"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/fykuang02/open-problem/tree/f36676dd714a862afb462332bd825e29d3ca7afc/problems/PC-91551",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/16210",
+   "record": null
+  }
+ ]
+}

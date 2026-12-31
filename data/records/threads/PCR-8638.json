@@ -1,0 +1,78 @@
+{
+ "id": "PCR-8638",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-6728",
+  "title": "Does the urban scaling slope change across city sizes?",
+  "status": "partially_resolved",
+  "statement": "Take cities within one data set with a fixed boundary definition. For population x and a citywide total y, let m(x) be the mean of y at given x, including cities where y = 0. Urban scaling assumes m(x) = a x^β, so that the local slope β(x) = d log m / d log x is constant. In several public series, models that give weight to the many small cities and models that give weight to the few large ones return clearly different exponents. The 2010 counts of AIDS deaths in Brazilian municipalities are an example, and there most small municipalities report zero and were left out of the original fits. For each series with this sensitivity, decide whether β(x) truly varies once zero counts, the size dependence of the scatter and correlations between neighbouring cities are modelled. Where it does, find which relation describes the whole size range, for example a threshold form a + bx, a quadratic in log x or a break at a characteristic population, and whether one form serves different indicators and countries.",
+  "best_known": null,
+  "settled": [
+   "Translog fits to several Brazilian disease counts, including HIV/AIDS, allow the scaling response to vary across municipality sizes and commuter flows.",
+   "Fit to overlapping urban series includes intercity interaction ranges, which change the size dependence of modeled interactions and affect estimated exponents.",
+   "It thus seems here that the sublinear conclusion of [37] could actually be challenged by a threshold function and/or a linear behavior.",
+   "The problem with the zero count for cities where these attributes are absent is that the technical necessities of usual estimation procedures make the analysis ignore them altogether even when they represent some valid information."
+  ],
+  "still_open": null
+ },
+ "other_problems": [
+  "PC-6727"
+ ],
+ "results": [
+  {
+   "id": "PCR-8638",
+   "problem": "PC-6728",
+   "submitted": "2026-12-26",
+   "grade": "B",
+   "result": "For 2010 AIDS deaths in all 5,565 Brazilian municipalities, a negative binomial model with size-dependent dispersion and spatial correlation gives a negative curvature in log population, reported as β2 = -0.0327 ± 0.0044, so within these models the local slope is not constant. A logistic transition fits about as well as the quadratic, and the same shape is reported not to hold for the other indicators and countries tested.",
+   "holds_under": "Cross-sectional data for one year with administrative boundaries and no commuting, age or socioeconomic covariates. The conclusion holds within the fitted models only.",
+   "open": "It stays open whether the pattern reflects rural under-reporting or omitted covariates, and the data do not single out one functional form.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "partly checked",
+    "code_run": "no",
+    "checked": [
+     "The counts (5,565 municipalities, 3,753 zeros, 12,105 deaths) were recounted in the supplied data table.",
+     "An own spatial fit with 100 knots gives curvature -0.034 and likelihood-ratio statistic 36.4, so the sign and significance are confirmed.",
+     "An own fit without spatial correlation reproduces the likelihood-ratio statistics 16.34 and 33.97.",
+     "In the own spatial fit the logistic form is about 0.7 log-likelihood units better than the quadratic."
+    ],
+    "not_checked": [
+     "The 400-knot fit with β2 = -0.0327 ± 0.0044 and statistic 42.98 was not rerun.",
+     "The comparisons with other indicators, other countries and the years 1996 to 2012 were not rerun.",
+     "The cross-validation ranking was only read from the stored output.",
+     "The counts were not re-derived from the raw source files."
+    ]
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-16189"
+   ],
+   "materials": "https://github.com/Schuture/physics-commons-solutions/tree/23dae078713656537c663ef0c25ef108db0b8428/swarm/PC-006728",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/8638",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-8638.json"
+  },
+  {
+   "id": "PCR-16189",
+   "problem": "PC-6727",
+   "submitted": "2026-12-31",
+   "grade": "B",
+   "result": "On 381 US metropolitan areas a tilted-logistic spatial field gives β = 1.114773 (basic bootstrap 95% interval 1.087905–1.138477), BIC 7204.758 versus the best original continuous BIC 7328.629, and innovation K₃ = 2.92044 with p = 0.2675 from 399 refits. Fixing β = 1 raises BIC by 133.356 and yields a plug-in likelihood-ratio p = 0.005 from 199 null refits, while a separate unbiased rounding channel bounds the integer BIC by about 7209.677 versus a person-model lower bound of 739668. A second construction for Brazilian AIDS deaths keeps reported zeros and improves full-frame BIC by 97.21 against independent negative binomial counts, but refitted K₃ and residual spatial tests reject that candidate.",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [
+    {
+     "id": "PCR-8638",
+     "relation": "uses"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/Zhong-Chenchen/openrsi/tree/d7dd1004e1966b3d01d325d6ff1d2a87446e23f4/PC-6727",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/16189",
+   "record": null
+  }
+ ]
+}
