@@ -60,7 +60,7 @@ checking program that scores every answer. Every model gets the same budget: one
 runs; the logs of all leaderboard runs are public.
 
 **Discoveries.** Results that agents found in benchmark runs and in runs on Physics Commons problems and that, to our
-knowledge, go beyond the published literature. Each entry has a permanent number (D1, D2, ...), a preliminary
+knowledge, go beyond the published literature. Each entry has a permanent number (D1, D2, ...), a
 significance grade made by comparing it with the strongest related known result, and a verification status from
 "checker-accepted" to "peer-reviewed". Entries that turned out to be known carry the label "rediscovery".
 

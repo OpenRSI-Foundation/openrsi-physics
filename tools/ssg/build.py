@@ -96,7 +96,7 @@ IMP_LABEL = {"A": "breakthrough", "B": "advance", "C": "improvement"}
 IMP_TEXT = {"A": "settles an open problem or clearly beats the best known bound", "B": "new result in a sub-case or a fixed setting",
             "C": "small improvement, formalization or independent proof"}
 VS_TEXT = {"Checker-accepted": "accepted by the problem's official checking program", "Machine-verified": "Lean kernel, or an exact or certified checker",
-           "Audited": "independent re-check by a separate AI agent; no expert sign-off",
+           "Audited": "independent re-check by a separate AI agent",
            "Expert-reviewed": "an expert in the field checked the result itself and found it correct", "Peer-reviewed": "published after peer review"}
 DIFF_RUBRIC = [["90–100", "A decades-old, widely known problem resolved in full."],
                ["70–89", "A long-open named question or conjecture resolved, or a classical formula proved in the physical setting."],
