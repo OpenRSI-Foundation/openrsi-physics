@@ -2970,9 +2970,18 @@ function commonsPartialScope(p) {
     ${commonsResults(p)}
     <p class="small muted">Work on the open part, starting from the results above. A result that repeats a settled case or an accepted community result is not listed again; cite the submissions you build on.</p>`;
 }
-function commonsBib(key, title, people, year, how, url) {
-  const au = (people || []).map(x => "{" + String(x.name || x).replace(/[{}\\]/g, "") + "}").join(" and ") || "{Physics Commons Contributors}";
-  return `@misc{${key},\n  title        = {${String(title).replace(/[{}\\]/g, "")}},\n  author       = {${au}},\n  year         = {${year}},\n  howpublished = {${how}},\n  url          = {${url}}\n}`;
+/* 2026-12-31 (user): a result is cited by its author's own title (s.cite_title, LaTeX, from the publisher), day and version; tools/ssg/build.py result_bib writes the same text */
+function commonsBib(s, p) {
+  const esc_ = t => String(t).replace(/[{}\\]/g, "").replace(/[_&%#$]/g, "\\$&"), id = "PCR-" + String(s.issue).replace("/", "-"), no = String(s.problem || "");
+  const name = x => { const n = esc_(String(x.name || x).replace(/^\s*Contributor:\s*/i, "").replace(/\s*\([^)]*\)\s*$/, "").trim());
+    return !/\s/.test(n) || /[^\u0000-\u024f\u2010-\u2019]|[,@]|\b(and|Research|Team|Collective|Group|Lab|Project|Institute|University)\b/.test(n) ? "{" + n + "}" : n; };
+  const day = String(s.submitted || s.date || ""), d = day.match(/^(\d{4})-(\d\d)-(\d\d)/), M = "January February March April May June July August September October November December".split(" ");
+  const sha = [s.materials_original, s.materials].map(u => String(u || "").match(/\/(?:tree|blob|commit|resolve)\/([0-9a-f]{40})/)?.[1]).find(Boolean);
+  const url = String(s.url || "").includes("#issuecomment-") ? s.url : "https://openrsi.foundation/openrsi-physics/commons/r/PCR-" + s.issue + "/";
+  const note = [d ? "Submitted " + +d[3] + " " + M[d[2] - 1] + " " + d[1] : "", sha ? "materials at commit " + sha.slice(0, 8) : ""].filter(Boolean).join(", ");
+  const how = "Physics Commons, result " + id + (no ? " on " + (no.startsWith("PC-") ? "problem " : "") + esc_(no) : "");
+  return `@misc{${id},\n  author       = {${(s.contributors || []).map(name).join(" and ") || "{Physics Commons Contributors}"}},\n  title        = {${s.cite_title || esc_(p?.title ? "Result on " + p.title : "Result on " + no)}},\n  year         = {${d ? d[1] : "2026"}},\n`
+    + (d ? `  month        = ${M[d[2] - 1].slice(0, 3).toLowerCase()},\n` : "") + `  howpublished = {${how}},\n  note         = {${note ? note + ". " : ""}\\url{${url}}},\n  url          = {${url}}\n}`;
 }
 function commonsCiteBox(label, bib) {
   return `<details class="cite-box"><summary>${label}</summary><pre class="bib">${esc(bib)}</pre></details>`;
@@ -3033,7 +3042,7 @@ function commonsEntry(p, s, rec) {
       ${s.note ? `<p class="small muted">${noteLinks(s.note)}</p>` : ""}
       ${solutionReviewCredits(s)}
       ${rec ? fold("Full statement by the author", `<p>${full}</p>`) : ""}${fold("Closest earlier work", near ? `<p>${m(near)}</p>` : "")}
-      ${commonsCiteBox("Cite this result", commonsBib("physicscommons:" + String(s.problem || "").replace(/\s+/g, "") + ":" + s.issue, (p?.title ? "Result on \"" + p.title + "\"" : "Result") + " (Physics Commons " + (s.problem || "") + ", submission #" + s.issue + ")", s.contributors, String(s.date || "2026").slice(0, 4), "Physics Commons", s.url))}
+      ${commonsCiteBox("Cite this result", commonsBib(s, p))}
       ${fold("Original check report", report.map(r => `<p><b>${esc(r.checker)}</b> ${esc(r.checked)}${r.limits ? `<br>Limits: ${esc(r.limits)}` : ""}</p>`).join("") + (s.made_with ? `<p>Made with ${esc(s.made_with)}</p>` : ""))}
     </article>`;
 }

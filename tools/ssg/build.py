@@ -375,12 +375,25 @@ class Renderer:
         return f'<p class="small">Reviewed by {"; ".join(links)}</p>' if links else ""
 
     @staticmethod
-    def bib(key, title, people, year, how, url):
-        au = " and ".join("{" + re.sub(r"[{}\\]", "", str((x.get("name") if isinstance(x, dict) else x) or "")) + "}" for x in people or []) \
-            or "{Physics Commons Contributors}"
-        title = re.sub(r"[{}\\]", "", str(title))
-        return (f"@misc{{{key},\n  title        = {{{title}}},\n  author       = {{{au}}},\n"
-                f"  year         = {{{year}}},\n  howpublished = {{{how}}},\n  url          = {{{url}}}\n}}")
+    def result_bib(s, p=None):
+        """commonsBib in index.html: the same text. The author's own title (cite_title, LaTeX, from the publisher), day and version"""
+        clean = lambda t: re.sub(r"([_&%#$])", r"\\\1", re.sub(r"[{}\\]", "", str(t)))
+        rid, no = "PCR-" + str(s["issue"]).replace("/", "-"), str(s.get("problem") or "")
+
+        def name(x):
+            n = str((x.get("name") if isinstance(x, dict) else x) or "")
+            n = clean(re.sub(r"\s*\([^)]*\)\s*$", "", re.sub(r"^\s*Contributor:\s*", "", n, flags=re.I)).strip())
+            return "{" + n + "}" if not re.search(r"\s", n) or re.search(r"[^\u0000-\u024f\u2010-\u2019]|[,@]|\b(and|Research|Team|Collective|Group|Lab|Project|Institute|University)\b", n) else n
+        d = re.match(r"(\d{4})-(\d\d)-(\d\d)", str(s.get("submitted") or s.get("date") or ""))
+        month = "January February March April May June July August September October November December".split()[int(d[2]) - 1] if d else ""
+        sha = next((m[1] for u in (s.get("materials_original"), s.get("materials")) if (m := re.search(r"/(?:tree|blob|commit|resolve)/([0-9a-f]{40})", str(u or "")))), "")
+        url = s["url"] if "#issuecomment-" in str(s.get("url") or "") else f"{SITE_URL}commons/r/PCR-{s['issue']}/"
+        note = ", ".join(i for i in (f"Submitted {int(d[3])} {month} {d[1]}" if d else "", f"materials at commit {sha[:8]}" if sha else "") if i)
+        how = f"Physics Commons, result {rid}" + (" on " + ("problem " if no.startswith("PC-") else "") + clean(no) if no else "")
+        title = s.get("cite_title") or clean("Result on " + ((p or {}).get("title") or no))
+        return (f"@misc{{{rid},\n  author       = {{{' and '.join(map(name, s.get('contributors') or [])) or '{Physics Commons Contributors}'}}},\n  title        = {{{title}}},\n"
+                f"  year         = {{{d[1] if d else '2026'}}},\n" + (f"  month        = {month[:3].lower()},\n" if d else "")
+                + f"  howpublished = {{{how}}},\n  note         = {{{note + '. ' if note else ''}\\url{{{url}}}}},\n  url          = {{{url}}}\n}}")
 
     RELATED = {"PC-000002", "PC-000004", "PC-000005", "PC-000100", "PC-000107", "PC-000109", "PC-000112", "PC-000308", "PC-000435", "PC-000911"}
 
@@ -431,9 +444,7 @@ class Renderer:
         """commonsEntry; page=True: the body of the result's own page"""
         credit = self.credits(s.get("contributors"))
         report = s.get("verification_report")
-        bib = self.bib("physicscommons:" + re.sub(r"\s+", "", str(s.get("problem") or "")) + ":" + str(s["issue"]),
-                       ('Result on "' + p["title"] + '"' if p.get("title") else "Result") + " (Physics Commons " + str(s.get("problem") or "")
-                       + ", submission #" + str(s["issue"]) + ")", s.get("contributors"), str(s.get("date") or "2026")[:4], "Physics Commons", f"{SITE_URL}commons/r/PCR-{s['issue']}/" if page else s.get("url"))
+        bib = self.result_bib(s, p)
         date_ = s.get("date")
         result = re.sub(r"\*\*([^*]+)\*\*", r"<b>\1</b>", esc(math_norm(s.get("result"))))
         head = ("<b>" + esc(s.get("status_label") or s.get("status")) + "</b>" + opt(s.get("grade"), " · Grade " + esc(s.get("grade")))
