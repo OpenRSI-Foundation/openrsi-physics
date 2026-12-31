@@ -453,9 +453,10 @@ class Renderer:
                 + opt(s.get("materials") and s.get("materials_original"), " (" + A(s.get("materials_original"), "original repository") + ")")
                 + opt(s.get("trace"), " · " + A(s.get("trace"), "Trace available")))
         if not full:
-            if len(p.get("community_solutions") or []) > LONG_LIST:   # links to materials and trace are in the submission
-                head = ("<b>" + esc(s.get("status_label") or s.get("status")) + "</b>" + opt(date_, ' · accepted <time datetime="' + esc(date_) + '">' + esc(date_) + "</time>")
-                        + opt(credit, " · " + credit))
+            if len(p.get("community_solutions") or []) > LONG_LIST:   # name, date and grade are in the row; the rest is on the result's own page
+                return (f'<article class="prose"><p class="small">{A(s.get("url"), "Submission #" + esc(s["issue"]))}'
+                        + (" · " + credit if len(s.get("contributors") or []) > 1 else "")
+                        + f' · <a href="{self.root}commons/r/PCR-{esc(s["issue"])}/">Full text and verification report</a></p></article>')
             return (f'<article class="prose"><h3>{A(s.get("url"), "Submission #" + esc(s["issue"]))}</h3><p>{head}</p>'
                     f'<p class="small"><a href="{self.root}commons/r/PCR-{esc(s["issue"])}/">Full text and verification report</a></p></article>')
         rec = self.record(s["issue"])
