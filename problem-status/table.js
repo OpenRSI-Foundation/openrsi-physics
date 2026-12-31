@@ -4,6 +4,9 @@
   var LIVE = "https://raw.githubusercontent.com/OpenRSI-Foundation/physics-commons/status/problem_status.json";
   var $ = function (i) { return document.getElementById(i); };
   var NAME = { free: "Free", in_review: "In review", revising: "Changes requested", has_results: "Has accepted results", solved: "Solved" };
+  /* two groups of the progress bar on the Commons home: they join states, so they have a chip only while selected */
+  var GROUP = { partly: ["Partly answered", function (r) { return r.st !== "solved" && r.acc > 0; }], submitted: ["Submitted, none accepted yet", function (r) { return !r.acc && (r.st === "in_review" || r.st === "revising"); }] };
+  var is = function (r, k) { return !k || (GROUP[k] ? GROUP[k][1](r) : r.st === k); };
   var DIF = { 1: "Accessible", 2: "Moderate", 3: "Hard", 4: "Very hard" };
   var rows = [], url = "", shown = 50, state = "free";
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
@@ -31,15 +34,15 @@
   function pick(all) {
     var q = $("ps-q").value.trim().toLowerCase(), n = /^(?:pc-?)?0*(\d+)$/.exec(q), w = q.split(/\s+/), f = $("ps-field").value, d = $("ps-dif").value, l = $("ps-list").value;
     return rows.filter(function (r) {
-      return (all || !state || r.st === state) && (!f || r.f === f) && (!d || String(r.d) === d) && (!l || r.ls === l) &&
+      return (all || is(r, state)) && (!f || r.f === f) && (!d || String(r.d) === d) && (!l || r.ls === l) &&
         (!q || (n ? r.id.replace(/\D/g, "") === n[1] : w.every(function (x) { return (r.id + " " + r.t).toLowerCase().indexOf(x) >= 0; }))); });
   }
   function draw() {
     var any = pick(true), sel = pick(false), o = $("ps-sort").value;
     var num = function (r) { return (r.id[1] === "r" ? 0 : 1e4) + +r.id.replace(/\D/g, ""); };
     sel.sort(function (a, b) { return (o === "new" ? (a.last < b.last) - (a.last > b.last) : o === "imp" ? b.i - a.i : 0) || num(a) - num(b); });
-    $("ps-chips").innerHTML = ["free", "has_results", "in_review", "revising", "solved", ""].map(function (k) {
-      return '<button type="button" data-k="' + k + '" aria-pressed="' + (k === state) + '">' + (NAME[k] || "All") + "<b>" + any.filter(function (r) { return !k || r.st === k; }).length.toLocaleString("en") + "</b></button>"; }).join("");
+    $("ps-chips").innerHTML = ["free", "has_results", "in_review", "revising", "solved", ""].concat(GROUP[state] ? [state] : []).map(function (k) {
+      return '<button type="button" data-k="' + k + '" aria-pressed="' + (k === state) + '">' + (NAME[k] || (GROUP[k] || ["All"])[0]) + "<b>" + any.filter(function (r) { return is(r, k); }).length.toLocaleString("en") + "</b></button>"; }).join("");
     $("ps-n").textContent = sel.length.toLocaleString("en") + (sel.length === 1 ? " problem" : " problems");
     $("ps-b").innerHTML = sel.slice(0, shown).map(function (r) {
       var k = [];

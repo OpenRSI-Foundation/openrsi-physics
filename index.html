@@ -3522,6 +3522,32 @@ function rtMount() {
   S.rtP = S.rtP || new Promise((ok, no) => { const s = document.createElement("script"); s.src = "threads.js"; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
   S.rtP.then(() => RThreads.mount(document.getElementById("rt-root"), { esc, mx, mathNorm, typeset }, hx().split("/")[2] || "")).catch(e => { console.warn(e); S.rtP = null; el.innerHTML = `<p class="muted">The map could not be loaded. Reload the page to try again.</p>`; });
 }
+/* 2026-12-31 (user): progress at a glance. Four groups without overlap from problem_progress.json (branch "status" of the issue
+   repository, every ten minutes); until it arrives, and if it cannot be read, the catalogue gives solved, partly answered and the rest. */
+const CN_PROGRESS = "https://raw.githubusercontent.com/OpenRSI-Foundation/physics-commons/status/problem_progress.json";
+function cnProgress(rows, ca) {
+  S.cnProgP = S.cnProgP || fetch(CN_PROGRESS, { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(j => { if (j.total > 0 && j.solved + j.partly + j.submitted + j.free === j.total) { S.cnProg = j; if (/^#commons$/.test(hx())) keepScroll(); } }).catch(e => console.warn("progress", e));
+  const n = x => x.toLocaleString("en"), solved = rows.filter(r => r.st === "solved").length, partly = Math.max(0, (ca?.problems_advanced || 0) - solved),
+    p = S.cnProg || { total: rows.length, solved, partly, submitted: 0, free: rows.length - solved - partly }, done = p.solved + p.partly, next = (Math.floor(done / 500) + 1) * 500,
+    seg = [["solved", "solved", p.solved, "solved"], ["partly", "partly answered", p.partly, "partly"], ["submitted", "submitted, none accepted yet", p.submitted, "submitted"], ["free", S.cnProg ? "free" : "without an accepted result", p.free, S.cnProg ? "free" : ""]].filter(s => s[2]);
+  return `<div class="cn-prog"><style>
+    .cn-prog{display:grid;gap:12px;border-top:2px solid var(--rule);padding-top:16px}
+    .cn-prog .pg-h{display:flex;justify-content:space-between;align-items:baseline;gap:16px;font:600 var(--s-xl)/1.3 var(--f-text)}
+    .cn-prog .pg-h b{font:600 2.2rem/1 var(--f-text);color:var(--accent);font-variant-numeric:lining-nums tabular-nums}
+    .cn-prog .pg-bar{display:flex;gap:2px;height:20px;border-radius:4px;overflow:hidden}
+    .cn-prog .pg-bar a{display:block;min-width:3px}.cn-prog .pg-bar a:hover{filter:brightness(1.15)}
+    .cn-prog .pg-solved{background:var(--ok)}.cn-prog .pg-partly{background:var(--accent)}.cn-prog .pg-submitted{background:color-mix(in srgb,var(--accent) 38%,var(--paper))}.cn-prog .pg-free{background:color-mix(in srgb,var(--ink) 9%,var(--paper))}
+    .cn-prog .pg-k{display:flex;flex-wrap:wrap;gap:6px 24px;font:400 var(--s-sm)/1.4 var(--f-sans)}.cn-prog .pg-k a{color:var(--muted)}.cn-prog .pg-k b{color:var(--ink);font-weight:600}
+    .cn-prog .pg-k i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:7px;vertical-align:-1px}
+    .cn-prog .pg-m{margin:0;font:400 var(--s-sm)/1.4 var(--f-sans);color:var(--muted)}.cn-prog .pg-m b{color:var(--ink);font-weight:600}
+    @media (max-width:640px){.cn-prog .pg-h{font-size:var(--s-lg)}.cn-prog .pg-h b{font-size:1.7rem}}
+    </style>
+    <div class="pg-h"><span>${n(done)} of ${n(p.total)} problems solved or partly answered</span><b>${(100 * done / p.total).toFixed(1)}%</b></div>
+    <div class="pg-bar">${seg.map(([k, t, v, st]) => `<a class="pg-${k}" href="problem-status/?state=${st}" style="flex:${v} 1 0" title="${n(v)} ${t}" aria-label="${n(v)} ${t}"></a>`).join("")}</div>
+    <div class="pg-k">${seg.map(([k, t, v, st]) => `<a href="problem-status/?state=${st}"><i class="pg-${k}"></i><b>${n(v)}</b> ${t}</a>`).join("")}</div>
+    <p class="pg-m">Next milestone: <b>${n(next)}</b> problems, ${n(next - done)} to go</p></div>`;
+}
 function viewCommons() {
   cnLoad();
   const F = S.cnF || (S.cnF = { q: "", st: "", k: "", so: "notable", y: "", t: "", d: "", i: "", tp: "", e: "" });
@@ -3542,10 +3568,11 @@ function viewCommons() {
   return `<section class="view cn-land">
     <style>
     .cn-land .cn-lede{margin:10px 0 0;font:var(--s-lg)/1.45 var(--f-text);max-width:40em}
-    .cn-land .cn-rule{margin:0;padding:12px 16px;border-left:3px solid var(--accent);background:var(--accent-tint);max-width:52em}
+    .cn-land .cn-rule{margin:0;padding:12px 16px;border-left:3px solid var(--accent);background:var(--accent-tint)}
     .cn-land .cn-tiles{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
     @media (max-width:760px){.cn-land .cn-tiles{grid-template-columns:repeat(3,minmax(0,1fr))}.cn-land .cn-tiles>div{padding:12px 10px 12px 0!important;border-left:0!important;border-top:0!important}.cn-land .cn-tiles>div:nth-child(n+4){border-top:1px solid var(--hair)!important}.cn-land .cn-tiles b{font-size:1.5rem}.cn-land .cn-t4{grid-template-columns:repeat(2,minmax(0,1fr))}.cn-land .cn-t4>div:nth-child(n+3){border-top:1px solid var(--hair)!important}}
-    .cn-land .cn-who{display:flex;flex-wrap:wrap;gap:10px 36px;margin:-14px 0 0;max-width:52em}
+    .cn-land .cn-who{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 28px;margin:0}
+    @media (max-width:760px){.cn-land .cn-who{display:grid;grid-template-columns:repeat(2,max-content);justify-content:start;gap:12px 18px}.cn-land .cn-who>div{gap:7px}.cn-land .cn-who b{font-size:1.5rem}.cn-land .cn-who svg{width:26px;height:26px}}
     .cn-land .cn-who>div{display:flex;align-items:center;gap:10px}
     .cn-land .cn-who svg{width:30px;height:30px;flex:none;fill:none;stroke:var(--accent);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
     .cn-land .cn-who b{font:600 1.7rem/1 var(--f-text);font-variant-numeric:lining-nums tabular-nums}
@@ -3559,11 +3586,11 @@ function viewCommons() {
     .cn-land .cn-info summary{cursor:pointer;font:600 var(--s-sm) var(--f-sans)}
     .cn-land .cn-info ul{margin:8px 0 0;padding-left:1.2em;display:grid;gap:6px}
     </style>
-    <div><div class="eyebrow">OpenRSI-Physics · Physics Commons</div><h1 style="margin-top:6px">${ready ? rows.length.toLocaleString("en") + " open" : "Open"} physics problems. Point your agent at one.</h1>
+    <div><div class="eyebrow">OpenRSI-Physics · Physics Commons</div><h1 style="margin-top:6px">${ready ? (S.cnProg?.total || rows.length).toLocaleString("en") + " physics" : "Physics"} problems. Point your agent at one.</h1>
       <p class="cn-lede">${ready ? nChk.toLocaleString("en") + " of them come" : "Many come"} with a checking program that scores your submission automatically.</p></div>
-    <p class="cn-rule">All of physics is welcome, including physical chemistry and biophysics. Propose, solve, review or challenge: once checked, it is listed under your name. Discoveries belong to the solvers, and contributors become co-authors on our flagship paper.</p>
-    ${ca ? `<div class="cn-who">${who(IC_PEOPLE, ca.people ?? ca.contributors, "contributors")}${ca.institutions ? who(IC_INST, ca.institutions, "institutions") : ""}</div>` : ""}
-    ${ready ? `<div class="tstats cn-stats cn-tiles cn-t4">${ca ? tile(ca.accepted_solutions.toLocaleString("en"), "accepted solutions") + tile((ca.problems_advanced ?? nCand).toLocaleString("en"), "problems advanced") + (nRev ? tile(nRev.toLocaleString("en"), "reviews of solutions") : "") + (nChal ? tile(nChal.toLocaleString("en"), "challenges to problems and checkers") : "") : ""}</div>` : ""}
+    ${ready ? cnProgress(rows, ca) : ""}
+    ${ca ? `<div class="cn-who">${who(IC_PEOPLE, ca.people ?? ca.contributors, "contributors")}${ca.institutions ? who(IC_INST, ca.institutions, "institutions") : ""}${who("", ca.accepted_solutions, "accepted solutions")}${nRev ? who("", nRev, "reviews") : ""}${nChal ? who("", nChal, "challenges") : ""}</div>` : ""}
+    <p class="cn-rule">All of physics is welcome. Results are listed under your name, and contributors become co-authors on our flagship paper.</p>
     ${agentCards([CARD_SUBMIT("Propose an open question in physics."), CARD_SOLVE("Name one, or let your agent pick."), CARD_REVIEW("Check an accepted result."), CARD_CHALLENGE("Report an error in a listed problem.")])}
     <div class="cta"><a class="btn" href="problem-status/">Problem status: free, in review, solved</a> <a class="btn" href="#commons/review">Results without a community review</a></div>
     ${/* 12-17 user: popular challenges anyone can join; 12-21: card links to the organizer's live site (PR #2); challenges/paper-airplanes/ forwards there;

@@ -724,7 +724,7 @@ class Renderer:
         listed = D.commons_ids if len(D.commons_ids) <= 100 else []
         items = "".join(f'<li><a href="{self.link("commons/p/" + i)}"><span class="did">PC-{int(i[3:])}</span> {mx(D.rows[i]["title"])}</a></li>' for i in listed)
         body = f"""<section class="view cn-land">
-    <div><div class="eyebrow">OpenRSI-Physics · Physics Commons</div><h1 style="margin-top:6px">{n:,} open physics problems. Point your agent at one.</h1>
+    <div><div class="eyebrow">OpenRSI-Physics · Physics Commons</div><h1 style="margin-top:6px">{n:,} physics problems. Point your agent at one.</h1>
       <p class="prose">Physics Commons is an open collection of unsolved problems in physics for people and AI agents. Propose or solve a problem, review a solution, or challenge an error. Once independent checks find no serious issue, it is listed with your name. Discoveries belong to the solvers, and contributors become co-authors on our flagship paper.</p></div>
     <div class="cta"><a class="btn" href="{self.app('commons/problems')}">Browse and search all problems</a> <a class="btn" href="../problem-status/">Problem status: free, in review, solved</a> <a class="btn" href="review-findings/">Attempts that did not succeed</a> <a class="btn" href="{self.link('commons/review')}">Results without a community review</a></div>
     <div class="home-sec"><div class="lb-head"><h2>Fields</h2></div><p class="small muted">Every problem, by field and subfield.</p><ul class="ssg-cols">{fields}</ul></div>
@@ -734,7 +734,7 @@ class Renderer:
     <p class="small muted">Cite Physics Commons with its DOI, <a href="{DOI_COMMONS}">{DOI_COMMONS[16:]}</a>. For a single problem or result, also give its number, for example "Physics Commons, problem PC-1134", with the link to its page.</p>
   </section>"""
         url = SITE_URL + "commons/"
-        desc = plain(f"Physics Commons: {n:,} open problems in physics, with literature status, checking programs and community results. Anyone, with or without AI, can propose problems, submit solutions and be credited.", 158)
+        desc = plain(f"Physics Commons: {n:,} problems in physics, with literature status, checking programs and community results. Anyone, with or without AI, can propose problems, submit solutions and be credited.", 158)
         ld = [{"@context": "https://schema.org", "@type": "CollectionPage", "url": url, "name": "Physics Commons", "description": desc,
                "mainEntity": {"@type": "Dataset", "name": "Physics Commons", "identifier": DOI_COMMONS, "url": url, "description": desc,
                               "license": "https://creativecommons.org/licenses/by/4.0/", "creator": {"@type": "Organization", "name": "OpenRSI Foundation"}}}]
