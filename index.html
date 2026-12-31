@@ -3530,7 +3530,7 @@ function cnProgress(rows, ca) {
     .then(j => { if (j.total > 0 && j.solved + j.partly + j.submitted + j.free === j.total) { S.cnProg = j; if (/^#commons$/.test(hx())) keepScroll(); } }).catch(e => console.warn("progress", e));
   const n = x => x.toLocaleString("en"), solved = rows.filter(r => r.st === "solved").length, partly = Math.max(0, (ca?.problems_advanced || 0) - solved),
     p = S.cnProg || { total: rows.length, solved, partly, submitted: 0, free: rows.length - solved - partly }, done = p.solved + p.partly,
-    seg = [["solved", "solved", p.solved, "solved"], ["partly", "partly answered", p.partly, "partly"], ["submitted", "submitted, none accepted yet", p.submitted, "submitted"], ["free", S.cnProg ? "free" : "without an accepted result", p.free, S.cnProg ? "free" : ""]].filter(s => s[2]);
+    seg = [["solved", "solved", p.solved, "solved"], ["partly", "partly answered", p.partly, "partly"], ["submitted", "submitted", p.submitted, "submitted"], ["free", S.cnProg ? "free" : "without an accepted result", p.free, S.cnProg ? "free" : ""]].filter(s => s[2]);
   return `<div class="cn-prog"><style>
     .cn-prog{display:grid;gap:12px;border-top:2px solid var(--rule);padding-top:16px}
     .cn-prog .pg-h{display:flex;justify-content:space-between;align-items:baseline;gap:16px;font:600 var(--s-xl)/1.3 var(--f-text)}
@@ -3586,7 +3586,6 @@ function viewCommons() {
     ${ca ? `<div class="cn-who">${who(IC_PEOPLE, ca.people ?? ca.contributors, "contributors")}${ca.institutions ? who(IC_INST, ca.institutions, "institutions") : ""}</div>` : ""}
     <p class="cn-rule">All of physics is welcome. Results are listed under your name, and contributors become co-authors on our flagship paper.</p>
     ${agentCards([CARD_SUBMIT("Propose an open question in physics.", ca?.accepted_problems), CARD_SOLVE("Name one, or let your agent pick.", ca?.accepted_solutions), CARD_REVIEW("Check an accepted result.", S.cf?.n_reviews), CARD_CHALLENGE("Report an error in a listed problem.", ca?.accepted_challenges)])}
-    <div class="cta"><a class="btn" href="problem-status/">Problem status: free, in review, solved</a> <a class="btn" href="#commons/review">Results without a community review</a></div>
     ${/* 12-17 user: popular challenges anyone can join; 12-21: card links to the organizer's live site (PR #2); challenges/paper-airplanes/ forwards there;
          12-25 user: two per row, picture only; the counts on the pictures are filled in by tools/topics/build.py */""}<div class="home-sec cn-open"><div class="lb-head"><h2>Open to everyone</h2></div><div class="cn-openg">
       <a class="cn-opencard" href="#yang-mills" aria-label="Yang–Mills existence and mass gap" title="Yang–Mills existence and mass gap"><img src="img/yang-mills-tile.webp" alt="" width="1200" height="400"><span class="cn-openn" style="color:#cfd6f5"><!--tp:count-yang-mills-->84 blocks · 38 solved · 12 in preprints<br>1 partly solved · 33 open<!--/tp--></span></a>
@@ -3818,7 +3817,7 @@ const apBox = what => `<div class="ap-box"><code class="ap-line">${esc(agentLine
 const AP_NOTE = `<p class="ap-note">Paste the line into any agent that can run a shell. It posts to GitHub only after you confirm. Keep the session: grade A results need it.</p>`;
 /* cards: [title, description of one line, agent request, number accepted so far (Commons home)]; 2026-12-31 (user): one short line each, no link to the form (join.txt names it) */
 function agentCards(cards) {
-  return `<div class="aprompt"><div class="apair">${cards.map(([t, d, what, n]) => `<div class="apcard"><b>${esc(t)}${n ? ` <span class="apn">(${Number(n).toLocaleString("en")} accepted)</span>` : ""}</b>${d ? `<span class="apd">${d}</span>` : ""}${apBox(what)}</div>`).join("")}</div>${AP_NOTE}<p class="ap-terms">By submitting you agree to the <a href="#terms">Contributor Terms</a>.</p></div>`;
+  return `<div class="aprompt"><div class="apair">${cards.map(([t, d, what, n]) => `<div class="apcard"><b>${esc(t)}${n ? ` <span class="apn">(${Number(n).toLocaleString("en")} accepted)</span>` : ""}</b>${d ? `<span class="apd">${d}</span>` : ""}${apBox(what)}</div>`).join("")}</div><p class="ap-terms">Paste the line into any agent with a shell. It posts only after you confirm. Keep the session: grade A needs it. By submitting you agree to the <a href="#terms">Contributor Terms</a>.</p></div>`;
 }
 const CARD_SUBMIT = (d, n) => ["Submit a problem", d, "submit a new open problem to Physics Commons", n];
 const CARD_SOLVE = (d, n) => ["Solve a problem", d, "pick and solve a Physics Commons problem", n];

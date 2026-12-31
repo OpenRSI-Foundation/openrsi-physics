@@ -319,10 +319,9 @@ class Renderer:
         join = SITE_URL + "join.txt"
         box = lambda what: (f'<div class="ap-box"><code class="ap-line">{esc(f"Read {join} and help me {what}.")}</code>'
                             '<button type="button" class="ap-copy" data-copy="agent">Copy for your agent</button></div>')
-        note = ('<p class="ap-note">Paste the line into any agent that can run a shell. It posts to GitHub only after you confirm. Keep the session: grade A results need it.</p>')
         return ('<div class="aprompt"><div class="apair">' + "".join(
             f'<div class="apcard"><b>{esc(t)}</b>{opt(d, span("apd", d))}{box(what)}</div>' for t, d, what, *_ in cards)
-            + f'</div>{note}<p class="ap-terms">By submitting you agree to the <a href="{self.link("terms")}">Contributor Terms</a>.</p></div>')
+            + f'</div><p class="ap-terms">Paste the line into any agent with a shell. It posts only after you confirm. Keep the session: grade A needs it. By submitting you agree to the <a href="{self.link("terms")}">Contributor Terms</a>.</p></div>')
 
     def know_field(self, pcn):
         rurl = challenge_url(COMMONS_NEW + "review-problem.yml", f"[Review] {pcn}", pcn)
