@@ -19,6 +19,30 @@
   [
    "nearby",
    "Nearby parameters and limits"
+  ],
+  [
+   "ba",
+   "Definitions and exact identities"
+  ],
+  [
+   "bb",
+   "Half filling and comparison systems"
+  ],
+  [
+   "bc",
+   "Bounds and certificates"
+  ],
+  [
+   "bd",
+   "Observable benchmarks"
+  ],
+  [
+   "be",
+   "New follow-ups to accepted work"
+  ],
+  [
+   "bf",
+   "Order and competing phases"
   ]
  ],
  "problems": {
@@ -47,21 +71,23 @@
   {
    "id": "H2",
    "title": "Can a paired state match the stripe on 16×16?",
-   "status": "open",
+   "status": "partial",
    "check": "Sampled",
    "group": "start",
    "problem": "PC-004354",
    "goal": "A fixed wave function on the periodic 16×16 lattice with 224 electrons, energy <i>E</i> + 3σ below −0.7601 and pair order <i>Q</i><sub>16</sub> − 3σ at least 0.001. Both are measured on fresh samples.",
    "known": "Best paired state: −0.75878(2) with <i>Q</i><sub>16</sub> ≈ 0.0013. Best stripe: −0.760115(11) with <i>Q</i><sub>16</sub> ≈ 0.00014. <a href=\"https://arxiv.org/abs/2610.30321\">Chen et al. 2026</a>",
    "also": "",
-   "sofar": "",
+   "sofar": "Huang (<a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/9337\">#9337</a>) met the pairing target with Q16 = 0.004658(68) but missed the energy target at −0.698063(499) per site. Kuang (<a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/13718\">#13718</a>) showed that beating −0.7601 requires at least 43 fractionally occupied natural spin orbitals.",
    "nocount": "Pair correlations without the background subtracted. A plain Slater determinant with no pairing can already give up to <i>P</i><sub>16</sub> = 0.0017; the free Fermi sea gives 0.0007.",
    "best": "",
    "targets": [],
    "related": [
     "H1",
     "H9",
-    "H10"
+    "H10",
+    "H48",
+    "H54"
    ]
   },
   {
@@ -96,38 +122,40 @@
     ]
    ],
    "related": [
-    "H1"
+    "H1",
+    "H55"
    ]
   },
   {
    "id": "H5",
    "title": "Pair order from weakly linked plaquettes",
-   "status": "open",
+   "status": "partial",
    "check": "Lean or expert review",
    "group": "start",
    "problem": "PC-004354",
    "goal": "Cut the lattice into 2×2 plaquettes with hopping 1 inside and <i>s</i> between them, at hole doping 1/4. Prove long-range d-wave order in the ground states at a fixed small <i>s</i> &gt; 0 as the lattice grows.",
    "known": "Second-order theory gives bosonic hole pairs (<a href=\"https://arxiv.org/abs/cond-mat/0601113\">Tsai and Kivelson 2006</a>). It favours pair order below <i>U</i> ≈ 2.7 and charge order above (<a href=\"https://arxiv.org/abs/0706.0761\">Yao, Tsai and Kivelson 2007</a>). The pair binding is at most 0.039, near <i>U</i> = 2.46. <a href=\"https://arxiv.org/abs/2611.03241\">Chadha et al. 2026</a> prove Néel order at a discrete set of anisotropies, with windows about 0.002 wide. Related work: <a href=\"https://github.com/concorde-blade/PROMETHEUS-2D-Repulsive-Hubbard\">PROMETHEUS</a> on the same lattice, assuming an order bound for the Heisenberg model; <a href=\"https://github.com/arhancanli/physics-papers\">Canli</a> and <a href=\"https://doi.org/10.5281/zenodo.25488484\">Cao</a> on other lattices.",
    "also": "",
-   "sofar": "At <i>U</i> = 1 and every fixed small <i>s</i>, neighbouring plaquettes have average pair coherence at least 0.8 on all large lattices. <a href=\"https://github.com/OpenRSI-Foundation/hubbard-2d-lean/tree/main/H05-plaquette-coherence\">Lean proof</a>, Claude Opus 5.6, 1.1&nbsp;h. At <i>U</i> ≈ 2.635, blocks of plaquettes up to size <i>s</i><sup>−<i>a</i></sup> are ordered, with <i>a</i> just below 2. <a href=\"https://github.com/OpenRSI-Foundation/hubbard-2d-lean/tree/main/H05-plaquette-order-to-range\">Lean proof</a>, Claude Opus 5.6, 24&nbsp;h. Long-range order when <i>s</i> goes to zero before the lattice grows. <a href=\"https://github.com/OpenRSI-Foundation/hubbard-2d-lean/tree/main/H05-plaquette-iterated-order\">Lean proof</a>, Claude Opus 5.6, 24&nbsp;h.",
+   "sofar": "Huang (<a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/10299\">#10299</a>) pinned down the crossover in the effective plaquette model to U ≈ 2.634704. At fixed weak hopping, Kuang (<a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/13515\">#13515</a>) constructed low-energy states with long-range d-wave order.",
    "nocount": "Pair binding alone, which holds up to <i>U</i> ≈ 4.58. Sending <i>s</i> to zero before the lattice size to infinity is a weaker result.",
    "best": "Order on finite blocks, and when <i>s</i> → 0 first (Lean)",
    "targets": [],
    "related": [
-    "H1"
+    "H1",
+    "H70"
    ]
   },
   {
    "id": "H9",
    "title": "Which state is lower, stripe or d&#8209;wave?",
-   "status": "open",
+   "status": "solved",
    "check": "Data and expert review",
    "group": "start",
    "problem": "PC-004354",
    "goal": "On one lattice, start from a stripe, a uniform paired state and a coexisting state, with equal optimization effort and at least two accuracy levels. Report energy differences, variances, pair order and structure factors. Show that the order of energies is stable, or identify what reverses it. Filled stripes have charge period 8 and spin period 16, so periodic squares need <i>L</i> a multiple of 16. Rectangles whose side across the stripes is a multiple of 16, or a π spin twist (phases ±π/2 for up and down), are also accepted.",
    "known": "The paired state lies 0.0013 higher on 16×16 and 0.0030 higher on 32×32, and its variance is two to four times larger. <a href=\"https://arxiv.org/abs/2610.30321\">Chen et al. 2026</a>",
    "also": "",
-   "sofar": "",
+   "sofar": "On 16×16, Huang (<a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/9337\">#9337</a>) found the lowest energy from the paired start at both accuracy levels. In Kuang’s tests (<a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/14672\">#14672</a>), adding ten stripe fields moved the stripe from highest to lowest energy in both runs.",
    "nocount": "Subtracting energies from different lattices, or treating the variance as a strict error bar. Sides that are multiples of 16 favour stripes of period 8.",
    "best": "",
    "targets": [],
@@ -148,7 +176,7 @@
    "goal": "The central question. An extrapolation needs at least three sizes, the boundary conditions, the order of limits, and the result with the smallest size left out. Filled stripes have charge period 8 and spin period 16, so periodic squares need <i>L</i> a multiple of 16. Rectangles whose side across the stripes is a multiple of 16, or a π spin twist (phases ±π/2 for up and down), are also accepted.",
    "known": "Zero in the lowest states found, 0.0383(8) in a slightly higher one. <a href=\"https://arxiv.org/abs/2610.30321\">Chen et al. 2026</a>; <a href=\"https://arxiv.org/abs/1910.08931\">Qin et al. 2020</a>",
    "also": "",
-   "sofar": "",
+   "sofar": "Kuang (<a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/14114\">#14114</a>) showed that a kink in the energy versus density at 7/8 would rule out d-wave order. A second test uses transitions that add or remove two electrons.",
    "nocount": "",
    "best": "",
    "targets": [],
@@ -183,79 +211,83 @@
    "best": "",
    "targets": [],
    "related": [
-    "H6"
+    "H6",
+    "H25"
    ]
   },
   {
    "id": "H6",
    "title": "A temperature above which pairing decays fast",
-   "status": "partial",
+   "status": "solved",
    "check": "Lean or expert review",
    "group": "pairing",
    "problem": "PC-004354",
    "goal": "Find a low <i>T</i> such that at all higher temperatures d-wave correlations decay at least as fast as distance<sup>−1/4</sup>, with a constant that does not depend on the lattice size. Targets: <i>T</i> = 0.35 and 0.25 are reached; next 0.20.",
    "known": "The method of <a href=\"https://arxiv.org/abs/cond-mat/9709068\">Koma and Tasaki</a> gives power-law bounds at every <i>T</i> &gt; 0. The kinetic energy bounds the transition temperature from above (<a href=\"https://arxiv.org/abs/1811.12428\">Hazra, Verma and Randeria 2019</a>).",
    "also": "",
-   "sofar": "The decay holds for <i>T</i> ≥ 0.24983 (<a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/6492\">#6492</a>, AI-checked), and for <i>T</i> ≥ 0.25 at every fixed electron number and in the grand canonical state (<a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/6249\">#6249</a>, AI-checked). The best Lean proof reaches <i>T</i> ≥ 0.287. <a href=\"https://github.com/OpenRSI-Foundation/hubbard-2d-lean/tree/main/H06-pair-decay\">Lean proof</a>, Claude Opus 5.6, 24&nbsp;h.",
+   "sofar": "On even square tori, Wang (<a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/6249\">#6249</a>) proved uniform d-wave pair decay with exponent above 1/4 for T ≥ 0.25. Huang (<a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/9451\">#9451</a>) extended the result to T ≥ 0.245, including arbitrary fixed numbers of up and down electrons.",
    "nocount": "A bound on the decay exponent read as the transition temperature.",
    "best": "Proved for every <i>T</i> ≥ 0.24983 (<a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/6492\">#6492</a>)",
    "targets": [
     [
      "<i>T</i> = 0.35",
-     1
+     true
     ],
     [
      "0.25",
-     1
+     true
     ],
     [
      "0.20",
-     0
+     true
     ]
    ],
    "related": [
-    "H4"
+    "H4",
+    "H57",
+    "H68"
    ]
   },
   {
    "id": "H7",
    "title": "Is there a charge gap at doping 1/8?",
-   "status": "open",
+   "status": "partial",
    "check": "Expert review",
    "group": "pairing",
    "problem": "PC-004354",
    "goal": "Decide whether <i>E</i>(<i>N</i>+2) + <i>E</i>(<i>N</i>−2) − 2<i>E</i>(<i>N</i>) stays above a positive constant for large lattices.",
    "known": "Long-range pair order forces this gap to vanish. <a href=\"https://arxiv.org/abs/2105.10692\">Tasaki and Watanabe 2021</a>. A charge gap excludes d-wave pair order at zero temperature (<a href=\"https://arxiv.org/abs/cond-mat/9801243\">Su and Suzuki 1998</a>).",
    "also": "The gap per hole of a whole filled stripe, [<i>E</i>(<i>N</i>+<i>L</i>) + <i>E</i>(<i>N</i>−<i>L</i>) − 2<i>E</i>(<i>N</i>)]/<i>L</i>. A two-particle gap alone does not show that the density is locked, since the stripe spacing can change (<a href=\"https://arxiv.org/abs/1701.00054\">Zheng et al. 2017</a>).",
-   "sofar": "",
+   "sofar": "In the large-lattice limit, Huang (<a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/9204\">#9204</a>) bounded the two-particle gap by 18.67209 for all U ≥ 0. Kuang (<a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/9465\">#9465</a>) lowered the ceiling to 9.14 at U = 8.",
    "nocount": "A vanishing gap as proof of superconductivity. The implication runs one way.",
    "best": "",
    "targets": [],
    "related": [
-    "H1"
+    "H1",
+    "H24"
    ]
   },
   {
    "id": "H20",
    "title": "No hidden on-site pairs: the smallest pseudospin",
-   "status": "partial",
+   "status": "solved",
    "check": "Lean or expert review",
    "group": "pairing",
    "problem": "PC-004354",
    "goal": "Show that every ground state at doping 1/8 has the smallest pseudospin its electron number allows, so that it contains no on-site pairs of momentum (π,π). Targets: every <i>U</i> ≥ 4, then every <i>U</i> &gt; 0.",
    "known": "<a href=\"https://arxiv.org/abs/1712.02694\">Boretsky, Cohn and Freericks</a> state the property away from half filling as unproved. A preprint argues for it at every <i>U</i> &gt; 0 (<a href=\"https://arxiv.org/abs/2604.25712\">Carmelo 2026</a>).",
    "also": "",
-   "sofar": "Proved for every <i>U</i> ≥ 6.293 and every lattice with <i>L</i> ≥ 32. <a href=\"https://github.com/OpenRSI-Foundation/hubbard-2d-lean/tree/main/H20-pseudospin\">Lean proof</a>, Claude Opus 5.6, 24&nbsp;h.",
+   "sofar": "For L divisible by four, Bai (<a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/11124\">#11124</a>) proved minimum pseudospin in every ground state for U &gt; 0 and L ≥ 132. For U ≥ 4, L ≥ 68 suffices.",
    "nocount": "Absence of on-site pairs as a statement about d-wave pairs.",
    "best": "Proved for <i>U</i> ≥ 6.293 (Lean)",
    "targets": [
     [
      "every <i>U</i> ≥ 4",
-     0
+     true
     ],
     [
      "every <i>U</i> &gt; 0",
-     0
+     true
     ]
    ],
    "related": [
@@ -272,57 +304,59 @@
    "goal": "Report the peak positions and heights of the charge and spin structure factors and how they change with size, and pairing along and across the stripes. Pure stripes, uniform pairing, coexistence and unresolved are all valid answers.",
    "known": "Most methods find filled stripes of period 8. <a href=\"https://arxiv.org/abs/2101.07045\">Sorella 2023</a> finds period 7 slightly lower. <a href=\"https://arxiv.org/abs/2611.16430\">Shang and Yang 2026</a> find local pairs without coherence across stripes. Filled stripes are also found by <a href=\"https://arxiv.org/abs/1701.00054\">Zheng et al. 2017</a> and <a href=\"https://arxiv.org/abs/2612.03996\">Shi et al. 2026</a>.",
    "also": "",
-   "sofar": "",
+   "sofar": "Kuang (<a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/13967\">#13967</a>) found the charge phase within 45° of twice the spin phase in 8,153 of 8,192 archived 32×32 samples. The data leave the difference in pairing along and across stripes unresolved.",
    "nocount": "",
    "best": "",
    "targets": [],
    "related": [
     "H1",
     "H9",
-    "H19"
+    "H19",
+    "H62"
    ]
   },
   {
    "id": "H10",
    "title": "A lower energy on 16×16",
-   "status": "partial",
+   "status": "solved",
    "check": "Sampled",
    "group": "stripes",
    "problem": "PC-004354",
    "goal": "A fixed wave function on the periodic 16×16 lattice with <i>E</i> + 3σ below −0.7603. This is the reference energy for H2 and H9.",
    "known": "−0.760115(11). <a href=\"https://arxiv.org/abs/2610.30321\">Chen et al. 2026</a>",
    "also": "",
-   "sofar": "One Lanczos step on a published neural state gives a sampled energy of −0.76072(13) per site, so <i>E</i> + 3σ = −0.76034, below the target (<a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/9755\">#9755</a>, AI-checked). The energy was recomputed from the archived samples; a second, independent sampling run is still missing.",
+   "sofar": "For a fixed one-step Lanczos state on 16×16, Huang (<a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/9755\">#9755</a>) obtained E + 3σ = −0.7603447 per site. Using the published mean energy as input, Abylkairov (<a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/13477\">#13477</a>) obtained −0.760444.",
    "nocount": "Extrapolated or projected energies, and the lowest of many sampling runs.",
    "best": "<i>E</i> + 3σ = −0.76034 (<a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/9755\">#9755</a>)",
    "targets": [
     [
      "<i>E</i> + 3σ below −0.7603",
-     1
+     true
     ],
     [
      "confirmed by an independent sampling run",
-     0
+     true
     ]
    ],
    "related": [
     "H2",
     "H9",
     "H11",
-    "H13"
+    "H13",
+    "H48"
    ]
   },
   {
    "id": "H11",
    "title": "Entry problem: 8×8 with open edges",
-   "status": "partial",
+   "status": "solved",
    "check": "Sampled or exact contraction",
    "group": "stripes",
    "problem": "PC-004354",
    "goal": "Reproduce the energy per site with 28 electrons of each spin, with an error bar and code that others can run.",
    "known": "−0.69928(3) with <a href=\"https://arxiv.org/abs/2502.13454\">tensor networks</a>; −0.69952 with a <a href=\"https://arxiv.org/abs/2507.02644\">neural network state</a>, listed without an error bar.",
    "also": "",
-   "sofar": "",
+   "sofar": "Abylkairov (<a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/10052\">#10052</a>) supplied code and measured −0.69976 ± 0.00013 per site on the open 8×8 lattice. Kuang (<a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/10409\">#10409</a>) proved the energy per site exceeds −0.808900.",
    "nocount": "",
    "best": "",
    "targets": [],
@@ -346,19 +380,20 @@
    "targets": [
     [
      "width 0.02 per site",
-     1
+     true
     ],
     [
      "10<sup>−4</sup>",
-     1
+     true
     ],
     [
      "10<sup>−8</sup>",
-     1
+     true
     ]
    ],
    "related": [
-    "H13"
+    "H13",
+    "H41"
    ]
   },
   {
@@ -386,7 +421,9 @@
    ],
    "related": [
     "H10",
-    "H12"
+    "H12",
+    "H55",
+    "H56"
    ]
   },
   {
@@ -414,25 +451,29 @@
    ],
    "related": [
     "H1",
-    "H8"
+    "H8",
+    "H55",
+    "H62"
    ]
   },
   {
    "id": "H14",
    "title": "Weaker repulsion: <i>U</i> = 4, doping 1/6",
-   "status": "open",
+   "status": "partial",
    "check": "Data and expert review",
    "group": "nearby",
    "problem": "PC-004354",
    "goal": "Obtain the same order parameter from long-distance correlations and from the response to a pairing field that is then removed, with error at most 0.002. Match the normalization and the order of limits first.",
    "known": "<a href=\"https://arxiv.org/abs/1910.08931\">Qin et al. 2020</a> find 0.006(4). <a href=\"https://arxiv.org/abs/2511.07566\">Roth et al. 2025</a> (v2, December 2026) find results consistent with a uniform d-wave superconductor in the mesoscopic regime with a large pair-coherence length. Their momentum-space pairing correlation is accepted as a second measure.",
    "also": "",
-   "sofar": "Partial result <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/9029\">#9029</a> (AI-checked): normalization factors between the two published pairing measures, a shared open-shell degeneracy on the two clusters used, and a fit-form bias of about 0.003 in the linear zero-field extrapolation at <i>U</i> = 0. No new value of the order parameter.",
+   "sofar": "Huang (<a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/9029\">#9029</a>) matched the normalization at U = 4 and showed why the field must be removed last. Kuang (<a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/10610\">#10610</a>) proved that if the field response vanishes, so do both zero-field pairing measures.",
    "nocount": "",
    "best": "",
    "targets": [],
    "related": [
-    "H1"
+    "H1",
+    "H50",
+    "H64"
    ]
   },
   {
@@ -450,7 +491,9 @@
    "best": "One table on cylinders and tori (<a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/7185\">#7185</a>); order in the plane unresolved",
    "targets": [],
    "related": [
-    "H1"
+    "H1",
+    "H49",
+    "H63"
    ]
   },
   {
@@ -468,7 +511,13 @@
    "best": "Charge gap proved for <i>U</i> ≥ 12 on large even lattices (<a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/6406\">#6406</a>)",
    "targets": [],
    "related": [
-    "H1"
+    "H1",
+    "H29",
+    "H30",
+    "H31",
+    "H32",
+    "H33",
+    "H34"
    ]
   },
   {
@@ -481,7 +530,7 @@
    "goal": "At a large fixed <i>U</i>, decide whether holes at small finite density phase separate. State whether the volume, the low density or the large <i>U</i> limit is taken first.",
    "known": "A preprint reports binding of two holes and coexisting magnetic regions as <i>U</i> grows. <a href=\"https://hexagonmath.org/2612.05912v1\">Goel 2026</a>",
    "also": "",
-   "sofar": "",
+   "sofar": "Sun (<a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/15541\">#15541</a>, <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/15568\">#15568</a>) put the coexistence endpoint below 1/8 for U ≥ 2607t and below 0.00002665 at U = 10¹²t. Kuang (<a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/16055\">#16055</a>) bounded it by a constant times 1/√U.",
    "nocount": "Binding of two holes as evidence for phase separation at finite density.",
    "best": "",
    "targets": [],
@@ -492,19 +541,1028 @@
   {
    "id": "H18",
    "title": "Weak repulsion at doping 1/8",
-   "status": "open",
+   "status": "solved",
    "check": "Lean or expert review",
    "group": "nearby",
    "problem": "PC-004354",
    "goal": "Control the Fermi liquid down to an exponentially small temperature at density 7/8, or prove d-wave order in the ground state for all small <i>U</i>.",
    "known": "Second-order theory predicts d-wave pairing (<a href=\"https://arxiv.org/abs/1002.0591\">Raghu et al. 2010</a>). Rigorous control exists at low density (<a href=\"https://arxiv.org/abs/cond-mat/0507686\">Benfatto et al. 2006</a>).",
    "also": "",
-   "sofar": "For small <i>U</i>, the energy per site follows second-order theory up to an error of order <i>U</i><sup>8/3−ε</sup>, and the pair density is at most of that order. <a href=\"https://github.com/OpenRSI-Foundation/hubbard-2d-lean/tree/main/H18-weak-coupling\">Lean proof</a>, Claude Opus 5.6, 24&nbsp;h.",
+   "sofar": "At density 7/8 and weak repulsion, Bai (<a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/8618\">#8618</a>) established Fermi-liquid behavior down to T = exp(−c/U²). Kuang (<a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/13628\">#13628</a>) found a leading d-wave mode in the pairing interaction down to T = exp(−a/U).",
    "nocount": "",
    "best": "Energy controlled to second order in <i>U</i> (Lean)",
    "targets": [],
    "related": [
-    "H1"
+    "H1",
+    "H67"
+   ]
+  },
+  {
+   "id": "H21",
+   "title": "Charge sectors, spin multiplets and the half-filling shift",
+   "status": "solved",
+   "check": "Proof review",
+   "group": "ba",
+   "problem": "PC-004354",
+   "goal": "Check $[H,\\widehat N]=[H,\\mathbf S]=0$. At fixed $N$ the bottom equals that at $S^z=0$ for even $N$ and $S^z=1/2$ for odd $N$. A spin-$S$ multiplet contributes $2S+1$ states to the canonical partition function. For even $L$, put $H_c(t^\\prime)=H+(U/2)(V-\\widehat N)$. Show that $c_{i\\sigma}\\mapsto(-1)^{i_x+i_y}c_{i\\sigma}^\\dagger$ sends $H_c(t^\\prime)$ to $H_c(-t^\\prime)$, giving $E_c(V+q,t^\\prime)=E_c(V-q,-t^\\prime)$ for the sector minima, $q$ an integer with $|q|\\le V$. For even $L$, $t^\\prime=0$ and $N=V$, check that $\\langle c^\\dagger_{i\\sigma}c_{j\\sigma}\\rangle=\\delta_{ij}/2$ on each sublattice in the full canonical trace for every $\\beta&gt;0$ and in the normalized ground projector.",
+   "known": "Arovas et al. §2, Eqs. (1)–(3), give the conserved charges and particle–hole transform. Xu et al., p. 2 after Eq. (1), specify the reversal of $t^\\prime$ when exchanging electron and hole doping. The centering and sector statements use this transform and the spin multiplet decomposition, also used in <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/5660\">#5660</a> §1 and <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/5491\">#5491</a>. In $H_c$ the on-site term is $(U/2)\\sum_i(n_i-1)^2$. The equal-sublattice identity is the uniform density theorem of Lieb, Loss and McCann, Eqs. (5)–(6), including the zero-temperature trace limit. Sources: <a href=\"https://arxiv.org/pdf/2103.12097v2\" target=\"_blank\" rel=\"noopener\">Arovas et al. 2021. The Hubbard Model</a>; <a href=\"https://arxiv.org/pdf/2303.08376v1\" target=\"_blank\" rel=\"noopener\">Xu et al. 2023. Coexistence of superconductivity with partially filled stripes in the Hubbard model</a>; <a href=\"https://arxiv.org/pdf/cond-mat/9304015v1\" target=\"_blank\" rel=\"noopener\">Lieb et al. 1993. Uniform Density Theorem for the Hubbard Model</a>; <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/5660\" target=\"_blank\" rel=\"noopener\">Jiewen Wang, Physics Commons #5660: H13, certified two-sided bounds −0.85250429 ≤ e(7/8) ≤ −0.708408785 for the infinite square-lattice Hubbard model at U = 8</a>; <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/5491\" target=\"_blank\" rel=\"noopener\">Jiewen Wang, Physics Commons #5491: Sixteen cold canonical values for the 4×4 Hubbard torus with 14 electrons, with estimated errors at most 1/220 of the tolerances</a>.",
+   "also": "Contributions wanted: Lean formalisation, sector enumeration tests.",
+   "sofar": "Scope: All identities have finite-volume scope. Restricting a thermal trace to $S^z=0$ gives incorrect multiplet weights in general. Diagonal hopping connects sites of the same parity.",
+   "nocount": "",
+   "best": "",
+   "targets": [],
+   "related": [
+    "H22",
+    "H23",
+    "H24",
+    "H25",
+    "H26",
+    "H27",
+    "H28",
+    "H29"
+   ]
+  },
+  {
+   "id": "H22",
+   "title": "A canonical energy density independent of the boundary",
+   "status": "solved",
+   "check": "Proof review",
+   "group": "ba",
+   "problem": "PC-004354",
+   "goal": "For any sequence of rectangles with both sides tending to infinity and $N_R/|R|\\to7/8$, show that $E_R(N_R)/|R|$ has the same limit $e$ for open and periodic boundaries. Identify $e$ as $\\inf_R E_R^{\\rm open}(7|R|/8)/|R|$ over rectangles of area divisible by eight.",
+   "known": "Wang <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/5660\">#5660</a>, proof §1 Lemma 0 and §2 Theorem 1, supplies the tiling argument, particle-number adjustment estimate and boundary comparison. Any normalized open-tile trial vector at the exact density gives an upper bound on $e$ by its energy per site. Sources: <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/5660\" target=\"_blank\" rel=\"noopener\">Jiewen Wang, Physics Commons #5660: H13, certified two-sided bounds −0.85250429 ≤ e(7/8) ≤ −0.708408785 for the infinite square-lattice Hubbard model at U = 8</a>.",
+   "also": "Contributions wanted: proof check, Lean formalisation.",
+   "sofar": "Scope: No convergence rate for a long-distance correlator is supplied. A periodic tile energy can include favorable wrap bonds absent in the tiling.",
+   "nocount": "",
+   "best": "",
+   "targets": [],
+   "related": [
+    "H21",
+    "H56"
+   ]
+  },
+  {
+   "id": "H23",
+   "title": "A common normalization for uniform and modulated pair tests",
+   "status": "solved",
+   "check": "Proof review",
+   "group": "ba",
+   "problem": "PC-004354",
+   "goal": "For a translation-invariant state show that $R$ is positive semidefinite and its eigenvalues are $VP_L(q)$ on the torus momentum grid. For any state check that $P_d=\\langle F^\\dagger F\\rangle$ with $F=V^{-1/2}\\sum_{j,a}\\eta_a c_{j\\uparrow}c_{j+a,\\downarrow}$ obeys $P_d=8VP_L(0)$. In a fixed-number state $\\langle D_q\\rangle=0$.",
+   "known": "Direct finite identities from the operators in <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/5653\">#5653</a> and <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/5491\">#5491</a>. The Fourier basis diagonalizes a translation-invariant Gram matrix. Relabeling both orientations of each bond gives $F=\\sqrt{8/V}\\,D_0$. The fixed-number selection rule removes a one-point amplitude, leaving the two-point test available. Sources: <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/5653\" target=\"_blank\" rel=\"noopener\">Xiao Huang, Physics Commons #5653: H3: Exact-certificate upper bound A &lt;= 89/200 (0.445) on 2D Hubbard d-wave pair order at U=8, n=7/8</a>; <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/5491\" target=\"_blank\" rel=\"noopener\">Jiewen Wang, Physics Commons #5491: Sixteen cold canonical values for the 4×4 Hubbard torus with 14 electrons, with estimated errors at most 1/220 of the tolerances</a>; <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/3843\" target=\"_blank\" rel=\"noopener\">Xiao Huang, Physics Commons #3843: Finite local data and near-optimal energy cannot distinguish three pairing orders</a>.",
+   "also": "Contributions wanted: normalization tests, Lean formalisation.",
+   "sofar": "Scope: The factor eight concerns the uniform sum. At nonzero momentum retain both bond orientations and their phases. A peak can vanish under summation at zero momentum. This projected matrix need not detect every pair orbital.",
+   "nocount": "",
+   "best": "",
+   "targets": [],
+   "related": [
+    "H21",
+    "H41",
+    "H50",
+    "H49",
+    "H54",
+    "H55",
+    "H63",
+    "H64"
+   ]
+  },
+  {
+   "id": "H24",
+   "title": "A two-particle energy difference constrains pair order",
+   "status": "solved",
+   "check": "Proof review",
+   "group": "ba",
+   "problem": "PC-004354",
+   "goal": "Put $\\mu_2=E(N+2)-E(N)$ and $g_2=E(N+2)+E(N-2)-2E(N)$. Establish $g_2\\langle O^\\dagger O\\rangle\\le V(A+C|\\mu_2|)$ whenever $\\langle[O,[H,O^\\dagger]]\\rangle\\le AV$ and $|\\langle[O,O^\\dagger]\\rangle|\\le CV$. Take $A,C$ independent of size for fixed local bounds and range.",
+   "known": "Tasaki and Watanabe, Eqs. (8)–(10), (15), “Generalization” and “Lattice fermion systems”, give this charge-two specialization. It is a one-sided inequality even when the discrete curvature is negative. Sources: <a href=\"https://arxiv.org/pdf/2105.10692v3\" target=\"_blank\" rel=\"noopener\">Tasaki and Watanabe 2021. Off-Diagonal Long-Range Order Implies Vanishing Charge Gap</a>.",
+   "also": "Contributions wanted: proof check, explicit local constants.",
+   "sofar": "Scope: To use this for an upper bound on pair weight one needs a positive lower bound for $g_2$. A one-electron addition gap uses a different sector step. Small $g_2$ alone does not diagnose pairing.",
+   "nocount": "",
+   "best": "",
+   "targets": [],
+   "related": [
+    "H7",
+    "H21",
+    "H58"
+   ]
+  },
+  {
+   "id": "H25",
+   "title": "Thermal decay for magnetic and on-site pair correlations",
+   "status": "solved",
+   "check": "Proof review",
+   "group": "ba",
+   "problem": "PC-004354",
+   "goal": "For each fixed $\\beta$ bound $|\\langle S^x_iS^x_j+S^y_iS^y_j\\rangle_\\beta|$ and $|\\langle p_i^\\dagger p_j+\\mathrm{h.c.}\\rangle_\\beta|$ by $C_\\beta(1+|i-j|)^{-\\alpha_\\beta}$ for some $\\alpha_\\beta&gt;0$.",
+   "known": "Koma–Tasaki, theorem (4), (6) and the complex-rotation estimates, give power decay in two dimensions. Their spin normalization can be absorbed in $C_\\beta$. Their note [10] discusses fixed finite pair offsets. Sources: <a href=\"https://arxiv.org/pdf/cond-mat/9709068v1\" target=\"_blank\" rel=\"noopener\">Koma and Tasaki 1997. Decay of Superconducting and Magnetic Correlations in One- and Two-Dimensional Hubbard Models</a>; <a href=\"https://arxiv.org/pdf/cond-mat/9512169v4\" target=\"_blank\" rel=\"noopener\">Tasaki 1997. The Hubbard Model: Introduction and Selected Rigorous Results</a>.",
+   "also": "Contributions wanted: proof check, Lean formalisation.",
+   "sofar": "Scope: This allows algebraic decay. The exponent can tend to zero on cooling. A discrete charge modulation is a different symmetry question.",
+   "nocount": "",
+   "best": "",
+   "targets": [],
+   "related": [
+    "H4",
+    "H21",
+    "H47",
+    "H57",
+    "H68"
+   ]
+  },
+  {
+   "id": "H26",
+   "title": "What a fermionic bootstrap lower bound certifies",
+   "status": "solved",
+   "check": "Proof review",
+   "group": "ba",
+   "problem": "PC-004354",
+   "goal": "Minimize $\\omega(H)/V$ over normalized Hermitian functionals satisfying the CAR reductions, valid sector identities, ground-state stationarity on retained tests, Hamiltonian symmetries preserving the sector and $\\big(\\omega(w_a^\\dagger w_b)\\big)\\succeq0$. Show the infimum is a lower bound on $E(N)/V$. Certify a proposed lower end $b-\\epsilon$ by an identity $H/V-b=\\sum_j B_j^\\dagger B_j+Z+R$ with $\\omega_0(Z)=0$, $|\\omega_0(R)|\\le\\epsilon$ in the normalized ground projector $\\omega_0$.",
+   "known": "Han §2, Eqs. (1)–(3), gives the relaxation. The ground projector is feasible. The second test is the dual certificate evaluated on that projector, including a residual as in <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/5720\">#5720</a> §3 and <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/5660\">#5660</a> §4. A trace identity in this test need only hold after averaging. Sources: <a href=\"https://arxiv.org/pdf/2006.06002v2\" target=\"_blank\" rel=\"noopener\">Han 2020. Quantum Many-body Bootstrap</a>; <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/5660\" target=\"_blank\" rel=\"noopener\">Jiewen Wang, Physics Commons #5660: H13, certified two-sided bounds −0.85250429 ≤ e(7/8) ≤ −0.708408785 for the infinite square-lattice Hubbard model at U = 8</a>; <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/5720\" target=\"_blank\" rel=\"noopener\">Xiao Huang, Physics Commons #5720: PC-4354 (H13): Certified infinite-lattice energy bounds [-0.912023, -0.666866] for the 2D Hubbard model (t=1, U=8, n=7/8)</a>.",
+   "also": "Contributions wanted: dual certificate, CAR formalisation, independent verifier.",
+   "sofar": "Scope: A numerical primal objective is insufficient for a lower certificate. An upper bound on the relaxed minimum need not come from a many-body state. Broken-symmetry states need care when the observable itself changes under averaging.",
+   "nocount": "",
+   "best": "",
+   "targets": [],
+   "related": [
+    "H21",
+    "H38",
+    "H48",
+    "H54"
+   ]
+  },
+  {
+   "id": "H27",
+   "title": "Static spin response includes an elastic contribution",
+   "status": "solved",
+   "check": "Proof review",
+   "group": "ba",
+   "problem": "PC-004354",
+   "goal": "Show $S_{-q}(-d\\omega)=e^{-\\beta\\omega}S_q(d\\omega)$ and $\\chi_q=\\beta S_q(\\{0\\})+\\int_{\\omega\\ne0}(1-e^{-\\beta\\omega})S_q(d\\omega)/\\omega$. Check $V^{-1}\\sum_q\\int S_q=(n-2d)/4$ with $d=V^{-1}\\sum_i\\langle n_{i\\uparrow}n_{i\\downarrow}\\rangle$.",
+   "known": "Huang <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/4866\">#4866</a>, proof §3 Theorem 1, gives the Lehmann, elastic and moment identities. Use the full canonical version of the local sum in §3. The zero mode is retained here, as distinct from subtracting the total spin operator. The trace has zero mean spin. Equal-energy transitions include off-diagonal matrix elements inside degenerate eigenspaces. Wang <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/5491\">#5491</a> also treats intermediate states for the susceptibility. Sources: <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/4866\" target=\"_blank\" rel=\"noopener\">Xiao Huang, Physics Commons #4866: Exact spin sum rules, real-time resolution bounds, Jacobi-Anger KMS bound, and audited finite-cluster TPQ/ED benchmarks for the 2D Hubbard model (partial result)</a>; <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/5491\" target=\"_blank\" rel=\"noopener\">Jiewen Wang, Physics Commons #5491: Sixteen cold canonical values for the 4×4 Hubbard torus with 14 electrons, with estimated errors at most 1/220 of the tolerances</a>.",
+   "also": "Contributions wanted: Lehmann sum tests, Lean formalisation.",
+   "sofar": "Scope: A small thermal weight in an excited sector need not make its contribution as an intermediate state small. Fixing spin projection changes the zero mode. Interpreting a broadened central peak requires an independent elastic test.",
+   "nocount": "",
+   "best": "",
+   "targets": [],
+   "related": [
+    "H21",
+    "H41",
+    "H43",
+    "H47",
+    "H52",
+    "H62"
+   ]
+  },
+  {
+   "id": "H28",
+   "title": "The half-filled singlet and the sign of spin correlations",
+   "status": "solved",
+   "check": "Proof review",
+   "group": "bb",
+   "problem": "PC-004354",
+   "goal": "Show that the canonical ground vector is unique up to phase with total spin zero. For distinct sites prove $\\epsilon_i\\epsilon_j\\langle\\mathbf S_i\\cdot\\mathbf S_j\\rangle&gt;0$.",
+   "known": "Lieb, Theorem 1, gives spin $\\big|\\,|A|-|B|\\,\\big|/2$ for the two sublattices $A$ and $B$. Tasaki, Theorems 5.2 and 5.3, records Lieb’s spin and uniqueness result and the Shen–Qiu–Tian correlation signs. Here the hopping graph is real, connected and bipartite with equal sublattice sizes. The spin multiplet contains only one state. Sources: <a href=\"https://arxiv.org/pdf/cond-mat/9311033v2\" target=\"_blank\" rel=\"noopener\">Lieb 1993. The Hubbard Model: Some Rigorous Results and Open Problems</a>; <a href=\"https://arxiv.org/pdf/cond-mat/9512169v4\" target=\"_blank\" rel=\"noopener\">Tasaki 1997. The Hubbard Model: Introduction and Selected Rigorous Results</a>; <a href=\"https://arxiv.org/pdf/2103.12097v2\" target=\"_blank\" rel=\"noopener\">Arovas et al. 2021. The Hubbard Model</a>; <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/2466\" target=\"_blank\" rel=\"noopener\">Bo Chen, Physics Commons #2466: [Solution] PC-90233: Certified parent oxygen occupation separation 0.0047 &lt;= delta &lt;= 0.00499606822163 holes between robust doublet and quartet Cu4O12 models</a>; <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/3292\" target=\"_blank\" rel=\"noopener\">Xiao Huang, Physics Commons #3292: Certified bounds 0.00499300 &lt;= delta &lt;= 0.004994505240 on Cu4O12 four-hole oxygen-occupation separation</a>.",
+   "also": "Contributions wanted: proof check, Lean formalisation.",
+   "sofar": "Scope: The sign allows arbitrarily small staggered correlations. A nonzero spatial average in the thermodynamic limit needs a magnitude estimate.",
+   "nocount": "",
+   "best": "",
+   "targets": [],
+   "related": [
+    "H21",
+    "H31",
+    "H65"
+   ]
+  },
+  {
+   "id": "H29",
+   "title": "Half filling excludes extensive occupation of any pair orbital",
+   "status": "solved",
+   "check": "Proof review",
+   "group": "bb",
+   "problem": "PC-004354",
+   "goal": "For $\\rho^{(2)}_{\\alpha\\beta,\\gamma\\delta}=\\langle c_\\alpha^\\dagger c_\\beta^\\dagger c_\\delta c_\\gamma\\rangle$ prove $\\lim_{L\\to\\infty}\\sup_\\psi\\lambda_{\\max}(\\rho^{(2)}_\\psi)/V=0$ over normalized half-filled ground vectors. Permit orbitals depending on $L$ and of unrestricted range.",
+   "known": "Fauseweh, Theorem 1 and Eqs. (2)–(5), gives a uniform subextensive bound on connected bipartite graphs of bounded degree with unit hopping. The square torus has degree four. The author also deposited a Lean formalization on Zenodo. Sources: <a href=\"https://arxiv.org/pdf/2612.34872v1\" target=\"_blank\" rel=\"noopener\">Fauseweh 2026. Absence of superconductivity in the half-filled Hubbard model</a>; <a href=\"https://zenodo.org/records/25394137\" target=\"_blank\" rel=\"noopener\">Fauseweh 2026. Lean Proof for Absence of superconductivity in the half-filled Hubbard model</a>.",
+   "also": "Contributions wanted: independent proof check, Lean check.",
+   "sofar": "Proved in a preprint (see What is known).  Scope: This is a ground-state statement at exactly one electron per site. It gives neither a quantitative doping interval nor an exclusion of algebraic thermal pairing at other densities.",
+   "nocount": "",
+   "best": "",
+   "targets": [],
+   "related": [
+    "H16",
+    "H21",
+    "H58"
+   ]
+  },
+  {
+   "id": "H30",
+   "title": "A one-component Néel lower bound for the spin model",
+   "status": "solved",
+   "check": "Proof review",
+   "group": "bb",
+   "problem": "PC-004354",
+   "goal": "Bound $\\liminf_{L\\to\\infty} V^{-2}\\langle(\\sum_j(-1)^{j_x+j_y}S^x_j)^2\\rangle$ below by $7.63\\times10^{-4}$.",
+   "known": "Chadha et al., Eq. (26), report a lower bound of 0.000763 on the single-component staggered second moment, using the energy ceiling −0.668047 in Eq. (25). The system is the periodic spin-1/2 Heisenberg antiferromagnet. Sources: <a href=\"https://arxiv.org/pdf/2611.03241v1\" target=\"_blank\" rel=\"noopener\">Chadha et al. 2026. Establishing Néel order in the square-lattice antiferromagnetic Heisenberg model: a bootstrap proof</a>; <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/5156\" target=\"_blank\" rel=\"noopener\">Qingyun Qian, Physics Commons #5156: Certified upper bonus for square-lattice Neel order via a 16-site inequality</a>; <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/5386\" target=\"_blank\" rel=\"noopener\">Qingyun Qian, Physics Commons #5386: Finite-volume exponential tails for the staggered spin and a quantitative second-moment bound</a>; <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/5990\" target=\"_blank\" rel=\"noopener\">Jacob Damböck, Physics Commons #5990: Square-torus Néel order between 0.0027 and 0.0575883075 in the single-component convention</a>; <a href=\"https://github.com/takkyu2/square-xxz-lean/blob/6aba3acc6e205d384d44f62d09d2c8766e296099/Solution.lean\" target=\"_blank\" rel=\"noopener\">Misaki 2026. Square XXZ · Solution.lean</a>; <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/6386\" target=\"_blank\" rel=\"noopener\">Xinyi Bai, Physics Commons #6386: partial: strict quantitative improvement of DLS Gaussian domination (all h, even L &gt;= 4), improved canting susceptibility lower bound, and improved 2D rotor tower upper bound</a>.",
+   "also": "Contributions wanted: certificate check, proof check.",
+   "sofar": "Proved in a preprint (see What is known).  Scope: Transferring a bound from periodic spin ground states to other energy-minimizing states requires justification. Empty and doubly occupied sites are absent from this comparison model.",
+   "nocount": "",
+   "best": "",
+   "targets": [],
+   "related": [
+    "H16",
+    "H31",
+    "H65"
+   ]
+  },
+  {
+   "id": "H31",
+   "title": "A quantitative onset for the strong-coupling Néel estimate",
+   "status": "partial",
+   "check": "Proof review",
+   "group": "bb",
+   "problem": "PC-004354",
+   "goal": "Give explicit finite numerical $U_*,L_*$ such that $m^2(U,L)\\ge0.002$ for all $U\\ge U_*$ and all even $L\\ge L_*$. Keep $U$ fixed when taking the volume limit.",
+   "known": "Mishra and Senthilkumar, Theorem 1.2 and §23, report uniform control for sufficiently small t/U and sufficiently large even L, using a bound on the staggered atom for energy-minimizing spin states. Corollary 1.3 gives a three-component liminf of at least 0.00227 for sufficiently large fixed U. Neither numerical onset is specified. Sources: <a href=\"https://arxiv.org/pdf/2612.23527v3\" target=\"_blank\" rel=\"noopener\">Mishra and Senthilkumar 2026. Néel order at strong coupling in the half-filled Hubbard model</a>; <a href=\"https://arxiv.org/pdf/2611.03241v1\" target=\"_blank\" rel=\"noopener\">Chadha et al. 2026. Establishing Néel order in the square-lattice antiferromagnetic Heisenberg model: a bootstrap proof</a>; <a href=\"https://arxiv.org/pdf/cond-mat/9512169v4\" target=\"_blank\" rel=\"noopener\">Tasaki 1997. The Hubbard Model: Introduction and Selected Rigorous Results</a>.",
+   "also": "Contributions wanted: proof check, explicit constants, certified computation.",
+   "sofar": "Still open: Extract checkable constants including the onset of every scale estimate, or give another quantitative proof. The quoted asymptotic statement alone supplies no test at $U=8$ or $12$. Taking $U=\\infty$ first at fixed half filling leaves a degenerate projected hopping problem.",
+   "nocount": "",
+   "best": "",
+   "targets": [],
+   "related": [
+    "H16",
+    "H28",
+    "H30",
+    "H65"
+   ]
+  },
+  {
+   "id": "H32",
+   "title": "The magnitude-matrix criterion for a charge plateau",
+   "status": "solved",
+   "check": "Proof review",
+   "group": "bb",
+   "problem": "PC-004354",
+   "goal": "For $U&gt;2(1+\\sqrt2)W$ and every integer $|q|\\le V$, bound $d(q)\\ge |q|\\sqrt{(U/2-W)^2-2W^2}$. Specialize to the square torus with hopping of modulus one.",
+   "known": "Grover v1, Eqs. (1)–(2) at zero Zeeman field, gives the bound uniformly in volume. On the degree-four torus $W=4$ and the sufficient threshold is $8(1+\\sqrt2)$. The bound covers simultaneous changes of many particles. Sources: <a href=\"https://arxiv.org/pdf/2612.19847v1\" target=\"_blank\" rel=\"noopener\">Grover 2026. Rigorous lower bound on the Mott gap in the Hubbard model on arbitrary graphs</a>.",
+   "also": "Contributions wanted: proof check, Lean formalisation.",
+   "sofar": "Proved in a preprint (see What is known).  Scope: The hopping matrix with absolute values enters before taking the norm. The estimate controls charged sectors and allows neutral excitations of arbitrarily low energy.",
+   "nocount": "",
+   "best": "",
+   "targets": [],
+   "related": [
+    "H16",
+    "H58"
+   ]
+  },
+  {
+   "id": "H33",
+   "title": "Charge costs with arbitrary hopping phases",
+   "status": "solved",
+   "check": "Proof review",
+   "group": "bb",
+   "problem": "PC-004354",
+   "goal": "Certify $d(\\pm1)\\ge0.61+0.487(U-15.2)$ at every $U\\ge15.2$ in this phase-uniform setting.",
+   "known": "Bai’s accepted Physics Commons result <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/5421\">#5421</a> gives the stated one-charge estimate on even and odd tori with arbitrary phases. Sun <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/14701\">#14701</a> reports the all-charge bound d(q) ≥ |q|[0.43 + 0.48(U − 14.62)] for U ≥ 14.62 under the same hopping convention. Sources: <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/5421\" target=\"_blank\" rel=\"noopener\">Xinyi Bai, Physics Commons #5421: uniform charge gap of the half-filled square-lattice Hubbard model for every U ≥ 15.2t (partial result)</a>; <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/5875\" target=\"_blank\" rel=\"noopener\">Jacob Damböck, Physics Commons #5875: Hubbard charge gap and incompressibility for all U at least 14.7t</a>; <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/5804\" target=\"_blank\" rel=\"noopener\">Jiewen Wang, Physics Commons #5804: H16, a volume-uniform charge gap of the half-filled square-lattice Hubbard model for U ≥ 15</a>.",
+   "also": "Contributions wanted: certificate check, proof check, phase-uniform inequalities.",
+   "sofar": "Scope: The three thresholds refer to different slopes and domains. Applying a bound for $q=1$ to $q=2$ by multiplication requires its own argument.",
+   "nocount": "",
+   "best": "",
+   "targets": [],
+   "related": [
+    "H16",
+    "H34",
+    "H58"
+   ]
+  },
+  {
+   "id": "H34",
+   "title": "One-electron charge costs at half filling for U ≥ 12",
+   "status": "solved",
+   "check": "Proof review",
+   "group": "bb",
+   "problem": "PC-004354",
+   "goal": "For $U\\ge12$ prove $E_c(V\\pm1)-E_c(V)\\ge0.23+0.474(U-12)$ for both signs. At $U=12$ this asks for the sum of the two costs to be at least $0.46$.",
+   "known": "Bai <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/6406\">#6406</a> gives this bound using a computer-assisted estimate on 2,799 box orbits. Kuang <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/9152\">#9152</a> gives the same bound for adjacent sectors on large even squares. Both are accepted Physics Commons contributions. Sources: <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/6406\" target=\"_blank\" rel=\"noopener\">Xinyi Bai, Physics Commons #6406: volume-uniform charge gap delta_pm^(L)(U) &gt;= 0.23 t + 0.474 (U - 12t) for the half-filled square-lattice Hubbard model at all U &gt;= 12t and even L &gt;= 10000 (Milestone 1)</a>; <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/5421\" target=\"_blank\" rel=\"noopener\">Xinyi Bai, Physics Commons #5421: uniform charge gap of the half-filled square-lattice Hubbard model for every U ≥ 15.2t (partial result)</a>.",
+   "also": "Contributions wanted: independent verifier, proof check.",
+   "sofar": "Scope: These estimates leave smaller repulsions such as U = 8 outside their stated range.",
+   "nocount": "",
+   "best": "",
+   "targets": [],
+   "related": [
+    "H16",
+    "H21",
+    "H33",
+    "H58"
+   ]
+  },
+  {
+   "id": "H35",
+   "title": "One hole in the projected hopping model",
+   "status": "solved",
+   "check": "Proof review",
+   "group": "bb",
+   "problem": "PC-004354",
+   "goal": "Prove that the ground space is a single spin-$(V-1)/2$ multiplet. Here connectivity is within each fixed spin projection, by moves of the vacancy along edges.",
+   "known": "Lieb, Theorem 2, and Tasaki, Theorem 6.3, give the Nagaoka result. Bobrow, Stubis and Li, Theorem 1, give a graph test for the connectivity hypothesis. The square torus stays connected after removing any one site and is outside their polygon exceptions. On even squares a sublattice gauge reconciles the hopping sign in that theorem with $-t$ here. See also Arovas et al. §2. Sources: <a href=\"https://arxiv.org/pdf/cond-mat/9512169v4\" target=\"_blank\" rel=\"noopener\">Tasaki 1997. The Hubbard Model: Introduction and Selected Rigorous Results</a>; <a href=\"https://arxiv.org/pdf/cond-mat/9311033v2\" target=\"_blank\" rel=\"noopener\">Lieb 1993. The Hubbard Model: Some Rigorous Results and Open Problems</a>; <a href=\"https://arxiv.org/pdf/1804.02347v1\" target=\"_blank\" rel=\"noopener\">Bobrow et al. 2018. Exact Results on Itinerant Ferromagnetism and the 15-puzzle Problem</a>; <a href=\"https://arxiv.org/pdf/2103.12097v2\" target=\"_blank\" rel=\"noopener\">Arovas et al. 2021. The Hubbard Model</a>; <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/3620\" target=\"_blank\" rel=\"noopener\">Huai-Ming Yu, Physics Commons #3620: 18-site physical t–J Curie grid (error &lt;= 3e-7), continuum exclusion on [0.30, 1.00], and unique crossing in (0.2646960, 0.2646985)</a>; <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/3921\" target=\"_blank\" rel=\"noopener\">Qingyun Qian, Physics Commons #3921: complete 18- and 20-site Curie grids with unique crossings for K18 and Delta20 - 1/4</a>; <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/3966\" target=\"_blank\" rel=\"noopener\">Jiewen Wang, Physics Commons #3966: Direct trace enclosures on 18 sites put the hopping-reversal crossing in [0.36527878, 0.36527888]</a>; <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/4314\" target=\"_blank\" rel=\"noopener\">Xiao Huang, Physics Commons #4314: Exact current-correlator moments, all-J Drude-weight upper bounds, Bethe-lattice diffusion theorem, literature reconciliation, and data audit (partial result)</a>.",
+   "also": "Contributions wanted: connectivity proof, Lean formalisation.",
+   "sofar": "Scope: The hole concentration is $1/V$. Neither fixed positive hole density nor fixed finite repulsion lies in this assertion.",
+   "nocount": "",
+   "best": "",
+   "targets": [],
+   "related": [
+    "H21",
+    "H66"
+   ]
+  },
+  {
+   "id": "H36",
+   "title": "The chain as a test of two charge-gap limits",
+   "status": "solved",
+   "check": "Proof review",
+   "group": "bb",
+   "problem": "PC-004354",
+   "goal": "Prove that $g_L=E_L(L+1)+E_L(L-1)-2E_L(L)$ tends to the derivative jump $e^\\prime(1+)-e^\\prime(1-)$ for every $U&gt;0$. Show that this jump equals the positive integral $\\frac{16}{U}\\int_1^\\infty\\frac{\\sqrt{y^2-1}}{\\sinh(2\\pi y/U)}\\,dy$.",
+   "known": "Lieb and Wu, §7, Eqs. (64)–(65), discuss the two one-sided chemical potentials. The microscopic comparison in §7.2 removes four electrons. Kuang <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/5432\">#5432</a> and Bai <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/5450\">#5450</a> report the even-ring limit as well as the Lieb–Wu thermodynamic formula. They control errors on the scale of total energy near $N=L$. Kuang’s odd.md extends the earlier subsequence argument to both particle counts needed on every even ring. Bai’s Theorems A–D also treat the integral-equation supports at fixed spin populations, susceptibility and the small-$U$ gap asymptote $(8/\\pi)\\sqrt U e^{-2\\pi/U}$. Sources: <a href=\"https://arxiv.org/pdf/cond-mat/0207529v2\" target=\"_blank\" rel=\"noopener\">Lieb and Wu 2002. The one-dimensional Hubbard model: A reminiscence</a>; <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/5432\" target=\"_blank\" rel=\"noopener\">Feng-Yuan Kuang, Physics Commons #5432: The single-electron finite-ring gap converges to the Lieb-Wu charge gap</a>; <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/5450\" target=\"_blank\" rel=\"noopener\">Xinyi Bai, Physics Commons #5450: Rigorous proof of the Lieb–Wu charge gap, finite-ring gap, and spin susceptibility for all U &gt; 0 (M1, M2, M3, M5)</a>; <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/5436\" target=\"_blank\" rel=\"noopener\">Feng-Yuan Kuang, Physics Commons #5436: Recovering the scaled Hubbard spin tails from a connected four-spin response</a>; <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/5071\" target=\"_blank\" rel=\"noopener\">Feng-Yuan Kuang, Physics Commons #5071: Power bounds and two interaction crossovers for spin and eta transport in the Hubbard chain</a>; <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/6758\" target=\"_blank\" rel=\"noopener\">Xinyi Bai, Physics Commons #6758: vanishing charge and spin Drude weights D_c(beta, U) = D_s(beta, U) = 0 for every U != 0 and every finite beta &gt; 0 (Full Task + Milestone 4)</a>.",
+   "also": "Contributions wanted: Bethe ansatz proof check, Lean formalisation.",
+   "sofar": "Scope: This uses one-dimensional structure. Convergence of energy per site does not give the required subextensive accuracy on adjacent sectors in two dimensions.",
+   "nocount": "",
+   "best": "",
+   "targets": [],
+   "related": [
+    "H21"
+   ]
+  },
+  {
+   "id": "H37",
+   "title": "Equal local data with distinct pair spectra in the projected model",
+   "status": "solved",
+   "check": "Proof review",
+   "group": "bb",
+   "problem": "PC-004354",
+   "goal": "For each $\\varepsilon&gt;0$, integer $R\\ge1$ and integer $m\\ge2$, exhibit three translation-, charge- and spin-invariant states of equal energy density within $\\varepsilon$ of that infimum. Require equal reduced states on every set of max-norm diameter at most $R$ and identical charge and spin statistics at all distances. Require respectively that $\\langle b_{i,a}^\\dagger b_{j,b}\\rangle$ vanish for all sufficiently large $|i-j|$ in every orientation, that there be a peak only at zero, and that there be a peak at $(\\pi/m,0)$ with none at zero.",
+   "known": "Huang <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/3843\">#3843</a> §2 gives peak lower bounds $p^2 n(1-n)/64$ and $p^2 n(1-n)/(16\\pi^2)$, respectively, with $p=\\min(1/18,\\varepsilon/32)$. Only odd harmonics can occur in the alternating case. The construction permits common charge stripes and pure fixed-number approximants. Sources: <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/3843\" target=\"_blank\" rel=\"noopener\">Xiao Huang, Physics Commons #3843: Finite local data and near-optimal energy cannot distinguish three pairing orders</a>; <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/6167\" target=\"_blank\" rel=\"noopener\">Xiao Huang, Physics Commons #6167: Partial result: Exact 2x2 rational benchmark, 64-run doped t-J ED audit (dim&lt;=9.24M), and 45x BC-twist jump diagnostic</a>; <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/1893\" target=\"_blank\" rel=\"noopener\">Bo Chen, Physics Commons #1893: State-independent near-saturation obstruction to transverse hopping and macroscopic bond pairing ODLRO in the 2D projected t-J model</a>; <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/5559\" target=\"_blank\" rel=\"noopener\">Qingyun Qian, Physics Commons #5559: Complete phase separation for J/t at least eight via a finite-volume perimeter inequality</a>; <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/5899\" target=\"_blank\" rel=\"noopener\">Qingyun Qian, Physics Commons #5899: Complete phase separation at J/t at least 6.05 via a depleted-lattice certificate</a>; <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/5925\" target=\"_blank\" rel=\"noopener\">Jacob Damböck, Physics Commons #5925: Complete phase separation at J/t at least 4000/627 and exponential perimeter tails</a>; <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/6375\" target=\"_blank\" rel=\"noopener\">Yixiong Chen, Physics Commons #6375: Phase separation for every J/t ≥ 3.82</a>; <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/6827\" target=\"_blank\" rel=\"noopener\">Qingyun Qian, Physics Commons #6827: Self-contained complete phase separation in the 2D t-J model for J/t &gt;= 15/4 = 3.75</a>.",
+   "also": "Contributions wanted: construction check, finite approximant checks.",
+   "sofar": "Scope: The triple can change with $R$ and $\\varepsilon$. These are unrestricted near-minimizers. No exact ground-state degeneracy or transfer to finite-$U$ Hubbard follows.",
+   "nocount": "",
+   "best": "",
+   "targets": [],
+   "related": [
+    "H63",
+    "H64"
+   ]
+  },
+  {
+   "id": "H38",
+   "title": "Two-particle density matrix relaxations on the doped 6×6 torus",
+   "status": "solved",
+   "check": "Proof review",
+   "group": "bc",
+   "problem": "PC-004354",
+   "goal": "For each hopping enclose the minima $p_G,p_T$ of $\\omega(H)/36$ under PQG and PQGT to width $10^{-4}$. Decide whether $E_0/36-p_T\\le0.10$ for the true total energy $E_0$, and order the two improvements $p_T-p_G$.",
+   "known": "The energy objective permits averaging over spin rotations, lattice symmetries and complex conjugation. This does not restrict the physical ground state to a spin singlet. Bai <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/6844\">#6844</a> certifies the two optima of the stronger relaxation and the smaller improvement at $-1/5$. Qian <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/6895\">#6895</a> reports $p_G$ in $[-0.974950657,-0.974948482]$, $[-0.959801153,-0.959799501]$, and $p_T$ in $[-0.790319335,-0.790304445]$, $[-0.790903256,-0.790892489]$. Corresponding matrix product trial bounds give gaps at most $0.095204$ and $0.099149$ per site. Both meet $0.10$. Sources: <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/6844\" target=\"_blank\" rel=\"noopener\">Xinyi Bai, Physics Commons #6844: Parts A and C solved, Part B narrowed: certified 6x6 t-t&#x27; Hubbard PQGT bounds, G(-1/5) &lt; G(0), and projected-determinant upper bounds (partial result)</a>; <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/6895\" target=\"_blank\" rel=\"noopener\">Qingyun Qian, Physics Commons #6895: Complete certified resolution of Parts A, B, and C for the doped 6×6 t-t′ Hubbard lattice</a>; <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/5273\" target=\"_blank\" rel=\"noopener\">Yue Ma, Physics Commons #5273: exact primal and dual certificates enclose the PQGT1T2′ relaxation energy of the half-filled 4×4 Hubbard model in an interval of width 4.633e-7</a>; <a href=\"https://arxiv.org/pdf/2006.06002v2\" target=\"_blank\" rel=\"noopener\">Han 2020. Quantum Many-body Bootstrap</a>.",
+   "also": "Contributions wanted: certificate check, independent SDP implementation.",
+   "sofar": "Scope: The interval for $p_T$ is for the relaxation. Only its lower end bounds the physical energy from below. The density here is $8/9$, distinct from $7/8$.",
+   "nocount": "",
+   "best": "",
+   "targets": [],
+   "related": [
+    "H26",
+    "H54"
+   ]
+  },
+  {
+   "id": "H39",
+   "title": "Cubic onset of sign loss in a continuous auxiliary field",
+   "status": "solved",
+   "check": "Proof review",
+   "group": "bc",
+   "problem": "PC-004354",
+   "goal": "Assume either $0&lt;\\beta\\le0.007$, or both $0&lt;\\beta\\le0.04$ and $\\beta U\\le0.30$. Then show $\\ell(h)=\\lim_{L\\to\\infty}\\ell_L(h)$ exists for $|h|\\le0.001$ and $\\ell(h)/|h|^3$ tends to a finite $c&gt;0$ at zero. Show $c=\\lim_{L\\to\\infty}\\lim_{h\\to0}\\ell_L(h)/|h|^3$. Prove the mean sign $\\mathbb E W_h/\\mathbb E|W_h|$ at $h=bV^{-1/3}$ tends to $\\exp(-c|b|^3)$ at fixed real $b$.",
+   "known": "Wang’s accepted Physics Commons contribution <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/2604\">#2604</a> reports the cubic law, exchange of limits and scaled mean sign in the two stated windows. The argument uses a uniform local estimate in an extensive background and a logarithmic remainder. Zhang and Cui <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/2527\">#2527</a> give earlier bounds in narrower regimes. Sources: <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/2604\" target=\"_blank\" rel=\"noopener\">Jiewen Wang, Physics Commons #2604: Thermodynamic cubic sign loss and the inverse cube-root crossover at high temperature</a>; <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/2527\" target=\"_blank\" rel=\"noopener\">Xinglang Zhang, Physics Commons #2527: Positive sign-loss density at fixed nonzero offset and uniform cubic coefficients at high temperature</a>.",
+   "also": "Contributions wanted: proof check, uniform remainder estimates.",
+   "sofar": "Scope: The result concerns this continuous Gaussian representation and the stated parameter windows. A uniform power-law error after tuning the physical density is a separate question.",
+   "nocount": "",
+   "best": "",
+   "targets": [],
+   "related": [
+    "H59"
+   ]
+  },
+  {
+   "id": "H40",
+   "title": "Accumulated error in boundary matrix product contraction",
+   "status": "solved",
+   "check": "Proof review",
+   "group": "bc",
+   "problem": "PC-004354",
+   "goal": "For $s=\\kappa\\epsilon&lt;(\\sqrt{1+G}-\\sqrt G)^2$ set $M=2/(1+s+\\sqrt{(1+s)^2-4(1+G)s})$. Show $l_a^T x_a\\ne0$ and $\\|\\bar x_a-\\hat u_a\\|\\le(1+G)sM^2/(1-sM)$ where $\\bar x_a=x_a(l_a^T\\hat u_a)/(l_a^Tx_a)$. For one left-to-right sweep of orthogonal singular-value truncations on a right-canonical boundary matrix product state without final renormalization, check the squared relative error $1-\\prod_c(1-\\delta_c)$ with the current relative discarded squared weights $\\delta_c$.",
+   "known": "Wang <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/4439\">#4439</a> Lemma 1 and Theorem 1(a) give these bounds. Part (b) controls a local expectation using the two sweeps and an additional denominator test. Propositions 2–3 discuss fixed-width transfer matrices. The contraction benchmarks include an open $2\\times4$ Hubbard trial. Its implementation omits fermionic exchange signs in the tensor contraction. Sources: <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/4439\" target=\"_blank\" rel=\"noopener\">Jiewen Wang, Physics Commons #4439: Error bound for boundary-MPS contraction of finite PEPS (partial result)</a>.",
+   "also": "Contributions wanted: interval implementation, proof check.",
+   "sofar": "Scope: Constants refer to untruncated rows. The claim controls evaluation of fixed tensors. Optimization error and a polynomial resource bound in the width are separate questions.",
+   "nocount": "",
+   "best": "",
+   "targets": [],
+   "related": [
+    "H56"
+   ]
+  },
+  {
+   "id": "H41",
+   "title": "Cold canonical reference values for two holes on sixteen sites",
+   "status": "partial",
+   "check": "Proof review",
+   "group": "bd",
+   "problem": "PC-004354",
+   "goal": "At $t^\\prime\\in\\{0,-1/5\\}$ and $\\beta\\in\\{20,40\\}$ enclose $e=\\langle H\\rangle/V$, $S=\\langle M^2\\rangle/V$, $\\chi=V^{-1}\\int_0^\\beta\\langle e^{\\tau H}Me^{-\\tau H}M\\rangle d\\tau$ and $P_d=8VP_L(0)$. Require absolute errors at most $10^{-5},10^{-4},10^{-4}$ on $e,S,P_d$ and relative error at most $10^{-3}$ on $\\chi$, with a deterministic trace and rounding budget.",
+   "known": "Wang <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/5491\">#5491</a> supplies all 16 estimates by low-level Lanczos plus sampled remainders. At $(0,40)$ it reports $e=-0.7405403134(1)$, $S=0.6434827341(11)$, $\\chi=7.083658874(16)$ and $P_d=1.611570282(12)$. The uncertainties include sampling, residual and quadrature estimates, and rounding. The source uses a Student multiplier chosen after observing the table. Its corrected second program addresses the susceptibility check at $t^\\prime=-0.2$, $\\beta=20$. <a href=\"#H12\">H12</a> records a proposed enclosure for the zero-temperature energy at $t^\\prime=0$. Sources: <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/5491\" target=\"_blank\" rel=\"noopener\">Jiewen Wang, Physics Commons #5491: Sixteen cold canonical values for the 4×4 Hubbard torus with 14 electrons, with estimated errors at most 1/220 of the tolerances</a>; <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/5662\" target=\"_blank\" rel=\"noopener\">Jiewen Wang, Physics Commons #5662: H12, certified ground-state energy of the 4×4 Hubbard lattice with two holes at U = 8, width 5.6e-13 per site</a>; <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/7381\" target=\"_blank\" rel=\"noopener\">Qingyun Qian, Physics Commons #7381: Exact finite-temperature and T=0 (0, pi) vs (0, 0) pair-correlator ratio on 4x4 t-t&#x27; Hubbard torus and cylinder</a>.",
+   "also": "Contributions wanted: certified computation, trace-tail bound, independent replication.",
+   "sofar": "Still open: A deterministic enclosure requires control of the omitted thermal trace and all susceptibility intermediates. The corrected comparison in #5491 agrees for the summed susceptibility, while the specified level-by-level test failed at both hoppings.",
+   "nocount": "",
+   "best": "",
+   "targets": [],
+   "related": [
+    "H12",
+    "H23",
+    "H27",
+    "H52",
+    "H53"
+   ]
+  },
+  {
+   "id": "H42",
+   "title": "Positive electron spectra, exact moments and a midpoint test",
+   "status": "solved",
+   "check": "Proof review",
+   "group": "bd",
+   "problem": "PC-004354",
+   "goal": "Check $d\\nu\\succeq0$, $M_0=I$, $M_1=h+UD$ and $M_2-M_1^2=U^2D(I-D)$. For a unit orbital $v$, write $\\nu_v=v^\\dagger\\nu v$ and $g_\\beta=\\int [2\\cosh(\\beta\\omega/2)]^{-1}d\\nu_v$. Bound $\\nu_v([-W,W])\\ge2g_\\beta-\\mathrm{sech}(\\beta W/2)$ for $W,\\beta&gt;0$.",
+   "known": "Huang’s Physics Commons result <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/4890\">#4890</a> gives the stationary-state moments in Theorem 1 and a positive-kernel bound in Theorem 4, part 4a. For a grand-canonical Gibbs state the integral is the magnitude of the imaginary-time Green function at β/2. Sources: <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/4890\" target=\"_blank\" rel=\"noopener\">Xiao Huang, Physics Commons #4890: Exact Hubbard spectral moments, periodization hierarchy, Fejér–Korovkin and continuation bounds, and 8-shard audit (partial result)</a>.",
+   "also": "Contributions wanted: matrix identity check, interval spectral bounds.",
+   "sofar": "Scope: Finite moments and a smeared functional need not localize a zero-frequency dip. Frequency is measured from the chemical potential. A midpoint value should not be substituted for a pointwise density.",
+   "nocount": "",
+   "best": "",
+   "targets": [],
+   "related": [
+    "H46",
+    "H60",
+    "H69"
+   ]
+  },
+  {
+   "id": "H43",
+   "title": "Spin moments and a bound on unresolved elastic weight",
+   "status": "solved",
+   "check": "Proof review",
+   "group": "bd",
+   "problem": "PC-004354",
+   "goal": "For $m_j(q)=\\int\\omega^j S_q(d\\omega)$ prove $\\bar m_1(q)=-(4V)^{-1}\\sum_{\\mu=x,y}(1-\\cos q_\\mu)\\langle K_\\mu\\rangle$ where $\\bar m_1(q)=[m_1(q)+m_1(-q)]/2$. Verify $m_2(q)=V^{-1}\\langle J_qJ_q^\\dagger\\rangle$ with $J_q=i[K_x+K_y,M_q]$ and $S_q(\\{0\\})\\le m_0(q)-m_1(q)^2/m_2(q)$ if $m_2(q)&gt;0$.",
+   "known": "Huang <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/4866\">#4866</a>, Theorem 1(3), gives the symmetrized first moment, the single-twist correction and the second-moment bound on elastic weight. Item 4 treats the spin-ensemble bias and §5.4 illustrates it numerically. Sources: <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/4866\" target=\"_blank\" rel=\"noopener\">Xiao Huang, Physics Commons #4866: Exact spin sum rules, real-time resolution bounds, Jacobi-Anger KMS bound, and audited finite-cluster TPQ/ED benchmarks for the 2D Hubbard model (partial result)</a>.",
+   "also": "Contributions wanted: sum-rule checks, proof check.",
+   "sofar": "Scope: The operator $J_q$ has no explicit $U$ factor. Its expectation products still depend on the state. A broadened peak alone cannot distinguish exactly elastic weight from unresolved low frequencies.",
+   "nocount": "",
+   "best": "",
+   "targets": [],
+   "related": [
+    "H27",
+    "H52"
+   ]
+  },
+  {
+   "id": "H44",
+   "title": "Thermal mixing and the precision of a charge diffusivity",
+   "status": "solved",
+   "check": "Proof review",
+   "group": "bd",
+   "problem": "PC-004354",
+   "goal": "With absolute deterministic error $\\varepsilon\\in(0,1]$ per entry, prove three charge samples $F_{11}(j\\tau)$, $j=1,2,3$, fixed $\\tau&gt;0$, recover $a$ with worst-case error $O(\\varepsilon)$ without a mode gap. For $r\\le |A_{12}|\\le2r$ and small $r&gt;0$, show the minimax errors for $D_-$ are of orders $\\min(1,\\varepsilon/r^2)$, $\\min(1,\\varepsilon/r)$ and $\\varepsilon$ using charge at $\\tau,2\\tau,3\\tau$, charge plus cross at $\\tau,2\\tau$, and full response at $\\tau$, respectively. Use worst-case absolute loss over all allowed matrices and errors.",
+   "known": "Huang <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/3848\">#3848</a> §2 gives matching lower bounds even with continuous traces, and extends the rates to logarithmic temperature secants at two fixed temperatures. This is conditional on the two-mode diffusion law and known calibration. Sources: <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/3848\" target=\"_blank\" rel=\"noopener\">Xiao Huang, Physics Commons #3848: Sharp errors for charge and slow-mode diffusivity exponents under thermal mixing</a>; <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/7360\" target=\"_blank\" rel=\"noopener\">Xiao Huang, Physics Commons #7360: Exact Kubo sum rules, annealed-twist Kohn identity, vertex-correction ED, and audited 8-shard 2D Hubbard TPQ dataset (partial result)</a>.",
+   "also": "Contributions wanted: inverse problem proof, calibration analysis.",
+   "sofar": "Scope: Neither the scaling law for Hubbard diffusivity nor the size of vertex corrections follows from a two-mode fit. An optical conductivity requires a frequency limit and a separate treatment of any zero-frequency weight.",
+   "nocount": "",
+   "best": "",
+   "targets": [],
+   "related": [
+    "H68"
+   ]
+  },
+  {
+   "id": "H45",
+   "title": "An exact stress test for resumming the pair response",
+   "status": "solved",
+   "check": "Proof review",
+   "group": "bd",
+   "problem": "PC-004354",
+   "goal": "Use a single type [p/q], p,q ≥ 0, p+q ≤ 10, and U = cw/[(1−w)(1−sw)] with −1 ≤ s ≤ 1 and 1/20 ≤ c ≤ 100. Match through p+q with denominator constant term one. Evaluate at the root 0 &lt; w &lt; 1 for U = 6. Count a matched index if both relative errors are at most 20%, treating a singular normalized system or zero denominator at that root as failure. Maximize the smaller count across the two geometries.",
+   "known": "Bai <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/7193\">#7193</a> bounds the tilted uniform-channel count by 24. Qian <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/7206\">#7206</a> covers all 66 types and the continuous parameter rectangle, giving a sharp joint maximum of 13. Type $[0/10]$ at $s=-209/217$, $c=1755/896$ attains 13 on both. The uniform-only maximin count is 16, with 17 attainable on the tilted geometry alone. Sources: <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/7193\" target=\"_blank\" rel=\"noopener\">Xinyi Bai, Physics Commons #7193: Partial item 3: certified negative result for all 66 mapped Padé approximants on dev.json (partial result)</a>; <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/7206\" target=\"_blank\" rel=\"noopener\">Qingyun Qian, Physics Commons #7206: The sharp mapped Padé pass count is 13 of 27 on the worse Hubbard cluster</a>; <a href=\"https://github.com/QingyunQian/OpenProblemHunter/blob/8ffab9f2eea5fb9cd8fd815bbe1b6b0184d9749b/problems/PC-090831-result/data.txt\" target=\"_blank\" rel=\"noopener\">Qian 2026. PC-090831 · integer coefficients and reference values</a>.",
+   "also": "Contributions wanted: interval check, rational witness check.",
+   "sofar": "Scope: This finite-data certificate concerns a shared pair of parameters and a shared type. Adaptive procedures and performance on fresh systems are different questions.",
+   "nocount": "",
+   "best": "",
+   "targets": [],
+   "related": [
+    "H61"
+   ]
+  },
+  {
+   "id": "H46",
+   "title": "Pseudogap diagnostics at two frequency resolutions",
+   "status": "partial",
+   "check": "Proof review",
+   "group": "bd",
+   "problem": "PC-004354",
+   "goal": "Enclose both the lower and upper limits of $R_L(\\gamma)$ as $L\\to\\infty$ at $\\gamma=\\pi T$ and $\\gamma=T/2$ to absolute error $0.02$ each. Account for density tuning, finite size and, at the finer resolution, continuation or real-time truncation.",
+   "known": "Šimkovic et al., Fig. 2 (P2) and Fig. 7, report about 14% antinodal suppression in a first-Matsubara proxy at P2 in diagrammatic Monte Carlo with $64\\times64$ momentum resolution. They distinguish moving edge and center momenta from fixed symmetry points. Vilk discusses changes with frequency resolution using a two-particle self-consistent approximation. Sources: <a href=\"https://arxiv.org/pdf/2209.09237v1\" target=\"_blank\" rel=\"noopener\">IV et al. 2022. Origin and fate of the pseudogap in the doped Hubbard model</a>; <a href=\"https://arxiv.org/pdf/2610.12339v1\" target=\"_blank\" rel=\"noopener\">Vilk 2026. True vs false Fermi surfaces in the Pseudogap regime and their transformation with doping and temperature in the Hubbard Model</a>; <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/4890\" target=\"_blank\" rel=\"noopener\">Xiao Huang, Physics Commons #4890: Exact Hubbard spectral moments, periodization hierarchy, Fejér–Korovkin and continuation bounds, and 8-shard audit (partial result)</a>; <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/7674\" target=\"_blank\" rel=\"noopener\">Xinyi Bai, Physics Commons #7674: Antinodal self-energy at p=0.15, T=200 K: s_0=0.3785(68) eV, s_1=0.6358(39) eV, R=0.595(12) strictly in between (0.50, 0.70)</a>.",
+   "also": "Contributions wanted: certified computation, continuation bounds, independent replication.",
+   "sofar": "Still open: The P2 description on p. 5 and Fig. 14 agree on $n=0.958$ ($\\delta=0.042$). One sentence accompanying Fig. 2 gives $n=0.977$. The quoted contrast gives a scale, without certified bounds on these fixed-point ratios. A Lorentzian average with width $\\pi T$ is neither the value at real frequency zero nor evidence for a hard gap. A change in dispersion alone can move intensity away from a fixed momentum.",
+   "nocount": "",
+   "best": "",
+   "targets": [],
+   "related": [
+    "H42",
+    "H60",
+    "H69"
+   ]
+  },
+  {
+   "id": "H47",
+   "title": "Period-eight thermal charge order without pinning",
+   "status": "partial",
+   "check": "Proof review",
+   "group": "bd",
+   "problem": "PC-004354",
+   "goal": "At each of $T=0.08,0.125$, decide whether $\\liminf_{m\\to\\infty} B_{\\rm charge}((\\pi/4,0))&gt;0$. Allow for averaging over stripe orientations. As a control, show that $B_{\\rm spin}((7\\pi/8,\\pi))$ tends to zero at each temperature.",
+   "known": "Xiao et al., Fig. 5(c,d), infer an onset near T = 0.1 from calculations with edge spin pinning, lengths 32 and widths 4, 6 and 8. The comparison without spin pinning gives zero extrapolated charge modulation down to T = 1/50 on the 32 × 4 system in Fig. 5(c). The thermal spin control follows from continuous spin symmetry and correlation decay. Sources: <a href=\"https://arxiv.org/pdf/2202.11741v3\" target=\"_blank\" rel=\"noopener\">Xiao et al. 2023. Temperature Dependence of Spin and Charge Orders in the Doped Two-Dimensional Hubbard Model</a>; <a href=\"https://arxiv.org/pdf/cond-mat/9709068v1\" target=\"_blank\" rel=\"noopener\">Koma and Tasaki 1997. Decay of Superconducting and Magnetic Correlations in One- and Two-Dimensional Hubbard Models</a>; <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/4178\" target=\"_blank\" rel=\"noopener\">Jiewen Wang, Physics Commons #4178: Finite-cluster DQMC data at βt = 3 and 4 and an approximate FLEX pairing instability for the doped Hubbard model</a>; <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/4886\" target=\"_blank\" rel=\"noopener\">Xiao Huang, Physics Commons #4886: Exact thermodynamic bounds, Emery Hartree-Fock stripe hierarchy, spin-induced oxygen charge order, and full 8-shard Gaussian variational audit (partial result)</a>; <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/1972\" target=\"_blank\" rel=\"noopener\">Jiewen Wang, Physics Commons #1972: Eight-cell suppression of ΘII current at the Weber–Giamarchi–Varma parameters</a>; <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/7562\" target=\"_blank\" rel=\"noopener\">Yixiong Chen, Physics Commons #7562: Skewed-kagome Cu–O model: Θ_II order parameter vanishes as t&#x27;→∞; small-cluster ED and Hartree–Fock show no sign of order</a>.",
+   "also": "Contributions wanted: controlled size scaling, correlation bound, independent replication.",
+   "sofar": "Still open: The zero-field square limit of the charge test needs separate control. The finite-width extrapolation does not separate a Bragg peak from a subextensive peak. Zero weight at this one wave vector allows other periods.",
+   "nocount": "",
+   "best": "",
+   "targets": [],
+   "related": [
+    "H25",
+    "H27",
+    "H62",
+    "H68"
+   ]
+  },
+  {
+   "id": "H48",
+   "title": "Energy and stripe weights on the pure 16×16 torus",
+   "status": "partial",
+   "check": "Proof review",
+   "group": "bd",
+   "problem": "PC-004354",
+   "goal": "Enclose $E_0/V$ to absolute error $0.001$ and $B_{\\rm spin}((7\\pi/8,\\pi))$ to $0.0005$ in the same model. Include a deterministic budget for state selection and estimation, with separate lower and upper certificates on energy.",
+   "known": "Chen et al., Fig. 3 and §A on the pure model, report $-0.760115(11)$ on this torus in a neural-network generalized projected entangled pair state (NN-GPEPS) with period-16 spin stripes. Other trial states differ by about $0.002$ per site. Their long-distance pair signals differ by nearly a factor of ten on $16\\times16$. Chen et al., Eq. (4), average four spin-vector peaks. Zheng et al. report a multi-method bulk estimate $-0.767\\pm0.004$, favoring period-eight charge stripes with periods eight and ten within about $0.0015$ per site. Qin et al. find pairing compatible with zero on extrapolation. Sources: <a href=\"https://arxiv.org/pdf/2610.30321v3\" target=\"_blank\" rel=\"noopener\">Chen et al. 2026. Extreme competition between stripes and superconductivity in the hole-doped Hubbard model</a>; <a href=\"https://arxiv.org/pdf/1701.00054v3\" target=\"_blank\" rel=\"noopener\">Zheng et al. 2017. Stripe order in the underdoped region of the two-dimensional Hubbard model</a>; <a href=\"https://arxiv.org/pdf/1910.08931v3\" target=\"_blank\" rel=\"noopener\">Qin et al. 2020. Absence of superconductivity in the pure two-dimensional Hubbard model</a>; <a href=\"https://arxiv.org/pdf/2006.06002v2\" target=\"_blank\" rel=\"noopener\">Han 2020. Quantum Many-body Bootstrap</a>.",
+   "also": "Contributions wanted: certified computation, variational check, dual certificate.",
+   "sofar": "Still open: The number in parentheses is a sampling uncertainty. The bulk spread includes extrapolation. Neither controls the requested finite-torus bias. In a translation-invariant projector use two-point weights even if the one-point spin and charge modulations vanish.",
+   "nocount": "",
+   "best": "",
+   "targets": [],
+   "related": [
+    "H2",
+    "H10",
+    "H21",
+    "H26",
+    "H62"
+   ]
+  },
+  {
+   "id": "H49",
+   "title": "Partially filled stripes and pairing with diagonal hopping",
+   "status": "partial",
+   "check": "Proof review",
+   "group": "bd",
+   "problem": "PC-004354",
+   "goal": "Enclose $P_L(0)$ to absolute error $0.0001$ and $B_{\\rm spin}((3\\pi/4,\\pi))$ to absolute error $0.0005$ at both sizes. Control the errors with respect to the specified projector. Use a single periodic convention without twist averaging or an external pair field.",
+   "known": "Xu et al., Figs. 1–3 and 6, infer coexistence using induced pairing and size extrapolation. Their supplement, p. 5 and Fig. 8, reports $\\Delta_d=0.017(3)$ after twist averaging and removal of the source last. Chen et al., Fig. 4, obtain NN-GPEPS amplitudes $0.011(3)$ or $0.016(2)$ by fitting the squared amplitude over all available sizes or only $L=24,32$. Shang and Yang, Fig. 5C and p. 7, report a three-size intercept $(-0.01\\pm0.06)\\times10^{-3}$ for the subtracted four-bond squared-amplitude estimator, using parameters transferred from the smaller torus. It leaves weak order unresolved. These studies use different estimators. Sources: <a href=\"https://arxiv.org/pdf/2303.08376v1\" target=\"_blank\" rel=\"noopener\">Xu et al. 2023. Coexistence of superconductivity with partially filled stripes in the Hubbard model</a>; <a href=\"https://arxiv.org/pdf/2610.30321v3\" target=\"_blank\" rel=\"noopener\">Chen et al. 2026. Extreme competition between stripes and superconductivity in the hole-doped Hubbard model</a>; <a href=\"https://arxiv.org/pdf/2611.16430v1\" target=\"_blank\" rel=\"noopener\">Shang and Yang 2026. Multi-reference variational states resolve stripe selection and local $d$-wave pairing in the Hubbard model</a>; <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/7185\" target=\"_blank\" rel=\"noopener\">Jiewen Wang, Physics Commons #7185: H15, partial: one d-wave pair correlator at U = 8, t′ = −0.2, doping 1/8 on cylinders and tori; order in the plane unresolved</a>; <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/7316\" target=\"_blank\" rel=\"noopener\">Xiao Huang, Physics Commons #7316: Bug-fixed 32-run VMC/SR stripe competition, bc_y river shell-filling shift, and singlet d-wave pairing benchmark (partial result)</a>; <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/7298\" target=\"_blank\" rel=\"noopener\">Xiao Huang, Physics Commons #7298: Partial result: bug-fixed 70-run VMC/SR study of weak-coupling d-wave vs stripe competition (16x8 &amp; 16x12, U/t=0..8)</a>; <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/6184\" target=\"_blank\" rel=\"noopener\">Xiao Huang, Physics Commons #6184: Partial result: Exact Hirsch HS/BCS geminal Wick checks and 16-run CP-AFQMC cylinder-vs-torus Hubbard audit (up to 16x16, 32x8)</a>.",
+   "also": "Contributions wanted: estimator cross-check, certified computation, independent replication.",
+   "sofar": "Still open: Chen et al., Eqs. (2)–(3), remove normal contractions and average over separations at least half the maximum distance. This differs at finite size from both $P_L(0)$ and a response to a source. A reliable comparison needs common boundary conditions, error from the state approximation, and the same normalization. A lower variational energy alone need not determine the more accurate correlation.",
+   "nocount": "",
+   "best": "",
+   "targets": [],
+   "related": [
+    "H15",
+    "H21",
+    "H23",
+    "H63"
+   ]
+  },
+  {
+   "id": "H50",
+   "title": "A one-sixth doping comparison across two commensurate tori",
+   "status": "partial",
+   "check": "Proof review",
+   "group": "bd",
+   "problem": "PC-004354",
+   "goal": "At $U=4$ and $10$ enclose $B_{\\rm spin}((\\pi,5\\pi/6))$, $B_{\\rm charge}((0,\\pi/3))$ and $P_L(0)$ on each torus to absolute error $0.0002$. Here $L$ in $P_L$ labels the torus, of volume 144 or 288. For each weight and each torus give the interval for the $U=10$ value minus the $U=4$ value. Flag signs unresolved at this precision.",
+   "known": "Roth et al., Eqs. (6)–(10), Table I and Figs. 3–5, report variational spin weights $0.0104,0.0117$ at $U=10$ and $0.00282,0.00147$ at $U=4$ for the two sizes in their convention. Their $U=10$ states exhibit long-distance pair correlations as well as stripe signatures. Sources: <a href=\"https://arxiv.org/pdf/2511.07566v2\" target=\"_blank\" rel=\"noopener\">Roth et al. 2026. Superconductivity in the two-dimensional Hubbard model revealed by neural quantum states</a>; <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/5653\" target=\"_blank\" rel=\"noopener\">Xiao Huang, Physics Commons #5653: H3: Exact-certificate upper bound A &lt;= 89/200 (0.445) on 2D Hubbard d-wave pair order at U=8, n=7/8</a>.",
+   "also": "Contributions wanted: normalization check, certified computation, independent replication.",
+   "sofar": "Still open: The data concern optimized neural states. Roth et al., Eqs. (6)–(9), use connected spin and charge correlations. Their local pair operator averages $c_{j\\uparrow}c_{j+a,\\downarrow}$ with the four signs and a factor $1/4$. See note [50] for the relative factor of two in the uniform pair correlations. Restore the normal contribution before converting the full sum. Two shapes and two sizes do not isolate volume dependence or certify common order in an infinite state.",
+   "nocount": "",
+   "best": "",
+   "targets": [],
+   "related": [
+    "H14",
+    "H21",
+    "H23",
+    "H64"
+   ]
+  },
+  {
+   "id": "H51",
+   "title": "A post-ramp window with nonthermal double occupancy",
+   "status": "solved",
+   "check": "Proof review",
+   "group": "bd",
+   "problem": "PC-004354",
+   "goal": "Set $\\bar d_{r,w}=w^{-1}\\int_r^{r+w}d(\\tau+s)\\,ds$. With $g=2/\\pi^2$, prove $\\bar d_{r,w}-d_{\\rm th}=4g(1-4g^2)/u+O(u^{-3/2})$ uniformly for $r\\ge0$, $w\\ge1$, $r+w\\le\\exp[u\\log(2)/(512\\pi)]$.",
+   "known": "Kuang’s accepted Physics Commons result <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/7414\">#7414</a> gives the stated window estimate and an energy expansion with an O(u⁻¹ᐟ²) remainder per site. The bounds hold for thermodynamic subsequential values on the specified closed-shell tori. Sources: <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/7414\" target=\"_blank\" rel=\"noopener\">Feng-Yuan Kuang, Physics Commons #7414: Exponential lower bound on the window-averaged doublon thermalization time after the linear Hubbard ramp</a>; <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/5943\" target=\"_blank\" rel=\"noopener\">Qingyun Qian, Physics Commons #5943: The microscopic Hubbard collision slope up to inverse coupling divided by two logarithms</a>.",
+   "also": "Contributions wanted: independent proof check, uniform constants.",
+   "sofar": "Scope: The bound concerns time averages and sufficiently large final repulsion. The ultimate fixed-$u$ relaxation time, or even eventual agreement with a thermal value, is a different question.",
+   "nocount": "",
+   "best": "",
+   "targets": [],
+   "related": [
+    "H21"
+   ]
+  },
+  {
+   "id": "H52",
+   "title": "A frequency-weighted fraction of the staggered susceptibility",
+   "status": "open",
+   "check": "Proof review",
+   "group": "be",
+   "problem": "PC-004354",
+   "goal": "Set $\\chi=\\int h_\\beta(\\omega)S_Q(d\\omega)$ and $d\\lambda=h_\\beta(\\omega)S_Q(d\\omega)/\\chi$. For each hopping enclose $f_\\Omega=\\int \\frac{\\omega^2}{\\omega^2+\\Omega^2}\\,d\\lambda$ at $\\Omega=1/2$ to absolute error $0.005$. Enclose $f_\\Omega(-1/5)-f_\\Omega(0)$ to absolute error $0.01$ and each $\\chi$ to relative error $0.002$. Check the zeroth moment against the equal-time spin factor and the first against the double commutator at $Q$, retaining the momentum factors for each bond displacement.",
+   "known": "Wang <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/5491\">#5491</a> gives high-precision estimates for the denominator $\\chi$ and studies truncation by intermediate-state energy. Huang <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/4866\">#4866</a> supplies positive-measure and moment tests. The additional filter separates a change in the time scale of spin fluctuations from a change in total response. Sources: <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/5491\" target=\"_blank\" rel=\"noopener\">Jiewen Wang, Physics Commons #5491: Sixteen cold canonical values for the 4×4 Hubbard torus with 14 electrons, with estimated errors at most 1/220 of the tolerances</a>; <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/4866\" target=\"_blank\" rel=\"noopener\">Xiao Huang, Physics Commons #4866: Exact spin sum rules, real-time resolution bounds, Jacobi-Anger KMS bound, and audited finite-cluster TPQ/ED benchmarks for the 2D Hubbard model (partial result)</a>.",
+   "also": "Contributions wanted: certified computation, spectral quadrature, independent replication.",
+   "sofar": "Still open: Check ∫S_Q = ⟨M_Q²⟩/V and ∫ω S_Q = ⟨[[M_Q,H],M_Q]⟩/(2V). Include all intermediate states or bound their remainder. The elastic atom contributes to χ and has zero filter weight.",
+   "nocount": "",
+   "best": "",
+   "targets": [],
+   "related": [
+    "H27",
+    "H41",
+    "H43"
+   ]
+  },
+  {
+   "id": "H53",
+   "title": "Is the small excess of modulated bond weight a spin-trace effect?",
+   "status": "open",
+   "check": "Proof review",
+   "group": "be",
+   "problem": "PC-004354",
+   "goal": "On both geometries enclose $R_{\\rm all},R_{\\rm bal}$ within $0.0002$ each. Decide on each whether the two signs of $R-1$ agree, allowing equality. Resolve each thermal numerator and denominator by total spin and include an error budget for the combined ratios.",
+   "known": "Qian <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/7381\">#7381</a>, summary table and proof §§3 and 5, estimates $R_{\\rm bal}=1.003310(38)$ on the torus and $0.918946(5)$ on the cylinder. These are summary-table uncertainties. The detailed totals are about $3.84\\times10^{-5}$ and $4.49\\times10^{-6}$. Both include statistical components. Wang <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/5491\">#5491</a> implements the separate multiplet weighting for a different trace benchmark. The excess on the torus is small compared with the boundary shift. Sources: <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/7381\" target=\"_blank\" rel=\"noopener\">Qingyun Qian, Physics Commons #7381: Exact finite-temperature and T=0 (0, pi) vs (0, 0) pair-correlator ratio on 4x4 t-t&#x27; Hubbard torus and cylinder</a>; <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/5491\" target=\"_blank\" rel=\"noopener\">Jiewen Wang, Physics Commons #5491: Sixteen cold canonical values for the 4×4 Hubbard torus with 14 electrons, with estimated errors at most 1/220 of the tolerances</a>.",
+   "also": "Contributions wanted: certified computation, independent replication.",
+   "sofar": "Still open: Control the reweighting of the two traces separately. Multiplet ratios averaged with Boltzmann weights alone give a different statistic. The operator uses one bond orientation and both particle addition and removal.",
+   "nocount": "",
+   "best": "",
+   "targets": [],
+   "related": [
+    "H21",
+    "H41"
+   ]
+  },
+  {
+   "id": "H54",
+   "title": "How much pairing and charge modulation fit the 6×6 energy certificates?",
+   "status": "open",
+   "check": "Proof review",
+   "group": "be",
+   "problem": "PC-004354",
+   "goal": "For each hopping enclose the supremum of $P_L(0)+B_{\\rm charge}((\\pi/3,0))$ under PQG and under PQGT, to width $0.001$ for each of the four optima. Provide feasible moments as well as upper certificates. Allow every spin and retain the specified stripe orientation.",
+   "known": "Bai <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/6844\">#6844</a> and Qian <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/6895\">#6895</a> certify energy optima. The new objective tests how much the three-index conditions narrow a joint observable bound at the same allowed energy. Sources: <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/6844\" target=\"_blank\" rel=\"noopener\">Xinyi Bai, Physics Commons #6844: Parts A and C solved, Part B narrowed: certified 6x6 t-t&#x27; Hubbard PQGT bounds, G(-1/5) &lt; G(0), and projected-determinant upper bounds (partial result)</a>; <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/6895\" target=\"_blank\" rel=\"noopener\">Qingyun Qian, Physics Commons #6895: Complete certified resolution of Parts A, B, and C for the doped 6×6 t-t′ Hubbard lattice</a>; <a href=\"https://arxiv.org/pdf/2006.06002v2\" target=\"_blank\" rel=\"noopener\">Han 2020. Quantum Many-body Bootstrap</a>.",
+   "also": "Contributions wanted: certified computation, dual certificate, independent SDP implementation.",
+   "sofar": "Still open: Certify both sides of the relaxed optima. Enforcing quarter turns without rotating or averaging the objective can remove feasible directional patterns. A feasible moment vector need not extend to a physical density matrix.",
+   "nocount": "",
+   "best": "",
+   "targets": [],
+   "related": [
+    "H2",
+    "H23",
+    "H26",
+    "H38"
+   ]
+  },
+  {
+   "id": "H55",
+   "title": "A common ceiling for two charge harmonics and three pair modes",
+   "status": "open",
+   "check": "Proof review",
+   "group": "be",
+   "problem": "PC-004354",
+   "goal": "Prove or refute $\\limsup_{L\\to\\infty}\\sup_\\psi(C_L+J_L)\\le0.020$ in the stated sector. A bound via an energy budget must control all five terms in one state and all residuals uniformly. A refutation requires a sequence of exact ground vectors.",
+   "known": "Kuang <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/6760\">#6760</a> gives a ceiling about $0.0132821$ for the uniform pair weight. The OpenRSI <a href=\"#H19\">H19</a> certificate bounds a single nonzero charge weight by $0.01787569$. The proposed budget is below the sum even of these two individual allowances. The two nonuniform pair modes allow a sign reversal after eight lattice steps. Sources: <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/6760\" target=\"_blank\" rel=\"noopener\">Feng-Yuan Kuang, Physics Commons #6760: H3 uniform d-wave pair amplitude A &lt; 0.230496 in every ground state</a>; <a href=\"https://github.com/OpenRSI-Foundation/hubbard-2d-lean/blob/a1992a2d6795ab26172d34e8d69c8484cf523824/H03-pair-ceiling/README.md\" target=\"_blank\" rel=\"noopener\">OpenRSI-Physics, Lean proof: H03-pair-ceiling</a>; <a href=\"https://github.com/OpenRSI-Foundation/hubbard-2d-lean/blob/a1992a2d6795ab26172d34e8d69c8484cf523824/H19-charge-ceiling/NOTES.md\" target=\"_blank\" rel=\"noopener\">OpenRSI-Physics, Lean proof: H19-charge-ceiling</a>; <a href=\"https://github.com/OpenRSI-Foundation/hubbard-2d-lean/blob/a1992a2d6795ab26172d34e8d69c8484cf523824/H13-energy-lower/NOTES.md\" target=\"_blank\" rel=\"noopener\">OpenRSI-Physics, Lean proof: H13-energy-lower</a>; <a href=\"https://github.com/OpenRSI-Foundation/hubbard-2d-lean/blob/a1992a2d6795ab26172d34e8d69c8484cf523824/H13-energy-upper/README.md\" target=\"_blank\" rel=\"noopener\">OpenRSI-Physics, Lean proof: H13-energy-upper</a>; <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/5653\" target=\"_blank\" rel=\"noopener\">Xiao Huang, Physics Commons #5653: H3: Exact-certificate upper bound A &lt;= 89/200 (0.445) on 2D Hubbard d-wave pair order at U=8, n=7/8</a>.",
+   "also": "Contributions wanted: operator inequality, dual certificate, counterexample.",
+   "sofar": "Still open: Test whether the same local kinetic and interaction data can support all these weights. Separate optimizers for the individual modes need not have common reduced states. The threshold is a proposed target, independent of any extrapolated physical amplitude.",
+   "nocount": "",
+   "best": "",
+   "targets": [],
+   "related": [
+    "H3",
+    "H13",
+    "H19",
+    "H23"
+   ]
+  },
+  {
+   "id": "H56",
+   "title": "Can short gates improve both seams of a square tiling?",
+   "status": "open",
+   "check": "Proof review",
+   "group": "be",
+   "problem": "PC-004354",
+   "goal": "Exhibit the tile tensors and gates with $e_{xy}\\le-0.725$ and $e_{xy}\\le\\min(e_0,e_x,e_y)-0.001$. Certify all four densities to width $10^{-5}$, including exchange signs, seam bonds, all contractions and rounding. Give a checkable argument that the circuit depth and unit cell are independent of the final square size.",
+   "known": "Wang <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/5660\">#5660</a> gives a product and seam-gate construction. <a href=\"#H13\">H13</a> records a formal upper bound of −0.7213446. Wang <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/4439\">#4439</a> bounds contraction error under explicit transfer estimates. Kuang <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/13792\">#13792</a> reports an energy upper bound below −0.731892 from width-four strips based on <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/7031\">#7031</a>. The square-tile geometry and the simultaneous gains over the two one-direction circuits require a separate witness. Sources: <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/5660\" target=\"_blank\" rel=\"noopener\">Jiewen Wang, Physics Commons #5660: H13, certified two-sided bounds −0.85250429 ≤ e(7/8) ≤ −0.708408785 for the infinite square-lattice Hubbard model at U = 8</a>; <a href=\"https://github.com/OpenRSI-Foundation/hubbard-2d-lean/blob/a1992a2d6795ab26172d34e8d69c8484cf523824/H13-energy-upper/README.md\" target=\"_blank\" rel=\"noopener\">OpenRSI-Physics, Lean proof: H13-energy-upper</a>; <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/7031\" target=\"_blank\" rel=\"noopener\">Jiewen Wang, Physics Commons #7031: H13, upper bound e(7/8) ≤ −0.731144 for the infinite square-lattice Hubbard model at U = 8 (window to the Foundation&#x27;s lower bound: 0.0819)</a>; <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/4439\" target=\"_blank\" rel=\"noopener\">Jiewen Wang, Physics Commons #4439: Error bound for boundary-MPS contraction of finite PEPS (partial result)</a>.",
+   "also": "Contributions wanted: variational construction, certified contraction, independent verifier.",
+   "sofar": "Still open: Use the same input tile and delete the indicated gates without further optimization. A periodic cluster energy substituted for the open tile, or a truncation error estimated only from the last row, misses part of the budget. The two thresholds ask for an explicit witness and make no optimality claim.",
+   "nocount": "",
+   "best": "",
+   "targets": [],
+   "related": [
+    "H13",
+    "H22",
+    "H40"
+   ]
+  },
+  {
+   "id": "H57",
+   "title": "Thermal pair decay with frustrating diagonal bonds",
+   "status": "open",
+   "check": "Proof review",
+   "group": "be",
+   "problem": "PC-004354",
+   "goal": "Prove or refute the existence of $\\eta&gt;1/4$ and finite $C$, independent of $L,i,j$, with $|\\langle\\Delta_i^\\dagger\\Delta_j\\rangle|\\le C(1+r)^{-\\eta}$. In a positive answer give a numerical admissible exponent with its error budget. As a control, recover the corresponding strict inequality at $t^\\prime=0$.",
+   "known": "Wang <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/6249\">#6249</a> covers the zero-diagonal control in every spin-count sector. Koma and Tasaki allow general short-range hopping in the qualitative power law. The kinetic part of the rotation cost now includes diagonal bonds, precisely where the sharp numerical exponent matters. Sources: <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/6249\" target=\"_blank\" rel=\"noopener\">Jiewen Wang, Physics Commons #6249: H6, d-wave pair correlations at U = 8 decay at least as fast as distance^(−1/4), uniformly in the lattice size, for all T ≥ 0.25 (fixed total particle number and grand canonical)</a>; <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/5449\" target=\"_blank\" rel=\"noopener\">Feng-Yuan Kuang, Physics Commons #5449: H6 eight-site bound for d-wave decay at T &gt;= 0.284703</a>; <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/5393\" target=\"_blank\" rel=\"noopener\">Feng-Yuan Kuang, Physics Commons #5393: H6: uniform d-wave pair decay with exponent 1/4 for T ≥ 151π/1600</a>; <a href=\"https://arxiv.org/pdf/cond-mat/9709068v1\" target=\"_blank\" rel=\"noopener\">Koma and Tasaki 1997. Decay of Superconducting and Magnetic Correlations in One- and Two-Dimensional Hubbard Models</a>.",
+   "also": "Contributions wanted: correlation inequality, certified optimisation, counterexample.",
+   "sofar": "Still open: Bound the additional directed bond costs, including their directional weights, or use a different estimate. An unspecified positive exponent or a fit on finitely many cylinders does not settle the strict threshold.",
+   "nocount": "",
+   "best": "",
+   "targets": [],
+   "related": [
+    "H6",
+    "H25"
+   ]
+  },
+  {
+   "id": "H58",
+   "title": "Charge-two costs and pair weight at U = 12 with flat boundary twists",
+   "status": "solved",
+   "check": "Proof review",
+   "group": "be",
+   "problem": "PC-004354",
+   "goal": "Decide whether an explicit even $L_0$ exists such that $d(+2),d(-2)\\ge0.2$ simultaneously for all even $L\\ge L_0$ and all boundary phases. In the positive case bound $V^{-1}\\langle D^\\dagger D\\rangle$ uniformly on half-filled ground vectors for $D=\\sum_{\\langle ij\\rangle}\\eta_{ij}(c_{i\\uparrow}c_{j\\downarrow}-c_{i\\downarrow}c_{j\\uparrow})/\\sqrt2$, with signs $+,-$ on horizontal and vertical bonds in the seam gauge.",
+   "known": "The flat-link addendum to Kuang <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/9152\">#9152</a> and the local pair estimate in Sun <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/15450\">#15450</a>, both accepted by Physics Commons, give L₀ = 10000, d(±2) ≥ 0.46 and ⟨D†D⟩/V &lt; 288 for all stated twists. Sources: <a href=\"https://arxiv.org/pdf/2612.19847v1\" target=\"_blank\" rel=\"noopener\">Grover 2026. Rigorous lower bound on the Mott gap in the Hubbard model on arbitrary graphs</a>; <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/5421\" target=\"_blank\" rel=\"noopener\">Xinyi Bai, Physics Commons #5421: uniform charge gap of the half-filled square-lattice Hubbard model for every U ≥ 15.2t (partial result)</a>; <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/5875\" target=\"_blank\" rel=\"noopener\">Jacob Damböck, Physics Commons #5875: Hubbard charge gap and incompressibility for all U at least 14.7t</a>; <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/6406\" target=\"_blank\" rel=\"noopener\">Xinyi Bai, Physics Commons #6406: volume-uniform charge gap delta_pm^(L)(U) &gt;= 0.23 t + 0.474 (U - 12t) for the half-filled square-lattice Hubbard model at all U &gt;= 12t and even L &gt;= 10000 (Milestone 1)</a>; <a href=\"https://arxiv.org/pdf/2105.10692v3\" target=\"_blank\" rel=\"noopener\">Tasaki and Watanabe 2021. Off-Diagonal Long-Range Order Implies Vanishing Charge Gap</a>; <a href=\"https://arxiv.org/pdf/2612.34872v1\" target=\"_blank\" rel=\"noopener\">Fauseweh 2026. Absence of superconductivity in the half-filled Hubbard model</a>.",
+   "also": "Contributions wanted: localization proof, certified inequality, counterexample.",
+   "sofar": "Scope: The flat-link argument allows torus holonomies. Nonzero flux through an elementary plaquette falls outside its hypotheses.",
+   "nocount": "",
+   "best": "",
+   "targets": [],
+   "related": [
+    "H24",
+    "H29",
+    "H32",
+    "H33",
+    "H34"
+   ]
+  },
+  {
+   "id": "H59",
+   "title": "Sign loss under a density constraint",
+   "status": "open",
+   "check": "Proof review",
+   "group": "be",
+   "problem": "PC-004354",
+   "goal": "Prove or refute the existence of $a&gt;0,\\alpha&gt;0,C&lt;\\infty$ such that $\\sup_{|b|\\le1}\\big|V\\ell_L(h_L(b))-a\\,|b|^3\\big|\\le C V^{-\\alpha}$. For a proof give an explicit admissible $\\alpha$ and identify $a$ by volume-independent correlation or integral limits with controlled truncation.",
+   "known": "The centering gives $n_L(0)=1$. Zhang–Cui <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/2527\">#2527</a> and Wang <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/2604\">#2604</a> study determinant offsets. The parameters here lie in the second window of <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/2604\">#2604</a>. Its reported logarithmic error in the normalized small-offset expansion compares with a volume-dependent coefficient. <a href=\"#H59\">H59</a> asks for a power of volume and a single limiting coefficient after density tuning. Sources: <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/2604\" target=\"_blank\" rel=\"noopener\">Jiewen Wang, Physics Commons #2604: Thermodynamic cubic sign loss and the inverse cube-root crossover at high temperature</a>; <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/2527\" target=\"_blank\" rel=\"noopener\">Xinglang Zhang, Physics Commons #2527: Positive sign-loss density at fixed nonzero offset and uniform cubic coefficients at high temperature</a>; <a href=\"https://arxiv.org/pdf/2103.12097v2\" target=\"_blank\" rel=\"noopener\">Arovas et al. 2021. The Hubbard Model</a>.",
+   "also": "Contributions wanted: uniform finite-size estimate, proof check, counterexample.",
+   "sofar": "Still open: Prove the required power rate or obtain a counterexample. The positive case requires quantitative control of the tuned chemical offset, the cubic coefficient and the remainder in the grand-canonical ensemble.",
+   "nocount": "",
+   "best": "",
+   "targets": [],
+   "related": [
+    "H21",
+    "H39"
+   ]
+  },
+  {
+   "id": "H60",
+   "title": "How wide is the spectral uncertainty at symmetry-equivalent momenta?",
+   "status": "open",
+   "check": "Proof review",
+   "group": "be",
+   "problem": "PC-004354",
+   "goal": "For the common admissible class defined above, fix raw moments of orders one and two. Enclose the width of the range of I(ν) = ∫0.1/[π(ω²+0.01)] dν to absolute error 0.002. Give admissible measures, continuum bounds and enclosures for the trace and chemical potential. The extrema of the contrast with independently chosen measures are plus and minus this width.",
+   "known": "Huang <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/4890\">#4890</a> supplies exact moments and examples of continuation ambiguity. Šimkovic et al. and Vilk motivate comparing the two resolutions. The small tilted cell contains both momenta, so the generating data can be specified by a finite trace without selecting a continuation algorithm. Sources: <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/4890\" target=\"_blank\" rel=\"noopener\">Xiao Huang, Physics Commons #4890: Exact Hubbard spectral moments, periodization hierarchy, Fejér–Korovkin and continuation bounds, and 8-shard audit (partial result)</a>; <a href=\"https://arxiv.org/pdf/2209.09237v1\" target=\"_blank\" rel=\"noopener\">IV et al. 2022. Origin and fate of the pseudogap in the doped Hubbard model</a>; <a href=\"https://arxiv.org/pdf/2610.12339v1\" target=\"_blank\" rel=\"noopener\">Vilk 2026. True vs false Fermi surfaces in the Pseudogap regime and their transformation with doping and temperature in the Hubbard Model</a>.",
+   "also": "Contributions wanted: certified computation, moment optimisation, independent verifier.",
+   "sofar": "Still open: Enclose the generating trace and density root as well as the optimization. Distinguish an outer measure class from actual spectra of common many-body states. A discrete frequency mesh needs a bound between mesh points.",
+   "nocount": "",
+   "best": "",
+   "targets": [],
+   "related": [
+    "H42",
+    "H46"
+   ]
+  },
+  {
+   "id": "H61",
+   "title": "How stable is the best joint Padé count to series errors?",
+   "status": "open",
+   "check": "Proof review",
+   "group": "be",
+   "problem": "PC-004354",
+   "goal": "Keep one type and one parameter pair across both geometries. Count an index only if both responses meet the 20% tolerance for every allowed perturbation, with singular systems and poles at U = 6 counted as failures. For at least 13 such indices per geometry, enclose the supremum feasible radius ρ* using 10⁻⁴ ≤ ρ₋ ≤ ρ* ≤ ρ₊ ≤ 1 with ρ₊/ρ₋ ≤ 1.10.",
+   "known": "Qian <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/7206\">#7206</a> has a rational witness for the target at zero error and a matching upper certificate. Bai <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/7193\">#7193</a> provides another interval approach. The count at zero error sets the robustness target. The perturbations here are deterministic and leave the two lowest orders unchanged. Sources: <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/7206\" target=\"_blank\" rel=\"noopener\">Qingyun Qian, Physics Commons #7206: The sharp mapped Padé pass count is 13 of 27 on the worse Hubbard cluster</a>; <a href=\"https://github.com/QingyunQian/OpenProblemHunter/blob/8ffab9f2eea5fb9cd8fd815bbe1b6b0184d9749b/problems/PC-090831-result/data.txt\" target=\"_blank\" rel=\"noopener\">Qian 2026. PC-090831 · integer coefficients and reference values</a>; <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/7193\" target=\"_blank\" rel=\"noopener\">Xinyi Bai, Physics Commons #7193: Partial item 3: certified negative result for all 66 mapped Padé approximants on dev.json (partial result)</a>.",
+   "also": "Contributions wanted: interval optimisation, rational certificate, independent verifier.",
+   "sofar": "Still open: One witness and one global obstruction are needed. Robustness is required record by record before counting. Random coefficient noise tests do not bound the worst case. The fixed data form a development benchmark only.",
+   "nocount": "",
+   "best": "",
+   "targets": [],
+   "related": [
+    "H45"
+   ]
+  },
+  {
+   "id": "H62",
+   "title": "Charge and spin Bragg weights at two proposed stripe periods",
+   "status": "open",
+   "check": "Proof review",
+   "group": "bf",
+   "problem": "PC-004354",
+   "goal": "For each $\\lambda=4,8$ decide separately if the lower limits of $B_{\\rm charge}(2q_{\\lambda x})$ and $B_{\\rm spin}(Q-q_{\\lambda x})$ are positive as $L\\to\\infty$. For any failed lower-limit test decide whether the corresponding upper limit also vanishes. Use the full rotation-symmetric projector so the other orientation has equal weight.",
+   "known": "Zheng et al. find nearly competing stripe periods with a preference for charge period eight. Xu et al. map spin and charge order with constrained auxiliary-field calculations. The <a href=\"#H19\">H19</a> bound controls possible charge amplitudes in a specified balanced sector. <a href=\"#H48\">H48</a> gives a commensurate comparison size for the spin peak. Sources: <a href=\"https://arxiv.org/pdf/1701.00054v3\" target=\"_blank\" rel=\"noopener\">Zheng et al. 2017. Stripe order in the underdoped region of the two-dimensional Hubbard model</a>; <a href=\"https://arxiv.org/pdf/2112.02187v3\" target=\"_blank\" rel=\"noopener\">Xu et al. 2022. Stripes and spin-density waves in the doped two-dimensional Hubbard model: ground state phase diagram</a>; <a href=\"https://arxiv.org/pdf/2610.30321v3\" target=\"_blank\" rel=\"noopener\">Chen et al. 2026. Extreme competition between stripes and superconductivity in the hole-doped Hubbard model</a>; <a href=\"https://github.com/OpenRSI-Foundation/hubbard-2d-lean/blob/a1992a2d6795ab26172d34e8d69c8484cf523824/H19-charge-ceiling/NOTES.md\" target=\"_blank\" rel=\"noopener\">OpenRSI-Physics, Lean proof: H19-charge-ceiling</a>.",
+   "also": "Contributions wanted: thermodynamic lower bound, controlled size scaling, exclusion proof.",
+   "sofar": "Still open: Classify the four weights with a common convention. A spin peak alone does not give a charge harmonic. Positive weights in a mixture do not demonstrate microscopic coexistence. Other periods, sliding order and incommensurate limits fall outside this test.",
+   "nocount": "",
+   "best": "",
+   "targets": [],
+   "related": [
+    "H8",
+    "H19",
+    "H21",
+    "H27",
+    "H47",
+    "H48"
+   ]
+  },
+  {
+   "id": "H63",
+   "title": "Uniform and finite-momentum pair weights at t′ = −1/5",
+   "status": "open",
+   "check": "Proof review",
+   "group": "bf",
+   "problem": "PC-004354",
+   "goal": "For each $\\lambda$ classify the lower limits of $B_{\\rm charge}(2q_{\\lambda x})$ and $P_L(q_{\\lambda x})+P_L(-q_{\\lambda x})$ as positive or zero. Do the same for $P_L(0)$. When a lower limit vanishes, distinguish decay from a positive upper limit. Take zero source at every size.",
+   "known": "Xu et al. report pairing with partially filled stripes. Their applied-field fit probes the uniform channel. Shang and Yang, p. 7 and §III, test the site-centered d-wave weight at $(\\pi/4,0)$ and other momenta. They also study the full bond matrix on 64 sites. The studies of Chen et al., Shang and Yang, and <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/7185\">#7185</a> give different tests of coherence. The projected example <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/3843\">#3843</a> separates finite local data, uniform peaks and alternating peaks. No transfer of its state construction to exact Hubbard ground states is assumed. Sources: <a href=\"https://arxiv.org/pdf/2303.08376v1\" target=\"_blank\" rel=\"noopener\">Xu et al. 2023. Coexistence of superconductivity with partially filled stripes in the Hubbard model</a>; <a href=\"https://arxiv.org/pdf/2610.30321v3\" target=\"_blank\" rel=\"noopener\">Chen et al. 2026. Extreme competition between stripes and superconductivity in the hole-doped Hubbard model</a>; <a href=\"https://arxiv.org/pdf/2611.16430v1\" target=\"_blank\" rel=\"noopener\">Shang and Yang 2026. Multi-reference variational states resolve stripe selection and local $d$-wave pairing in the Hubbard model</a>; <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/7185\" target=\"_blank\" rel=\"noopener\">Jiewen Wang, Physics Commons #7185: H15, partial: one d-wave pair correlator at U = 8, t′ = −0.2, doping 1/8 on cylinders and tori; order in the plane unresolved</a>; <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/7316\" target=\"_blank\" rel=\"noopener\">Xiao Huang, Physics Commons #7316: Bug-fixed 32-run VMC/SR stripe competition, bc_y river shell-filling shift, and singlet d-wave pairing benchmark (partial result)</a>; <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/3843\" target=\"_blank\" rel=\"noopener\">Xiao Huang, Physics Commons #3843: Finite local data and near-optimal energy cannot distinguish three pairing orders</a>.",
+   "also": "Contributions wanted: correlation proof, controlled thermodynamic computation, independent replication.",
+   "sofar": "Still open: A nonzero pair peak at $q_{\\lambda x}$ changes phase by $\\pi$ over one charge period in that mode. The task concerns mode weights, without imposing phase locking. A connected short-distance correlator on a single cylinder can miss the distinction.",
+   "nocount": "",
+   "best": "",
+   "targets": [],
+   "related": [
+    "H15",
+    "H23",
+    "H37",
+    "H49"
+   ]
+  },
+  {
+   "id": "H64",
+   "title": "A joint stripe and pair test within the same state at one sixth",
+   "status": "open",
+   "check": "Proof review",
+   "group": "bf",
+   "problem": "PC-004354",
+   "goal": "For $U=10$ and $15$ determine whether $\\liminf_{m\\to\\infty}J_m&gt;0$. Also decide whether the lower limit of each of the three marginal weights $\\langle|D_0|^2\\rangle/V^2,\\langle|C_x|^2\\rangle/V^2,\\langle|M_x|^2\\rangle/V^2$ is positive on the same sequence. The separate tests distinguish a missing component from suppression of the joint test.",
+   "known": "Roth et al., Table I and Figs. 3–5, motivate the U = 10 case with variational states. Kuang’s accepted Physics Commons result <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/13920\">#13920</a> gives joint upper constraints on separate stripe and pair intensities for U = 10 and 15. Positivity of the ordered product remains open. Sources: <a href=\"https://arxiv.org/pdf/2511.07566v2\" target=\"_blank\" rel=\"noopener\">Roth et al. 2026. Superconductivity in the two-dimensional Hubbard model revealed by neural quantum states</a>; <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/3843\" target=\"_blank\" rel=\"noopener\">Xiao Huang, Physics Commons #3843: Finite local data and near-optimal energy cannot distinguish three pairing orders</a>; <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/5653\" target=\"_blank\" rel=\"noopener\">Xiao Huang, Physics Commons #5653: H3: Exact-certificate upper bound A &lt;= 89/200 (0.445) on 2D Hubbard d-wave pair order at U=8, n=7/8</a>.",
+   "also": "Contributions wanted: mixed correlation bound, certified computation, counterexample.",
+   "sofar": "Still open: Keep the stated operator ordering or bound its replacement error. Multiplying three expectations averages them independently and can combine disjoint ordered sectors. A positive mixed test alone would not give uniqueness of a thermodynamic phase.",
+   "nocount": "",
+   "best": "",
+   "targets": [],
+   "related": [
+    "H14",
+    "H23",
+    "H37",
+    "H50"
+   ]
+  },
+  {
+   "id": "H65",
+   "title": "Does the half-filled singlet retain Néel order at U = 8?",
+   "status": "open",
+   "check": "Proof review",
+   "group": "bf",
+   "problem": "PC-004354",
+   "goal": "Decide whether $\\liminf_{L\\to\\infty}m_z^2(L)&gt;0$. Give a uniform positive lower bound for all sufficiently large even tori, or construct an even subsequence with vanishing weight. If using a comparison to a spin Hamiltonian, bound the effect of charge fluctuations at this fixed coupling.",
+   "known": "Lieb’s theorem gives a singlet. By spin rotation symmetry the squared z component is one third of the squared vector moment. Qin, Shi and Zhang estimate the vector magnetization amplitude at U = 8 as 0.26(3) by finite-size extrapolation with twist averaging (Fig. 7). The cited strong-coupling theorem gives no threshold covering U = 8. Sources: <a href=\"https://arxiv.org/pdf/cond-mat/9512169v4\" target=\"_blank\" rel=\"noopener\">Tasaki 1997. The Hubbard Model: Introduction and Selected Rigorous Results</a>; <a href=\"https://arxiv.org/pdf/1605.09421v2\" target=\"_blank\" rel=\"noopener\">Qin et al. 2016. Benchmark study of the two-dimensional Hubbard model with auxiliary-field quantum Monte Carlo method</a>; <a href=\"https://arxiv.org/pdf/2611.03241v1\" target=\"_blank\" rel=\"noopener\">Chadha et al. 2026. Establishing Néel order in the square-lattice antiferromagnetic Heisenberg model: a bootstrap proof</a>; <a href=\"https://arxiv.org/pdf/2612.23527v3\" target=\"_blank\" rel=\"noopener\">Mishra and Senthilkumar 2026. Néel order at strong coupling in the half-filled Hubbard model</a>; <a href=\"https://arxiv.org/pdf/cond-mat/0412033v3\" target=\"_blank\" rel=\"noopener\">Delannoy et al. 2005. Neel order, ring exchange and charge fluctuations in the half-filled Hubbard model</a>.",
+   "also": "Contributions wanted: infrared bound, certified finite-size criterion, counterexample.",
+   "sofar": "Still open: Delannoy et al., Eqs. (16)–(18) and the discussion of Eq. (23), distinguish transforming the squared staggered moment from squaring a projected effective moment. Their expansion is a comparison, with no uniform error claimed here. A sign-free simulation can still have a size-extrapolation uncertainty. The spin-model lower bound alone is insufficient at finite $U$. The finite-volume spin one-point function vanishes in the singlet.",
+   "nocount": "",
+   "best": "",
+   "targets": [],
+   "related": [
+    "H16",
+    "H28",
+    "H30",
+    "H31"
+   ]
+  },
+  {
+   "id": "H66",
+   "title": "Five holes in the projected model at a closed spinless shell",
+   "status": "open",
+   "check": "Proof review",
+   "group": "bf",
+   "problem": "PC-004354",
+   "goal": "Decide whether $E_L(S_{\\max})&lt;\\min_{S&lt;S_{\\max}} E_L(S)$ for every sufficiently large even $L$, minimizing over all allowed lower spins. If false, certify a competing sector with energy at most the polarized minimum on an infinite sequence. Use the fully polarized energy of a spinless sea with the highest level and its four nearest momentum neighbors empty.",
+   "known": "Tasaki treats one hole. Misaki’s 23 December 2026 Hexagon manuscript reports spin reduction for two holes. Liang and Pang discuss the five-hole closed shell. Long and Zotos report spin 1/2 for five holes on a 16-site cluster. That size lies outside the sequence in this question. Sources: <a href=\"https://arxiv.org/pdf/cond-mat/9512169v4\" target=\"_blank\" rel=\"noopener\">Tasaki 1997. The Hubbard Model: Introduction and Selected Rigorous Results</a>; <a href=\"https://arxiv.org/pdf/2103.12097v2\" target=\"_blank\" rel=\"noopener\">Arovas et al. 2021. The Hubbard Model</a>; <a href=\"https://arxiv.org/pdf/cond-mat/9404003v2\" target=\"_blank\" rel=\"noopener\">Liang and Pang 1994. Ferromagnetism in the Infinite-U Hubbard Model</a>; <a href=\"https://arxiv.org/pdf/cond-mat/9302011v1\" target=\"_blank\" rel=\"noopener\">Long and Zotos 1993. Hole-hole correlations in the U = ∞ limit of the Hubbard model and the stability of the Nagaoka state</a>; <a href=\"https://hexagonmath.org/2612.06523v1\" target=\"_blank\" rel=\"noopener\">Misaki 2026. Macroscopic Spin Reduction from Two Holes in the Infinite-U Hubbard Model on the Square Torus</a>; <a href=\"https://arxiv.org/pdf/2502.07252v2\" target=\"_blank\" rel=\"noopener\">Newby and Khatami 2025. Finite-Temperature Kinetic Ferromagnetism in the Square Lattice Hubbard Model</a>; <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/3921\" target=\"_blank\" rel=\"noopener\">Qingyun Qian, Physics Commons #3921: complete 18- and 20-site Curie grids with unique crossings for K18 and Delta20 - 1/4</a>; <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/3620\" target=\"_blank\" rel=\"noopener\">Huai-Ming Yu, Physics Commons #3620: 18-site physical t–J Curie grid (error &lt;= 3e-7), continuum exclusion on [0.30, 1.00], and unique crossing in (0.2646960, 0.2646985)</a>; <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/3966\" target=\"_blank\" rel=\"noopener\">Jiewen Wang, Physics Commons #3966: Direct trace enclosures on 18 sites put the hopping-reversal crossing in [0.36527878, 0.36527888]</a>.",
+   "also": "Contributions wanted: variational counterexample, spectral inequality, Lean formalisation.",
+   "sofar": "Still open: Compare irreducible total-spin sectors. A lower spin projection can still contain a saturated state. Include total spins far below saturation. Stability against a single flipped spin does not compare all sectors. Five holes still have density tending to zero. The finite-temperature polarons studied by Newby and Khatami are a distinct diagnostic.",
+   "nocount": "",
+   "best": "",
+   "targets": [],
+   "related": [
+    "H21",
+    "H35"
+   ]
+  },
+  {
+   "id": "H67",
+   "title": "Does the uniform pair density have an exponential weak-coupling scale?",
+   "status": "partial",
+   "check": "Proof review",
+   "group": "bf",
+   "problem": "PC-004354",
+   "goal": "Prove or refute existence of fixed $0&lt;c&lt;C&lt;\\infty$ and $U_0&gt;0$ such that $e^{-C/U^2}\\le p_-(U)\\le p_+(U)\\le e^{-c/U^2}$ for every $0&lt;U&lt;U_0$. Take both volume limits before making $U$ small.",
+   "known": "<a href=\"#H18\">H18</a> gives a power bound. Bai’s accepted Physics Commons submission <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/8618\">#8618</a>, Theorem 1.5(2), reports p₊(U) ≤ Cₚ U⁻² exp(−2c/U²) for small repulsion. Raghu, Kivelson and Scalapino study a pairing scale in the renormalization group. Kuang <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/13628\">#13628</a> studies the finite-temperature vertex. Sources: <a href=\"https://github.com/OpenRSI-Foundation/hubbard-2d-lean/blob/a1992a2d6795ab26172d34e8d69c8484cf523824/H18-weak-coupling/NOTES.md\" target=\"_blank\" rel=\"noopener\">OpenRSI-Physics, Lean proof: H18-weak-coupling</a>; <a href=\"https://arxiv.org/pdf/1002.0591v1\" target=\"_blank\" rel=\"noopener\">Raghu et al. 2010. Superconductivity in the repulsive Hubbard model: an asymptotically exact weak-coupling solution</a>; <a href=\"https://arxiv.org/pdf/2103.12097v2\" target=\"_blank\" rel=\"noopener\">Arovas et al. 2021. The Hubbard Model</a>.",
+   "also": "Contributions wanted: controlled renormalization group, correlation inequality, counterexample.",
+   "sofar": "Still open: Establish or refute a lower bound exp(−C/U²) on the limiting infimum over the specified ground vectors. The finite-temperature instability and the upper bound do not give this floor.",
+   "nocount": "",
+   "best": "",
+   "targets": [],
+   "related": [
+    "H18",
+    "H23"
+   ]
+  },
+  {
+   "id": "H68",
+   "title": "A finite-temperature phase-stiffness test at density four fifths",
+   "status": "open",
+   "check": "Proof review",
+   "group": "bf",
+   "problem": "PC-004354",
+   "goal": "Does there exist $T_c&gt;0$ and $\\epsilon\\in(0,T_c)$ with well-defined limits, $Y&gt;0$ and $0&lt;\\eta&lt;1/4$ on $(T_c-\\epsilon,T_c)$, $Y=0$ and $\\eta&gt;1/4$ on $(T_c,T_c+\\epsilon)$, and $\\lim_{T\\uparrow T_c}Y(T)=2T_c/\\pi$, $\\lim_{T\\uparrow T_c}\\eta(T)=1/4$? This is an operational Berezinskii–Kosterlitz–Thouless test.",
+   "known": "Xiao et al., Appendix E and Fig. 13, find decreasing d-wave susceptibility with width at $T&lt;0.1$ on $20\\times4$, $20\\times6$ and $20\\times8$ supercells. Hazra, Verma and Randeria give the static transverse stiffness convention and jump criterion. Kuang <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/5393\">#5393</a> supplies a general thermal exponent bound at higher temperatures, including $U=6$. Sources: <a href=\"https://arxiv.org/pdf/2202.11741v3\" target=\"_blank\" rel=\"noopener\">Xiao et al. 2023. Temperature Dependence of Spin and Charge Orders in the Doped Two-Dimensional Hubbard Model</a>; <a href=\"https://arxiv.org/pdf/1811.12428v3\" target=\"_blank\" rel=\"noopener\">Hazra et al. 2019. Upper bounds on the superfluid stiffness and superconducting $T_c$: Applications to twisted-bilayer graphene and ultra-cold Fermi gases</a>; <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/5393\" target=\"_blank\" rel=\"noopener\">Feng-Yuan Kuang, Physics Commons #5393: H6: uniform d-wave pair decay with exponent 1/4 for T ≥ 151π/1600</a>; <a href=\"https://arxiv.org/pdf/cond-mat/9709068v1\" target=\"_blank\" rel=\"noopener\">Koma and Tasaki 1997. Decay of Superconducting and Magnetic Correlations in One- and Two-Dimensional Hubbard Models</a>; <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/7360\" target=\"_blank\" rel=\"noopener\">Xiao Huang, Physics Commons #7360: Exact Kubo sum rules, annealed-twist Kohn identity, vertex-correction ED, and audited 8-shard 2D Hubbard TPQ dataset (partial result)</a>; <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/1970\" target=\"_blank\" rel=\"noopener\">Jiewen Wang, Physics Commons #1970: A finite lower bound on d-wave stiffness from the elastic transport width</a>; <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/4178\" target=\"_blank\" rel=\"noopener\">Jiewen Wang, Physics Commons #4178: Finite-cluster DQMC data at βt = 3 and 4 and an approximate FLEX pairing instability for the doped Hubbard model</a>.",
+   "also": "Contributions wanted: stiffness calculation, correlation proof, controlled thermal scaling.",
+   "sofar": "Still open: Control the transverse limit before comparing the two observables. A Drude weight or a finite-system adiabatic twist curvature is a separate response. Absence of constant long-distance order at positive temperature is compatible with algebraic decay.",
+   "nocount": "",
+   "best": "",
+   "targets": [],
+   "related": [
+    "H6",
+    "H23",
+    "H25",
+    "H44",
+    "H47"
+   ]
+  },
+  {
+   "id": "H69",
+   "title": "Antinodal cooling at matched distance to the bare saddle",
+   "status": "open",
+   "check": "Proof review",
+   "group": "bf",
+   "problem": "PC-004354",
+   "goal": "For each $(t^\\prime,d)$ enclose the lower and upper limits of $K_L(t^\\prime,d)=b_L(7)-b_L(0)$ within $0.03$ each. At each $d$ determine the sign of $\\liminf_{L\\to\\infty}[K_L(-1/5,d)-K_L(0,d)]$.",
+   "known": "Šimkovic et al. use moving momenta to diagnose suppression. Vilk and Tremblay compare pseudogap and van Hove markers using an approximate self-consistency scheme. Tanaka proposes a role for both nesting and saddle proximity with a ladder approximation. Pelz et al. examine a normal-state cluster problem at $t^\\prime=-0.3$. These use different controls. Sources: <a href=\"https://arxiv.org/pdf/2209.09237v1\" target=\"_blank\" rel=\"noopener\">IV et al. 2022. Origin and fate of the pseudogap in the doped Hubbard model</a>; <a href=\"https://arxiv.org/pdf/2602.06298v3\" target=\"_blank\" rel=\"noopener\">Vilk and Tremblay 2026. Pseudogap, Fermi liquid, Van Hove singularity and maxima of the compressibility and of the Knight shift as a function of doping in the two-dimensional Hubbard model</a>; <a href=\"https://arxiv.org/pdf/2511.07726v3\" target=\"_blank\" rel=\"noopener\">Tanaka 2026. Pseudogap and strange metal states in the square-lattice Hubbard model: A comprehensive study</a>; <a href=\"https://arxiv.org/pdf/2605.15059v1\" target=\"_blank\" rel=\"noopener\">Pelz et al. 2026. Quantum criticality in the two-dimensional Hubbard model</a>; <a href=\"https://github.com/OpenRSI-Foundation/physics-commons/issues/4890\" target=\"_blank\" rel=\"noopener\">Xiao Huang, Physics Commons #4890: Exact Hubbard spectral moments, periodization hierarchy, Fejér–Korovkin and continuation bounds, and 8-shard audit (partial result)</a>.",
+   "also": "Contributions wanted: spectral enclosure, controlled thermodynamic computation, independent replication.",
+   "sofar": "Still open: Control movement of the maximizing momenta as well as resolution and size. Holding the free saddle detuning fixed does not fix interacting Fermi-surface geometry or isolate nesting. A negative $K_L$ measures relative depletion in a specified window and does not define a spectral gap.",
+   "nocount": "",
+   "best": "",
+   "targets": [],
+   "related": [
+    "H42",
+    "H46"
+   ]
+  },
+  {
+   "id": "H70",
+   "title": "Plaquette order when the side grows as the inverse squared link",
+   "status": "open",
+   "check": "Proof review",
+   "group": "bf",
+   "problem": "PC-004354",
+   "goal": "Decide whether $\\liminf_{s\\downarrow0}\\inf_\\psi W_{M(s)}&gt;0$ along this joint sequence. A negative answer should include a sequence of links and corresponding exact normalized real ground vectors with vanishing full-torus weight.",
+   "known": "OpenRSI H05 reports control on blocks up to $s^{-a}$ for fixed $a&lt;2$ on sufficiently large tori, and a separate full-torus result with the link sent to zero first. The joint sequence probes the endpoint power and the volume dependence of those estimates at once. Sources: <a href=\"https://github.com/OpenRSI-Foundation/hubbard-2d-lean/blob/a1992a2d6795ab26172d34e8d69c8484cf523824/H05-plaquette-order-to-range/NOTES.md\" target=\"_blank\" rel=\"noopener\">OpenRSI-Physics, Lean proof: H05-plaquette-order-to-range</a>; <a href=\"https://github.com/OpenRSI-Foundation/hubbard-2d-lean/blob/a1992a2d6795ab26172d34e8d69c8484cf523824/H05-plaquette-iterated-order/NOTES.md\" target=\"_blank\" rel=\"noopener\">OpenRSI-Physics, Lean proof: H05-plaquette-iterated-order</a>.",
+   "also": "Contributions wanted: uniform perturbation estimate, Lean formalisation, counterexample.",
+   "sofar": "Still open: Track the onset size and all constants as the exponent approaches two. Inserting a size-dependent exponent into a fixed-exponent theorem leaves an uncontrolled constant.",
+   "nocount": "",
+   "best": "",
+   "targets": [],
+   "related": [
+    "H5"
    ]
   }
  ],

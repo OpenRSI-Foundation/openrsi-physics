@@ -192,7 +192,7 @@ class Topic:
                  f'<a class="btn ghost" href="{esc(self.form(n, "challenge-problem", "Challenge"))}" target="_blank" rel="noopener">Report an error</a></div>'
                  f'<p class="tp-or">Or give this line to your agent:</p><div class="ap-box"><code class="ap-line">{esc(self.agent(n))}</code><button type="button" class="ap-copy">Copy for your agent</button></div>'
                  f'<p class="ap-note">The form opens with {pc} and {i} filled in. Keep the block name in the title, so that an accepted result is listed here.</p></div>')
-        body = (f'<main class="wrap" id="app">\n<section class="view ddetail ym-node nomath tp-page"><div><a class="small" href="../">← {esc(self.d["title"])}</a>\n'
+        body = (f'<main class="wrap" id="app">\n<section class="view ddetail ym-node tp-page"><div><a class="small" href="../">← {esc(self.d["title"])}</a>\n'
                 f'<h1 style="margin-top:8px"><span class="did">{i}</span> {n["title"]}</h1>\n'
                 f'<button type="button" class="ym-share" data-copy-text="{url}" data-ok="Link copied">Copy share link</button></div>\n'
                 '<div class="dkv">' + "".join(f"<div><span>{a}</span><span>{b}</span></div>" for a, b in kv) + "</div>\n"
