@@ -1,0 +1,75 @@
+{
+ "id": "PCR-3004",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-1729",
+  "title": "Efficient classical trial states without efficient energy estimates in ground-state chemistry",
+  "status": "open",
+  "statement": "Consider a growing family of molecular or materials electronic Hamiltonians with L orbitals in the chosen basis and ground states Ψ₀(L). To start quantum phase estimation, one needs a trial state with a non-negligible component along Ψ₀(L). Can a classical heuristic produce, in polynomial time, a description of a quantum-preparable trial state Φ_L with polynomial preparation cost and overlap |⟨Φ_L|Ψ₀(L)⟩| bounded below by an inverse polynomial in L, while the same heuristic used to estimate the energy still requires superpolynomial effort at the target energy accuracy? The comparison is for the same physical family as L grows and at a specified accuracy in the energy or energy per subunit.",
+  "best_known": null,
+  "settled": [
+   "For decoupled sites, a product state with inverse-polynomial overlap with the ground state also has a nearly exact energy density, with an explicit threshold; the statement does not carry over to weakly coupled sites.",
+   "Quantifies overlap improvement and quantum gate costs for heuristic preparations beyond Hartree–Fock on finite systems.",
+   "Estimates a fixed FeMo-cofactor active-space ground-state energy to chemical accuracy with classical coupled-cluster and DMRG calculations."
+  ],
+  "still_open": null
+ },
+ "other_problems": [],
+ "results": [
+  {
+   "id": "PCR-3004",
+   "problem": "PC-1729",
+   "submitted": "2026-12-18",
+   "grade": "C",
+   "result": "For an explicit family of helium-nuclei Coulomb Hamiltonians, whole-system CISD gives an efficient trial state with ground-state overlap at least 1/L, while any combination of M Slater determinants within 0.001 hartree needs M ≥ 2^(Ω((log L)^2)).",
+   "holds_under": "Restricted to whole-system linear variational CI at fixed total energy accuracy of 0.001 hartree. The overlap is already attained by the bare reference determinant.",
+   "open": "It does not settle the question for all classical methods: fragment summation and size-extensive methods compute these energies efficiently.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "read only",
+    "code_run": "in part",
+    "checked": [
+     "The author's verifier was rerun: radial integrals, finite-basis gap, CISD brackets and related finite cases passed."
+    ],
+    "not_checked": [
+     "The CISD overlap and preparation claim: statement read, not independently derived.",
+     "The determinant lower bound: argument only skimmed.",
+     "The Lean build was not run; its theorems are auxiliary inequalities, not the full bound."
+    ]
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-15902"
+   ],
+   "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-001729/i3004",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3004",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-3004.json"
+  },
+  {
+   "id": "PCR-15902",
+   "problem": "PC-1729",
+   "submitted": "2026-12-31",
+   "grade": "B",
+   "result": "Fix integers $Z_{\\max} \\ge 1$ and $Q \\ge 0$ and positive numbers $\\delta_0, L > 0$, and consider nonrelativistic clamped-nuclei $N$-electron Coulomb Hamiltonians $H_N$ whose nuclei have integer charges $1 \\le Z_k \\le Z_{\\max}$, mutual separations at least $\\delta_0$, net charge $|\\sum_k Z_k - N| \\le Q$, and a connected spanning graph of total edge length at most $LN$. There exist constants $b, c, d > 0$ and $N_0$ depending only on $(Z_{\\max}, Q, \\delta_0, L)$ such that for every $N \\ge N_0$ and every molecule in this class, if $Z$ is the orthogonal projection onto the closed span of at most $K \\le e^{cN}$ subspaces of states having at most $r_i \\le cN$ electrons outside arbitrary $N$-dimensional orbital subspaces $\\mathcal{P}_i \\subset L^2(\\mathbb{R}^3;\\mathbb{C}^2)$, then $$\\|\\mathbf{1}_{[0,bN]}(H_N - E_N)\\,Z\\| \\le e^{-dN}$$ (`Results.Wall.target`). Four consequences are also proved in Lean (`Results.Wall.correlationEnergy`, `spanOfDeterminants`, `groundStateOverlap`, `ciFixed`): (1) generalized Hartree–Fock misses $E_N$ by at least $\\kappa N$; (2) every normalized linear combination of at most $e^{cN}$ Slater determinants with arbitrary orbitals misses $E_N$ by at least $cN$; (3) any exact ground state has overlap at most $e^{-dN}$ with every Slater determinant; and (4) multireference CI with any fixed excitation rank over at most $e^{\\kappa N}$ references misses $E_N$ by at least $\\kappa N$.",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [
+    {
+     "id": "PCR-3004",
+     "relation": "improves"
+    },
+    {
+     "id": "PCR-14780",
+     "relation": "compares"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/SequencyLabs/math/tree/f43e8469e6d1538d1b29d9b2207d767d273770e7/lean/results",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/15902",
+   "record": null
+  }
+ ]
+}

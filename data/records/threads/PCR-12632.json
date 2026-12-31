@@ -1,0 +1,61 @@
+{
+ "id": "PCR-12632",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-91282",
+  "title": "Can a smooth pairwise density-matrix functional give exact piecewise-linear energies and accurate gaps on 1D Hubbard chains?",
+  "status": "open",
+  "statement": "**Systems.** Fix hopping $t=1$ and on-site repulsion $U=4$. The family $\\mathcal F$ consists of all pairs $(G,v)$ where $G$ is a connected graph, either an open chain $L_M$ ($M\\ge1$ sites) or a ring $C_M$ ($M=4k+2$, $k\\ge1$), and $v\\in[-4,4]^M$. The Hubbard Hamiltonian is\n\n$$H=-\\sum_{\\{i,j\\}\\in E,\\,\\sigma}\\bigl(c^\\dagger_{i\\sigma}c_{j\\sigma}+c^\\dagger_{j\\sigma}c_{i\\sigma}\\bigr)+\\sum_{i,\\sigma}v_in_{i\\sigma}+4\\sum_i n_{i\\uparrow}n_{i\\downarrow}.$$\n\n**Exact gap.** Let $E_{\\mathrm{ex}}(N)$, $N\\in[0,2M]$, be the lower convex envelope of the $n$-electron ground-state energies, $n=0,\\dots,2M$. For integers $1\\le k\\le 2M-1$ let $E_g(G,v,k)\\ge0$ be the right slope minus the left slope of $E_{\\mathrm{ex}}$ at $N=k$.\n\n**Density matrices.** For real $N\\in[0,2M]$ the compact convex set $\\mathcal D_{G,N}$ contains all pairs $P=(P_\\uparrow,P_\\downarrow)$ of Hermitian $M\\times M$ matrices with $0\\preceq P_\\sigma\\preceq I$ and $\\mathrm{Tr}(P_\\uparrow+P_\\downarrow)=N$.\n\n**Seven features per site.** For $\\sigma=\\uparrow,\\downarrow$\n\n$$n_{i\\sigma}=(P_\\sigma)_{ii},\\quad \\tau_{i\\sigma}=-\\sum_{j:\\{i,j\\}\\in E}\\mathrm{Re}(P_\\sigma)_{ij},\\quad d_{i\\sigma}=(P_\\sigma-P_\\sigma^2)_{ii},\\quad c_i=\\mathrm{Re}(P_\\uparrow P_\\downarrow)_{ii}.$$\n\n**Class $\\mathcal N_2$.** All functionals\n\n$$E_{\\mathrm{xc}}[P]=\\sum_{i=1}^M\\varepsilon(n_{i\\uparrow},n_{i\\downarrow},\\tau_{i\\uparrow},\\tau_{i\\downarrow},d_{i\\uparrow},d_{i\\downarrow},c_i)$$\n\nwith one function $\\varepsilon\\in C^1(\\mathbb R^7,\\mathbb R)$ that is the same for all systems and is unchanged when $\\uparrow$ and $\\downarrow$ are exchanged.\n\n**Generalized Kohn-Sham energy.** With $n_i=n_{i\\uparrow}+n_{i\\downarrow}$,\n\n$$E^*(G,v,N)=\\min_{P\\in\\mathcal D_{G,N}}\\Bigl[\\sum_{i,\\sigma}\\tau_{i\\sigma}+\\sum_iv_in_i+2\\sum_in_i^2+E_{\\mathrm{xc}}[P]\\Bigr].$$\n\nThe minimum is over all of $\\mathcal D_{G,N}$; $P_\\uparrow\\ne P_\\downarrow$ is allowed.\n\n**Question. Is there a single $E_{\\mathrm{xc}}\\in\\mathcal N_2$ such that for every $(G,v)\\in\\mathcal F$ both conditions hold?**\n\n1. **Piecewise linearity:** $E^*(G,v,k+f)=(1-f)E^*(G,v,k)+fE^*(G,v,k+1)$ for all integers $0\\le k\\le2M-1$ and all $f\\in[0,1]$.\n2. **Gaps:** $\\bigl|E^*(G,v,k+1)+E^*(G,v,k-1)-2E^*(G,v,k)-E_g(G,v,k)\\bigr|\\le2^{-4}$ for all integers $1\\le k\\le2M-1$.\n\nThe total energies $E^*(G,v,k)$ themselves need not be exact.\n\n**What counts as an answer.** This is a yes/no question to be settled by proof.\n\n- *Yes:* a proof that such an $\\varepsilon$ exists. An explicit formula is not required; a non-constructive existence proof also counts.\n- *No:* a proof that every $\\varepsilon$ allowed in $\\mathcal N_2$ violates (1) or (2) for at least one $(G,v)\\in\\mathcal F$.\n\nA negative answer concerns $C^1$ site sums of these seven features only. It would not decide what other features, other nonlocal forms or non-smooth functionals can do. Results for fixed $M$, for $v=0$ only, or under the restriction $P_\\uparrow=P_\\downarrow$ are partial.",
+  "best_known": "**Exact reference.** Piecewise linearity in $N$ is the exact condition of [Perdew, Parr, Levy and Balduz 1982](https://doi.org/10.1103/PhysRevLett.49.1691). For $v=0$ at half filling the ring gap tends to the [Lieb-Wu 1968](https://doi.org/10.1103/PhysRevLett.20.1445) value $1.28673$ as $M\\to\\infty$ ($U=4$).\n\n**One site (proposer).** Exact exchange, $\\varepsilon=-2(n_\\uparrow^2+n_\\downarrow^2)$, satisfies both conditions on $L_1$ for all $v$.\n\n**Two sites.** The same choice fails on $L_2$ with $v=0$: at $k=2$ it gives the gap $3$, the exact value is $3.657$. At $N=3/2$ its energy is $-0.581$ by numerical minimisation, while the linear value is $-0.75$.\n\n**Uniform spin-restricted minimisers (proposer).** Suppose that for some $E_{\\mathrm{xc}}\\in\\mathcal N_2$ the state $P_\\uparrow=P_\\downarrow=P_0$, with $P_0$ the half-filled Fermi sea, is a minimiser on $C_M$ ($v=0$, $N=M$) for infinitely many $M$. Then along these $M$\n\n$$E^*(M+2)+E^*(M-2)-2E^*(M)\\le o(1),$$\n\nwhile condition (2) requires at least $2\\cdot1.28673-\\frac14-o(1)$. Such a functional therefore fails. We rechecked this with the trial states that add or remove one orbital per spin. Functionals whose minimisers break spin symmetry are not covered.\n\n**Open.** Whether any functional in $\\mathcal N_2$ meets both conditions on all chains and rings of the family.",
+  "settled": [],
+  "still_open": null
+ },
+ "other_problems": [],
+ "results": [
+  {
+   "id": "PCR-12632",
+   "problem": "PC-91282",
+   "submitted": "2026-12-29",
+   "grade": "C",
+   "result": "For some biased dimer the chord between frozen endpoint energies at traces one and two exceeds the relaxed minimum at trace 3/2 by more than $1/64$. If energies on one-, two- and three-site chains are quadratic in matrix coordinates, only mixed up-down quadratic terms can remain. No midpoint excess over the chord or exclusion of mixed terms is claimed.",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-15932"
+   ],
+   "materials": "https://github.com/yuema137/physics-commons-tasks/tree/5bd04e8a401fa148d7342af6fd8d64ff7adb9dc4/results/pc-091282-frozen-orbital",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/12632",
+   "record": null
+  },
+  {
+   "id": "PCR-15932",
+   "problem": "PC-91282",
+   "submitted": "2026-12-31",
+   "grade": "B",
+   "result": "No seven-feature model satisfies both requirements if the energy in matrix coordinates has degree at most two on the one-, two- and three-site open chains. This includes arbitrary mixed up/down bilinear terms.",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [
+    {
+     "id": "PCR-12632",
+     "relation": "uses"
+    },
+    {
+     "id": "PCR-14852",
+     "relation": "compares"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/fykuang02/open-problem/tree/25ed2a897ff38d2f3c41867e75f9e52942c97c7b/problems/PC-91282",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/15932",
+   "record": null
+  }
+ ]
+}
