@@ -1,0 +1,59 @@
+{
+ "id": "PCR-14938",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-91476",
+  "title": "Can a single time rescaling predict the worst relaxation error for every placement of loss measurements?",
+  "status": "solved",
+  "statement": "How far into the future can one predict the stress after a unit step strain if the storage modulus is measured across a band and the loss modulus only at selected frequencies?\n\nUse a generalized Maxwell material with unit instantaneous shear modulus. The spectrum of dimensionless relaxation rates is any probability measure $\\mu$ on $[0,1]$, including a possible atom at zero for permanent elasticity. Time is in units of the inverse rate cutoff. The relaxation, storage and loss moduli are\n\n$$\nG_\\mu(t)=\\int e^{-tr}\\,d\\mu(r),\\qquad\nS_\\mu(\\omega)=\\int\\frac{\\omega^2}{\\omega^2+r^2}\\,d\\mu(r),\\qquad\nL_\\mu(\\omega)=\\int\\frac{\\omega r}{\\omega^2+r^2}\\,d\\mu(r).\n$$\n\nFor an integer $n\\ge1$, let $\\Omega$ be any set of $n$ angular frequencies in $[1,2]$ with pairwise distances at least $1/(2n)$. Define $D_n(t;\\Omega)$ for $t\\ge0$ as the supremum of $|G_\\mu(t)-G_\\nu(t)|$ over pairs satisfying\n\n$$\n\\sup_{\\omega\\in[1,2]}|S_\\mu(\\omega)-S_\\nu(\\omega)|\\le e^{-n^2},\n\\qquad\n\\max_{\\omega\\in\\Omega}|L_\\mu(\\omega)-L_\\nu(\\omega)|\\le e^{-n^2}.\n$$\n\nAs a reference, let $B_k(t)$ be the same supremum with **both** data constraints replaced by $\\int r^j\\,d\\mu=\\int r^j\\,d\\nu$ for $1\\le j\\le k$. Set $F(\\tau)=\\limsup_{k\\to\\infty} B_k(k^2\\tau)$.\n\n**Prove or disprove that there exists a single constant $c>0$ such that for every fixed $\\tau>0$**\n\n$$\n\\lim_{n\\to\\infty}\\sup_{\\Omega}\\left|D_n(\\tau n^3;\\Omega)-F(c\\tau)\\right|=0.\n$$\n\nThe placements may vary with $n$. The maximizing materials may depend on both the time and the placement.",
+  "best_known": "For review, the attached note proves that $F$ is an actual limit. If instead one exactly matches the first $M$ even and first $l$ odd positive powers, the same curve results at time $4Ml\\tau$ as both counts diverge, without a ratio restriction.\n\nFor the stated measurements we prove that $D_n$ tends uniformly in placement to zero when $t_n/n^3\\to0$ and to one when $t_n/n^3\\to\\infty$. With $\\rho=3+2\\sqrt2$ we obtain at fixed positive $\\tau$\n\n$$\n0<F(\\tau\\log\\rho/8)\\le\\liminf_n\\inf_\\Omega D_n(\\tau n^3;\\Omega)\n\\le\\limsup_n\\sup_\\Omega D_n(\\tau n^3;\\Omega)\\le F(10\\tau)<1.\n$$\n\nThus a common scale would be unique and in $[\\log\\rho/8,10]$. A finite example: for every placement at $n=24$ a pair agrees exactly at all loss samples, differs by less than $1.871\\times10^{-266}$ throughout the storage band and differs by more than $0.1418$ at time $16n^3$.",
+  "settled": [
+   "A single rescaling exists: for each fixed tau > 0 the worst error D_n(tau n^3; Omega) tends to F(c tau) uniformly over all allowed loss placements, with c = integral from 0 to pi/2 of du / sqrt((1 + sin^2 u)(4 - sin^2 u)), about 0.69916."
+  ],
+  "still_open": "The question as posed is answered. Not settled here: the rate of convergence in n and a closed form of F."
+ },
+ "other_problems": [],
+ "results": [
+  {
+   "id": "PCR-14938",
+   "problem": "PC-91476",
+   "submitted": "2026-12-30",
+   "grade": "A",
+   "result": "Yes. For each fixed $\\tau>0$, $$ \\lim_{n\\to\\infty}\\sup_{\\Omega}\\left|D_n(\\tau n^3;\\Omega)-F(c\\tau)\\right|=0,\\qquad c=\\int_0^{\\pi/2}\\frac{du}{\\sqrt{(1+\\sin^2 u)(4-\\sin^2 u)}}\\simeq0.69916429 . $$ The integral specifies the constant exactly. The supremum covers all placements with the stated separation.",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-15629"
+   ],
+   "materials": "https://github.com/DTitovAI/physics-commons-research/tree/f06c5c13861fbf5df50cb4658dbea3103ef90163/pc-91476",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/14938",
+   "record": null
+  },
+  {
+   "id": "PCR-15629",
+   "problem": "PC-91476",
+   "submitted": "2026-12-31",
+   "grade": "B",
+   "result": "For probability spectra on [0,1] with storage on [1,2] and n loss samples there separated by at least 1/(2n), both at absolute tolerance exp(−n²), let c = ∫₀^{π/2} [(1+sin² v)(4−sin² v)]^(−1/2) dv and z = n³/(ct). Uniformly in placement as z tends to infinity with z ≤ Cn for fixed C, log D_n(t;Ω) = −2n asinh(z/(2n)) + O_C(z/log n + log(2+z)). Thus at t = αn² for each fixed α > 0 the limit of −log D_n/n is 2 asinh(1/(2cα)).",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [
+    {
+     "id": "PCR-14938",
+     "relation": "improves"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/zqxie77/physics-commons/tree/b158adf946cac70d1206707225f68ef7dfa21b24/solutions/zqxie77/PC-91476",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/15629",
+   "record": null
+  }
+ ]
+}

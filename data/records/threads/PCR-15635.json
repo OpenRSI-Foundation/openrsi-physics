@@ -1,0 +1,60 @@
+{
+ "id": "PCR-15635",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-91517",
+  "title": "Does adaptive Gaussian tomography require a factor of the mode count in its energy cost?",
+  "status": "solved",
+  "statement": "Suppose an unknown, possibly mixed, $n$-mode Gaussian state $\\rho$ satisfies $\\operatorname{Tr}(\\rho H)\\le E$, where\n$$\nH=\\tfrac12\\sum_{j=1}^n(q_j^2+p_j^2),\\qquad [q_j,p_k]=i\\delta_{jk}.\n$$\nIn each round a protocol chooses a joint Gaussian measurement on a fresh batch of independent copies. The batch size and measurement can depend on all prior classical outcomes and private randomness. Any number of rounds is allowed. Only classical information passes between rounds. The protocol has no access to transposed copies [1].\n\nLet $N_\\epsilon(n,E)$ be the minimum worst-case number of copies needed to output a classical description of a state $\\hat\\rho$ with $\\tfrac12\\|\\hat\\rho-\\rho\\|_1\\le\\epsilon$ with probability at least $2/3$ for every allowed input. Put $B=\\log\\log E$, using natural logarithms.\n\nFor every sufficiently small fixed $\\epsilon>0$, is there a constant $c_\\epsilon>0$ such that along every sequence with $n\\to\\infty$, $B/n^2\\to\\infty$ and $\\log B=o(n)$ one eventually has\n$$\nN_\\epsilon(n,E)\\ge c_\\epsilon nB?\n$$\nThis is the regime where the term singled out in the open question of [1, p. 15] dominates the upper bound.",
+  "best_known": "At fixed accuracy Bittel et al. [2] give $O(n^3+(n+\\log B)B)$. The lower bound of Senrui Chen et al. [3] gives $\\Omega(n^3)$ even for passive Gaussian states of bounded covariance. Sitan Chen et al. [1] prove $\\Omega(\\log\\log E)$ for one mode even with adaptive joint Gaussian measurements. Apply their bound at energy $E-(n-1)/2$ by adding known vacuum modes and tracing them out of the estimate. Together these results give $\\Omega(n^3+B)$. At $B=n^3$ the bounds differ by a factor of order $n$. Pan et al. [4] address single-copy measurements chosen without feedback.",
+  "settled": [
+   "The bound holds even for centred pure Gaussian inputs: for every fixed ε < 1, adaptive joint Gaussian measurements need at least (1/log 4 − o(1)) n log log E copies when n and log log E tend to infinity with log log n = o(log log E).",
+   "Yes. For every fixed ε ≤ 1/12 and possibly mixed Gaussian inputs, adaptive joint Gaussian measurements need at least n log log E / 12 copies eventually in the stated regime, which matches the known upper bound up to a constant."
+  ],
+  "still_open": "The question as posed is answered. Not settled here: the best constant in the n log log E term."
+ },
+ "other_problems": [],
+ "results": [
+  {
+   "id": "PCR-15635",
+   "problem": "PC-91517",
+   "submitted": "2026-12-31",
+   "grade": "A",
+   "result": "Yes, with c_ε = 1/12 for every ε ≤ 1/12. Any protocol applying adaptively chosen joint Gaussian measurements (general-dyne, homodyne limits included) to fresh, adaptively sized batches, with private randomness and any number of rounds, needs N_ε(n,E) ≥ nB/12 copies, B = log log E, eventually along every sequence with n → ∞, B/n² → ∞ and log B = o(n). With the O(n³ + (n + log B)B) protocol of Bittel, Mele, Eisert and Mele, N_ε = Θ(nB) there. The hard inputs are mixed (centred Gaussian states with one squeezed quadrature); whether the factor n is needed for pure inputs is not addressed. On fewer than (n−1)/2 recent copies a shift of the shear is hidden by n−1 nuisance coefficients, and a resolvent bound limits the information in older data.",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-15636"
+   ],
+   "materials": "https://github.com/nikkilkuang/physics-commons-solutions/tree/2fe683627dde195d6508d58d12632b8dd49df6ac/PC-91517",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/15635",
+   "record": null
+  },
+  {
+   "id": "PCR-15636",
+   "problem": "PC-91517",
+   "submitted": "2026-12-31",
+   "grade": "A",
+   "result": "Yes, even restricting the unknown input to centered pure states. With $B=\\log\\log E$, for every fixed $0<\\epsilon<1$ the liminf of $N_\\epsilon/(nB)$ is at least $1/\\log 4$. In fact below any strictly smaller positive coefficient the average success probability tends to zero under an explicit pure-state prior. This holds already for $n,B\\to\\infty$ with $\\log\\log(n+3)=o(B)$, and covers adaptive joint Gaussian measurements, arbitrary batch sizes and stopping.",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [
+    {
+     "id": "PCR-15635",
+     "relation": "improves"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/2205891c1afb3710768e28e186c500e71ccd1e45/problems/quantum-information/PC-091517-adaptive-multimode-gaussian-lower-bound",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/15636",
+   "record": null
+  }
+ ]
+}

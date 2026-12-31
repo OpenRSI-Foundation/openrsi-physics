@@ -2,18 +2,16 @@
  "id": "PCR-12344",
  "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
  "problem": {
-  "id": "PC-91286",
-  "title": "Can a growing harmonic thermal insulator approach the log-transmission bound on material changes?",
-  "status": "solved",
-  "statement": "Choose one infinite sequence $a_i\\in\\{1,2\\}$. For every $N$, place the first $N$ cells between two semi-infinite type-1 leads. Cell $a$ has spring stiffness $a$ with half masses $a/2$ on the two endpoints. Add masses where endpoints meet. Thus the materials share a dispersion but have different impedances.\n\nFor $0<\\theta<\\pi$ define\n$$\n M_a=\\begin{pmatrix}\\cos\\theta&a^{-1}\\sin\\theta\\\\-a\\sin\\theta&\\cos\\theta\\end{pmatrix},\n \\quad P_N=M_{a_N}\\cdots M_{a_1},\\quad\n T_N(\\theta)=\\frac{4}{2+\\|P_N\\|_F^2}\n$$\nwith Frobenius norm. The normalized classical conductance, using $\\omega=2\\sin(\\theta/2)$, is\n$$\n G_N=\\frac12\\int_0^\\pi T_N(\\theta)\\cos(\\theta/2)\\,d\\theta .\n$$\nLet $J_N$ count unequal adjacent pairs in $1,a_1,\\ldots,a_N,1$ including the contacts. There is no fraction constraint. Logs are natural.\n\n**Is**\n$$\n \\inf_{(a_i):\\,\\sup_{N\\ge1}NG_N<\\infty}\n \\limsup_{N\\to\\infty}\\frac{J_N}{\\log N}\n =\\frac{1}{\\log(9/8)}\\ ?\n$$\nThe conductance bound can depend on the sequence. The sample cannot be redesigned for each length.",
-  "best_known": "For $\\Gamma=\\log(9/8)$ the phase mean of $\\log T_N$ is $-\\Gamma J_N$. This implies $G_N\\ge(\\pi/4)e^{-\\Gamma J_N}$. The acoustic window also gives an order $1/N$ lower bound without any restriction on changes.\n\n**New bounds for review:** the infimum is between $8.490187\\ldots$ and $33.712597\\ldots$. For any fixed $C\\ge1$, all sequences satisfying $NG_N\\le C$ at every length have even their **liminf** strictly above $1/\\Gamma$, by a positive amount depending on $C$. So no single qualifying sequence attains the proposed lower coefficient. The upper bound uses alternating runs with integer lengths between two exponential envelopes, controlling every partial cut inside a run.",
-  "settled": [
-   "No. Every sequence with sup N G_N finite has limsup J_N/log N at least 1/log(9/8) + 1/log 2 = 9.93288..., so the infimum lies above 1/log(9/8) by at least 1/log 2, whatever the bound on N G_N."
-  ],
-  "still_open": "The question as posed is answered. Not settled here: the exact value of the infimum, now between 9.93288 and the upper bound 32.28939 of issue #12344."
+  "id": "PC-91412",
+  "title": "How many mass interfaces are needed to suppress phonon conductance to the acoustic scale?",
+  "status": "open",
+  "statement": "Consider a lossless one-dimensional chain of unit springs. An $n$-site device has masses $m=(m_1,\\ldots,m_n)\\in\\{1,2\\}^n$. Both semi-infinite leads have mass 16, so $m_j=16$ outside the device. For $0<\\omega<1/2$ use the recurrence\n$$\n u_{j+1}+u_{j-1}=(2-m_j\\omega^2)u_j .\n$$\nWith $\\theta=2\\arcsin(2\\omega)$ take $u_j=e^{ij\\theta}+s e^{-ij\\theta}$ on the left and $u_j=t e^{ij\\theta}$ on the right. Define the classical Landauer conductance up to a common prefactor and the number of **internal** changes of material by\n$$\n G(m)=\\int_0^{1/2}|t(\\omega)|^2\\,d\\omega,\\qquad\n J(m)=\\#\\{1\\le j<n:m_j\\ne m_{j+1}\\}.\n$$\nAll interference is retained. The same word is used throughout the band.\n\n**Determine**\n$$\n A_*=\\inf_{\\{m^{(n)}\\}:\\ \\sup_n nG(m^{(n)})<\\infty}\n       \\limsup_{n\\to\\infty}\\frac{J(m^{(n)})}{\\log n}\n$$\nwhere $m^{(n)}$ is a deterministic design of length $n$ for every $n\\ge1$. Logs are natural. The ratio in the limit uses $n\\ge2$.",
+  "best_known": "Landauer transport in harmonic chains [1], random semiconductor layers [2] and aperiodic designs [3,4] motivate this count problem. Our [analysis](https://github.com/DelicateNorman/phonon-interface-budget/blob/279b8f7605186eaf46255ef9653492ad08f20e07/proof.pdf) gives for review $G(m)\\ge c/n$ for all designs with absolute $c>0$, and\n$$\n 33.468072850 < \\frac1{2\\log\\cosh\\chi_0}\n \\le A_* \\le \\frac1{-\\log Q_0}<133.622758842,\n$$\nwhere $\\chi_0=(\\log2)/4$ and\n$$\n Q_0=\\frac1\\pi\\int_0^\\pi\n \\frac{dx}{\\sqrt{\\cosh(2\\chi_0)+\\sinh(2\\chi_0)\\cos x}} .\n$$",
+  "settled": [],
+  "still_open": null
  },
  "other_problems": [
-  "PC-91412"
+  "PC-91286"
  ],
  "results": [
   {
@@ -52,9 +50,33 @@
      "relation": "uses"
     }
    ],
-   "used_by": [],
+   "used_by": [
+    "PCR-15600"
+   ],
    "materials": "https://github.com/gitchw/physics-commons-contributions/tree/3ba1eaf50a12c335cf8b84fceac00ea7acb3d661/pc91412",
    "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/14711",
+   "record": null
+  },
+  {
+   "id": "PCR-15600",
+   "problem": "PC-91412",
+   "submitted": "2026-12-31",
+   "grade": "B",
+   "result": "With unit springs, device masses 1 and 2 and mass-16 leads, a single computable infinite word has J_n = (664/5) log n + O(1) internal changes on every prefix. The supremum over n of n times the coherent transmission integral from 0 to 1/2 is finite, so A_* ≤ 132.8.",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [
+    {
+     "id": "PCR-14711",
+     "relation": "improves"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/zqxie77/physics-commons/tree/b158adf946cac70d1206707225f68ef7dfa21b24/solutions/zqxie77/PC-91412",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/15600",
    "record": null
   }
  ]
