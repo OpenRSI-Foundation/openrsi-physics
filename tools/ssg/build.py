@@ -319,12 +319,9 @@ class Renderer:
         join = SITE_URL + "join.txt"
         box = lambda what: (f'<div class="ap-box"><code class="ap-line">{esc(f"Read {join} and help me {what}.")}</code>'
                             '<button type="button" class="ap-copy" data-copy="agent">Copy for your agent</button></div>')
-        note = ('<p class="ap-note">Paste the line into Claude Code, Codex, Cursor, Gemini CLI or any agent that can run a shell. The agent does '
-                'the work, shows you the text and posts it to GitHub only after you confirm. Keep the agent session from the start: a grade A result needs a '
-                f'trajectory showing how it was found. <a class="nw" href="{self.root}join.txt" target="_blank" rel="noopener">Open join.txt</a></p>')
+        note = ('<p class="ap-note">Paste the line into any agent that can run a shell. It posts to GitHub only after you confirm. Keep the session: grade A results need it.</p>')
         return ('<div class="aprompt"><div class="apair">' + "".join(
-            f'<div class="apcard"><b>{esc(t)}</b>{opt(d, span("apd", d))}{box(what)}<span class="byhand">or '
-            f'<a href="{esc(hand)}" target="_blank" rel="noopener">{by[0] if by else "submit by hand"} (GitHub form)</a></span></div>' for t, d, what, hand, *by in cards)
+            f'<div class="apcard"><b>{esc(t)}</b>{opt(d, span("apd", d))}{box(what)}</div>' for t, d, what, *_ in cards)
             + f'</div>{note}<p class="ap-terms">By submitting you agree to the <a href="{self.link("terms")}">Contributor Terms</a>.</p></div>')
 
     def know_field(self, pcn):
@@ -336,11 +333,15 @@ class Renderer:
         """the line for an agent and the form for a review of one accepted result (reviewCard in index.html)"""
         there = "#issuecomment-" in (s.get("url") or "")
         what = f"review the Physics Commons solution at {s['url']}" if there else f"review Physics Commons solution #{s['issue']}"
-        hand = (COMMONS_NEW + "review-solution.yml&title=" + urllib.parse.quote(f"[Solution review] #{s['issue']}", safe="")
-                + "&solution=" + urllib.parse.quote(s["url"] if there else f"#{s['issue']}", safe=""))
         return (f'<section><h2 class="dh2">Review this result</h2><p class="small muted" style="margin:0 0 8px">Follow the proof or rerun the code and say what you found. The review is shown here and credited to you.</p>'
                 f'<div class="ap-box"><code class="ap-line">{esc(f"Read {SITE_URL}join.txt and help me {what}.")}</code><button type="button" class="ap-copy" data-copy="agent">Copy for your agent</button></div>'
-                f'<p class="small muted" style="margin:6px 0 0">or <a href="{esc(hand)}" target="_blank" rel="noopener">write a review by hand (GitHub form)</a></p></section>')
+                '</section>')
+
+    def challenge_line(self, t):
+        """the line for an agent under the note about errors in a problem (challengeNote in index.html)"""
+        where = "Physics Commons" if t.get("set") == "frontier" else "OpenPhysics-Bench"
+        line = f"Read {SITE_URL}join.txt and help me challenge {where} Problem {t['no']} ({t['id']})."
+        return f'<div class="aprompt"><div class="ap-box"><code class="ap-line">{esc(line)}</code><button type="button" class="ap-copy" data-copy="agent">Copy for your agent</button></div></div>'
 
     def challenge_note(self, url, problem):
         btn = ""
@@ -681,7 +682,7 @@ class Renderer:
       {self.community_entries(p)}
       {f'<div><h2 class="dh2">Sources</h2><ol class="cnd-src" data-verbatim>{src}</ol></div>' if src else ""}
       {alsotags}
-      {self.agent_cards([*([] if pid in CN_CONTEXT else [["Solve this problem", "", f"solve Physics Commons problem {pcn}", solve]]), ["Propose a related problem", "", f"propose a new problem related to {pcn}", COMMONS_NEW + "submit-problem.yml"], *([["Review a solution", "", f"review an accepted solution of Physics Commons problem {pcn}", COMMONS_NEW + "review-solution.yml", "write a review by hand"]] if p.get("community_solutions") else []), ["Challenge this problem", "If the statement is ambiguous, a better result is published, or the checking program or the scoring is wrong.", f"challenge Physics Commons problem {pcn}", challenge_url(CHALLENGE_COMMONS, f"[Challenge] {pcn}: ", pcn), "report an error by hand"]])}
+      {self.agent_cards([*([] if pid in CN_CONTEXT else [["Solve this problem", "", f"solve Physics Commons problem {pcn}", solve]]), ["Propose a related problem", "", f"propose a new problem related to {pcn}", COMMONS_NEW + "submit-problem.yml"], *([["Review a solution", "", f"review an accepted solution of Physics Commons problem {pcn}", COMMONS_NEW + "review-solution.yml", "write a review by hand"]] if p.get("community_solutions") else []), ["Challenge this problem", "", f"challenge Physics Commons problem {pcn}", challenge_url(CHALLENGE_COMMONS, f"[Challenge] {pcn}: ", pcn), "report an error by hand"]])}
       {self.community_reviews(p)}
       {self.know_field(pcn)}
       {f'<p class="small muted" style="margin:0">{esc(D.cf["license"])}</p>' if D.cf.get("license") else ""}
@@ -729,7 +730,7 @@ class Renderer:
     <div class="home-sec"><div class="lb-head"><h2>Fields</h2></div><p class="small muted">Every problem, by field and subfield.</p><ul class="ssg-cols">{fields}</ul></div>
     {gc}
     {opt(items, '<div class="home-sec"><div class="lb-head"><h2>Problem pages</h2></div><ul class="ssg-list" data-verbatim>' + items + "</ul></div>")}
-    {self.agent_cards([["Submit a problem", "", "submit a new open problem to Physics Commons", COMMONS_NEW + "submit-problem.yml"], ["Solve a problem", "", "pick and solve a Physics Commons problem", COMMONS_NEW + "submit-solution.yml"], ["Review a solution", "", "pick and review a Physics Commons solution", COMMONS_NEW + "review-solution.yml", "write a review by hand"], ["Challenge a problem", "", "challenge a Physics Commons problem", COMMONS_NEW + "challenge-problem.yml", "report an error by hand"]])}
+    {self.agent_cards([["Submit a problem", "Propose an open question in physics.", "submit a new open problem to Physics Commons", COMMONS_NEW + "submit-problem.yml"], ["Solve a problem", "Name one, or let your agent pick.", "pick and solve a Physics Commons problem", COMMONS_NEW + "submit-solution.yml"], ["Review a solution", "Check an accepted result.", "pick and review a Physics Commons solution", COMMONS_NEW + "review-solution.yml", "write a review by hand"], ["Challenge a problem", "Report an error in a listed problem.", "challenge a Physics Commons problem", COMMONS_NEW + "challenge-problem.yml", "report an error by hand"]])}
     <p class="small muted">Cite Physics Commons with its DOI, <a href="{DOI_COMMONS}">{DOI_COMMONS[16:]}</a>. For a single problem or result, also give its number, for example "Physics Commons, problem PC-1134", with the link to its page.</p>
   </section>"""
         url = SITE_URL + "commons/"
@@ -1126,7 +1127,7 @@ class Renderer:
         stmt = ((f"<h3>Problem</h3>{self.paras(t['problem'])}" if t.get("problem") else "")
                 + (f"<h3>What was known before</h3>{self.paras(t['prior'])}" if t.get("prior") else ""))
         community = ((self.community_entries(dict(own or {}, title=None)) if own else "") + (self.community_reviews(own) if own else "")
-                     + (self.challenge_note(self.challenge_for(t), f"Problem {t['no']}" if self.is_commons_task(t) else "") if t.get("no") else ""))
+                     + (self.challenge_note(self.challenge_for(t), f"Problem {t['no']}" if self.is_commons_task(t) else "") + self.challenge_line(t) if t.get("no") else ""))
         if t.get("set") == "frontier":          # viewFrontierPublic: statement, prior state and solution overview only
             hf = t.get("hf_repo")
             body = f"""<section class="view">
