@@ -1,0 +1,101 @@
+{
+ "id": "PCR-2647",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-90253",
+  "title": "Sharp error prefactor for a collective qubit test against a cap of states",
+  "status": "open",
+  "statement": "A source produces $n$ independent copies of a single qubit state. Under the null the state is $\\rho=(I+0.9X)/2$, where $X$ exchanges the computational basis vectors $|0\\rangle,|1\\rangle$. Under the alternative the state may be any member of the cap\n$$\n \\mathcal C=\\{\\sigma\\in\\mathbb C^{2\\times2}:\\sigma\\succeq0,\\ \\operatorname{Tr}\\sigma=1,\\ \\langle0|\\sigma|0\\rangle\\ge19/20\\}.\n$$\nThe same unknown $\\sigma$ is used for every copy. The tester can perform an arbitrary joint binary measurement on $(\\mathbb C^2)^{\\otimes n}$. With $M$ the effect for accepting the null, define\n$$\n \\beta_n=\\min_{0\\preceq M\\preceq I,\\ \\operatorname{Tr}(M\\rho^{\\otimes n})\\ge1/2}\n \\ \\max_{\\sigma\\in\\mathcal C}\\operatorname{Tr}(M\\sigma^{\\otimes n}),\\qquad\n h_n=(\\sqrt{19}/10)^n .\n$$\n\n**Does $n\\beta_n/h_n$ converge through positive even $n$?** If so, determine the limit, either exactly or by a characterization allowing certified evaluation to arbitrary precision. Otherwise prove nonconvergence. The even subsequence fixes the count lattice at the median. Bounds up to constant factors or a sequence of finite optimization problems alone do not settle the question.",
+  "best_known": "Ng [1, §VIII] gives this state and cap as a quantum bandit example. His Open Problem 1 asks about the leading logarithmic pull coefficient with quantum memory. We give a proposed argument for that coefficient in the materials. Here we ask a separate question about the error at fixed power. Composite Stein results [2, 3] concern exponents. The third-order estimate of [4] gives a half-logarithmic correction with bounded remainder for a fixed pair under its hypotheses; it does not optimize one effect against a continuum of alternatives.\n\nWe submit for review\n$$\n \\frac{9}{38\\pi}\\le\\liminf_{n\\ {\\rm even}}\\frac{n\\beta_n}{h_n}\n \\le\\limsup_{n\\ {\\rm even}}\\frac{n\\beta_n}{h_n}<\\infty .\n$$\nIn contrast the optimum using only computational-basis observations is asymptotic to $(5/9)\\sqrt{2/\\pi}\\,h_n/\\sqrt n$. We found no sharp prefactor for the joint test.",
+  "settled": [],
+  "still_open": null
+ },
+ "other_problems": [],
+ "results": [
+  {
+   "id": "PCR-2647",
+   "problem": "PC-90253",
+   "submitted": "2026-12-18",
+   "grade": "B",
+   "result": "Exact certificates give 0.33672965 < √(2/π)·z_*^2 < 0.336731 for a variational value. That lim n·β_n/h_n along even n equals this value is argued, and is the remaining step.",
+   "holds_under": "h_n = (√19/10)^n, null power at least 1/2, cap σ_00 ≥ 19/20.",
+   "open": "The equivalence of the testing limit with the variational value is not established.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "read only",
+    "code_run": "in part",
+    "checked": [
+     "Rerunning the author's exact rational certificates passed both bracket assertions."
+    ],
+    "not_checked": [
+     "The convergence to the variational value, both converse and achievability, was read and not confirmed.",
+     "Tail bounds and the dual construction were not audited.",
+     "Finite-n brackets: only n = 20 and 100 reproduced; n = 160 failed and larger runs did not finish."
+    ]
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-16564"
+   ],
+   "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-090253/i2647",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/2647",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-2647.json"
+  },
+  {
+   "id": "PCR-2901",
+   "problem": "PC-90253",
+   "submitted": "2026-12-18",
+   "grade": "A",
+   "result": "The sharp prefactor L_* of n·β_n/h_n along even n is claimed to equal a variational value, certified to lie between 0.336729655799525 and 0.336729655799578.",
+   "holds_under": "Null acceptance at least 1/2, cap <0|σ|0> ≥ 19/20, h_n = (√19/10)^n. The bracket bounds L_* only if the limit matches the variational problem.",
+   "open": "The liminf and limsup steps linking the test to the variational value still need expert review.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "read only",
+    "code_run": "yes",
+    "checked": [
+     "Rerunning the author's interval-arithmetic code reproduced the certified bracket.",
+     "A later re-check found the Slater step of strong duality completed, with key lemmas proved inline.",
+     "Rerunning the author's code reproduced the two-copy benchmark and factorization checks."
+    ],
+    "not_checked": [
+     "The lower bound on the finite-n limit (Section 5) was not checked.",
+     "The upper bound (Section 6) was only skimmed."
+    ]
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-16564"
+   ],
+   "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/4e7a6df559e584b6e6ae2099346cb422060def55/problems/PC-090253-collective-qubit-cap-prefactor",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/2901",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-2901.json"
+  },
+  {
+   "id": "PCR-16564",
+   "problem": "PC-90253",
+   "submitted": "2026-12-31",
+   "grade": "C",
+   "result": "In the phase dual of the even-sample prefactor, every maximizing measure is absolutely continuous. More quantitatively, a relative dual deficit ε permits at most ε singular mass. Every purely singular prior gives value minus infinity at fixed positive multiplier in this infinite-mode functional.",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [
+    {
+     "id": "PCR-2647",
+     "relation": "uses"
+    },
+    {
+     "id": "PCR-2901",
+     "relation": "uses"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/fykuang02/open-problem/tree/d6434cb8be9daf7b5c7c646229f6ca081754c940/problems/PC-90253",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/16564",
+   "record": null
+  }
+ ]
+}

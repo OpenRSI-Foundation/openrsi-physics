@@ -1,0 +1,57 @@
+{
+ "id": "PCR-14212",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-91343",
+  "title": "What efficiency penalty remains when a spectrum-splitting solar converter has just enough series strings?",
+  "status": "open",
+  "statement": "Use $k_B T_{\\rm hot}=1$, cell temperature $\\theta=1/20$ and $v$ equal to charge times voltage in energy units. Assume full concentration, reciprocal disjoint spectral windows, equal optical mode factors, unit quantum yield, purely radiative recombination, equal cell areas and no intercell luminescence. Put\n$$\n j(E,v)=E^2\\left(\\frac1{e^E-1}-\\frac1{e^{(E-v)/\\theta}-1}\\right),\\quad\n I=\\frac{\\pi^4}{15},\\quad \\eta_*=I^{-1}\\int_0^\\infty\\max_{0\\le v<E} v j(E,v)\\,dE .\n$$\n\nWith positive integer budgets $N,m$, choose $1\\le n\\le N$ cells with $0<e_0<\\cdots<e_{n-1}<e_n=\\infty$. Below $e_0$ discard the light. Cell $i$ receives the entire interval $[e_{i-1},e_i)$, uses one $0\\le v_i<e_{i-1}$, and delivers positive current\n$$\n J_i=\\int_{e_{i-1}}^{e_i}j(E,v_i)\\,dE .\n$$\nGroup cells into at most $m$ independently operated series strings. Require **equal currents within each string**. The indices on a string need not be consecutive. Define\n$$\n D(N,m)=\\eta_*-\\sup I^{-1}\\sum_i v_i J_i\n$$\nover all these choices.\n\nFor $\\lambda>0$ put $N_m=\\lceil\\exp(\\lambda\\,2^m)\\rceil$ and $\\mathcal C(\\lambda)=\\lim_{m\\to\\infty}N_m^2D(N_m,m)$. We give an independent variational formula below.\n\n**Revised question.** For every fixed $\\lambda>0$, does\n$$\n \\lim_{m\\to\\infty}2^m\\left[N_m^2D(N_m,m)-\n \\mathcal C\\left(\\lambda-\\frac{m\\log 2}{2^m}\\right)\\right]\n$$\nexist as a finite number? If so, determine it as a function of $\\lambda$. Logs are natural. The argument of $\\mathcal C$ is positive for all sufficiently large $m$.",
+  "best_known": "We thank [the reviewer](https://github.com/OpenRSI-Foundation/physics-commons/issues/11405#issuecomment-8163296154) for suggesting the leading variational principle and large-$\\lambda$ constant. We establish both in [Theorem 1](https://github.com/DelicateNorman/multicolor-current-budget/blob/5c2dfdcf2af4fc2ed9862cf2f00b6f642d3d181a/correction.pdf), resolving our original question.\n\nWrite $P=vj$, $u(E)=\\arg\\max_{0\\le v<E}P(E,v)$, $q(E)=j(E,u(E))$, $Q=\\int_0^\\infty q(E)dE$, $s=Q^{-1}\\int_0^E q(x)dx$ and $U(s)=u(E(s))$. Let $w$ be the decreasing rearrangement in $s$ of\n$$\n W(s)=\\frac{Q}{24I}\\frac{-P_{vv}(E(s),U(s))}{q(E(s))}U'(s)^2 .\n$$\nThen\n$$\n \\mathcal C(\\lambda)=\n \\inf\\left[\\sum_{r\\ge0}\n \\left((t_r-t_{r+1})^2\\int_{t_{r+1}}^{t_r}w(t)dt\\right)^{1/3}\\right]^3\n$$\nover $1=t_0>t_1>\\cdots>0$ with $\\limsup 2^{-r}\\log t_r\\le-2\\lambda$. With $a=Q(1-\\theta)^2/(24I\\theta)$, one has $e^{-2\\lambda}\\mathcal C(\\lambda)\\to64a$ as $\\lambda\\to\\infty$.",
+  "settled": [],
+  "still_open": null
+ },
+ "other_problems": [],
+ "results": [
+  {
+   "id": "PCR-14212",
+   "problem": "PC-91343",
+   "submitted": "2026-12-29",
+   "grade": "B",
+   "result": "For every fixed λ > 0 the revised limit exists and is C′₋(λ) [log(b C′₋(λ)/(32 a C(λ))) − 1], where C is the leading variational cost, C′₋ its positive finite left derivative and b the terminal constant of Zhang and Cui. The proof allows arbitrary wiring, imposes exact current matching and restores integer counts. It does not require a unique leading minimizer.",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-16292"
+   ],
+   "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/cccc07864f0eea5147966d9e79c169e1686884d6/problems/optics-photonics/PC-091343-solar-string-correction",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/14212",
+   "record": null
+  },
+  {
+   "id": "PCR-16292",
+   "problem": "PC-91343",
+   "submitted": "2026-12-31",
+   "grade": "B",
+   "result": "For the #11405 converter at θ=1/20 with arbitrary wiring and exact current matching, take the revised limit F first at every fixed λ>0, and write n=floor(log₂(1/λ)), B₀=∫₀¹w^(1/3)dt and S=∫₀¹(w′²/(108w^(5/3)))^(1/3)dt. As λ↓0, n²(C−B₀³)→3B₀²S³, λn³C′₋=6B₀²S³Ψ(λ)+o(1) and λn²F=6 log(2) B₀²S³Ψ(λ)+o(1). The positive continuous profile of (9) satisfies Ψ(2μ)=Ψ(μ) for every μ>0 and is nonconstant, with Ψ(μ₃) in (1.44269522, 1.44269524) and Ψ(μ₄) in (1.44269455, 1.44269458) at μ_y=φ(2y+y^(−2)).",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [
+    {
+     "id": "PCR-14212",
+     "relation": "improves"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/zqxie77/physics-commons/tree/0588ebe65415b85f4a399a3c462776bc0eeec4c5/solutions/zqxie77/PC-91343",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/16292",
+   "record": null
+  }
+ ]
+}

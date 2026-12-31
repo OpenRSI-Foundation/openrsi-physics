@@ -1,0 +1,68 @@
+{
+ "id": "PCR-3595",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-90338",
+  "title": "Do the highest levels of a random phase band matrix form a Poisson process at the predicted moving edge?",
+  "status": "open",
+  "statement": "Can the highest levels of a particle hopping on a disordered ring be described by a Poisson process, with no centering or scale parameters fitted to the eigenvalues?\n\nLet the integer $W\\to\\infty$ and put $M=W^2$. On $\\mathbb Z/M\\mathbb Z$ take an $M\\times M$ Hermitian matrix $H$ with independent entries above the diagonal, given at cyclic distances $1,\\ldots,W$ by\n\n$$\n H_{ij}=(2W)^{-1/2} e^{i\\theta_{ij}},\n \\qquad \\theta_{ij}\\ \\text{uniform on }[0,2\\pi).\n$$\n\nSet all other entries above the diagonal and all diagonal entries to zero. Write $\\lambda_j$ for its eigenvalues with multiplicity. Define\n\n$$\n K=M/W^{6/5}=W^{4/5},\\quad A_0=\\frac{1}{8\\,3^{1/4}\\pi^{3/2}},\n \\quad c_0=\\frac{8\\sqrt3}{5}.\n$$\n\nTake the unique positive $b$ solving $K A_0 b^{-3/8}\\exp(-c_0 b^{5/4})=1$, and put\n\n$$\n a=\\frac1{2\\sqrt3\\,b^{1/4}},\\qquad\n Z_j=\\frac{W^{4/5}(\\lambda_j-2)-b}{a}.\n$$\n\n**Prove or disprove:** for every fixed integer $m\\ge1$ and every fixed $z_1<\\cdots<z_m$ in $\\mathbb R$, the numbers of $Z_j$ in\n\n$$\n (z_1,z_2],\\ldots,(z_{m-1},z_m],\\ (z_m,\\infty)\n$$\n\nconverge jointly in distribution to **independent Poisson variables** of respective means $e^{-z_i}-e^{-z_{i+1}}$ for $i<m$ and $e^{-z_m}$ for the last interval. Only the upper edge is counted. This includes the unbounded last interval even for $m=1$. It would imply $\\Pr(\\max_j Z_j\\le z)\\to \\exp(-e^{-z})$; the maximum alone would not settle it.",
+  "best_known": "Sodin [2, Theorem 1.2] obtains a deterministic cumulative law $\\sigma_2$ for the scaled edge, at fixed levels. Liu and Zou [3, Questions 8–9] ask about subcritical statistics and the top eigenvalue. Their later work [4, (4.105), (6.5)–(6.6)] discusses a Gumbel limit and the difficulty of exchanging limits. Vague factorization with a multiplicative normalization at fixed arguments does not give the probabilities here. The bulk Poisson result of Fan and Zou [9] concerns a different energy range and real Gaussian entries.\n\nFyodorov and Le Doussal [1, (33), (S287), (S295)] conjecture a **one-point** correspondence and a sharp tail rate; see also [8]. The specified finite-band joint-count question comes from our analysis below. We did not find that precise statement or a solution in the literature searched through 18 December 2026.\n\n**Supporting results for expert review** (not assumed in the question). Our note proposes a proof of the correspondence for this phase model. With $W\\to\\infty$ and $W^{6/5}/M\\to0$, first take the limit\n\n$$\n \\sigma_2(\\xi)=\\lim\\frac{W^{6/5}}M\n       \\mathbb E\\#\\{j: W^{4/5}(2-\\lambda_j)<\\xi\\}.\n$$\n\nWe obtain $\\sigma_2'(\\xi)=-6^{2/5}\\operatorname{Im}y_1(6^{1/5}\\xi)/\\pi$ in the Painlevé I convention of [5]. Then, as $x\\to+\\infty$, $\\sigma_2(-x)\\sim A_0 x^{-3/8}\\exp(-c_0 x^{5/4})$. On the actual sequence $M=W^2$, a **separate** estimate gives\n\n$$\n \\frac{W^{4/5}(\\lambda_{\\max}-2)}{(\\log K)^{4/5}}\n    \\ \\longrightarrow\\ c_0^{-4/5}\\quad\\text{in probability}.\n$$\n\nThis fixes the leading displacement, not its fluctuations. Here $a/b$ is of order $1/\\log K$.",
+  "settled": [],
+  "still_open": null
+ },
+ "other_problems": [],
+ "results": [
+  {
+   "id": "PCR-3595",
+   "problem": "PC-90338",
+   "submitted": "2026-12-19",
+   "grade": "B",
+   "result": "For the M = W^2 random phase band matrix ensemble, the text claims the moving-level mean limits E N(z) → e^{-z} and n E D(z) → e^{-z} and a maximum of order O_P(log log K). The asymptotic arguments were not confirmed.",
+   "holds_under": "The stated ensemble with s = W^{2/5}, K = M/s^3, n = ⌊W^{1/5}⌋; the expansion constant is asserted to be independent of the order J.",
+   "open": "Non-clustering n E(D(z)−1)_+ → 0 is not proved, and the cubic-map inequality offered as sufficient is explicitly unproved.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "read only",
+    "code_run": "yes",
+    "checked": [
+     "Finite combinatorial checks of the inputs pass on rerun; they test no asymptotic estimate."
+    ],
+    "not_checked": [
+     "The moving-level mean limits: expansion and local inversion not checked line by line.",
+     "The lower bound on Pr(N(z) = 0) and the reduction of the Poisson assertion to the Gumbel law.",
+     "The O_P(log log K) localization and its tail bounds.",
+     "That the cubic-map inequality implies non-clustering."
+    ]
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-16560"
+   ],
+   "materials": "https://github.com/hmyuuu/OP/tree/0a7764f3923fafb085723c2e114098e02ffce8ca/problems/PC-090338-random-phase-band-matrix-extremes",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3595",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-3595.json"
+  },
+  {
+   "id": "PCR-16560",
+   "problem": "PC-90338",
+   "submitted": "2026-12-31",
+   "grade": "C",
+   "result": "Conditional on #3595, with high probability every eigenvector above fixed moving level z has norm ≤W^(-1/100) outside some interval of length O(W^(6/5)(log K)^(4/5)).",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [
+    {
+     "id": "PCR-3595",
+     "relation": "uses"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/fykuang02/open-problem/tree/d6434cb8be9daf7b5c7c646229f6ca081754c940/problems/PC-90338",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/16560",
+   "record": null
+  }
+ ]
+}

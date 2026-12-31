@@ -1,0 +1,57 @@
+{
+ "id": "PCR-13485",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-91331",
+  "title": "Can fewer than 72 gates form an exact qutrit 2-design?",
+  "status": "open",
+  "statement": "Take a set of $N$ qutrit gates $`U_1,\\dots,U_N\\in U(3)`$, distinct up to phase. It is an **exact unitary 2-design** if a uniformly random gate from the set has the same second moments as a Haar-random gate:\n\n```math\n\\frac1N\\sum_{j=1}^{N}(U_j\\otimes U_j)\\,A\\,(U_j\\otimes U_j)^{\\dagger}=\\int_{U(3)}(U\\otimes U)\\,A\\,(U\\otimes U)^{\\dagger}\\,dU\\qquad\\text{for every }9\\times9\\text{ matrix }A .\n```\n\nAll gates have the same probability $1/N$. The gates need not form a group.\n\nA design with 72 gates is known.\n\n**Is there an exact qutrit 2-design with fewer than 72 gates?**\n\nOnly $N=65,66,\\dots,71$ are open. An answer is an explicit design with one of these sizes, or a proof that none exists.\n\n**Equivalent form** [1, Theorem 2]. The gates form a 2-design if and only if\n\n```math\n\\frac1{N^2}\\sum_{j,k=1}^{N}\\bigl|\\mathrm{tr}(U_j^{\\dagger}U_k)\\bigr|^4=2 .\n```\n\nThe left side is never smaller than 2.",
+  "best_known": "| Qutrit 2-design, equal probabilities | Value | Source |\n|---|---|---|\n| Proved lower bound, $d^4-2d^2+2$ | 65 | Gross, Audenaert, Eisert [1], Theorem 5 |\n| Conjectured lower bound, $d^4-d^2$ | 72 | [1], Conjecture 4 |\n| Smallest design known | 72 | [1], Table I; Roy and Scott [2], Table 2 |\n\n- **The conjecture.** Gross et al. [1] conjecture that $d^4-d^2$ is a lower bound in every dimension $d$. They write that they \"were not able to prove this conjecture\". The qubit case is solved: the minimum is 12 [2]. So $d=3$ is the first open dimension.\n- **A reason for doubt.** Qubit designs with unequal probabilities need only 11 gates. Scott [3] therefore expects smaller weighted designs in higher dimensions too. This question asks for equal probabilities.\n- **One recent paper states the bound as a theorem.** Maggi et al. [4] (2026) write that $d^4-d^2$ follows from [2]. The arXiv version of [2] proves only $d^4-2d^2+2$, which is 65 here. Its proof also covers unequal probabilities. It therefore cannot give 12 for qubits, because the 11-gate design exists.\n\n**New here: translation symmetry is almost excluded.** Suppose that a design with $N<72$ is unchanged when all its gates are multiplied from the left by a fixed gate $V$, or all from the right. Then the order of $V$ up to phase is 1, 2 or 4:\n\n| $N$ | Possible orders of $V\\neq1$ |\n|---|---|\n| 65, 67, 69, 71 | none |\n| 66, 70 | 2 |\n| 68 | 2 or 4 |\n\nThe proof is in `sources.md`, Section 3. It follows that a smaller design is not a group. It is also not a union of cosets of a group with 3 or with more than 4 elements. The known design is a group of order 72. So a smaller design needs a different construction.\n\n**Numerical evidence.** I minimized the sum above for sets with an imposed symmetry. The same method finds 72-gate designs.\n\n| Imposed left symmetry | Size | Starts | Designs found | Smallest excess over 2 |\n|---|---|---|---|---|\n| order 4 | 72 | 291 | 12 | 0 |\n| order 4 | 68 | 457 | 0 | 0.0519 |\n| order 2 | 72 | 121 | 0 | 0.0312 |\n| order 2 | 70 | 73 | 0 | 0.0473 |\n| order 2 | 66 | 22 | 0 | 0.0999 |\n\nThe evidence is weak without symmetry or with order 2. There the search does not even find a design at 72, where one exists. So these runs do not suggest an answer for $N\\ne68$.",
+  "settled": [],
+  "still_open": null
+ },
+ "other_problems": [],
+ "results": [
+  {
+   "id": "PCR-13485",
+   "problem": "PC-91331",
+   "submitted": "2026-12-29",
+   "grade": "B",
+   "result": "**Main Result (partial result):** Partial result: proves any exact qutrit 2-design with 65<=N<=71 has trivial left/right translation symmetry except possibly order 2 at N in {68,70} (excludes order-4 at N=68 and order-2 at N=66) Full analytic proofs, computational certificates, and exact verification details are in `proof.md` and `verify_all.py`.",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-16379"
+   ],
+   "materials": "https://github.com/hmyuuu/OP/tree/fa543ba81387c2d36a5cc54ab74843d08916111d/problems/pc-091331-qutrit-2-design-below-72",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/13485",
+   "record": null
+  },
+  {
+   "id": "PCR-16379",
+   "problem": "PC-91331",
+   "submitted": "2026-12-31",
+   "grade": "B",
+   "result": "For 65, 66 and 67 gates the full two-sided symmetry group must be cyclic with order in {1,3,5}, {1,2,3} and {1,2}, respectively. Across 65–71 gates, any symmetry of prime order at least five acts freely with simple spectra on both sides, leaving only order five at 65 or 70 and order seven at 70. At 68 gates a nonidentity left translation and a nonidentity right translation cannot coexist.",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [
+    {
+     "id": "PCR-13485",
+     "relation": "improves"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/gitchw/physics-commons-contributions/tree/f04cb9f29005b5b1016f9278d3331a3258af081a/pc91331",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/16379",
+   "record": null
+  }
+ ]
+}

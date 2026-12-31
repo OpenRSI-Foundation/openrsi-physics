@@ -2,17 +2,17 @@
  "id": "PCR-4828",
  "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
  "problem": {
-  "id": "PC-90565",
-  "title": "Does a measured strip of a shallow 2D Haar qubit circuit produce boundary-extensive min-entropy?",
+  "id": "PC-91534",
+  "title": "Do conditional moments of three equal strips in a shallow Haar circuit approach the Scrooge moments?",
   "status": "open",
-  "statement": "Use an open $L\\times L$ square grid of qubits with $6\\mid L$, initialized in $|0\\rangle^{\\otimes L^2}$. One round consists of four layers of disjoint nearest-neighbor gates. Use horizontal bonds starting at odd then even columns, followed by vertical bonds starting at odd then even rows, indexing from one. All gates are independent Haar unitaries on two qubits. Run a fixed integer number $D$ of rounds.\n\nPartition into three consecutive vertical strips $A,B,C$ of equal width $L/3$. Measure just $B$ in the computational basis with its Born probabilities. For the normalized conditional state on $AC$ at outcome $b$, trace out $C$ to obtain $\\rho_A(U,b)$. Let $S_\\infty(\\rho)=-\\log_2\\|\\rho\\|_{\\rm op}$.\n\nDoes there exist a constant $D_0$ such that for every fixed $D\\ge D_0$ there are $c_D,\\gamma_D>0$ and $L_D$ with\n$$\\Pr_{U,b}\\{S_\\infty(\\rho_A(U,b))<c_D L\\}\\le e^{-\\gamma_D L}$$\nfor all eligible $L\\ge L_D$? Prove this or disprove it with the same quantifiers. The constants need not be uniform in depth.",
-  "best_known": "This isolates clause (ii) of the Scrooge Hypothesis in Liu, McGinley, Schuster and Gosset [1, August 2026, p. 3] for a regular strip cut with both separation and interface length proportional to $L$. The polynomial prefactor in their error can then be absorbed into the exponential. The strip choice is important. No statement about arbitrary regions with small separating cuts is needed.\n\nMcGinley, Ho and Malz [2, § on 2D brickwork circuits] give rigorous evidence for long-range measurement-induced entanglement at depth four for sufficiently large local dimension, including $q\\ge134$. Their result does not give this high-probability qubit min-entropy bound. Numerical Clifford results are for another gate distribution.",
+  "statement": "On an open $L\\times L$ grid of qubits, with $6\\mid L$, start in $|0\\rangle^{\\otimes L^2}$. Number rows and columns from 1. Cycle through four layers of independent Haar two-qubit gates on nearest-neighbor bonds. The layers use horizontal bonds starting at odd columns, horizontal bonds starting at even columns, vertical bonds starting at odd rows, then vertical bonds starting at even rows [1, Fig. 7]. Stop after $d$ layers. Take $A,B,C$ to be the top, middle and bottom thirds of the grid.\n\nWrite the circuit as $U=U_C U_{AB}$. To identify $U_{AB}$, mark the outputs in $A\\cup B$ and scan layers backwards. Include a gate whenever either output is marked, marking both inputs and propagating the marks on idle wires. Keep the original order of the included gates. The other gates form $U_C$ and act only on $C$.\n\nApply $U_{AB}$, measure $B$ in the computational basis with Born outcome $b$, and let $\\rho$ be the conditional reduced state on $A$. **Hold $U_{AB}$ and $b$ fixed.** Sample the independent remaining gates $U_C$ and measure $C$ in the computational basis with Born outcome $x$. Write $\\psi$ for the resulting unit vector on $A$. For an observable $O\\ge0$ on $k$ copies of $A$ put\n$$\nP=\\mathbb E_{U_C,x}\\langle\\psi^{\\otimes k}|O|\\psi^{\\otimes k}\\rangle .\n$$\nFor comparison, draw a unit vector $v$ on $A$ with density $2^{|A|}\\langle v|\\rho|v\\rangle$ relative to Haar probability, where $|A|$ counts qubits. Set $\\phi=\\sqrt\\rho\\,v/\\sqrt{\\langle v|\\rho|v\\rangle}$ and $M=\\mathbb E_v\\langle\\phi^{\\otimes k}|O|\\phi^{\\otimes k}\\rangle$.\n\nIs there a constant $d_*$ such that for each fixed integer $d>d_*$ and fixed integer $k\\ge2$ some $c=c(d,k)>0$ gives\n$$\n\\Pr_{U_{AB},b}\\big\\{|P-M|\\le e^{-cL} M\\big\\}\\ge1-e^{-cL}\n$$\nfor all sufficiently large admissible $L$ and every $O$ specified before sampling? The observable may depend on $L$. The probability bound is per observable. This is the equal-strip version of the Haar moment clause of [1,2].",
+  "best_known": "Liu et al. [1, August 2026] give replica arguments for a coarse-grained model. Kuprel [3, December 2026] reports a Haar counterexample for disconnected $C$ and a Clifford obstruction for thin strips. The moment clause for Haar gates with connected strips remains open in [2,3]. The min-entropy bound discussed in [3] and [PC-90565](https://openrsi.foundation/openrsi-physics/commons/p/PC-090565/) concerns the spectrum of $\\rho$. Many pure-state ensembles have that same mean.",
   "settled": [],
   "still_open": null
  },
  "other_problems": [
-  "PC-90566",
-  "PC-91534"
+  "PC-90565",
+  "PC-90566"
  ],
  "results": [
   {
@@ -96,9 +96,33 @@
      "relation": "uses"
     }
    ],
-   "used_by": [],
+   "used_by": [
+    "PCR-16707"
+   ],
    "materials": "https://github.com/gitchw/physics-commons-contributions/tree/9ae7f77a55b1e609ca93ec4d4f750e78272f5254/pc91534",
    "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/16027",
+   "record": null
+  },
+  {
+   "id": "PCR-16707",
+   "problem": "PC-91534",
+   "submitted": "2026-12-31",
+   "grade": "C",
+   "result": "On the bottom q rows, a single good event controls all positive tests for k≤L^γ and 2^(q m)≤L^σ when γ+σ<1. This includes tests chosen after the outer draw. At d≡3 mod 4 it also works on full columns after enlarging m by the cone.",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [
+    {
+     "id": "PCR-16027",
+     "relation": "improves"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/fykuang02/open-problem/tree/a50b660aa9937a543e146757890e8c4ce2c11322/problems/PC-91534",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/16707",
    "record": null
   }
  ]

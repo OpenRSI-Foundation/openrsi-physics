@@ -1,0 +1,57 @@
+{
+ "id": "PCR-13710",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-91375",
+  "title": "Can fewer than 88 Pauli averages identify every pure state of four qubits?",
+  "status": "open",
+  "statement": "A **Pauli string** on $n$ qubits is a tensor product of $n$ factors from $I,X,Y,Z$. Choose a fixed set $S$ of Pauli strings that contains the identity. For a pure state $|\\psi\\rangle$, the data are the exact averages\n\n```math\n\\langle\\psi|P|\\psi\\rangle ,\\qquad P\\in S .\n```\n\nThe set $S$ **identifies every pure state** if two different pure states never give the same data. States that differ only by a global phase are the same. No pure state may be excluded, not even a set of measure zero.\n\nLet $m(n)$ be the smallest size of such a set. The identity is counted, as in the literature.\n\n**Is $m(4)\\le 87$?** The full goal is the exact value of $m(4)$.\n\n**Equivalent form.** Let $T$ be the set of omitted strings. Then $S$ identifies every pure state if and only if no real combination of strings in $T$ is a matrix of rank two. (The difference of two different pure states is traceless, has rank two, and is a combination of omitted strings. Conversely, a traceless Hermitian matrix of rank two is a multiple of such a difference.)",
+  "best_known": "| Qubits | Lower bound on $m$ | Upper bound on $m$ |\n|---|---|---|\n| 2 | 11 [1] | 11 [1] |\n| 3 | 31 [1] | 31 [1] |\n| 4 | **71** (proof here) | 106 published, numerical [2]; **99** (exact certificate here); **88** (numerical, here) |\n\n- **Published status.** Ma et al. [1] solve two and three qubits. They write that the method \"can not be easily generalized to larger systems\". Zhang, Zhu and Zeng [2, Section IV] say that beyond these cases \"the general case remains undetermined\". Their search gives 106 strings for four qubits. An October 2026 preprint [3] still quotes 106.\n- **A necessary condition.** Take a maximal commuting group $L$ of 16 strings. The measured strings in $L$ must generate $L$. If not, two joint eigenstates of $L$ have the same data. There are 2295 such groups. For two and three qubits, the smallest sets that meet this condition have exactly 11 and 31 strings.\n- **Lower bound 71.** The 255 non-identity strings split into 17 commuting groups. Each group needs four measured strings, so $m(4)\\ge 17\\cdot4+1=69$. An averaging argument that uses $m(3)=31$ raises this to 71.\n- **Upper bound 99.** An exact sum-of-squares certificate proves that the 99 strings in `verify_proposal.py` identify every pure state.\n- **The 88-string set (listed in `verify_proposal.py`).** It meets the necessary condition in all 2295 groups. No string can be dropped. Two numerical tests found no ambiguous pair. **This is not a proof.** The certificate method that works for 99 strings fails for this set.\n\n**Evidence that 87 is too few (not a proof).** I searched for smaller sets that meet the necessary condition.\n\n| Search | Result |\n|---|---|\n| local search, 11 long runs, $6\\cdot10^7$ moves in total | each run reaches 88, none reaches 87 |\n| integer programs for sets with an imposed symmetry of order 3 to 17 | best value 88, found only for a symmetry of order 5 |\n\nThe integer programs that gave 88 stopped at the time limit. Their proven lower bounds were only 64 to 69 strings.",
+  "settled": [],
+  "still_open": null
+ },
+ "other_problems": [],
+ "results": [
+  {
+   "id": "PCR-13710",
+   "problem": "PC-91375",
+   "submitted": "2026-12-29",
+   "grade": "B",
+   "result": "Partial result: proves 76 <= m(4) <= 88 (tightening both bounds from 71 <= m(4) <= 99): exact 88-string integer SOS + 3x3-minor certificate (95 Gram blocks, 1948 relations) and exhaustive + second-moment/parity exclusion of <=75 strings (all stdlib exact checks passed in 64s)",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-16539"
+   ],
+   "materials": "https://github.com/hmyuuu/OP/blob/dab4bc1ee33d34ffa984d5e5d7ebe18cc5ec0852/problems/op-0084-four-qubit-pauli-pure-state-tomography/README.md",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/13710",
+   "record": null
+  },
+  {
+   "id": "PCR-16539",
+   "problem": "PC-91375",
+   "submitted": "2026-12-31",
+   "grade": "B",
+   "result": "I raise Huai-Ming Yu's lower bound from 76 to 77, so with his upper certificate the interval is $77\\le m(4)\\le88$, counting the identity. Every 75-element set of nonidentity Pauli labels fails to span some maximal commuting subspace by intersection, giving two orthogonal pure states with identical data. The proof covers all pure states up to global phase and leaves the 87-measurement question open.",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [
+    {
+     "id": "PCR-13710",
+     "relation": "improves"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/gitchw/physics-commons-contributions/tree/1169d31b7fec667038651907ffdd287b6985ba71/pc91375",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/16539",
+   "record": null
+  }
+ ]
+}

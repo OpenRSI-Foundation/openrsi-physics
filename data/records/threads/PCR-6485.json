@@ -2,16 +2,19 @@
  "id": "PCR-6485",
  "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
  "problem": {
-  "id": "PC-10574",
-  "title": "Microscopic spin-transport equation for the Haldane–Shastry chain",
+  "id": "PC-2165",
+  "title": "Exact infinite-temperature spin structure factor at the first lattice momentum",
   "status": "open",
-  "statement": "Take a periodic ring of L spin-½ sites at zero applied field with exchange H = J(π/L)² Σ_{i<j} Sᵢ·Sⱼ/sin²[π(i−j)/L], J > 0, and use unit lattice spacing and ℏ = 1. The Euler-scale kinetic theory uses densities ρₙ(x,t,k) of thermodynamic Bethe quasiparticles of species n and pseudomomentum k in [−π,π]. All species stream at velocity Jk/2. The signed spinon density s(x,t,k) is the difference of the spin-up and spin-down occupancies at k, with integral equal to twice the local longitudinal magnetization. Can one construct a local, momentum-resolved spin density from the lattice operators and derive its time evolution from H? Establish the range of validity of any closed equation and recover ∂ₜs + (Jk/2)∂ₓs = 0 in the Euler regime.",
+  "statement": "Take L spin-½ moments on a periodic ring with zero applied field and Hamiltonian H = J(π/L)² Σ_{x<y} Sₓ·Sᵧ/sin²[π(x−y)/L], where J > 0, the lattice spacing is one, and ℏ = 1. Use the infinite-temperature trace over the full 2ᴸ-dimensional spin Hilbert space, so magnetization vanishes on average. Write Sᶻ_q = Σₓ exp(−iqx) Sᶻₓ and C(q,t) = Tr[Sᶻ_q(t)Sᶻ_{−q}]/(L 2ᴸ), with Heisenberg time evolution under H. At q = 2π/L, the observed expression is C(q,t) = (1/4L) Σ_{j=0}^{L−1} cos{[e(kⱼ) − e(kⱼ+q)]t}, where kⱼ = −π + 2πj/L and e(k) = J(k²−π²)/4. Prove this identity for every integer L ≥ 2 and all real t, or exhibit a finite ring on which it fails.",
   "best_known": null,
-  "settled": [],
+  "settled": [
+   "Builds the Yangian descendants and derives their norms and overlaps. These data can be used in finite-temperature correlation sums, which remain an outlook of the paper.",
+   "which matches the hydrodynamic prediction Eq. (79) at leading non-trivial order in q. Convergence of the empirically exact result Eq. (81) to the hydrodynamic prediction Eq. (79) as a function of qt is shown in the right panel of Fig. 2, and serves as a nontrivial microscopic test of the…"
+  ],
   "still_open": null
  },
  "other_problems": [
-  "PC-2165"
+  "PC-10574"
  ],
  "results": [
   {
@@ -73,10 +76,82 @@
      "relation": "improves"
     }
    ],
-   "used_by": [],
+   "used_by": [
+    "PCR-16717"
+   ],
    "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/6048c89288100183a91ad06e5d37b25969557da1/problems/PC-002165-result",
    "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/7153",
    "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-7153.json"
+  },
+  {
+   "id": "PCR-13638",
+   "problem": "PC-2165",
+   "submitted": "2026-12-29",
+   "grade": "B",
+   "result": "Measuring energies and Bohr frequencies in units of $\\omega_0 = J(\\pi/L)^2$, writing $\\rho_p = \\mathrm{diag}(p, 1-p)^{\\otimes L}$ with $\\chi = p(1-p)$ (infinite temperature $p = 1/2$ gives $\\chi = 1/4$), and letting $C_p(q_r, t) = \\sum_\\omega w_p(L, r; \\omega) e^{i\\omega t}$: 1. **Theorem 1 , Exact parity selection, 1-magnon and 2-magnon ($r = 2$) frequency support, and full-trace audit (`scripts/prove_theorem_1.py`, `data/results_t1.json`).** Define $\\Omega_{L,r} = \\{-r(L-r), -r(L-r)+2, \\ldots, r(L-r)\\}$ ($|\\Omega_{L,r}| = r(L-r)+1$). From the motif energy $E(m) = -\\sum_j j(L-j)m_j$ and momentum $K(m) = \\sum_j j m_j \\pmod L$, SymPy proves $\\Delta E \\equiv r(L-r) \\pmod 2$ for every $L \\ge 2$, $1 \\le r \\le L-1$, and every $N_\\downarrow$ sector (both even and odd $L$). We prove rigorously that the $N_\\downarrow = 1$ support lies in $\\Omega_{L,r}$ for all $(L, r)$ and matches $e(k_j) - e(k_j+q_r)$ (checked $L = 2\\text{–}24$), and that the $N_\\downarrow = 2$, $r = 2$ support lies in $\\Omega_{L,2}$ ($2L-3$ lines) for all $L \\ge 4$ via the 9 exact transition classes of Theorem 2. Full-trace exact diagonalization certifies exact support $\\Omega_{L,r}$ with strictly positive weight on every single line across 16 cases ($L = 2\\text{–}8$, $1 \\le r \\le \\lfloor L/2\\rfloor$) and 24 cases through $L = 11$ in `ed_check.py`. (Shortened; the full text is in the linked submission.)",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [
+    {
+     "id": "PCR-6485",
+     "relation": "compares"
+    },
+    {
+     "id": "PCR-7153",
+     "relation": "compares"
+    },
+    {
+     "id": "PCR-7790",
+     "relation": "compares"
+    },
+    {
+     "id": "PCR-12197",
+     "relation": "compares"
+    }
+   ],
+   "used_by": [
+    "PCR-16717"
+   ],
+   "materials": "https://github.com/xiaohuang-6/pc-2165-haldane-shastry-higher-momenta/tree/6e755867127399a9b476e845e040885de5a9e183",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/13638",
+   "record": null
+  },
+  {
+   "id": "PCR-16717",
+   "problem": "PC-2165",
+   "submitted": "2026-12-31",
+   "grade": "B",
+   "result": "At harmonics r = 2 and 3 all magnetization sectors have longitudinal frequencies in the step-two grid from −r(L−r) to r(L−r), in units J(π/L)². For r = 2 the full trace occupies the whole grid using the two-magnon positivity input.",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [
+    {
+     "id": "PCR-6485",
+     "relation": "compares"
+    },
+    {
+     "id": "PCR-7153",
+     "relation": "uses"
+    },
+    {
+     "id": "PCR-12197",
+     "relation": "compares"
+    },
+    {
+     "id": "PCR-13638",
+     "relation": "improves"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/fykuang02/open-problem/tree/3f8c70a2db62fa08751e69f1ebf4e104d74cf54a/problems/PC-2165",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/16717",
+   "record": null
   }
  ]
 }
