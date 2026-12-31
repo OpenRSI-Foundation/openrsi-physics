@@ -1,0 +1,73 @@
+{
+ "id": "PCR-7390",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-4205",
+  "title": "Existence and functional form of nonthermal proton power-law spectra in semirelativistic electron-proton reconnection",
+  "status": "partially_resolved",
+  "statement": "Consider two-dimensional collisionless antiparallel magnetic reconnection in a symmetric electron–proton plasma with no guide field and physical mass ratio m_p/m_e = 1836. Let sigma_i = B_0^2/(4 pi n_i m_p c^2) be the cold upstream ion magnetization in Gaussian units, where B_0 is the reversing field, n_i is the upstream ion density and c is the speed of light. In the low-plasma-beta semirelativistic regime, (m_e/m_p) << sigma_i ≲ 1, the available magnetic energy per particle can make the electrons ultrarelativistic while typical protons remain nonrelativistic or mildly relativistic. At fixed upstream conditions, evaluate the proton kinetic energy E = (γ_p−1)m_p c² in the inertial simulation frame in which the initially undisturbed symmetric upstream plasma is at rest. Let dN_p be the physical number of protons in the bin [E,E+dE] simultaneously occupying a defined downstream reconnected region (exhausts and islands, per unit invariant length in two spatial dimensions). Use one energy-independent downstream-region definition and population-selection rule, the same boundary setup and a common dimensionless stage of reconnection for all sheet lengths. For example, for a periodic length sequence, use the upstream-tracer mixing mask with a one-percent mixing threshold and exclusion of initially sheet-supporting protons, as in Ball et al. (arXiv:1803.05556, Secs. III.1–2), sampling at a common fraction of the initial reconnectable flux. Define any outward-crossing diagnostic by j(E) = d³N_{p,+}/(dE dA dt) at a specified surface, frame and time interval, and account for normal-velocity weighting when relating crossing data to the census. Determine the large-sheet-length shape of the normalized number spectrum (1/N_{p,ds})dN_p/dE, where N_{p,ds} is the total sampled proton number. Does it develop a nonthermal power-law interval that persists as the length grows? If it steepens near E = m_p c², determine the change of the logarithmic index −d ln(dN_p/dE)/d ln E and its dependence on σ_i.",
+  "best_known": null,
+  "settled": [
+   "Werner et al. (2016/2018) showed in 2D collisionless electron-proton reconnection simulations that ions develop a clear nonthermal power-law spectrum in the ultrarelativistic regime, whereas no definitive ion power law was established in the semirelativistic regime.",
+   "A 2025 study found evident nonthermal ion tails extending up to two decades in energy in both 2D and 3D reconnection simulations at high upstream ion magnetization σ_i0 = 10, above the semirelativistic σ_i ≲ 1 regime."
+  ],
+  "still_open": "For 2D collisionless antiparallel electron-proton reconnection (zero guide field, m_p/m_e = 1836, low beta, m_e/m_p ≪ σ_i ≲ 1), determine the large-sheet-length proton spectrum dN_p/dE, whether a nonthermal power-law interval persists, and any slope steepening near E = m_p c² as a function of σ_i."
+ },
+ "other_problems": [],
+ "results": [
+  {
+   "id": "PCR-7390",
+   "problem": "PC-4205",
+   "submitted": "2026-12-25",
+   "grade": "C",
+   "result": "In all 16 spectra of the 512-run PC-4205 PIC archive the available energy range is 0.750-0.875 decade and the enhanced range 0.250 decade, and none of 88 controls reaches an enhanced range of one decade; effective proton kappa increases from t = 0 to the final time in 8/8 cases.",
+   "holds_under": "The stated range criterion on the recorded spatial-window and box populations, which do not match the problem's downstream definition. Kappa values depend strongly on the lower fit cut; only the direction of change is reliable.",
+   "open": "Whether a one-decade proton power law forms in this regime is not settled, since the data cannot test it.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "in part",
+    "checked": [
+     "The author's verifier was rerun and passed.",
+     "An independent script confirmed the available and enhanced ranges in all 16 spectra and in the 88 controls.",
+     "An own bin-averaged fit confirmed kappa rising in 8/8 cases; the sigma_i = 1 energy release numbers were recomputed.",
+     "The bundled solver, with a replacement FFT, replayed one of 512 runs."
+    ],
+    "not_checked": [
+     "Kappa values and bootstrap intervals as a description of the hot wing: one bin changes t_f kappa by about 3x or to infinity.",
+     "Patched-solver controls (only the start of one replayed) and the defect ablation numbers; no high-sigma_i run repeated.",
+     "Full bootstrap, the c=7 and electron fits and the drift-dilution table were not rerun."
+    ]
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-11774"
+   ],
+   "materials": "https://github.com/xiaohuang-6/pc-4205-proton-powerlaw-spectra/tree/14e3eb116ac4f479efdc699a50227a482f5dbf2d",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/7390",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-7390.json"
+  },
+  {
+   "id": "PCR-11774",
+   "problem": "PC-4205",
+   "submitted": "2026-12-28",
+   "grade": "C",
+   "result": "Working under the upheld Physics Commons Challenge `#4549` definition, where the downstream proton kinetic-energy spectrum $f_E(E) \\equiv dN_p/dE$ with $E = (\\gamma_p - 1)m_p c^2$ ($x \\equiv E/(m_p c^2)$, $u \\equiv p/(m_p c) = \\sqrt{x(x+2)}$, $\\beta_p = u/(x+1)$) is a **simultaneous downstream proton-number census in the initial upstream rest frame** using a common downstream selection protocol across sheet lengths $L/d_i$, we establish four rigorously scoped analytical and computational results for two-dimensional antiparallel ($B_g = 0$), low-$\\beta$, physical-mass-ratio ($\\mu = m_p/m_e = 1836$) electron–proton reconnection in the semirelativistic regime $\\mu^{-1} \\ll \\sigma_i \\lesssim 1$, while demonstrating that **neither a persistent proton power law below $m_p c^2$ nor the magnitude and $\\sigma_i$-dependence of any slope change $\\Delta p$ near $m_p c^2$ is established by existing published PIC simulations or reduced transport models**: 1. **Exact Energy-Conservation Bounds & Dual-Regime Sheet-Length Criterion $L_{\\rm crit}(\\sigma_i)$ (Theorem 1):** - Because the cold upstream Poynting inflow per $e$–$p$ pair is $\\sigma_i m_p c^2$, the downstream mean proton kinetic energy satisfies $\\langle x \\rangle_{\\rm ds} = \\eta_p(\\sigma_i)\\sigma_i$ with $\\eta_p = f_{\\rm conv}(1 - q_e) < 1$ (typically $0.25\\text{--}0.55$). (Shortened; the full text is in the linked submission.)",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [
+    {
+     "id": "PCR-7390",
+     "relation": "uses"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/TianyuCodings/physics-commons-solutions/tree/f47ab67c5f5cd0ce16b710dad2a4ee6a2a045e7e/PC-004205",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/11774",
+   "record": null
+  }
+ ]
+}

@@ -1,0 +1,72 @@
+{
+ "id": "PCR-7575",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-4476",
+  "title": "Non-local cluster Monte Carlo algorithms for equilibrating complex molecular glass-forming liquids near the glass transition",
+  "status": "partially_resolved",
+  "statement": "Develop nonlocal or cluster Monte Carlo updates that preserve the equilibrium Gibbs distribution of off-lattice molecular glass formers with rotational and internal degrees of freedom. Establish how to extend the demonstrated flip algorithm for identical rigid triangular molecules to molecular models with different shapes or flexible internal coordinates while sampling the specified Hamiltonians. Test the method on representative models by comparing independently initialized replicas and measuring decorrelation of both positional and orientational observables at temperatures near and, where accessible, below the laboratory glass temperature T_g. Here T_g is the temperature at which physical structural relaxation reaches the laboratory time scale.",
+  "best_known": null,
+  "settled": [
+   "Simon, Barrat, and Berthier (2026) constructed an intramolecular flip Monte Carlo algorithm for a coarse-grained triatomic ortho-terphenyl-like molecule with unequal bead diameters (0.9, 1.0, 1.1), achieving roughly a 10⁹ equilibration speedup at T_g without intermolecular polydispersity.",
+   "A 2023 Nature Reviews Physics survey noted how swap Monte Carlo equilibrates polydisperse particle models mimicking metallic glass formers down to and below T_g, while molecular glass formers with rotational and internal degrees of freedom remained beyond Monte Carlo methods."
+  ],
+  "still_open": "Develop equilibrium-preserving nonlocal or cluster Monte Carlo algorithms for off-lattice molecular glass formers with general shapes, rotational and flexible internal degrees of freedom, and complex interactions (beyond tailored triatomic flip moves), demonstrated by positional and orientational replica decorrelation near and below T_g."
+ },
+ "other_problems": [],
+ "results": [
+  {
+   "id": "PCR-7575",
+   "problem": "PC-4476",
+   "submitted": "2026-12-25",
+   "grade": "B",
+   "result": "Detailed-balance proofs are given for label permutations by molecular-graph automorphisms (proper rotations, A4, for rigid chiral molecules), an affine bond-rescaling flip with Jacobian (r0' r2'/(r0 r2))^2 for a bent triatomic, and a multi-molecule cluster flip. For 64 WCA chiral tetrahedra, the late-time hot-cold energy gap per atom is 0.281±0.036 with local moves and 0.036±0.024 with A4 flips.",
+   "holds_under": "One hot-cold pair per method with naive standard errors; the cluster move was validated only at p_ccf = 0.02 and T = 1.2 and shows no efficiency gain. A small hot-cold gap is necessary, not sufficient, for equilibration.",
+   "open": "",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "in part",
+    "checked": [
+     "All three proofs were checked: Jacobian rederived, with an isolated-molecule test showing it is needed; exact small-state transition matrices for the cluster flip.",
+     "New seeds reproduced the hot-cold effect qualitatively, with seed-dependent values.",
+     "Dense-liquid energies agree within 1% between flip and local moves at T=4."
+    ],
+    "not_checked": [
+     "Dense tetrahedron and triatomic cluster runs were not repeated.",
+     "The relaxation-time ratios were read from the submitted analysis, not rerun.",
+     "Cluster-move novelty relative to known cluster algorithms was not assessed."
+    ]
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-11778"
+   ],
+   "materials": "https://github.com/Schuture/physics-commons-solutions/tree/01f55df212727e8cbcd1addc9482f206ba0402ac/swarm/PC-004476",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/7575",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-7575.json"
+  },
+  {
+   "id": "PCR-11778",
+   "problem": "PC-4476",
+   "submitted": "2026-12-28",
+   "grade": "B",
+   "result": "We establish and verify three equilibrium-preserving non-local and cluster Monte Carlo (MC) constructions, together with exact commutativity for WCA-conflict-free parallel sweeps, exact reversible 2-generator controls (`PivS3`, `RevGenD4`) isolating generator restriction from irreversible lifting, and a fair head-to-head implementation of the bond-rescaling involution from prior Physics Commons submission `#7575`, that extend the intramolecular swap (\"flip\") MC algorithm of Simon, Barrat, and Berthier (*Phys. Rev. X* **16**, 011035 (2026); `arXiv:2506.21290`) and coarse-grained polymer double-bridging MC (Auhl et al., `arXiv:cond-mat/0306026`; Mavrantzas, *Front. Phys.* **9**, 661367 (2021)) to four single-component 3D flexible molecular glass formers with rotational and internal degrees of freedom: 1. **Theorem 1 (Intramolecular Topological Rewiring Beyond $\\mathrm{Aut}(G)$ , Extending the Intramolecular Swap of `arXiv:2506.21290`):** Starting from the known fixed-coordinate intramolecular atom-diameter swap introduced on the complete graph $K_3$ in `arXiv:2506.21290` (Sec. II.B), we formalize its extension to non-complete molecular graphs, including open flexible chains with explicit bending potentials and completely asymmetric sequences ($\\mathrm{Aut}(G) = \\{e\\}$), via simultaneous coordinate-transposition involutions $\\Phi_{k,k+1}$ that swap adjacent slot assignments and rewire $1\\text{--}2$ covalent bonds and bending angles while holding the 3D atomic point cloud fixed.",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [
+    {
+     "id": "PCR-7575",
+     "relation": "improves"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/TianyuCodings/physics-commons-solutions/tree/f47ab67c5f5cd0ce16b710dad2a4ee6a2a045e7e/PC-004476",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/11778",
+   "record": null
+  }
+ ]
+}

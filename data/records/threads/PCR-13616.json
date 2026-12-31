@@ -1,0 +1,59 @@
+{
+ "id": "PCR-13616",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-91339",
+  "title": "Can fewer than 24 rotations form an exact qubit 3-design?",
+  "status": "solved",
+  "statement": "A set of $N$ distinct single-qubit gates $`U_1,\\dots,U_N`$ (distinct up to phase) is an **exact unitary 3-design** if a uniformly random choice from the set has the same third moments as a Haar-random gate:\n\n```math\n\\frac1N\\sum_{j=1}^{N}U_j^{\\otimes3}\\,A\\,(U_j^{\\dagger})^{\\otimes3}=\\int_{U(2)}U^{\\otimes3}A\\,(U^{\\dagger})^{\\otimes3}\\,dU\\qquad\\text{for every }8\\times8\\text{ matrix }A .\n```\n\nAll $N$ gates have the same probability $1/N$. The gates need not form a group.\n\nThe 24 single-qubit Clifford gates form such a design.\n\n**Is there an exact qubit 3-design with $N<24$ gates?**\n\nOnly $N=21,22,23$ are open. An answer is either an explicit design with one of these sizes, or a proof that none exists.\n\n**Equivalent form.** Write $`U_j=r_{j0}I+i(r_{j1}X+r_{j2}Y+r_{j3}Z)`$ up to phase. Then $`r_j`$ is a unit vector in $\\mathbb R^4$, up to sign. The gates form a 3-design if and only if\n\n```math\n\\frac1{N^2}\\sum_{j,k=1}^{N}(r_j\\cdot r_k)^6=\\frac5{64}.\n```\n\nThe left side is never smaller than $5/64$. So the question asks if the minimum is reached for $N=21$, 22 or 23.",
+  "best_known": "| Case | Lower bound | Upper bound | Source |\n|---|---|---|---|\n| 3-design, equal probabilities | 21 | 24 | Scott 2008 [1], Table I |\n| 3-design, any probabilities | 21 | 23 | [1], Table I; the 23 points are from [2] |\n| 2-design, equal probabilities | 12 | 12 | [1], Table I; solved |\n\nScott [1] lists the open gap between 21 and 24. I found no later paper that closes it.\n\n**Numerical evidence in the literature.** Elzenaar and Waldron [3] (2025) searched for the same objects as spherical $(3,3)$-designs in $\\mathbb R^4$. Their Table 1 gives 24 as the smallest equal-norm size, \"as calculated numerically\". This is not a proof.\n\n**My numerical search.** I minimized the left side of the equation above from more than 700 random starts for each of $N=21,22,23$. All stop at a positive value. For $N=24$ all 382 starts reach zero:\n\n| $N$ | 21 | 22 | 23 | 24 |\n|---|---|---|---|---|\n| smallest value found minus $5/64$ | $9.0\\times10^{-4}$ | $2.4\\times10^{-4}$ | $1.3\\times10^{-4}$ | $0$ |\n\nI therefore expect the answer \"no\". This is evidence, not a proof.\n\n**Why standard arguments do not settle it.**\n\n- The linear programming bound gives $N\\ge20.55$, so it stops at 21. The verifier contains an exact certificate.\n- A bound that also holds for unequal probabilities cannot exclude $N=23$, because a weighted 23-gate design exists. A proof must use the equal probabilities.\n- No group works. The rotation groups of order 21, 22 and 23 are cyclic or dihedral, and they are not 3-designs.\n- The 24-gate designs are not rigid. They include a continuous family of sets that are not groups. So uniqueness of the Clifford group cannot be used.\n- I tried a three-point semidefinite relaxation numerically, up to total degree 18. It did not exclude 22 or 23. It suggests that 21 is impossible, but I have no certificate.",
+  "settled": [
+   "No exact equal-weight qubit 3-design has 23 gates. With the earlier exclusion of 21 and 22 gates (#13616), the minimum is 24, attained by the single-qubit Clifford gates."
+  ],
+  "still_open": "The question as posed is answered. Not settled here: a description of all exact equal-weight designs with 24 gates would be a separate question."
+ },
+ "other_problems": [],
+ "results": [
+  {
+   "id": "PCR-13616",
+   "problem": "PC-91339",
+   "submitted": "2026-12-29",
+   "grade": "B",
+   "result": "We prove that **every exact equal-weight qubit unitary 3-design has at least 23 gates**, narrowing the minimum size to $N \\in \\{23, 24\\}$ (with 24 attained by the Clifford group): - **Theorem 1 (Complementary vectors):** Let $N = 20 + r$ ($r \\ge 1$) and $K(x) = 32x^3 - 12x$. Unit vectors $r_1, \\dots, r_N \\in S^3$ form an exact equal-weight qubit 3-design iff there exist unit vectors $u_1, \\dots, u_N \\in \\mathbb{R}^r$ with $r\\,u_i \\cdot u_j = -K(r_i \\cdot r_j)$ for all $i \\ne j$. - **Theorem 2 ($N = 21$ excluded, by hand):** Rules out $N = 21$ cleanly via the irreducible cubic $32x^3 - 12x + 1 = 0$. - **Theorem 3 ($N = 22$ excluded, exact integer certificate):** Rules out $N = 22$ completely in exact integer arithmetic (allowing repeated gates, so slightly stronger than required). - **Necessary conditions for $N = 23$:** Establishes $17/40 \\le s < (717/1000)^2$ for the closest pair of any 23-gate design; $N = 23$ itself is not decided here.",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-15266"
+   ],
+   "materials": "https://github.com/hmyuuu/OP/blob/211d251b7607d30986e3f443f196da3c10d66f4c/problems/pc-091339-qubit-3-design-below-24/README.md",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/13616",
+   "record": null
+  },
+  {
+   "id": "PCR-15266",
+   "problem": "PC-91339",
+   "submitted": "2026-12-30",
+   "grade": "A",
+   "result": "No 23 equally weighted points on the unit three-sphere integrate every homogeneous sextic exactly, even allowing repetitions and antipodal pairs (Theorem 1.1). Equivalently, there is no exact equal-weight single-qubit unitary 3-design with 23 gates. Together with Yu’s lower bound and the explicit 24-gate construction in Section 11, this gives a minimum of 24 gates (Corollary 1.2).",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [
+    {
+     "id": "PCR-13616",
+     "relation": "improves"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/vxtL/openrsi-solutions/tree/61378289e50682049c301e8a2ca42fb5d42a9d79/PC-91339",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/15266",
+   "record": null
+  }
+ ]
+}

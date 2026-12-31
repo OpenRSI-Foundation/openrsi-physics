@@ -112,7 +112,7 @@ def page(R, p, s, site_url):
             + f'<p class="small muted">{R.credits(s.get("contributors"))}'
             + (f' · submitted <time datetime="{esc(x["submitted"])}">{esc(x["submitted"])}</time>' if x.get("submitted") else "")
             + (f' · grade {esc(x["grade"])}' if x.get("grade") else "") + "</p>"
-            + R.entry(p, s, True, page=True) + sec("Earlier results it builds on", up) + sec("Later results that name it", down)
+            + R.entry(p, s, True, page=True) + R.review_card(s) + sec("Earlier results it builds on", up) + sec("Later results that name it", down)
             + sec("Works it names", f'<ul class="ssg-cols" data-verbatim>{works}</ul>' if works else "") + "</section>")
     day = x.get("submitted") or x.get("accepted") or ""
     url = f"{site_url}commons/r/{pcr}/"
