@@ -1,0 +1,107 @@
+{
+ "id": "PCR-440",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-870",
+  "title": "One-shot work cost of implementing a quantum channel under thermal operations",
+  "status": "open",
+  "statement": "Fix finite-dimensional systems S and S' with Hamiltonians H_S and H_S', an inverse temperature beta > 0, and a target quantum channel E from S to S' (or a process acting on a fixed input state). If every Gibbs-preserving map (for trivial Hamiltonians: every map preserving the normalized identity, Phi(I_d/d) = I_{d'}/d', equivalently every unital map when d = d') may be used for free together with a work battery, the minimal one-shot work needed to implement E up to error epsilon is known: for a fixed input it is a smooth max-entropy / coherent relative entropy (Faist et al. 2015; Faist and Renner 2018), a quantity computable by semidefinite programming. Physically implementable free operations form a smaller set: thermal operations (energy-conserving unitaries with a Gibbs bath, which reduce to noisy operations when all Hamiltonians are trivial), and not every unital map is a noisy operation. The known implementations by noisy or thermal operations, built from decoupling, reach the Gibbs-preserving benchmark only up to an additive work overhead of order log(1/epsilon), which diverges as epsilon -> 0. Problem: find matching one-shot upper and lower bounds on the minimal work needed to implement E within epsilon using thermal operations (noisy operations for trivial Hamiltonians) plus a work battery. In particular, for trivial Hamiltonians and equal input and output dimension d, every channel can be implemented exactly with work at most k_B T ln(Kraus rank) <= 2 k_B T ln d, so for a fixed channel the cost stays bounded as epsilon -> 0. Can the overhead of noisy operations over the Gibbs-preserving (unital) benchmark be bounded by a constant independent of both d and epsilon, or must it grow like log(1/epsilon) when epsilon is small compared with a power of 1/d, as in the Werner–Holevo family with epsilon of order d^(-4)? For nontrivial Hamiltonians only work is counted here: either restrict to time-covariant E or grant an unrestricted coherence (clock) resource, since some Gibbs-preserving maps cannot be implemented by thermal operations with any finite amount of coherence and their coherence cost for approximate implementation diverges as epsilon -> 0 (Tajima and Takagi 2025).",
+  "best_known": null,
+  "settled": [
+   "For $n\\ge1$, $d=3^n$, and full diamond error $\\epsilon$, every finite mixed-bath implementation has final-to-initial battery rank ratio $s/r\\ge d(1-5^n\\sqrt{2\\epsilon})$. Thus the optimal deterministic work lies between $k_BT\\ln(d/2)$ and $k_BT\\ln d$ whenever $\\epsilon\\le1/(8\\cdot25^n)$, which…",
+   "For the registered exact-information-battery model with $d=3^n$, we prove $$ \\frac{s}{r}\\geq d\\left[1-\\frac{4^{n+1}+5^n-1}{2}\\varepsilon\\right]. $$ Consequently, $s/r\\geq d/2$ whenever $\\varepsilon\\leq 1/(4^{n+1}+5^n-1)$, giving a sufficient error window of order $d^{-\\log_3 5}$. The registered…",
+   "Derives coherent relative entropy work bounds under Gibbs-preserving maps for nontrivial Hamiltonians, leaving Thermal Operations achievability open.",
+   "Constructs an asymptotic i.i.d. Thermal Operations protocol with optimal variable per-input work cost for time-covariant channels up to work-cost dephasing, without resolving one-shot bounds."
+  ],
+  "still_open": "Fix finite-dimensional systems S and S' with Hamiltonians H_S and H_S', an inverse temperature beta > 0, and a target quantum channel E from S to S' (or a process acting on a fixed input state)."
+ },
+ "other_problems": [],
+ "results": [
+  {
+   "id": "PCR-440",
+   "problem": "PC-870",
+   "submitted": "2026-12-10",
+   "grade": "B",
+   "result": "For n≥1, d=3^n and full diamond error ε, every finite mixed-bath implementation has s/r ≥ d(1−5^n√(2ε)), so the deterministic work lies between k_BT ln(d/2) and k_BT ln d when ε ≤ 1/(8·25^n); this implies the registered c/d^4 statement with c=1/8.",
+   "holds_under": "Antisymmetric qutrit tensor powers, trivial Hamiltonians and an exact flat information battery with finite maximally mixed bath.",
+   "open": "The registered target theorem is not formalized in Lean, and general up-front resource states and nontrivial Hamiltonians are not treated.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "in part",
+    "checked": [
+     "Every inequality of the bound audited by hand; the authors' script rerun for rational cases and small isometries.",
+     "Choi-matrix identities and the 5^n trace-norm bound checked analytically and by an independent script.",
+     "Comparison with Alexander's window (1/8,503,056 to 1/5,000 for two copies) checked against the paper.",
+     "The extension to general Kraus families checked analytically."
+    ],
+    "not_checked": [
+     "The five auxiliary Lean lemmas were only inspected; Lean was not run."
+    ]
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-15781"
+   ],
+   "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-000870/i440",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/440",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-440.json"
+  },
+  {
+   "id": "PCR-457",
+   "problem": "PC-870",
+   "submitted": "2026-12-10",
+   "grade": "B",
+   "result": "For the registered exact-information-battery model with d=3^n, s/r ≥ d[1−(4^(n+1)+5^n−1)ε/2], so s/r ≥ d/2 whenever ε ≤ 1/(4^(n+1)+5^n−1), which also gives the registered statement with c=1.",
+   "holds_under": "Antisymmetric qutrit tensor-power family with a flat, exact final battery and trivial Hamiltonians.",
+   "open": "This is a partial result on the parent problem, not a full solution for general channels.",
+   "evidence": {
+    "level": "Machine-verified",
+    "claim_check": "checked",
+    "code_run": "no",
+    "checked": [
+     "The registered theorem passed an independent checker run, with c = 1/16.",
+     "The stronger rank-ratio bound re-derived from the written proof, with exact arithmetic checks of local identities.",
+     "Window size, c = 1 and the matching upper bound checked."
+    ],
+    "not_checked": [
+     "The separate Lean replay of the strengthened theorem: only the supplied transcript was seen, Lean was not replayed.",
+     "The comparison with the result of issue #440 (1/88 against 1/5000 for two copies)."
+    ]
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-15781"
+   ],
+   "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-000870/i457",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/457",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-457.json"
+  },
+  {
+   "id": "PCR-15781",
+   "problem": "PC-870",
+   "submitted": "2026-12-31",
+   "grade": "B",
+   "result": "I give matching variational bounds for deterministic exact-information-battery work. At arbitrary error the answer uses the maximum load of the Choi blocks of a covariant channel extension. At every positive error for a covariant target this simplifies to a thermally weighted rank infimum. A finite bath construction converts the average load into a hard battery budget. For extreme covariant channels I obtain an explicit small-error rank bound and exhibit a discontinuity at zero error.",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [
+    {
+     "id": "PCR-440",
+     "relation": "improves"
+    },
+    {
+     "id": "PCR-457",
+     "relation": "improves"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/1b1cef8c63cba032f6414016c169d3e3a1c6d166/problems/quantum-information/PC-000870-thermal-choi-rank",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/15781",
+   "record": null
+  }
+ ]
+}
