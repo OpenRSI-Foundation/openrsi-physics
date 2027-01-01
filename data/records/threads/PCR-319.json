@@ -16,7 +16,10 @@
   "still_open": "For fixed small even k ≥ 4 at high density λ in transposed Gallager (ℓ/m ≤ 1/(kλ)) or Poisson (inverse-Lipschitz decoder) binary MAX-k-XORSAT, prove whether approximate message passing matches asymptotic expected DQI satisfaction across all admissible decoders in these regimes, or exhibit an admissible decoder and regime where it fails."
  },
  "other_problems": [
-  "PC-8028"
+  "PC-8032",
+  "PC-8028",
+  "PC-8031",
+  "PC-8029"
  ],
  "results": [
   {
@@ -49,6 +52,35 @@
    "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-319.json"
   },
   {
+   "id": "PCR-6648",
+   "problem": "PC-8032",
+   "submitted": "2026-12-24",
+   "grade": "A",
+   "result": "For m = αn with α ≥ 1, at fixed depth and angles, the first two disorder moments of the expected centered QAOA energy per spin on random constraint satisfaction problems differ from the Gaussian mixed-spin values by O(α^{-1/2}), uniformly in n. Both limiting energies self-average, so the sparse and dense limits can be exchanged for the mean.",
+   "holds_under": "Fixed depth p, fixed arity r and fixed angles γ, any predicate. The constants depend on the depth and may grow very fast with it, so nothing is claimed for depth growing with system size.",
+   "open": "Depth growing with system size is not covered.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "read only",
+    "code_run": "yes",
+    "checked": [
+     "The two-point covariance kernel for every predicate, including index collisions, was confirmed with exact arithmetic over all truth tables for r = 1, 2, 3 with the author's code, and analytically.",
+     "The fixed-size Gaussian limit of the moments as m → ∞ was confirmed by reasoning (vector central limit theorem and uniform integrability)."
+    ],
+    "not_checked": [
+     "The uniform-in-n bound with the α^{-1/2} rate: the first-encounter diagram argument was read step by step with no error found, but it is a sketch with no explicit constants and no numerical test of QAOA energies.",
+     "That the sparse mean has a limit, that both means self-average and that the limits commute: only a standard sketch was read."
+    ]
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-16984"
+   ],
+   "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/d2b4a41ed95334cce71cd290de6ff60c0aad9317/problems/PC-008032-result",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/6648",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-6648.json"
+  },
+  {
    "id": "PCR-16750",
    "problem": "PC-8028",
    "submitted": "2026-12-31",
@@ -77,9 +109,73 @@
      "relation": "compares"
     }
    ],
-   "used_by": [],
+   "used_by": [
+    "PCR-17064"
+   ],
    "materials": "https://github.com/nikkilkuang/physics-commons-solutions/tree/a671f534ca0d67414e15298fe604c72fa2dcd310/PC-8028",
    "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/16750",
+   "record": null
+  },
+  {
+   "id": "PCR-16984",
+   "problem": "PC-8031",
+   "submitted": "2026-12-31",
+   "grade": "B",
+   "result": "For every predicate f with ‖f^{=1}‖² > 0, including k-SAT, and every ε > 0, there is α₀ such that for each fixed α ≥ α₀ a randomized finite-depth message-passing algorithm on the signed random CSP_f(α) is overlap-concentrated and, w.h.p. as n → ∞, satisfies a fraction at least E[f] + (ALG_{ξ_f} − ε)/√α. ALG_{ξ_f} is Sellke's external-field extended Parisi infimum (mixture ξ_f(s) − ‖f^{=1}‖²s, Gaussian field of variance ‖f^{=1}‖²), assumed attained, equivalently an optimizable minimizer exists; this is not known for k-SAT. A sparse first phase reaches the support edge, a one-step-delayed Parisi diffusion follows, and a one-clause score identity gives the value. Scope: no matching upper bound for non-even predicates such as k-SAT; offline minimizer; α₀ and depths not explicit.",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [
+    {
+     "id": "PCR-319",
+     "relation": "compares"
+    },
+    {
+     "id": "PCR-6648",
+     "relation": "uses"
+    },
+    {
+     "id": "PCR-7391",
+     "relation": "compares"
+    },
+    {
+     "id": "PCR-16750",
+     "relation": "compares"
+    }
+   ],
+   "used_by": [
+    "PCR-17064"
+   ],
+   "materials": "https://github.com/nikkilkuang/physics-commons-solutions/tree/da21813542c7d90ff19f04bbc99d081113a97cf3/PC-8031",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/16984",
+   "record": null
+  },
+  {
+   "id": "PCR-17064",
+   "problem": "PC-8029",
+   "submitted": "2026-12-31",
+   "grade": "B",
+   "result": "For every signed predicate, including those with linear Fourier weight, finite-depth message passing reaches the extended Parisi coefficient without assuming attainment. Uniform overlap concentration under independent clause resampling gives the matching upper bound via the odd-interaction branching estimate. Under exact shared counts, a deterministic unrestricted algorithm for a fixed even XOR predicate instead beats every fixed-depth local message-passing rule at order $1/\\sqrt\\alpha$. The distinction holds even with uniform concentration in the integer count.",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [
+    {
+     "id": "PCR-16750",
+     "relation": "improves"
+    },
+    {
+     "id": "PCR-16984",
+     "relation": "improves"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/QingyunQian/OpenProblemHunter/tree/253c362f3368879603649f84e969420a8ef0aac5/problems/statistical/PC-008029-all-predicate-message-passing",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/17064",
    "record": null
   }
  ]

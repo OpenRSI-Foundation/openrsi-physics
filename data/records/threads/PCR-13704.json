@@ -1,0 +1,59 @@
+{
+ "id": "PCR-13704",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-91341",
+  "title": "Does a simple count give the smallest strongly nonlocal set of unentangled states?",
+  "status": "partially_resolved",
+  "statement": "Three labs A, B, C each hold a quantum system with $d\\ge3$ levels. A source sends one state from a known set of mutually orthogonal **product** states\n\n```math\n|\\psi_i\\rangle=|a_i\\rangle\\otimes|b_i\\rangle\\otimes|c_i\\rangle\\in\\mathbb C^d\\otimes\\mathbb C^d\\otimes\\mathbb C^d,\\qquad i=1,\\dots,n .\n```\n\nTwo labs may join and measure their two systems together. A POVM $`\\{E_m\\}`$ on the two joined systems **preserves orthogonality** if $`\\langle\\psi_i|E_m\\otimes 1|\\psi_j\\rangle=0`$ for all $m$ and all $i\\neq j$. Here $1$ acts on the third system. The POVM is **trivial** if every $E_m$ is proportional to the identity. A trivial POVM gives no information.\n\nThe set is **strongest nonlocal** if, for each of the pairs AB, AC and BC, every orthogonality-preserving POVM is trivial. Let $N(d)$ be the smallest size $n$ of such a set.\n\nCounting gives a lower bound (proved below). Let $L(d)$ be the least integer $n$ with\n\n```math\nn(n-1)\\;\\ge\\;3\\left\\lceil\\frac{d^4-1}{2}\\right\\rceil ,\\qquad\\text{so } L(d)=\\sqrt{3/2}\\;d^2+O(1).\n```\n\n**Is $N(d)=L(d)$ for every $d\\ge3$?**\n\nThe answer is \"no\" if $N(d)>L(d)$ for at least one $d$.\n\nI show below that $N(3)=L(3)=12$ and $N(4)=L(4)=21$. **The first open case is $d=5$: are 32 states enough?**",
+  "best_known": "**Published.**\n\n- Yuan, Tian and Sun [1] (2020) pose the problem: \"can we find a smallest strongly nonlocal set in $C^3\\otimes C^3\\otimes C^3$, more generally in any tripartite systems\". They give product sets with $6(d-1)^2$ states.\n- Zhou, Gao and Yan [2] (2022) repeat the question. They call their own results \"partial answers\". Under extra symmetry conditions, the minimum is 24 for $d=3$ and 48 for $d=4$. For $d\\ge4$ they give $6d^2-18d+24$ states. This is the best general product set that I found.\n- Shi et al. [4] (2022) give 19 states for $d=3$. A 2026 preprint [6] gives 14.\n- Li and Wang [3] (2023) prove $n\\ge d^2+1$. This also holds for entangled states.\n- Zhen, Li and Zuo [5] (2024) reach $d^2+1$ **with** entangled states. So the entangled case is solved. The product case is not.\n\n**Derived for this proposal** (proofs in `sources.md`, exact sets in the verifier; not peer reviewed).\n\n| $d$ | $d^2+1$, exact with entanglement [5] | New lower bound $L(d)$ | Smallest product set: published | Smallest product set: now |\n|---|---|---|---|---|\n| 3 | 10 | 12 | 14 [6] | **12** (exact) |\n| 4 | 17 | 21 | 48 [2] | **21** (exact) |\n| 5 | 26 | 32 | 84 [2] | 69 |\n| large | $d^2+1$ | $\\approx1.2247\\,d^2$ | $\\approx6\\,d^2$ [2] | open |\n\n*Why $L(d)$ is a lower bound.* Joined labs BC act on a space of dimension $d^2$. Their POVM is forced to be trivial exactly when the operators $`|b_ic_i\\rangle\\langle b_jc_j|`$ span all $d^4-1$ traceless operators. A pair $`\\{i,j\\}`$ adds two such operators, but only if $a_i$ and $a_j$ are not orthogonal. So BC needs at least $`\\lceil(d^4-1)/2\\rceil`$ such pairs. The same holds for AC and AB. Two orthogonal product states are orthogonal in at least one lab. So each pair helps at most two of the three joined pairs. This gives the bound.\n\n**The count can fail when the dimensions differ.** The same count for $3\\otimes4\\otimes4$ gives 17. A parity argument excludes 17, and an explicit set has 18 states. So the question for equal dimensions is a real one. I also found the exact minimum 15 for $3\\otimes3\\otimes4$ and 17 for $3\\otimes3\\otimes5$. In the last system, sets with real amplitudes need at least 18 states. So complex amplitudes help.\n\n**Why $d=3,4$ do not settle the question.**\n\n- For $d=3$ the set has 72 free complex parameters and 66 orthogonality conditions. For $d=5$ it has 384 parameters and 496 conditions. For $d=10$ it has 3321 and 7503. Large sets need special structure.\n- The bound leaves little room. For $d=10$, at most 6 of the 7503 pairs may be orthogonal in two labs. So $d=10$ is a natural place to look for a \"no\".\n- My local search found the minimum for $d=3$ and $d=4$ within minutes. For $d=5$ it stopped at 69. This is not evidence that 32 is impossible.\n\n**Two conflicting claims.** The abstract of [7] says that a set can shrink from $O(d^2)$ to $O(d)$ states with the same strength of nonlocality. For the strongest form, the published bound $d^2+1$ [3] excludes this. The preprint [8] states that 12 is the minimum for $d=3$, without a proof. Its printed set has 13 states and fails the exact test (rank 73, not 80). Details are in `sources.md`.",
+  "settled": [
+   "For d = 5 the counting bound is reached: N(5) = L(5) = 32, by an explicit set of 32 product states. For large d the bound is exact to leading order, N(d)/d^2 -> sqrt(3/2) (existence proof), with 45 <= N(6) <= 48 and N(d+1) <= N(d) + 6d + 14 for d >= 4."
+  ],
+  "still_open": "Whether N(d) equals L(d) for every d of at least 3 is still open, starting with d = 6."
+ },
+ "other_problems": [],
+ "results": [
+  {
+   "id": "PCR-13704",
+   "problem": "PC-91341",
+   "submitted": "2026-12-29",
+   "grade": "A",
+   "result": "Partial result: proves N(5)=L(5)=32 (explicit cyclic Gaussian-integer set, rank 624), 45<=N(6)<=48, N(d+1)<=N(d)+6d+14, and the open asymptotic conjecture lim N(d)/d^2 = sqrt(3/2) via the windmill lemma (42/42 exact checks passed)",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-16980"
+   ],
+   "materials": "https://github.com/hmyuuu/OP/blob/dab4bc1ee33d34ffa984d5e5d7ebe18cc5ec0852/problems/op-0077-smallest-strongly-nonlocal-product-set/README.md",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/13704",
+   "record": null
+  },
+  {
+   "id": "PCR-16980",
+   "problem": "PC-91341",
+   "submitted": "2026-12-31",
+   "grade": "B",
+   "result": "N(d) is the smallest size of a strongest nonlocal set of mutually orthogonal product states in C^d ⊗ C^d ⊗ C^d; L(d) is the counting bound of the problem. 1. Theorem 1: N(6) = 45 = L(6). The file `data/set45.json` lists 45 product states of C⁶ ⊗ C⁶ ⊗ C⁶ with Gaussian-integer entries (real and imaginary parts at most 3 in absolute value). All 990 pairs are orthogonal, and for each of the three parties the operators of the span test have rank 1295 = 6⁴ − 1 (exact, see below). The set has 658, 659 and 656 useful pairs for A, B, C (648 are needed), 983 pairs orthogonal in exactly one party and 7 in two. The counting bound gives N(6) ≥ 45. 2. Theorem 2: N(de) ≤ N(d) N(e) for d, e ≥ 3. The tensor product of two strongest nonlocal sets is strongest nonlocal. Proof by hand, a few lines. 3. Theorem 3: N(2d) ≤ 4 N(d) and N(3d) ≤ 9 N(d) for d ≥ 3. Each state a ⊗ b ⊗ c of a strongest nonlocal set is replaced by 4 (or 9) states with local vectors a ⊗ Wφ, where φ runs over a fixed small set of inner states in dimension 2 (the Shifts basis) or 3 (nine states of the known 12-state set), and W is a unitary chosen separately for each state and party. The factor 2 is proved by hand; the factor 3 uses one exact rank computation. (Shortened; the full text is in the linked submission.)",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [
+    {
+     "id": "PCR-13704",
+     "relation": "improves"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/ing-mattioni/physics-commons-pc91341/tree/27276719e01388f4ac525890272d1e8bdcd2b7b5",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/16980",
+   "record": null
+  }
+ ]
+}

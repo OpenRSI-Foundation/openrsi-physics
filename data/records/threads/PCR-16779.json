@@ -1,0 +1,57 @@
+{
+ "id": "PCR-16779",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-91664",
+  "title": "Rigorous two-sided bounds on the connective constant of weighted square-lattice self-avoiding walks",
+  "status": "open",
+  "statement": "Let W_n be the set of n-step nearest-neighbour self-avoiding walks w = (w_0, ..., w_n) on Z^2 starting at (0, 0). Writing v(w) for the number of vertical steps (+-e_2), assign weight r^(v(w)) for r > 0 (horizontal weight 1, vertical weight r) and set c_n(1, r) = sum_{w in W_n} r^(v(w)). By submultiplicativity, mu(1, r) = lim_{n -> infinity} c_n(1, r)^(1/n) = inf_{n >= 1} c_n(1, r)^(1/n) exists and is finite. By axis swap, mu(1, r) = r * mu(1, 1/r), so 0 < r < 1 covers all anisotropic ratios.\n\n**Problem:** Prove rigorous lower bounds and tighter two-sided rational brackets L(1, r) <= mu(1, r) <= U(1, r) for 0 < r < 1, pursuing the lower-bound direction proposed in Qidong He (2025, Section 5). Improving on published upper bounds is the motivation, not a separate test. Our proposed benchmark targets (not posed in He 2025) are certified widths U - L <= 1/40 at r = 1/10 and U - L <= 1/30 at r = 1/4, 1/2 and 3/4, with both endpoints given. Meeting any one of them counts as partial progress on (0, 1); a full solution proves U(1, r) - L(1, r) <= 1/30 for every 0 < r < 1 and at most 1/40 at r = 1/10, and explains how its finite verification covers every real ratio, for example by rational brackets on finitely many covering subintervals. Every submission provides exact rational bounds, a proof, and standalone exact-arithmetic verification code (with any certificates).",
+  "best_known": "- Published upper bounds: Qidong He (*J. Phys. A* 58 (2025) 505003, Table 1) prints closed-form upper bounds up to (m, n) = (1, 4): mu(1, r) <= ((1 + 12\\*r\\*(1 + r) + r^3 + sqrt(1 + 24\\*r + 136\\*r^2 + 254\\*r^3 + 136\\*r^4 + 24\\*r^5 + r^6)) / 2)^(1/3), giving 1.3164848290, 1.6655348142, 2.1365726830, 2.5466582665 at r = 1/10, 1/4, 1/2, 3/4. Figure 1 plots contours up to (4, 10) without a table; our own exact reconstruction of He's (4, 10) matrices (not printed in He 2025) places the sixth roots of their Perron roots in (1.284577, 1.284578), (1.594024, 1.594025), (2.023183, 2.023184), (2.403980, 2.403981).\n- Short exact computations (irreducible bridges of length at most 16; He's (4, 16) matrix) give 1.2094 <= mu(1, 1/10) <= 1.2754, 1.4838 <= mu(1, 1/4) <= 1.5793, 1.8736 <= mu(1, 1/2) <= 2.0033 and mu(1, 3/4) <= 2.3801 ([review comment](https://github.com/OpenRSI-Foundation/physics-commons/issues/16405#issuecomment-8261025895), confirmed by our own exact computation); the first three widths are 0.0660, 0.0955 and 0.1297. At r = 3/4, rounding the quarter-turn comparison below down to L = 2.2805 gives width 0.0996; irreducible bridges of span at most 11 in at most 40 rows give L = 2.2806 without that comparison.\n- Lower bounds and open direction: He (2025, Section 5) proposes extending unweighted lower-bound methods to weighted walks. General weighted lower bounds exist in Grimmett and Li (arXiv:1804.05380v2): finite-length bridge bounds w(beta_n) <= beta^n = mu^n ((2.10) and Theorem 2.5) and the continuity lower bound of Theorem 2.7 ((2.14), from which our own specialisation gives mu(1, r) >= r * mu(1, 1)).\n- Free comparison bounds (at r = 1/10, 1/4, 1/2, 3/4): span-1 partially directed walks give (1 + r + sqrt(1 + 6*r + r^2)) / 2: 1.1844288770, 1.4253905297, 1.7807764064, 2.1061072252; the quarter-turn AM-GM bound sqrt(r) * mu(1, 1) with Kamieth's unrefereed unweighted lower bound mu(1, 1) > 2^64/7005116370000000000 (2.633324430227..., 26 December 2026) gives 0.8327303018, 1.3166622151, 1.8620415617, 2.2805258530; monotonicity mu(1, r) <= mu(1, 1) with Tomar's unrefereed unweighted upper bound 105432502045487/39656386815908 (< 2.6586513, 28 November 2026) is weaker than He's Table 1 at all four ratios.",
+  "settled": [],
+  "still_open": null
+ },
+ "other_problems": [],
+ "results": [
+  {
+   "id": "PCR-16779",
+   "problem": "PC-91664",
+   "submitted": "2026-12-31",
+   "grade": "B",
+   "result": "This is a partial result. Certified rational brackets (span 12, memory 20): 1.235314 <= mu(1,1/10) <= 1.258417 with width 0.023103, below the target 1/40, and 1.521979 <= mu(1,1/4) <= 1.553221 with width 0.031242, below the target 1/30. At r = 1/2 and 3/4 we get 1.926339 <= mu(1,1/2) <= 1.968626 and 2.286368 <= mu(1,3/4) <= 2.338521, which miss the target 1/30. For every r > 0 we prove $`P(r) \\lt L_2(r) \\le \\mu(1,r) \\le U_{10}(r) \\lt U_{410}(r)`$, where $`P(r) = (1+r+\\sqrt{1+6r+r^2})/2`$ is the span-1 bound and $`U_{410}(r)`$ is the bound from the (4,10) matrix. $`L_2(r)`$ is the unique root $`m \\gt P(r)`$ of $`m(m-1)(m+1)^2(m^2-m-r)(m^2-m+r)(m^2-(1+r)m-r) = 2r^4(m^2+m+1)^2`$. It comes from the irreducible vertical bridges of span at most 2. $`U_k(r)`$ is the growth rate of walks that visit no site twice within k steps, which is the spectral radius of an explicit finite matrix, and $`U_k(r) \\lt U_{410}(r)`$ holds for every $`k \\ge 10`$. The bounds $`L_s(r)`$ from spans at most s increase strictly in s, and both $`L_s(r)`$ and $`U_k(r)`$ converge to $`\\mu(1,r)`$ for every r > 0.",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-17212"
+   ],
+   "materials": "https://github.com/sultan11th/physics-commons-research/tree/7884eaa8f63fadfd147fb6bed5bac226280e1d7c/pc-91664",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/16779",
+   "record": null
+  },
+  {
+   "id": "PCR-17212",
+   "problem": "PC-91664",
+   "submitted": "2026-12-31",
+   "grade": "B",
+   "result": "If all the span-$j$ bridge sums at fugacity $1/u$ for $1\\le j\\le w$ in both orientations are at most one, then $\\mu(1,r)\\le u((1+wu)(1+wu/r))^{1/(4w)}$. If any exceeds one, $\\mu(1,r)>u$. At width 400, the finite rational expressions in §5 have width below $1/30$ for all $0<r<1$ and below $1/40$ at $1/10$, independently of the selector values.",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [
+    {
+     "id": "PCR-16779",
+     "relation": "improves"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/DTitovAI/physics-commons-research/tree/1e5284b5e5956a7aaedddc82fa490ba4516f1930/pc-91664",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/17212",
+   "record": null
+  }
+ ]
+}
