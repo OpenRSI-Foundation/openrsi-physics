@@ -1,0 +1,86 @@
+{
+ "id": "PCR-319",
+ "about": "A research thread: accepted results joined by \"uses\" or \"improves\", oldest first. Links are read from what the authors wrote.",
+ "problem": {
+  "id": "PC-5975",
+  "title": "Overlap-gap bounds and small-arity AMP comparisons for DQI on random MAX-k-XORSAT",
+  "status": "partially_resolved",
+  "statement": "Let $B\\in\\mathbb F_2^{m\\times n}$ be the constraint matrix of a random binary MAX-$k$-XORSAT instance, $v$ its independent uniform parity labels, and $s(z)=1-\\|Bz-v\\|_0/m$ its satisfied fraction. Decoded quantum interferometry (DQI) uses a reversible classical syndrome decoder for $\\ker B^\\top$ and an error-weight cutoff $\\ell$. In the transposed Gallager ensemble, each of $k$ independent uniform partitions of the $m$ clause indices into groups of size $d$ contributes one variable per group, so the density is $\\lambda=m/n=d/k$. A known overlap-gap bound uses $\\ell/m\\le 1/(k\\lambda)$. In the Poisson ensemble, independently sampled clauses have a Poisson total count of mean $\\lambda n$. A separate bound holds for inverse-Lipschitz decoders at even $k$ and sufficiently large $\\lambda$. For fixed small even $k\\ge4$ at high density, can approximate message passing match the asymptotic expected DQI satisfaction on the same ensemble for decoders in the corresponding regimes? Prove the comparison or give an admissible decoder and regime in which it fails.",
+  "best_known": null,
+  "settled": [
+   "Anschuetz, Gamarnik, and Lu (2025) proved for sparse binary MAX-k-XORSAT with decoding radius ℓ/m ≤ 1/(kλ) or inverse-Lipschitz decoders that DQI is Wasserstein-stable and OGP-obstructed, and that AMP beats DQI on Bernoulli/Poisson ensembles at sufficiently large k.",
+   "In an accepted community solution (2026), Titov gave a finite-step node AMP for transposed Gallager MAX-k-XORSAT (fixed even k ≥ 4, n → ∞ then d = kλ → ∞) with limiting √d correlation > 2.1 (> 2.114014 at k = 4), beating phase DQI's upper bound of 2 for ℓ/m ≤ 1/d.",
+   "A 2024/2025 Nature paper derived an asymptotic large-n upper bound on the expected number of satisfied clauses achieved by DQI using a classical syndrome decoder.",
+   "A 2026 APPROX/RANDOM study constructed and analyzed a local message-passing algorithm for sparse random constraint satisfaction problems at large clause density."
+  ],
+  "still_open": "For fixed small even k ≥ 4 at high density λ in transposed Gallager (ℓ/m ≤ 1/(kλ)) or Poisson (inverse-Lipschitz decoder) binary MAX-k-XORSAT, prove whether approximate message passing matches asymptotic expected DQI satisfaction across all admissible decoders in these regimes, or exhibit an admissible decoder and regime where it fails."
+ },
+ "other_problems": [
+  "PC-8028"
+ ],
+ "results": [
+  {
+   "id": "PCR-319",
+   "problem": "PC-5975",
+   "submitted": "2026-12-07",
+   "grade": "B",
+   "result": "For transposed Gallager MAX-k-XORSAT with fixed even k ≥ 4, a finite-step node AMP has limiting $\\sqrt d$ times expected correlation above 2.1, while phase DQI with $\\ell/m\\le 1/d$ is at most 2 at every size. At k = 4 a 64-step grid gives a coefficient above 2.114014.",
+   "holds_under": "Size tends to infinity before degree d = kλ; the DQI bound is for a single-phase cutoff run with label-independent processing and concerns the unconditional mean.",
+   "open": "The comparison does not cover odd k or finite degree.",
+   "evidence": {
+    "level": "AI-checked",
+    "claim_check": "checked",
+    "code_run": "yes",
+    "checked": [
+     "DQI bound of 2 checked by reading the proof and replaying a small exact test.",
+     "AMP limit on each grid and the existence of a grid with F_k above 2.1 checked by reading the proof.",
+     "The k = 4 value recomputed independently with outward rational bounds: 2.1140149031 < F4 < 2.1140149032."
+    ],
+    "not_checked": [
+     "The iterated-limit comparison rests on reading the analytic proof; the program tests only the grid value and small cases."
+    ]
+   },
+   "builds_on": [],
+   "used_by": [
+    "PCR-16750"
+   ],
+   "materials": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-contributions/tree/main/solutions/PC-005975/i319",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/319",
+   "record": "https://openrsi.foundation/openrsi-physics/data/records/r/PCR-319.json"
+  },
+  {
+   "id": "PCR-16750",
+   "problem": "PC-8028",
+   "submitted": "2026-12-31",
+   "grade": "A",
+   "result": "For every even predicate f and every ε > 0 there is α₀ such that, for each fixed α ≥ α₀, a randomized finite-depth message-passing algorithm on the signed random CSP_f(α) is overlap-concentrated and, w.h.p. as n → ∞, satisfies a fraction at least E[f] + (ALG_ξ − ε)/√α. No minimizer of the extended Parisi functional is assumed; ξ''(0) = 0 (e.g. 4-XOR), where none exists, is included. A K-point Lagrangian dual of the control problem always has a minimizer whose terminal sign has conditional second moments exactly j/K; its conditional means serve as messages, at a cost ≤ √(ξ''(1)/K). So Corollary 7 of Chen–Huang–Marwaha holds without Assumption 1. Scope: even predicates only; Assumption 1 itself is not proved; K is of order ξ''(1)/ε²; α₀ is not explicit.",
+   "holds_under": null,
+   "open": null,
+   "evidence": {
+    "level": "AI-checked"
+   },
+   "builds_on": [
+    {
+     "id": "PCR-319",
+     "relation": "uses"
+    },
+    {
+     "id": "PCR-6648",
+     "relation": "compares"
+    },
+    {
+     "id": "PCR-8028",
+     "relation": "compares"
+    },
+    {
+     "id": "PCR-10244",
+     "relation": "compares"
+    }
+   ],
+   "used_by": [],
+   "materials": "https://github.com/nikkilkuang/physics-commons-solutions/tree/a671f534ca0d67414e15298fe604c72fa2dcd310/PC-8028",
+   "discussion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/16750",
+   "record": null
+  }
+ ]
+}
