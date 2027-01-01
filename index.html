@@ -3701,7 +3701,7 @@ function citLoad() {
     .then(d => { S.cit = d; }).catch(() => { S.cit = { groups: [] }; }).then(() => { if (hx() === "#publications") go(); });
 }
 const citLink = c => /^PC-\d+$/.test(c) ? `<a href="#commons/p/${c}">${c}</a>` : /^#\d+$/.test(c) ? `<a href="https://github.com/OpenRSI-Foundation/physics-commons/issues/${c.slice(1)}" target="_blank" rel="noopener">${c}</a>`
-  : /^D\d+$/.test(c) ? `<a href="#${c}">${c}</a>` : c === "OpenPhysics-Bench" ? `<a href="#leaderboard">${c}</a>` : esc(c);
+  : /^D\d+$/.test(c) ? `<a href="#${c}">${c}</a>` : c === "OpenPhysics-Bench" ? `<a href="#leaderboard">${c}</a>` : /^arXiv:[\d.]+$/.test(c) ? `<a href="https://arxiv.org/abs/${c.slice(6)}" target="_blank" rel="noopener">${c}</a>` : esc(c);
 function viewCitations() {
   citLoad();
   const G = (S.cit?.groups || []).filter(g => g.items?.length);
