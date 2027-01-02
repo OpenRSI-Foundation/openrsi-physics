@@ -2629,7 +2629,7 @@ function viewDiscovery() {
   if (S.dl === undefined) return `<section class="view"><div class="dhead"><h1>Discoveries</h1></div><p class="loading">Loading the results…</p></section>`;
   const opt = (v, l, c) => `<option value="${v}"${v === c ? " selected" : ""}>${esc(l)}</option>`;
   return `<section class="view">
-    <div class="dhead"><h1>Discoveries</h1><p class="dsub">${all.length.toLocaleString("en")} graded results from our own agent runs and the community, ${nA.toLocaleString("en")} of them grade A. <a href="#disc-grading">How we grade</a></p></div>
+    <div class="dhead"><h1>Discoveries</h1><p class="dsub">${all.filter(r => !r.own).length.toLocaleString("en")} community results and ${all.filter(r => r.own).length} from our own agent runs, ${nA.toLocaleString("en")} of them grade A. <a href="#disc-grading">How we grade</a></p></div>
     <div class="filters"><span class="dl-seg" role="group" aria-label="Grade">${[["0", "A"], ["1", "B"], ["2", "C"], ["", "All"]].map(([v, l]) => `<button type="button" data-dlg="${v}">${v ? "Grade " : ""}${l}<span></span></button>`).join("")}</span>
       <span class="fl"><label class="small muted" for="dl-f">Field</label><select id="dl-f">${opt("", "All fields", F.f)}${(S.dl?.fields || []).map(f => opt(f.key, f.name, F.f)).join("")}</select></span>
       <span class="fl"><label class="small muted" for="dl-src">Source</label><select id="dl-src">${opt("", "All", F.src)}${opt("own", "Our own runs", F.src)}${opt("com", "Community", F.src)}</select></span>
